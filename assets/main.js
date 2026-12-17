@@ -427,12 +427,14 @@
 
   /* ---------- 7. Botão flutuante de WhatsApp após rolar ---------- */
   var waFloat = $("#waFloat");
+  var ambFloatBtn = $("#ambBtn");
   if (waFloat) {
     waFloat.classList.add("wa-hide");
     var waTick = false;
     function waToggle() {
       var y = window.pageYOffset || document.documentElement.scrollTop;
       waFloat.classList.toggle("wa-hide", y < 380);
+      if (ambFloatBtn) ambFloatBtn.classList.toggle("amb-hide", y < 380);
       waTick = false;
     }
     window.addEventListener("scroll", function () { if (!waTick) { waTick = true; requestAnimationFrame(waToggle); } }, { passive: true });
