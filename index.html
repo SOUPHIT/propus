@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/styles.css?v=20261217c">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Propus","slogan":"Propus: inteligência que impulsiona.","url":"https://propus.ia.br/","logo":"https://propus.ia.br/assets/logo-propus.png","founder":{"@type":"Person","name":"Ricardo Rückert","jobTitle":"especialista em bots e agentes de automação"},"sameAs":["https://www.instagram.com/sou.phit/"]}
 </script>
@@ -27,6 +27,7 @@
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="top" id="topo">
+  <div class="scroll-prog" id="scrollProg" aria-hidden="true"></div>
   <div class="wrap top-in">
     <a class="brand" href="#topo" aria-label="Propus — início"><img src="assets/logo-propus.svg" alt="Propus" width="160" height="50"></a>
     <nav class="nav" id="nav" aria-label="Principal">
@@ -47,6 +48,81 @@
 <main id="conteudo">
 <!-- HERO -->
 <section class="hero">
+  <div class="hero-bg-tech" aria-hidden="true">
+    <svg class="hero-circuit" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" fill="none">
+      <defs>
+        <linearGradient id="trCyan" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#22D3EE" stop-opacity="0"/>
+          <stop offset="45%" stop-color="#22D3EE" stop-opacity=".42"/>
+          <stop offset="100%" stop-color="#34D399" stop-opacity=".08"/>
+        </linearGradient>
+        <linearGradient id="trGold" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#E2B04A" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#E2B04A" stop-opacity=".35"/>
+          <stop offset="100%" stop-color="#22D3EE" stop-opacity=".08"/>
+        </linearGradient>
+        <radialGradient id="chipGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#22D3EE" stop-opacity=".22"/>
+          <stop offset="60%" stop-color="#2563EB" stop-opacity=".07"/>
+          <stop offset="100%" stop-color="#0A1A33" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <!-- Ambient radial chip glow -->
+      <circle cx="1110" cy="310" r="360" fill="url(#chipGlow)"/>
+      <!-- Left subtle PCB traces -->
+      <g stroke="url(#trCyan)" stroke-width="1.2" opacity=".75">
+        <path d="M-20 130 H120 L165 175 H255"/>
+        <path d="M-20 165 H95 L140 210 H210 L235 235"/>
+        <path d="M-20 560 H130 L185 505 H310 L355 550 H440"/>
+        <path d="M40 760 V640 L95 585 H220"/>
+      </g>
+      <!-- Right microchip & neural circuit traces -->
+      <g stroke="url(#trCyan)" stroke-width="1.2" opacity=".85">
+        <path d="M1460 110 H1280 L1225 165 H1080 L1035 120 H930"/>
+        <path d="M1460 155 H1315 L1255 215 H1145"/>
+        <path d="M1460 495 H1295 L1235 555 H1075 L1015 615 H870"/>
+        <path d="M1460 545 H1330 L1270 605 H1150"/>
+        <path d="M1190 -10 V95 L1145 140 V215"/>
+        <path d="M980 770 V670 L1035 615 H1175 L1225 665"/>
+      </g>
+      <!-- Gold accent traces -->
+      <g stroke="url(#trGold)" stroke-width="1.15" opacity=".75">
+        <path d="M-10 420 H95 L135 380 H195"/>
+        <path d="M1460 320 H1340 L1290 270 H1210"/>
+        <path d="M740 -10 V55 L790 105 H910"/>
+        <path d="M620 770 V695 L675 640 H810"/>
+      </g>
+      <!-- Animated light pulses along key traces -->
+      <path class="trace-flow" d="M1460 110 H1280 L1225 165 H1080 L1035 120 H930" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round"/>
+      <path class="trace-flow trace-flow-2" d="M-20 560 H130 L185 505 H310 L355 550 H440" stroke="#34D399" stroke-width="1.6" stroke-linecap="round"/>
+      <path class="trace-flow trace-flow-3" d="M1460 495 H1295 L1235 555 H1075 L1015 615 H870" stroke="#E2B04A" stroke-width="1.6" stroke-linecap="round"/>
+      <!-- Background stylized microchip die outlines -->
+      <g opacity=".22" stroke="#22D3EE" stroke-width="1">
+        <rect x="1290" y="210" width="84" height="84" rx="10" fill="rgba(34,211,238,.03)"/>
+        <rect x="1306" y="226" width="52" height="52" rx="6" stroke="#E2B04A" stroke-opacity=".7"/>
+        <path d="M1310 198 V210 M1324 198 V210 M1338 198 V210 M1352 198 V210 M1310 294 V306 M1324 294 V306 M1338 294 V306 M1352 294 V306"/>
+        <path d="M1278 230 H1290 M1278 244 H1290 M1278 258 H1290 M1278 272 H1290 M1374 230 H1386 M1374 244 H1386 M1374 258 H1386 M1374 272 H1386"/>
+      </g>
+      <g opacity=".15" stroke="#22D3EE" stroke-width="1">
+        <rect x="44" y="246" width="64" height="64" rx="8" fill="rgba(34,211,238,.02)"/>
+        <rect x="57" y="259" width="38" height="38" rx="4"/>
+        <path d="M60 236 V246 M76 236 V246 M92 236 V246 M60 310 V320 M76 310 V320 M92 310 V320"/>
+      </g>
+      <!-- Subtle pulsing neural / circuit nodes -->
+      <g>
+        <circle class="node-pulse" cx="255" cy="175" r="3.5" fill="#22D3EE"/>
+        <circle class="node-pulse n2" cx="440" cy="550" r="3.5" fill="#34D399"/>
+        <circle class="node-pulse n3" cx="930" cy="120" r="3.5" fill="#22D3EE"/>
+        <circle class="node-pulse n2" cx="870" cy="615" r="3.5" fill="#E2B04A"/>
+        <circle class="node-pulse" cx="1145" cy="215" r="3" fill="#22D3EE"/>
+        <circle class="node-pulse n3" cx="195" cy="380" r="3" fill="#E2B04A"/>
+        <circle cx="165" cy="175" r="2.2" fill="#22D3EE" opacity=".55"/>
+        <circle cx="1225" cy="165" r="2.2" fill="#22D3EE" opacity=".55"/>
+        <circle cx="1235" cy="555" r="2.2" fill="#E2B04A" opacity=".55"/>
+        <circle cx="310" cy="505" r="2.2" fill="#34D399" opacity=".55"/>
+      </g>
+    </svg>
+  </div>
   <div class="wrap hero-grid">
     <div class="hero-copy reveal">
       <img class="hero-logo" src="assets/logo-propus.svg" alt="Propus" width="320" height="100">
@@ -58,16 +134,83 @@
         <a class="btn btn-gold" href="#conversa">Quero conversar sobre meu negócio</a>
         <a class="btn btn-ghost" href="#demo">Testar a demo ao vivo</a>
       </div>
+      <div class="trust-bar" aria-label="Compromissos da Propus">
+        <span class="trust-pill"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 1.5 3.5 9H8l-1 5.5L12.5 7H8l1-5.5Z"/></svg> Site rápido no celular</span>
+        <span class="trust-pill"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M8 14a6 6 0 1 0-4.9-2.5L2 14l2.7-.8A6 6 0 0 0 8 14Z"/></svg> Atendimento direto no WhatsApp</span>
+        <span class="trust-pill"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M8 1.8 13 4v3.8c0 3.1-2.1 5.4-5 6.4-2.9-1-5-3.3-5-6.4V4l5-2.2Z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="m5.8 8.1 1.5 1.5 3-3"/></svg> Sem promessas milagrosas</span>
+      </div>
     </div>
-    <div class="hero-card reveal" aria-hidden="true">
-      <div class="mini">
+    <div class="hero-stage reveal" aria-hidden="true">
+      <div class="chip-header">
+        <div class="chip-core">
+          <svg viewBox="0 0 84 84" width="54" height="54" fill="none">
+            <defs>
+              <linearGradient id="dieBorder" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#22D3EE"/>
+                <stop offset="55%" stop-color="#34D399"/>
+                <stop offset="100%" stop-color="#E2B04A"/>
+              </linearGradient>
+            </defs>
+            <!-- Pins -->
+            <g stroke="#22D3EE" stroke-width="1.5" stroke-linecap="round" opacity=".65">
+              <path d="M26 6 V16 M36 6 V16 M48 6 V16 M58 6 V16"/>
+              <path d="M26 68 V78 M36 68 V78 M48 68 V78 M58 68 V78"/>
+              <path d="M6 26 H16 M6 36 H16 M6 48 H16 M6 58 H16"/>
+              <path d="M68 26 H78 M68 36 H78 M68 48 H78 M68 58 H78"/>
+            </g>
+            <!-- Outer package -->
+            <rect x="16" y="16" width="52" height="52" rx="11" fill="#0B1E3D" stroke="url(#dieBorder)" stroke-width="1.6"/>
+            <!-- Inner die -->
+            <rect x="26" y="26" width="32" height="32" rx="6" fill="rgba(34,211,238,.09)" stroke="#22D3EE" stroke-opacity=".55" stroke-width="1"/>
+            <!-- Circuit lines inside die -->
+            <path d="M32 42 H38 L41 37 L44 47 L47 42 H52" stroke="#F4CE7A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="32" cy="42" r="1.7" fill="#22D3EE"/>
+            <circle cx="52" cy="42" r="1.7" fill="#34D399"/>
+          </svg>
+        </div>
+        <div class="chip-meta">
+          <span class="chip-kicker">Núcleo Propus · IA &amp; Automação</span>
+          <strong>Site + Bot + Rotina conectados</strong>
+          <div class="chip-tags"><span>Celular</span><span>WhatsApp</span><span>Método</span></div>
+        </div>
+      </div>
+      <div class="chip-link" aria-hidden="true"><span></span></div>
+      <div class="hero-card glow-card">
+        <div class="mini">
         <div class="mini-head"><span class="dot"></span> Propus · demonstração</div>
         <div class="mini-msg me">Meu atendimento demora para responder.</div>
         <div class="mini-msg bot">Dá para organizar respostas rápidas e um bot que atende e encaminha o cliente. Próximo passo: mapear as perguntas que mais se repetem.</div>
         <div class="mini-msg me">E meu site?</div>
         <div class="mini-msg bot">Vamos ver o que hoje impede o visitante de chamar você. Diagnóstico primeiro, construção depois.</div>
+        </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- FAIXA DE ESCANEABILIDADE RÁPIDA (3 SEGUNDOS) -->
+<section class="proof-strip" aria-label="Atalhos rápidos do que você encontra nesta página">
+  <div class="wrap proof-grid">
+    <a class="proof-card glow-card reveal" href="#diagnostico">
+      <span class="proof-num">15 seg</span>
+      <strong>Diagnóstico rápido</strong>
+      <span>Marque os pontos do seu negócio e veja o medidor na hora.</span>
+    </a>
+    <a class="proof-card glow-card reveal" href="#cases">
+      <span class="proof-num">3 segmentos</span>
+      <strong>Antes e depois</strong>
+      <span>Arraste a divisória e compare o visual no celular e no computador.</span>
+    </a>
+    <a class="proof-card glow-card reveal" href="#metodologia">
+      <span class="proof-num">4 etapas</span>
+      <strong>Método transparente</strong>
+      <span>Do diagnóstico real à entrega, sem promessas milagrosas.</span>
+    </a>
+    <a class="proof-card glow-card reveal" href="#conversa">
+      <span class="proof-num">Direto</span>
+      <strong>Com Ricardo Rückert</strong>
+      <span>Conversa objetiva no WhatsApp, sem compromisso de contratação.</span>
+    </a>
   </div>
 </section>
 
@@ -160,8 +303,27 @@
   </div>
 </section>
 
+<div class="circuit-div circuit-div-cyan" aria-hidden="true">
+  <svg viewBox="0 0 1140 28" preserveAspectRatio="none" fill="none">
+    <defs>
+      <linearGradient id="cdg-cyan" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#22D3EE" stop-opacity="0"/>
+        <stop offset="30%" stop-color="#22D3EE" stop-opacity=".35"/>
+        <stop offset="50%" stop-color="#34D399" stop-opacity=".65"/>
+        <stop offset="70%" stop-color="#22D3EE" stop-opacity=".35"/>
+        <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path d="M0 14 H520 L534 6 H606 L620 14 H1140" stroke="url(#cdg-cyan)" stroke-width="1.2"/>
+    <path d="M534 22 H606" stroke="url(#cdg-cyan)" stroke-width="1" opacity=".55"/>
+    <circle cx="570" cy="14" r="3" fill="#22D3EE" opacity=".85"/>
+    <circle cx="520" cy="14" r="2" fill="#22D3EE" opacity=".6"/>
+    <circle cx="620" cy="14" r="2" fill="#22D3EE" opacity=".6"/>
+  </svg>
+</div>
 <!-- CASES -->
-<section class="sec" id="cases">
+<section class="sec sec-has-tech" id="cases">
+  <div class="sec-tech" aria-hidden="true"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" fill="none"><g stroke="#22D3EE" stroke-opacity=".2" stroke-width="1.1"><path d="M0 64 H120 L158 102 H240"/><path d="M1200 340 H1060 L1018 298 H910"/><path d="M1200 95 H1110 L1075 130 H1015"/><circle cx="240" cy="102" r="3" fill="#22D3EE" fill-opacity=".35"/><circle cx="910" cy="298" r="3" fill="#E2B04A" fill-opacity=".4"/><circle cx="1015" cy="130" r="2.5" fill="#34D399" fill-opacity=".35"/></g></svg></div>
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="kicker">Interativo 3 · Cases ilustrativos · Antes e depois</p>
@@ -179,14 +341,33 @@
         <span class="ba-label ba-r">Depois</span>
         <div class="ba-handle" id="baHandle" role="slider" tabindex="0" aria-label="Divisória antes e depois" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span>‹ ›</span></div>
       </div>
-      <div class="case-info" id="caseInfo" aria-live="polite"></div>
+      <div class="case-info glow-card" id="caseInfo" aria-live="polite"></div>
     </div>
     <p class="case-note reveal"><span class="lock" aria-hidden="true">🔒</span> Marcas preservadas enquanto os projetos seguem em etapa de aprovação. As imagens são ilustrações do tipo de trabalho, sem identificar nenhuma empresa.</p>
   </div>
 </section>
 
+<div class="circuit-div circuit-div-gold" aria-hidden="true">
+  <svg viewBox="0 0 1140 28" preserveAspectRatio="none" fill="none">
+    <defs>
+      <linearGradient id="cdg-gold" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#22D3EE" stop-opacity="0"/>
+        <stop offset="30%" stop-color="#22D3EE" stop-opacity=".35"/>
+        <stop offset="50%" stop-color="#E2B04A" stop-opacity=".65"/>
+        <stop offset="70%" stop-color="#22D3EE" stop-opacity=".35"/>
+        <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path d="M0 14 H520 L534 6 H606 L620 14 H1140" stroke="url(#cdg-gold)" stroke-width="1.2"/>
+    <path d="M534 22 H606" stroke="url(#cdg-gold)" stroke-width="1" opacity=".55"/>
+    <circle cx="570" cy="14" r="3" fill="#E2B04A" opacity=".85"/>
+    <circle cx="520" cy="14" r="2" fill="#22D3EE" opacity=".6"/>
+    <circle cx="620" cy="14" r="2" fill="#22D3EE" opacity=".6"/>
+  </svg>
+</div>
 <!-- DIAGNÓSTICO RÁPIDO -->
-<section class="sec sec-alt" id="diagnostico">
+<section class="sec sec-alt sec-has-tech" id="diagnostico">
+  <div class="sec-tech" aria-hidden="true"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" fill="none"><g stroke="#22D3EE" stroke-opacity=".2" stroke-width="1.1"><path d="M0 64 H120 L158 102 H240"/><path d="M1200 340 H1060 L1018 298 H910"/><path d="M1200 95 H1110 L1075 130 H1015"/><circle cx="240" cy="102" r="3" fill="#22D3EE" fill-opacity=".35"/><circle cx="910" cy="298" r="3" fill="#E2B04A" fill-opacity=".4"/><circle cx="1015" cy="130" r="2.5" fill="#34D399" fill-opacity=".35"/></g></svg></div>
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="kicker">Interativo 4 · Diagnóstico rápido · 15 segundos</p>
@@ -194,7 +375,7 @@
       <p>Marque o que acontece hoje no seu negócio. O medidor mostra na hora quantos pontos de melhoria você identificou e monta uma mensagem pronta para enviar ao Ricardo no WhatsApp.</p>
     </div>
     <div class="diag reveal">
-      <fieldset class="diag-list">
+      <fieldset class="diag-list glow-card">
         <legend class="sr">Marque os pontos que acontecem no seu negócio</legend>
         <label class="diag-item"><input type="checkbox" value="Meu site demora ou fica ruim no celular"><span class="diag-box" aria-hidden="true"></span><span>Meu site demora ou fica ruim no celular</span></label>
         <label class="diag-item"><input type="checkbox" value="Clientes têm dificuldade para achar meu WhatsApp"><span class="diag-box" aria-hidden="true"></span><span>Clientes têm dificuldade para achar meu WhatsApp</span></label>
@@ -202,7 +383,7 @@
         <label class="diag-item"><input type="checkbox" value="Meu site tem textos antigos ou links quebrados"><span class="diag-box" aria-hidden="true"></span><span>Meu site tem textos antigos ou links quebrados</span></label>
         <label class="diag-item"><input type="checkbox" value="Ainda não tenho um site profissional"><span class="diag-box" aria-hidden="true"></span><span>Ainda não tenho um site profissional</span></label>
       </fieldset>
-      <div class="diag-out" aria-live="polite">
+      <div class="diag-out glow-card" aria-live="polite">
         <div class="gauge" id="gauge" role="img" aria-label="Medidor: 0 de 5 pontos de melhoria identificados">
           <svg viewBox="0 0 200 120" aria-hidden="true">
             <defs><linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#E2B04A"/></linearGradient></defs>
@@ -310,6 +491,24 @@
   </div>
 </section>
 
+<div class="circuit-div circuit-div-cyan" aria-hidden="true">
+  <svg viewBox="0 0 1140 28" preserveAspectRatio="none" fill="none">
+    <defs>
+      <linearGradient id="cdg-cyan" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#22D3EE" stop-opacity="0"/>
+        <stop offset="30%" stop-color="#22D3EE" stop-opacity=".35"/>
+        <stop offset="50%" stop-color="#34D399" stop-opacity=".65"/>
+        <stop offset="70%" stop-color="#22D3EE" stop-opacity=".35"/>
+        <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path d="M0 14 H520 L534 6 H606 L620 14 H1140" stroke="url(#cdg-cyan)" stroke-width="1.2"/>
+    <path d="M534 22 H606" stroke="url(#cdg-cyan)" stroke-width="1" opacity=".55"/>
+    <circle cx="570" cy="14" r="3" fill="#22D3EE" opacity=".85"/>
+    <circle cx="520" cy="14" r="2" fill="#22D3EE" opacity=".6"/>
+    <circle cx="620" cy="14" r="2" fill="#22D3EE" opacity=".6"/>
+  </svg>
+</div>
 <!-- FAQ -->
 <section class="sec" id="faq">
   <div class="wrap">
@@ -329,8 +528,27 @@
   </div>
 </section>
 
+<div class="circuit-div circuit-div-gold" aria-hidden="true">
+  <svg viewBox="0 0 1140 28" preserveAspectRatio="none" fill="none">
+    <defs>
+      <linearGradient id="cdg-gold" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#22D3EE" stop-opacity="0"/>
+        <stop offset="30%" stop-color="#22D3EE" stop-opacity=".35"/>
+        <stop offset="50%" stop-color="#E2B04A" stop-opacity=".65"/>
+        <stop offset="70%" stop-color="#22D3EE" stop-opacity=".35"/>
+        <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path d="M0 14 H520 L534 6 H606 L620 14 H1140" stroke="url(#cdg-gold)" stroke-width="1.2"/>
+    <path d="M534 22 H606" stroke="url(#cdg-gold)" stroke-width="1" opacity=".55"/>
+    <circle cx="570" cy="14" r="3" fill="#E2B04A" opacity=".85"/>
+    <circle cx="520" cy="14" r="2" fill="#22D3EE" opacity=".6"/>
+    <circle cx="620" cy="14" r="2" fill="#22D3EE" opacity=".6"/>
+  </svg>
+</div>
 <!-- CONVERSA -->
-<section class="sec close" id="conversa">
+<section class="sec close sec-has-tech" id="conversa">
+  <div class="sec-tech" aria-hidden="true"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" fill="none"><g stroke="#22D3EE" stroke-opacity=".2" stroke-width="1.1"><path d="M0 64 H120 L158 102 H240"/><path d="M1200 340 H1060 L1018 298 H910"/><path d="M1200 95 H1110 L1075 130 H1015"/><circle cx="240" cy="102" r="3" fill="#22D3EE" fill-opacity=".35"/><circle cx="910" cy="298" r="3" fill="#E2B04A" fill-opacity=".4"/><circle cx="1015" cy="130" r="2.5" fill="#34D399" fill-opacity=".35"/></g></svg></div>
   <div class="wrap close-in reveal">
     <h2>Vamos conversar sobre o seu negócio?</h2>
     <p>Conte o que hoje toma seu tempo ou afasta clientes. A conversa começa pelo diagnóstico, sem compromisso de contratação.</p>
@@ -382,6 +600,6 @@
   </div>
 </div>
 
-<script src="assets/main.js" defer></script>
+<script src="assets/main.js?v=20261217c" defer></script>
 </body>
 </html>

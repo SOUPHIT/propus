@@ -438,4 +438,29 @@
     window.addEventListener("scroll", function () { if (!waTick) { waTick = true; requestAnimationFrame(waToggle); } }, { passive: true });
     waToggle();
   }
+
+  /* ---------- 8. Barra de progresso de leitura + brilho sutil nos cards ---------- */
+  var scrollProg = $("#scrollProg");
+  if (scrollProg) {
+    var progTick = false;
+    function updateProg() {
+      var doc = document.documentElement;
+      var max = (doc.scrollHeight || 1) - window.innerHeight;
+      var pct = max > 0 ? Math.min(100, Math.max(0, (window.pageYOffset / max) * 100)) : 0;
+      scrollProg.style.width = pct.toFixed(2) + "%";
+      progTick = false;
+    }
+    window.addEventListener("scroll", function () { if (!progTick) { progTick = true; requestAnimationFrame(updateProg); } }, { passive: true });
+    updateProg();
+  }
+
+  if (!reduceMotion && window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    $$(".glow-card").forEach(function (card) {
+      card.addEventListener("mousemove", function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+        card.style.setProperty("--my", (e.clientY - r.top) + "px");
+      }, { passive: true });
+    });
+  }
 })();

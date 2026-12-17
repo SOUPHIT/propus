@@ -399,3 +399,190 @@ p{margin:0 0 1em}
   .mk-old-nav{display:none}
 }
 .mk-m-cards{display:none}
+
+
+/* ========== ELEVAÇÃO VISUAL TECNOLÓGICA & DESIGN COGNITIVO (v20261217c) ========== */
+body{
+  background-color:#071327;
+  background-image:
+    radial-gradient(1100px 620px at 14% 8%,rgba(37,99,235,.15),transparent 60%),
+    radial-gradient(900px 540px at 88% 28%,rgba(34,211,238,.09),transparent 62%),
+    radial-gradient(800px 500px at 50% 84%,rgba(226,176,74,.06),transparent 65%),
+    linear-gradient(rgba(34,211,238,.032) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(34,211,238,.032) 1px,transparent 1px);
+  background-size:auto,auto,auto,48px 48px,48px 48px;
+  background-position:center,center,center,top center,top center;
+}
+
+/* Scroll progress bar */
+.scroll-prog{
+  position:absolute;top:0;left:0;height:2px;width:0;
+  background:linear-gradient(90deg,var(--cyan),#34D399,var(--gold2));
+  box-shadow:0 0 10px rgba(34,211,238,.6);
+  pointer-events:none;z-index:60;transition:width .08s linear;
+}
+
+/* Enhanced Gold CTA with subtle sheen */
+.btn-gold{
+  position:relative;overflow:hidden;
+  box-shadow:0 10px 28px rgba(226,176,74,.28),inset 0 1px 0 rgba(255,255,255,.45);
+}
+.btn-gold::after{
+  content:"";position:absolute;top:-50%;left:-75%;width:50%;height:200%;
+  background:linear-gradient(115deg,transparent,rgba(255,255,255,.38),transparent);
+  transform:skewX(-18deg);transition:left .65s ease;pointer-events:none;
+}
+.btn-gold:hover::after{left:130%}
+.btn-gold:hover{box-shadow:0 14px 34px rgba(226,176,74,.38),inset 0 1px 0 rgba(255,255,255,.55)}
+
+/* Hero tech backdrop & microchip traces */
+.hero{
+  overflow:hidden;padding:64px 0 72px;
+  background:
+    radial-gradient(950px 540px at 84% 16%,rgba(37,99,235,.26),transparent 62%),
+    radial-gradient(740px 440px at 12% 86%,rgba(34,211,238,.12),transparent 62%),
+    linear-gradient(180deg,rgba(7,19,39,.35),rgba(10,26,51,.72));
+}
+.hero-bg-tech{
+  position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.95) 0%,rgba(0,0,0,.9) 78%,transparent 100%);
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.95) 0%,rgba(0,0,0,.9) 78%,transparent 100%);
+}
+.hero-circuit{width:100%;height:100%;display:block}
+.hero-grid{position:relative;z-index:2}
+
+/* Animated signal pulses along circuit traces */
+.trace-flow{
+  stroke-dasharray:65 560;stroke-dashoffset:625;opacity:.75;
+  animation:traceMove 7.5s linear infinite;
+}
+.trace-flow-2{stroke-dasharray:55 480;stroke-dashoffset:535;animation-duration:9.2s;animation-delay:1.8s}
+.trace-flow-3{stroke-dasharray:70 590;stroke-dashoffset:660;animation-duration:8.4s;animation-delay:3.2s}
+@keyframes traceMove{to{stroke-dashoffset:0}}
+
+.node-pulse{animation:nodeGlow 3.6s ease-in-out infinite;transform-origin:center}
+.node-pulse.n2{animation-delay:1.1s}
+.node-pulse.n3{animation-delay:2.2s}
+@keyframes nodeGlow{0%,100%{opacity:.4;filter:drop-shadow(0 0 2px currentColor)}50%{opacity:.95;filter:drop-shadow(0 0 8px currentColor)}}
+
+/* Trust micro-badges in Hero */
+.trust-bar{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:20px}
+.trust-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
+  background:rgba(15,36,71,.72);border:1px solid rgba(34,211,238,.22);
+  color:#d7e7f9;font-size:.82rem;font-weight:500;backdrop-filter:blur(6px);
+}
+.trust-pill svg{color:var(--cyan);flex-shrink:0}
+
+/* Hero right stage: Microchip core feeding demo card */
+.hero-stage{display:flex;flex-direction:column;align-items:stretch}
+.chip-header{
+  display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:18px;
+  background:linear-gradient(145deg,rgba(19,44,85,.88),rgba(11,28,58,.92));
+  border:1px solid rgba(34,211,238,.26);
+  box-shadow:0 16px 40px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter:blur(10px);
+}
+.chip-core{
+  width:56px;height:56px;border-radius:14px;display:grid;place-items:center;flex-shrink:0;
+  background:radial-gradient(circle,rgba(34,211,238,.18),rgba(10,26,51,.7));
+  border:1px solid rgba(34,211,238,.28);
+}
+.chip-meta{min-width:0}
+.chip-kicker{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.11em;color:var(--cyan);font-weight:600;margin-bottom:2px}
+.chip-meta strong{display:block;font-family:"Space Grotesk",Inter,sans-serif;font-size:.98rem;color:#fff;line-height:1.2}
+.chip-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip-tags span{
+  font-size:.7rem;padding:2px 8px;border-radius:999px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#c5d8ee;
+}
+.chip-link{height:20px;display:flex;justify-content:center;align-items:center}
+.chip-link span{
+  width:2px;height:100%;
+  background:linear-gradient(180deg,rgba(34,211,238,.7),rgba(226,176,74,.65));
+  box-shadow:0 0 8px rgba(34,211,238,.5);
+}
+.hero-card{
+  background:linear-gradient(160deg,rgba(19,44,85,.9),rgba(12,30,61,.92));
+  border:1px solid rgba(34,211,238,.22);
+  backdrop-filter:blur(10px);
+}
+
+/* 3-second Scannability Proof Strip */
+.proof-strip{
+  position:relative;z-index:3;padding:20px 0 36px;
+  background:linear-gradient(180deg,rgba(10,26,51,.72),rgba(7,19,39,.4));
+  border-top:1px solid rgba(34,211,238,.12);
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+.proof-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.proof-card{
+  display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:16px;
+  text-decoration:none;
+  background:linear-gradient(155deg,rgba(15,36,71,.82),rgba(10,25,50,.88));
+  border:1px solid rgba(255,255,255,.1);
+  transition:transform .2s,border-color .22s,box-shadow .22s;
+}
+.proof-card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(34,211,238,.45);
+  box-shadow:0 16px 34px rgba(0,0,0,.28);
+}
+.proof-num{
+  font-family:"Space Grotesk",Inter,sans-serif;font-size:1.35rem;font-weight:700;line-height:1.1;
+  background:linear-gradient(90deg,var(--cyan),var(--gold2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.proof-card strong{font-size:.96rem;color:#fff}
+.proof-card span:last-child{font-size:.82rem;color:var(--muted);line-height:1.4}
+
+/* Circuit-trace luminous dividers */
+.circuit-div{width:min(1140px,92%);margin:0 auto;height:28px;opacity:.9;pointer-events:none}
+.circuit-div svg{width:100%;height:100%;display:block}
+
+/* Subtle section ambient tech background */
+.sec{position:relative}
+.sec-alt{background:linear-gradient(180deg,rgba(12,30,59,.88),rgba(8,21,43,.86))}
+.sec-has-tech{overflow:hidden}
+.sec-has-tech>.wrap{position:relative;z-index:2}
+.sec-tech{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.85}
+.sec-tech svg{width:100%;height:100%;display:block}
+
+/* Pointer-tracked subtle glow on interactive cards */
+.glow-card{position:relative;overflow:hidden}
+.glow-card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(34,211,238,.12),transparent 60%);
+  opacity:0;transition:opacity .25s ease;z-index:0;
+}
+.glow-card:hover::before{opacity:1}
+.glow-card>*{position:relative;z-index:1}
+
+/* Subtle polish on existing interactive cards for consistent glass-tech depth */
+.chat,.case-info,.diag-list,.diag-out,.sim-box,.train,.faq-item,.tl-card{
+  backdrop-filter:blur(8px);
+}
+.case-info,.diag-list,.diag-out,.sim-box,.train{
+  background:linear-gradient(160deg,rgba(15,36,71,.86),rgba(10,25,51,.9));
+}
+
+/* Responsive adjustments */
+@media(max-width:960px){
+  .proof-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:900px){
+  .hero{padding:44px 0 52px}
+  .chip-header{padding:10px 14px}
+}
+@media(max-width:520px){
+  .proof-grid{gap:10px}
+  .proof-card{padding:13px 14px}
+  .proof-num{font-size:1.15rem}
+  .trust-bar{gap:6px}
+  .trust-pill{font-size:.77rem;padding:5px 10px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .trace-flow,.node-pulse{animation:none}
+  .btn-gold::after{display:none}
+}
