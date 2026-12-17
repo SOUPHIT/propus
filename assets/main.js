@@ -498,4 +498,44 @@
     window.addEventListener("resize", onPcbScroll, { passive: true });
     tickPcb();
   }
+
+  /* ---------- 10. Som ambiente 432 Hz (só toca ao clicar) ---------- */
+  var ambBtn = $("#ambBtn"), ambAudio = $("#ambAudio");
+  if (ambBtn && ambAudio) {
+    var AMB_VOL = 0.16, ambOn = false, ambFade = null;
+    var ambState = $(".amb-state", ambBtn);
+    function ambSetUI(on) {
+      ambBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      ambBtn.setAttribute("aria-label", on ? "Desligar som ambiente 432 Hz" : "Ligar som ambiente 432 Hz");
+      if (ambState) ambState.textContent = on ? "ligado" : "desligado";
+    }
+    function ambFadeTo(target, ms, done) {
+      if (ambFade) cancelAnimationFrame(ambFade);
+      if (reduceMotion) ms = Math.min(ms, 200);
+      var from = ambAudio.volume, start = null;
+      function step(ts) {
+        if (start === null) start = ts;
+        var t = Math.min(1, (ts - start) / ms);
+        var e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        ambAudio.volume = Math.max(0, Math.min(1, from + (target - from) * e));
+        if (t < 1) ambFade = requestAnimationFrame(step);
+        else { ambFade = null; if (done) done(); }
+      }
+      ambFade = requestAnimationFrame(step);
+    }
+    ambBtn.addEventListener("click", function () {
+      if (!ambOn) {
+        ambOn = true;
+        ambSetUI(true);
+        ambAudio.volume = 0;
+        var p = ambAudio.play();
+        if (p && p.catch) p.catch(function () { ambOn = false; ambSetUI(false); });
+        ambFadeTo(AMB_VOL, 1200);
+      } else {
+        ambOn = false;
+        ambSetUI(false);
+        ambFadeTo(0, 600, function () { if (!ambOn) ambAudio.pause(); });
+      }
+    });
+  }
 })();
