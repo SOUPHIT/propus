@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1200" width="1440" height="1200" fill="none">
+  <!-- LEFT CONTINUOUS VERTICAL BUS RAILS (seamless y=0..1200) -->
+  <g stroke="#22D3EE" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.92">
+    <path d="M54 0 V140 L34 160 V370 L54 390 V680 L74 700 V880 L54 900 V1200"/>
+    <path d="M96 0 V218 M96 312 V540 L122 566 V760 L96 786 V822 M96 916 V1200"/>
+    <path d="M96 450 H175 L208 483 H268"/>
+    <path d="M96 1020 H188 L224 984 H292"/>
+  </g>
+  <g stroke="#34D399" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.78">
+    <path d="M142 0 V105 L168 131 V280 L142 306 V615 L178 651 V725 L142 761 V1080 L166 1104 V1176 L142 1200"/>
+    <path d="M142 195 H214 L244 165 H302"/>
+    <path d="M142 868 H220 L256 904 H316"/>
+  </g>
+  <g stroke="#F4CE7A" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.78">
+    <path d="M18 0 V260 L34 276 V490 L18 506 V940 L36 958 V1140 L18 1158 V1200"/>
+    <path d="M54 610 H126 L154 582 H234"/>
+    <path d="M142 375 H206 L232 349 H280"/>
+  </g>
+
+  <!-- RIGHT CONTINUOUS VERTICAL BUS RAILS (seamless y=0..1200) -->
+  <g stroke="#22D3EE" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.92">
+    <path d="M1386 0 V180 L1406 200 V430 L1386 450 V750 L1366 770 V940 L1386 960 V1200"/>
+    <path d="M1344 0 V478 M1344 572 V810 L1318 836 V990 L1344 1016 V1032 M1344 1126 V1200"/>
+    <path d="M1344 235 H1258 L1222 271 H1156"/>
+    <path d="M1344 740 H1262 L1228 706 H1164"/>
+  </g>
+  <g stroke="#34D399" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.78">
+    <path d="M1298 0 V140 L1272 166 V360 L1298 386 V640 L1264 674 V790 L1298 824 V1110 L1274 1134 V1176 L1298 1200"/>
+    <path d="M1298 310 H1218 L1188 340 H1138"/>
+    <path d="M1298 920 H1215 L1182 887 H1128"/>
+  </g>
+  <g stroke="#F4CE7A" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.78">
+    <path d="M1422 0 V310 L1406 326 V600 L1422 616 V990 L1404 1008 V1150 L1422 1168 V1200"/>
+    <path d="M1386 128 H1310 L1282 156 H1206"/>
+    <path d="M1298 525 H1228 L1200 553 H1148"/>
+  </g>
+
+  <!-- SUBTLE CENTER-FIELD TRACES & CROSS-LINKS (seamless y=0..1200) -->
+  <g stroke="#22D3EE" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.26">
+    <path d="M560 0 V240 L536 264 V420 L560 444 V566 M560 634 V890 L584 914 V1090 L560 1114 V1200"/>
+    <path d="M880 0 V106 M880 174 V470 L904 494 V690 L880 714 V980 L856 1004 V1130 L880 1154 V1200"/>
+    <path d="M268 483 H480 L516 447 H560"/>
+    <path d="M880 714 H1080 L1116 750 H1164"/>
+    <path d="M560 940 H710 L746 904 H880"/>
+  </g>
+
+  <!-- MICROCHIP PACKAGES (4 outer + 2 subtle inner hubs) -->
+  <!-- Chip L1 at (96, 265) -->
+  <g transform="translate(56,225)" opacity="0.92">
+    <g stroke="#22D3EE" stroke-width="1.4">
+      <path d="M18 -10 V0 M32 -10 V0 M48 -10 V0 M62 -10 V0 M18 80 V90 M32 80 V90 M48 80 V90 M62 80 V90"/>
+      <path d="M-10 18 H0 M-10 32 H0 M-10 48 H0 M-10 62 H0 M80 18 H90 M80 32 H90 M80 48 H90 M80 62 H90"/>
+    </g>
+    <rect x="0" y="0" width="80" height="80" rx="12" fill="rgba(34,211,238,0.12)" stroke="#22D3EE" stroke-width="2.1"/>
+    <rect x="16" y="16" width="48" height="48" rx="7" fill="rgba(244,206,122,0.16)" stroke="#F4CE7A" stroke-width="1.3"/>
+    <path d="M26 40 H34 L38 33 L42 47 L46 40 H54" stroke="#F4CE7A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="26" cy="40" r="2.2" fill="#22D3EE"/>
+    <circle cx="54" cy="40" r="2.2" fill="#34D399"/>
+  </g>
+
+  <!-- Chip L2 at (96, 869) -->
+  <g transform="translate(56,829)" opacity="0.92">
+    <g stroke="#34D399" stroke-width="1.4">
+      <path d="M18 -10 V0 M34 -10 V0 M46 -10 V0 M62 -10 V0 M18 80 V90 M34 80 V90 M46 80 V90 M62 80 V90"/>
+      <path d="M-10 20 H0 M-10 40 H0 M-10 60 H0 M80 20 H90 M80 40 H90 M80 60 H90"/>
+    </g>
+    <rect x="0" y="0" width="80" height="80" rx="12" fill="rgba(34,211,238,0.12)" stroke="#34D399" stroke-width="2.1"/>
+    <rect x="18" y="18" width="44" height="44" rx="6" fill="rgba(244,206,122,0.16)" stroke="#22D3EE" stroke-width="1.2"/>
+    <circle cx="40" cy="40" r="9" stroke="#F4CE7A" stroke-width="1.5"/>
+    <circle cx="40" cy="40" r="3" fill="#F4CE7A"/>
+  </g>
+
+  <!-- Chip R1 at (1344, 525) -->
+  <g transform="translate(1304,485)" opacity="0.92">
+    <g stroke="#22D3EE" stroke-width="1.4">
+      <path d="M18 -10 V0 M32 -10 V0 M48 -10 V0 M62 -10 V0 M18 80 V90 M32 80 V90 M48 80 V90 M62 80 V90"/>
+      <path d="M-10 18 H0 M-10 32 H0 M-10 48 H0 M-10 62 H0 M80 18 H90 M80 32 H90 M80 48 H90 M80 62 H90"/>
+    </g>
+    <rect x="0" y="0" width="80" height="80" rx="12" fill="rgba(34,211,238,0.12)" stroke="#22D3EE" stroke-width="2.1"/>
+    <rect x="16" y="16" width="48" height="48" rx="7" fill="rgba(244,206,122,0.16)" stroke="#F4CE7A" stroke-width="1.3"/>
+    <path d="M26 40 H34 L38 33 L42 47 L46 40 H54" stroke="#F4CE7A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="26" cy="40" r="2.2" fill="#22D3EE"/>
+    <circle cx="54" cy="40" r="2.2" fill="#34D399"/>
+  </g>
+
+  <!-- Chip R2 at (1344, 1079) -->
+  <g transform="translate(1304,1039)" opacity="0.92">
+    <g stroke="#F4CE7A" stroke-width="1.4">
+      <path d="M20 -10 V0 M40 -10 V0 M60 -10 V0 M20 80 V90 M40 80 V90 M60 80 V90"/>
+      <path d="M-10 20 H0 M-10 40 H0 M-10 60 H0 M80 20 H90 M80 40 H90 M80 60 H90"/>
+    </g>
+    <rect x="0" y="0" width="80" height="80" rx="12" fill="rgba(34,211,238,0.12)" stroke="#F4CE7A" stroke-width="2.1"/>
+    <rect x="18" y="18" width="44" height="44" rx="6" fill="rgba(244,206,122,0.16)" stroke="#22D3EE" stroke-width="1.2"/>
+    <circle cx="40" cy="40" r="9" stroke="#22D3EE" stroke-width="1.5"/>
+    <circle cx="40" cy="40" r="3" fill="#22D3EE"/>
+  </g>
+
+  <!-- Subtle inner hub nodes -->
+  <g transform="translate(532,572)" opacity="0.26">
+    <rect x="0" y="0" width="56" height="56" rx="10" fill="rgba(34,211,238,0.12)" stroke="#22D3EE" stroke-width="1.3"/>
+    <rect x="14" y="14" width="28" height="28" rx="5" stroke="#F4CE7A" stroke-width="1.1"/>
+    <circle cx="28" cy="28" r="3" fill="#22D3EE"/>
+  </g>
+  <g transform="translate(852,112)" opacity="0.26">
+    <rect x="0" y="0" width="56" height="56" rx="10" fill="rgba(34,211,238,0.12)" stroke="#34D399" stroke-width="1.3"/>
+    <rect x="14" y="14" width="28" height="28" rx="5" stroke="#22D3EE" stroke-width="1.1"/>
+    <circle cx="28" cy="28" r="3" fill="#34D399"/>
+  </g>
+
+  <!-- CIRCUIT NODES / SOLDER PADS -->
+  <g opacity="0.92">
+    <circle cx="268" cy="483" r="4.5" fill="#22D3EE"/>
+    <circle cx="292" cy="984" r="4.5" fill="#22D3EE"/>
+    <circle cx="302" cy="165" r="4" fill="#34D399"/>
+    <circle cx="316" cy="904" r="4" fill="#34D399"/>
+    <circle cx="234" cy="582" r="4" fill="#F4CE7A"/>
+    <circle cx="280" cy="349" r="3.8" fill="#F4CE7A"/>
+    <circle cx="1156" cy="271" r="4.5" fill="#22D3EE"/>
+    <circle cx="1164" cy="706" r="4.5" fill="#22D3EE"/>
+    <circle cx="1138" cy="340" r="4" fill="#34D399"/>
+    <circle cx="1128" cy="887" r="4" fill="#34D399"/>
+    <circle cx="1206" cy="156" r="4" fill="#F4CE7A"/>
+    <circle cx="1148" cy="553" r="3.8" fill="#F4CE7A"/>
+    <circle cx="54" cy="390" r="3.5" fill="#22D3EE"/>
+    <circle cx="54" cy="900" r="3.5" fill="#22D3EE"/>
+    <circle cx="1386" cy="450" r="3.5" fill="#22D3EE"/>
+    <circle cx="1386" cy="960" r="3.5" fill="#22D3EE"/>
+    <circle cx="560" cy="940" r="3.5" fill="#F4CE7A" opacity=".75"/>
+    <circle cx="880" cy="714" r="3.5" fill="#22D3EE" opacity=".75"/>
+  </g>
+</svg>

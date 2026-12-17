@@ -463,4 +463,39 @@
       }, { passive: true });
     });
   }
+
+  /* ---------- 9. Circuito contínuo energizado acompanhando a rolagem ---------- */
+  var pcbStage = $("#pcbStage");
+  var circuitDivs = $$(".circuit-div");
+  if (pcbStage && !reduceMotion) {
+    var rootEl = document.documentElement;
+    var lastScrollY = window.pageYOffset || 0;
+    var boost = 0;
+    var pcbRaf = null;
+    function tickPcb() {
+      var y = window.pageYOffset || 0;
+      var dy = Math.abs(y - lastScrollY);
+      lastScrollY = y;
+      if (dy > 0.5) boost = Math.min(1, boost + Math.min(0.45, dy / 90));
+      else boost *= 0.9;
+      if (boost < 0.01) boost = 0;
+      rootEl.style.setProperty("--pcb-y", (y * 0.92).toFixed(1) + "px");
+      rootEl.style.setProperty("--pcb-boost", boost.toFixed(3));
+      var vh = window.innerHeight || 800;
+      var midTop = vh * 0.22, midBot = vh * 0.78;
+      for (var k = 0; k < circuitDivs.length; k++) {
+        var rect = circuitDivs[k].getBoundingClientRect();
+        var cy = rect.top + rect.height * 0.5;
+        circuitDivs[k].classList.toggle("is-lit", cy >= midTop && cy <= midBot);
+      }
+      if (boost > 0.01) pcbRaf = requestAnimationFrame(tickPcb);
+      else pcbRaf = null;
+    }
+    function onPcbScroll() {
+      if (!pcbRaf) pcbRaf = requestAnimationFrame(tickPcb);
+    }
+    window.addEventListener("scroll", onPcbScroll, { passive: true });
+    window.addEventListener("resize", onPcbScroll, { passive: true });
+    tickPcb();
+  }
 })();

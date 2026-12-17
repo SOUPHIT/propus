@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 900" width="420" height="900" fill="none">
+  <g stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.4">
+    <path d="M16 0 V180 L28 192 V320 L16 332 V580 L30 594 V740 L16 754 V900"/>
+    <path d="M404 0 V140 L392 152 V380 L404 392 V640 L390 654 V790 L404 804 V900"/>
+    <path d="M16 250 H56 L72 266 H92"/>
+    <path d="M404 490 H364 L348 506 H328"/>
+  </g>
+  <g stroke="#2DD4BF" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.4">
+    <path d="M34 0 V90 L46 102 V160 L34 172 V440 L48 454 V540 L34 554 V820 L46 832 V888 L34 900"/>
+    <path d="M386 0 V210 L374 222 V310 L386 322 V590 L372 604 V700 L386 714 V850 L374 862 V888 L386 900"/>
+  </g>
+  <g stroke="#E2B04A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.4">
+    <path d="M34 660 H68 L84 644"/>
+    <path d="M386 190 H352 L336 206"/>
+  </g>
+  <!-- Edge microchips -->
+  <g transform="translate(8,386)" opacity="0.4">
+    <rect x="0" y="0" width="38" height="38" rx="7" fill="rgba(15,36,71,0.5)" stroke="#38BDF8" stroke-width="1.4"/>
+    <rect x="9" y="9" width="20" height="20" rx="4" stroke="#E2B04A" stroke-width="1.1"/>
+    <circle cx="19" cy="19" r="2.5" fill="#38BDF8"/>
+  </g>
+  <g transform="translate(374,736)" opacity="0.4">
+    <rect x="0" y="0" width="38" height="38" rx="7" fill="rgba(15,36,71,0.5)" stroke="#E2B04A" stroke-width="1.4"/>
+    <rect x="9" y="9" width="20" height="20" rx="4" stroke="#38BDF8" stroke-width="1.1"/>
+    <circle cx="19" cy="19" r="2.5" fill="#2DD4BF"/>
+  </g>
+  <g opacity="0.4">
+    <circle cx="92" cy="266" r="3.5" fill="#38BDF8"/>
+    <circle cx="328" cy="506" r="3.5" fill="#38BDF8"/>
+    <circle cx="84" cy="644" r="3.5" fill="#E2B04A"/>
+    <circle cx="336" cy="206" r="3.5" fill="#E2B04A"/>
+  </g>
+</svg>

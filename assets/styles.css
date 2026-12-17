@@ -586,3 +586,83 @@ body{
   .trace-flow,.node-pulse{animation:none}
   .btn-gold::after{display:none}
 }
+
+
+/* ========== CIRCUITO CONTÍNUO ENERGIZADO NA ROLAGEM (v20261217d) ========== */
+.pcb-stage{
+  position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+}
+.pcb-layer{
+  position:absolute;inset:0;
+  background-repeat:repeat-y;
+  background-position-x:center;
+  background-position-y:calc(-1 * var(--pcb-y,0px));
+  background-size:1440px 1200px;
+  will-change:background-position;
+}
+.pcb-base{
+  background-image:url("pcb-base.svg?v=20261217d");
+  opacity:.52;
+}
+.pcb-band{
+  position:absolute;left:0;right:0;top:50%;height:56vh;transform:translateY(-50%);
+  background:radial-gradient(ellipse 75% 55% at 50% 50%,rgba(34,211,238,calc(.10 + var(--pcb-boost,0) * .08)),rgba(52,211,153,calc(.04 + var(--pcb-boost,0) * .04)) 45%,transparent 75%);
+  transition:opacity .25s ease;
+}
+.pcb-glow{
+  background-image:url("pcb-glow.svg?v=20261217d");
+  opacity:calc(.84 + var(--pcb-boost,0) * .16);
+  filter:drop-shadow(0 0 8px rgba(34,211,238,.55)) drop-shadow(0 0 18px rgba(52,211,153,.24));
+  mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.18) 18%,rgba(0,0,0,.95) 42%,rgba(0,0,0,1) 50%,rgba(0,0,0,.95) 58%,rgba(0,0,0,.18) 82%,transparent 100%);
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.18) 18%,rgba(0,0,0,.95) 42%,rgba(0,0,0,1) 50%,rgba(0,0,0,.95) 58%,rgba(0,0,0,.18) 82%,transparent 100%);
+}
+
+/* Keep all page content cleanly above the continuous circuit stage while letting it shine between cards & margins */
+header.top{z-index:50}
+main,#conteudo,footer.foot{position:relative;z-index:1}
+.hero{
+  background:
+    radial-gradient(950px 540px at 84% 16%,rgba(37,99,235,.22),transparent 62%),
+    radial-gradient(740px 440px at 12% 86%,rgba(34,211,238,.10),transparent 62%),
+    linear-gradient(180deg,rgba(7,19,39,.18),rgba(10,26,51,.36));
+}
+.proof-strip{
+  background:linear-gradient(180deg,rgba(10,26,51,.42),rgba(7,19,39,.28));
+}
+.sec-alt{
+  background:linear-gradient(180deg,rgba(12,30,59,.42),rgba(8,21,43,.36));
+}
+.close{
+  background:radial-gradient(640px 340px at 50% 60%,rgba(226,176,74,.14),transparent 65%),linear-gradient(180deg,rgba(7,19,39,.2),rgba(10,26,51,.45));
+}
+.foot{
+  background:rgba(7,19,39,.68);backdrop-filter:blur(6px);
+}
+
+/* Ensure cards & text containers stay high-contrast and effortless to read over energized circuits */
+.hero-card,.chip-header,.proof-card,.chat,.tl-card,.case-info,.diag-list,.diag-out,.sim-box,.train,.faq-item,.modal-box{
+  background-color:rgba(12,28,56,.90);
+}
+.hero-copy,.sec-head,.close-in,.about{
+  text-shadow:0 2px 18px rgba(7,19,39,.85);
+}
+
+/* Section circuit dividers light up smoothly when crossing center band */
+.circuit-div{
+  transition:opacity .45s ease,filter .45s ease,transform .45s ease;
+  opacity:.58;
+}
+.circuit-div.is-lit{
+  opacity:1;
+  filter:drop-shadow(0 0 8px rgba(34,211,238,.7)) drop-shadow(0 0 14px rgba(226,176,74,.35));
+}
+
+@media(max-width:900px){
+  .pcb-layer{background-size:420px 900px}
+  .pcb-base{background-image:url("pcb-mobile-base.svg?v=20261217d");opacity:.48}
+  .pcb-glow{background-image:url("pcb-mobile-glow.svg?v=20261217d");opacity:calc(.82 + var(--pcb-boost,0) * .18)}
+}
+@media(prefers-reduced-motion:reduce){
+  .pcb-glow{opacity:.65}
+  .pcb-band{opacity:.5}
+}
