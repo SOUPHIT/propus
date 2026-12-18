@@ -862,3 +862,10 @@ input[type=range]:focus-visible{outline:3px solid #7DE7F7;outline-offset:4px}
   .reveal{opacity:1!important;transform:none!important}
   html{scroll-behavior:auto!important}
 }
+
+/* v20261217h · texto auxiliar no celular com no mínimo 15px */
+@media (max-width:640px){
+  .trust-pill,.kicker,.status,.ba-label,.case-kind,.case-info .loc,.sim-note,.sim-field small,
+  .sim-card span,.foot-audio,.foot-audio a,.train-weeks li span,.gauge-num span,.diag-picked li,
+  .chip,.case-tab,.case-note,.proof-card span:last-child,.train-weeks li p{font-size:.9375rem}
+}
