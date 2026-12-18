@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cockpit Operacional · Terminal Graneleiro SFS · Protótipo conceitual</title>
+<meta name="description" content="Protótipo conceitual de cockpit operacional para terminal graneleiro em São Francisco do Sul (SC): recebimento, silos, esteiras e embarque. Simulação com dados ilustrativos.">
+<meta name="theme-color" content="#080D16">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://propus.ia.br/previas/cockpit-graneleiro-sfs/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=20261218a">
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+<div class="simbar" role="note">
+  <span class="simbar-badge"><i aria-hidden="true"></i>SIMULAÇÃO INTERATIVA · DADOS ILUSTRATIVOS</span>
+  <span class="simbar-txt">Nenhum número desta tela vem de sistemas da Bunge. Protótipo independente, sem vínculo oficial.</span>
+</div>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="10" fill="#0F172A" stroke="#D4A847" stroke-opacity=".55"/><path d="M10 32c4-9 8-9 12 0s8 9 12 0" fill="none" stroke="#D4A847" stroke-width="2.2" stroke-linecap="round"/><path d="M10 24c4-9 8-9 12 0s8 9 12 0" fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" stroke-opacity=".8"/><circle cx="36" cy="13" r="3" fill="#10B981"/></svg>
+      <div>
+        <p class="kicker">Apresentação conceitual · <strong>Luciano Bona</strong> — Gerência · Bunge Alimentos · São Francisco do Sul/SC</p>
+        <h1>Cockpit Operacional · Terminal Graneleiro SFS</h1>
+        <p class="sub">Protótipo conceitual de automação para a operação da Bunge Alimentos em São Francisco do Sul (SC)</p>
+      </div>
+    </div>
+    <div class="top-status">
+      <div class="stat-pill" id="statusPill" data-level="ok"><span class="dot" aria-hidden="true"></span><span id="statusTxt">Operação estável</span></div>
+      <div class="clock"><span class="lbl">Turno ilustrativo</span><strong id="clock">14:32:08</strong><span id="turno">Turno B · 14h–22h</span></div>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo" class="wrap">
+  <section class="cmd" aria-labelledby="cmd-t">
+    <div class="cmd-head">
+      <h2 id="cmd-t" class="sr">Cenários de simulação</h2>
+      <p class="cmd-lbl">Cenário simulado</p>
+      <button class="btn-pause" id="pauseBtn" type="button" aria-pressed="false"><span class="ico" aria-hidden="true">❚❚</span><span id="pauseTxt">Pausar telemetria simulada</span></button>
+    </div>
+    <div class="scenarios" role="group" aria-label="Selecionar cenário simulado">
+      <button type="button" class="scn" data-scn="normal" aria-pressed="true"><span class="n">01</span>Operação Normal</button>
+      <button type="button" class="scn" data-scn="pico" aria-pressed="false"><span class="n">02</span>Pico de Safra</button>
+      <button type="button" class="scn" data-scn="umidade" aria-pressed="false"><span class="n">03</span>Alerta de Umidade · Silo 04</button>
+      <button type="button" class="scn" data-scn="embarque" aria-pressed="false"><span class="n">04</span>Embarque Máximo</button>
+    </div>
+    <p class="scn-desc" id="scnDesc" aria-live="polite"></p>
+  </section>
+
+  <section class="kpis" aria-label="Indicadores gerais da simulação">
+    <article class="kpi"><p class="kpi-l">Recebimento total</p><p class="kpi-v"><span id="kReceb">—</span><small>t/h</small></p><p class="kpi-s" id="kRecebS">Rodoviário + ferroviário</p></article>
+    <article class="kpi"><p class="kpi-l">Ocupação da armazenagem</p><p class="kpi-v"><span id="kOcup">—</span><small>%</small></p><p class="kpi-s">6 silos + armazém horizontal · 135 mil t</p></article>
+    <article class="kpi"><p class="kpi-l">Fluxo das esteiras</p><p class="kpi-v"><span id="kFluxo">—</span><small>t/h</small></p><p class="kpi-s" id="kFluxoS">Esteiras 01 + 02 · nominal de projeto 2.000 t/h</p></article>
+    <article class="kpi" id="kpiClima"><p class="kpi-l">Clima no berço</p><p class="kpi-v kpi-txt" id="kClima">—</p><p class="kpi-s" id="kClimaS">Risco de parada por chuva</p></article>
+  </section>
+
+  <div class="grid-2">
+    <section class="card" aria-labelledby="f1">
+      <header class="card-h"><span class="tag">Frente 01</span><h2 id="f1">Recebimento · Caminhões e Trem</h2></header>
+      <div class="recv">
+        <div class="recv-block">
+          <h3><span class="sw sw-truck" aria-hidden="true"></span>Balança rodoviária · BR-280 / triagem</h3>
+          <div class="ocr" aria-label="Leitura automática de placa ilustrativa">
+            <div class="plate"><span class="plate-top">BRASIL</span><span id="placa">RXK-4B21</span></div>
+            <div class="ocr-info"><span class="ocr-ok">OCR · placa lida</span><span id="ticket">Ticket digital nº 000000</span><span id="pesoTk">Peso líquido — t</span></div>
+          </div>
+          <dl class="metrics">
+            <div><dt>Na fila (triagem)</dt><dd id="fila">—</dd></div>
+            <div><dt>Em pesagem / descarga</dt><dd id="descarga">—</dd></div>
+            <div><dt>Ciclo médio</dt><dd><span id="ciclo">—</span><small> min</small></dd></div>
+          </dl>
+          <table class="entries">
+            <caption>Últimas entradas ilustrativas</caption>
+            <thead><tr><th scope="col">Hora</th><th scope="col">Placa</th><th scope="col">Produto</th><th scope="col">Líq. (t)</th><th scope="col">Status</th></tr></thead>
+            <tbody id="entradas"></tbody>
+          </table>
+        </div>
+        <div class="recv-block rail">
+          <h3><span class="sw sw-rail" aria-hidden="true"></span>Ramal ferroviário</h3>
+          <p class="rail-comp" id="tremComp">—</p>
+          <div class="wagons" id="vagoes" aria-hidden="true"></div>
+          <dl class="metrics">
+            <div><dt>Vagões descarregados</dt><dd id="vagDesc">—</dd></div>
+            <div><dt>Restantes</dt><dd id="vagRest">—</dd></div>
+            <div><dt>Ritmo</dt><dd><span id="tremRitmo">—</span><small> t/h</small></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="f2">
+      <header class="card-h"><span class="tag">Frente 02</span><h2 id="f2">Mapa dos Silos · Armazenagem</h2>
+        <ul class="legend" aria-label="Legenda de grãos"><li><i class="g-soja"></i>Soja</li><li><i class="g-milho"></i>Milho</li><li><i class="g-farelo"></i>Farelo de soja</li></ul>
+      </header>
+      <div class="silos" id="silos" role="group" aria-label="Silos: selecione um para ver o detalhe"></div>
+      <div class="armazem" id="armazemBox">
+        <div class="arm-h"><span>Armazém horizontal</span><strong><span id="armPct">—</span>%</strong></div>
+        <div class="arm-bar"><i id="armFill"></i></div>
+      </div>
+      <article class="silo-detail" id="siloDetail" aria-live="polite"></article>
+    </section>
+  </div>
+
+  <div class="grid-3">
+    <section class="card" aria-labelledby="f3">
+      <header class="card-h"><span class="tag">Frente 03</span><h2 id="f3">Fluxo das Esteiras em Tempo Real (t/h)</h2>
+        <ul class="legend"><li><i class="l-e1"></i>Esteira 01</li><li><i class="l-e2"></i>Esteira 02</li><li><i class="l-meta"></i>Meta</li></ul>
+      </header>
+      <div class="chart-wrap"><svg id="chart" viewBox="0 0 720 260" role="img" aria-labelledby="chartTitle"><title id="chartTitle">Gráfico ilustrativo de toneladas por hora das esteiras</title></svg></div>
+      <dl class="metrics belt-m">
+        <div><dt>Esteira 01</dt><dd><span id="e1">—</span><small> t/h</small></dd></div>
+        <div><dt>Esteira 02</dt><dd><span id="e2">—</span><small> t/h</small></dd></div>
+        <div><dt>Mistura (blending)</dt><dd id="blend" class="dd-txt">—</dd></div>
+        <div><dt>Sobrecarga</dt><dd id="over" class="dd-txt">—</dd></div>
+      </dl>
+    </section>
+
+    <section class="card alerts" aria-labelledby="al-t">
+      <header class="card-h"><span class="tag">Central</span><h2 id="al-t">Alertas Automáticos</h2><span class="al-count" id="alCount"></span></header>
+      <ul class="al-list" id="alertas" aria-live="polite"></ul>
+    </section>
+  </div>
+
+  <section class="card ship" aria-labelledby="f4">
+    <header class="card-h"><span class="tag">Frente 04</span><h2 id="f4">Embarque no Navio · Berço Portuário</h2><span class="ship-status" id="navioStatus">—</span></header>
+    <div class="ship-grid">
+      <div class="ship-art" aria-hidden="true">
+        <svg viewBox="0 0 520 190">
+          <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E2A3D"/><stop offset="1" stop-color="#071521"/></linearGradient><linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#334155"/><stop offset="1" stop-color="#1E293B"/></linearGradient></defs>
+          <rect x="0" y="140" width="520" height="50" fill="url(#sea)"/>
+          <path d="M0 146c30-4 50 4 80 0s50-4 80 0 50 4 80 0 50-4 80 0 50 4 80 0 50-4 80 0 30 2 40 0" fill="none" stroke="#22D3EE" stroke-opacity=".25"/>
+          <rect x="0" y="118" width="520" height="24" fill="#111827"/>
+          <rect x="0" y="118" width="520" height="3" fill="#D4A847" fill-opacity=".5"/>
+          <path d="M70 96h360l-22 46H92z" fill="url(#hull)" stroke="#475569"/>
+          <path d="M70 96h360" stroke="#D4A847" stroke-width="2" stroke-opacity=".7"/>
+          <rect x="372" y="62" width="44" height="34" rx="3" fill="#CBD5E1"/>
+          <rect x="380" y="68" width="28" height="8" fill="#0F172A"/>
+          <g id="hatches"></g>
+          <path d="M150 20v58M150 30l70 36" stroke="#94A3B8" stroke-width="5" stroke-linecap="round"/>
+          <path d="M150 30l70 36" stroke="#D4A847" stroke-width="1.5" stroke-dasharray="4 5" class="belt-dash"/>
+          <path d="M300 20v46M300 30l-60 40" stroke="#94A3B8" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="150" cy="20" r="5" fill="#D4A847"/><circle cx="300" cy="20" r="5" fill="#D4A847"/>
+          <text x="96" y="128" fill="#E2E8F0" font-size="11" font-family="system-ui" letter-spacing="1.5">NAVIO ILUSTRATIVO · BERÇO 174 m</text>
+        </svg>
+      </div>
+      <div class="ship-data">
+        <div class="prog-h"><span id="navioNome">—</span><strong><span id="navioPct">—</span>%</strong></div>
+        <div class="prog" role="progressbar" id="navioBar" aria-label="Progresso de carregamento ilustrativo" aria-valuemin="0" aria-valuemax="100"><i id="navioFill"></i></div>
+        <p class="prog-s"><span id="navioEmb">—</span> t embarcadas de <span id="navioMeta">—</span> t (meta ilustrativa)</p>
+        <dl class="metrics ship-m">
+          <div><dt>Ritmo atual</dt><dd><span id="navioRitmo">—</span><small> t/h</small></dd></div>
+          <div><dt>Previsão de término</dt><dd id="navioFim">—</dd></div>
+          <div><dt>Risco de demurrage</dt><dd id="navioDem" class="dd-txt">—</dd></div>
+          <div><dt>Linhas ao shiploader</dt><dd id="navioLinhas" class="dd-txt">—</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="card gestao" aria-labelledby="g-t">
+    <header class="card-h"><span class="tag">Gerência</span><h2 id="g-t">Rotina da Gerência · Visão por Exceção</h2></header>
+    <div class="g-grid">
+      <article><h3>Passagem de turno</h3><p id="gTurno">—</p></article>
+      <article><h3>Segurança e qualidade</h3><p>Checklists de espaço confinado, trabalho em altura e energias perigosas com registro digital; umidade e temperatura por lote.</p></article>
+      <article><h3>KPIs sem planilha manual</h3><p>Recebimento, ocupação, ritmo de embarque e ciclo de caminhões consolidados automaticamente para o reporte à diretoria.</p></article>
+      <article><h3>Reunião de operações</h3><p id="gReuniao">—</p></article>
+    </div>
+    <p class="note">Referências públicas usadas no conceito: terminal com 6 silos verticais + armazém horizontal (135 mil t), correias de ~980 m (até 2.000 t/h) e berço de 174 m. Toda a telemetria exibida é <strong>dado ilustrativo de simulação</strong>.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>Protótipo conceitual desenvolvido por <strong>Propus · Ricardo Rückert</strong> — Engenharia de Prompt e Inteligência Artificial Especializada · WhatsApp (47) 99172-2080 · <a href="https://propus.ia.br">propus.ia.br</a></p>
+    <a class="wa" href="https://wa.me/5547991722080" rel="noopener">WhatsApp</a>
+  </div>
+</footer>
+<script src="app.js?v=20261218a" defer></script>
+</body>
+</html>
