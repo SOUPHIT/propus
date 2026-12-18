@@ -1,9 +1,7 @@
-/* Eleanor — prévia · interações leves · v=20261217a */
+
 (function () {
   'use strict';
   var WA = '5547988277813';
-
-  /* Menu mobile */
   var menuBtn = document.querySelector('.menu-btn');
   var menu = document.getElementById('menu-mobile');
   function closeMenu() {
@@ -22,8 +20,6 @@
     menu.addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
   }
-
-  /* Abas do EPK */
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
   function selectTab(tab) {
     tabs.forEach(function (t) {
@@ -45,8 +41,6 @@
       if (n !== null) { e.preventDefault(); selectTab(tabs[n]); tabs[n].focus(); }
     });
   });
-
-  /* Montador de proposta */
   var form = document.getElementById('builder');
   var msgEl = document.getElementById('msg');
   var waLink = document.getElementById('wa-link');
@@ -106,9 +100,6 @@
       }
     });
   }
-
-
-  /* Player da autoral: YouTube só carrega ao clicar em Play */
   var player = document.getElementById('player');
   var playBtn = document.getElementById('play-btn');
   var slot = document.getElementById('player-video');
@@ -157,10 +148,57 @@
       else { cmd('playVideo'); setState(true); }
     });
   }
-
-  /* Reveal suave (só transform/opacity) */
+  var readBar = document.getElementById('read-bar');
+  if (readBar) {
+    var ticking = false;
+    var updateBar = function () {
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - window.innerHeight;
+      var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      readBar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      ticking = false;
+    };
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(updateBar); }
+    }, { passive: true });
+    window.addEventListener('resize', updateBar);
+    updateBar();
+  }
+  var stage = document.getElementById('clip-stage');
+  var stageVideo = document.getElementById('clip-stage-video');
+  var stageTitle = document.getElementById('clip-stage-title');
+  var stageClose = document.getElementById('clip-close');
+  var lastClip = null;
+  document.querySelectorAll('.clip-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (!stage || !stageVideo) return;
+      var id = btn.getAttribute('data-video');
+      var title = btn.getAttribute('data-title') || '';
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
+      f.title = title + ' — vídeo oficial da Banda Eleanor no YouTube';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.allowFullscreen = true;
+      stageVideo.innerHTML = '';
+      stageVideo.appendChild(f);
+      stageTitle.textContent = title;
+      stage.hidden = false;
+      lastClip = btn;
+      stage.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center' });
+      if (stageClose) stageClose.focus({ preventScroll: true });
+    });
+  });
+  function reduceMotion() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  if (stageClose) {
+    stageClose.addEventListener('click', function () {
+      stageVideo.innerHTML = '';
+      stage.hidden = true;
+      if (lastClip) lastClip.focus({ preventScroll: true });
+    });
+  }
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var targets = document.querySelectorAll('.section-head, .split, .epk, .bento, .proposta-grid, .agenda-grid, .faq-grid, .closing-inner');
+  var targets = document.querySelectorAll('.section-head, .split, .epk, .bento, .proposta-grid, .agenda-grid, .faq-grid, .closing-inner, .gallery, .social-grid');
   if (!reduce && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
