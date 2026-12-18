@@ -41,9 +41,9 @@
     if (has("preco", "valor", "quanto custa", "orcamento"))
       return { text: "Cada projeto é diferente, então o valor depende do que precisa ser feito. A proposta é transparente: você sabe o que será feito antes de cada etapa.", next: "Próximo passo: conversar sobre o seu caso para montar uma proposta sob medida." };
     if (has("trein", "aprend", "curso", "aula", "ensinar"))
-      return { text: "Boa escolha. O treinamento Propus é prático: 1 hora por semana, durante 1 mês (4 encontros), pelo WhatsApp. Você aprende a usar bots e automações com IA no dia a dia e no negócio. O investimento é sob consulta.", next: "Próximo passo: me diga o que você mais quer aprender e vamos conversar sobre o treinamento." , link: "#treinamento" };
+      return { text: "Boa escolha. O treinamento Propus é prático: 1 hora por semana, durante 1 mês (4 encontros), pelo WhatsApp. Você aprende a usar IA e automações no dia a dia e no negócio. O investimento é sob consulta.", next: "Próximo passo: me diga o que você mais quer aprender e vamos conversar sobre o treinamento." , link: "#treinamento" };
     if (has("automat", "atend", "responder", "demora", "whatsapp", "bot", "chatbot", "agenda"))
-      return { text: "Atendimento repetitivo costuma ser o primeiro ponto a automatizar. A ideia é mapear as perguntas que mais se repetem, montar respostas e um bot que atende, organiza e encaminha para você quando precisa de uma pessoa.", next: "Próximo passo: liste as 5 perguntas que seus clientes mais fazem. Isso já mostra onde o bot economiza tempo." };
+      return { text: "Atendimento repetitivo costuma ser o primeiro ponto a automatizar. A ideia é mapear as perguntas que mais se repetem, montar respostas e um atendimento automático que responde, organiza e encaminha para você quando precisa de uma pessoa.", next: "Próximo passo: liste as 5 perguntas que seus clientes mais fazem. Isso já mostra onde o bot economiza tempo." };
     if (has("site", "pagina", "google", "cliente", "venda", "aparecer", "instagram", "loja"))
       return { text: "Quando o site não gera clientes, quase sempre falta clareza: o visitante não entende rápido o que você oferece, não acha o contato ou não encontra você no Google. Dá para corrigir estrutura, textos, botão de contato e presença local.", next: "Próximo passo: um diagnóstico do seu site e do seu perfil no Google, separando o que é fato do que é hipótese." };
     if (has("diagn", "analise", "analisar", "avaliar", "negocio", "melhorar"))
@@ -300,7 +300,7 @@
     $("#rAno").textContent = fmt(year);
     $("#rBar").style.width = v[4] + "%";
     var parts = [
-      { v: v[0], r: "um bot de atendimento que responde as perguntas repetidas e encaminha para você só o que precisa de atenção humana." },
+      { v: v[0], r: "um atendimento automático que responde as perguntas repetidas e encaminha para você só o que precisa de atenção humana." },
       { v: v[1], r: "automação de planilhas e relatórios, com os dados organizados e resumidos automaticamente." },
       { v: v[2], r: "um fluxo de orçamentos com modelo pronto e respostas padronizadas, para montar propostas em menos passos." },
       { v: v[3], r: "automação das tarefas manuais que se repetem, com um agente que executa a rotina e te avisa do resultado." }
@@ -355,7 +355,7 @@
   $$("[data-msg]").forEach(function (el) {
     el.addEventListener("click", function (e) {
       e.preventDefault();
-      openModal("Treinamento de bots e automações com IA");
+      openModal("Treinamento de IA e automações");
     });
   });
   /* ---------- 5. Diagnóstico rápido com medidor ---------- */
