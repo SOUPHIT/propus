@@ -364,7 +364,7 @@ h3 {
 }
 .strip__item p { margin: 0; font-size: 0.88rem; color: var(--ink-muted); line-height: 1.5; }
 
-.section { padding: var(--section-py) 0; }
+.section { padding: var(--section-py) 0; scroll-margin-top: 84px; }
 .section--tinted { background: var(--surface-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .section--ink {
   background: var(--navy);
