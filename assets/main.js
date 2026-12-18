@@ -49,7 +49,7 @@
     if (has("diagn", "analise", "analisar", "avaliar", "negocio", "melhorar"))
       return { text: "O diagnóstico vem antes de qualquer construção. Olhamos site, Google, redes, atendimento e rotina, e priorizamos o que dá mais resultado primeiro.", next: "Próximo passo: conversar e contar qual é o seu negócio e o que mais te incomoda hoje." };
     if (has("ola", "oi", "bom dia", "boa tarde", "boa noite"))
-      return { text: "Olá! Sou a demo da Propus. Posso falar sobre automação de atendimento, sites, diagnóstico do negócio ou treinamento.", next: "Próximo passo: escolha um dos cenários acima ou escreva o que você precisa." };
+      return { text: "Olá! Sou o Propus. Posso falar sobre automação de atendimento, sites, diagnóstico do negócio ou treinamento.", next: "Próximo passo: escolha um dos cenários acima ou escreva o que você precisa." };
     return { text: "Entendi: \u201c" + text.trim() + "\u201d. Antes de propor qualquer solução, a Propus começa entendendo o contexto: o que acontece hoje, onde se perde tempo e o que o cliente espera.", next: "Próximo passo: me conte se isso envolve atendimento, site, rotina ou aprendizado — ou fale direto com o Ricardo Rückert na conversa abaixo." };
   }
 
@@ -111,7 +111,7 @@
   }
 
   if (body && form) {
-    addMsg("bot", "Olá! Sou a demo da Propus. Escolha um cenário ou escreva seu pedido.");
+    addMsg("bot", "Olá! Sou o Propus. Escolha um cenário ou escreva seu pedido.");
     form.addEventListener("submit", function (e) { e.preventDefault(); ask(input.value); input.value = ""; input.focus(); });
     $$("#chips .chip").forEach(function (c) { c.addEventListener("click", function () { ask(c.getAttribute("data-q")); }); });
   }
