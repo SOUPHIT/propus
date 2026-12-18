@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cockpit Operacional · Armazém de Fertilizantes (Granel &amp; Big Bag) · Protótipo conceitual</title>
+<meta name="description" content="Protótipo conceitual de cockpit operacional para armazém de fertilizantes a granel e big bag em São Francisco do Sul (SC): recebimento porto–armazém, boxes, mistura NPK, ensaque e expedição. Simulação com dados ilustrativos.">
+<meta name="theme-color" content="#070D14">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://propus.ia.br/previas/cockpit-fertilizantes-sfs/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=20261218b">
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+<div class="simbar" role="note">
+  <span class="simbar-badge"><i aria-hidden="true"></i>SIMULAÇÃO INTERATIVA · DADOS ILUSTRATIVOS</span>
+  <span class="simbar-txt">Nenhum número desta tela vem de sistemas da Extra Cargo. Protótipo independente, sem vínculo oficial.</span>
+</div>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="10" fill="#0F1926" stroke="#D4A847" stroke-opacity=".55"/><path d="M17 12h14M19 12v5l-7 15a3 3 0 0 0 3 4h18a3 3 0 0 0 3-4l-7-15v-5" fill="rgba(56,189,248,.14)" stroke="#38BDF8" stroke-width="2.2" stroke-linejoin="round"/><path d="M15 29h18" stroke="#D4A847" stroke-width="2.2" stroke-linecap="round"/><circle cx="21" cy="25" r="1.6" fill="#10B981"/><circle cx="27" cy="23" r="1.6" fill="#E8C878"/><circle cx="24" cy="33" r="1.6" fill="#10B981"/></svg>
+      <div>
+        <p class="kicker">Apresentação conceitual · <strong>Charles</strong> — Gerência Geral · Extra Cargo · São Francisco do Sul/SC</p>
+        <h1>Cockpit Operacional · Armazém de Fertilizantes (Granel &amp; Big Bag)</h1>
+        <p class="sub">Protótipo conceitual de automação para recebimento porto–armazém, boxes a granel, mistura NPK, ensaque em big bag e expedição rodoviária.</p>
+      </div>
+    </div>
+    <div class="top-status">
+      <div class="stat-pill" id="statusPill" data-level="ok"><span class="dot" aria-hidden="true"></span><span id="statusTxt">Operação estável</span></div>
+      <div class="clock ur-box"><span class="lbl">Umidade relativa · SFS</span><strong><span id="urTop">—</span>%</strong><span id="urTopS">ilustrativa</span></div>
+      <div class="clock"><span class="lbl">Turno ilustrativo</span><strong id="clock">14:32:08</strong><span id="turno">Turno B · 14h–22h</span></div>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo" class="wrap">
+  <section class="cmd" aria-labelledby="cmd-t">
+    <div class="cmd-head">
+      <h2 id="cmd-t" class="sr">Cenários de simulação</h2>
+      <p class="cmd-lbl">Cenário simulado</p>
+      <button class="btn-pause" id="pauseBtn" type="button" aria-pressed="false"><span class="ico" aria-hidden="true">❚❚</span><span id="pauseTxt">Pausar telemetria simulada</span></button>
+    </div>
+    <div class="scenarios" role="group" aria-label="Selecionar cenário simulado">
+      <button type="button" class="scn" data-scn="normal" aria-pressed="true"><span class="n">01</span>Operação Normal</button>
+      <button type="button" class="scn" data-scn="navio" aria-pressed="false"><span class="n">02</span>Descarga de Navio · Pico de Recebimento</button>
+      <button type="button" class="scn" data-scn="umidade" aria-pressed="false"><span class="n">03</span>Alerta de Umidade · Risco de Empedramento (Box Ureia)</button>
+      <button type="button" class="scn" data-scn="expedicao" aria-pressed="false"><span class="n">04</span>Pico de Expedição · Safra (Granel &amp; Big Bag)</button>
+    </div>
+    <p class="scn-desc" id="scnDesc" aria-live="polite"></p>
+  </section>
+
+  <section class="kpis" aria-label="Indicadores gerais da simulação">
+    <article class="kpi" id="kpiRec"><p class="kpi-l">Recebimento Porto → Armazém</p><p class="kpi-v"><span id="kRec">—</span><small>t no turno</small></p><p class="kpi-s" id="kRecS">—</p></article>
+    <article class="kpi" id="kpiQuebra"><p class="kpi-l">Quebra de peso · porto × balança</p><p class="kpi-v"><span id="kQuebra">—</span><small>%</small></p><p class="kpi-s" id="kQuebraS">—</p></article>
+    <article class="kpi"><p class="kpi-l">Ocupação dos boxes</p><p class="kpi-v"><span id="kOcup">—</span><small>%</small></p><p class="kpi-s" id="kOcupS">Boxes representativos da simulação</p></article>
+    <article class="kpi" id="kpiExp"><p class="kpi-l">Expedição do turno</p><p class="kpi-v"><span id="kExp">—</span><small>% das ordens</small></p><p class="kpi-s" id="kExpS">—</p></article>
+  </section>
+
+  <div class="grid-2">
+    <section class="card" aria-labelledby="f1">
+      <header class="card-h"><span class="tag">Frente 01</span><h2 id="f1">Recebimento Porto → Armazém &amp; Balança</h2><span class="ship-status" id="navioStatus">—</span></header>
+      <div class="ship-art" aria-hidden="true">
+        <svg viewBox="0 0 520 170">
+          <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E2A3D"/><stop offset="1" stop-color="#071521"/></linearGradient><linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#334155"/><stop offset="1" stop-color="#1E293B"/></linearGradient></defs>
+          <rect x="0" y="124" width="520" height="46" fill="url(#sea)"/>
+          <path d="M0 130c30-4 50 4 80 0s50-4 80 0 50 4 80 0 50-4 80 0 50 4 80 0 50-4 80 0 30 2 40 0" fill="none" stroke="#38BDF8" stroke-opacity=".25"/>
+          <rect x="0" y="104" width="520" height="22" fill="#111827"/>
+          <rect x="0" y="104" width="520" height="3" fill="#D4A847" fill-opacity=".5"/>
+          <path d="M60 84h330l-20 40H82z" fill="url(#hull)" stroke="#475569"/>
+          <path d="M60 84h330" stroke="#D4A847" stroke-width="2" stroke-opacity=".7"/>
+          <rect x="336" y="52" width="40" height="32" rx="3" fill="#CBD5E1"/>
+          <rect x="343" y="58" width="26" height="8" fill="#0F172A"/>
+          <g id="hatches"></g>
+          <path d="M150 16v50M150 24l62 34" stroke="#94A3B8" stroke-width="5" stroke-linecap="round"/>
+          <path d="M150 24l62 34" stroke="#D4A847" stroke-width="1.5" stroke-dasharray="4 5" class="belt-dash"/>
+          <circle cx="150" cy="16" r="5" fill="#D4A847"/>
+          <rect x="214" y="62" width="14" height="14" fill="#D4A847" fill-opacity=".8"/>
+          <path d="M404 92h70v12h-70z" fill="#1E293B" stroke="#38BDF8" stroke-opacity=".6"/>
+          <rect x="414" y="76" width="46" height="16" rx="2" fill="#D4A847" fill-opacity=".85"/>
+          <circle cx="418" cy="106" r="5" fill="#0B1220" stroke="#94A3B8"/><circle cx="462" cy="106" r="5" fill="#0B1220" stroke="#94A3B8"/>
+          <path d="M470 70h14" stroke="#38BDF8" stroke-width="2" stroke-dasharray="3 3"/>
+          <text x="70" y="114" fill="#E2E8F0" font-size="11" font-family="system-ui" letter-spacing="1.2">NAVIO ILUSTRATIVO · PORTO DE SFS → ARMAZÉM</text>
+        </svg>
+      </div>
+      <div class="navio-line">
+        <div class="prog-h"><span id="navioNome">—</span><strong><span id="navioPct">—</span>%</strong></div>
+        <div class="prog" role="progressbar" id="navioBar" aria-label="Progresso ilustrativo da descarga do navio" aria-valuemin="0" aria-valuemax="100"><i id="navioFill"></i></div>
+        <p class="prog-s"><span id="navioDesc">—</span> t descarregadas de <span id="navioTotal">—</span> t (manifesto ilustrativo) · <span id="navioProd">—</span></p>
+      </div>
+      <dl class="metrics m4">
+        <div><dt>Viagens recebidas</dt><dd id="viagRec">—</dd></div>
+        <div><dt>Viagens previstas</dt><dd id="viagPrev">—</dd></div>
+        <div><dt>Caminhões em trânsito</dt><dd id="transito">—</dd></div>
+        <div><dt>Ritmo de transferência</dt><dd><span id="ritmoTransf">—</span><small> t/h</small></dd></div>
+      </dl>
+      <div class="ocr" aria-label="Leitura automática de placa ilustrativa">
+        <div class="plate"><span class="plate-top">BRASIL</span><span id="placa">—</span></div>
+        <div class="ocr-info"><span class="ocr-ok">OCR · placa lida na balança do armazém</span><span id="ticket">Ticket digital nº —</span><span id="pesoTk">Peso líquido — t</span></div>
+      </div>
+      <div class="quebra" id="quebraBox">
+        <h3><span class="sw sw-truck" aria-hidden="true"></span>Conferência de quebra · porto × balança do armazém</h3>
+        <dl class="metrics m4">
+          <div><dt>Peso no porto</dt><dd><span id="qPorto">—</span><small> t</small></dd></div>
+          <div><dt>Peso no armazém</dt><dd><span id="qArm">—</span><small> t</small></dd></div>
+          <div><dt>Diferença</dt><dd><span id="qDif">—</span><small> t</small></dd></div>
+          <div><dt>Quebra</dt><dd><span id="qPct">—</span><small> %</small></dd></div>
+        </dl>
+        <p class="quebra-s" id="qStatus">—</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="f2">
+      <header class="card-h"><span class="tag">Frente 02</span><h2 id="f2">Mapa dos Boxes a Granel · Segregação &amp; Umidade</h2>
+        <ul class="legend" aria-label="Risco de empedramento"><li><i class="rk-ok"></i>Baixo</li><li><i class="rk-warn"></i>Médio</li><li><i class="rk-crit"></i>Alto</li></ul>
+      </header>
+      <div class="boxes" id="boxes" role="group" aria-label="Boxes: selecione um para ver o detalhe"></div>
+      <article class="silo-detail" id="boxDetail" aria-live="polite"></article>
+      <p class="note">Boxes representativos da simulação. Dado público do site da Extra Cargo: unidade com 12 boxes e cerca de 130.000 t de capacidade. Estoques, lotes, DIs e clientes acima são ilustrativos.</p>
+    </section>
+  </div>
+
+  <div class="grid-3">
+    <section class="card" aria-labelledby="f3">
+      <header class="card-h"><span class="tag">Frente 03</span><h2 id="f3">Mistura NPK &amp; Linhas de Ensaque (Big Bag / Sacaria)</h2>
+        <ul class="legend"><li><i class="l-e1"></i>Linha 01 · Big Bag</li><li><i class="l-e2"></i>Linha 02 · Sacaria 50 kg</li><li><i class="l-meta"></i>Meta</li></ul>
+      </header>
+      <div class="chart-wrap"><svg id="chart" viewBox="0 0 720 260" role="img" aria-labelledby="chartTitle"><title id="chartTitle">Gráfico ilustrativo das linhas de ensaque</title></svg></div>
+      <dl class="metrics m4 belt-m">
+        <div><dt>Big bags no turno</dt><dd><span id="bbTurno">—</span><small> un</small></dd></div>
+        <div><dt>Sacos 50 kg no turno</dt><dd id="sacosTurno">—</dd></div>
+        <div><dt>Aferição de peso</dt><dd id="afericao" class="dd-txt">—</dd></div>
+        <div><dt>Mistura NPK</dt><dd id="mistura" class="dd-txt">—</dd></div>
+      </dl>
+      <div class="estoque">
+        <div><span>Big bags vazios (1.000 / 1.200 kg)</span><strong id="estBB">—</strong><i><b id="estBBf"></b></i></div>
+        <div><span>Sacaria 50 kg</span><strong id="estSac">—</strong><i><b id="estSacf"></b></i></div>
+        <div><span>Paletes</span><strong id="estPal">—</strong><i><b id="estPalf"></b></i></div>
+      </div>
+    </section>
+
+    <section class="card alerts" aria-labelledby="al-t">
+      <header class="card-h"><span class="tag">Central</span><h2 id="al-t">Alertas Automáticos</h2><span class="al-count" id="alCount"></span></header>
+      <ul class="al-list" id="alertas" aria-live="polite"></ul>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="f4">
+    <header class="card-h"><span class="tag">Frente 04</span><h2 id="f4">Expedição Rodoviária (Granel × Big Bag) &amp; Rastreabilidade</h2><span class="ship-status" id="expStatus">—</span></header>
+    <div class="exp-grid">
+      <div class="exp-col">
+        <div class="prog-h"><span>Ordens do turno concluídas</span><strong><span id="ordPct">—</span>%</strong></div>
+        <div class="prog" role="progressbar" id="ordBar" aria-label="Progresso ilustrativo das ordens de expedição" aria-valuemin="0" aria-valuemax="100"><i id="ordFill"></i></div>
+        <p class="prog-s"><span id="ordFeitas">—</span> de <span id="ordTotal">—</span> ordens · <span id="expTon">—</span> t expedidas</p>
+        <dl class="metrics m4">
+          <div><dt>Caminhões no pátio</dt><dd id="patio">—</dd></div>
+          <div><dt>Permanência média</dt><dd><span id="perm">—</span><small> min</small></dd></div>
+          <div><dt>Agendados p/ próxima janela</dt><dd id="agend">—</dd></div>
+          <div><dt>Liberação fiscal/documental</dt><dd id="liber" class="dd-txt">—</dd></div>
+        </dl>
+      </div>
+      <div class="exp-col">
+        <h3 class="sub-h"><span class="sw sw-bb" aria-hidden="true"></span>Docas de Big Bag · empilhadeira</h3>
+        <div class="docas" id="docas"></div>
+        <h3 class="sub-h"><span class="sw sw-truck" aria-hidden="true"></span>Carregadeiras a granel · pá carregadeira</h3>
+        <div class="docas" id="carreg"></div>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+      <table class="entries">
+        <caption>Rastreabilidade ilustrativa · ordens por cliente / DI / lote</caption>
+        <thead><tr><th scope="col">Ordem</th><th scope="col">Cliente</th><th scope="col">DI / Lote</th><th scope="col">Produto</th><th scope="col">Forma</th><th scope="col">Qtd.</th><th scope="col">Status</th></tr></thead>
+        <tbody id="ordens"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card gestao" aria-labelledby="g-t">
+    <header class="card-h"><span class="tag">Gerência Geral</span><h2 id="g-t">Rotina da Gerência Geral (Charles) · Visão por Exceção</h2></header>
+    <div class="g-grid">
+      <article><h3>Fechamento de navio e quebra</h3><p id="gNavio">—</p></article>
+      <article><h3>Saldo por cliente / DI</h3><p id="gSaldo">—</p></article>
+      <article><h3>Umidade e empedramento</h3><p id="gUmid">—</p></article>
+      <article><h3>Passagem de turno</h3><p id="gTurno">—</p></article>
+      <article><h3>KPIs sem planilha manual</h3><p>Recebimento, quebra, ocupação por box, produção de big bag e permanência de caminhões consolidados automaticamente para o reporte.</p></article>
+    </div>
+    <p class="note">Referências públicas usadas no conceito: Extra Cargo, Rodovia Duque de Caxias, 1400 – Reta, São Francisco do Sul/SC; armazenagem, acondicionamento, envasamento e pesagem de granéis; envase de big bag; menos de 6 km do porto. Toda a telemetria exibida é <strong>dado ilustrativo de simulação</strong>.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>Protótipo conceitual desenvolvido por <strong>Propus · Ricardo Rückert</strong> — Engenharia de Prompt e Inteligência Artificial Especializada · WhatsApp (47) 99172-2080 · <a href="https://propus.ia.br">propus.ia.br</a></p>
+    <a class="wa" href="https://wa.me/5547991722080" rel="noopener">WhatsApp</a>
+  </div>
+</footer>
+<script src="app.js?v=20261218b" defer></script>
+</body>
+</html>
