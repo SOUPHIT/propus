@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cockpit Operacional · Terlogs Terminal Marítimo (Grupo Marubeni) · SFS</title>
+<meta name="description" content="Apresentação conceitual de cockpit operacional para a Terlogs Terminal Marítimo, Grupo Marubeni, em São Francisco do Sul (SC): recebimento rodoferroviário, armazenagem segregada, embarque e SGI. Simulação com dados ilustrativos.">
+<meta name="theme-color" content="#0B1117">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://propus.ia.br/previas/cockpit-terlogs-sfs/">
+<meta property="og:title" content="Cockpit Operacional · Terlogs Terminal Marítimo (Grupo Marubeni)">
+<meta property="og:description" content="Apresentação conceitual interativa com simulação ilustrativa para a operação graneleira da Terlogs em São Francisco do Sul/SC.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://propus.ia.br/previas/cockpit-terlogs-sfs/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230B1117'/%3E%3Cpath d='M8 34c6-10 26-10 32 0' stroke='%23D9B45A' stroke-width='3' fill='none'/%3E%3Ccircle cx='24' cy='17' r='6' fill='%232F6FA8'/%3E%3C/svg%3E">
+<style>
+:root{
+--bg:#0B1117;--s1:#111A24;--s2:#172433;--s3:#1D2D3F;
+--line:rgba(214,226,238,.09);--line2:rgba(214,226,238,.18);
+--txt:#E8EEF4;--mut:#A7B6C6;--dim:#8C9DB0;
+--navy:#2F6FA8;--navy-s:#7FB2DE;--gold:#D9B45A;--gold-s:#EBD08A;
+--em:#2FBF8A;--em-s:#6EDCB4;--amber:#E3A23C;--amber-s:#F2C57A;--red:#E5534B;--red-s:#F7A6A1;
+--r:14px;--ease:cubic-bezier(.16,1,.3,1);
+color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--txt);font:400 clamp(.975rem,.95rem + .15vw,1.0625rem)/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;overflow-x:hidden;
+background-image:radial-gradient(1200px 500px at 85% -10%,rgba(47,111,168,.16),transparent 60%),linear-gradient(rgba(214,226,238,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(214,226,238,.025) 1px,transparent 1px);background-size:auto,44px 44px,44px 44px}
+.wrap{width:min(1360px,100% - clamp(24px,4vw,64px));margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:#0B1117;padding:8px 14px;border-radius:8px;z-index:9}
+.skip:focus{left:12px}
+:focus-visible{outline:2px solid var(--gold-s);outline-offset:3px}
+button{font:inherit;color:inherit}
+a{color:var(--gold-s)}
+
+.simbar{background:#0E1B2A;border-bottom:1px solid rgba(217,180,90,.28);font-size:.86rem}
+.simbar .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding-block:9px}
+.simbar-badge{display:inline-flex;align-items:center;gap:8px;font-weight:750;letter-spacing:.08em;color:#1A1305;background:var(--gold);padding:4px 11px;border-radius:999px;font-size:.76rem}
+.simbar-badge i{width:7px;height:7px;border-radius:50%;background:#1A1305}
+.simbar p{color:var(--mut)}
+
+.top{border-bottom:1px solid var(--line)}
+.top-in{display:flex;justify-content:space-between;gap:28px;align-items:flex-start;padding-block:clamp(20px,3vw,36px)}
+.brand{display:flex;gap:18px;align-items:flex-start}
+.mark{width:56px;height:56px;flex:none}
+.kicker{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:650;max-width:80ch}
+.kicker b{color:var(--gold-s);font-weight:700}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(1.7rem,1.15rem + 2.1vw,2.9rem);line-height:1.06;letter-spacing:-.02em;text-wrap:balance;margin-top:8px}
+h1 em{font-style:italic;color:var(--navy-s)}
+.sub{color:var(--mut);margin-top:10px;max-width:66ch;text-wrap:pretty}
+.anchor{display:flex;flex-wrap:wrap;gap:6px 0;margin-top:14px;font-size:.82rem;color:var(--mut)}
+.anchor span{padding:2px 12px;border-left:1px solid var(--line2)}
+.anchor span:first-child{padding-left:0;border-left:0}
+.anchor b{color:var(--txt);font-weight:650}
+.anchor small{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:2px;width:100%}
+.top-status{display:flex;gap:10px;flex:none}
+.pill,.clock{border:1px solid var(--line2);background:var(--s1);border-radius:12px;padding:10px 14px}
+.pill{display:flex;align-items:center;gap:10px;font-weight:650;white-space:nowrap}
+.pill .dot{width:10px;height:10px;border-radius:50%;background:var(--em);box-shadow:0 0 0 4px rgba(47,191,138,.18)}
+.pill[data-level="warn"]{color:var(--amber-s);border-color:rgba(227,162,60,.45)}
+.pill[data-level="warn"] .dot{background:var(--amber);box-shadow:0 0 0 4px rgba(227,162,60,.2)}
+.pill[data-level="crit"]{color:var(--red-s);border-color:rgba(229,83,75,.5)}
+.pill[data-level="crit"] .dot{background:var(--red);box-shadow:0 0 0 4px rgba(229,83,75,.22)}
+.pill[data-level="ok"]{color:var(--em-s)}
+.clock{display:grid;line-height:1.25;text-align:right}
+.clock .lbl{font-size:.68rem;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+.clock strong{font-size:1.25rem;letter-spacing:.04em}
+.clock span:last-child{font-size:.76rem;color:var(--mut)}
+
+main{padding-block:clamp(16px,2vw,26px) 44px;display:grid;gap:clamp(14px,1.6vw,20px)}
+main>*{min-width:0}
+.cmd{display:grid;gap:10px}
+.cmd-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.lbl-up{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:650}
+.btn-pause{display:inline-flex;align-items:center;gap:9px;min-height:42px;padding:8px 16px;border-radius:999px;border:1px solid var(--line2);background:var(--s1);cursor:pointer;font-weight:600;font-size:.9rem}
+.btn-pause[aria-pressed="true"]{border-color:var(--gold);color:var(--gold-s)}
+.scenarios{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.scn{display:flex;align-items:center;gap:10px;text-align:left;min-height:52px;padding:10px 14px;border-radius:12px;border:1px solid var(--line2);background:var(--s1);font-weight:600;cursor:pointer;line-height:1.3;transition:border-color .2s var(--ease),background-color .2s var(--ease)}
+.scn:hover{border-color:rgba(217,180,90,.5)}
+.scn .n{font-family:Georgia,serif;font-style:italic;color:var(--dim);font-size:1.1rem}
+.scn[aria-pressed="true"]{background:linear-gradient(180deg,#1B2E42,#142333);border-color:var(--gold);box-shadow:inset 0 -2px 0 var(--gold)}
+.scn[aria-pressed="true"] .n{color:var(--gold-s)}
+.scn-desc{color:var(--mut);font-size:.95rem;max-width:110ch}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--navy)}
+.kpi[data-tone="gold"]::before{background:var(--gold)}
+.kpi[data-tone="warn"]::before{background:var(--amber)}
+.kpi-l{font-size:.8rem;color:var(--mut);letter-spacing:.02em}
+.kpi-v{font-family:Georgia,serif;font-size:clamp(1.8rem,1.4rem + 1.2vw,2.5rem);line-height:1.1;margin-top:4px}
+.kpi-v small{font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);margin-left:6px}
+.kpi-s{font-size:.82rem;color:var(--dim);margin-top:4px}
+.bar{height:5px;border-radius:3px;background:rgba(214,226,238,.08);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--navy),var(--navy-s));border-radius:3px;transition:width .6s var(--ease)}
+.bar.g i{background:linear-gradient(90deg,#A8863A,var(--gold-s))}
+
+.grid-2{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(14px,1.6vw,20px)}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,1.8vw,24px);min-width:0;display:flex;flex-direction:column;gap:14px}
+.card-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}
+.tag{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-s);font-weight:700;border:1px solid rgba(217,180,90,.35);padding:2px 8px;border-radius:6px}
+h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(1.2rem,1.05rem + .5vw,1.5rem);line-height:1.2;letter-spacing:-.01em}
+.card-h .cap{margin-left:auto;font-size:.8rem;color:var(--mut)}
+h3{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:700}
+
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lane{background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.lane-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
+.lane-h b{font-size:.92rem}
+.lane-h span{font-size:.76rem;color:var(--mut)}
+.scales{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sc{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--s1)}
+.sc-t{display:flex;justify-content:space-between;font-size:.78rem;color:var(--mut)}
+.sc-t b{color:var(--txt);font-weight:650}
+.sc-v{font-size:1.05rem;font-weight:700;margin-top:2px}
+.sc-v small{font-size:.72rem;color:var(--dim);font-weight:500}
+.st{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;padding:1px 7px;border-radius:999px;margin-top:4px}
+.st.ok{color:var(--em-s);background:rgba(47,191,138,.12)}
+.st.hi{color:var(--navy-s);background:rgba(47,111,168,.2)}
+.st.warn{color:var(--amber-s);background:rgba(227,162,60,.14)}
+.st.crit{color:var(--red-s);background:rgba(229,83,75,.14)}
+.st.idle{color:var(--mut);background:rgba(214,226,238,.07)}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mini div{background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.mini span{display:block;font-size:.76rem;color:var(--mut)}
+.mini b{font-size:1.15rem}
+
+.cells{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cell{text-align:left;background:var(--s2);border:1px solid var(--line2);border-radius:12px;padding:10px 12px 12px;cursor:pointer;display:grid;gap:6px;transition:border-color .2s var(--ease)}
+.cell:hover{border-color:rgba(127,178,222,.6)}
+.cell[aria-pressed="true"]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.cell-top{display:flex;justify-content:space-between;font-size:.74rem;color:var(--mut);letter-spacing:.06em}
+.cell-n{font-weight:700;font-size:.88rem;line-height:1.25;min-height:2.4em}
+.silo{height:64px;border-radius:6px 6px 10px 10px;background:rgba(214,226,238,.06);position:relative;overflow:hidden;border:1px solid var(--line)}
+.silo i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,var(--gold-s),#9C7A2E);opacity:.85;transition:height .6s var(--ease)}
+.silo.milho i{background:linear-gradient(180deg,#F0C36A,#B8802A)}
+.silo.blk i{background:linear-gradient(180deg,#C9705A,#7E3A30)}
+.silo b{position:absolute;inset:auto 0 6px;text-align:center;font-size:.8rem;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.cell .st{justify-self:start}
+.detail{background:#0E1822;border:1px solid rgba(217,180,90,.3);border-radius:12px;padding:14px 16px}
+.detail h3{color:var(--gold-s);letter-spacing:.04em;text-transform:none;font-size:1rem;font-family:Georgia,serif;font-weight:500}
+.dl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 16px;margin-top:10px}
+.dl div{border-top:1px solid var(--line);padding-top:6px}
+.dl dt{font-size:.74rem;color:var(--dim)}
+.dl dd{font-weight:650;font-size:.95rem}
+.hint{font-size:.78rem;color:var(--dim)}
+
+.chart{width:100%;height:auto;display:block;background:#0E1822;border:1px solid var(--line);border-radius:12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.8rem;color:var(--mut)}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.flows{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ship{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;align-items:center;background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.ship-name{font-family:Georgia,serif;font-size:1.1rem}
+.ship-meta{font-size:.82rem;color:var(--mut)}
+.holds{display:flex;gap:4px;margin-top:10px;height:26px}
+.holds i{flex:1;border-radius:3px;background:rgba(214,226,238,.08);border:1px solid var(--line2);position:relative;overflow:hidden}
+.holds i b{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--navy),var(--navy-s));transition:width .6s var(--ease)}
+.ship-prog{font-family:Georgia,serif;font-size:2.1rem;line-height:1}
+.ship-prog small{font-size:.8rem;color:var(--dim);font-family:system-ui,sans-serif}
+
+.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cert{background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.cert b{display:block;font-size:.92rem}
+.cert span{font-size:.76rem;color:var(--mut)}
+.cert .st{margin-top:6px}
+.alerts{list-style:none;padding:0;display:grid;gap:8px}
+.alerts li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;background:var(--s2);border:1px solid var(--line);border-left:3px solid var(--em);border-radius:10px;padding:9px 12px;font-size:.9rem}
+.alerts li[data-l="warn"]{border-left-color:var(--amber)}
+.alerts li[data-l="crit"]{border-left-color:var(--red)}
+.alerts li[data-l="info"]{border-left-color:var(--navy-s)}
+.alerts time{font-size:.76rem;color:var(--dim);white-space:nowrap}
+.rotina{display:grid;gap:8px}
+.rotina div{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;font-size:.92rem;color:var(--mut)}
+.rotina b{color:var(--txt)}
+.rotina i{font-style:normal;color:var(--gold-s);font-family:Georgia,serif}
+.values{display:flex;flex-wrap:wrap;gap:8px;font-size:.8rem}
+.values span{border:1px solid var(--line2);border-radius:999px;padding:3px 10px;color:var(--mut)}
+
+.foot{border-top:1px solid var(--line);background:#0A0F15}
+.foot-in{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;padding-block:22px;font-size:.88rem;color:var(--mut)}
+.foot strong{color:var(--txt)}
+.foot .note{width:100%;font-size:.78rem;color:var(--dim)}
+.wa{border:1px solid rgba(217,180,90,.45);border-radius:999px;padding:7px 16px;text-decoration:none;font-weight:650}
+
+.belt{stroke-dasharray:6 8;animation:belt 1.4s linear infinite}
+@keyframes belt{to{stroke-dashoffset:-28}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+@media (max-width:1100px){
+.top-in{flex-direction:column}.top-status{flex-wrap:wrap}
+.grid-2{grid-template-columns:1fr}
+.scenarios{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+.brand{flex-direction:column;gap:12px}
+.mark{width:44px;height:44px}
+.anchor span{padding:2px 8px}
+.top-status{width:100%}.pill,.clock{flex:1 1 auto}
+.clock{text-align:left}
+.kpis{grid-template-columns:1fr 1fr;gap:8px}
+.kpi{padding:12px}
+.lanes{grid-template-columns:1fr}
+.cells{grid-template-columns:1fr 1fr}
+.dl{grid-template-columns:1fr 1fr}
+.ship{grid-template-columns:1fr}
+.certs{grid-template-columns:1fr 1fr}
+.flows{grid-template-columns:1fr 1fr}
+.mini{grid-template-columns:1fr 1fr 1fr;gap:6px}
+.mini div{padding:8px}
+.mini b{font-size:1rem}
+.scenarios{gap:8px}
+.scn{padding:9px 10px;font-size:.9rem}
+.alerts li{grid-template-columns:1fr auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+<div class="simbar" role="note">
+  <div class="wrap">
+    <span class="simbar-badge"><i aria-hidden="true"></i>SIMULAÇÃO INTERATIVA · DADOS ILUSTRATIVOS</span>
+    <p>Nenhum número em tempo real desta tela vem de sistemas da Terlogs. Apresentação conceitual independente, sem vínculo oficial com a Terlogs ou a Marubeni.</p>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="11" fill="#111A24" stroke="#D9B45A" stroke-opacity=".5"/><path d="M9 33c5-3 9-3 15-3s10 0 15 3" stroke="#2F6FA8" stroke-width="2.4" stroke-linecap="round"/><path d="M12 36c4-2 8-2 12-2s8 0 12 2" stroke="#2F6FA8" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"/><path d="M24 27c-5-3-6-9-2-14 4 3 5 9 2 14z" fill="#D9B45A"/><path d="M24 27c5-3 6-9 2-14" fill="#EBD08A" fill-opacity=".55"/><path d="M24 12v16" stroke="#0B1117" stroke-width="1"/></svg>
+      <div>
+        <p class="kicker">Apresentação conceitual · <b>Gerência Operacional</b> · Terlogs Terminal Marítimo (Grupo Marubeni) · São Francisco do Sul/SC</p>
+        <h1>Cockpit Operacional · <em>Terminal Graneleiro</em> Terlogs</h1>
+        <p class="sub">Visão única do recebimento rodoferroviário, da armazenagem segregada com laboratório, do embarque pelo Corredor de Exportação e do SGI.</p>
+        <div class="anchor"><small>Dados públicos reais da Terlogs · estrutura do terminal</small><span><b>180.000 t</b> segregadas</span><span><b>12</b> balanças</span><span><b>2.500 t/h</b> recepção</span><span><b>2.800 t/h</b> expedição</span><span><b>&gt;4M t/ano</b> capacidade</span></div>
+      </div>
+    </div>
+    <div class="top-status">
+      <div class="pill" id="statusPill" data-level="ok"><span class="dot" aria-hidden="true"></span><span id="statusTxt">Operação estável</span></div>
+      <div class="clock"><span class="lbl">Turno ilustrativo</span><strong id="clock">14:32:08</strong><span id="turno">Turno B · 14h–22h</span></div>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo" class="wrap">
+  <section class="cmd" aria-labelledby="cmd-t">
+    <div class="cmd-head">
+      <h2 id="cmd-t" class="sr">Cenários de simulação</h2>
+      <p class="lbl-up">Cenário simulado · toque para alternar</p>
+      <button class="btn-pause" id="pauseBtn" type="button" aria-pressed="false"><span aria-hidden="true" id="pauseIco">❚❚</span><span id="pauseTxt">Pausar telemetria simulada</span></button>
+    </div>
+    <div class="scenarios" role="group" aria-label="Selecionar cenário simulado">
+      <button type="button" class="scn" data-scn="normal" aria-pressed="true"><span class="n">01</span>Operação Normal</button>
+      <button type="button" class="scn" data-scn="pico" aria-pressed="false"><span class="n">02</span>Pico Rodoferroviário · Safra</button>
+      <button type="button" class="scn" data-scn="qualidade" aria-pressed="false"><span class="n">03</span>Alerta de Qualidade · Laboratório MAPA</button>
+      <button type="button" class="scn" data-scn="embarque" aria-pressed="false"><span class="n">04</span>Embarque Máximo · Corredor de Exportação</button>
+    </div>
+    <p class="scn-desc" id="scnDesc" aria-live="polite"></p>
+  </section>
+
+  <section class="kpis" aria-label="Indicadores gerais da simulação">
+    <article class="kpi"><p class="kpi-l">Recepção rodoferroviária (cap. 2.500 t/h)</p><p class="kpi-v"><span id="kRec">—</span><small>t/h</small></p><p class="kpi-s" id="kRecS">—</p><div class="bar"><i id="kRecB"></i></div></article>
+    <article class="kpi" data-tone="gold"><p class="kpi-l">Ocupação da armazenagem (180.000 t)</p><p class="kpi-v"><span id="kOcup">—</span><small>%</small></p><p class="kpi-s" id="kOcupS">—</p><div class="bar g"><i id="kOcupB"></i></div></article>
+    <article class="kpi"><p class="kpi-l">Expedição · Correias 01 + 02 (cap. 2.800 t/h)</p><p class="kpi-v"><span id="kExp">—</span><small>t/h</small></p><p class="kpi-s" id="kExpS">—</p><div class="bar"><i id="kExpB"></i></div></article>
+    <article class="kpi" id="kpiQ" data-tone="gold"><p class="kpi-l">Lotes liberados pelo laboratório</p><p class="kpi-v"><span id="kLab">—</span><small>de 6 células</small></p><p class="kpi-s" id="kLabS">—</p></article>
+  </section>
+
+  <div class="grid-2">
+    <section class="card" aria-labelledby="f1">
+      <header class="card-h"><span class="tag">Frente 01</span><h2 id="f1">Recebimento Rodoferroviário</h2><span class="cap">Capacidade real: 2.500 t/h</span></header>
+      <div class="lanes">
+        <div class="lane"><div class="lane-h"><b>Rodoviário · BR-280 / BR-101</b><span>4 balanças rodoviárias</span></div><div class="scales" id="road"></div></div>
+        <div class="lane"><div class="lane-h"><b>Ferroviário · EF-485 Mafra–SFS</b><span>4 balanças ferroviárias</span></div><div class="scales" id="rail"></div></div>
+      </div>
+      <div class="mini">
+        <div><span>Fila rodoviária</span><b id="filaR">—</b></div>
+        <div><span>Vagões aguardando</span><b id="filaF">—</b></div>
+        <div><span>Ciclo médio</span><b id="ciclo">—</b></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="f2">
+      <header class="card-h"><span class="tag">Frente 02</span><h2 id="f2">Armazenagem Segregada &amp; Laboratório MAPA</h2><span class="cap">180.000 t estáticas</span></header>
+      <p class="hint">Células representativas da simulação. Toque em uma célula para ver o lote.</p>
+      <div class="cells" id="cells" role="group" aria-label="Células segregadas"></div>
+      <div class="detail" id="cellDetail" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <div class="grid-2">
+    <section class="card" aria-labelledby="f3">
+      <header class="card-h"><span class="tag">Frente 03</span><h2 id="f3">Expedição &amp; Corredor de Exportação</h2><span class="cap">2 correias · 2.800 t/h</span></header>
+      <svg class="chart" id="chart" viewBox="0 0 640 230" role="img" aria-label="Gráfico ilustrativo da vazão das Correias 01 e 02 nas últimas horas"></svg>
+      <div class="legend"><span><i style="background:#D9B45A"></i>Correia 01 (t/h)</span><span><i style="background:#7FB2DE"></i>Correia 02 (t/h)</span><span><i style="background:#8C9DB0"></i>Capacidade somada 2.800 t/h</span></div>
+      <h3>Balanças de fluxo (4)</h3>
+      <div class="flows" id="flow"></div>
+      <div class="ship">
+        <div>
+          <p class="lbl-up">Navio graneleiro · ilustrativo</p>
+          <p class="ship-name" id="shipName">—</p>
+          <p class="ship-meta" id="shipMeta">—</p>
+          <div class="holds" id="holds" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+        </div>
+        <div>
+          <p class="ship-prog"><span id="shipPct">—</span><small>% carregado</small></p>
+          <p class="ship-meta" id="shipWin">—</p>
+          <div class="bar"><i id="shipBar"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="f4">
+      <header class="card-h"><span class="tag">Frente 04</span><h2 id="f4">SGI · 6 Certificações &amp; Rotina da Gerência</h2></header>
+      <div class="certs" id="certs"></div>
+      <div class="values" aria-label="Valores"><span>Integridade</span><span>Respeito</span><span>Inovação</span><span>Sei · Shin · Wa</span><span>5S · BPA · HACCP</span></div>
+      <h3>Central de Alertas por Exceção</h3>
+      <ul class="alerts" id="alerts" aria-live="polite"></ul>
+      <h3>Rotina Executiva</h3>
+      <div class="rotina">
+        <div><i>01</i><span><b>Passagem de turno automática:</b> recebimento, estoque e embarque consolidados em um relatório único ao fim de cada turno.</span></div>
+        <div><i>02</i><span><b>Rastreabilidade para auditoria:</b> cada lote ligado à origem, à célula, à análise do laboratório e ao porão do navio.</span></div>
+        <div><i>03</i><span><b>Menos planilha manual:</b> indicadores do SGI e não conformidades reunidos a partir das leituras, para revisão da gerência.</span></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><strong>Propus · Ricardo Rückert</strong> — Engenharia de Prompt e Inteligência Artificial Especializada · <a href="https://propus.ia.br">propus.ia.br</a> · WhatsApp (47) 99172-2080</p>
+    <a class="wa" href="https://wa.me/5547991722080" rel="noopener">Falar no WhatsApp</a>
+    <p class="note">Apresentação conceitual com simulação interativa e dados ilustrativos. Capacidades citadas são dados públicos da Terlogs Terminal Marítimo.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n){return Math.round(n).toLocaleString('pt-BR')};
+var dec=function(n,d){return n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})};
+var CELLS=[
+ {n:'Célula 01',p:'Soja Exportação Ásia',t:'soja',ton:31200,um:12.4,imp:0.8,tr:'TR-2612-0148 · produtores PR/SC',lab:'Liberado'},
+ {n:'Célula 02',p:'Soja Segregada · GMO-Free',t:'soja',ton:18600,um:12.1,imp:0.6,tr:'TR-2612-0152 · cadeia segregada',lab:'Liberado'},
+ {n:'Célula 03',p:'Soja · Lote em análise',t:'soja',ton:24300,um:12.8,imp:0.9,tr:'TR-2612-0161 · recepção rodoviária',lab:'Liberado'},
+ {n:'Célula 04',p:'Milho 1ª Safra',t:'milho',ton:27800,um:13.2,imp:0.7,tr:'TR-2612-0139 · recepção ferroviária',lab:'Liberado'},
+ {n:'Célula 05',p:'Milho 2ª Safra',t:'milho',ton:21500,um:13.5,imp:1.0,tr:'TR-2612-0155 · recepção rodoviária',lab:'Liberado'},
+ {n:'Célula 06',p:'Reserva de Giro',t:'soja',ton:9800,um:12.6,imp:0.8,tr:'TR-2612-0163 · pulmão operacional',lab:'Liberado'}
+];
+var CERTS=[['ISO 9001:2015','Gestão da qualidade'],['ISO 14001:2015','Gestão ambiental'],['ISO 45001:2018','Saúde e segurança'],['ISO 22000:2018','Segurança de alimentos'],['GMP+','Feed safety assurance'],['IN-29 MAPA','Classificação vegetal']];
+var S={
+ normal:{desc:'Operação Normal: recebimento rodoviário e ferroviário equilibrado, com embarque contínuo pelo Corredor de Exportação.',lvl:'ok',st:'Operação estável',
+  road:[62,58,55,60],rail:[48,52,45,50],filaR:'14 caminhões',filaF:'8 vagões',ciclo:'11 min',
+  c1:980,c2:940,occ:[86,72,78,82,70,45],ship:'MV Aurora Pacific',dest:'Destino ilustrativo · Ásia',pct:46,win:'Janela de atracação ilustrativa · Corredor de Exportação · previsão de término 06h40',
+  al:[['info','14:28','Recepção equilibrada entre Portão 01, Portão 05 e EF-485.'],['ok','14:10','Células 01 e 02 liberadas pelo laboratório para embarque.'],['ok','13:52','Correias 01 e 02 operando dentro da faixa nominal.']]},
+ pico:{desc:'Pico Rodoferroviário · Safra: caminhões pela BR-280 nos Portões 01 e 05 e composição na EF-485 chegam ao mesmo tempo; as 8 balanças de entrada operam em pico.',lvl:'warn',st:'Pico de recebimento',
+  road:[94,91,96,93],rail:[88,90,86,92],filaR:'63 caminhões',filaF:'41 vagões',ciclo:'19 min',
+  c1:820,c2:790,occ:[92,80,88,90,84,62],ship:'MV Aurora Pacific',dest:'Destino ilustrativo · Ásia',pct:51,win:'Janela de atracação ilustrativa · embarque mantido enquanto o pátio absorve o pico',
+  al:[['warn','14:31','Fila rodoviária acima do padrão nos Portões 01 e 05 (BR-280).'],['warn','14:27','Composição na EF-485 aguardando descarga simultânea ao pico rodoviário.'],['info','14:15','8 balanças de entrada em pico: sugerida redistribuição entre Portão 01 e 05.']]},
+ qualidade:{desc:'Alerta de Qualidade · Laboratório MAPA: umidade e impureza acima do padrão em lote de soja na Célula 03, com bloqueio preventivo antes do embarque.',lvl:'crit',st:'Bloqueio preventivo · Célula 03',
+  road:[58,55,60,52],rail:[46,44,50,47],filaR:'17 caminhões',filaF:'6 vagões',ciclo:'12 min',
+  c1:640,c2:610,occ:[86,72,78,82,70,45],ship:'MV Aurora Pacific',dest:'Destino ilustrativo · Ásia',pct:58,win:'Janela de atracação ilustrativa · plano de embarque redirecionado para a Célula 01',
+  al:[['crit','14:33','Célula 03: umidade 14,9% e impureza 2,3% acima do padrão — bloqueio preventivo.'],['warn','14:30','Laboratório MAPA: reanálise solicitada para o lote TR-2612-0161.'],['info','14:26','Embarque passa a consumir a Célula 01, já liberada.']]},
+ embarque:{desc:'Embarque Máximo · Corredor de Exportação: as 2 correias operam próximas de 2.800 t/h e as 4 balanças de fluxo alimentam os shiploaders do Corredor.',lvl:'ok',st:'Embarque em ritmo máximo',
+  road:[50,46,52,48],rail:[40,42,38,44],filaR:'9 caminhões',filaF:'5 vagões',ciclo:'10 min',
+  c1:1370,c2:1350,occ:[74,66,70,71,62,38],ship:'MV Aurora Pacific',dest:'Destino ilustrativo · Ásia',pct:83,win:'Janela de atracação ilustrativa · previsão de término 21h10 · Corredor compartilhado',
+  al:[['info','14:34','4 balanças de fluxo alimentando os 2 shiploaders do Corredor de Exportação.'],['ok','14:22','Correias 01 e 02 próximas da capacidade somada de 2.800 t/h.'],['ok','14:05','Sequência de porões confirmada com o plano de carga.']]}
+};
+var cur='normal',sel=2,paused=false,tick=0,hist1=[],hist2=[],clock=14*3600+32*60+8;
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function jit(b,a){return paused?b:b+(Math.sin(tick*0.9+a)*a*0.6+Math.cos(tick*0.5+a*2)*a*0.4)}
+function stOf(v){return v>=85?['hi','Pico']:v>=35?['ok','Operando']:['idle','Baixo fluxo']}
+function scaleHTML(prefix,labels,vals,kind){
+ return vals.map(function(v,i){
+  var val=Math.max(0,jit(v,3)),s=stOf(val);
+  if(cur==='qualidade'&&kind==='road'&&i===2){s=['warn','Amostra retida']}
+  return '<div class="sc"><div class="sc-t"><b>'+prefix+' 0'+(i+1)+'</b><span>'+labels[i]+'</span></div><div class="sc-v">'+fmt(val)+'<small>% carga</small></div><span class="st '+s[0]+'">'+s[1]+'</span></div>';
+ }).join('')}
+function cellState(i){
+ if(cur==='qualidade'&&i===2)return ['crit','Bloqueio preventivo'];
+ if(i===5)return ['idle','Reserva'];
+ return ['ok','Liberado'];
+}
+function renderCells(){
+ var s=S[cur];
+ $('cells').innerHTML=CELLS.map(function(c,i){
+  var occ=s.occ[i],cs=cellState(i);
+  return '<button type="button" class="cell" data-i="'+i+'" aria-pressed="'+(i===sel)+'"><span class="cell-top"><span>'+c.n+'</span><span>'+occ+'%</span></span><span class="cell-n">'+c.p+'</span><span class="silo '+(cs[0]==='crit'?'blk':c.t)+'"><i style="height:'+occ+'%"></i><b>'+fmt(180000*occ/100/6*1.0)+' t</b></span><span class="st '+cs[0]+'">'+cs[1]+'</span></button>';
+ }).join('');
+ renderDetail();
+}
+function cellTon(i){return 180000*S[cur].occ[i]/100/6}
+function renderDetail(){
+ var c=CELLS[sel],s=S[cur],blk=cur==='qualidade'&&sel===2,cs=cellState(sel);
+ var um=blk?14.9:c.um,imp=blk?2.3:c.imp;
+ $('cellDetail').innerHTML='<h3>'+c.n+' · '+c.p+(blk?' → Lote em Retenção MAPA':'')+'</h3><dl class="dl">'+
+  '<div><dt>Tonelagem (ilustrativa)</dt><dd>'+fmt(cellTon(sel))+' t</dd></div>'+
+  '<div><dt>Ocupação</dt><dd>'+s.occ[sel]+'%</dd></div>'+
+  '<div><dt>Produto</dt><dd>'+(c.t==='soja'?'Soja':'Milho')+'</dd></div>'+
+  '<div><dt>Umidade</dt><dd'+(blk?' style="color:var(--red-s)"':'')+'>'+dec(um,1)+'%</dd></div>'+
+  '<div><dt>Impureza</dt><dd'+(blk?' style="color:var(--red-s)"':'')+'>'+dec(imp,1)+'%</dd></div>'+
+  '<div><dt>Laboratório MAPA</dt><dd><span class="st '+cs[0]+'">'+(blk?'Retido · reanálise':cs[1])+'</span></dd></div>'+
+  '<div style="grid-column:1/-1"><dt>Rastreabilidade</dt><dd>'+c.tr+'</dd></div></dl>';
+}
+function chart(){
+ var W=640,H=230,L=46,R=14,T=16,B=30,n=hist1.length;
+ var x=function(i){return L+(W-L-R)*i/(n-1)},y=function(v){return T+(H-T-B)*(1-v/1600)};
+ var path=function(h){return h.map(function(v,i){return (i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)}).join('')};
+ var g='';
+ [0,400,800,1200,1600].forEach(function(v){g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="rgba(214,226,238,.08)"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end" fill="#8C9DB0" font-size="11" font-family="system-ui">'+fmt(v)+'</text>'});
+ for(var k=0;k<n;k+=4){g+='<text x="'+x(k)+'" y="'+(H-10)+'" text-anchor="middle" fill="#8C9DB0" font-size="11" font-family="system-ui">-'+(n-1-k)*10+'min</text>'}
+ g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(1400)+'" y2="'+y(1400)+'" stroke="#8C9DB0" stroke-dasharray="4 5" stroke-opacity=".8"/>';
+ g+='<path d="'+path(hist1)+'L'+x(n-1)+' '+(H-B)+'L'+L+' '+(H-B)+'Z" fill="rgba(217,180,90,.10)"/>';
+ g+='<path d="'+path(hist1)+'" fill="none" stroke="#D9B45A" stroke-width="2.4" stroke-linejoin="round"/>';
+ g+='<path d="'+path(hist2)+'" fill="none" stroke="#7FB2DE" stroke-width="2.4" stroke-linejoin="round"/>';
+ g+='<circle cx="'+x(n-1)+'" cy="'+y(hist1[n-1])+'" r="4" fill="#D9B45A"/><circle cx="'+x(n-1)+'" cy="'+y(hist2[n-1])+'" r="4" fill="#7FB2DE"/>';
+ $('chart').innerHTML=g;
+}
+function seedHist(){hist1=[];hist2=[];var s=S[cur];for(var i=0;i<25;i++){hist1.push(s.c1+Math.sin(i*0.7)*70+Math.cos(i*0.31)*40);hist2.push(s.c2+Math.cos(i*0.55)*65+Math.sin(i*0.27)*45)}}
+function render(){
+ var s=S[cur];
+ $('statusPill').dataset.level=s.lvl;$('statusTxt').textContent=s.st;$('scnDesc').textContent=s.desc;
+ document.querySelectorAll('.scn').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.scn===cur)});
+ $('road').innerHTML=scaleHTML('BR','Portão 01,Portão 01,Portão 05,Portão 05'.split(','),s.road,'road');
+ $('rail').innerHTML=scaleHTML('FER','EF-485,EF-485,EF-485,EF-485'.split(','),s.rail,'rail');
+ $('filaR').textContent=s.filaR;$('filaF').textContent=s.filaF;$('ciclo').textContent=s.ciclo;
+ var recAvg=(s.road.reduce(function(a,b){return a+b},0)+s.rail.reduce(function(a,b){return a+b},0))/8;
+ var rec=jit(2500*recAvg/100,40);
+ $('kRec').textContent=fmt(rec);$('kRecS').textContent=dec(rec/2500*100,0)+'% da capacidade de recepção';$('kRecB').style.width=Math.min(100,rec/25)+'%';
+ var occ=s.occ.reduce(function(a,b){return a+b},0)/6,ton=180000*occ/100;
+ $('kOcup').textContent=dec(occ,0);$('kOcupS').textContent=fmt(ton)+' t armazenadas (ilustrativo)';$('kOcupB').style.width=occ+'%';
+ var c1=hist1[hist1.length-1],c2=hist2[hist2.length-1],ex=c1+c2;
+ $('kExp').textContent=fmt(ex);$('kExpS').textContent='C01 '+fmt(c1)+' t/h · C02 '+fmt(c2)+' t/h · '+dec(ex/2800*100,0)+'% da capacidade';$('kExpB').style.width=Math.min(100,ex/28)+'%';
+ var blk=cur==='qualidade';
+ $('kLab').textContent=blk?'4':'5';$('kLabS').textContent=blk?'Célula 03 retida · Célula 06 em reserva':'Célula 06 em reserva de giro';
+ $('kpiQ').dataset.tone=blk?'warn':'gold';
+ renderCells();chart();
+ var fl=[c1*0.52,c1*0.48,c2*0.5,c2*0.5];
+ $('flow').innerHTML=fl.map(function(v,i){return '<div class="sc"><div class="sc-t"><b>FLX 0'+(i+1)+'</b><span>Correia 0'+(i<2?1:2)+'</span></div><div class="sc-v">'+fmt(v)+'<small> t/h</small></div><span class="st '+(cur==='embarque'?'hi':'ok')+'">'+(cur==='embarque'?'Alta vazão':'Operando')+'</span></div>'}).join('');
+ $('shipName').textContent=s.ship;$('shipMeta').textContent=s.dest+' · 7 porões ilustrativos';$('shipWin').textContent=s.win;
+ var pct=Math.min(99,s.pct+(paused?0:tick*0.05));
+ $('shipPct').textContent=dec(pct,0);$('shipBar').style.width=pct+'%';
+ document.querySelectorAll('#holds i b').forEach(function(b,i){b.style.width=Math.max(0,Math.min(100,(pct-i*14.28)/14.28*100))+'%'});
+ $('certs').innerHTML=CERTS.map(function(c,i){var w=blk&&(i===3||i===5);return '<div class="cert"><b>'+c[0]+'</b><span>'+c[1]+'</span><br><span class="st '+(w?'warn':'ok')+'">'+(w?'Verificação em curso':'Em conformidade')+'</span></div>'}).join('');
+ $('alerts').innerHTML=s.al.map(function(a){return '<li data-l="'+a[0]+'"><span>'+a[2]+'</span><time>'+a[1]+'</time></li>'}).join('');
+ var t=Math.floor(clock)%86400,p=function(v){return String(v).padStart(2,'0')};
+ $('clock').textContent=p(Math.floor(t/3600))+':'+p(Math.floor(t%3600/60))+':'+p(t%60);
+}
+function setScn(k){cur=k;if(k==='qualidade')sel=2;seedHist();render()}
+document.querySelectorAll('.scn').forEach(function(b){b.addEventListener('click',function(){setScn(b.dataset.scn)})});
+$('cells').addEventListener('click',function(e){var b=e.target.closest('.cell');if(!b)return;sel=+b.dataset.i;renderCells();var nb=document.querySelector('.cell[data-i="'+sel+'"]');if(nb)nb.focus({preventScroll:true})});
+function setPaused(v){paused=v;$('pauseBtn').setAttribute('aria-pressed',v);$('pauseTxt').textContent=v?'Retomar telemetria simulada':'Pausar telemetria simulada';$('pauseIco').textContent=v?'▶':'❚❚';document.body.classList.toggle('paused',v)}
+$('pauseBtn').addEventListener('click',function(){setPaused(!paused)});
+if(reduce)setPaused(true);
+seedHist();render();
+setInterval(function(){if(paused)return;tick++;clock+=2;var s=S[cur];hist1.push(s.c1+Math.sin(tick*0.8)*60+Math.cos(tick*0.33)*35);hist2.push(s.c2+Math.cos(tick*0.6)*55+Math.sin(tick*0.29)*40);hist1.shift();hist2.shift();render()},2200);
+})();
+</script>
+</body>
+</html>
