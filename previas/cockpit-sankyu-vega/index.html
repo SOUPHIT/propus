@@ -13,429 +13,168 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://propus.ia.br/previas/cockpit-sankyu-vega/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230A0E15'/%3E%3Ccircle cx='24' cy='24' r='15' fill='none' stroke='%23F26522' stroke-width='6'/%3E%3Ccircle cx='24' cy='24' r='5' fill='%232E8BE6'/%3E%3C/svg%3E">
-<style>
-:root{
---bg:#0A0E15;--s1:#111827;--s2:#151D2B;--s3:#1B2536;
---line:rgba(214,226,238,.09);--line2:rgba(214,226,238,.18);
---txt:#E8EDF3;--mut:#A7B4C6;--dim:#8C9AAE;
---or:#FF3700;--or2:#F26522;--or-s:#FF8A5C;--bl:#005BAC;--bl2:#2E8BE6;--bl-s:#7FBEF5;
---em:#2FBF8A;--em-s:#6EDCB4;--am:#E3A23C;--am-s:#F2C57A;--rd:#E5534B;--rd-s:#F7A6A1;
---plate:#F3F0E9;--r:14px;--ease:cubic-bezier(.16,1,.3,1);
-color-scheme:dark;
-}
-*{box-sizing:border-box;margin:0}
-html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--txt);font:400 clamp(.975rem,.95rem + .15vw,1.0625rem)/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;overflow-x:hidden;
-background-image:radial-gradient(1100px 480px at 88% -12%,rgba(255,55,0,.13),transparent 62%),radial-gradient(900px 420px at -5% 8%,rgba(0,91,172,.22),transparent 60%),linear-gradient(rgba(214,226,238,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(214,226,238,.022) 1px,transparent 1px);background-size:auto,auto,44px 44px,44px 44px}
-.wrap{width:min(1360px,100% - clamp(24px,4vw,64px));margin-inline:auto}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.skip{position:absolute;left:-999px;top:8px;background:var(--or2);color:#0A0E15;padding:8px 14px;border-radius:8px;z-index:9}
-.skip:focus{left:12px}
-:focus-visible{outline:2px solid var(--or-s);outline-offset:3px}
-button{font:inherit;color:inherit}
-a{color:var(--or-s)}
-
-.simbar{background:#0C1220;border-bottom:1px solid rgba(242,101,34,.3);font-size:.84rem}
-.simbar .wrap{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding-block:9px}
-.badge{display:inline-flex;align-items:center;gap:8px;font-weight:750;letter-spacing:.07em;padding:4px 11px;border-radius:999px;font-size:.74rem;line-height:1.35}
-.badge i{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
-.b-con{color:#0A0E15;background:var(--or2)}
-.b-sim{color:var(--bl-s);border:1px solid rgba(127,190,245,.45);background:rgba(0,91,172,.18)}
-.simbar p{color:var(--mut);flex-basis:100%}
-
-.brandbar{border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(21,29,43,.7),transparent)}
-.brand-in{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:clamp(14px,2vw,22px);flex-wrap:wrap}
-.plate{display:flex;align-items:center;gap:clamp(14px,2vw,26px);background:var(--plate);border-radius:14px;padding:clamp(10px,1.2vw,14px) clamp(14px,1.8vw,22px);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 10px 30px -18px rgba(0,0,0,.8);max-width:100%}
-.plate img{display:block;height:auto}
-.lg-sk{width:clamp(128px,14vw,186px)}
-.lg-am{width:clamp(96px,11vw,140px)}
-.plate .sep{width:1px;align-self:stretch;background:rgba(10,14,21,.16)}
-.brand-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.top-status{display:flex;gap:10px;flex-wrap:wrap}
-.pill,.clock{border:1px solid var(--line2);background:var(--s1);border-radius:12px;padding:9px 14px}
-.pill{display:flex;align-items:center;gap:10px;font-weight:650;white-space:nowrap;font-size:.95rem}
-.pill .dot{width:10px;height:10px;border-radius:50%;background:var(--em);box-shadow:0 0 0 4px rgba(47,191,138,.18)}
-.pill[data-level="warn"]{color:var(--am-s);border-color:rgba(227,162,60,.45)}
-.pill[data-level="warn"] .dot{background:var(--am);box-shadow:0 0 0 4px rgba(227,162,60,.2)}
-.pill[data-level="crit"]{color:var(--rd-s);border-color:rgba(229,83,75,.5)}
-.pill[data-level="crit"] .dot{background:var(--rd);box-shadow:0 0 0 4px rgba(229,83,75,.22)}
-.pill[data-level="ok"]{color:var(--em-s)}
-.clock{display:grid;line-height:1.25;text-align:right}
-.clock .lbl{font-size:.68rem;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
-.clock strong{font-size:1.22rem;letter-spacing:.04em}
-.clock span:last-child{font-size:.76rem;color:var(--mut)}
-
-.hero{padding-block:clamp(22px,3vw,40px) clamp(6px,1vw,12px)}
-.kicker{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:650}
-.kicker b{color:var(--or-s);font-weight:700}
-h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(1.75rem,1.15rem + 2.2vw,3rem);line-height:1.06;letter-spacing:-.02em;text-wrap:balance;margin-top:8px}
-h1 em{font-style:italic;color:var(--bl-s)}
-.sub{color:var(--mut);margin-top:10px;max-width:68ch;text-wrap:pretty}
-.anchor{display:flex;flex-wrap:wrap;gap:6px 0;margin-top:16px;font-size:.84rem;color:var(--mut)}
-.anchor span{padding:2px 14px;border-left:1px solid var(--line2)}
-.anchor span:first-of-type{padding-left:0;border-left:0}
-.anchor b{color:var(--txt);font-weight:650}
-.anchor small{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:2px;width:100%}
-
-main{padding-block:clamp(14px,2vw,22px) 44px;display:grid;gap:clamp(14px,1.6vw,20px)}
-main>*{min-width:0}
-.cmd{display:grid;gap:10px}
-.cmd-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.lbl-up{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:650}
-.btn-pause{display:inline-flex;align-items:center;gap:9px;min-height:42px;padding:8px 16px;border-radius:999px;border:1px solid var(--line2);background:var(--s1);cursor:pointer;font-weight:600;font-size:.9rem}
-.btn-pause[aria-pressed="true"]{border-color:var(--or2);color:var(--or-s)}
-.scenarios{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.scn{display:flex;align-items:center;gap:10px;text-align:left;min-height:52px;padding:10px 14px;border-radius:12px;border:1px solid var(--line2);background:var(--s1);font-weight:600;cursor:pointer;line-height:1.3;transition:border-color .2s var(--ease),background-color .2s var(--ease)}
-.scn:hover{border-color:rgba(242,101,34,.55)}
-.scn .n{font-family:Georgia,serif;font-style:italic;color:var(--dim);font-size:1.1rem}
-.scn[aria-pressed="true"]{background:linear-gradient(180deg,#2A1A16,#1A1620);border-color:var(--or2);box-shadow:inset 0 -2px 0 var(--or2)}
-.scn[aria-pressed="true"] .n{color:var(--or-s)}
-.scn-desc{color:var(--mut);font-size:.95rem;max-width:110ch}
-
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px;border:1px solid var(--line);border-radius:16px;background:var(--s1);position:sticky;top:0;z-index:5}
-.tab{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:8px 10px;border-radius:11px;border:1px solid transparent;background:transparent;color:var(--mut);font-weight:650;font-size:.95rem;cursor:pointer;text-align:center;line-height:1.25;transition:background-color .2s var(--ease),color .2s var(--ease)}
-.tab:hover{color:var(--txt);background:var(--s2)}
-.tab .n{font-family:Georgia,serif;font-style:italic;color:var(--bl-s);font-size:1rem}
-.tab[aria-selected="true"]{background:linear-gradient(180deg,var(--s3),#16202F);color:var(--txt);border-color:rgba(46,139,230,.55);box-shadow:inset 0 -2px 0 var(--bl2)}
-.tab[aria-selected="true"] .n{color:var(--or-s)}
-.panel{display:grid;gap:clamp(14px,1.6vw,20px);animation:fade .45s var(--ease)}
-.panel[hidden]{display:none}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.kpi{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;position:relative;overflow:hidden}
-.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--bl2)}
-.kpi[data-tone="or"]::before{background:var(--or2)}
-.kpi[data-tone="warn"]::before{background:var(--am)}
-.kpi-l{font-size:.8rem;color:var(--mut);letter-spacing:.02em}
-.kpi-v{font-family:Georgia,serif;font-size:clamp(1.8rem,1.4rem + 1.2vw,2.5rem);line-height:1.1;margin-top:4px}
-.kpi-v small{font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);margin-left:6px}
-.kpi-s{font-size:.82rem;color:var(--dim);margin-top:4px}
-.bar{height:5px;border-radius:3px;background:rgba(214,226,238,.08);margin-top:10px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--bl),var(--bl-s));border-radius:3px;transition:width .6s var(--ease)}
-.bar.o i{background:linear-gradient(90deg,var(--or),var(--or-s))}
-
-.grid-2{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(14px,1.6vw,20px)}
-.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,1.8vw,24px);min-width:0;display:flex;flex-direction:column;gap:14px}
-.card-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}
-.tag{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--or-s);font-weight:700;border:1px solid rgba(242,101,34,.4);padding:2px 8px;border-radius:6px}
-.tag.b{color:var(--bl-s);border-color:rgba(46,139,230,.45)}
-h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(1.2rem,1.05rem + .5vw,1.5rem);line-height:1.2;letter-spacing:-.01em}
-.card-h .cap{margin-left:auto;font-size:.8rem;color:var(--mut)}
-h3{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:700}
-
-.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;counter-reset:f}
-.flow div{background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.86rem;position:relative}
-.flow b{display:block;font-size:.9rem}
-.flow span{color:var(--mut);font-size:.78rem}
-.flow i{font-style:normal;font-family:Georgia,serif;color:var(--or-s)}
-.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.mini div{background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.mini span{display:block;font-size:.76rem;color:var(--mut)}
-.mini b{font-size:1.15rem}
-.st{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;padding:1px 7px;border-radius:999px;margin-top:4px}
-.st.ok{color:var(--em-s);background:rgba(47,191,138,.12)}
-.st.hi{color:var(--bl-s);background:rgba(46,139,230,.18)}
-.st.warn{color:var(--am-s);background:rgba(227,162,60,.14)}
-.st.crit{color:var(--rd-s);background:rgba(229,83,75,.14)}
-.st.idle{color:var(--mut);background:rgba(214,226,238,.07)}
-
-.chart{width:100%;height:auto;display:block;background:#0C1220;border:1px solid var(--line);border-radius:12px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.8rem;color:var(--mut)}
-.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
-.alerts{list-style:none;padding:0;display:grid;gap:8px}
-.alerts li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start;background:var(--s2);border:1px solid var(--line);border-left:3px solid var(--em);border-radius:10px;padding:9px 12px;font-size:.9rem}
-.alerts li[data-l="warn"]{border-left-color:var(--am)}
-.alerts li[data-l="crit"]{border-left-color:var(--rd)}
-.alerts li[data-l="info"]{border-left-color:var(--bl2)}
-.alerts time{font-size:.76rem;color:var(--dim);white-space:nowrap}
-
-.lines{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.ln{background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:6px}
-.ln-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.ln-h b{font-size:.92rem}
-.ln-v{font-family:Georgia,serif;font-size:1.6rem;line-height:1}
-.ln-v small{font-family:system-ui,sans-serif;font-size:.76rem;color:var(--dim);margin-left:5px}
-.steps{display:grid;gap:8px}
-.step{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
-.step i{font-style:normal;font-family:Georgia,serif;color:var(--or-s);font-size:1.1rem}
-.step b{display:block;font-size:.92rem}
-.step span{font-size:.8rem;color:var(--mut)}
-.prods{display:grid;gap:9px}
-.prod{display:grid;grid-template-columns:110px 1fr auto;gap:12px;align-items:center;font-size:.9rem}
-.prod b{font-weight:650}
-.prod .bar{margin:0;height:10px;border-radius:5px}
-.prod .bar i{border-radius:5px}
-.prod span{color:var(--mut);font-size:.82rem;min-width:9ch;text-align:right}
-
-.yard{display:grid;gap:6px}
-.yr{display:grid;grid-template-columns:64px repeat(8,1fr);gap:6px;align-items:center}
-.yr .rl{font-size:.74rem;color:var(--mut);letter-spacing:.06em}
-.bay{aspect-ratio:1.35/1;border-radius:6px;border:1px solid var(--line2);background:var(--s2);cursor:pointer;position:relative;display:grid;place-items:center;padding:0;transition:border-color .2s var(--ease)}
-.bay::after{content:"";width:52%;aspect-ratio:1;border-radius:50%;border:3px solid var(--bl2);background:radial-gradient(circle,var(--bg) 34%,transparent 36%)}
-.bay[data-p="1"]::after{border-color:var(--or2)}
-.bay[data-p="2"]::after{border-color:#C9D3DF}
-.bay[data-s="vazio"]::after{border:2px dashed rgba(214,226,238,.22);background:transparent}
-.bay[data-s="reservado"]{background:repeating-linear-gradient(45deg,var(--s2) 0 5px,rgba(214,226,238,.07) 5px 10px)}
-.bay[data-s="bloqueado"]{border-color:rgba(229,83,75,.6)}
-.bay[data-s="bloqueado"]::after{border-color:var(--rd)}
-.bay[aria-pressed="true"]{border-color:var(--or-s);box-shadow:inset 0 0 0 1px var(--or-s)}
-.bay:hover{border-color:var(--bl-s)}
-.yl{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.78rem;color:var(--mut)}
-.yl i{display:inline-block;width:11px;height:11px;border-radius:50%;border:3px solid var(--bl2);vertical-align:-1px;margin-right:6px}
-.detail{background:#0C1220;border:1px solid rgba(242,101,34,.3);border-radius:12px;padding:14px 16px}
-.detail h3{color:var(--or-s);letter-spacing:.04em;text-transform:none;font-size:1rem;font-family:Georgia,serif;font-weight:500}
-.dl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 16px;margin-top:10px}
-.dl div{border-top:1px solid var(--line);padding-top:6px}
-.dl dt{font-size:.74rem;color:var(--dim)}
-.dl dd{font-weight:650;font-size:.95rem}
-.hint{font-size:.78rem;color:var(--dim)}
-.cranes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.cr{background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:4px}
-.cr-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.cr-h b{font-size:.92rem}
-.cr p{font-size:.8rem;color:var(--mut)}
-.cr .mv{font-family:Georgia,serif;font-size:1.5rem;line-height:1.1}
-.cr .mv small{font-family:system-ui,sans-serif;font-size:.74rem;color:var(--dim);margin-left:4px}
-
-.docks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.dk{text-align:left;background:var(--s2);border:1px solid var(--line2);border-radius:12px;padding:11px 12px;cursor:pointer;display:grid;gap:4px;transition:border-color .2s var(--ease)}
-.dk:hover{border-color:var(--bl-s)}
-.dk[aria-pressed="true"]{border-color:var(--or-s);box-shadow:inset 0 0 0 1px var(--or-s)}
-.dk-h{display:flex;justify-content:space-between;gap:6px;font-size:.78rem;color:var(--mut)}
-.dk b{font-size:.92rem}
-.dk p{font-size:.8rem;color:var(--mut)}
-.truck{height:34px;position:relative;margin-top:4px}
-.truck .bed{position:absolute;left:0;right:22%;bottom:6px;height:8px;border-radius:2px;background:#3A4658}
-.truck .cab{position:absolute;right:0;bottom:6px;width:18%;height:20px;border-radius:3px 6px 2px 2px;background:#4A5870}
-.truck .w{position:absolute;bottom:0;width:9px;height:9px;border-radius:50%;background:#0A0E15;border:2px solid #6B7A90}
-.truck .c{position:absolute;bottom:13px;width:22px;height:22px;border-radius:50%;border:5px solid var(--or2);background:var(--s2)}
-.truck .c.v{border-radius:4px;border-width:5px;height:16px;width:26px}
-.pos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pos div{background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:6px;justify-items:start}
-.pos svg{width:84px;height:60px}
-.pos b{font-size:.92rem}
-.pos span{font-size:.8rem;color:var(--mut)}
-.chk{list-style:none;padding:0;display:grid;gap:7px}
-.chk li{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.9rem}
-.chk .ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:800;background:rgba(47,191,138,.14);color:var(--em-s)}
-.chk li[data-s="warn"] .ic{background:rgba(227,162,60,.16);color:var(--am-s)}
-.chk li[data-s="crit"] .ic{background:rgba(229,83,75,.16);color:var(--rd-s)}
-.chk small{display:block;font-size:.76rem;color:var(--dim)}
-.chk .res{font-size:.78rem;font-weight:700;white-space:nowrap}
-.chk li[data-s="ok"] .res{color:var(--em-s)}
-.chk li[data-s="warn"] .res{color:var(--am-s)}
-.chk li[data-s="crit"] .res{color:var(--rd-s)}
-
-.foot{border-top:1px solid var(--line);background:#080B11}
-.foot-in{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;padding-block:22px;font-size:.88rem;color:var(--mut)}
-.foot strong{color:var(--txt)}
-.foot .note{width:100%;font-size:.78rem;color:var(--dim)}
-
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media (max-width:1100px){
-.grid-2{grid-template-columns:1fr}
-.scenarios,.tabs{grid-template-columns:1fr 1fr}
-.flow{grid-template-columns:repeat(3,1fr)}
-}
-@media (max-width:640px){
-.plate{width:100%;justify-content:center}
-.brand-meta{width:100%}
-.top-status{width:100%}.pill,.clock{flex:1 1 auto}
-.clock{text-align:left}
-.anchor span{padding:2px 9px}
-.kpis{grid-template-columns:1fr 1fr;gap:8px}
-.kpi{padding:12px}
-.kpi:last-child{grid-column:1/-1}
-.lines,.cranes,.docks{grid-template-columns:1fr 1fr}
-.flow{grid-template-columns:1fr 1fr}
-.mini{grid-template-columns:1fr 1fr 1fr;gap:6px}
-.mini div{padding:8px}
-.mini b{font-size:1rem}
-.scenarios,.tabs{gap:6px}
-.scn,.tab{padding:9px 10px;font-size:.88rem}
-.tab{justify-content:flex-start;text-align:left}
-.yr{grid-template-columns:44px repeat(8,1fr);gap:4px}
-.yr .rl{font-size:.68rem}
-.dl{grid-template-columns:1fr 1fr}
-.prod{grid-template-columns:88px 1fr auto;gap:8px}
-.pos{grid-template-columns:1fr 1fr}
-.chk li{grid-template-columns:24px 1fr;gap:8px}
-.chk .res{grid-column:2}
-.simbar p{font-size:.8rem}
-}
-@media (max-width:400px){
-.lines,.cranes,.docks{grid-template-columns:1fr}
-}
-</style>
+<style>:root{--bg:#0A0E15;--s1:#111827;--s2:#151D2B;--s3:#1B2536;--line:rgba(214,226,238,.09);--line2:rgba(214,226,238,.18);--txt:#E8EDF3;--mut:#A7B4C6;--dim:#8C9AAE;--or:#FF3700;--or2:#F26522;--or-s:#FF8A5C;--bl:#005BAC;--bl2:#2E8BE6;--bl-s:#7FBEF5;--em:#2FBF8A;--em-s:#6EDCB4;--am:#E3A23C;--am-s:#F2C57A;--rd:#E5534B;--rd-s:#F7A6A1;--plate:#F3F0E9;--r:14px;--ease:cubic-bezier(.16,1,.3,1);color-scheme:dark;}*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}body{background:var(--bg);color:var(--txt);font:400 clamp(.975rem,.95rem + .15vw,1.0625rem)/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;overflow-x:hidden;background-image:radial-gradient(1100px 480px at 88% -12%,rgba(255,55,0,.13),transparent 62%),radial-gradient(900px 420px at -5% 8%,rgba(0,91,172,.22),transparent 60%),linear-gradient(rgba(214,226,238,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(214,226,238,.022) 1px,transparent 1px);background-size:auto,auto,44px 44px,44px 44px}.wrap{width:min(1360px,100% - clamp(24px,4vw,64px));margin-inline:auto}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.skip{position:absolute;left:-999px;top:8px;background:var(--or2);color:#0A0E15;padding:8px 14px;border-radius:8px;z-index:9}.skip:focus{left:12px}:focus-visible{outline:2px solid var(--or-s);outline-offset:3px}button{font:inherit;color:inherit}a{color:var(--or-s)}.simbar{background:#0C1220;border-bottom:1px solid rgba(242,101,34,.3);font-size:.84rem}.simbar .wrap{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding-block:9px}.badge{display:inline-flex;align-items:center;gap:8px;font-weight:750;letter-spacing:.07em;padding:4px 11px;border-radius:999px;font-size:.74rem;line-height:1.35}.badge i{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}.b-con{color:#0A0E15;background:var(--or2)}.b-sim{color:var(--bl-s);border:1px solid rgba(127,190,245,.45);background:rgba(0,91,172,.18)}.simbar p{color:var(--mut);flex-basis:100%}.brandbar{border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(21,29,43,.7),transparent)}.brand-in{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:clamp(14px,2vw,22px);flex-wrap:wrap}.plate{display:flex;align-items:center;gap:clamp(14px,2vw,26px);background:var(--plate);border-radius:14px;padding:clamp(10px,1.2vw,14px) clamp(14px,1.8vw,22px);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 10px 30px -18px rgba(0,0,0,.8);max-width:100%}.plate img{display:block;height:auto}.lg-sk{width:clamp(128px,14vw,186px)}.lg-am{width:clamp(96px,11vw,140px)}.plate .sep{width:1px;align-self:stretch;background:rgba(10,14,21,.16)}.brand-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.top-status{display:flex;gap:10px;flex-wrap:wrap}.pill,.clock{border:1px solid var(--line2);background:var(--s1);border-radius:12px;padding:9px 14px}.pill{display:flex;align-items:center;gap:10px;font-weight:650;white-space:nowrap;font-size:.95rem}.pill .dot{width:10px;height:10px;border-radius:50%;background:var(--em);box-shadow:0 0 0 4px rgba(47,191,138,.18)}.pill[data-level="warn"]{color:var(--am-s);border-color:rgba(227,162,60,.45)}.pill[data-level="warn"] .dot{background:var(--am);box-shadow:0 0 0 4px rgba(227,162,60,.2)}.pill[data-level="crit"]{color:var(--rd-s);border-color:rgba(229,83,75,.5)}.pill[data-level="crit"] .dot{background:var(--rd);box-shadow:0 0 0 4px rgba(229,83,75,.22)}.pill[data-level="ok"]{color:var(--em-s)}.clock{display:grid;line-height:1.25;text-align:right}.clock .lbl{font-size:.68rem;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}.clock strong{font-size:1.22rem;letter-spacing:.04em}.clock span:last-child{font-size:.76rem;color:var(--mut)}.hero{padding-block:clamp(22px,3vw,40px) clamp(6px,1vw,12px)}.kicker{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:650}.kicker b{color:var(--or-s);font-weight:700}h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(1.75rem,1.15rem + 2.2vw,3rem);line-height:1.06;letter-spacing:-.02em;text-wrap:balance;margin-top:8px}h1 em{font-style:italic;color:var(--bl-s)}.sub{color:var(--mut);margin-top:10px;max-width:68ch;text-wrap:pretty}.anchor{display:flex;flex-wrap:wrap;gap:6px 0;margin-top:16px;font-size:.84rem;color:var(--mut)}.anchor span{padding:2px 14px;border-left:1px solid var(--line2)}.anchor span:first-of-type{padding-left:0;border-left:0}.anchor b{color:var(--txt);font-weight:650}.anchor small{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:2px;width:100%}main{padding-block:clamp(14px,2vw,22px) 44px;display:grid;gap:clamp(14px,1.6vw,20px)}main>*{min-width:0}.cmd{display:grid;gap:10px}.cmd-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.lbl-up{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:650}.btn-pause{display:inline-flex;align-items:center;gap:9px;min-height:42px;padding:8px 16px;border-radius:999px;border:1px solid var(--line2);background:var(--s1);cursor:pointer;font-weight:600;font-size:.9rem}.btn-pause[aria-pressed="true"]{border-color:var(--or2);color:var(--or-s)}.scenarios{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.scn{display:flex;align-items:center;gap:10px;text-align:left;min-height:52px;padding:10px 14px;border-radius:12px;border:1px solid var(--line2);background:var(--s1);font-weight:600;cursor:pointer;line-height:1.3;transition:border-color .2s var(--ease),background-color .2s var(--ease)}.scn:hover{border-color:rgba(242,101,34,.55)}.scn .n{font-family:Georgia,serif;font-style:italic;color:var(--dim);font-size:1.1rem}.scn[aria-pressed="true"]{background:linear-gradient(180deg,#2A1A16,#1A1620);border-color:var(--or2);box-shadow:inset 0 -2px 0 var(--or2)}.scn[aria-pressed="true"] .n{color:var(--or-s)}.scn-desc{color:var(--mut);font-size:.95rem;max-width:110ch}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px;border:1px solid var(--line);border-radius:16px;background:var(--s1);position:sticky;top:0;z-index:5}.tab{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:8px 10px;border-radius:11px;border:1px solid transparent;background:transparent;color:var(--mut);font-weight:650;font-size:.95rem;cursor:pointer;text-align:center;line-height:1.25;transition:background-color .2s var(--ease),color .2s var(--ease)}.tab:hover{color:var(--txt);background:var(--s2)}.tab .n{font-family:Georgia,serif;font-style:italic;color:var(--bl-s);font-size:1rem}.tab[aria-selected="true"]{background:linear-gradient(180deg,var(--s3),#16202F);color:var(--txt);border-color:rgba(46,139,230,.55);box-shadow:inset 0 -2px 0 var(--bl2)}.tab[aria-selected="true"] .n{color:var(--or-s)}.panel{display:grid;gap:clamp(14px,1.6vw,20px);animation:fade .45s var(--ease)}.panel[hidden]{display:none}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.kpi{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;position:relative;overflow:hidden}.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--bl2)}.kpi[data-tone="or"]::before{background:var(--or2)}.kpi[data-tone="warn"]::before{background:var(--am)}.kpi-l{font-size:.8rem;color:var(--mut);letter-spacing:.02em}.kpi-v{font-family:Georgia,serif;font-size:clamp(1.8rem,1.4rem + 1.2vw,2.5rem);line-height:1.1;margin-top:4px}.kpi-v small{font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);margin-left:6px}.kpi-s{font-size:.82rem;color:var(--dim);margin-top:4px}.bar{height:5px;border-radius:3px;background:rgba(214,226,238,.08);margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--bl),var(--bl-s));border-radius:3px;transition:width .6s var(--ease)}.bar.o i{background:linear-gradient(90deg,var(--or),var(--or-s))}.grid-2{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(14px,1.6vw,20px)}.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,1.8vw,24px);min-width:0;display:flex;flex-direction:column;gap:14px}.card-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}.tag{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--or-s);font-weight:700;border:1px solid rgba(242,101,34,.4);padding:2px 8px;border-radius:6px}.tag.b{color:var(--bl-s);border-color:rgba(46,139,230,.45)}h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(1.2rem,1.05rem + .5vw,1.5rem);line-height:1.2;letter-spacing:-.01em}.card-h .cap{margin-left:auto;font-size:.8rem;color:var(--mut)}h3{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:700}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;counter-reset:f}.flow div{background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.86rem;position:relative}.flow b{display:block;font-size:.9rem}.flow span{color:var(--mut);font-size:.78rem}.flow i{font-style:normal;font-family:Georgia,serif;color:var(--or-s)}.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mini div{background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.mini span{display:block;font-size:.76rem;color:var(--mut)}.mini b{font-size:1.15rem}.st{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;padding:1px 7px;border-radius:999px;margin-top:4px}.st.ok{color:var(--em-s);background:rgba(47,191,138,.12)}.st.hi{color:var(--bl-s);background:rgba(46,139,230,.18)}.st.warn{color:var(--am-s);background:rgba(227,162,60,.14)}.st.crit{color:var(--rd-s);background:rgba(229,83,75,.14)}.st.idle{color:var(--mut);background:rgba(214,226,238,.07)}.chart{width:100%;height:auto;display:block;background:#0C1220;border:1px solid var(--line);border-radius:12px}.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.8rem;color:var(--mut)}.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}.alerts{list-style:none;padding:0;display:grid;gap:8px}.alerts li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start;background:var(--s2);border:1px solid var(--line);border-left:3px solid var(--em);border-radius:10px;padding:9px 12px;font-size:.9rem}.alerts li[data-l="warn"]{border-left-color:var(--am)}.alerts li[data-l="crit"]{border-left-color:var(--rd)}.alerts li[data-l="info"]{border-left-color:var(--bl2)}.alerts time{font-size:.76rem;color:var(--dim);white-space:nowrap}.lines{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ln{background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:6px}.ln-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.ln-h b{font-size:.92rem}.ln-v{font-family:Georgia,serif;font-size:1.6rem;line-height:1}.ln-v small{font-family:system-ui,sans-serif;font-size:.76rem;color:var(--dim);margin-left:5px}.steps{display:grid;gap:8px}.step{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:9px 12px}.step i{font-style:normal;font-family:Georgia,serif;color:var(--or-s);font-size:1.1rem}.step b{display:block;font-size:.92rem}.step span{font-size:.8rem;color:var(--mut)}.prods{display:grid;gap:9px}.prod{display:grid;grid-template-columns:110px 1fr auto;gap:12px;align-items:center;font-size:.9rem}.prod b{font-weight:650}.prod .bar{margin:0;height:10px;border-radius:5px}.prod .bar i{border-radius:5px}.prod span{color:var(--mut);font-size:.82rem;min-width:9ch;text-align:right}.yard{display:grid;gap:6px}.yr{display:grid;grid-template-columns:64px repeat(8,1fr);gap:6px;align-items:center}.yr .rl{font-size:.74rem;color:var(--mut);letter-spacing:.06em}.bay{aspect-ratio:1.35/1;border-radius:6px;border:1px solid var(--line2);background:var(--s2);cursor:pointer;position:relative;display:grid;place-items:center;padding:0;transition:border-color .2s var(--ease)}.bay::after{content:"";width:52%;aspect-ratio:1;border-radius:50%;border:3px solid var(--bl2);background:radial-gradient(circle,var(--bg) 34%,transparent 36%)}.bay[data-p="1"]::after{border-color:var(--or2)}.bay[data-p="2"]::after{border-color:#C9D3DF}.bay[data-s="vazio"]::after{border:2px dashed rgba(214,226,238,.22);background:transparent}.bay[data-s="reservado"]{background:repeating-linear-gradient(45deg,var(--s2) 0 5px,rgba(214,226,238,.07) 5px 10px)}.bay[data-s="bloqueado"]{border-color:rgba(229,83,75,.6)}.bay[data-s="bloqueado"]::after{border-color:var(--rd)}.bay[aria-pressed="true"]{border-color:var(--or-s);box-shadow:inset 0 0 0 1px var(--or-s)}.bay:hover{border-color:var(--bl-s)}.yl{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.78rem;color:var(--mut)}.yl i{display:inline-block;width:11px;height:11px;border-radius:50%;border:3px solid var(--bl2);vertical-align:-1px;margin-right:6px}.detail{background:#0C1220;border:1px solid rgba(242,101,34,.3);border-radius:12px;padding:14px 16px}.detail h3{color:var(--or-s);letter-spacing:.04em;text-transform:none;font-size:1rem;font-family:Georgia,serif;font-weight:500}.dl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 16px;margin-top:10px}.dl div{border-top:1px solid var(--line);padding-top:6px}.dl dt{font-size:.74rem;color:var(--dim)}.dl dd{font-weight:650;font-size:.95rem}.hint{font-size:.78rem;color:var(--dim)}.cranes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.cr{background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:4px}.cr-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.cr-h b{font-size:.92rem}.cr p{font-size:.8rem;color:var(--mut)}.cr .mv{font-family:Georgia,serif;font-size:1.5rem;line-height:1.1}.cr .mv small{font-family:system-ui,sans-serif;font-size:.74rem;color:var(--dim);margin-left:4px}.docks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.dk{text-align:left;background:var(--s2);border:1px solid var(--line2);border-radius:12px;padding:11px 12px;cursor:pointer;display:grid;gap:4px;transition:border-color .2s var(--ease)}.dk:hover{border-color:var(--bl-s)}.dk[aria-pressed="true"]{border-color:var(--or-s);box-shadow:inset 0 0 0 1px var(--or-s)}.dk-h{display:flex;justify-content:space-between;gap:6px;font-size:.78rem;color:var(--mut)}.dk b{font-size:.92rem}.dk p{font-size:.8rem;color:var(--mut)}.truck{height:34px;position:relative;margin-top:4px}.truck .bed{position:absolute;left:0;right:22%;bottom:6px;height:8px;border-radius:2px;background:#3A4658}.truck .cab{position:absolute;right:0;bottom:6px;width:18%;height:20px;border-radius:3px 6px 2px 2px;background:#4A5870}.truck .w{position:absolute;bottom:0;width:9px;height:9px;border-radius:50%;background:#0A0E15;border:2px solid #6B7A90}.truck .c{position:absolute;bottom:13px;width:22px;height:22px;border-radius:50%;border:5px solid var(--or2);background:var(--s2)}.truck .c.v{border-radius:4px;border-width:5px;height:16px;width:26px}.pos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pos div{background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:6px;justify-items:start}.pos svg{width:84px;height:60px}.pos b{font-size:.92rem}.pos span{font-size:.8rem;color:var(--mut)}.chk{list-style:none;padding:0;display:grid;gap:7px}.chk li{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.9rem}.chk .ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:800;background:rgba(47,191,138,.14);color:var(--em-s)}.chk li[data-s="warn"] .ic{background:rgba(227,162,60,.16);color:var(--am-s)}.chk li[data-s="crit"] .ic{background:rgba(229,83,75,.16);color:var(--rd-s)}.chk small{display:block;font-size:.76rem;color:var(--dim)}.chk .res{font-size:.78rem;font-weight:700;white-space:nowrap}.chk li[data-s="ok"] .res{color:var(--em-s)}.chk li[data-s="warn"] .res{color:var(--am-s)}.chk li[data-s="crit"] .res{color:var(--rd-s)}.tuns{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tun{margin-top:clamp(14px,1.6vw,20px)}.tn{background:var(--s2);border:1px solid var(--line2);border-radius:12px;padding:12px;display:grid;gap:6px}.tn-h{display:flex;justify-content:space-between;align-items:center;gap:6px}.tn-h .st{margin-top:0}.tn p{font-size:.82rem;color:var(--mut)}.tn dl{margin-top:0}.foot{border-top:1px solid var(--line);background:#080B11}.foot-in{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;padding-block:22px;font-size:.88rem;color:var(--mut)}.foot strong{color:var(--txt)}.foot .note{width:100%;font-size:.78rem;color:var(--dim)}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}@media (max-width:1100px){.grid-2{grid-template-columns:1fr}.scenarios,.tabs{grid-template-columns:1fr 1fr}.tuns{grid-template-columns:1fr 1fr}.flow{grid-template-columns:repeat(3,1fr)}}@media (max-width:640px){.plate{width:100%;justify-content:center}.brand-meta{width:100%}.top-status{width:100%}.pill,.clock{flex:1 1 auto}.clock{text-align:left}.anchor span{padding:2px 9px}.kpis{grid-template-columns:1fr 1fr;gap:8px}.kpi{padding:12px}.kpi:last-child{grid-column:1/-1}.lines,.cranes,.docks{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr 1fr}.mini{grid-template-columns:1fr 1fr 1fr;gap:6px}.mini div{padding:8px}.mini b{font-size:1rem}.scenarios,.tabs{gap:6px}.scn,.tab{padding:9px 10px;font-size:.88rem}.tab{justify-content:flex-start;text-align:left}.yr{grid-template-columns:44px repeat(8,1fr);gap:4px}.yr .rl{font-size:.68rem}.dl{grid-template-columns:1fr 1fr}.prod{grid-template-columns:88px 1fr auto;gap:8px}.pos{grid-template-columns:1fr 1fr}.chk li{grid-template-columns:24px 1fr;gap:8px}.chk .res{grid-column:2}.simbar p{font-size:.8rem}}@media (max-width:400px){.lines,.cranes,.docks{grid-template-columns:1fr}.tuns{grid-template-columns:1fr}}</style>
 </head>
 <body>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
-
 <div class="simbar" role="note">
-  <div class="wrap">
-    <span class="badge b-con"><i aria-hidden="true"></i>APRESENTAÇÃO CONCEITUAL · SANKYU · ARCELORMITTAL VEGA (SFS/SC)</span>
-    <span class="badge b-sim"><i aria-hidden="true"></i>SIMULAÇÃO INTERATIVA · DADOS ILUSTRATIVOS</span>
-    <p>Nenhum número desta tela vem de sistemas da Sankyu ou da ArcelorMittal. Apresentação conceitual independente, sem vínculo oficial com as duas empresas.</p>
-  </div>
+<div class="wrap">
+<span class="badge b-con"><i aria-hidden="true"></i>APRESENTAÇÃO CONCEITUAL · SANKYU · ARCELORMITTAL VEGA (SFS/SC)</span>
+<span class="badge b-sim"><i aria-hidden="true"></i>SIMULAÇÃO INTERATIVA · DADOS ILUSTRATIVOS</span>
+<p>Nenhum número desta tela vem de sistemas da Sankyu ou da ArcelorMittal. Apresentação conceitual independente, sem vínculo oficial com as duas empresas.</p>
 </div>
-
+</div>
 <div class="brandbar">
-  <div class="wrap brand-in">
-    <div class="plate" aria-label="Logotipos da Sankyu e da ArcelorMittal">
-      <img class="lg-sk" src="logo-sankyu.svg" width="186" height="23" alt="Sankyu">
-      <span class="sep" aria-hidden="true"></span>
-      <img class="lg-am" src="logo-arcelormittal.svg" width="140" height="58" alt="ArcelorMittal">
-    </div>
-    <div class="brand-meta">
-      <div class="top-status">
-        <div class="pill" id="statusPill" data-level="ok"><span class="dot" aria-hidden="true"></span><span id="statusTxt">Expedição estável</span></div>
-        <div class="clock"><span class="lbl">Turno ilustrativo</span><strong id="clock">14:32:08</strong><span>Turno B · 14h–22h</span></div>
-      </div>
-    </div>
-  </div>
+<div class="wrap brand-in">
+<div class="plate" aria-label="Logotipos da Sankyu e da ArcelorMittal">
+<img class="lg-sk" src="logo-sankyu.svg" width="186" height="23" alt="Sankyu">
+<span class="sep" aria-hidden="true"></span>
+<img class="lg-am" src="logo-arcelormittal.svg" width="140" height="58" alt="ArcelorMittal">
 </div>
-
+<div class="brand-meta">
+<div class="top-status">
+<div class="pill" id="statusPill" data-level="ok"><span class="dot" aria-hidden="true"></span><span id="statusTxt">Expedição estável</span></div>
+<div class="clock"><span class="lbl">Turno ilustrativo</span><strong id="clock">14:32:08</strong><span>Turno B · 14h–22h</span></div>
+</div>
+</div>
+</div>
+</div>
 <header class="hero">
-  <div class="wrap">
-    <p class="kicker">Cockpit operacional · <b>Expedição de bobinas de aço</b> · Sankyu na ArcelorMittal Vega · São Francisco do Sul/SC</p>
-    <h1>Da embalagem ao caminhão amarrado, <em>uma visão única</em> da expedição.</h1>
-    <p class="sub">Embalagem e etiquetagem, endereçamento no pátio, pontes rolantes e carregamento conforme a Resolução CONTRAN 942/2022, em quatro frentes integradas.</p>
-    <div class="anchor"><small>Referências públicas · contexto da operação</small><span><b>2,2 milhões t/ano</b> capacidade da Vega após a Galva 3</span><span><b>Desde 2016</b> Sankyu na embalagem e expedição</span><span><b>5 produtos</b> revestidos</span><span><b>CONTRAN 942/2022</b> amarração de bobinas</span></div>
-  </div>
+<div class="wrap">
+<p class="kicker">Cockpit operacional · <b>Expedição de bobinas de aço</b> · Sankyu na ArcelorMittal Vega · São Francisco do Sul/SC</p>
+<h1>Da embalagem ao caminhão amarrado, <em>uma visão única</em> da expedição.</h1>
+<p class="sub">Embalagem e etiquetagem, endereçamento no pátio, pontes rolantes e carregamento conforme a Resolução CONTRAN 942/2022, em quatro frentes integradas.</p>
+<div class="anchor"><small>Referências públicas · contexto da operação</small><span><b>2,2 milhões t/ano</b> capacidade da Vega após a Galva 3</span><span><b>Desde 2016</b> Sankyu na embalagem e expedição</span><span><b>5 produtos</b> revestidos</span><span><b>CONTRAN 942/2022</b> amarração de bobinas</span></div>
+</div>
 </header>
-
 <main id="conteudo" class="wrap">
-  <section class="cmd" aria-labelledby="cmd-t">
-    <div class="cmd-head">
-      <h2 id="cmd-t" class="sr">Cenários de simulação</h2>
-      <p class="lbl-up">Cenário simulado · toque para alternar</p>
-      <button class="btn-pause" id="pauseBtn" type="button" aria-pressed="false"><span aria-hidden="true" id="pauseIco">❚❚</span><span id="pauseTxt">Pausar simulação ao vivo</span></button>
-    </div>
-    <div class="scenarios" role="group" aria-label="Selecionar cenário simulado">
-      <button type="button" class="scn" data-scn="normal" aria-pressed="true"><span class="n">01</span>Turno Normal</button>
-      <button type="button" class="scn" data-scn="pico" aria-pressed="false"><span class="n">02</span>Pico de Expedição</button>
-      <button type="button" class="scn" data-scn="manut" aria-pressed="false"><span class="n">03</span>Manutenção Ponte Rolante</button>
-      <button type="button" class="scn" data-scn="audit" aria-pressed="false"><span class="n">04</span>Auditoria CONTRAN 942</button>
-    </div>
-    <p class="scn-desc" id="scnDesc" aria-live="polite"></p>
-  </section>
-
-  <div class="tabs" role="tablist" aria-label="Frentes da expedição">
-    <button type="button" class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true"><span class="n">01</span>Consolidado Vega</button>
-    <button type="button" class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><span class="n">02</span>Embalagem &amp; Etiquetagem</button>
-    <button type="button" class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><span class="n">03</span>Pátio &amp; Pontes Rolantes</button>
-    <button type="button" class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1"><span class="n">04</span>Carregamento &amp; CONTRAN 942/2022</button>
-  </div>
-
-  <section class="panel" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">
-    <div class="kpis" aria-label="Indicadores consolidados da simulação">
-      <article class="kpi" data-tone="or"><p class="kpi-l">Bobinas expedidas no turno</p><p class="kpi-v"><span id="kBob">—</span><small>bobinas</small></p><p class="kpi-s" id="kBobS">—</p><div class="bar o"><i id="kBobB"></i></div></article>
-      <article class="kpi"><p class="kpi-l">Toneladas expedidas no turno</p><p class="kpi-v"><span id="kTon">—</span><small>t</small></p><p class="kpi-s" id="kTonS">—</p><div class="bar"><i id="kTonB"></i></div></article>
-      <article class="kpi"><p class="kpi-l">Permanência média do caminhão</p><p class="kpi-v"><span id="kPerm">—</span><small>min</small></p><p class="kpi-s" id="kPermS">—</p><div class="bar"><i id="kPermB"></i></div></article>
-      <article class="kpi" data-tone="or"><p class="kpi-l">Ocupação do pátio de bobinas</p><p class="kpi-v"><span id="kOcup">—</span><small>%</small></p><p class="kpi-s" id="kOcupS">—</p><div class="bar o"><i id="kOcupB"></i></div></article>
-      <article class="kpi"><p class="kpi-l">Índice de segurança do turno</p><p class="kpi-v"><span id="kSeg">—</span><small>%</small></p><p class="kpi-s" id="kSegS">—</p><div class="bar"><i id="kSegB"></i></div></article>
-      <article class="kpi" id="kpiC"><p class="kpi-l">Conformidade CONTRAN 942/2022</p><p class="kpi-v"><span id="kConf">—</span><small>%</small></p><p class="kpi-s" id="kConfS">—</p><div class="bar"><i id="kConfB"></i></div></article>
-    </div>
-    <div class="grid-2">
-      <section class="card" aria-labelledby="c1">
-        <header class="card-h"><span class="tag">Fluxo</span><h2 id="c1">Ritmo da expedição por hora</h2><span class="cap">Ilustrativo</span></header>
-        <svg class="chart" id="chart" viewBox="0 0 640 230" role="img" aria-label="Gráfico ilustrativo de bobinas embaladas e bobinas expedidas por hora"></svg>
-        <div class="legend"><span><i style="background:#FF8A5C"></i>Bobinas embaladas/h</span><span><i style="background:#7FBEF5"></i>Bobinas expedidas/h</span></div>
-        <h3>Fluxo da bobina até a saída</h3>
-        <div class="flow">
-          <div><i>01</i> <b>Embalagem</b><span>Envoltório, cintas e protetores</span></div>
-          <div><i>02</i> <b>Etiquetagem</b><span>Identificação e rastreio</span></div>
-          <div><i>03</i> <b>Pátio</b><span>Endereço rua · coluna · baia</span></div>
-          <div><i>04</i> <b>Ponte rolante</b><span>Gancho C ou tenaz</span></div>
-          <div><i>05</i> <b>Carregamento</b><span>Berço, manta e amarração</span></div>
-        </div>
-      </section>
-      <section class="card" aria-labelledby="c2">
-        <header class="card-h"><span class="tag b">Gestão</span><h2 id="c2">Alertas por exceção &amp; rotina do turno</h2></header>
-        <ul class="alerts" id="alerts" aria-live="polite"></ul>
-        <div class="mini">
-          <div><span>Caminhões no pátio</span><b id="mCam">—</b></div>
-          <div><span>Caminhões carregados</span><b id="mCar">—</b></div>
-          <div><span>Bobinas em estoque</span><b id="mEst">—</b></div>
-        </div>
-        <h3>O que o cockpit consolida</h3>
-        <p class="hint">Passagem de turno com embalagem, estoque e carregamento num só relatório; cada bobina ligada à etiqueta, ao endereço no pátio e ao checklist de amarração; desvios de segurança e de conformidade sinalizados para revisão da liderança.</p>
-      </section>
-    </div>
-  </section>
-
-  <section class="panel" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden>
-    <div class="grid-2">
-      <section class="card" aria-labelledby="e1">
-        <header class="card-h"><span class="tag">Frente 02</span><h2 id="e1">Linhas de embalagem</h2><span class="cap">Ilustrativo</span></header>
-        <div class="lines" id="lines"></div>
-        <h3>Etapas da embalagem e rastreabilidade</h3>
-        <div class="steps" id="steps"></div>
-      </section>
-      <section class="card" aria-labelledby="e2">
-        <header class="card-h"><span class="tag b">Produtos</span><h2 id="e2">Fila por produto revestido</h2><span class="cap">Galvaneal · Extragal · Usibor · Galvalume · Magnélis</span></header>
-        <div class="prods" id="prods"></div>
-        <div class="mini">
-          <div><span>Fila total</span><b id="eFila">—</b></div>
-          <div><span>Etiquetas emitidas</span><b id="eEtiq">—</b></div>
-          <div><span>Retrabalho</span><b id="eRetr">—</b></div>
-        </div>
-        <p class="hint">A embalagem varia conforme o cliente: envoltório protetor (papel ou filme), cintas de aço de unitização, protetores de borda e etiqueta de identificação. Dados ilustrativos.</p>
-      </section>
-    </div>
-  </section>
-
-  <section class="panel" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden>
-    <div class="grid-2">
-      <section class="card" aria-labelledby="y1">
-        <header class="card-h"><span class="tag">Frente 03</span><h2 id="y1">Endereçamento do pátio</h2><span class="cap">Rua · coluna · baia</span></header>
-        <p class="hint">Mapa representativo da simulação. Toque em uma baia para ver a bobina endereçada.</p>
-        <div class="yard" id="yard" role="group" aria-label="Baias do pátio"></div>
-        <div class="yl" aria-hidden="true"><span><i style="border-color:#2E8BE6"></i>Galvaneal / Extragal</span><span><i style="border-color:#F26522"></i>Usibor / Galvalume</span><span><i style="border-color:#C9D3DF"></i>Magnélis</span><span><i style="border-color:#E5534B"></i>Bloqueada</span></div>
-        <div class="detail" id="bayDetail" aria-live="polite"></div>
-      </section>
-      <section class="card" aria-labelledby="y2">
-        <header class="card-h"><span class="tag b">Movimentação</span><h2 id="y2">Pontes rolantes</h2><span class="cap">Gancho C · Tenaz</span></header>
-        <div class="cranes" id="cranes"></div>
-        <div class="mini">
-          <div><span>Movimentações/hora</span><b id="yMov">—</b></div>
-          <div><span>Pontes disponíveis</span><b id="yDisp">—</b></div>
-          <div><span>Alertas de interferência</span><b id="yInt">—</b></div>
-        </div>
-        <h3>Segurança e interferência</h3>
-        <ul class="alerts" id="craneAlerts"></ul>
-      </section>
-    </div>
-  </section>
-
-  <section class="panel" role="tabpanel" id="p4" aria-labelledby="t4" tabindex="0" hidden>
-    <div class="grid-2">
-      <section class="card" aria-labelledby="d1">
-        <header class="card-h"><span class="tag">Frente 04</span><h2 id="d1">Docas e baias de caminhões</h2><span class="cap">Toque para inspecionar</span></header>
-        <div class="docks" id="docks" role="group" aria-label="Docas de carregamento"></div>
-        <div class="pos">
-          <div><svg viewBox="0 0 84 60" aria-hidden="true"><rect x="4" y="50" width="76" height="5" rx="2" fill="#3A4658"/><rect x="16" y="40" width="52" height="9" rx="2" fill="#151D2B" stroke="#7FBEF5"/><circle cx="42" cy="25" r="19" fill="none" stroke="#F26522" stroke-width="6"/><path d="M27 8l15 12 15-12" fill="none" stroke="#E8EDF3" stroke-width="2"/></svg><b>Eixo vertical · “olho para o céu”</b><span>Apoiada na face, sobre manta de 15 mm; berço obrigatório a partir de 20 t.</span></div>
-          <div><svg viewBox="0 0 84 60" aria-hidden="true"><rect x="4" y="50" width="76" height="5" rx="2" fill="#3A4658"/><path d="M18 50l8-12h32l8 12" fill="#151D2B" stroke="#7FBEF5"/><circle cx="42" cy="30" r="19" fill="none" stroke="#F26522" stroke-width="6"/><path d="M42 30h24" stroke="#E8EDF3" stroke-width="2"/></svg><b>Eixo horizontal · “olho para o lado”</b><span>Sobre berços ou paletes travados; cinta entre 10 e 20 cm da extremidade.</span></div>
-        </div>
-      </section>
-      <section class="card" aria-labelledby="d2">
-        <header class="card-h"><span class="tag b">Norma</span><h2 id="d2">Checklist vivo · Resolução CONTRAN 942/2022</h2><span class="cap" id="chkDock">—</span></header>
-        <div class="detail" id="dockDetail"></div>
-        <ul class="chk" id="chk" aria-live="polite"></ul>
-        <p class="hint">Resumo ilustrativo da norma: resistência à ruptura de no mínimo o dobro do peso da bobina; abaixo de 20 t, mínimo de 2 amarrações de topo + 2 diretas; a partir de 20 t, mínimo de 3 de topo + 4 diretas; fixação no chassi passando por baixo da guarda lateral. Não substitui a leitura da resolução nem o procedimento interno.</p>
-      </section>
-    </div>
-  </section>
+<section class="cmd" aria-labelledby="cmd-t">
+<div class="cmd-head">
+<h2 id="cmd-t" class="sr">Cenários de simulação</h2>
+<p class="lbl-up">Cenário simulado · toque para alternar</p>
+<button class="btn-pause" id="pauseBtn" type="button" aria-pressed="false"><span aria-hidden="true" id="pauseIco">❚❚</span><span id="pauseTxt">Pausar simulação ao vivo</span></button>
+</div>
+<div class="scenarios" role="group" aria-label="Selecionar cenário simulado">
+<button type="button" class="scn" data-scn="normal" aria-pressed="true"><span class="n">01</span>Turno Normal</button>
+<button type="button" class="scn" data-scn="pico" aria-pressed="false"><span class="n">02</span>Pico de Expedição</button>
+<button type="button" class="scn" data-scn="manut" aria-pressed="false"><span class="n">03</span>Manutenção Ponte Rolante</button>
+<button type="button" class="scn" data-scn="audit" aria-pressed="false"><span class="n">04</span>Auditoria CONTRAN 942</button>
+</div>
+<p class="scn-desc" id="scnDesc" aria-live="polite"></p>
+</section>
+<div class="tabs" role="tablist" aria-label="Frentes da expedição">
+<button type="button" class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true"><span class="n">01</span>Consolidado Vega</button>
+<button type="button" class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><span class="n">02</span>Embalagem &amp; Etiquetagem</button>
+<button type="button" class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><span class="n">03</span>Pátio &amp; Pontes Rolantes</button>
+<button type="button" class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1"><span class="n">04</span>Carregamento &amp; CONTRAN 942/2022</button>
+</div>
+<section class="panel" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">
+<div class="kpis" aria-label="Indicadores consolidados da simulação">
+<article class="kpi" data-tone="or"><p class="kpi-l">Bobinas expedidas no turno</p><p class="kpi-v"><span id="kBob">—</span><small>bobinas</small></p><p class="kpi-s" id="kBobS">—</p><div class="bar o"><i id="kBobB"></i></div></article>
+<article class="kpi"><p class="kpi-l">Toneladas expedidas no turno</p><p class="kpi-v"><span id="kTon">—</span><small>t</small></p><p class="kpi-s" id="kTonS">—</p><div class="bar"><i id="kTonB"></i></div></article>
+<article class="kpi"><p class="kpi-l">Permanência média do caminhão</p><p class="kpi-v"><span id="kPerm">—</span><small>min</small></p><p class="kpi-s" id="kPermS">—</p><div class="bar"><i id="kPermB"></i></div></article>
+<article class="kpi" data-tone="or"><p class="kpi-l">Ocupação do pátio de bobinas</p><p class="kpi-v"><span id="kOcup">—</span><small>%</small></p><p class="kpi-s" id="kOcupS">—</p><div class="bar o"><i id="kOcupB"></i></div></article>
+<article class="kpi"><p class="kpi-l">Índice de segurança do turno</p><p class="kpi-v"><span id="kSeg">—</span><small>%</small></p><p class="kpi-s" id="kSegS">—</p><div class="bar"><i id="kSegB"></i></div></article>
+<article class="kpi" id="kpiC"><p class="kpi-l">Conformidade CONTRAN 942/2022</p><p class="kpi-v"><span id="kConf">—</span><small>%</small></p><p class="kpi-s" id="kConfS">—</p><div class="bar"><i id="kConfB"></i></div></article>
+</div>
+<div class="grid-2">
+<section class="card" aria-labelledby="c1">
+<header class="card-h"><span class="tag">Fluxo</span><h2 id="c1">Ritmo da expedição por hora</h2><span class="cap">Ilustrativo</span></header>
+<svg class="chart" id="chart" viewBox="0 0 640 230" role="img" aria-label="Gráfico ilustrativo de bobinas embaladas e bobinas expedidas por hora"></svg>
+<div class="legend"><span><i style="background:#FF8A5C"></i>Bobinas embaladas/h</span><span><i style="background:#7FBEF5"></i>Bobinas expedidas/h</span></div>
+<h3>Fluxo da bobina até a saída</h3>
+<div class="flow">
+<div><i>01</i> <b>Embalagem</b><span>Envoltório, cintas e protetores</span></div>
+<div><i>02</i> <b>Etiquetagem</b><span>Identificação e rastreio</span></div>
+<div><i>03</i> <b>Pátio</b><span>Endereço rua · coluna · baia</span></div>
+<div><i>04</i> <b>Ponte rolante</b><span>Gancho C ou tenaz</span></div>
+<div><i>05</i> <b>Carregamento</b><span>Berço, manta e amarração</span></div>
+</div>
+</section>
+<section class="card" aria-labelledby="c2">
+<header class="card-h"><span class="tag b">Gestão</span><h2 id="c2">Alertas por exceção &amp; rotina do turno</h2></header>
+<ul class="alerts" id="alerts" aria-live="polite"></ul>
+<div class="mini">
+<div><span>Caminhões no pátio</span><b id="mCam">—</b></div>
+<div><span>Caminhões carregados</span><b id="mCar">—</b></div>
+<div><span>Bobinas em estoque</span><b id="mEst">—</b></div>
+</div>
+<h3>O que o cockpit consolida</h3>
+<p class="hint">Passagem de turno com embalagem, estoque e carregamento num só relatório; cada bobina ligada à etiqueta, ao endereço no pátio e ao checklist de amarração; desvios de segurança e de conformidade sinalizados para revisão da liderança.</p>
+</section>
+</div>
+</section>
+<section class="panel" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden>
+<div class="grid-2">
+<section class="card" aria-labelledby="e1">
+<header class="card-h"><span class="tag">Frente 02</span><h2 id="e1">Linhas de embalagem</h2><span class="cap">Ilustrativo</span></header>
+<div class="lines" id="lines"></div>
+<h3>Etapas da embalagem e rastreabilidade</h3>
+<div class="steps" id="steps"></div>
+</section>
+<section class="card" aria-labelledby="e2">
+<header class="card-h"><span class="tag b">Produtos</span><h2 id="e2">Fila por produto revestido</h2><span class="cap">Galvaneal · Extragal · Usibor · Galvalume · Magnélis</span></header>
+<div class="prods" id="prods"></div>
+<div class="mini">
+<div><span>Fila total</span><b id="eFila">—</b></div>
+<div><span>Etiquetas emitidas</span><b id="eEtiq">—</b></div>
+<div><span>Retrabalho</span><b id="eRetr">—</b></div>
+</div>
+<p class="hint">A embalagem varia conforme o cliente: envoltório protetor (papel ou filme), cintas de aço de unitização, protetores de borda e etiqueta de identificação. Dados ilustrativos.</p>
+</section>
+</div>
+</section>
+<section class="panel" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden>
+<div class="grid-2">
+<section class="card" aria-labelledby="y1">
+<header class="card-h"><span class="tag">Frente 03</span><h2 id="y1">Endereçamento do pátio</h2><span class="cap">Rua · coluna · baia</span></header>
+<p class="hint">Mapa representativo da simulação. Toque em uma baia para ver a bobina endereçada.</p>
+<div class="yard" id="yard" role="group" aria-label="Baias do pátio"></div>
+<div class="yl" aria-hidden="true"><span><i style="border-color:#2E8BE6"></i>Galvaneal / Extragal</span><span><i style="border-color:#F26522"></i>Usibor / Galvalume</span><span><i style="border-color:#C9D3DF"></i>Magnélis</span><span><i style="border-color:#E5534B"></i>Bloqueada</span></div>
+<div class="detail" id="bayDetail" aria-live="polite"></div>
+</section>
+<section class="card" aria-labelledby="y2">
+<header class="card-h"><span class="tag b">Movimentação</span><h2 id="y2">Pontes rolantes</h2><span class="cap">Gancho C · Tenaz</span></header>
+<div class="cranes" id="cranes"></div>
+<div class="mini">
+<div><span>Movimentações/hora</span><b id="yMov">—</b></div>
+<div><span>Pontes disponíveis</span><b id="yDisp">—</b></div>
+<div><span>Alertas de interferência</span><b id="yInt">—</b></div>
+</div>
+<h3>Segurança e interferência</h3>
+<ul class="alerts" id="craneAlerts"></ul>
+</section>
+</div>
+</section>
+<section class="panel" role="tabpanel" id="p4" aria-labelledby="t4" tabindex="0" hidden>
+<div class="grid-2">
+<section class="card" aria-labelledby="d1">
+<header class="card-h"><span class="tag">Frente 04</span><h2 id="d1">Docas e baias de caminhões</h2><span class="cap">Toque para inspecionar</span></header>
+<div class="docks" id="docks" role="group" aria-label="Docas de carregamento"></div>
+<div class="pos">
+<div><svg viewBox="0 0 84 60" aria-hidden="true"><rect x="4" y="50" width="76" height="5" rx="2" fill="#3A4658"/><rect x="16" y="40" width="52" height="9" rx="2" fill="#151D2B" stroke="#7FBEF5"/><circle cx="42" cy="25" r="19" fill="none" stroke="#F26522" stroke-width="6"/><path d="M27 8l15 12 15-12" fill="none" stroke="#E8EDF3" stroke-width="2"/></svg><b>Eixo vertical · “olho para o céu”</b><span>Apoiada na face, sobre manta de 15 mm; berço obrigatório a partir de 20 t.</span></div>
+<div><svg viewBox="0 0 84 60" aria-hidden="true"><rect x="4" y="50" width="76" height="5" rx="2" fill="#3A4658"/><path d="M18 50l8-12h32l8 12" fill="#151D2B" stroke="#7FBEF5"/><circle cx="42" cy="30" r="19" fill="none" stroke="#F26522" stroke-width="6"/><path d="M42 30h24" stroke="#E8EDF3" stroke-width="2"/></svg><b>Eixo horizontal · “olho para o lado”</b><span>Sobre berços ou paletes travados; cinta entre 10 e 20 cm da extremidade.</span></div>
+</div>
+</section>
+<section class="card" aria-labelledby="d2">
+<header class="card-h"><span class="tag b">Norma</span><h2 id="d2">Checklist vivo · Resolução CONTRAN 942/2022</h2><span class="cap" id="chkDock">—</span></header>
+<div class="detail" id="dockDetail"></div>
+<ul class="chk" id="chk" aria-live="polite"></ul>
+<p class="hint">Resumo ilustrativo da norma: resistência à ruptura de no mínimo o dobro do peso da bobina; abaixo de 20 t, mínimo de 2 amarrações de topo + 2 diretas; a partir de 20 t, mínimo de 3 de topo + 4 diretas; fixação no chassi passando por baixo da guarda lateral. Não substitui a leitura da resolução nem o procedimento interno.</p>
+</section>
+</div>
+<section class="card tun" aria-labelledby="tn1">
+<header class="card-h"><span class="tag b">Túneis</span><h2 id="tn1">Túneis de Carregamento A, B, C e D (tempo real simulado)</h2><span class="cap">Simulação ilustrativa · sem conexão com a TI</span></header>
+<div class="tuns" id="tuns" role="group" aria-label="Túneis de carregamento A, B, C e D"></div>
+</section>
+</section>
 </main>
-
 <footer class="foot">
-  <div class="wrap foot-in">
-    <p><strong>Propus · Ricardo Rückert</strong> — Engenharia de Prompt e Inteligência Artificial Especializada · <a href="https://propus.ia.br">propus.ia.br</a></p>
-    <p class="note">Apresentação conceitual com simulação interativa e dados ilustrativos. Capacidade de 2,2 milhões t/ano, produtos revestidos e atuação da Sankyu desde 2016 são referências públicas; a Resolução CONTRAN nº 942/2022 rege a amarração de bobinas. Logotipos pertencem aos seus titulares e aparecem apenas para identificar a operação apresentada.</p>
-  </div>
+<div class="wrap foot-in">
+<p><strong>Propus · Ricardo Rückert</strong> — Engenharia de Prompt e Inteligência Artificial Especializada · <a href="https://propus.ia.br">propus.ia.br</a></p>
+<p class="note">Apresentação conceitual com simulação interativa e dados ilustrativos. Capacidade de 2,2 milhões t/ano, produtos revestidos e atuação da Sankyu desde 2016 são referências públicas; a Resolução CONTRAN nº 942/2022 rege a amarração de bobinas. Logotipos pertencem aos seus titulares e aparecem apenas para identificar a operação apresentada.</p>
+</div>
 </footer>
-
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)};
@@ -445,106 +184,121 @@ var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var PROD=['Galvaneal','Extragal','Usibor','Galvalume','Magnélis'];
 var S={
 normal:{st:'Expedição estável',lv:'ok',desc:'Turno normal: linhas de embalagem em ritmo regular, quatro pontes rolantes disponíveis e carregamentos conferidos conforme a CONTRAN 942/2022.',bob:86,ton:1510,perm:52,ocup:71,seg:98.6,conf:99.2,cam:7,car:11,est:1240,fila:38,etiq:412,retr:0.8,mov:34,int:0,emb:24,exp:21,
- al:[['ok','14:28','Carregamento da Doca 03 liberado após checklist completo.'],['info','14:11','Lote de Magnélis etiquetado e endereçado na Rua C.'],['ok','13:52','Passagem de turno anterior sem pendências de amarração.']]},
+al:[['ok','14:28','Carregamento da Doca 03 liberado após checklist completo.'],['info','14:11','Lote de Magnélis etiquetado e endereçado na Rua C.'],['ok','13:52','Passagem de turno anterior sem pendências de amarração.']]},
 pico:{st:'Pico de expedição',lv:'warn',desc:'Pico de expedição: mais caminhões aguardando, pátio mais ocupado e permanência maior. As linhas e pontes operam próximas do limite simulado.',bob:124,ton:2260,perm:78,ocup:88,seg:97.1,conf:98.4,cam:14,car:16,est:1390,fila:72,etiq:588,retr:1.4,mov:46,int:2,emb:33,exp:30,
- al:[['warn','14:30','Fila de 14 caminhões: priorizar docas com checklist já iniciado.'],['warn','14:17','Pátio acima de 85% de ocupação ilustrativa.'],['info','14:02','Linha 03 reforçada para atender Usibor e Galvalume.']]},
+al:[['warn','14:30','Fila de 14 caminhões: priorizar docas com checklist já iniciado.'],['warn','14:17','Pátio acima de 85% de ocupação ilustrativa.'],['info','14:02','Linha 03 reforçada para atender Usibor e Galvalume.']]},
 manut:{st:'Ponte rolante PR-03 em manutenção',lv:'warn',desc:'Manutenção da ponte rolante PR-03: movimentações por hora reduzidas, área isolada e redistribuição das bobinas entre as demais pontes.',bob:64,ton:1090,perm:69,ocup:76,seg:98.9,conf:99.0,cam:9,car:8,est:1295,fila:55,etiq:318,retr:0.9,mov:23,int:1,emb:19,exp:15,
- al:[['warn','14:26','PR-03 bloqueada para manutenção: área sinalizada e isolada.'],['info','14:09','Movimentações redistribuídas para PR-01, PR-02 e PR-04.'],['ok','13:40','Nenhuma pessoa na zona de içamento durante a manutenção.']]},
+al:[['warn','14:26','PR-03 bloqueada para manutenção: área sinalizada e isolada.'],['info','14:09','Movimentações redistribuídas para PR-01, PR-02 e PR-04.'],['ok','13:40','Nenhuma pessoa na zona de içamento durante a manutenção.']]},
 audit:{st:'Auditoria CONTRAN 942 em curso',lv:'crit',desc:'Auditoria CONTRAN 942: um carregamento simulado na Doca 05 ficou retido por cinta passando sobre a guarda lateral e berço ausente em bobina acima de 20 t.',bob:79,ton:1420,perm:64,ocup:73,seg:96.4,conf:94.1,cam:8,car:9,est:1252,fila:41,etiq:386,retr:1.1,mov:31,int:0,emb:22,exp:18,
- al:[['crit','14:31','Doca 05 retida: cinta sobre a guarda lateral e bobina ≥ 20 t sem berço.'],['warn','14:20','Reinspeção dos dispositivos de amarração antes de liberar.'],['info','14:05','Auditoria acompanha 6 docas; 5 em conformidade.']]}
+al:[['crit','14:31','Doca 05 retida: cinta sobre a guarda lateral e bobina ≥ 20 t sem berço.'],['warn','14:20','Reinspeção dos dispositivos de amarração antes de liberar.'],['info','14:05','Auditoria acompanha 6 docas; 5 em conformidade.']]}
 };
 var cur='normal',paused=false,tick=0,clock=14*3600+32*60+8,selBay=10,selDock=0;
 var jit=function(a,i){return paused?0:Math.sin(tick*0.7+a*1.3+i)*a};
 function setTxt(id,v){$(id).textContent=v}
 function setBar(id,p){$(id).style.width=Math.max(0,Math.min(100,p))+'%'}
-
 function renderK(){var s=S[cur];
- var bob=s.bob+jit(1.5,1),ton=s.ton+jit(18,2),perm=s.perm+jit(1.2,3),oc=s.ocup+jit(.6,4);
- setTxt('kBob',fmt(bob));setTxt('kBobS','Meta ilustrativa do turno: 120 bobinas');setBar('kBobB',bob/120*100);
- setTxt('kTon',fmt(ton));setTxt('kTonS','Peso médio ilustrativo de '+dec(ton/bob,1)+' t por bobina');setBar('kTonB',ton/2400*100);
- setTxt('kPerm',fmt(perm));setTxt('kPermS',perm>70?'Acima da referência ilustrativa de 60 min':'Dentro da referência ilustrativa de 60 min');setBar('kPermB',perm/100*100);
- setTxt('kOcup',fmt(oc));setTxt('kOcupS',fmt(s.est)+' bobinas endereçadas');setBar('kOcupB',oc);
- setTxt('kSeg',dec(s.seg,1));setTxt('kSegS','Aderência a procedimentos de segurança');setBar('kSegB',s.seg);
- setTxt('kConf',dec(s.conf,1));setTxt('kConfS',cur==='audit'?'1 carregamento retido para correção':'Carregamentos conferidos sem pendência');setBar('kConfB',s.conf);
- $('kpiC').dataset.tone=cur==='audit'?'warn':'';
- setTxt('mCam',s.cam);setTxt('mCar',s.car);setTxt('mEst',fmt(s.est));
- $('alerts').innerHTML=s.al.map(function(a){return '<li data-l="'+a[0]+'"><span>'+a[2]+'</span><time>'+a[1]+'</time></li>'}).join('');
- drawChart(s);
+var bob=s.bob+jit(1.5,1),ton=s.ton+jit(18,2),perm=s.perm+jit(1.2,3),oc=s.ocup+jit(.6,4);
+setTxt('kBob',fmt(bob));setTxt('kBobS','Meta ilustrativa do turno: 120 bobinas');setBar('kBobB',bob/120*100);
+setTxt('kTon',fmt(ton));setTxt('kTonS','Peso médio ilustrativo de '+dec(ton/bob,1)+' t por bobina');setBar('kTonB',ton/2400*100);
+setTxt('kPerm',fmt(perm));setTxt('kPermS',perm>70?'Acima da referência ilustrativa de 60 min':'Dentro da referência ilustrativa de 60 min');setBar('kPermB',perm/100*100);
+setTxt('kOcup',fmt(oc));setTxt('kOcupS',fmt(s.est)+' bobinas endereçadas');setBar('kOcupB',oc);
+setTxt('kSeg',dec(s.seg,1));setTxt('kSegS','Aderência a procedimentos de segurança');setBar('kSegB',s.seg);
+setTxt('kConf',dec(s.conf,1));setTxt('kConfS',cur==='audit'?'1 carregamento retido para correção':'Carregamentos conferidos sem pendência');setBar('kConfB',s.conf);
+$('kpiC').dataset.tone=cur==='audit'?'warn':'';
+setTxt('mCam',s.cam);setTxt('mCar',s.car);setTxt('mEst',fmt(s.est));
+$('alerts').innerHTML=s.al.map(function(a){return '<li data-l="'+a[0]+'"><span>'+a[2]+'</span><time>'+a[1]+'</time></li>'}).join('');
+drawChart(s);
 }
 function drawChart(s){var W=640,H=230,L=38,R=12,T=14,B=30,n=12,mx=40;
- var x=function(i){return L+i*(W-L-R)/(n-1)},y=function(v){return T+(1-v/mx)*(H-T-B)};
- var g='';for(var k=0;k<=4;k++){var v=k*10;g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="rgba(214,226,238,.08)"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" fill="#8C9AAE" font-size="11" text-anchor="end">'+v+'</text>'}
- var p1=[],p2=[];for(var i=0;i<n;i++){p1.push(x(i)+','+y(s.emb+(Math.sin(i*.9+tick*.15)*3.2+Math.cos(i*1.7)*1.8)*s.emb/24));p2.push(x(i)+','+y(s.exp+(Math.cos(i*.7+tick*.12)*2.8+Math.sin(i*1.9)*1.6)*s.exp/21));if(i%2===0)g+='<text x="'+x(i)+'" y="'+(H-9)+'" fill="#8C9AAE" font-size="11" text-anchor="middle">'+(6+i)+'h</text>'}
- g+='<polyline fill="none" stroke="#FF8A5C" stroke-width="2.4" stroke-linejoin="round" points="'+p1.join(' ')+'"/><polyline fill="none" stroke="#7FBEF5" stroke-width="2.4" stroke-linejoin="round" points="'+p2.join(' ')+'"/>';
- $('chart').innerHTML=g;
+var x=function(i){return L+i*(W-L-R)/(n-1)},y=function(v){return T+(1-v/mx)*(H-T-B)};
+var g='';for(var k=0;k<=4;k++){var v=k*10;g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="rgba(214,226,238,.08)"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" fill="#8C9AAE" font-size="11" text-anchor="end">'+v+'</text>'}
+var p1=[],p2=[];for(var i=0;i<n;i++){p1.push(x(i)+','+y(s.emb+(Math.sin(i*.9+tick*.15)*3.2+Math.cos(i*1.7)*1.8)*s.emb/24));p2.push(x(i)+','+y(s.exp+(Math.cos(i*.7+tick*.12)*2.8+Math.sin(i*1.9)*1.6)*s.exp/21));if(i%2===0)g+='<text x="'+x(i)+'" y="'+(H-9)+'" fill="#8C9AAE" font-size="11" text-anchor="middle">'+(6+i)+'h</text>'}
+g+='<polyline fill="none" stroke="#FF8A5C" stroke-width="2.4" stroke-linejoin="round" points="'+p1.join(' ')+'"/><polyline fill="none" stroke="#7FBEF5" stroke-width="2.4" stroke-linejoin="round" points="'+p2.join(' ')+'"/>';
+$('chart').innerHTML=g;
 }
 function renderEmb(){var s=S[cur],pk=cur==='pico';
- var L=[['Linha 01','Galvaneal · Extragal',s.emb*.36],['Linha 02','Usibor · Galvalume',s.emb*.34],['Linha 03','Magnélis · especiais',s.emb*.3]];
- $('lines').innerHTML=L.map(function(l,i){var hi=pk&&i<3;return '<div class="ln"><div class="ln-h"><b>'+l[0]+'</b><span class="st '+(hi?'warn':'ok')+'">'+(hi?'Ritmo alto':'Operando')+'</span></div><p class="ln-v">'+dec(l[2]+jit(.4,i),1)+'<small>bobinas/h</small></p><span class="hint">'+l[1]+'</span><div class="bar o"><i style="width:'+Math.min(100,l[2]/12*100)+'%"></i></div></div>'}).join('');
- var st=[['Envoltório protetor','Papel ou filme conforme o cliente',99],['Cintas de aço','Unitização circunferencial e pelo olho',99],['Protetores de borda','Proteção das bordas internas e externas',98],['Etiquetagem','Identificação da bobina e rastreabilidade',cur==='audit'?97:100]];
- $('steps').innerHTML=st.map(function(e,i){return '<div class="step"><i>0'+(i+1)+'</i><div><b>'+e[0]+'</b><span>'+e[1]+'</span></div><span class="st ok">'+e[2]+'% conformes</span></div>'}).join('');
- var q=[9,7,8,6,8].map(function(v,i){return Math.round(v*s.fila/38)});var tot=q.reduce(function(a,b){return a+b},0),mx=Math.max.apply(null,q);
- $('prods').innerHTML=PROD.map(function(p,i){return '<div class="prod"><b>'+p+'</b><div class="bar '+(i%2?'':'o')+'"><i style="width:'+(q[i]/mx*100)+'%"></i></div><span>'+q[i]+' bobinas</span></div>'}).join('');
- setTxt('eFila',tot);setTxt('eEtiq',fmt(s.etiq));setTxt('eRetr',dec(s.retr,1)+'%');
+var L=[['Linha 01','Galvaneal · Extragal',s.emb*.36],['Linha 02','Usibor · Galvalume',s.emb*.34],['Linha 03','Magnélis · especiais',s.emb*.3]];
+$('lines').innerHTML=L.map(function(l,i){var hi=pk&&i<3;return '<div class="ln"><div class="ln-h"><b>'+l[0]+'</b><span class="st '+(hi?'warn':'ok')+'">'+(hi?'Ritmo alto':'Operando')+'</span></div><p class="ln-v">'+dec(l[2]+jit(.4,i),1)+'<small>bobinas/h</small></p><span class="hint">'+l[1]+'</span><div class="bar o"><i style="width:'+Math.min(100,l[2]/12*100)+'%"></i></div></div>'}).join('');
+var st=[['Envoltório protetor','Papel ou filme conforme o cliente',99],['Cintas de aço','Unitização circunferencial e pelo olho',99],['Protetores de borda','Proteção das bordas internas e externas',98],['Etiquetagem','Identificação da bobina e rastreabilidade',cur==='audit'?97:100]];
+$('steps').innerHTML=st.map(function(e,i){return '<div class="step"><i>0'+(i+1)+'</i><div><b>'+e[0]+'</b><span>'+e[1]+'</span></div><span class="st ok">'+e[2]+'% conformes</span></div>'}).join('');
+var q=[9,7,8,6,8].map(function(v,i){return Math.round(v*s.fila/38)});var tot=q.reduce(function(a,b){return a+b},0),mx=Math.max.apply(null,q);
+$('prods').innerHTML=PROD.map(function(p,i){return '<div class="prod"><b>'+p+'</b><div class="bar '+(i%2?'':'o')+'"><i style="width:'+(q[i]/mx*100)+'%"></i></div><span>'+q[i]+' bobinas</span></div>'}).join('');
+setTxt('eFila',tot);setTxt('eEtiq',fmt(s.etiq));setTxt('eRetr',dec(s.retr,1)+'%');
 }
 var ROWS=['Rua A','Rua B','Rua C','Rua D'],COLS=8;
 function bayData(r,c){var k=(r*COLS+c),s=S[cur];
- var st=k%7===3?'vazio':k%11===5?'reservado':'ocupado';
- if(cur==='manut'&&(k===19||k===20))st='bloqueado';
- if(cur==='pico'&&st!=='ocupado'&&k%2===0)st='ocupado';
- var p=k%5;return {st:st,prod:PROD[p],pc:p<2?0:p<4?1:2,peso:8+(k*37%190)/10,cli:'Cliente ilustrativo '+String.fromCharCode(65+k%6),end:ROWS[r]+' · Coluna '+(c+1)+' · Baia '+String(k+1).padStart(2,'0'),etq:'VG-2612-'+String(4100+k*3)}
+var st=k%7===3?'vazio':k%11===5?'reservado':'ocupado';
+if(cur==='manut'&&(k===19||k===20))st='bloqueado';
+if(cur==='pico'&&st!=='ocupado'&&k%2===0)st='ocupado';
+var p=k%5;return {st:st,prod:PROD[p],pc:p<2?0:p<4?1:2,peso:8+(k*37%190)/10,cli:'Cliente ilustrativo '+String.fromCharCode(65+k%6),end:ROWS[r]+' · Coluna '+(c+1)+' · Baia '+String(k+1).padStart(2,'0'),etq:'VG-2612-'+String(4100+k*3)}
 }
 function renderYard(){var h='<div class="yr"><span class="rl"></span>'+[1,2,3,4,5,6,7,8].map(function(c){return '<span class="rl" style="text-align:center">C'+c+'</span>'}).join('')+'</div>';
- for(var r=0;r<4;r++){h+='<div class="yr"><span class="rl">'+ROWS[r]+'</span>';for(var c=0;c<8;c++){var b=bayData(r,c),k=r*COLS+c;h+='<button type="button" class="bay" data-k="'+k+'" data-s="'+b.st+'" data-p="'+b.pc+'" aria-pressed="'+(k===selBay)+'" aria-label="'+b.end+' · '+(b.st==='ocupado'?b.prod:b.st)+'"></button>'}h+='</div>'}
- $('yard').innerHTML=h;renderBay();
+for(var r=0;r<4;r++){h+='<div class="yr"><span class="rl">'+ROWS[r]+'</span>';for(var c=0;c<8;c++){var b=bayData(r,c),k=r*COLS+c;h+='<button type="button" class="bay" data-k="'+k+'" data-s="'+b.st+'" data-p="'+b.pc+'" aria-pressed="'+(k===selBay)+'" aria-label="'+b.end+' · '+(b.st==='ocupado'?b.prod:b.st)+'"></button>'}h+='</div>'}
+$('yard').innerHTML=h;renderBay();
 }
 function renderBay(){var b=bayData(Math.floor(selBay/COLS),selBay%COLS),occ=b.st==='ocupado'||b.st==='bloqueado';
- var lab={ocupado:'Ocupada',vazio:'Vazia',reservado:'Reservada',bloqueado:'Bloqueada · manutenção'}[b.st];
- $('bayDetail').innerHTML='<h3>'+b.end+'</h3><dl class="dl"><div><dt>Situação</dt><dd>'+lab+'</dd></div><div><dt>Produto</dt><dd>'+(occ?b.prod:'—')+'</dd></div><div><dt>Peso ilustrativo</dt><dd>'+(occ?dec(b.peso,1)+' t':'—')+'</dd></div><div><dt>Etiqueta</dt><dd>'+(occ?b.etq:'—')+'</dd></div><div><dt>Destino</dt><dd>'+(occ?b.cli:'—')+'</dd></div><div><dt>Posição sugerida</dt><dd>'+(occ?(b.peso>=20?'Eixo horizontal ou berço':'Eixo vertical ou horizontal'):'—')+'</dd></div></dl>';
+var lab={ocupado:'Ocupada',vazio:'Vazia',reservado:'Reservada',bloqueado:'Bloqueada · manutenção'}[b.st];
+$('bayDetail').innerHTML='<h3>'+b.end+'</h3><dl class="dl"><div><dt>Situação</dt><dd>'+lab+'</dd></div><div><dt>Produto</dt><dd>'+(occ?b.prod:'—')+'</dd></div><div><dt>Peso ilustrativo</dt><dd>'+(occ?dec(b.peso,1)+' t':'—')+'</dd></div><div><dt>Etiqueta</dt><dd>'+(occ?b.etq:'—')+'</dd></div><div><dt>Destino</dt><dd>'+(occ?b.cli:'—')+'</dd></div><div><dt>Posição sugerida</dt><dd>'+(occ?(b.peso>=20?'Eixo horizontal ou berço':'Eixo vertical ou horizontal'):'—')+'</dd></div></dl>';
 }
 function renderCranes(){var s=S[cur];
- var C=[['PR-01','Gancho C','Ruas A–B'],['PR-02','Tenaz','Ruas B–C'],['PR-03','Gancho C','Ruas C–D'],['PR-04','Tenaz','Docas 01–06']];
- $('cranes').innerHTML=C.map(function(c,i){var m=cur==='manut'&&i===2;var mv=m?0:s.mov/3.4+jit(.6,i);return '<div class="cr"><div class="cr-h"><b>'+c[0]+' · '+c[1]+'</b><span class="st '+(m?'crit':(cur==='pico'?'warn':'ok'))+'">'+(m?'Manutenção':'Operando')+'</span></div><p class="mv">'+dec(mv,1)+'<small>mov/h</small></p><p>'+c[2]+' · operador habilitado</p></div>'}).join('');
- setTxt('yMov',dec(s.mov+jit(.8,2),0));setTxt('yDisp',(cur==='manut'?3:4)+' de 4');setTxt('yInt',s.int);
- var A=cur==='manut'?[['crit','PR-03','Área isolada; içamento proibido durante a manutenção.'],['info','Rotas','Bobinas das Ruas C–D atendidas por PR-02 e PR-04.']]:cur==='pico'?[['warn','Cruzamento','Duas pontes na mesma rua: respeitar distância mínima e sinalização.'],['warn','Docas','Movimentação simultânea próxima à Doca 02.']]:[['ok','Zona de içamento','Livre de pessoas durante as movimentações.'],['info','Acessório','Gancho C passado pelo olho da bobina; tenaz pelas faces.']];
- $('craneAlerts').innerHTML=A.map(function(a){return '<li data-l="'+a[0]+'"><span>'+a[2]+'</span><time>'+a[1]+'</time></li>'}).join('');
+var C=[['PR-01','Gancho C','Ruas A–B'],['PR-02','Tenaz','Ruas B–C'],['PR-03','Gancho C','Ruas C–D'],['PR-04','Tenaz','Docas 01–06']];
+$('cranes').innerHTML=C.map(function(c,i){var m=cur==='manut'&&i===2;var mv=m?0:s.mov/3.4+jit(.6,i);return '<div class="cr"><div class="cr-h"><b>'+c[0]+' · '+c[1]+'</b><span class="st '+(m?'crit':(cur==='pico'?'warn':'ok'))+'">'+(m?'Manutenção':'Operando')+'</span></div><p class="mv">'+dec(mv,1)+'<small>mov/h</small></p><p>'+c[2]+' · operador habilitado</p></div>'}).join('');
+setTxt('yMov',dec(s.mov+jit(.8,2),0));setTxt('yDisp',(cur==='manut'?3:4)+' de 4');setTxt('yInt',s.int);
+var A=cur==='manut'?[['crit','PR-03','Área isolada; içamento proibido durante a manutenção.'],['info','Rotas','Bobinas das Ruas C–D atendidas por PR-02 e PR-04.']]:cur==='pico'?[['warn','Cruzamento','Duas pontes na mesma rua: respeitar distância mínima e sinalização.'],['warn','Docas','Movimentação simultânea próxima à Doca 02.']]:[['ok','Zona de içamento','Livre de pessoas durante as movimentações.'],['info','Acessório','Gancho C passado pelo olho da bobina; tenaz pelas faces.']];
+$('craneAlerts').innerHTML=A.map(function(a){return '<li data-l="'+a[0]+'"><span>'+a[2]+'</span><time>'+a[1]+'</time></li>'}).join('');
 }
 var DOCKS=[
- {n:'Doca 01',tp:'Bobineira',pos:'h',peso:18.4,prod:'Galvaneal',st:'Carregando'},
- {n:'Doca 02',tp:'Convencional',pos:'v',peso:14.2,prod:'Extragal',st:'Amarração'},
- {n:'Doca 03',tp:'Bobineira',pos:'h',peso:22.6,prod:'Usibor',st:'Liberada'},
- {n:'Doca 04',tp:'Convencional',pos:'v',peso:11.8,prod:'Galvalume',st:'Aguardando'},
- {n:'Doca 05',tp:'Convencional',pos:'v',peso:23.1,prod:'Magnélis',st:'Em conferência'},
- {n:'Doca 06',tp:'Bobineira',pos:'h',peso:16.9,prod:'Extragal',st:'Carregando'}
+{n:'Doca 01',tp:'Bobineira',pos:'h',peso:18.4,prod:'Galvaneal',st:'Carregando'},
+{n:'Doca 02',tp:'Convencional',pos:'v',peso:14.2,prod:'Extragal',st:'Amarração'},
+{n:'Doca 03',tp:'Bobineira',pos:'h',peso:22.6,prod:'Usibor',st:'Liberada'},
+{n:'Doca 04',tp:'Convencional',pos:'v',peso:11.8,prod:'Galvalume',st:'Aguardando'},
+{n:'Doca 05',tp:'Convencional',pos:'v',peso:23.1,prod:'Magnélis',st:'Em conferência'},
+{n:'Doca 06',tp:'Bobineira',pos:'h',peso:16.9,prod:'Extragal',st:'Carregando'}
 ];
 function renderDocks(){
- $('docks').innerHTML=DOCKS.map(function(d,i){var ret=cur==='audit'&&i===4;var st=ret?'Retida · auditoria':d.st;var cls=ret?'crit':d.st==='Liberada'?'ok':d.st==='Aguardando'?'idle':'hi';
-  return '<button type="button" class="dk" data-i="'+i+'" aria-pressed="'+(i===selDock)+'"><span class="dk-h"><span>'+d.n+'</span><span>'+d.tp+'</span></span><b>'+d.prod+' · '+dec(d.peso,1)+' t</b><div class="truck" aria-hidden="true"><span class="bed"></span><span class="cab"></span><span class="w" style="left:12%"></span><span class="w" style="left:30%"></span><span class="w" style="right:6%"></span><span class="c'+(d.pos==='v'?' v':'')+'" style="left:'+(d.pos==='v'?'26%':'24%')+'"></span></div><span class="st '+cls+'">'+st+'</span><p>'+(d.pos==='v'?'Eixo vertical · olho para o céu':'Eixo horizontal · olho para o lado')+'</p></button>'}).join('');
- renderChk();
+$('docks').innerHTML=DOCKS.map(function(d,i){var ret=cur==='audit'&&i===4;var st=ret?'Retida · auditoria':d.st;var cls=ret?'crit':d.st==='Liberada'?'ok':d.st==='Aguardando'?'idle':'hi';
+return '<button type="button" class="dk" data-i="'+i+'" aria-pressed="'+(i===selDock)+'"><span class="dk-h"><span>'+d.n+'</span><span>'+d.tp+'</span></span><b>'+d.prod+' · '+dec(d.peso,1)+' t</b><div class="truck" aria-hidden="true"><span class="bed"></span><span class="cab"></span><span class="w" style="left:12%"></span><span class="w" style="left:30%"></span><span class="w" style="right:6%"></span><span class="c'+(d.pos==='v'?' v':'')+'" style="left:'+(d.pos==='v'?'26%':'24%')+'"></span></div><span class="st '+cls+'">'+st+'</span><p>'+(d.pos==='v'?'Eixo vertical · olho para o céu':'Eixo horizontal · olho para o lado')+'</p></button>'}).join('');
+renderChk();
 }
 function renderChk(){var d=DOCKS[selDock],big=d.peso>=20,aud=cur==='audit'&&selDock===4;
- var top=big?3:2,dir=big?4:2;
- var items=[
-  ['Resistência dos dispositivos','≥ 2× o peso da bobina ('+dec(d.peso*2,1)+' t) em cada tipo de amarração','ok','Conforme'],
-  ['Amarrações de topo','Mínimo de '+top+' '+(d.pos==='v'?'(em “X” no centro'+(big?', 3ª no centro':'')+')':'(entre 10 e 20 cm da extremidade'+(big?', 3ª no centro':'')+')'),'ok',top+' aplicadas'],
-  ['Amarrações diretas','Mínimo de '+dir+' em laço pelo centro da bobina','ok',dir+' aplicadas'],
-  ['Cinta pela guarda lateral','Passar por baixo da guarda lateral, fixada nas longarinas ou no chassi',aud?'crit':'ok',aud?'Sobre a guarda':'Por baixo'],
-  ['Manta de proteção','Manta de 15 mm (neoprene, borracha ou poliuretano) entre bobina e apoio','ok','15 mm'],
-  ['Berço de apoio',big?'Obrigatório para bobina ≥ 20 t no eixo vertical; sem berço, transportar na horizontal':'Exigido a partir de 20 t; abaixo disso, apoio com manta',aud?'crit':'ok',aud?'Ausente':(big?'Berço instalado':'Não exigido')],
-  ['Carroceria '+(d.tp==='Bobineira'?'bobineira':'convencional'),d.tp==='Bobineira'?'Cocho com borracha antiderrapante; amarração continua obrigatória':'Berços ou paletes travados conforme a posição','ok','Conforme'],
-  ['Inspeção dos dispositivos','Transportador inspeciona cintas, correntes, cabos e catracas antes de carregar','ok','Inspecionado']
- ];
- if(cur==='pico'&&selDock===3){items[7][2]='warn';items[7][3]='Em andamento'}
- $('chk').innerHTML=items.map(function(it){var ic=it[2]==='ok'?'✓':it[2]==='warn'?'!':'✕';return '<li data-s="'+it[2]+'"><span class="ic" aria-hidden="true">'+ic+'</span><span>'+it[0]+'<small>'+it[1]+'</small></span><span class="res">'+it[3]+'</span></li>'}).join('');
- $('dockDetail').innerHTML='<h3>'+d.n+' · '+d.prod+'</h3><dl class="dl"><div><dt>Carroceria</dt><dd>'+d.tp+'</dd></div><div><dt>Peso ilustrativo</dt><dd>'+dec(d.peso,1)+' t · '+(big?'≥ 20 t':'< 20 t')+'</dd></div><div><dt>Posição</dt><dd>'+(d.pos==='v'?'Eixo vertical · olho para o céu':'Eixo horizontal · olho para o lado')+'</dd></div></dl>';
- setTxt('chkDock',d.n);
+var top=big?3:2,dir=big?4:2;
+var items=[
+['Resistência dos dispositivos','≥ 2× o peso da bobina ('+dec(d.peso*2,1)+' t) em cada tipo de amarração','ok','Conforme'],
+['Amarrações de topo','Mínimo de '+top+' '+(d.pos==='v'?'(em “X” no centro'+(big?', 3ª no centro':'')+')':'(entre 10 e 20 cm da extremidade'+(big?', 3ª no centro':'')+')'),'ok',top+' aplicadas'],
+['Amarrações diretas','Mínimo de '+dir+' em laço pelo centro da bobina','ok',dir+' aplicadas'],
+['Cinta pela guarda lateral','Passar por baixo da guarda lateral, fixada nas longarinas ou no chassi',aud?'crit':'ok',aud?'Sobre a guarda':'Por baixo'],
+['Manta de proteção','Manta de 15 mm (neoprene, borracha ou poliuretano) entre bobina e apoio','ok','15 mm'],
+['Berço de apoio',big?'Obrigatório para bobina ≥ 20 t no eixo vertical; sem berço, transportar na horizontal':'Exigido a partir de 20 t; abaixo disso, apoio com manta',aud?'crit':'ok',aud?'Ausente':(big?'Berço instalado':'Não exigido')],
+['Carroceria '+(d.tp==='Bobineira'?'bobineira':'convencional'),d.tp==='Bobineira'?'Cocho com borracha antiderrapante; amarração continua obrigatória':'Berços ou paletes travados conforme a posição','ok','Conforme'],
+['Inspeção dos dispositivos','Transportador inspeciona cintas, correntes, cabos e catracas antes de carregar','ok','Inspecionado']
+];
+if(cur==='pico'&&selDock===3){items[7][2]='warn';items[7][3]='Em andamento'}
+$('chk').innerHTML=items.map(function(it){var ic=it[2]==='ok'?'✓':it[2]==='warn'?'!':'✕';return '<li data-s="'+it[2]+'"><span class="ic" aria-hidden="true">'+ic+'</span><span>'+it[0]+'<small>'+it[1]+'</small></span><span class="res">'+it[3]+'</span></li>'}).join('');
+$('dockDetail').innerHTML='<h3>'+d.n+' · '+d.prod+'</h3><dl class="dl"><div><dt>Carroceria</dt><dd>'+d.tp+'</dd></div><div><dt>Peso ilustrativo</dt><dd>'+dec(d.peso,1)+' t · '+(big?'≥ 20 t':'< 20 t')+'</dd></div><div><dt>Posição</dt><dd>'+(d.pos==='v'?'Eixo vertical · olho para o céu':'Eixo horizontal · olho para o lado')+'</dd></div></dl>';
+setTxt('chkDock',d.n);
+}
+var TUN={normal:'0312',pico:'0012',manut:'0233',audit:'0132'};
+var TST=[['Carregando','hi'],['Inspeção CONTRAN','warn'],['Fila / Aguardando','idle'],['Livre','ok']];
+var TL=[['Galvaneal',3,17.2,'bobineira'],['Extragal',2,14.6,'convencional'],['Usibor',4,21.8,'bobineira'],['Magnélis',2,11.9,'convencional'],['Galvalume',3,16.4,'convencional'],['Extragal',5,19.3,'bobineira']];
+var TQ={normal:[1,0,2,1],pico:[4,3,5,3],manut:[2,1,3,2],audit:[1,2,1,2]};
+function mmss(x){return Math.floor(x/60)+' min '+String(x%60).padStart(2,'0')+' s'}
+function renderTunnels(){
+$('tuns').innerHTML=[0,1,2,3].map(function(i){var L='ABCD'[i],cyc=Math.floor(tick/5),ph=(tick+i*2)%5;
+var k=+TUN[cur][(i+cyc)%4];if(cur==='audit'&&i===1)k=1;
+var l=TL[(cyc+i*2+(cur==='pico'))%6],fila=TQ[cur][i]+Math.round(jit(.5,i+7)),conf,tm;
+if(k===0){conf=['ok','Conforme · checklist em curso'];tm=['Decorrido',mmss(240+ph*26+i*40),'Estimado p/ concluir',(12-ph*2)+' min']}
+else if(k===1){var rt=cur==='audit'&&i===1;conf=rt?['crit','Retido · cinta sobre a guarda lateral']:ph<3?['warn','Inspeção em andamento']:['ok','Liberado após inspeção'];tm=['Em inspeção há',mmss(90+ph*22+i*30),'Previsão de liberação',(6-ph)+' min']}
+else if(k===2){conf=['idle','Aguardando checklist'];tm=['Aguardando há',mmss(300+ph*30+i*50),'Previsão de entrada',(8+fila*4)+' min']}
+else{conf=['ok','Sem pendências'];tm=['Livre há',mmss(60+ph*20+i*25),'Próxima chegada',fila?'~'+(fila*5)+' min':'Sem previsão']}
+var livre=k>=2;
+return '<article class="tn" aria-label="Túnel '+L+'"><div class="tn-h"><b>Túnel '+L+'</b><span class="st '+TST[k][1]+'">'+TST[k][0]+'</span></div><p>'+(livre?(fila?'Fila de espera · ':'Túnel livre · ')+'próximo: ':'')+l[1]+' bobinas de '+l[0]+' · '+dec(l[1]*l[2],1)+' t · carreta '+l[3]+'</p><dl class="dl"><div><dt>Fila</dt><dd>'+fila+' '+(fila===1?'caminhão':'caminhões')+'</dd></div><div><dt>'+tm[0]+'</dt><dd>'+tm[1]+'</dd></div><div><dt>'+tm[2]+'</dt><dd>'+tm[3]+'</dd></div><div><dt>CONTRAN 942/2022</dt><dd><span class="st '+conf[0]+'">'+conf[1]+'</span></dd></div></dl></article>'}).join('');
 }
 function render(){var s=S[cur];
- setTxt('statusTxt',s.st);$('statusPill').dataset.level=s.lv;setTxt('scnDesc',s.desc);
- document.querySelectorAll('.scn').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.scn===cur)});
- renderK();renderEmb();renderYard();renderCranes();renderDocks();
- var t=Math.floor(clock)%86400,p=function(v){return String(v).padStart(2,'0')};
- setTxt('clock',p(Math.floor(t/3600))+':'+p(Math.floor(t%3600/60))+':'+p(t%60));
+setTxt('statusTxt',s.st);$('statusPill').dataset.level=s.lv;setTxt('scnDesc',s.desc);
+document.querySelectorAll('.scn').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.scn===cur)});
+renderK();renderEmb();renderYard();renderCranes();renderDocks();renderTunnels();
+var t=Math.floor(clock)%86400,p=function(v){return String(v).padStart(2,'0')};
+setTxt('clock',p(Math.floor(t/3600))+':'+p(Math.floor(t%3600/60))+':'+p(t%60));
 }
 var tabs=[].slice.call(document.querySelectorAll('.tab'));
 function showTab(i,focus){tabs.forEach(function(t,j){t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1;$('p'+(j+1)).hidden=j!==i});if(focus)tabs[i].focus()}
