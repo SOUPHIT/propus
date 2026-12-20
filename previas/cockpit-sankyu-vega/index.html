@@ -290,8 +290,8 @@ if(k===0){conf=['ok','Conforme · checklist em curso'];tm=['Decorrido',mmss(240+
 else if(k===1){var rt=cur==='audit'&&i===1;conf=rt?['crit','Retido · cinta sobre a guarda lateral']:ph<3?['warn','Inspeção em andamento']:['ok','Liberado após inspeção'];tm=['Em inspeção há',mmss(90+ph*22+i*30),'Previsão de liberação',(6-ph)+' min']}
 else if(k===2){conf=['idle','Aguardando checklist'];tm=['Aguardando há',mmss(300+ph*30+i*50),'Previsão de entrada',(8+fila*4)+' min']}
 else{conf=['ok','Sem pendências'];tm=['Livre há',mmss(60+ph*20+i*25),'Próxima chegada',fila?'~'+(fila*5)+' min':'Sem previsão']}
-var livre=k>=2;
-return '<article class="tn" aria-label="Túnel '+L+'"><div class="tn-h"><b>Túnel '+L+'</b><span class="st '+TST[k][1]+'">'+TST[k][0]+'</span></div><p>'+(livre?(fila?'Fila de espera · ':'Túnel livre · ')+'próximo: ':'')+l[1]+' bobinas de '+l[0]+' · '+dec(l[1]*l[2],1)+' t · carreta '+l[3]+'</p><dl class="dl"><div><dt>Fila</dt><dd>'+fila+' '+(fila===1?'caminhão':'caminhões')+'</dd></div><div><dt>'+tm[0]+'</dt><dd>'+tm[1]+'</dd></div><div><dt>'+tm[2]+'</dt><dd>'+tm[3]+'</dd></div><div><dt>CONTRAN 942/2022</dt><dd><span class="st '+conf[0]+'">'+conf[1]+'</span></dd></div></dl></article>'}).join('');
+var livre=k===2;
+return '<article class="tn" aria-label="Túnel '+L+'"><div class="tn-h"><b>Túnel '+L+'</b><span class="st '+TST[k][1]+'">'+TST[k][0]+'</span></div><p>'+(livre?'Fila de espera · próximo: ':k===3?'Túnel livre · ':'')+l[1]+' bobinas de '+l[0]+' · '+dec(l[1]*l[2],1)+' t · carreta '+l[3]+'</p><dl class="dl"><div><dt>Fila</dt><dd>'+fila+' '+(fila===1?'caminhão':'caminhões')+'</dd></div><div><dt>'+tm[0]+'</dt><dd>'+tm[1]+'</dd></div><div><dt>'+tm[2]+'</dt><dd>'+tm[3]+'</dd></div><div><dt>CONTRAN 942/2022</dt><dd><span class="st '+conf[0]+'">'+conf[1]+'</span></dd></div></dl></article>'}).join('');
 }
 function render(){var s=S[cur];
 setTxt('statusTxt',s.st);$('statusPill').dataset.level=s.lv;setTxt('scnDesc',s.desc);
