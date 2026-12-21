@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Propus · Sites, atendimento e automação | Ricardo Rückert</title>
-<meta name="description" content="Ricardo Rückert — Engenharia de prompt e inteligência artificial especializada. Sites rápidos, atendimento e rotinas automatizadas para o seu negócio.">
+<title>Propus · Cockpits Operacionais sob Medida | Ricardo Rückert</title>
+<meta name="description" content="Cockpits operacionais sob medida, automação com inteligência artificial e sites refinados para empresas. Demonstrações ao vivo. Ricardo Rückert, Propus.">
 <meta name="theme-color" content="#0A1A33">
 <link rel="canonical" href="https://propus.ia.br/">
-<meta property="og:title" content="Propus · Sites, atendimento e automação | Ricardo Rückert">
-<meta property="og:description" content="Ricardo Rückert — Engenharia de prompt e inteligência artificial especializada. Sites rápidos, atendimento e rotinas automatizadas para o seu negócio.">
+<meta property="og:title" content="Propus · Cockpits Operacionais sob Medida | Ricardo Rückert">
+<meta property="og:description" content="Cockpits operacionais sob medida, automação com inteligência artificial e sites refinados para empresas. Demonstrações ao vivo. Ricardo Rückert, Propus.">
 <meta property="og:image" content="https://propus.ia.br/assets/logo-propus.svg">
 <meta property="og:url" content="https://propus.ia.br/">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Propus">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Propus · Sites, atendimento e automação | Ricardo Rückert">
-<meta name="twitter:description" content="Ricardo Rückert — Engenharia de prompt e inteligência artificial especializada. Sites rápidos, atendimento e rotinas automatizadas para o seu negócio.">
+<meta name="twitter:title" content="Propus · Cockpits Operacionais sob Medida | Ricardo Rückert">
+<meta name="twitter:description" content="Cockpits operacionais sob medida, automação com inteligência artificial e sites refinados para empresas. Demonstrações ao vivo. Ricardo Rückert, Propus.">
 <meta name="twitter:image" content="https://propus.ia.br/assets/logo-propus.svg">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -24,6 +24,49 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css?v=20261217i">
+<style>
+.ck-seal{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:600;letter-spacing:.03em;color:var(--gold2);border:1px solid rgba(244,206,122,.38);border-radius:999px;padding:3px 10px}
+.ck-mock{background:linear-gradient(160deg,var(--navy3),var(--navy2));border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.ck-mock-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600;font-size:.92rem;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.ck-mock-head>span:first-child{display:flex;align-items:center;gap:8px}
+.ck-live{width:8px;height:8px;border-radius:50%;background:#34D399;box-shadow:0 0 0 4px rgba(52,211,153,.18)}
+.ck-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.ck-kpis div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.ck-kpis span{display:block;font-size:.76rem;color:var(--muted)}
+.ck-kpis b{font-family:"Space Grotesk",Inter,sans-serif;font-size:1.45rem;color:#fff;font-variant-numeric:tabular-nums}
+.ck-bars{display:flex;align-items:flex-end;gap:8px;height:110px;padding:10px 4px 0;border-bottom:1px solid var(--line)}
+.ck-bars i{flex:1;height:var(--h);border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--cyan),rgba(37,99,235,.55));transform-origin:bottom;animation:ckGrow .9s cubic-bezier(.16,1,.3,1) both}
+.ck-bars i:nth-child(even){background:linear-gradient(180deg,var(--gold2),rgba(226,176,74,.45))}
+@keyframes ckGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.ck-alerts{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;font-size:.86rem;color:#D6E0F0}
+.ck-alerts li{display:flex;align-items:center;gap:8px}
+.ck-alerts i{width:8px;height:8px;border-radius:50%;flex:none}
+.ck-alerts .ok{background:#34D399}.ck-alerts .warn{background:var(--gold)}
+.ck-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.ck-card{grid-column:span 2;display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(165deg,var(--navy3),var(--navy2));text-decoration:none;color:var(--txt);transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .25s}
+.ck-card:nth-child(-n+2){grid-column:span 3}
+.ck-card:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.5)}
+.ck-tag{font-size:.74rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--cyan)}
+.ck-card h3{margin:0;font-size:1.25rem}
+.ck-card p{margin:0;color:var(--muted);font-size:.96rem}
+.ck-card .ck-seal{align-self:flex-start}
+.ck-go{margin-top:auto;padding-top:6px;color:var(--gold2);font-weight:600}
+.ck-note{margin-top:22px;color:var(--muted);font-size:.9rem;max-width:68ch}
+.df-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:df}
+.df{padding:22px 20px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.df::before{counter-increment:df;content:"0" counter(df);display:block;font-family:"Space Grotesk",Inter,sans-serif;font-size:1.6rem;font-weight:700;color:var(--cyan);margin-bottom:10px;font-variant-numeric:tabular-nums}
+.df h3{font-size:1.08rem;margin-bottom:.4em}
+.df p{margin:0;color:var(--muted);font-size:.94rem}
+.sv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sv{padding:22px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(165deg,rgba(19,44,85,.8),rgba(15,36,71,.8))}
+.sv h3{font-size:1.15rem}
+.sv p{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+.sv a{color:var(--gold2);font-weight:600;text-decoration:none}
+@media(max-width:960px){.ck-grid{grid-template-columns:repeat(2,1fr)}.ck-card,.ck-card:nth-child(-n+2){grid-column:auto}.df-grid{grid-template-columns:repeat(2,1fr)}.sv-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.ck-grid,.df-grid{grid-template-columns:1fr}.ck-kpis b{font-size:1.25rem}}
+@media(prefers-reduced-motion:reduce){.ck-card{transition:none}.ck-card:hover{transform:none}.ck-bars i{animation:none}}
+@media(max-width:600px){.hero{padding-top:28px}.hero-logo{width:min(210px,58%);margin-bottom:12px}.hero-kicker{margin-bottom:.5em}.hero-copy .who{margin:14px 0 18px}}
+</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Propus","slogan":"Propus: inteligência que impulsiona.","url":"https://propus.ia.br/","logo":"https://propus.ia.br/assets/logo-propus.svg","founder":{"@type":"Person","name":"Ricardo Rückert","jobTitle":"Engenharia de prompt e inteligência artificial especializada"},"sameAs":["https://www.instagram.com/sou.phit/"]}
 </script>
@@ -41,10 +84,10 @@
   <div class="wrap top-in">
     <a class="brand" href="#topo" aria-label="Propus — início"><img src="assets/logo-propus.svg" alt="Propus" width="160" height="50"></a>
     <nav class="nav" id="nav" aria-label="Principal">
-      <a href="#cases">Antes e depois</a>
-      <a href="#diagnostico">Diagnóstico</a>
+      <a href="#cockpits">Cockpits</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#servicos">Serviços</a>
       <a href="#metodologia">Como funciona</a>
-      <a href="#treinamento">Treinamento</a>
       <a href="#faq">Dúvidas</a>
     </nav>
     <a class="btn btn-gold btn-sm" href="#conversa">Conversar</a>
@@ -133,91 +176,109 @@
   <div class="wrap hero-grid">
     <div class="hero-copy reveal">
       <img class="hero-logo" src="assets/logo-propus.svg" alt="Propus" width="320" height="100" fetchpriority="high" decoding="async">
-      <p class="tagline">Propus: inteligência que impulsiona.</p>
-      <h1>Sites, atendimento e automações que fazem seu negócio <span class="grad">trabalhar com mais inteligência</span>.</h1>
-      <p class="lead">Atendimento que responde, sites que apresentam seu negócio com clareza e rotinas repetitivas automatizadas — com método, transparência e acompanhamento.</p>
+      <p class="kicker">Cockpits operacionais · Automação com IA · Sites refinados</p>
+      <h1><span class="grad">Cockpits Operacionais sob Medida</span> para enxergar sua operação em um só painel.</h1>
+      <p class="lead">Painéis que reúnem estoque, expedição, pátio e alertas da sua operação, com automação por inteligência artificial e sites refinados — sem trocar o sistema que você já usa.</p>
       <p class="who"><img src="assets/ricardo-ruckert.svg" alt="Foto de Ricardo Rückert" width="44" height="44" decoding="async"> <span><strong>Ricardo Rückert</strong> — Engenharia de prompt e inteligência artificial especializada</span></p>
       <div class="cta-row">
-        <a class="btn btn-gold" href="#conversa">Quero conversar sobre meu negócio</a>
-        <a class="btn btn-ghost" href="#demo">Converse com o Propus</a>
+        <a class="btn btn-gold" href="https://propus.ia.br/previas/cockpit-master/" target="_blank" rel="noopener">Ver demonstração ao vivo</a>
+        <a class="btn btn-ghost" href="https://wa.me/5547991722080?text=Ol%C3%A1%2C%20Ricardo!%20Vi%20os%20cockpits%20no%20site%20da%20Propus%20e%20quero%20conversar." target="_blank" rel="noopener">Falar no WhatsApp (47) 99172-2080</a>
       </div>
       <div class="trust-bar" aria-label="Compromissos da Propus">
-        <span class="trust-pill"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 1.5 3.5 9H8l-1 5.5L12.5 7H8l1-5.5Z"/></svg> Site rápido no celular</span>
-        <span class="trust-pill"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M8 14a6 6 0 1 0-4.9-2.5L2 14l2.7-.8A6 6 0 0 0 8 14Z"/></svg> Atendimento direto no WhatsApp</span>
-        <span class="trust-pill"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M8 1.8 13 4v3.8c0 3.1-2.1 5.4-5 6.4-2.9-1-5-3.3-5-6.4V4l5-2.2Z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="m5.8 8.1 1.5 1.5 3-3"/></svg> Sem promessas milagrosas</span>
+        <span class="trust-pill">Complementa o seu ERP</span>
+        <span class="trust-pill">1º bloco validado antes do pagamento</span>
+        <span class="trust-pill">Atendimento direto no WhatsApp</span>
       </div>
     </div>
-    <div class="hero-stage reveal" aria-hidden="true">
-      <div class="chip-header">
-        <div class="chip-core">
-          <svg viewBox="0 0 84 84" width="54" height="54" fill="none">
-            <defs>
-              <linearGradient id="dieBorder" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#22D3EE"/>
-                <stop offset="55%" stop-color="#34D399"/>
-                <stop offset="100%" stop-color="#E2B04A"/>
-              </linearGradient>
-            </defs>
-            <!-- Pins -->
-            <g stroke="#22D3EE" stroke-width="1.5" stroke-linecap="round" opacity=".65">
-              <path d="M26 6 V16 M36 6 V16 M48 6 V16 M58 6 V16"/>
-              <path d="M26 68 V78 M36 68 V78 M48 68 V78 M58 68 V78"/>
-              <path d="M6 26 H16 M6 36 H16 M6 48 H16 M6 58 H16"/>
-              <path d="M68 26 H78 M68 36 H78 M68 48 H78 M68 58 H78"/>
-            </g>
-            <!-- Outer package -->
-            <rect x="16" y="16" width="52" height="52" rx="11" fill="#0B1E3D" stroke="url(#dieBorder)" stroke-width="1.6"/>
-            <!-- Inner die -->
-            <rect x="26" y="26" width="32" height="32" rx="6" fill="rgba(34,211,238,.09)" stroke="#22D3EE" stroke-opacity=".55" stroke-width="1"/>
-            <!-- Circuit lines inside die -->
-            <path d="M32 42 H38 L41 37 L44 47 L47 42 H52" stroke="#F4CE7A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="32" cy="42" r="1.7" fill="#22D3EE"/>
-            <circle cx="52" cy="42" r="1.7" fill="#34D399"/>
-          </svg>
-        </div>
-        <div class="chip-meta">
-          <span class="chip-kicker">Núcleo Propus · IA &amp; Automação</span>
-          <strong>Site + atendimento + rotina conectados</strong>
-          <div class="chip-tags"><span>Celular</span><span>WhatsApp</span><span>Método</span></div>
-        </div>
-      </div>
-      <div class="chip-link" aria-hidden="true"><span></span></div>
-      <div class="hero-card glow-card">
-        <div class="mini">
-        <div class="mini-head"><span class="dot"></span> Propus · demonstração</div>
-        <div class="mini-msg me">Meu atendimento demora para responder.</div>
-        <div class="mini-msg bot">Dá para organizar respostas rápidas e um atendimento automático que responde e encaminha o cliente. Próximo passo: mapear as perguntas que mais se repetem.</div>
-        <div class="mini-msg me">E meu site?</div>
-        <div class="mini-msg bot">Vamos ver o que hoje impede o visitante de chamar você. Diagnóstico primeiro, construção depois.</div>
-        </div>
+    <div class="hero-stage reveal">
+      <div class="ck-mock glow-card" role="img" aria-label="Ilustração de um cockpit operacional com indicadores, gráfico e alertas. Dados ilustrativos.">
+        <div class="ck-mock-head"><span><i class="ck-live"></i>Cockpit Operacional</span><span class="ck-seal">Demonstração · dados ilustrativos</span></div>
+        <div class="ck-kpis"><div><span>Estoque</span><b>82%</b></div><div><span>Expedição</span><b>146</b></div><div><span>Fila no pátio</span><b>7</b></div></div>
+        <div class="ck-bars" aria-hidden="true"><i style="--h:42%"></i><i style="--h:64%"></i><i style="--h:52%"></i><i style="--h:78%"></i><i style="--h:60%"></i><i style="--h:88%"></i><i style="--h:72%"></i><i style="--h:95%"></i></div>
+        <ul class="ck-alerts"><li><i class="ok"></i>Carregamento do turno dentro do previsto</li><li><i class="warn"></i>Alerta por exceção: fila acima do limite</li></ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FAIXA DE ESCANEABILIDADE RÁPIDA (3 SEGUNDOS) -->
-<section class="proof-strip" aria-label="Atalhos rápidos do que você encontra nesta página">
-  <div class="wrap proof-grid">
-    <a class="proof-card glow-card reveal" href="#diagnostico">
-      <span class="proof-num">15 seg</span>
-      <strong>Diagnóstico rápido</strong>
-      <span>Marque os pontos do seu negócio e veja o medidor na hora.</span>
+<!-- VITRINE DE COCKPITS -->
+<section class="sec" id="cockpits">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Vitrine interativa · Cockpits ao vivo</p>
+      <h2>Veja <span class="hl">cockpits operacionais</span> funcionando, setor por setor</h2>
+      <p>Clique em um card para abrir a demonstração interativa e navegar pelos painéis. Todas as demonstrações usam dados ilustrativos e mostram o tipo de cockpit que a Propus desenha sob medida para cada operação.</p>
+    </div>
+    <div class="ck-grid">
+    <a class="ck-card glow-card reveal" href="https://propus.ia.br/previas/cockpit-master/" target="_blank" rel="noopener">
+      <span class="ck-tag">Multi-unidades</span>
+      <h3>Cockpit Master Multi-Unidades</h3>
+      <p>Visão consolidada de matriz e filiais em um só painel, com comparação entre unidades e alertas.</p>
+      <span class="ck-seal">Demonstração interativa · dados ilustrativos</span>
+      <span class="ck-go" aria-hidden="true">Abrir demonstração →</span>
     </a>
-    <a class="proof-card glow-card reveal" href="#cases">
-      <span class="proof-num">3 segmentos</span>
-      <strong>Antes e depois</strong>
-      <span>Arraste a divisória e compare o visual no celular e no computador.</span>
+    <a class="ck-card glow-card reveal" href="https://propus.ia.br/previas/cockpit-fertilizantes-sfs/" target="_blank" rel="noopener">
+      <span class="ck-tag">Fertilizantes e estoque</span>
+      <h3>Operação de Fertilizantes & Estoque</h3>
+      <p>Controle de fluxo, estoque e expedição de granel e big bag em um painel único.</p>
+      <span class="ck-seal">Demonstração interativa · dados ilustrativos</span>
+      <span class="ck-go" aria-hidden="true">Abrir demonstração →</span>
     </a>
-    <a class="proof-card glow-card reveal" href="#metodologia">
-      <span class="proof-num">4 etapas</span>
-      <strong>Método transparente</strong>
-      <span>Do diagnóstico real à entrega, sem promessas milagrosas.</span>
+    <a class="ck-card glow-card reveal" href="https://propus.ia.br/previas/cockpit-graneleiro-sfs/" target="_blank" rel="noopener">
+      <span class="ck-tag">Terminal e pátio</span>
+      <h3>Terminal Graneleiro & Pátio</h3>
+      <p>Pátio, filas, carregamento e alertas acompanhados em tempo real simulado.</p>
+      <span class="ck-seal">Demonstração interativa · dados ilustrativos</span>
+      <span class="ck-go" aria-hidden="true">Abrir demonstração →</span>
     </a>
-    <a class="proof-card glow-card reveal" href="#conversa">
-      <span class="proof-num">Direto</span>
-      <strong>Com Ricardo Rückert</strong>
-      <span>Conversa objetiva no WhatsApp, sem compromisso de contratação.</span>
+    <a class="ck-card glow-card reveal" href="https://propus.ia.br/previas/cockpit-terlogs-sfs/" target="_blank" rel="noopener">
+      <span class="ck-tag">Logística portuária</span>
+      <h3>Logística Portuária & Movimentação</h3>
+      <p>Acompanhamento operacional por turno, com movimentação, filas e exceções.</p>
+      <span class="ck-seal">Demonstração interativa · dados ilustrativos</span>
+      <span class="ck-go" aria-hidden="true">Abrir demonstração →</span>
     </a>
+    <a class="ck-card glow-card reveal" href="https://propus.ia.br/previas/cockpit-eleva-quimica/" target="_blank" rel="noopener">
+      <span class="ck-tag">Operação química</span>
+      <h3>Operação Química & Controle</h3>
+      <p>Indicadores críticos e exceções em tempo real para decisões rápidas.</p>
+      <span class="ck-seal">Demonstração interativa · dados ilustrativos</span>
+      <span class="ck-go" aria-hidden="true">Abrir demonstração →</span>
+    </a>
+    </div>
+    <p class="ck-note reveal">As demonstrações são protótipos conceituais por setor, com dados ilustrativos. Não representam resultados de clientes nem sistemas em produção.</p>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section class="sec sec-alt" id="diferenciais">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Por que um cockpit Propus</p>
+      <h2>Quatro diferenciais <span class="hl">claros</span></h2>
+    </div>
+    <div class="df-grid">
+      <div class="df reveal"><h3>Complementa o ERP sem trocar sistema</h3><p>O cockpit se soma ao sistema que você já usa e organiza a visão da operação, sem migração.</p></div>
+      <div class="df reveal"><h3>Alertas por exceção</h3><p>Você é avisado quando algo sai do previsto, no celular e no computador, sem precisar vigiar telas.</p></div>
+      <div class="df reveal"><h3>1º bloco validado antes do pagamento</h3><p>Você vê e valida o primeiro bloco do cockpit antes de pagar, com clareza sobre o que será entregue.</p></div>
+      <div class="df reveal"><h3>Atendimento direto com especialista</h3><p>Você conversa direto com o Ricardo Rückert, do diagnóstico à entrega, sem intermediários.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS COMPLEMENTARES -->
+<section class="sec" id="servicos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Soluções complementares</p>
+      <h2>Sites refinados, Google Ads e <span class="hl">automação com IA</span></h2>
+      <p>O cockpit é o centro do trabalho, e estas soluções completam a presença e a rotina da sua empresa.</p>
+    </div>
+    <div class="sv-grid">
+      <div class="sv glow-card reveal"><h3>Sites Refinados</h3><p>Sites rápidos, leves e elegantes, pensados para o celular e preparados para o Google. <a href="#cases">Veja o antes e depois</a>.</p><a href="https://wa.me/5547991722080?text=Ol%C3%A1%2C%20Ricardo!%20Quero%20saber%20sobre%20Sites%20Refinados." target="_blank" rel="noopener">Falar sobre sites →</a></div>
+      <div class="sv glow-card reveal"><h3>Google Ads</h3><p>Campanhas de pesquisa bem segmentadas, com palavras negativas e acompanhamento para não desperdiçar verba, sem promessa de posição ou vendas.</p><a href="https://wa.me/5547991722080?text=Ol%C3%A1%2C%20Ricardo!%20Quero%20saber%20sobre%20Google%20Ads." target="_blank" rel="noopener">Falar sobre Google Ads →</a></div>
+      <div class="sv glow-card reveal"><h3>Automação com IA</h3><p>Atendimento, respostas e rotinas repetitivas automatizadas com inteligência artificial aplicada ao seu processo. <a href="#simulador">Simule seu tempo</a>.</p><a href="https://wa.me/5547991722080?text=Ol%C3%A1%2C%20Ricardo!%20Quero%20saber%20sobre%20automa%C3%A7%C3%A3o%20com%20IA." target="_blank" rel="noopener">Falar sobre automação →</a></div>
+    </div>
   </div>
 </section>
 
@@ -310,27 +371,8 @@
   </div>
 </section>
 
-<div class="circuit-div circuit-div-cyan" aria-hidden="true">
-  <svg viewBox="0 0 1140 28" preserveAspectRatio="none" fill="none">
-    <defs>
-      <linearGradient id="cdg-cyan" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#22D3EE" stop-opacity="0"/>
-        <stop offset="30%" stop-color="#22D3EE" stop-opacity=".35"/>
-        <stop offset="50%" stop-color="#34D399" stop-opacity=".65"/>
-        <stop offset="70%" stop-color="#22D3EE" stop-opacity=".35"/>
-        <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
-    <path d="M0 14 H520 L534 6 H606 L620 14 H1140" stroke="url(#cdg-cyan)" stroke-width="1.2"/>
-    <path d="M534 22 H606" stroke="url(#cdg-cyan)" stroke-width="1" opacity=".55"/>
-    <circle cx="570" cy="14" r="3" fill="#22D3EE" opacity=".85"/>
-    <circle cx="520" cy="14" r="2" fill="#22D3EE" opacity=".6"/>
-    <circle cx="620" cy="14" r="2" fill="#22D3EE" opacity=".6"/>
-  </svg>
-</div>
 <!-- CASES -->
-<section class="sec sec-has-tech" id="cases">
-  <div class="sec-tech" aria-hidden="true"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" fill="none"><g stroke="#22D3EE" stroke-opacity=".2" stroke-width="1.1"><path d="M0 64 H120 L158 102 H240"/><path d="M1200 340 H1060 L1018 298 H910"/><path d="M1200 95 H1110 L1075 130 H1015"/><circle cx="240" cy="102" r="3" fill="#22D3EE" fill-opacity=".35"/><circle cx="910" cy="298" r="3" fill="#E2B04A" fill-opacity=".4"/><circle cx="1015" cy="130" r="2.5" fill="#34D399" fill-opacity=".35"/></g></svg></div>
+<section class="sec" id="cases">
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="kicker">Interativo 3 · Cases ilustrativos · Antes e depois</p>
@@ -354,27 +396,8 @@
   </div>
 </section>
 
-<div class="circuit-div circuit-div-gold" aria-hidden="true">
-  <svg viewBox="0 0 1140 28" preserveAspectRatio="none" fill="none">
-    <defs>
-      <linearGradient id="cdg-gold" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#22D3EE" stop-opacity="0"/>
-        <stop offset="30%" stop-color="#22D3EE" stop-opacity=".35"/>
-        <stop offset="50%" stop-color="#E2B04A" stop-opacity=".65"/>
-        <stop offset="70%" stop-color="#22D3EE" stop-opacity=".35"/>
-        <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
-    <path d="M0 14 H520 L534 6 H606 L620 14 H1140" stroke="url(#cdg-gold)" stroke-width="1.2"/>
-    <path d="M534 22 H606" stroke="url(#cdg-gold)" stroke-width="1" opacity=".55"/>
-    <circle cx="570" cy="14" r="3" fill="#E2B04A" opacity=".85"/>
-    <circle cx="520" cy="14" r="2" fill="#22D3EE" opacity=".6"/>
-    <circle cx="620" cy="14" r="2" fill="#22D3EE" opacity=".6"/>
-  </svg>
-</div>
 <!-- DIAGNÓSTICO RÁPIDO -->
-<section class="sec sec-alt sec-has-tech" id="diagnostico">
-  <div class="sec-tech" aria-hidden="true"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" fill="none"><g stroke="#22D3EE" stroke-opacity=".2" stroke-width="1.1"><path d="M0 64 H120 L158 102 H240"/><path d="M1200 340 H1060 L1018 298 H910"/><path d="M1200 95 H1110 L1075 130 H1015"/><circle cx="240" cy="102" r="3" fill="#22D3EE" fill-opacity=".35"/><circle cx="910" cy="298" r="3" fill="#E2B04A" fill-opacity=".4"/><circle cx="1015" cy="130" r="2.5" fill="#34D399" fill-opacity=".35"/></g></svg></div>
+<section class="sec sec-alt" id="diagnostico">
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="kicker">Interativo 4 · Diagnóstico rápido · 15 segundos</p>
@@ -492,30 +515,12 @@
     <div>
       <p class="kicker">Quem está por trás</p>
       <h2>Ricardo Rückert — Engenharia de prompt e inteligência artificial especializada</h2>
-      <p>Atuo com Inteligência Artificial aplicada desde novembro de 2023, com especialização em engenharia de prompt, bots e automação voltados a negócios. Meu foco é transformar tecnologia complexa em fluxos práticos, precisos e orientados a resultado — estruturando sites, atendimento automatizado e processos sob medida com rigor técnico e foco na operação real do cliente.</p>
+      <p>Atuo com Inteligência Artificial aplicada desde novembro de 2023, com especialização em engenharia de prompt e automação voltadas a negócios. Meu foco é transformar tecnologia complexa em fluxos práticos, precisos e orientados a resultado — estruturando sites, atendimento automatizado e processos sob medida com rigor técnico e foco na operação real do cliente.</p>
       <p class="tagline">Propus: inteligência que impulsiona.</p>
     </div>
   </div>
 </section>
 
-<div class="circuit-div circuit-div-cyan" aria-hidden="true">
-  <svg viewBox="0 0 1140 28" preserveAspectRatio="none" fill="none">
-    <defs>
-      <linearGradient id="cdg-cyan" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#22D3EE" stop-opacity="0"/>
-        <stop offset="30%" stop-color="#22D3EE" stop-opacity=".35"/>
-        <stop offset="50%" stop-color="#34D399" stop-opacity=".65"/>
-        <stop offset="70%" stop-color="#22D3EE" stop-opacity=".35"/>
-        <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
-    <path d="M0 14 H520 L534 6 H606 L620 14 H1140" stroke="url(#cdg-cyan)" stroke-width="1.2"/>
-    <path d="M534 22 H606" stroke="url(#cdg-cyan)" stroke-width="1" opacity=".55"/>
-    <circle cx="570" cy="14" r="3" fill="#22D3EE" opacity=".85"/>
-    <circle cx="520" cy="14" r="2" fill="#22D3EE" opacity=".6"/>
-    <circle cx="620" cy="14" r="2" fill="#22D3EE" opacity=".6"/>
-  </svg>
-</div>
 <!-- FAQ -->
 <section class="sec" id="faq">
   <div class="wrap">
@@ -535,27 +540,8 @@
   </div>
 </section>
 
-<div class="circuit-div circuit-div-gold" aria-hidden="true">
-  <svg viewBox="0 0 1140 28" preserveAspectRatio="none" fill="none">
-    <defs>
-      <linearGradient id="cdg-gold" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#22D3EE" stop-opacity="0"/>
-        <stop offset="30%" stop-color="#22D3EE" stop-opacity=".35"/>
-        <stop offset="50%" stop-color="#E2B04A" stop-opacity=".65"/>
-        <stop offset="70%" stop-color="#22D3EE" stop-opacity=".35"/>
-        <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
-    <path d="M0 14 H520 L534 6 H606 L620 14 H1140" stroke="url(#cdg-gold)" stroke-width="1.2"/>
-    <path d="M534 22 H606" stroke="url(#cdg-gold)" stroke-width="1" opacity=".55"/>
-    <circle cx="570" cy="14" r="3" fill="#E2B04A" opacity=".85"/>
-    <circle cx="520" cy="14" r="2" fill="#22D3EE" opacity=".6"/>
-    <circle cx="620" cy="14" r="2" fill="#22D3EE" opacity=".6"/>
-  </svg>
-</div>
 <!-- CONVERSA -->
-<section class="sec close sec-has-tech" id="conversa">
-  <div class="sec-tech" aria-hidden="true"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" fill="none"><g stroke="#22D3EE" stroke-opacity=".2" stroke-width="1.1"><path d="M0 64 H120 L158 102 H240"/><path d="M1200 340 H1060 L1018 298 H910"/><path d="M1200 95 H1110 L1075 130 H1015"/><circle cx="240" cy="102" r="3" fill="#22D3EE" fill-opacity=".35"/><circle cx="910" cy="298" r="3" fill="#E2B04A" fill-opacity=".4"/><circle cx="1015" cy="130" r="2.5" fill="#34D399" fill-opacity=".35"/></g></svg></div>
+<section class="sec close" id="conversa">
   <div class="wrap close-in reveal">
     <h2>Vamos conversar sobre o <span class="hl">seu negócio</span>?</h2>
     <p>Conte o que hoje toma seu tempo ou afasta clientes. A conversa começa pelo diagnóstico, sem compromisso de contratação.</p>
@@ -573,13 +559,15 @@
     <img src="assets/logo-propus.svg" alt="Propus" width="130" height="41" loading="lazy">
     <p>Propus: inteligência que impulsiona.</p>
     <nav class="foot-nav" aria-label="Links do rodapé">
+      <a href="#cockpits">Cockpits ao vivo</a>
+      <a href="#servicos">Serviços</a>
       <a href="#demo">Converse com o Propus</a>
       <a href="#simulador">Simulador de tempo</a>
       <a href="#sobre">Sobre</a>
       <a href="https://www.instagram.com/sou.phit/" target="_blank" rel="noopener">Instagram @sou.phit</a>
       <a href="https://wa.me/5547991722080" target="_blank" rel="noopener">WhatsApp (47) 99172-2080</a>
     </nav>
-    <p>Site desenvolvido por Ricardo Rückert — Engenharia de prompt e inteligência artificial especializada</p>
+    <p>Propus · Ricardo Rückert — Engenharia de Prompt e Inteligência Artificial Especializada · <a href="https://propus.ia.br/">propus.ia.br</a> · WhatsApp <a href="https://wa.me/5547991722080" target="_blank" rel="noopener">(47) 99172-2080</a></p>
     <p class="foot-audio">Áudio ambiente: <a href="https://freemusicarchive.org/music/almusic34/single/432-hz-tuned-space-ambientmp3-1/" target="_blank" rel="noopener">"432 Hz tuned Space ambient.mp3" por Almusic34</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">CC BY 4.0</a>). Trecho com início e fim suavizados para repetição contínua.</p>
   </div>
 </footer>
@@ -602,6 +590,7 @@
     <input id="cNome" type="text" maxlength="60" placeholder="Como podemos te chamar?">
     <label for="cTema">Assunto</label>
     <select id="cTema">
+      <option>Cockpit operacional sob medida</option>
       <option>Automatizar meu atendimento</option>
       <option>Criar ou melhorar meu site</option>
       <option>Diagnóstico do meu negócio</option>
@@ -620,6 +609,6 @@
   </div>
 </div>
 
-<script src="assets/main.js?v=20261217i" defer></script>
+<script src="assets/main.js?v=20261221a" defer></script>
 </body>
 </html>
