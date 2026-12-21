@@ -230,7 +230,7 @@ function renderKpis(){
 var h='',t=totals();
 if(unit==='all'){
 $('scopeName').textContent='Todas as Unidades (Consolidado)';$('scopeRole').textContent=S[cur].lbl+' · 6 frentes da operação (ilustrativo)';
-h=kpi('Movimentado hoje (rede)',fmt(t.exp),'t','Fertilizantes, grãos, farelos e carga geral','em')+kpi('Ritmo de movimentação',fmt(t.prod,0),'t/h','Soma das frentes')+kpi('Ocupação média de armazém',fmt(t.occ,0),'%','Média das 6 frentes')+kpi('Caminhões em fila',fmt(t.fila),'','Aguardando carga ou descarga',t.fila>40?'warn':'')+kpi('Frentes em atenção',t.al+'<small> de 6</small>','','Com alerta de fila, descarga ou espera',t.al?'warn':'em')+kpi('Fechamento da rede','Consolidando','','Visão única da Direção Operacional');
+h=kpi('Movimentado hoje (rede)',fmt(t.exp),'t','Carga geral, paletizada, granel e fracionada','em')+kpi('Ritmo de movimentação',fmt(t.prod,0),'t/h','Soma das frentes')+kpi('Ocupação média de armazém',fmt(t.occ,0),'%','Média das 6 frentes')+kpi('Caminhões em fila',fmt(t.fila),'','Aguardando carga ou descarga',t.fila>40?'warn':'')+kpi('Frentes em atenção',t.al+'<small> de 6</small>','','Com alerta de fila, descarga ou espera',t.al?'warn':'em')+kpi('Fechamento da rede','Concluído','','Visão única da Direção Operacional');
 $('summary').textContent='Resumo simulado: a rede opera no cenário "'+S[cur].lbl+'". '+t.al+' unidade(s) operacional(is) pedem atenção da Direção Operacional; as demais seguem dentro da faixa normal.';
 }else{var i=idx(unit),u=U[i],st=status(u,i);
 $('scopeName').textContent=u.name+' · '+u.city;$('scopeRole').textContent=u.role+' · '+S[cur].lbl;
