@@ -1102,3 +1102,70 @@
     }
 
 section[id] { scroll-margin-top: 88px; }
+
+/* ===== Rodada 2 · refinamento editorial (v=20261222b) ===== */
+:root{
+  --text-hero: clamp(2.5rem, 1.25rem + 4.6vw, 4.9rem);
+  --text-h2: clamp(1.9rem, 1.15rem + 2.7vw, 3.35rem);
+  --text-body: clamp(1rem, 0.96rem + 0.18vw, 1.09rem);
+  --section-py: clamp(5.5rem, 9.5vw, 9.5rem);
+  --hair: rgba(0,32,96,.08);
+}
+h1{letter-spacing:-0.042em;line-height:1.02}
+h2{letter-spacing:-0.032em;line-height:1.06}
+h3{letter-spacing:-0.018em}
+p{line-height:1.72}
+.hero{padding-block:clamp(3rem,6vw,6rem) clamp(3.5rem,6.5vw,6rem)}
+.hero-copy{gap:1.6rem}
+.hero-lead{font-size:clamp(1.06rem,1rem + 0.35vw,1.25rem);line-height:1.62}
+.section-head{margin-bottom:clamp(2.75rem,5vw,4.25rem);gap:1.05rem}
+.proof-strip{padding-block:clamp(2.5rem,4.2vw,3.75rem)}
+.proof-num{font-size:clamp(1.8rem,1.3rem + 1.6vw,2.6rem);font-variant-numeric:tabular-nums}
+.proof-cell{border-left-width:1px}
+.corridor-stat-val{font-variant-numeric:tabular-nums}
+.bento-card{border-color:var(--hair);box-shadow:0 1px 0 rgba(0,32,96,.03);padding:clamp(1.75rem,2.8vw,2.5rem);gap:1rem}
+.bento-grid{gap:clamp(1rem,1.8vw,1.6rem)}
+.steps-grid{gap:clamp(1rem,2vw,1.75rem)}
+.step-card{padding:clamp(1.6rem,2.4vw,2.1rem);border:0;border-top:2px solid var(--navy);border-radius:0 0 var(--radius-md) var(--radius-md)}
+.step-num{border-bottom:0;padding-bottom:0}
+.faq-item{border-color:var(--hair)}
+.port-tab{border-color:var(--hair)}
+.section--alt{border-block-color:var(--hair)}
+.btn{transition:transform .35s var(--ease-out-expo),background-color .25s ease,border-color .25s ease,box-shadow .35s var(--ease-out-expo),color .2s ease}
+.btn--primary:hover{box-shadow:0 10px 26px -12px rgba(0,32,96,.55)}
+.btn--accent:hover{box-shadow:0 10px 28px -10px rgba(0,163,245,.7)}
+.btn:focus-visible{box-shadow:0 0 0 4px rgba(0,163,245,.28)}
+.pill-btn{transition:background-color .22s ease,border-color .22s ease,color .22s ease,transform .28s var(--ease-out-expo)}
+.pill-btn:active{transform:scale(.97)}
+.pill-btn[aria-pressed="true"]{box-shadow:0 6px 18px -8px rgba(0,163,245,.8)}
+.preview-box{transition:opacity .28s ease,transform .35s var(--ease-out-expo)}
+.preview-box.is-updating{opacity:.35;transform:translateY(3px)}
+.port-tab{transition:background-color .25s ease,border-color .25s ease,transform .3s var(--ease-out-expo),color .2s ease}
+.map-node{transition:fill .3s ease,stroke .3s ease,opacity .3s ease}
+.route-pulse{transition:stroke .3s ease,stroke-width .3s ease,opacity .3s ease}
+.corridor-svg.has-focus .map-node:not(.is-active){opacity:.55}
+.corridor-svg.has-focus .route-pulse:not(.is-active){opacity:.3}
+.map-node.is-active{fill:var(--accent);stroke:#FFFFFF}
+.route-pulse.is-active{stroke:#7DD3FC;stroke-width:3.4;opacity:1}
+.js-reveal .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease-out-expo),transform .8s var(--ease-out-expo);transition-delay:var(--rd,0ms)}
+.js-reveal .reveal.is-in{opacity:1;transform:none}
+.media-slot{position:relative;margin:0;overflow:hidden;border-radius:var(--radius-lg);background:var(--navy-deep);isolation:isolate}
+.media-slot>img,.media-slot>picture,.media-slot>picture>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.media-slot--wide{aspect-ratio:16/9}
+.media-slot--4x3{aspect-ratio:4/3}
+.media-slot--portrait{aspect-ratio:4/5}
+.media-slot--cinema{aspect-ratio:21/9}
+.media-slot::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,20,52,0) 45%,rgba(4,20,52,.62) 100%)}
+.media-slot>.media-caption{position:absolute;left:clamp(1rem,2vw,1.75rem);right:clamp(1rem,2vw,1.75rem);bottom:clamp(1rem,2vw,1.5rem);z-index:1;color:#fff}
+.media-gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(.75rem,1.6vw,1.25rem)}
+.media-gallery>.media-slot{grid-column:span 6}
+.media-gallery>.media-slot--feature{grid-column:span 8}
+@media (max-width:760px){.media-slot--wide,.media-slot--cinema{aspect-ratio:4/3}.media-gallery>.media-slot,.media-gallery>.media-slot--feature{grid-column:span 12}}
+@media (prefers-reduced-motion:reduce){
+  .js-reveal .reveal{opacity:1;transform:none}
+  .preview-box.is-updating{opacity:1;transform:none}
+}
+
+/* keep trust row inside the 1440x900 fold */
+.hero{padding-block:clamp(2.5rem,4.2vw,4.25rem) clamp(2.75rem,4.5vw,4.5rem)}
+@media (min-width:1025px){.hero{padding-block:clamp(2rem,3vw,3rem) clamp(2.25rem,3.2vw,3.25rem)}.hero-copy{gap:1.4rem}}
