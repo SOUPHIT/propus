@@ -66,6 +66,12 @@
 @media(max-width:600px){.ck-grid,.df-grid{grid-template-columns:1fr}.ck-kpis b{font-size:1.25rem}}
 @media(prefers-reduced-motion:reduce){.ck-card{transition:none}.ck-card:hover{transform:none}.ck-bars i{animation:none}}
 @media(max-width:600px){.hero{padding-top:28px}.hero-logo{width:min(210px,58%);margin-bottom:12px}.hero-kicker{margin-bottom:.5em}.hero-copy .who{margin:14px 0 18px}}
+.ck-scope{margin:2px 0 0;display:grid;gap:6px;font-size:.9rem}
+.ck-scope div{display:grid;grid-template-columns:72px 1fr;gap:10px;padding-top:6px;border-top:1px solid var(--line)}
+.ck-scope dt{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--cyan);padding-top:2px}
+.ck-scope dd{margin:0;color:#D6E0F0}
+.ck-card .ck-go{text-decoration:none}
+.ck-note a{color:var(--gold2);font-weight:600}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Propus","slogan":"Propus: inteligência que impulsiona.","url":"https://propus.ia.br/","logo":"https://propus.ia.br/assets/logo-propus.svg","founder":{"@type":"Person","name":"Ricardo Rückert","jobTitle":"Engenharia de prompt e inteligência artificial especializada"},"sameAs":["https://www.instagram.com/sou.phit/"]}
@@ -181,7 +187,7 @@
       <p class="lead">Painéis que reúnem estoque, expedição, pátio e alertas da sua operação, com automação por inteligência artificial e sites refinados — sem trocar o sistema que você já usa.</p>
       <p class="who"><img src="assets/ricardo-ruckert.svg" alt="Foto de Ricardo Rückert" width="44" height="44" decoding="async"> <span><strong>Ricardo Rückert</strong> — Engenharia de prompt e inteligência artificial especializada</span></p>
       <div class="cta-row">
-        <a class="btn btn-gold" href="https://propus.ia.br/previas/cockpit-master/" target="_blank" rel="noopener">Ver demonstração ao vivo</a>
+        <a class="btn btn-gold" href="#cockpits">Ver cockpits por setor</a>
         <a class="btn btn-ghost" href="https://wa.me/5547991722080?text=Ol%C3%A1%2C%20Ricardo!%20Vi%20os%20cockpits%20no%20site%20da%20Propus%20e%20quero%20conversar." target="_blank" rel="noopener">Falar no WhatsApp (47) 99172-2080</a>
       </div>
       <div class="trust-bar" aria-label="Compromissos da Propus">
@@ -205,48 +211,78 @@
 <section class="sec" id="cockpits">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="kicker">Vitrine interativa · Cockpits ao vivo</p>
-      <h2>Veja <span class="hl">cockpits operacionais</span> funcionando, setor por setor</h2>
-      <p>Clique em um card para abrir a demonstração interativa e navegar pelos painéis. Todas as demonstrações usam dados ilustrativos e mostram o tipo de cockpit que a Propus desenha sob medida para cada operação.</p>
+      <p class="kicker">Cockpits por setor · Estrutura e escopo</p>
+      <h2>A estrutura dos <span class="hl">cockpits operacionais</span>, setor por setor</h2>
+      <p>Cada card mostra a estrutura de um cockpit: módulos, KPIs, alertas e telas. Os indicadores são ilustrativos e mostram o tipo de cockpit que a Propus desenha sob medida para cada operação. Para ver uma demonstração, peça direto ao Ricardo no WhatsApp.</p>
     </div>
     <div class="ck-grid">
-    <a class="ck-card glow-card reveal" href="https://propus.ia.br/previas/cockpit-master/" target="_blank" rel="noopener">
+    <article class="ck-card glow-card reveal">
       <span class="ck-tag">Multi-unidades</span>
-      <h3>Cockpit Master Multi-Unidades</h3>
-      <p>Visão consolidada de matriz e filiais em um só painel, com comparação entre unidades e alertas.</p>
-      <span class="ck-seal">Demonstração interativa · dados ilustrativos</span>
-      <span class="ck-go" aria-hidden="true">Abrir demonstração →</span>
-    </a>
-    <a class="ck-card glow-card reveal" href="https://propus.ia.br/previas/cockpit-fertilizantes-sfs/" target="_blank" rel="noopener">
+      <h3>Cockpit Multi-Unidades</h3>
+      <p>Visão consolidada de matriz e filiais em um só painel, com comparação entre unidades.</p>
+      <dl class="ck-scope">
+        <div><dt>Módulos</dt><dd>Visão geral consolidada · Comparativo entre unidades · Alertas por unidade</dd></div>
+        <div><dt>KPIs</dt><dd>Volume movimentado · Expedição do dia · Pendências por unidade</dd></div>
+        <div><dt>Alertas</dt><dd>Unidade fora da meta ou com fila acima do limite</dd></div>
+        <div><dt>Telas</dt><dd>Computador e celular</dd></div>
+      </dl>
+      <span class="ck-seal">Estrutura do cockpit · dados ilustrativos</span>
+      <a class="ck-go" href="https://wa.me/5547991722080?text=Ol%C3%A1%2C%20Ricardo%21%20Vi%20a%20estrutura%20do%20cockpit%20de%20multi-unidades%20no%20site%20da%20Propus%20e%20quero%20pedir%20uma%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Pedir demonstração no WhatsApp →</a>
+    </article>
+    <article class="ck-card glow-card reveal">
       <span class="ck-tag">Fertilizantes e estoque</span>
       <h3>Operação de Fertilizantes e Estoque</h3>
-      <p>Controle de fluxo, estoque e expedição de granel e big bag em um painel único.</p>
-      <span class="ck-seal">Demonstração interativa · dados ilustrativos</span>
-      <span class="ck-go" aria-hidden="true">Abrir demonstração →</span>
-    </a>
-    <a class="ck-card glow-card reveal" href="https://propus.ia.br/previas/cockpit-graneleiro-sfs/" target="_blank" rel="noopener">
+      <p>Controle de fluxo, estoque e expedição de granel e big bag.</p>
+      <dl class="ck-scope">
+        <div><dt>Módulos</dt><dd>Recebimento e fluxo · Estoque por produto · Expedição e carregamento</dd></div>
+        <div><dt>KPIs</dt><dd>Estoque disponível · Expedição do dia · Tempo de carregamento</dd></div>
+        <div><dt>Alertas</dt><dd>Estoque abaixo do mínimo ou carregamento atrasado</dd></div>
+        <div><dt>Telas</dt><dd>Computador e celular</dd></div>
+      </dl>
+      <span class="ck-seal">Estrutura do cockpit · dados ilustrativos</span>
+      <a class="ck-go" href="https://wa.me/5547991722080?text=Ol%C3%A1%2C%20Ricardo%21%20Vi%20a%20estrutura%20do%20cockpit%20de%20fertilizantes%20e%20estoque%20no%20site%20da%20Propus%20e%20quero%20pedir%20uma%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Pedir demonstração no WhatsApp →</a>
+    </article>
+    <article class="ck-card glow-card reveal">
       <span class="ck-tag">Terminal e pátio</span>
       <h3>Terminal Graneleiro e Pátio</h3>
-      <p>Pátio, filas, carregamento e alertas acompanhados em tempo real simulado.</p>
-      <span class="ck-seal">Demonstração interativa · dados ilustrativos</span>
-      <span class="ck-go" aria-hidden="true">Abrir demonstração →</span>
-    </a>
-    <a class="ck-card glow-card reveal" href="https://propus.ia.br/previas/cockpit-terlogs-sfs/" target="_blank" rel="noopener">
+      <p>Pátio, filas, carregamento e alertas em um só painel.</p>
+      <dl class="ck-scope">
+        <div><dt>Módulos</dt><dd>Pátio e filas · Carregamento · Alertas operacionais</dd></div>
+        <div><dt>KPIs</dt><dd>Veículos na fila · Tempo médio de espera · Carregamentos do turno</dd></div>
+        <div><dt>Alertas</dt><dd>Fila acima do limite ou espera prolongada</dd></div>
+        <div><dt>Telas</dt><dd>Computador e celular</dd></div>
+      </dl>
+      <span class="ck-seal">Estrutura do cockpit · dados ilustrativos</span>
+      <a class="ck-go" href="https://wa.me/5547991722080?text=Ol%C3%A1%2C%20Ricardo%21%20Vi%20a%20estrutura%20do%20cockpit%20de%20terminal%20e%20p%C3%A1tio%20no%20site%20da%20Propus%20e%20quero%20pedir%20uma%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Pedir demonstração no WhatsApp →</a>
+    </article>
+    <article class="ck-card glow-card reveal">
       <span class="ck-tag">Logística portuária</span>
       <h3>Logística Portuária e Movimentação</h3>
       <p>Acompanhamento operacional por turno, com movimentação, filas e exceções.</p>
-      <span class="ck-seal">Demonstração interativa · dados ilustrativos</span>
-      <span class="ck-go" aria-hidden="true">Abrir demonstração →</span>
-    </a>
-    <a class="ck-card glow-card reveal" href="https://propus.ia.br/previas/cockpit-eleva-quimica/" target="_blank" rel="noopener">
+      <dl class="ck-scope">
+        <div><dt>Módulos</dt><dd>Movimentação por turno · Filas e janelas · Exceções operacionais</dd></div>
+        <div><dt>KPIs</dt><dd>Movimentação do turno · Ocupação · Ocorrências abertas</dd></div>
+        <div><dt>Alertas</dt><dd>Turno abaixo do ritmo previsto ou ocorrência crítica</dd></div>
+        <div><dt>Telas</dt><dd>Computador e celular</dd></div>
+      </dl>
+      <span class="ck-seal">Estrutura do cockpit · dados ilustrativos</span>
+      <a class="ck-go" href="https://wa.me/5547991722080?text=Ol%C3%A1%2C%20Ricardo%21%20Vi%20a%20estrutura%20do%20cockpit%20de%20log%C3%ADstica%20portu%C3%A1ria%20no%20site%20da%20Propus%20e%20quero%20pedir%20uma%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Pedir demonstração no WhatsApp →</a>
+    </article>
+    <article class="ck-card glow-card reveal">
       <span class="ck-tag">Operação química</span>
       <h3>Operação Química e Controle</h3>
-      <p>Indicadores críticos e exceções em tempo real para decisões rápidas.</p>
-      <span class="ck-seal">Demonstração interativa · dados ilustrativos</span>
-      <span class="ck-go" aria-hidden="true">Abrir demonstração →</span>
-    </a>
+      <p>Indicadores críticos e exceções acompanhados de perto para decisões rápidas.</p>
+      <dl class="ck-scope">
+        <div><dt>Módulos</dt><dd>Indicadores críticos · Controle de exceções · Visão por área</dd></div>
+        <div><dt>KPIs</dt><dd>Conformidade · Ocorrências críticas · Pendências</dd></div>
+        <div><dt>Alertas</dt><dd>Indicador crítico fora da faixa definida</dd></div>
+        <div><dt>Telas</dt><dd>Computador e celular</dd></div>
+      </dl>
+      <span class="ck-seal">Estrutura do cockpit · dados ilustrativos</span>
+      <a class="ck-go" href="https://wa.me/5547991722080?text=Ol%C3%A1%2C%20Ricardo%21%20Vi%20a%20estrutura%20do%20cockpit%20de%20opera%C3%A7%C3%A3o%20qu%C3%ADmica%20no%20site%20da%20Propus%20e%20quero%20pedir%20uma%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Pedir demonstração no WhatsApp →</a>
+    </article>
     </div>
-    <p class="ck-note reveal">As demonstrações são protótipos conceituais por setor, com dados ilustrativos. Não representam resultados de clientes nem sistemas em produção.</p>
+    <p class="ck-note reveal">Estruturas conceituais por setor, com dados ilustrativos. Não representam resultados de clientes nem sistemas em produção. <a href="https://wa.me/5547991722080?text=Ol%C3%A1%2C%20Ricardo!%20Quero%20ver%20uma%20demonstra%C3%A7%C3%A3o%20de%20cockpit%20operacional." target="_blank" rel="noopener">Pedir uma demonstração no WhatsApp (47) 99172-2080</a>.</p>
   </div>
 </section>
 
@@ -559,7 +595,7 @@
     <img src="assets/logo-propus.svg" alt="Propus" width="130" height="41" loading="lazy">
     <p>Propus: inteligência que impulsiona.</p>
     <nav class="foot-nav" aria-label="Links do rodapé">
-      <a href="#cockpits">Cockpits ao vivo</a>
+      <a href="#cockpits">Cockpits por setor</a>
       <a href="#servicos">Serviços</a>
       <a href="#demo">Converse com o Propus</a>
       <a href="#simulador">Simulador de tempo</a>
