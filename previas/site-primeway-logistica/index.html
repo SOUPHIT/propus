@@ -9,7 +9,7 @@
   <meta name="description" content="Transporte rodoviário 100% focado em contêineres nos portos de São Francisco do Sul, Itapoá, Portonave e Itajaí. Base em Araquari/SC. Cotação rápida no WhatsApp.">
   <meta name="theme-color" content="#002060">
   <link rel="canonical" href="https://propus.ia.br/previas/site-primeway-logistica/">
-  <link rel="icon" href="assets/favicon.svg?v=20261222b" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.svg?v=20261222c" type="image/svg+xml">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
@@ -17,11 +17,12 @@
   <meta property="og:title" content="Primeway Logística | Transporte de Contêineres nos 4 Portos de SC">
   <meta property="og:description" content="Operação rodoviária 100% dedicada a contêineres em São Francisco do Sul, Itapoá, Portonave e Itajaí. Rastreamento GoBrax, Elite GR e seguros Sompo e Akad.">
   <meta property="og:url" content="https://propus.ia.br/previas/site-primeway-logistica/">
-  <meta property="og:image" content="https://propus.ia.br/previas/cockpit-primeway-logistica/logo-primeway.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="https://propus.ia.br/previas/site-primeway-logistica/assets/fotos-svg/primeway-01-bitrem-msc-1600.svg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="720">
   <meta name="twitter:card" content="summary_large_image">
 
+  <link rel="preload" as="image" href="assets/fotos-svg/primeway-01-bitrem-msc-1600.svg" imagesrcset="assets/fotos-svg/primeway-01-bitrem-msc-960.svg 960w, assets/fotos-svg/primeway-01-bitrem-msc-1600.svg 1600w" imagesizes="(max-width:1280px) 100vw, 1220px" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -55,7 +56,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="assets/styles.css?v=20261222b">
+  <link rel="stylesheet" href="assets/styles.css?v=20261222c">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
@@ -63,12 +64,13 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-link" href="#topo" aria-label="Primeway Logística — Início">
-        <img class="brand-logo" src="assets/logo-primeway.svg?v=20261222b" alt="Primeway Logística" width="360" height="237" decoding="async">
+        <img class="brand-logo" src="assets/logo-primeway.svg?v=20261222c" alt="Primeway Logística" width="360" height="237" decoding="async">
       </a>
 
       <nav class="nav-desktop" aria-label="Navegação principal">
         <a href="#cotacao">Cotar frete</a>
         <a href="#diferenciais">Diferenciais</a>
+        <a href="#frota">Frota</a>
         <a href="#portos">4 Portos SC</a>
         <a href="#processo">Operação</a>
         <a href="#duvidas">Dúvidas</a>
@@ -92,6 +94,7 @@
       <nav aria-label="Navegação móvel">
         <a href="#cotacao">Cotar frete de contêiner</a>
         <a href="#diferenciais">Diferenciais operacionais</a>
+        <a href="#frota">Frota e operação real</a>
         <a href="#portos">Cobertura nos 4 portos de SC</a>
         <a href="#processo">Fluxo do embarque</a>
         <a href="#duvidas">Perguntas frequentes</a>
@@ -221,6 +224,20 @@
         </div>
       </div>
     </section>
+
+    <!-- SLOT-FOTO-HERO -->
+    <section class="photo-band" aria-label="Frota Primeway em operação">
+      <div class="container">
+        <figure class="media-slot media-slot--pano photo-hero">
+          <picture>
+              <source srcset="assets/fotos-svg/primeway-01-bitrem-msc-960.svg 960w, assets/fotos-svg/primeway-01-bitrem-msc-1600.svg 1600w" sizes="(max-width:1280px) 100vw, 1220px">
+              <img src="assets/fotos-svg/primeway-01-bitrem-msc-1600.svg" alt="Cavalo mecânico Scania laranja da Primeway Logística com bitrem e dois contêineres, um amarelo MSC e outro vinho, em pátio" width="1600" height="720" fetchpriority="high" decoding="async">
+            </picture>
+          <figcaption class="media-caption">Frota Primeway · Transporte rodoviário de contêineres</figcaption>
+        </figure>
+      </div>
+    </section>
+
 
     <!-- Dobra 3: Montador Rápido de Cotação para WhatsApp -->
     <section class="section section--dark" id="cotacao">
@@ -433,7 +450,54 @@
       </div>
     </section>
 
-          <!-- SLOT-FOTO-FROTA: reservado para fotos reais da frota (4K). Encaixe: <div class="media-gallery"><figure class="media-slot media-slot--4x3"><img src="..." srcset="..." sizes="(max-width:760px) 100vw, 50vw" alt="..." width="1600" height="1200" loading="lazy" decoding="async"></figure></div> -->
+    <!-- SLOT-FOTO-FROTA -->
+    <section class="section section--alt" id="frota" aria-labelledby="frotaTitulo">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Registros reais da operação</span>
+          <h2 id="frotaTitulo">Frota e Operação Real.</h2>
+          <p>Cavalos mecânicos Scania da Primeway com contêineres de diferentes armadores, em pátios e terminais.</p>
+        </div>
+        <div class="media-gallery frota-grid">
+          <figure class="media-slot fg-a">
+            <picture>
+              <source srcset="assets/fotos-svg/primeway-03-scania-azul-cosco-lateral-960.svg 960w, assets/fotos-svg/primeway-03-scania-azul-cosco-lateral-1600.svg 1600w" sizes="(max-width:760px) 100vw, 58vw">
+              <img src="assets/fotos-svg/primeway-03-scania-azul-cosco-lateral-1600.svg" alt="Scania azul da Primeway Logística em perfil lateral com contêiner azul COSCO de 40 pés" width="1600" height="1062" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="media-caption">Scania azul Primeway com contêiner COSCO</figcaption>
+          </figure>
+          <figure class="media-slot fg-b">
+            <picture>
+              <source srcset="assets/fotos-svg/primeway-02-scania-azul-cosco-34-960.svg 960w, assets/fotos-svg/primeway-02-scania-azul-cosco-34-1600.svg 1200w" sizes="(max-width:760px) 100vw, 38vw">
+              <img src="assets/fotos-svg/primeway-02-scania-azul-cosco-34-1600.svg" alt="Scania azul da Primeway Logística vista em três quartos com contêiner azul COSCO sob céu azul" width="1200" height="1320" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="media-caption">Scania azul Primeway · vista frontal</figcaption>
+          </figure>
+          <figure class="media-slot fg-c">
+            <picture>
+              <source srcset="assets/fotos-svg/primeway-04-scania-laranja-bitrem-oocl-960.svg 720w, assets/fotos-svg/primeway-04-scania-laranja-bitrem-oocl-1600.svg 720w" sizes="(max-width:760px) 100vw, 38vw">
+              <img src="assets/fotos-svg/primeway-04-scania-laranja-bitrem-oocl-1600.svg" alt="Scania laranja da Primeway Logística com bitrem de contêineres OOCL" width="720" height="450" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="media-caption">Scania laranja Primeway com bitrem OOCL</figcaption>
+          </figure>
+          <figure class="media-slot fg-d">
+            <picture>
+              <source srcset="assets/fotos-svg/primeway-07-cabines-primeway-960.svg 960w, assets/fotos-svg/primeway-07-cabines-primeway-1600.svg 1160w" sizes="(max-width:760px) 100vw, 30vw">
+              <img src="assets/fotos-svg/primeway-07-cabines-primeway-1600.svg" alt="Cabines Scania da Primeway Logística alinhadas: laranja, azul-marinho e azul" width="1160" height="899" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="media-caption">Cabines Primeway alinhadas</figcaption>
+          </figure>
+          <figure class="media-slot fg-e">
+            <picture>
+              <source srcset="assets/fotos-svg/primeway-05-porta-laranja-primeway-960.svg 960w, assets/fotos-svg/primeway-05-porta-laranja-primeway-1600.svg 1200w" sizes="(max-width:760px) 100vw, 28vw">
+              <img src="assets/fotos-svg/primeway-05-porta-laranja-primeway-1600.svg" alt="Detalhe da porta laranja de um caminhão com a marca Primeway Logística" width="1200" height="1600" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="media-caption">Identidade Primeway na porta</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
       <!-- Dobra 6: Processo em 4 Etapas -->
     <section class="section" id="processo">
       <div class="container">
@@ -516,6 +580,24 @@
       </div>
     </section>
 
+    <!-- SLOT-FOTO-OPERACAO -->
+    <section class="section" id="operacao-real" aria-labelledby="opTitulo">
+      <div class="container op-split">
+        <figure class="media-slot op-photo">
+          <picture>
+              <source srcset="assets/fotos-svg/primeway-06-central-operacoes-960.svg 592w, assets/fotos-svg/primeway-06-central-operacoes-1600.svg 592w" sizes="(max-width:900px) 100vw, 460px">
+              <img src="assets/fotos-svg/primeway-06-central-operacoes-1600.svg" alt="Dois operadores da central de operações da Primeway Logística trabalhando em computadores, com a placa Primeway Logística na parede" width="592" height="900" loading="lazy" decoding="async">
+            </picture>
+        </figure>
+        <div class="op-copy">
+          <span class="kicker">Central de operações</span>
+          <h2 id="opTitulo">Uma equipe acompanhando cada etapa do embarque.</h2>
+          <p>Da documentação ao comprovante de devolução do vazio (RIC), a central de operações da Primeway mantém contato com clientes e motoristas, com 3 a 4 check-ins diários por embarque.</p>
+          <a class="btn btn--primary" href="#cotacao">Montar cotação para WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
     <!-- Dobra 8: Fechamento Limpo -->
     <section class="section">
       <div class="container">
@@ -536,7 +618,6 @@
         </div>
       </div>
     </section>
-    <!-- SLOT-FOTO-OPERACAO: reservado para foto real de operação/pátio (4K). Encaixe com <figure class="media-slot media-slot--cinema">...</figure> -->
   </main>
 
   <footer class="site-footer">
@@ -544,7 +625,7 @@
       <div class="footer-grid">
         <div>
           <div class="footer-logo-badge">
-            <img src="assets/logo-primeway.svg?v=20261222b" alt="Primeway Logística" width="360" height="237" decoding="async">
+            <img src="assets/logo-primeway.svg?v=20261222c" alt="Primeway Logística" width="360" height="237" decoding="async">
           </div>
           <p style="font-size:0.92rem;color:#B6C6DF;max-width:42ch;">
             Transporte rodoviário 100% focado em contêineres nos portos de Santa Catarina. Operação monitorada com GoBrax, Elite GR e seguros Sompo e Akad.
@@ -579,6 +660,6 @@
     </div>
   </footer>
 
-  <script src="assets/app.js?v=20261222b" defer></script>
+  <script src="assets/app.js?v=20261222c" defer></script>
 </body>
 </html>

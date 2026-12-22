@@ -142,7 +142,7 @@
     
       (function () {
         var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        var targets = document.querySelectorAll(".section-head, .proof-cell, .corridor-panel, .quote-form, .quote-preview, .bento-card, .port-tabs, .port-detail, .step-card, .faq-list, .cta-band");
+        var targets = document.querySelectorAll(".section-head, .proof-cell, .corridor-panel, .quote-form, .quote-preview, .bento-card, .port-tabs, .port-detail, .step-card, .faq-list, .cta-band, .photo-hero, .frota-grid > .media-slot, .op-photo, .op-copy");
         if (reduce || !("IntersectionObserver" in window)) return;
         document.documentElement.classList.add("js-reveal");
         var io = new IntersectionObserver(function (entries) {
