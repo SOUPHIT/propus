@@ -358,3 +358,125 @@
     });
   }
 })();
+
+// === CELEBRATION V3 ===
+(() => {
+  'use strict';
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canvas = document.getElementById('celebration-canvas');
+  if (!canvas || prefersReduced) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  let W = 0, H = 0, dpr = 1, rafId = 0, paused = false, lastT = 0;
+  const isMob = () => window.innerWidth < 768;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+
+  const COUNT = isMob() ? 13 : 26;
+  const particles = [];
+  function makeParticle(randomY) {
+    const r = Math.random();
+    // 42% rice grains, 36% rosé/ivory petals, 22% discreet gold glints
+    const kind = r < 0.42 ? 'rice' : r < 0.78 ? 'petal' : 'glint';
+    return {
+      kind,
+      x: Math.random() * W,
+      y: randomY ? Math.random() * H : -20 - Math.random() * 80,
+      vy: kind === 'glint' ? 6 + Math.random() * 10 : kind === 'rice' ? 16 + Math.random() * 16 : 12 + Math.random() * 14,
+      vx: (Math.random() - 0.5) * 8,
+      swayAmp: kind === 'petal' ? 18 + Math.random() * 18 : 6 + Math.random() * 8,
+      swayFreq: 0.4 + Math.random() * 0.6,
+      phase: Math.random() * Math.PI * 2,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.9,
+      size: kind === 'rice' ? 3.2 + Math.random() * 2.2 : kind === 'petal' ? 5.5 + Math.random() * 4 : 3.2 + Math.random() * 2.6,
+      alpha: kind === 'glint' ? 0.25 + Math.random() * 0.45 : 0.34 + Math.random() * 0.34,
+      rose: Math.random() < 0.58
+    };
+  }
+  for (let i = 0; i < COUNT; i++) particles.push(makeParticle(true));
+
+  function draw(t) {
+    if (paused) return;
+    const dt = lastT ? Math.min((t - lastT) / 1000, 0.05) : 0.016;
+    lastT = t;
+    ctx.clearRect(0, 0, W, H);
+    const sec = t / 1000;
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.y += p.vy * dt;
+      p.x += (p.vx + Math.sin(sec * p.swayFreq + p.phase) * p.swayAmp * 0.45) * dt;
+      p.rot += p.vrot * dt;
+
+      if (p.y > H + 24 || p.x < -30 || p.x > W + 30) {
+        particles[i] = makeParticle(false);
+        continue;
+      }
+
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+
+      if (p.kind === 'rice') {
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = '#FDF9F2';
+        ctx.strokeStyle = 'rgba(176,138,79,0.28)';
+        ctx.lineWidth = 0.6;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.size * 0.42, p.size, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      } else if (p.kind === 'petal') {
+        ctx.globalAlpha = p.alpha * 0.85;
+        ctx.fillStyle = p.rose ? '#DFB4AA' : '#FAF2E8';
+        ctx.beginPath();
+        ctx.moveTo(0, -p.size);
+        ctx.bezierCurveTo(p.size * 0.85, -p.size * 0.4, p.size * 0.75, p.size * 0.6, 0, p.size);
+        ctx.bezierCurveTo(-p.size * 0.75, p.size * 0.6, -p.size * 0.85, -p.size * 0.4, 0, -p.size);
+        ctx.fill();
+      } else {
+        const pulse = 0.35 + 0.65 * Math.abs(Math.sin(sec * 1.4 + p.phase));
+        ctx.globalAlpha = p.alpha * pulse;
+        ctx.fillStyle = '#C9A25B';
+        const s = p.size;
+        ctx.beginPath();
+        ctx.moveTo(0, -s);
+        ctx.quadraticCurveTo(s * 0.18, -s * 0.18, s, 0);
+        ctx.quadraticCurveTo(s * 0.18, s * 0.18, 0, s);
+        ctx.quadraticCurveTo(-s * 0.18, s * 0.18, -s, 0);
+        ctx.quadraticCurveTo(-s * 0.18, -s * 0.18, 0, -s);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+    rafId = requestAnimationFrame(draw);
+  }
+
+  function start() {
+    if (paused || rafId) return;
+    lastT = 0;
+    rafId = requestAnimationFrame(draw);
+  }
+  function stop() {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    paused = document.hidden;
+    if (paused) stop(); else start();
+  });
+  window.addEventListener('blur', () => { paused = true; stop(); });
+  window.addEventListener('focus', () => { if (!document.hidden) { paused = false; start(); } });
+  window.addEventListener('resize', resize, { passive: true });
+  start();
+})();
