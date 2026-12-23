@@ -226,27 +226,41 @@
     "3x por semana": { name: "Full Body / ABC Estruturado", focus: "Estímulo completo com recuperação ideal entre sessões." },
     "4x por semana": { name: "Upper / Lower (Superiores e Inferiores)", focus: "Equilíbrio entre volume semanal e descanso articular." },
     "5x por semana": { name: "ABCDE ou Push / Pull / Legs + Upper/Lower", focus: "Alta precisão por grupamento muscular e progressão de carga." },
-    "6x por semana": { name: "Push / Pull / Legs 2x + Cardio Estratégico", focus: "Foco de performance e fisiculturismo aproveitando horários amplos." }
+    "6x por semana": { name: "Push / Pull / Legs 2x + Cardio Estratégico", focus: "Foco de performance e fisiculturismo aproveitando a faixa de seg a sex das 05h às 23h." }
   };
-  const crowdData = [
-    { h: "00h", v: 18, c: "low" }, { h: "05h", v: 46, c: "mid" }, { h: "07h", v: 78, c: "high" },
-    { h: "09h", v: 44, c: "mid" }, { h: "11h", v: 32, c: "low" }, { h: "13h", v: 38, c: "low" },
-    { h: "15h", v: 42, c: "mid" }, { h: "17h", v: 82, c: "high" }, { h: "19h", v: 94, c: "high" },
-    { h: "21h", v: 58, c: "mid" }, { h: "22h", v: 34, c: "low" }, { h: "23h", v: 22, c: "low" }
-  ];
+  const crowdSets = {
+    semana: [
+      { h: "05h", v: 46, c: "mid" }, { h: "07h", v: 78, c: "high" },
+      { h: "09h", v: 44, c: "mid" }, { h: "11h", v: 32, c: "low" }, { h: "13h", v: 38, c: "low" },
+      { h: "15h", v: 42, c: "mid" }, { h: "17h", v: 82, c: "high" }, { h: "19h", v: 94, c: "high" },
+      { h: "21h", v: 58, c: "mid" }, { h: "22h", v: 34, c: "low" }
+    ],
+    sabado: [
+      { h: "05h", v: 40, c: "mid" }, { h: "06h", v: 62, c: "mid" }, { h: "07h", v: 80, c: "high" },
+      { h: "08h", v: 84, c: "high" }, { h: "09h", v: 70, c: "high" }, { h: "10h", v: 52, c: "mid" },
+      { h: "11h", v: 38, c: "low" }, { h: "12h", v: 26, c: "low" }
+    ]
+  };
   const crowdEl = document.getElementById("crowdBars");
-  if (crowdEl) {
-    crowdEl.innerHTML = crowdData.map((d) =>
-      `<div class="crowd-col"><div class="crowd-bar ${d.c}" style="height:${d.v}%" title="${d.h}: fluxo estimado ${d.v}%"></div><span>${d.h}</span></div>`
+  const renderCrowd = (key) => {
+    if (!crowdEl) return;
+    crowdEl.innerHTML = crowdSets[key].map((d) =>
+      '<div class="crowd-col"><div class="crowd-bar ' + d.c + '" style="height:' + d.v + '%" title="' + d.h + ': fluxo estimado ' + d.v + '%"></div><span>' + d.h + '</span></div>'
     ).join("");
-  }
+    document.querySelectorAll("[data-crowd]").forEach((b) => {
+      const on = b.getAttribute("data-crowd") === key;
+      b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  };
+  renderCrowd("semana");
+  document.querySelectorAll("[data-crowd]").forEach((b) => b.addEventListener("click", () => renderCrowd(b.getAttribute("data-crowd"))));
   const updatePlan = () => {
     const sp = splits[state.freq] || splits["4x por semana"];
     document.getElementById("planTitle").textContent = sp.name;
     document.getElementById("planDesc").textContent =
       `Objetivo: ${state.goal} · Nível: ${state.level} · Horário: ${state.slot}. ${sp.focus}`;
-    const slotTip = state.slot.includes("Madrugada")
-      ? "Excelente escolha na temporada 24h (seg–sex): salão livre e zero espera nos racks."
+    const slotTip = state.slot.includes("Sábado")
+      ? "Aos sábados a Garcia abre das 05h às 13h; domingo é fechado."
       : state.slot.includes("Noite")
       ? "Horário de maior energia! Se preferir mais agilidade, o período pós-21h ou 11h–15h costuma ser mais tranquilo."
       : "Ótima janela para manter constância com fluxo equilibrado de aparelhos.";
@@ -337,7 +351,7 @@
   const products = [
     { id: "whey", cat: "Suplementos", name: "Whey Protein Concentrado 900g", desc: "Proteína de rápida absorção para recuperação pós-treino.", price: 139.9 },
     { id: "crea", cat: "Suplementos", name: "Creatina Monohidratada 300g", desc: "Auxílio de força, potência e volume muscular diário.", price: 79.9 },
-    { id: "pre", cat: "Suplementos", name: "Pré-Treino Foco & Energia 300g", desc: "Suporte de disposição para treinos intensos ou madrugada 24h.", price: 99.9 },
+    { id: "pre", cat: "Suplementos", name: "Pré-Treino Foco & Energia 300g", desc: "Suporte de disposição para treinos intensos, do início da manhã à noite.", price: 99.9 },
     { id: "shake", cat: "Acessórios", name: "Coqueteleira Inox 700ml Garcia", desc: "Acabamento fosco térmico com misturador interno.", price: 54.9 },
     { id: "strap", cat: "Acessórios", name: "Par de Straps Reforçados", desc: "Segurança de pegada em remadas, terra e puxadas pesadas.", price: 49.9 },
     { id: "camisa", cat: "Vestuário", name: "Camiseta Dry-Fit Força & Foco", desc: "Tecido leve respirável de secagem rápida (P ao GG).", price: 69.9 },
@@ -360,16 +374,21 @@
         <div>
           <div class="prod-price">${fmtBRL(p.price)}</div>
           <div class="prod-note">Valor ilustrativo · confirmar estoque</div>
-          <button class="btn btn-secondary btn-sm" style="width:100%;margin-top:.65rem" data-add="${p.id}">+ Adicionar ao pedido</button>
+          <a class="btn btn-wa prod-buy" data-buy="${p.id}" href="#" target="_blank" rel="noopener">Comprar no WhatsApp</a>
+          <button class="btn btn-secondary prod-add" type="button" data-add="${p.id}">+ Adicionar ao carrinho</button>
         </div>
       </article>`).join("");
     grid.querySelectorAll("[data-add]").forEach((b) => {
       b.addEventListener("click", () => {
         const id = b.getAttribute("data-add");
         cart.set(id, (cart.get(id) || 0) + 1);
+        renderStore();
         renderCart();
-        document.getElementById("cartDrawer").classList.add("open");
       });
+    });
+    grid.querySelectorAll("[data-buy]").forEach((a) => {
+      const p = products.find((x) => x.id === a.getAttribute("data-buy"));
+      a.href = waUrl(`Olá Academia Garcia! Quero comprar:\n• 1x ${p.name}\n• Valor sugerido (ilustrativo): ${fmtBRL(p.price)}\n• Retirada na recepção\nPodem confirmar disponibilidade e valor?`);
     });
   };
   document.querySelectorAll("[data-cat]").forEach((b) => {
@@ -391,6 +410,8 @@
       rows.push(`<div class="cart-row"><div><strong style="font-size:.88rem">${p.name}</strong><div class="mono" style="font-size:.78rem;color:var(--accent-bright)">${fmtBRL(p.price * qty)}</div></div><div class="qty-box"><button class="qty-btn" data-dec="${id}" aria-label="Diminuir">−</button><span class="mono">${qty}</span><button class="qty-btn" data-inc="${id}" aria-label="Aumentar">+</button></div></div>`);
     });
     document.getElementById("cartCount").textContent = String(qtyTotal);
+    document.getElementById("dockCount").textContent = String(qtyTotal);
+    document.querySelectorAll("[data-add]").forEach((b) => { const n = cart.get(b.getAttribute("data-add")) || 0; b.textContent = n ? "✓ No carrinho (" + n + ")" : "+ Adicionar ao carrinho"; });
     document.getElementById("cartTotal").textContent = fmtBRL(total);
     const itemsEl = document.getElementById("cartItems");
     itemsEl.innerHTML = rows.length ? rows.join("") : '<p style="color:var(--text-dim);font-size:.88rem">Seu pedido está vazio. Adicione itens da vitrine ilustrativa para montar sua mensagem no WhatsApp.</p>';
@@ -400,13 +421,17 @@
     const lines = [];
     cart.forEach((qty, id) => { const p = products.find((x) => x.id === id); if (p) lines.push(`• ${qty}x ${p.name} (est. ${fmtBRL(p.price * qty)})`); });
     const checkoutBtn = document.getElementById("cartCheckoutBtn");
+    const nm = (document.getElementById("cartName").value || "").trim();
     checkoutBtn.href = waUrl(lines.length
-      ? `Olá Academia Garcia! Gostaria de confirmar disponibilidade e valores destes itens da loja:\n${lines.join("\n")}\nTotal estimado (ilustrativo): ${fmtBRL(total)}`
+      ? `*Pedido Loja Academia Garcia*\n${lines.join("\n")}\n*Subtotal sugerido (ilustrativo): ${fmtBRL(total)}*\nRetirada: na recepção${nm ? "\nNome: " + nm : ""}\nPodem confirmar disponibilidade e valores?`
       : "Olá Academia Garcia! Gostaria de consultar os produtos e planos disponíveis na recepção."
     );
   };
   document.getElementById("openCartBtn").addEventListener("click", () => document.getElementById("cartDrawer").classList.add("open"));
   document.getElementById("closeCartBtn").addEventListener("click", () => document.getElementById("cartDrawer").classList.remove("open"));
+  document.getElementById("dockCartBtn").addEventListener("click", () => document.getElementById("cartDrawer").classList.add("open"));
+  document.getElementById("cartName").addEventListener("input", renderCart);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.getElementById("cartDrawer").classList.remove("open"); });
   renderStore();
   renderCart();
 
@@ -416,7 +441,7 @@
     const f = parseFloat(fxF.value), stay = fxS.value, fear = fxR.checked;
     const perMonth = f * 4.33;
     let title, text, cost;
-    if (stay === "visita") { title = "Diária ou Passe fim de semana"; text = "Para poucos dias, pague só os dias que treinar."; cost = Math.min(2, Math.max(1, Math.round(f))) * 25; }
+    if (stay === "visita") { title = "Diária ou Passe sábado"; text = "Para poucos dias, pague só os dias que treinar (seg–sex 05h–23h, sáb 05h–13h; domingo fechado)."; cost = Math.min(2, Math.max(1, Math.round(f))) * 25; }
     else if (stay === "teste") { title = "7 dias para conhecer"; text = "Experimente a semana inteira antes de decidir."; cost = 29.9; }
     else if (perMonth <= 5.5) { title = "Pacote 10 check-ins · 90 dias"; text = "Com até ~1 treino por semana, o pacote sai mais barato que pagar todo mês e não tem renovação automática."; cost = (perMonth / 10) * 149.9; }
     else if (fear) { title = 'Mensal "Pausa livre"'; text = "Você treina com frequência, mas sem ficar preso: pausa ou cancela sem multa."; cost = 89.9; }

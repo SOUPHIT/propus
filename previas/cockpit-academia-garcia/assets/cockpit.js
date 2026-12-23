@@ -11,7 +11,7 @@
       leads: "19 leads · 6 pedidos",
       leadsSub: "WhatsApp + vitrine ilustrativa",
       hours: [
-        {h:"00h",v:16,t:"low"},{h:"05h",v:48,t:"mid"},{h:"07h",v:78,t:"peak"},{h:"09h",v:42,t:"mid"},
+        {h:"05h",v:48,t:"mid"},{h:"07h",v:78,t:"peak"},{h:"09h",v:42,t:"mid"},
         {h:"11h",v:30,t:"low"},{h:"13h",v:36,t:"low"},{h:"15h",v:44,t:"mid"},{h:"17h",v:84,t:"peak"},
         {h:"19h",v:94,t:"peak"},{h:"21h",v:56,t:"mid"},{h:"22h",v:32,t:"low"},{h:"23h",v:20,t:"low"}
       ]
@@ -27,7 +27,7 @@
       leads: "84 leads · 29 pedidos",
       leadsSub: "Conversão simulada: 34%",
       hours: [
-        {h:"00h",v:22,t:"low"},{h:"05h",v:52,t:"mid"},{h:"07h",v:80,t:"peak"},{h:"09h",v:46,t:"mid"},
+        {h:"05h",v:52,t:"mid"},{h:"07h",v:80,t:"peak"},{h:"09h",v:46,t:"mid"},
         {h:"11h",v:35,t:"low"},{h:"13h",v:40,t:"low"},{h:"15h",v:48,t:"mid"},{h:"17h",v:88,t:"peak"},
         {h:"19h",v:96,t:"peak"},{h:"21h",v:60,t:"mid"},{h:"22h",v:38,t:"low"},{h:"23h",v:24,t:"low"}
       ]
@@ -39,11 +39,11 @@
       receita: "R$ 44.200",
       projecao: "Meta Jan/2027 (temporada): R$ 54.000",
       ocupacao: "64% média",
-      ocupSub: "Operação 24h absorvendo +18% fluxo",
+      ocupSub: "Pico entre 18h e 20h (demo)",
       leads: "312 leads · 94 pedidos",
       leadsSub: "Ticket médio loja (demo): R$ 118",
       hours: [
-        {h:"00h",v:20,t:"low"},{h:"05h",v:50,t:"mid"},{h:"07h",v:76,t:"peak"},{h:"09h",v:45,t:"mid"},
+        {h:"05h",v:50,t:"mid"},{h:"07h",v:76,t:"peak"},{h:"09h",v:45,t:"mid"},
         {h:"11h",v:34,t:"low"},{h:"13h",v:39,t:"low"},{h:"15h",v:46,t:"mid"},{h:"17h",v:85,t:"peak"},
         {h:"19h",v:92,t:"peak"},{h:"21h",v:58,t:"mid"},{h:"22h",v:35,t:"low"},{h:"23h",v:22,t:"low"}
       ]

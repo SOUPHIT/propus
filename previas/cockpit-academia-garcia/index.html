@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/logo-academia-garcia.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/cockpit.css?v=20261223b">
+  <link rel="stylesheet" href="assets/cockpit.css?v=20261223d">
 </head>
 <body>
   <div class="demo-strip">
@@ -24,7 +24,7 @@
   <header class="top-bar">
     <div class="container top-inner">
       <div class="brand">
-        <img src="assets/logo-academia-garcia.svg" alt="Logo oficial Academia Garcia" width="40" height="40">
+        <img src="assets/logo-academia-garcia.svg" alt="Logo oficial Academia Garcia" width="68" height="68">
         <div>
           <h1 class="brand-h1">Cockpit · Academia Garcia</h1>
           <span>Rocio Pequeno · São Francisco do Sul · Gestão Operacional</span>
@@ -53,7 +53,7 @@
         <div class="kpi-sub" id="kReceitaSub">Projeção fim do mês: R$ 44.200</div>
       </article>
       <article class="card">
-        <div class="card-head"><span class="kpi-label">Ocupação do Salão</span><span class="tag tag-warn">24h Temp.</span></div>
+        <div class="card-head"><span class="kpi-label">Ocupação do Salão</span><span class="tag tag-warn">Seg–Sex 05h–23h</span></div>
         <div class="kpi-val mono" id="kOcup">68% agora</div>
         <div class="kpi-sub" id="kOcupSub">Pico previsto às 19h (94%)</div>
       </article>
@@ -68,11 +68,11 @@
     <section class="grid-2">
       <article class="card">
         <div class="card-head">
-          <h2 class="card-title">Ocupação por Hora · Janela 24h (Demo)</h2>
+          <h2 class="card-title">Ocupação por Hora · Seg–Sex 05h–23h (Demo)</h2>
           <span class="tag">Verde = livre · Âmbar = pico</span>
         </div>
         <div class="hour-chart" id="hourChart"></div>
-        <p style="margin:.85rem 0 0;font-size:.8rem;color:var(--muted)">Insight operacional: faixa 11h–15h e madrugada (00h–05h) têm capacidade ociosa ideal para campanhas de horário econômico e atletas de turno.</p>
+        <p style="margin:.85rem 0 0;font-size:.8rem;color:var(--muted)">Insight operacional: faixa 11h–15h tem capacidade ociosa ideal para campanhas de horário econômico. Funcionamento: seg–sex 05h–23h, sáb 05h–13h, domingo fechado.</p>
       </article>
 
       <article class="card">
@@ -123,7 +123,7 @@
             <tbody>
               <tr><td><strong>Exemplo A. (Mensal)</strong></td><td>Direto</td><td><span class="tag tag-rose">14 dias sem treinar</span></td><td><button class="btn-xs" type="button" data-copy="Olá! Sentimos sua falta nos treinos na Academia Garcia. Quer ajustar o horário ou revisão de treino com nossa equipe?">Copiar WhatsApp</button></td></tr>
               <tr><td><strong>Exemplo B. (Trimestral)</strong></td><td>Direto</td><td><span class="tag tag-warn">Vence em 3 dias</span></td><td><button class="btn-xs" type="button" data-copy="Olá! Seu plano na Academia Garcia vence em 3 dias. Quer garantir a renovação com condição especial da temporada?">Copiar WhatsApp</button></td></tr>
-              <tr><td><strong>Exemplo C. (Convênio)</strong></td><td>Wellhub</td><td><span class="tag tag-warn">Queda de frequência</span></td><td><button class="btn-xs" type="button" data-copy="Olá! Que tal testar nosso horário mais tranquilo (11h–15h ou 24h na temporada) na Academia Garcia esta semana?">Copiar WhatsApp</button></td></tr>
+              <tr><td><strong>Exemplo C. (Convênio)</strong></td><td>Wellhub</td><td><span class="tag tag-warn">Queda de frequência</span></td><td><button class="btn-xs" type="button" data-copy="Olá! Que tal testar nosso horário mais tranquilo (11h–15h) na Academia Garcia esta semana?">Copiar WhatsApp</button></td></tr>
               <tr><td><strong>Exemplo D. (Avaliação)</strong></td><td>TotalPass</td><td><span class="tag tag-ok">Interesse em Nutrição</span></td><td><button class="btn-xs" type="button" data-copy="Olá! Temos a parceria nutricional com o Daniel Neves para alunos da Garcia. Quer receber os horários?">Copiar WhatsApp</button></td></tr>
             </tbody>
           </table>
@@ -137,7 +137,7 @@
         </div>
         <div class="list-stack">
           <div class="goal-row">
-            <div style="display:flex;justify-content:space-between;font-size:.84rem"><strong>Jan/27 · Campanha 24h Temporada + Google Perfil</strong><span class="mono">Meta: +35 matrículas</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:.84rem"><strong>Jan/27 · Temporada: site + Google Perfil + guia de convênios</strong><span class="mono">Meta: +35 matrículas</span></div>
             <div class="prog-track"><div class="prog-fill" style="width:72%"></div></div>
           </div>
           <div class="goal-row">
@@ -161,7 +161,7 @@
       <article class="card">
         <div class="card-head"><h2 class="card-title">Últimos Leads do Site → WhatsApp (Demo)</h2><span class="tag tag-ok">Simulador</span></div>
         <div class="list-stack">
-          <div class="row-item"><div><strong>Lead #104 · Montador de Treino (Hipertrofia · 4x/sem)</strong><span>Preferência: Madrugada 24h · Origem: Site Prévia</span></div><span class="tag tag-accent">Quente</span></div>
+          <div class="row-item"><div><strong>Lead #104 · Montador de Treino (Hipertrofia · 4x/sem)</strong><span>Preferência: Manhã cedo (05h–07h) · Origem: Site Prévia</span></div><span class="tag tag-accent">Quente</span></div>
           <div class="row-item"><div><strong>Lead #103 · Simulador Convênio (Wellhub Basic)</strong><span>Dúvida: primeiro check-in na unidade Rocio Pequeno</span></div><span class="tag tag-ok">Elegível</span></div>
           <div class="row-item"><div><strong>Lead #102 · Laboratório de Biomecânica (Agachamento)</strong><span>Pediu orientação técnica e aula experimental</span></div><span class="tag tag-accent">Visita</span></div>
         </div>
@@ -190,6 +190,6 @@
     <div style="text-align:right"><button class="seg-btn active" id="closeTermsBtn" type="button">Fechar</button></div>
   </dialog>
 
-  <script src="assets/cockpit.js?v=20261223a" defer></script>
+  <script src="assets/cockpit.js?v=20261223d" defer></script>
 </body>
 </html>
