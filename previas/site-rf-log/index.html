@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>R &amp; F Log | Transporte Rodoviário e Contêineres · Itajaí e Navegantes/SC</title>
+  <meta name="description" content="R &amp; F Log: 15 anos em transporte rodoviário de cargas fechadas, porta-contêineres, estufagem e desova a partir de Itajaí e Navegantes/SC para todo o Brasil.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
+  <meta name="dcterms.created" content="2026-12-23">
+  <meta name="copyright" content="© 2026 Propus · Ricardo Rückert · propus.ia.br — Prévia exclusiva sob Lei 9.610/98">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="R &amp; F Log · Transporte Rodoviário e Contêineres em SC">
+  <meta property="og:description" content="Frota própria e agregada no corredor portuário Itajaí–Navegantes para todo o Brasil. Cargas fechadas, contêineres, estufagem e desova.">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-rflog.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6F5F1;
+      --surface-1: #FFFFFF;
+      --surface-2: #ECEAE3;
+      --ink: #131C26;
+      --ink-soft: #3D4A59;
+      --ink-muted: #5A6776;
+      --navy: #141E2B;
+      --navy-2: #1E2C3E;
+      --wine: #7D1B2A;
+      --wine-deep: #57121D;
+      --wine-soft: #F7ECEE;
+      --wine-grad: linear-gradient(135deg, #162231 0%, #5B1824 58%, #3B0E17 100%);
+      --cta-grad: linear-gradient(135deg, #861D2E 0%, #5B121E 100%);
+      --line: rgba(19, 28, 38, 0.11);
+      --line-strong: rgba(19, 28, 38, 0.2);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --max-w: 1180px;
+      --section-py: clamp(4rem, 7vw, 6.5rem);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --text-hero: clamp(2.15rem, 1.35rem + 3vw, 3.65rem);
+      --text-h2: clamp(1.6rem, 1.15rem + 1.8vw, 2.55rem);
+      --text-body: clamp(0.95rem, 0.92rem + 0.15vw, 1.04rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: var(--text-body);
+      line-height: 1.62;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Instrument Sans', 'Inter', system-ui, sans-serif;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; border-radius: 6px; }
+
+    .container { width: min(100% - 2rem, var(--max-w)); margin-inline: auto; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Top Preview Bar */
+    .preview-ribbon {
+      background: var(--navy);
+      color: #D7DFE8;
+      font-size: 0.78rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .preview-ribbon .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .preview-ribbon strong { color: #FFFFFF; font-weight: 600; }
+    .preview-ribbon a { color: #F0C4CB; text-decoration: underline; text-underline-offset: 2px; }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 245, 241, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 74px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+    .brand-logo-wrap {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 4px 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-logo-wrap img { width: 46px; height: 43px; object-fit: contain; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-text strong { font-size: 1rem; font-weight: 700; color: var(--ink); }
+    .brand-text span { font-size: 0.74rem; color: var(--ink-muted); font-weight: 500; }
+
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .nav-desktop a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      transition: color 0.2s var(--ease);
+    }
+    .nav-desktop a:hover { color: var(--wine); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.35rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      transition: transform 0.2s var(--ease), opacity 0.2s var(--ease), background 0.2s var(--ease);
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--cta-grad);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(87, 18, 29, 0.2);
+    }
+    .btn-secondary {
+      background: var(--surface-1);
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+    .btn-secondary:hover { background: var(--surface-2); }
+    .btn-sm { padding: 0.58rem 1.05rem; font-size: 0.85rem; }
+
+    .menu-toggle {
+      display: none;
+      background: var(--surface-1);
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 0.5rem 0.75rem;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.86rem;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--line);
+      background: var(--surface-1);
+      padding: 1rem;
+    }
+    .mobile-drawer.open { display: block; }
+    .mobile-drawer nav { display: flex; flex-direction: column; gap: 0.65rem; }
+    .mobile-drawer nav a:not(.btn-primary) {
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      font-weight: 500;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    /* Section 1: Hero */
+    .hero {
+      padding: clamp(2.6rem, 5vw, 4.4rem) 0 clamp(3rem, 5.5vw, 4.8rem);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: clamp(1.8rem, 4vw, 3.5rem);
+      align-items: center;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--wine);
+      background: var(--wine-soft);
+      border: 1px solid rgba(125, 27, 42, 0.18);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1.15rem;
+    }
+    .hero h1 {
+      font-size: var(--text-hero);
+      line-height: 1.06;
+      margin-bottom: 1.1rem;
+    }
+    .hero-sub {
+      color: var(--ink-soft);
+      max-width: 58ch;
+      margin-bottom: 1.6rem;
+      font-size: clamp(1rem, 0.96rem + 0.25vw, 1.12rem);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.6rem;
+    }
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.2rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+    .trust-strip span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--wine);
+      flex-shrink: 0;
+    }
+
+    /* Editorial Operational Card (Hero Visual) */
+    .hero-panel {
+      background: var(--wine-grad);
+      color: #F4F6F9;
+      border-radius: var(--radius-lg);
+      padding: clamp(1.4rem, 2.5vw, 2rem);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 22px 44px rgba(19, 28, 38, 0.16);
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.1rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+    }
+    .panel-logo {
+      background: #FFFFFF;
+      padding: 6px 10px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .panel-logo img { width: 42px; height: 40px; object-fit: contain; }
+    .panel-logo span { color: var(--ink); font-weight: 700; font-size: 0.84rem; line-height: 1.1; }
+    .panel-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      color: #FFFFFF;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .panel-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 0.85rem;
+    }
+    .panel-list {
+      list-style: none;
+      display: grid;
+      gap: 0.7rem;
+      margin-bottom: 1.2rem;
+    }
+    .panel-list li {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.11);
+      border-radius: 12px;
+      padding: 0.72rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+      font-size: 0.88rem;
+    }
+    .panel-list strong { color: #FFFFFF; font-weight: 600; }
+    .panel-list span { color: #D5DCE6; font-size: 0.82rem; }
+    .panel-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: #D6DDE7;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(255,255,255,0.14);
+    }
+
+    /* Section 2: Proof Band (3 verified facts) */
+    .proof-band {
+      padding: 1.5rem 0 var(--section-py);
+    }
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .proof-card {
+      background: var(--surface-1);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.45rem;
+    }
+    .proof-card .label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--wine);
+      margin-bottom: 0.35rem;
+    }
+    .proof-card .num {
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: clamp(1.65rem, 1.3rem + 1.1vw, 2.2rem);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.1;
+      margin-bottom: 0.4rem;
+    }
+    .proof-card p { font-size: 0.9rem; color: var(--ink-soft); }
+
+    /* Shared Section Header */
+    .section { padding: var(--section-py) 0; border-top: 1px solid var(--line); }
+    .section-dark {
+      background: var(--navy);
+      color: #E8EEF5;
+      border-top: none;
+    }
+    .section-dark h2, .section-dark h3 { color: #FFFFFF; }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: clamp(1.8rem, 3.2vw, 2.6rem);
+      flex-wrap: wrap;
+    }
+    .section-head p { max-width: 58ch; color: var(--ink-soft); margin-top: 0.55rem; }
+    .section-dark .section-head p { color: #C2CDD9; }
+    .section-head h2 { font-size: var(--text-h2); line-height: 1.1; }
+
+    /* Section 3: 9 Services & Fleet (Filterable) */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .tab-btn {
+      background: var(--surface-1);
+      color: var(--ink-soft);
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 0.48rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s var(--ease);
+    }
+    .tab-btn[aria-pressed="true"], .tab-btn:hover {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .srv-card {
+      background: var(--surface-1);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      transition: transform 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .srv-card:hover { transform: translateY(-2px); border-color: rgba(125, 27, 42, 0.35); }
+    .srv-card[hidden] { display: none; }
+    .srv-tag {
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--wine);
+      background: var(--wine-soft);
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+    }
+    .srv-card h3 { font-size: 1.08rem; line-height: 1.25; }
+    .srv-card p { font-size: 0.9rem; color: var(--ink-soft); }
+
+    /* Section 4: 6 Operational Pillars (Dark Bento) */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .pillar-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.11);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+    }
+    .pillar-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #F0B4BD;
+      margin-bottom: 0.45rem;
+    }
+    .pillar-card h3 { font-size: 1.06rem; margin-bottom: 0.45rem; }
+    .pillar-card p { font-size: 0.9rem; color: #C7D1DC; }
+
+    /* Section 5: 3-Step Method + Interactive Pre-Quote */
+    .quote-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: clamp(1.5rem, 3.5vw, 3rem);
+      align-items: start;
+    }
+    .steps-list { display: grid; gap: 1rem; }
+    .step-item {
+      background: var(--surface-1);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.35rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+    .step-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--wine-grad);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+    }
+    .step-item h3 { font-size: 1.04rem; margin-bottom: 0.3rem; }
+    .step-item p { font-size: 0.9rem; color: var(--ink-soft); }
+
+    .quote-box {
+      background: var(--surface-1);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.35rem, 2.5vw, 1.9rem);
+    }
+    .quote-box h3 { font-size: 1.22rem; margin-bottom: 0.35rem; }
+    .quote-box .sub { font-size: 0.88rem; color: var(--ink-soft); margin-bottom: 1.15rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+    .field { display: flex; flex-direction: column; gap: 0.32rem; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 0.8rem; font-weight: 600; color: var(--ink); }
+    .field input, .field select {
+      width: 100%;
+      padding: 0.68rem 0.8rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.9rem;
+    }
+    .quote-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+    .quote-preview {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px dashed var(--line-strong);
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      white-space: pre-wrap;
+      display: none;
+    }
+    .quote-preview.visible { display: block; }
+
+    /* Section 6: 6 FAQs + Direct Contact */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(1.5rem, 3.5vw, 3rem);
+      align-items: start;
+    }
+    .faq-list { display: grid; gap: 0.7rem; }
+    details.faq-item {
+      background: var(--surface-1);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1.15rem;
+    }
+    details.faq-item summary {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--ink);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 1.15rem;
+      color: var(--wine);
+      font-weight: 700;
+    }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p {
+      margin-top: 0.65rem;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .contact-card {
+      background: var(--wine-grad);
+      color: #F4F6F9;
+      border-radius: var(--radius-lg);
+      padding: 1.7rem;
+    }
+    .contact-card h3 { color: #FFFFFF; font-size: 1.3rem; margin-bottom: 0.5rem; }
+    .contact-card .intro { color: #D7DFE8; font-size: 0.92rem; margin-bottom: 1.2rem; }
+    .contact-list { list-style: none; display: grid; gap: 0.8rem; margin-bottom: 1.35rem; }
+    .contact-list li {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 0.7rem 0.9rem;
+      font-size: 0.88rem;
+    }
+    .contact-list small { display: block; color: #F0B4BD; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; margin-bottom: 0.15rem; }
+    .contact-list a { color: #FFFFFF; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+    /* Footer */
+    .site-footer {
+      background: var(--navy);
+      color: #C7D1DC;
+      padding: 2.2rem 0 1.6rem;
+      font-size: 0.84rem;
+    }
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      padding-bottom: 1.3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-brand { display: flex; align-items: center; gap: 0.8rem; }
+    .footer-brand .brand-logo-wrap img { width: 38px; height: 36px; }
+    .footer-brand strong { color: #FFFFFF; display: block; }
+    .footer-bottom {
+      padding-top: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      color: #9FB0C2;
+    }
+    .terms-link {
+      background: none;
+      border: none;
+      color: #F0C4CB;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-size: 0.76rem;
+      padding: 0;
+    }
+
+    /* Dialog Modal (Termos da prévia) */
+    dialog.terms-modal {
+      margin: auto;
+      max-width: 520px;
+      width: calc(100% - 2rem);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      background: var(--surface-1);
+      color: var(--ink);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.28);
+    }
+    dialog.terms-modal::backdrop { background: rgba(19, 28, 38, 0.58); }
+    dialog.terms-modal h3 { font-size: 1.15rem; margin-bottom: 0.65rem; }
+    dialog.terms-modal p { font-size: 0.88rem; color: var(--ink-soft); margin-bottom: 0.75rem; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid, .quote-layout, .faq-grid { grid-template-columns: 1fr; }
+      .proof-grid, .services-grid, .pillars-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .nav-desktop, .header-cta { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .proof-grid, .services-grid, .pillars-grid, .form-grid { grid-template-columns: 1fr; }
+      .header-inner { min-height: 66px; }
+      .hero-actions .btn { width: 100%; }
+      .panel-list li { flex-direction: column; gap: 0.2rem; }
+      .panel-list span { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-ribbon">
+    <div class="container">
+      <span><strong>Prévia institucional exclusiva</strong> preparada para R &amp; F Log · Itajaí e Navegantes/SC</span>
+      <a href="#cotacao">Testar pré-cotação de carga</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="R &amp; F Log — Início">
+        <span class="brand-logo-wrap">
+          <img src="assets/logo-rflog.svg" alt="Logo oficial R &amp; F Logística" width="46" height="43">
+        </span>
+        <span class="brand-text">
+          <strong>R &amp; F Log</strong>
+          <span>Transporte Rodoviário &amp; Contêineres</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegação principal">
+        <a href="#servicos">Serviços e Frota</a>
+        <a href="#diferenciais">Estrutura</a>
+        <a href="#metodo">Como Opera</a>
+        <a href="#faq">Dúvidas</a>
+      </nav>
+
+      <a href="#cotacao" class="btn btn-primary btn-sm header-cta">Solicitar cotação</a>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">
+        Menu ☰
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <nav aria-label="Navegação mobile">
+        <a href="#servicos">Serviços e Frota</a>
+        <a href="#diferenciais">Estrutura</a>
+        <a href="#metodo">Como Opera</a>
+        <a href="#faq">Dúvidas</a>
+        <a href="#cotacao" class="btn btn-primary" style="text-align:center;">Solicitar cotação</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- Seção 1: Hero Editorial Assimétrico (Mito + Prova + Autoridade) -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="kicker">Corredor Portuário Itajaí · Navegantes · Brasil</span>
+          <h1>Transporte rodoviário e porta-contêineres com previsibilidade nacional.</h1>
+          <p class="hero-sub">
+            Há 15 anos atendendo cargas fechadas, importação, exportação, estufagem e desova com frota própria e agregada a partir do polo portuário de Santa Catarina.
+          </p>
+          <div class="hero-actions">
+            <a href="#cotacao" class="btn btn-primary">Montar pré-cotação agora</a>
+            <a href="tel:+554732240367" class="btn btn-secondary">Ligar (47) 3224-0367</a>
+          </div>
+          <div class="trust-strip">
+            <span><i class="dot"></i>Ativa desde agosto de 2011</span>
+            <span><i class="dot"></i>Frota própria e agregada</span>
+            <span><i class="dot"></i>Registro ANTT / RNTRC</span>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Resumo operacional R &amp; F Log">
+          <div class="panel-head">
+            <div class="panel-logo">
+              <img src="assets/logo-rflog.svg" alt="Logo R &amp; F Logística" width="42" height="40">
+              <span>R &amp; F Logística<br><small style="font-weight:500;color:#5A6776;">SC · Brasil</small></span>
+            </div>
+            <span class="panel-badge">Operação B2B</span>
+          </div>
+          <div class="panel-title">Cobertura portuária e rodoviária sem intermediários</div>
+          <ul class="panel-list">
+            <li><strong>Porta-Contêineres</strong><span>Importação, exportação e cross-docking</span></li>
+            <li><strong>Cargas Fechadas</strong><span>Baú, sider, graneleira, grade baixa e bitrem</span></li>
+            <li><strong>Estufagem &amp; Desova</strong><span>Agilidade operacional conforme prazo do embarque</span></li>
+          </ul>
+          <div class="panel-foot">
+            <span>Atendimento comercial direto</span>
+            <strong class="tabular">(47) 3224-0367</strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Seção 2: Faixa de Prova (3 indicadores factuais verificados) -->
+    <section class="proof-band" aria-label="Indicadores factuais">
+      <div class="container proof-grid">
+        <article class="proof-card">
+          <div class="label">Solidez verificada</div>
+          <div class="num tabular">15 anos</div>
+          <p>Operação ativa desde 08/08/2011 no eixo portuário de Itajaí e Navegantes (SC), com cadastro regular na Receita Federal e RNTRC.</p>
+        </article>
+        <article class="proof-card">
+          <div class="label">Versatilidade de frota</div>
+          <div class="num tabular">9 frentes</div>
+          <p>Do porta-contêineres ao bitrem graneleiro, passando por carreta baú, sider, grade baixa, truck, estufagem e desova.</p>
+        </article>
+        <article class="proof-card">
+          <div class="label">Abrangência rodoviária</div>
+          <div class="num tabular">Todo o Brasil</div>
+          <p>Atendimento intermunicipal, interestadual e operações vinculadas a importação e exportação com foco em informação ao cliente.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Seção 3: Serviços & Frota (9 soluções em 3 categorias — Padrão 3-6-9) -->
+    <section class="section" id="servicos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Portfólio operacional · 9 soluções</span>
+            <h2>Frota e operação dimensionadas para cada perfil de carga.</h2>
+            <p>Filtre por frente de operação para identificar rapidamente o equipamento adequado ao seu embarque.</p>
+          </div>
+          <div class="filter-tabs" role="group" aria-label="Filtrar serviços por categoria">
+            <button type="button" class="tab-btn" data-filter="all" aria-pressed="true">Todas (9)</button>
+            <button type="button" class="tab-btn" data-filter="portuario" aria-pressed="false">Portuário (3)</button>
+            <button type="button" class="tab-btn" data-filter="rodoviario" aria-pressed="false">Frota Rodoviária (3)</button>
+            <button type="button" class="tab-btn" data-filter="logistica" aria-pressed="false">Logística (3)</button>
+          </div>
+        </div>
+
+        <div class="services-grid" id="servicesGrid">
+          <article class="srv-card" data-cat="portuario">
+            <span class="srv-tag">Portuário</span>
+            <h3>Transporte de Contêineres</h3>
+            <p>Movimentação com porta-contêineres para operações de exportação, importação e transferências portuárias com precisão de janela.</p>
+          </article>
+          <article class="srv-card" data-cat="portuario">
+            <span class="srv-tag">Portuário</span>
+            <h3>Estufagem e Desova</h3>
+            <p>Execução ágil de estufagem e desova de mercadorias respeitando o prazo do embarque e os requisitos de segurança da carga.</p>
+          </article>
+          <article class="srv-card" data-cat="portuario">
+            <span class="srv-tag">Portuário</span>
+            <h3>Cross-Docking Portuário</h3>
+            <p>Integração rápida entre terminal, contêiner e distribuição rodoviária para reduzir tempo parado e custos de armazenagem.</p>
+          </article>
+
+          <article class="srv-card" data-cat="rodoviario">
+            <span class="srv-tag">Frota Rodoviária</span>
+            <h3>Carreta Baú e Carreta Sider</h3>
+            <p>Transporte de cargas fechadas secas e paletizadas com carregamento lateral ou traseiro para indústria, atacado e distribuição.</p>
+          </article>
+          <article class="srv-card" data-cat="rodoviario">
+            <span class="srv-tag">Frota Rodoviária</span>
+            <h3>Carreta Graneleira e Bitrem</h3>
+            <p>Capacidade de alto volume para cargas a granel e insumos industriais em rotas intermunicipais e interestaduais.</p>
+          </article>
+          <article class="srv-card" data-cat="rodoviario">
+            <span class="srv-tag">Frota Rodoviária</span>
+            <h3>Grade Baixa e Linha Truck</h3>
+            <p>Carreta grade baixa, truck baú, truck sider e truck grade baixa para cargas fracionadas dedicadas e acessos urbanos ou fabris.</p>
+          </article>
+
+          <article class="srv-card" data-cat="logistica">
+            <span class="srv-tag">Logística</span>
+            <h3>Logística Integrada</h3>
+            <p>Atendimento versátil em toda a cadeia logística, ajustando equipamento, rota e programação ao perfil exato de cada mercadoria.</p>
+          </article>
+          <article class="srv-card" data-cat="logistica">
+            <span class="srv-tag">Logística</span>
+            <h3>Entregas e Coletas Urgentes</h3>
+            <p>Resposta rápida para demandas críticas de linha de produção, embarque marítimo ou reposição com prazo apertado.</p>
+          </article>
+          <article class="srv-card" data-cat="logistica">
+            <span class="srv-tag">Logística</span>
+            <h3>Frota Própria e Agregada</h3>
+            <p>Combinação de frota própria com rede de agregados selecionados para garantir disponibilidade contínua em picos de demanda.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 4: 6 Pilares de Autoridade (Dark Editorial) -->
+    <section class="section section-dark" id="diferenciais">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker" style="background:rgba(255,255,255,0.1);color:#F3C5CC;border-color:rgba(255,255,255,0.18);">Autoridade e elo operacional</span>
+            <h2>Por que embarcadores escolhem a R &amp; F Log no eixo SC.</h2>
+            <p>Mais do que caminhões disponíveis: estrutura regularizada, localização estratégica nos portos catarinenses e comunicação clara do início ao fim.</p>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-num">01 · POSIÇÃO ESTRATÉGICA</div>
+            <h3>Base no Polo Itajaí–Navegantes</h3>
+            <p>Proximidade direta com os terminais portuários do Vale do Itajaí e acesso imediato à BR-470 e BR-101.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-num">02 · FOCO EM INFORMAÇÃO</div>
+            <h3>Comunicação Ativa no Embarque</h3>
+            <p>Acompanhamento próximo da coleta até a descarga, eliminando o silêncio operacional que trava o planejamento do cliente.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-num">03 · CAPACIDADE ELÁSTICA</div>
+            <h3>Frota Própria + Agregados</h3>
+            <p>Segurança de patrimônio próprio somada à escala de motoristas agregados para absorver picos sazonais sem perder prazo.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-num">04 · VERSATILIDADE</div>
+            <h3>Equipamento Certo por Carga</h3>
+            <p>Portfólio cobre de porta-contêineres a trucks e bitrens, evitando improvisos no carregamento ou na doca.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-num">05 · CARGAS FECHADAS</div>
+            <h3>Dedicação de Ponta a Ponta</h3>
+            <p>Estrutura focada em cargas fechadas em geral, reduzindo transbordos desnecessários e riscos de avaria.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-num">06 · REGULARIDADE</div>
+            <h3>15 Anos de Cadastro Ativo</h3>
+            <p>Empresa constituída em 2011 com registro ANTT/RNTRC ativo e histórico consolidado no transporte rodoviário.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 5: Método em 3 Etapas + Pré-Cotação Interativa -->
+    <section class="section" id="metodo">
+      <div class="container quote-layout">
+        <div>
+          <span class="kicker">Método operacional · 3 etapas</span>
+          <h2 style="font-size:var(--text-h2);line-height:1.1;margin-bottom:0.75rem;">Da cotação à descarga sem burocracia desnecessária.</h2>
+          <p style="color:var(--ink-soft);margin-bottom:1.5rem;">Um fluxo claro para o time de logística do embarcador cotar, confirmar o veículo e acompanhar a entrega.</p>
+
+          <div class="steps-list">
+            <article class="step-item">
+              <div class="step-badge">1</div>
+              <div>
+                <h3>Briefing da carga em 3 minutos</h3>
+                <p>Informe modalidade (contêiner, carga fechada ou desova), equipamento desejado, origem, destino e janela de coleta.</p>
+              </div>
+            </article>
+            <article class="step-item">
+              <div class="step-badge">2</div>
+              <div>
+                <h3>Definição de equipamento e rota</h3>
+                <p>Nossa equipe comercial valida disponibilidade entre frota própria e agregada e retorna com proposta objetiva.</p>
+              </div>
+            </article>
+            <article class="step-item">
+              <div class="step-badge">3</div>
+              <div>
+                <h3>Execução com informação ativa</h3>
+                <p>Coleta, transporte e descarga conduzidos com foco em pontualidade e atualização clara até o comprovante final.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="quote-box" id="cotacao">
+          <h3>Pré-cotação rápida de transporte</h3>
+          <p class="sub">Preencha os dados essenciais da operação para gerar o resumo pronto para envio direto ao comercial.</p>
+
+          <form id="quoteForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="qModal">Operação</label>
+                <select id="qModal" required>
+                  <option value="Transporte de Contêineres">Transporte de Contêineres</option>
+                  <option value="Carga Fechada (Rodoviário)">Carga Fechada (Rodoviário)</option>
+                  <option value="Estufagem / Desova">Estufagem / Desova</option>
+                  <option value="Entrega / Coleta Urgente">Entrega / Coleta Urgente</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="qEquip">Equipamento</label>
+                <select id="qEquip" required>
+                  <option value="Porta-Contêiner">Porta-Contêiner</option>
+                  <option value="Carreta Baú">Carreta Baú</option>
+                  <option value="Carreta Sider">Carreta Sider</option>
+                  <option value="Carreta Graneleira / Bitrem">Carreta Graneleira / Bitrem</option>
+                  <option value="Carreta Grade Baixa">Carreta Grade Baixa</option>
+                  <option value="Truck (Baú / Sider / Grade Baixa)">Truck (Baú / Sider / Grade Baixa)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="qOrigem">Origem (Cidade/UF ou Porto)</label>
+                <input id="qOrigem" type="text" placeholder="Ex.: Porto de Itajaí / Navegantes-SC" required>
+              </div>
+              <div class="field">
+                <label for="qDestino">Destino (Cidade/UF)</label>
+                <input id="qDestino" type="text" placeholder="Ex.: Curitiba-PR ou São Paulo-SP" required>
+              </div>
+              <div class="field full">
+                <label for="qObs">Observações (peso, janela ou urgência)</label>
+                <input id="qObs" type="text" placeholder="Ex.: Coleta amanhã às 08h, carga paletizada">
+              </div>
+            </div>
+
+            <div class="quote-actions">
+              <button type="submit" class="btn btn-primary">Gerar resumo de cotação</button>
+              <a id="mailtoBtn" href="mailto:richard@rflogistic.com.br?subject=Solicita%C3%A7%C3%A3o%20de%20Cota%C3%A7%C3%A3o%20-%20R%20%26%20F%20Log" class="btn btn-secondary">Enviar por e-mail</a>
+            </div>
+            <div id="quoteOutput" class="quote-preview" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 6: 6 FAQs + Comando Final de Contato -->
+    <section class="section" id="faq">
+      <div class="container faq-grid">
+        <div>
+          <span class="kicker">Dúvidas frequentes · 6 respostas</span>
+          <h2 style="font-size:var(--text-h2);line-height:1.1;margin-bottom:1.25rem;">Informações diretas antes do embarque.</h2>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>A R &amp; F Log atende apenas Santa Catarina ou todo o Brasil?</summary>
+              <p>A operação parte do corredor portuário de Itajaí e Navegantes/SC e atua no modal rodoviário em todo o território nacional.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Quais operações portuárias vocês realizam?</summary>
+              <p>Transporte de contêineres para importação, exportação e cross-docking, além de serviços completos de estufagem e desova.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Quais tipos de caminhões e carretas estão disponíveis?</summary>
+              <p>Porta-contêineres, carreta baú, carreta sider, carreta graneleira, carreta grade baixa, bitrem graneleiro e linha truck (baú, sider e grade baixa).</p>
+            </details>
+            <details class="faq-item">
+              <summary>Vocês operam com frota própria ou agregada?</summary>
+              <p>Operamos com ambos: frota própria combinada a rede de agregados, oferecendo agilidade e capacidade de resposta para cargas fechadas.</p>
+            </details>
+            <details class="faq-item">
+              <summary>É possível solicitar entregas ou coletas urgentes?</summary>
+              <p>Sim. Entregas e coletas urgentes fazem parte das frentes de atendimento da R &amp; F Log, sujeitas à confirmação imediata da rota pelo comercial.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Como falar diretamente com o comercial para cotar?</summary>
+              <p>Pelo telefone (47) 3224-0367 ou pelo e-mail richard@rflogistic.com.br, informando origem, destino, tipo de carga e equipamento desejado.</p>
+            </details>
+          </div>
+        </div>
+
+        <aside class="contact-card" id="contato">
+          <h3>Fale com o comercial da R &amp; F Log</h3>
+          <p class="intro">Atendimento direto para embarcadores, indústrias, tradings e agentes de carga no polo Itajaí–Navegantes.</p>
+          <ul class="contact-list">
+            <li>
+              <small>Telefone Comercial</small>
+              <a href="tel:+554732240367" class="tabular">(47) 3224-0367</a>
+            </li>
+            <li>
+              <small>E-mail Comercial</small>
+              <a href="mailto:richard@rflogistic.com.br">richard@rflogistic.com.br</a>
+            </li>
+            <li>
+              <small>Eixo Operacional SC</small>
+              Rodovia Jorge Lacerda, 222, sala 48/50 — Itajaí/SC<br>
+              <span style="color:#D5DCE6;font-size:0.82rem;">Base BR-470 Ingo Hering, 5331 — Navegantes/SC</span>
+            </li>
+          </ul>
+          <a href="tel:+554732240367" class="btn btn-secondary" style="width:100%;">Ligar para o comercial</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="brand-logo-wrap">
+            <img src="assets/logo-rflog.svg" alt="Logo R &amp; F Logística" width="38" height="36">
+          </span>
+          <div>
+            <strong>R &amp; F Log · Transporte Rodoviário e Contêineres</strong>
+            <span>Itajaí e Navegantes/SC · Atendimento em todo o território nacional</span>
+          </div>
+        </div>
+        <div>
+          <span>Comercial: (47) 3224-0367 · richard@rflogistic.com.br</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Propus · Ricardo Rückert · propus.ia.br — Prévia exclusiva sob Lei 9.610/98 · Reprodução proibida</span>
+        <button type="button" class="terms-link" id="openTerms">Termos da prévia</button>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="terms-modal" id="termsModal" aria-labelledby="termsTitle">
+    <h3 id="termsTitle">Termos da prévia exclusiva</h3>
+    <p>Este protótipo institucional foi desenvolvido sob medida por <strong>Propus · Ricardo Rückert (propus.ia.br)</strong> exclusivamente para avaliação interna da R &amp; F Log.</p>
+    <p>Todo o código, arquitetura editorial, texto e composição visual são protegidos pela <strong>Lei nº 9.610/98 (Direitos Autorais)</strong>. É proibida a cópia, reprodução parcial ou total, ou republicação sem autorização expressa.</p>
+    <p>Os dados cadastrais e de serviços exibidos refletem exclusivamente informações públicas verificadas em fontes oficiais. A marca e o logotipo pertencem à R &amp; F Log.</p>
+    <button type="button" class="btn btn-primary btn-sm" id="closeTerms">Fechar</button>
+  </dialog>
+
+  <script>
+    (function () {
+      const menuBtn = document.getElementById('menuToggle');
+      const drawer = document.getElementById('mobileDrawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', () => {
+          const open = drawer.classList.toggle('open');
+          menuBtn.setAttribute('aria-expanded', String(open));
+        });
+        drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+          drawer.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }));
+      }
+
+      const tabs = document.querySelectorAll('.tab-btn');
+      const cards = document.querySelectorAll('.srv-card');
+      tabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const f = btn.dataset.filter;
+          tabs.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+          cards.forEach(c => {
+            c.hidden = f !== 'all' && c.dataset.cat !== f;
+          });
+        });
+      });
+
+      const form = document.getElementById('quoteForm');
+      const out = document.getElementById('quoteOutput');
+      const mailBtn = document.getElementById('mailtoBtn');
+      if (form && out && mailBtn) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const modal = document.getElementById('qModal').value;
+          const equip = document.getElementById('qEquip').value;
+          const origem = document.getElementById('qOrigem').value.trim();
+          const destino = document.getElementById('qDestino').value.trim();
+          const obs = document.getElementById('qObs').value.trim() || 'Sem observações adicionais';
+          const msg = [
+            'Solicitação de Cotação — R & F Log',
+            'Operação: ' + modal,
+            'Equipamento: ' + equip,
+            'Origem: ' + origem,
+            'Destino: ' + destino,
+            'Observações: ' + obs
+          ].join('\n');
+          out.textContent = msg;
+          out.classList.add('visible');
+          mailBtn.href = 'mailto:richard@rflogistic.com.br?subject=' +
+            encodeURIComponent('Cotação · ' + modal + ' (' + origem + ' → ' + destino + ')') +
+            '&body=' + encodeURIComponent(msg);
+        });
+      }
+
+      const modal = document.getElementById('termsModal');
+      const openBtn = document.getElementById('openTerms');
+      const closeBtn = document.getElementById('closeTerms');
+      if (modal && openBtn && closeBtn) {
+        openBtn.addEventListener('click', () => modal.showModal());
+        closeBtn.addEventListener('click', () => modal.close());
+        modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
+      }
+    })();
+  </script>
+</body>
+</html>
