@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cockpit Operacional · Paula Huller Confeitaria Fina</title>
+<meta name="description" content="Painel operacional privado de gestão de pedidos, ficha de custo real, fornecedores, parceiras e entregas da Paula Huller Confeitaria Fina.">
+<meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
+<meta name="copyright" content="© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#231815">
+<link rel="icon" type="image/svg+xml" href="assets/monogram-ph.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/cockpit.css?v=20261223v1">
+</head>
+<body>
+<a class="skip" href="#main">Pular para o painel</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand-box">
+      <img src="assets/logo-paula-huller-light.svg" width="198" height="55" alt="Paula Huller — Confeitaria Fina">
+      <span class="priv-pill">Uso Privado · Cockpit Operacional</span>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="btn btn-s" id="btn-exp-json">Exportar JSON</button>
+      <label class="btn btn-s" for="inp-imp-json" style="cursor:pointer">Importar JSON<input id="inp-imp-json" type="file" accept="application/json" hidden></label>
+      <button type="button" class="btn btn-p" id="btn-exp-csv">Exportar CSV</button>
+    </div>
+  </div>
+  <nav class="tabs-bar" aria-label="Abas do cockpit">
+    <div class="wrap tabs-in" role="tablist">
+      <button type="button" class="tab" role="tab" aria-selected="true" data-tab="painel">Painel</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="pedidos">Pedidos</button>
+      <button type="button" class="tab tab-hi" role="tab" aria-selected="false" data-tab="custo">Ficha de Custo Real</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="sabores">Sabores &amp; Cardápio</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="estoque">Matéria-prima</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="fornecedores">Fornecedores</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="parceiras">Padarias &amp; Parceiras</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="apps">Apps de Entrega</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="wrap main">
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div id="tab-root"></div>
+</main>
+
+<footer class="ft">
+  <div class="wrap ft-in">
+    <div>Dados salvos apenas no seu navegador (localStorage). Faça backup regular pelo botão Exportar JSON.</div>
+    <div>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida</div>
+  </div>
+</footer>
+
+<script src="assets/cockpit.js?v=20261223v1" defer></script>
+</body>
+</html>
