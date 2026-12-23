@@ -653,3 +653,9 @@ main,.ft{position:relative;z-index:2}
     transition:none !important;transform:none !important;
   }
 }
+
+/* === V4.1 BENTO FIX === */
+@media (min-width:1025px){
+  .bcard-wide .bcard-img{flex:1 1 auto;min-height:0}
+  .bcard-wide .bcard-img img{aspect-ratio:auto;height:100%;min-height:240px;object-fit:cover;object-position:center}
+}
