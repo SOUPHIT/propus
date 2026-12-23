@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prévia · Cockpit Operacional · I.G. Transmissão e Distribuição de Energia</title>
+<meta name="description" content="Prévia de cockpit operacional para a I.G.-TD: carteira de obras e marcos críticos, linha viva, OPGW, manutenção, segurança e conformidade. Simulação de painel com dados ilustrativos.">
+<meta name="theme-color" content="#0E1512">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" href="assets/logo-ig-td.svg">
+<style>
+:root{--bg:#0E1512;--s1:#141D19;--s2:#1A2620;--s3:#21302A;--line:rgba(214,232,220,.12);--line2:rgba(214,232,220,.26);--txt:#F3F7F4;--mut:#C3D0C8;--dim:#A9B9B0;--red:#CD363A;--redL:#FF9A96;--grn:#5EA75E;--grnL:#8FD68F;--gry:#959799;--ok:#8FD68F;--warn:#FFD27A;--bad:#FFA8A2;--info:#A9C7FF;--r:16px;--ease:cubic-bezier(.16,1,.3,1);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--txt);font:400 clamp(.95rem,.93rem + .12vw,1.04rem)/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;overflow-x:hidden;background-image:radial-gradient(900px 460px at 88% -12%,rgba(94,167,94,.16),transparent 60%),radial-gradient(760px 420px at -8% 18%,rgba(205,54,58,.12),transparent 70%)}
+a{color:inherit}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--grnL);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#0E1512;padding:8px 12px;z-index:50}.skip:focus{left:8px}
+.wrap{width:min(1340px,100% - 2*clamp(14px,3.4vw,40px));margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.demobar{background:#0A0F0D;border-bottom:1px solid var(--line)}
+.demobar .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:9px 0}
+.demo-badge{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:800;letter-spacing:.04em;color:#FFF1C9;background:rgba(255,210,122,.12);border:1px solid rgba(255,210,122,.55);padding:5px 12px;border-radius:999px}
+.demo-badge i{width:8px;height:8px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 3px rgba(255,210,122,.25)}
+.demobar p{font-size:.84rem;color:var(--mut)}
+.top{padding:clamp(18px,3vw,32px) 0 clamp(14px,2vw,20px)}
+.top-in{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(16px,2.4vw,30px);align-items:center}
+.logo-box{background:#fff;border-radius:18px;padding:10px 14px;border:1px solid rgba(94,167,94,.55);box-shadow:0 14px 36px rgba(0,0,0,.35),0 0 0 6px rgba(94,167,94,.08)}
+.logo-box img{display:block;width:clamp(112px,11vw,160px);height:auto}
+.kicker{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--grnL);font-weight:700}
+h1{font-size:clamp(1.5rem,1.1rem + 1.8vw,2.5rem);line-height:1.08;letter-spacing:-.025em;margin-top:6px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--redL)}
+.sub{color:var(--mut);margin-top:8px;max-width:72ch;font-size:clamp(.92rem,.9rem + .1vw,1rem)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font-size:.8rem;font-weight:600;color:#E6EFE9;border:1px solid var(--line2);background:rgba(255,255,255,.04);padding:4px 10px;border-radius:999px}
+.side{display:flex;flex-direction:column;gap:10px;border-left:1px solid var(--line2);padding-left:clamp(12px,2vw,24px);min-width:220px}
+.side label{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.side select{background:#0A0F0D;border:1px solid var(--line2);border-radius:10px;padding:9px 12px;color:#fff}
+.side .upd{font-size:.8rem;color:var(--mut)}
+.nav{position:sticky;top:0;z-index:20;background:rgba(10,15,13,.94);backdrop-filter:blur(10px);border-block:1px solid var(--line)}
+.nav .wrap{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;padding:8px 0}
+.tab[aria-current=true]{color:#fff;background:rgba(255,255,255,.07);border-color:var(--line2)}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;background:0 0;border:1px solid transparent;color:var(--mut);padding:8px 14px;border-radius:10px;font-weight:600;font-size:.9rem;cursor:pointer;text-decoration:none;transition:background .2s,color .2s}
+.tab:hover{background:rgba(255,255,255,.06);color:#fff}
+.filt{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto;align-items:center}
+.filt .fl{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:700;margin-right:4px}
+.fbtn{background:rgba(255,255,255,.04);border:1px solid var(--line2);border-radius:999px;padding:7px 12px;font-size:.84rem;font-weight:600;color:var(--mut);cursor:pointer}
+.fbtn:hover{color:#fff;border-color:var(--grnL)}
+.fbtn[aria-pressed=true]{background:var(--grn);color:#07150B;border-color:var(--grn)}
+section.wrap{padding-top:clamp(22px,3vw,36px)}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sec-head h2{font-size:clamp(1.2rem,1.05rem + .6vw,1.5rem);letter-spacing:-.015em}
+.sec-head p{color:var(--mut);font-size:.88rem}
+.sec-head .tag{margin-left:auto;font-size:.78rem;color:var(--dim)}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.kpi{position:relative;background:linear-gradient(180deg,var(--s2),var(--s1));border:1px solid var(--line);border-radius:var(--r);padding:16px 14px 14px 18px;overflow:hidden}
+.kpi::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--grn)}
+.kpi.k-warn::before{background:var(--warn)}.kpi.k-bad::before{background:var(--bad)}.kpi.k-red::before{background:var(--red)}
+.kpi .l{font-size:.8rem;color:var(--mut);font-weight:600;line-height:1.3}
+.kpi .v{font-size:clamp(1.6rem,1.25rem + 1vw,2.15rem);font-weight:750;letter-spacing:-.02em;line-height:1.15;margin-top:4px}
+.kpi .v small{font-size:.9rem;color:var(--mut);font-weight:600;margin-left:3px;white-space:nowrap}
+.kpi .d{font-size:.8rem;color:var(--dim);margin-top:4px}
+.kpi .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.1);margin-top:10px;overflow:hidden}
+.kpi .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--grn),var(--grnL));border-radius:99px;transition:width .5s var(--ease)}
+.attn{margin-top:14px;border:1px solid rgba(255,210,122,.35);background:linear-gradient(180deg,rgba(255,210,122,.07),rgba(255,210,122,.02)),var(--s1);border-radius:var(--r);padding:clamp(14px,1.8vw,20px)}
+.attn-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.attn-head h3{font-size:1.05rem}
+.attn-head .n{background:var(--warn);color:#2a1b00;font-weight:800;border-radius:999px;padding:1px 9px;font-size:.85rem}
+.attn-head p{color:var(--mut);font-size:.86rem;margin-left:auto}
+.attn-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.attn-item{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.sev{width:10px;height:10px;border-radius:50%}
+.sev.bad{background:var(--bad)}.sev.warn{background:var(--warn)}
+.attn-item b{display:block;font-size:.92rem}.attn-item span.m{display:block;font-size:.8rem;color:var(--mut)}
+.attn-item .fr{font-size:.76rem;color:var(--dim);font-weight:700;white-space:nowrap}
+.panel{background:linear-gradient(180deg,var(--s2),var(--s1));border:1px solid var(--line);border-radius:var(--r);padding:clamp(14px,1.8vw,22px)}
+.panel h3{font-size:1.05rem;margin-bottom:4px}
+.panel .ph{color:var(--mut);font-size:.84rem;margin-bottom:12px}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.search{flex:1 1 240px;position:relative}
+.search input{width:100%;background:#0A0F0D;border:1px solid var(--line2);border-radius:10px;padding:10px 12px 10px 38px;color:#fff}
+.search input::placeholder{color:#9FB0A7}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;stroke:var(--dim);fill:none;stroke-width:2}
+select.fsel{background:#0A0F0D;border:1px solid var(--line2);border-radius:10px;padding:9px 12px;color:#fff;max-width:100%}
+.count{font-size:.84rem;color:var(--dim);margin-left:auto}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--s1)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;table-layout:fixed}
+col.c1{width:25%}col.c2{width:17%}col.c3{width:13%}col.c4{width:15%}col.c5{width:19%}col.c6{width:11%}
+td .nm{line-height:1.35}
+.detail .steps{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+@media (max-width:760px){.detail .steps{grid-template-columns:1fr}}
+th,td{padding:11px 12px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line)}
+th{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:700;background:rgba(0,0,0,.22);white-space:nowrap}
+tbody tr{cursor:pointer;transition:background .15s}
+tbody tr:hover{background:rgba(255,255,255,.035)}
+tbody tr[aria-selected=true]{background:rgba(94,167,94,.12);box-shadow:inset 3px 0 0 var(--grn)}
+tbody tr:last-child td{border-bottom:0}
+td .nm{font-weight:700;display:block}
+td .mt{font-size:.78rem;color:var(--mut);display:block}
+.kv{display:inline-block;font-size:.74rem;font-weight:800;color:#EAF6EA;border:1px solid rgba(143,214,143,.45);background:rgba(94,167,94,.14);border-radius:6px;padding:1px 6px;margin-right:6px}
+.prog{display:flex;align-items:center;gap:8px;min-width:130px}
+.prog .t{flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;position:relative}
+.prog .t i{display:block;height:100%;background:var(--grn);border-radius:99px}
+.prog .t u{position:absolute;top:-2px;bottom:-2px;width:2px;background:#fff;opacity:.85}
+.prog b{font-size:.86rem;min-width:38px;text-align:right}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;border:1px solid}
+.pill.ok{color:var(--ok);border-color:rgba(143,214,143,.45);background:rgba(143,214,143,.1)}
+.pill.warn{color:var(--warn);border-color:rgba(255,210,122,.45);background:rgba(255,210,122,.1)}
+.pill.bad{color:var(--bad);border-color:rgba(255,168,162,.5);background:rgba(255,168,162,.1)}
+.pill.info{color:var(--info);border-color:rgba(169,199,255,.45);background:rgba(169,199,255,.1)}
+.detail{display:grid;gap:10px}
+.detail .dh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.detail h3{font-size:1.1rem}
+.steps{list-style:none;display:grid;gap:6px;margin-top:6px}
+.steps li{display:grid;grid-template-columns:18px 1fr auto;gap:8px;align-items:center;font-size:.88rem}
+.steps .dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--line2)}
+.steps .done .dot{background:var(--grn);border-color:var(--grn)}
+.steps .now .dot{background:var(--warn);border-color:var(--warn);box-shadow:0 0 0 3px rgba(255,210,122,.2)}
+.steps .now{font-weight:700}
+.steps small{color:var(--dim);font-size:.78rem}
+.kvgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:4px}
+.kvb{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.kvb span{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.kvb b{font-size:.95rem}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--mut);margin-bottom:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:18px;height:3px;border-radius:2px;display:inline-block}
+.legend i.plan{background:repeating-linear-gradient(90deg,var(--dim) 0 5px,transparent 5px 8px)}
+.legend i.real{background:var(--grnL)}
+.legend i.bar{height:10px;width:12px;background:rgba(205,54,58,.75);border-radius:2px}
+.chartbox{position:relative}
+.chartbox svg{display:block;width:100%;height:auto}
+.tip{position:absolute;pointer-events:none;background:#0A0F0D;border:1px solid var(--line2);border-radius:8px;padding:6px 9px;font-size:.8rem;color:#fff;transform:translate(-50%,-110%);white-space:nowrap;display:none}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.card{background:rgba(0,0,0,.24);border:1px solid var(--line);border-radius:12px;padding:12px}
+.card span{display:block;font-size:.78rem;color:var(--mut);font-weight:600}
+.card b{display:block;font-size:1.45rem;letter-spacing:-.02em;margin-top:2px}
+.card small{color:var(--dim);font-size:.78rem}
+.lv-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:start}
+.team{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.team:last-child{border-bottom:0}
+.team .id{font-weight:800;font-size:.86rem;background:rgba(94,167,94,.14);border:1px solid rgba(143,214,143,.4);border-radius:8px;padding:4px 8px}
+.team b{display:block;font-size:.92rem}.team .m{display:block;font-size:.8rem;color:var(--mut)}
+.mini{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;font-size:.9rem;padding:8px 0;border-bottom:1px solid var(--line)}
+.mrow:last-child{border-bottom:0}
+.mrow .m{display:block;font-size:.78rem;color:var(--mut)}
+.safe-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+.meter{margin-top:10px}
+.meter .mh{display:flex;justify-content:space-between;font-size:.86rem;margin-bottom:4px}
+.meter .mh span{color:var(--mut)}
+.meter .t{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.meter .t i{display:block;height:100%;border-radius:99px;background:var(--grn);transition:width .5s var(--ease)}
+.meter.w .t i{background:var(--warn)}
+.doc{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.doc:last-child{border-bottom:0}
+.doc .m{display:block;font-size:.78rem;color:var(--mut)}
+.fleet{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+.fl-card{background:linear-gradient(180deg,var(--s2),var(--s1));border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.fl-card span{display:block;font-size:.8rem;color:var(--mut);font-weight:600}
+.fl-card b{font-size:1.3rem}
+.fl-card small{display:block;color:var(--dim);font-size:.78rem}
+.note{margin-top:12px;font-size:.82rem;color:var(--dim)}
+footer{margin-top:clamp(28px,4vw,48px);border-top:1px solid var(--line);background:#0A0F0D}
+footer .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:20px 0}
+.fbrand{display:flex;gap:12px;align-items:center}
+.fbrand .lb{background:#fff;border-radius:10px;padding:6px 8px}
+.fbrand img{display:block;height:44px;width:auto}
+.fbrand p{font-size:.82rem;color:var(--mut)}
+.sig{font-size:.82rem;color:var(--mut);text-align:right}
+.sig b{color:var(--txt)}
+.sig a{color:var(--grnL);text-decoration:none}
+@media (max-width:1180px){.kpis{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:repeat(2,1fr)}.fleet{grid-template-columns:repeat(3,1fr)}.safe-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.lv-grid{grid-template-columns:1fr}.top-in{grid-template-columns:auto 1fr;align-items:start}.side{grid-column:1/-1;border-left:0;padding-left:0;flex-direction:row;align-items:center;flex-wrap:wrap}.filt{margin-left:0;width:100%}}
+@media (max-width:760px){
+ .top-in{grid-template-columns:1fr;justify-items:start}.logo-box img{width:120px}
+ .kpis{grid-template-columns:repeat(2,1fr)}
+ .attn-list{grid-template-columns:1fr}
+ .safe-grid{grid-template-columns:1fr}
+ .fleet{grid-template-columns:repeat(2,1fr)}
+ .tabs{width:100%;flex-wrap:wrap}
+ .tab{padding:7px 10px;font-size:.84rem}
+ .tablewrap table,.tablewrap thead,.tablewrap tbody,.tablewrap tr,.tablewrap td{display:block}
+ .tablewrap thead{display:none}
+ .tablewrap tr{border-bottom:1px solid var(--line2);padding:6px 0}
+ .tablewrap td{border-bottom:0;padding:5px 12px;display:grid;grid-template-columns:118px 1fr;gap:8px;align-items:center}
+ .tablewrap td::before{content:attr(data-l);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:700}
+ .sig{text-align:left}
+ .attn-head p{margin-left:0;width:100%}
+}
+@media (max-width:760px){.demobar .wrap{gap:8px}.demo-badge{white-space:nowrap;font-size:.76rem;padding:5px 10px}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.tab{text-align:center;white-space:nowrap}.filt{gap:6px}}
+@media (max-width:400px){.cards{grid-template-columns:1fr 1fr}.kvgrid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,::after,::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<div class="demobar"><div class="wrap">
+<span class="demo-badge"><i aria-hidden="true"></i>SIMULAÇÃO DE PAINEL — DADOS ILUSTRATIVOS</span>
+<p>Prévia de cockpit sob medida. Obras, equipes, números e datas são fictícios e servem apenas para demonstrar o funcionamento.</p>
+</div></div>
+
+<header class="top"><div class="wrap top-in">
+<div class="logo-box"><img src="assets/logo-ig-td.svg" width="236" height="148" alt="I.G. Transmissão e Distribuição"></div>
+<div>
+<p class="kicker">Cockpit operacional · Obras, linha viva e manutenção</p>
+<h1>I.G. Transmissão e Distribuição <em>de Energia</em></h1>
+<p class="sub">Visão executiva das frentes de Linhas de Transmissão, Subestações Turn-Key, Linha Viva &amp; OPGW e Manutenção: avanço físico, marcos contratuais, janelas de desligamento, segurança e equipamentos em uma só tela.</p>
+<div class="chips"><span class="chip">Turn-Key · do licenciamento à energização</span><span class="chip">LT 69 kV a 750 kV</span><span class="chip">Linha viva até 800 kV</span><span class="chip">Maringá · PR</span></div>
+</div>
+<div class="side">
+<label for="periodo">Período operacional</label>
+<select id="periodo"><option value="dez">Dezembro 2026</option><option value="nov">Novembro 2026</option><option value="t4">4º trimestre 2026</option><option value="ano">Acumulado 2026</option></select>
+<span class="upd">Horário de Brasília · dados ilustrativos</span>
+</div>
+</div></header>
+
+<nav class="nav" aria-label="Módulos e filtros do cockpit"><div class="wrap">
+<div class="tabs">
+<a class="tab" href="#visao" data-go="visao">Visão geral</a>
+<a class="tab" href="#carteira" data-go="carteira">Carteira de obras</a>
+<a class="tab" href="#curva" data-go="curva">Curva de avanço</a>
+<a class="tab" href="#linhaviva" data-go="linhaviva">Linha viva &amp; OPGW</a>
+<a class="tab" href="#seguranca" data-go="seguranca">Segurança &amp; conformidade</a>
+</div>
+<div class="filt" role="group" aria-label="Filtrar por frente">
+<span class="fl">Frente</span>
+<button class="fbtn" data-f="all" aria-pressed="true">Todas as Frentes</button>
+<button class="fbtn" data-f="lt" aria-pressed="false">Linhas de Transmissão</button>
+<button class="fbtn" data-f="se" aria-pressed="false">Subestações Turn-Key</button>
+<button class="fbtn" data-f="lv" aria-pressed="false">Linha Viva &amp; OPGW</button>
+<button class="fbtn" data-f="man" aria-pressed="false">Manutenção</button>
+</div>
+</div></nav>
+
+<main id="conteudo">
+<section id="visao" class="wrap" aria-labelledby="h-kpi">
+<div class="sec-head"><h2 id="h-kpi">Visão geral da operação</h2><p id="kpiSub">Indicadores do período · dados ilustrativos</p><span class="tag" id="scopeTag">Todas as Frentes</span></div>
+<div class="kpis" id="kpis"></div>
+<div class="attn"><div class="attn-head"><h3>Precisa de atenção agora</h3><span class="n" id="attnN">0</span><p>Só as exceções chegam aqui: marcos em risco, janelas e pendências de segurança.</p></div>
+<div class="attn-list" id="attn"></div></div>
+</section>
+
+<section id="carteira" class="wrap" aria-labelledby="h-cart">
+<div class="sec-head"><h2 id="h-cart">Carteira de Obras &amp; Marcos Críticos</h2><p>Avanço físico, janela ONS/concessionária e energização · dados ilustrativos</p></div>
+<div class="two">
+<div>
+<div class="toolbar">
+<div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr" for="busca">Buscar obra</label><input id="busca" type="search" placeholder="Buscar obra, cliente ou tensão"></div>
+<label class="sr" for="fst">Filtrar por status</label>
+<select class="fsel" id="fst"><option value="all">Todos os status</option><option value="ok">No prazo</option><option value="warn">Atenção</option><option value="bad">Em risco</option><option value="info">Concluída</option></select>
+<span class="count" id="cnt"></span>
+</div>
+<div class="tablewrap"><table>
+<colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"></colgroup>
+<thead><tr><th>Frente / Linha</th><th>Cliente / Tipo</th><th>Etapa atual</th><th>Avanço físico</th><th>Janela ONS / Energização</th><th>Status</th></tr></thead>
+<tbody id="tbody"></tbody>
+</table></div>
+<p class="note">Barra = avanço realizado · marca branca = avanço previsto para a data. Selecione uma obra para ver etapas e marcos.</p>
+</div>
+<aside class="panel detail" id="detail" aria-live="polite"></aside>
+</div>
+</section>
+
+<section id="curva" class="wrap" aria-labelledby="h-curva">
+<div class="sec-head"><h2 id="h-curva">Curva S · avanço físico e eficiência operacional</h2><p>Previsto × realizado acumulado e produção mensal · dados ilustrativos</p><span class="tag" id="curvaTag"></span></div>
+<div class="panel">
+<div class="legend"><span><i class="real"></i>Avanço realizado (%)</span><span><i class="plan"></i>Avanço previsto (%)</span><span><i class="bar"></i><span id="prodLbl">Produção mensal</span></span></div>
+<div class="chartbox"><svg id="chart" viewBox="0 0 960 380" role="img" aria-labelledby="chartT"><title id="chartT">Curva S de avanço físico previsto e realizado</title></svg><div class="tip" id="tip"></div></div>
+<div class="cards" id="curvaCards" style="margin-top:12px"></div>
+</div>
+</section>
+
+<section id="linhaviva" class="wrap" aria-labelledby="h-lv">
+<div class="sec-head"><h2 id="h-lv">Linha Viva, OPGW &amp; Manutenção</h2><p>Equipes, prontidão e atendimento emergencial · dados ilustrativos</p></div>
+<div class="cards" id="lvCards" style="margin-bottom:14px"></div>
+<div class="lv-grid">
+<div class="panel"><h3>Equipes de campo</h3><p class="ph">Disponibilidade e alocação das equipes</p><div id="teams"></div></div>
+<div class="panel"><h3>Chamados de manutenção</h3><p class="ph">Preventiva, corretiva e emergencial</p><div class="mini" id="calls"></div></div>
+</div>
+</section>
+
+<section id="seguranca" class="wrap" aria-labelledby="h-seg">
+<div class="sec-head"><h2 id="h-seg">Segurança &amp; Conformidade</h2><p>NR-10, NR-35, ASO, APR, licenciamento e fundiário · dados ilustrativos</p></div>
+<div class="safe-grid">
+<div class="panel"><h3>Segurança do trabalho</h3><p class="ph">Conformidade das frentes selecionadas</p><div id="safety"></div></div>
+<div class="panel"><h3>Licenciamento &amp; documentação técnica</h3><p class="ph">LP, LI, LO, servidão e as-built</p><div id="docs"></div></div>
+<div class="panel"><h3>Marcos contratuais</h3><p class="ph">Prazos ANEEL / contratuais e entregas</p><div id="marcos"></div></div>
+</div>
+<h3 style="margin:18px 0 0;font-size:1.05rem">Frota pesada &amp; equipamentos especiais</h3>
+<div class="fleet" id="fleet"></div>
+<p class="note">Referências setoriais usadas no desenho do painel: NR-10 (eletricidade), NR-35 (trabalho em altura), licenças LP/LI/LO e coordenação de intervenções programadas com o ONS ou com a concessionária.</p>
+</section>
+</main>
+
+<footer><div class="wrap">
+<div class="fbrand"><span class="lb"><img src="assets/logo-ig-td.svg" width="236" height="148" alt="I.G. Transmissão e Distribuição"></span><p>Prévia de cockpit operacional · Simulação de painel com dados ilustrativos</p></div>
+<p class="sig"><b>Propus · Ricardo Rückert</b> — Engenharia de Prompt e Inteligência Artificial Especializada<br><a href="https://propus.ia.br">propus.ia.br</a> · WhatsApp (47) 99172-2080</p>
+</div></footer>
+
+<script>
+(function(){
+"use strict";
+var FR={all:"Todas as Frentes",lt:"Linhas de Transmissão",se:"Subestações Turn-Key",lv:"Linha Viva & OPGW",man:"Manutenção"};
+var PER={dez:"Dezembro 2026",nov:"Novembro 2026",t4:"4º trimestre 2026",ano:"Acumulado 2026"};
+var ST={ok:["No prazo","ok"],warn:["Atenção","warn"],bad:["Em risco","bad"],info:["Concluída","info"]};
+var ET=["Estudos e traçado","Licenciamento (LP/LI)","Fundiário e servidão","Fundações","Montagem de estruturas","Lançamento de cabos","Comissionamento","Energização"];
+var ES=["Projeto","Licenciamento (LP/LI)","Obras civis e fundações","Montagem eletromecânica","Proteção e controle","Comissionamento","Energização"];
+var OBRAS=[
+{id:"LT-01",f:"lt",kv:"500 kV",nm:"LT 500 kV Serra Alta – Vale Norte",cli:"Transmissora · EPC turn-key",et:5,prev:62,real:64,jan:"Janela ONS: 14–16/01/2027",st:"ok",torres:[148,231],km:[41,123],lic:"LI emitida",prazo:"Prazo ANEEL: set/2027"},
+{id:"LT-02",f:"lt",kv:"230 kV",nm:"LT 230 kV Conexão Usina Boa Vista",cli:"Autoprodutor · usina",et:3,prev:38,real:31,jan:"Energização prevista: mai/2027",st:"warn",torres:[22,74],km:[0,36],lic:"LI emitida · fundiário 88%",prazo:"Prazo contratual: jun/2027"},
+{id:"LT-03",f:"lt",kv:"138 kV",nm:"LT 138 kV Ramal Industrial Horizonte",cli:"Indústria · conexão",et:6,prev:84,real:86,jan:"Janela concessionária: 09/01/2027",st:"ok",torres:[52,52],km:[17,19],lic:"LI emitida",prazo:"Prazo contratual: fev/2027"},
+{id:"LT-04",f:"lt",kv:"69 kV",nm:"LT 69 kV Ramal Cooperativa Campo Largo",cli:"Cooperativa · conexão",et:2,prev:24,real:15,jan:"Energização prevista: ago/2027",st:"bad",torres:[0,28],km:[0,14],lic:"LI em análise no órgão ambiental",prazo:"Prazo contratual: set/2027"},
+{id:"SE-01",f:"se",kv:"230/138 kV",nm:"SE 230/138 kV Pátio Horizonte",cli:"Transmissora · turn-key",et:3,prev:57,real:55,jan:"Energização prevista: abr/2027",st:"ok",torres:[0,0],km:[0,0],lic:"LI emitida",prazo:"Prazo contratual: mai/2027"},
+{id:"SE-02",f:"se",kv:"138 kV",nm:"SE 138 kV Ampliação Usina Santa Fé",cli:"Autoprodutor · ampliação",et:4,prev:70,real:72,jan:"Janela concessionária: 22/01/2027",st:"ok",torres:[0,0],km:[0,0],lic:"LI emitida",prazo:"Prazo contratual: mar/2027"},
+{id:"SE-03",f:"se",kv:"69 kV",nm:"SE 69 kV Nova Subestação Leste",cli:"Distribuidora · turn-key",et:1,prev:20,real:18,jan:"Energização prevista: out/2027",st:"warn",torres:[0,0],km:[0,0],lic:"LP emitida · LI protocolada",prazo:"Prazo contratual: nov/2027"},
+{id:"LV-01",f:"lv",kv:"500 kV",nm:"OPGW em linha viva · Tronco Central",cli:"Transmissora · substituição de para-raios",et:5,prev:66,real:69,jan:"Sem desligamento · linha energizada",st:"ok",torres:[0,0],km:[83,120],lic:"APR e PET aprovadas",prazo:"Prazo contratual: mar/2027"},
+{id:"LV-02",f:"lv",kv:"800 kV",nm:"OPGW em linha viva · Interligação Sul",cli:"Transmissora · até 800 kV",et:5,prev:45,real:40,jan:"Sem desligamento · linha energizada",st:"warn",torres:[0,0],km:[58,145],lic:"APR aprovada · análise de risco revisada",prazo:"Prazo contratual: jul/2027"},
+{id:"LV-03",f:"lv",kv:"230 kV",nm:"Substituição de isoladores em linha viva",cli:"Transmissora · manutenção energizada",et:7,prev:100,real:100,jan:"Concluída em 12/12/2026",st:"info",torres:[0,0],km:[0,0],lic:"APR encerrada",prazo:"Entregue no prazo"},
+{id:"MN-01",f:"man",kv:"230 kV",nm:"Manutenção preventiva · LT 230 kV Circuito Oeste",cli:"Transmissora · preventiva",et:5,prev:60,real:58,jan:"Janela ONS: 18/01/2027",st:"ok",torres:[0,0],km:[0,0],lic:"APR programada",prazo:"Campanha até fev/2027"},
+{id:"MN-02",f:"man",kv:"138 kV",nm:"Manutenção corretiva · SE 138 kV Industrial",cli:"Indústria · corretiva",et:6,prev:90,real:76,jan:"Janela concessionária: 27/12/2026",st:"bad",torres:[0,0],km:[0,0],lic:"Relatório técnico pendente",prazo:"Restabelecimento contratual"},
+{id:"MN-03",f:"man",kv:"Rede MT",nm:"Distribuição e iluminação · Pátio Logístico",cli:"Indústria · distribuição",et:6,prev:80,real:82,jan:"Entrega prevista: 20/01/2027",st:"ok",torres:[0,0],km:[0,0],lic:"APR aprovada",prazo:"Prazo contratual: jan/2027"}
+];
+var MESES=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+var CURVAS={
+all:{plan:[6,12,20,30,41,52,62,71,79,86,92,96],real:[5,11,19,28,40,50,59,69,76,82,88,92],prod:[3,5,7,9,11,12,11,13,10,9,8,6],u:"km lançados"},
+lt:{plan:[4,9,16,26,37,49,60,70,79,86,92,96],real:[4,8,15,24,35,46,56,66,73,79,85,89],prod:[2,4,6,9,12,13,12,14,10,8,7,5],u:"km lançados"},
+se:{plan:[5,11,19,29,40,51,61,70,78,85,91,95],real:[5,12,20,30,42,53,62,72,80,86,92,95],prod:[1,2,3,4,5,5,4,5,4,3,3,2],u:"etapas concluídas"},
+lv:{plan:[8,17,27,37,47,57,66,74,82,88,94,98],real:[7,15,26,35,44,55,65,72,79,86,93,97],prod:[6,8,11,9,9,11,10,7,7,7,7,4],u:"km de OPGW"},
+man:{plan:[8,17,25,33,42,50,58,67,75,83,92,100],real:[9,17,26,34,41,49,58,66,75,82,90,97],prod:[4,4,5,4,4,5,5,4,5,4,4,4],u:"ordens de serviço"}
+};
+var PERIDX={dez:[11,11],nov:[10,10],t4:[9,11],ano:[0,11]};
+var LV={
+all:{eq:[["LV-A","Linha viva · OPGW 500 kV","Tronco Central · em atividade","ok","Em campo"],["LV-B","Linha viva · OPGW 800 kV","Interligação Sul · em atividade","ok","Em campo"],["LV-C","Linha viva · reserva","Base Maringá · pronta para acionamento","info","Prontidão"],["MN-A","Manutenção LT/SE","Preventiva Circuito Oeste","ok","Em campo"],["MN-B","Emergência 24 h","Sobreaviso · atendimento emergencial","warn","Sobreaviso"]],cards:[["Equipes de linha viva ativas","2","de 3 equipes"],["Prontidão linha viva","1 equipe","reserva disponível"],["OPGW substituído no período","14,2 km","acumulado ilustrativo"],["Chamados emergenciais","3","1 em atendimento"]],calls:[["Emergencial · LT 138 kV","Acionado 22/12 · equipe em deslocamento","bad","Em atendimento"],["Corretiva · SE 138 kV Industrial","Aguarda janela de 27/12","warn","Programado"],["Preventiva · LT 230 kV Circuito Oeste","Termografia e inspeção de estruturas","ok","No prazo"],["Emergencial · encerrado 19/12","Restabelecido em 6 h","info","Encerrado"]]},
+lt:{eq:[["LT-A","Frente de fundações","LT 230 kV Conexão Usina Boa Vista","ok","Em campo"],["LT-B","Frente de montagem","LT 500 kV Serra Alta – Vale Norte","ok","Em campo"],["LT-C","Frente de lançamento","LT 138 kV Ramal Industrial Horizonte","ok","Em campo"],["LT-D","Topografia e fundiário","LT 69 kV Ramal Cooperativa","warn","Aguarda liberação"]],cards:[["Frentes de LT ativas","4","fundação, montagem, lançamento"],["Torres montadas no período","18","ilustrativo"],["Km lançados no período","6,4 km","ilustrativo"],["Frentes aguardando liberação","1","fundiário"]],calls:[["Lançamento sobre travessia","Depende de janela da concessionária","warn","Programado"],["Inspeção de fundações","LT 500 kV · concluída","ok","Conforme"]]},
+se:{eq:[["SE-A","Montagem eletromecânica","SE 230/138 kV Pátio Horizonte","ok","Em campo"],["SE-B","Proteção e controle","SE 138 kV Ampliação Usina Santa Fé","ok","Em campo"],["SE-C","Obras civis","SE 69 kV Nova Subestação Leste","warn","LI pendente"]],cards:[["Frentes de SE ativas","3","montagem e comissionamento"],["Subestações em comissionamento","1","ilustrativo"],["Energizações previstas","2","próximos 120 dias"],["Licenças pendentes","1","LI"]],calls:[["Ensaios de comissionamento","SE 138 kV Ampliação","ok","No prazo"],["Liberação de área","SE 69 kV Leste","warn","Pendente"]]},
+lv:{eq:[["LV-A","Linha viva · OPGW 500 kV","Tronco Central · em atividade","ok","Em campo"],["LV-B","Linha viva · OPGW 800 kV","Interligação Sul · em atividade","ok","Em campo"],["LV-C","Linha viva · reserva","Base Maringá · pronta para acionamento","info","Prontidão"]],cards:[["Equipes de linha viva ativas","2","de 3 equipes"],["Prontidão linha viva","1 equipe","reserva disponível"],["OPGW substituído no período","14,2 km","ilustrativo"],["Intervenções sem desligamento","100%","linha energizada"]],calls:[["Análise de risco revisada","OPGW 800 kV Interligação Sul","warn","Em revisão"],["Troca de ferragens","Trecho energizado","ok","No prazo"]]},
+man:{eq:[["MN-A","Manutenção LT/SE","Preventiva Circuito Oeste","ok","Em campo"],["MN-B","Emergência 24 h","Sobreaviso · atendimento emergencial","warn","Sobreaviso"],["MN-C","Distribuição e iluminação","Pátio Logístico","ok","Em campo"]],cards:[["Equipes de manutenção ativas","2","+ 1 sobreaviso"],["Chamados emergenciais","3","1 em atendimento"],["Tempo médio de mobilização","2,5 h","ilustrativo"],["Ordens de serviço no prazo","90%","ilustrativo"]],calls:[["Emergencial · LT 138 kV","Acionado 22/12 · equipe em deslocamento","bad","Em atendimento"],["Corretiva · SE 138 kV Industrial","Aguarda janela de 27/12","warn","Programado"],["Preventiva · LT 230 kV Circuito Oeste","Termografia e inspeção","ok","No prazo"],["Emergencial · encerrado 19/12","Restabelecido em 6 h","info","Encerrado"]]}
+};
+var SEG={
+all:{dias:412,m:[["Treinamento NR-10 válido",97],["Treinamento NR-35 válido",95],["ASO em dia",98],["APR emitida antes da atividade",100]],docs:[["Licença de Instalação (LI)","4 obras com LI emitida · 2 em análise","warn","Acompanhar"],["Licença de Operação (LO)","1 solicitação em preparação","info","Prevista"],["Servidão e fundiário","1 frente com liberação parcial","warn","88%"],["As-built e dossiê de comissionamento","2 entregas em montagem","ok","No prazo"]],mar:[["LT 500 kV Serra Alta – Vale Norte","Prazo ANEEL set/2027","ok","No prazo"],["LT 69 kV Ramal Cooperativa","LI em análise · risco de atraso","bad","Em risco"],["SE 138 kV Ampliação","Energização prevista jan/2027","ok","No prazo"],["Manutenção corretiva SE Industrial","Janela 27/12/2026","warn","Atenção"]]},
+lt:{dias:412,m:[["Treinamento NR-10 válido",96],["Treinamento NR-35 válido",94],["ASO em dia",97],["APR emitida antes da atividade",100]],docs:[["Licença de Instalação (LI)","3 LTs com LI · 1 em análise","warn","Acompanhar"],["Servidão e fundiário","LT 230 kV com liberação parcial","warn","88%"],["Projetos executivos","Liberados para construção","ok","Conforme"],["As-built","1 LT em preparação","ok","No prazo"]],mar:[["LT 500 kV Serra Alta – Vale Norte","Prazo ANEEL set/2027","ok","No prazo"],["LT 69 kV Ramal Cooperativa","LI em análise · risco de atraso","bad","Em risco"],["LT 230 kV Conexão Usina","Fundiário pendente","warn","Atenção"]]},
+se:{dias:388,m:[["Treinamento NR-10 válido",98],["Treinamento NR-35 válido",96],["ASO em dia",99],["APR emitida antes da atividade",100]],docs:[["Licença de Instalação (LI)","2 SEs com LI · 1 LP emitida","warn","Acompanhar"],["Diagramas e proteção","Aprovados pelo cliente","ok","Conforme"],["Dossiê de comissionamento","1 SE em montagem","ok","No prazo"]],mar:[["SE 138 kV Ampliação","Energização prevista jan/2027","ok","No prazo"],["SE 69 kV Nova Leste","LI protocolada","warn","Atenção"]]},
+lv:{dias:526,m:[["Treinamento NR-10 (SEP) válido",100],["Treinamento NR-35 válido",100],["ASO em dia",100],["APR e análise de risco",97]],docs:[["Procedimentos de linha viva","Revisados e aprovados","ok","Conforme"],["Análise de risco OPGW 800 kV","Revisão em andamento","warn","Em revisão"],["Ensaios de ferramental isolante","Dentro da validade","ok","Conforme"]],mar:[["OPGW Tronco Central","Prazo contratual mar/2027","ok","No prazo"],["OPGW Interligação Sul","Leve atraso de produção","warn","Atenção"]]},
+man:{dias:301,m:[["Treinamento NR-10 válido",97],["Treinamento NR-35 válido",95],["ASO em dia",98],["APR emitida antes da atividade",100]],docs:[["Planos de manutenção","Preventiva programada","ok","Conforme"],["Relatório técnico corretiva","Pendente de emissão","bad","Pendente"],["Autorização de janela","SE Industrial · 27/12","warn","Aguardando"]],mar:[["Corretiva SE 138 kV Industrial","Janela 27/12/2026","warn","Atenção"],["Distribuição Pátio Logístico","Entrega 20/01/2027","ok","No prazo"]]}
+};
+var FROTA=[["Caminhões munck","6 / 7","1 em manutenção"],["Guindastes","3 / 3","disponíveis"],["Tracionadores (puller)","4 / 4","disponíveis"],["Freios (tensioner)","3 / 4","1 em inspeção"],["Cestas aéreas isoladas","5 / 5","ensaios em dia"]];
+var ATTN={
+all:[["bad","LT 69 kV Ramal Cooperativa","LI em análise e avanço 9 p.p. abaixo do previsto","LT"],["bad","Manutenção corretiva · SE 138 kV Industrial","Relatório técnico pendente antes da janela de 27/12","Manutenção"],["warn","LT 230 kV Conexão Usina Boa Vista","Fundiário parcial · avanço 7 p.p. abaixo do previsto","LT"],["warn","OPGW em linha viva · Interligação Sul","Análise de risco em revisão · 5 p.p. abaixo do previsto","Linha viva"]],
+lt:[["bad","LT 69 kV Ramal Cooperativa","LI em análise e avanço 9 p.p. abaixo do previsto","LT"],["warn","LT 230 kV Conexão Usina Boa Vista","Fundiário parcial · avanço 7 p.p. abaixo do previsto","LT"]],
+se:[["warn","SE 69 kV Nova Subestação Leste","LI protocolada · obras civis aguardando licença","SE"]],
+lv:[["warn","OPGW em linha viva · Interligação Sul","Análise de risco em revisão · 5 p.p. abaixo do previsto","Linha viva"]],
+man:[["bad","Manutenção corretiva · SE 138 kV Industrial","Relatório técnico pendente antes da janela de 27/12","Manutenção"],["warn","Chamado emergencial · LT 138 kV","Equipe em deslocamento desde 22/12","Manutenção"]]
+};
+var F="all",P="dez",SEL=null,Q="",FS="all";
+var PF={dez:1,nov:.94,t4:1,ano:1};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fmt(n,d){return n.toLocaleString("pt-BR",{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+function lista(){return OBRAS.filter(function(o){return F==="all"||o.f===F})}
+function ajust(o){var k=PF[P];if(P==="ano")return o;var r=Math.round(o.real*k),p=Math.round(o.prev*k);if(o.st==="info"&&P!=="dez"){r=100;p=100}return Object.assign({},o,{real:r,prev:p})}
+
+function kpis(){
+ var L=lista().map(ajust), n=L.length;
+ var atv=L.filter(function(o){return o.st!=="info"});
+ var avg=atv.length?atv.reduce(function(s,o){return s+o.real},0)/atv.length:0;
+ var avgp=atv.length?atv.reduce(function(s,o){return s+o.prev},0)/atv.length:0;
+ var km=L.reduce(function(s,o){return s+o.km[1]},0), kmf=L.reduce(function(s,o){return s+o.km[0]},0);
+ var tm=L.reduce(function(s,o){return s+o.torres[1]},0), tf=L.reduce(function(s,o){return s+o.torres[0]},0);
+ var risco=L.filter(function(o){return o.st==="bad"||o.st==="warn"}).length;
+ var jan=L.filter(function(o){return /Janela/.test(o.jan)}).length;
+ var mult=P==="ano"?9.6:P==="t4"?2.8:1;
+ var k4, k5;
+ if(F==="se"){k4=["Subestações na carteira",String(n),"turn-key · ilustrativo"];k5=["Em comissionamento","1","ilustrativo"]}
+ else if(F==="lv"){k4=["OPGW substituído",fmt(kmf*mult*(P==="dez"?1:1),0)+" km","de "+fmt(km,0)+" km previstos"];k5=["Equipes de linha viva","2 / 3","ativas · 1 em prontidão"]}
+ else if(F==="man"){k4=["Ordens de serviço",String(Math.round(12*mult)),"no período · ilustrativo"];k5=["Chamados emergenciais","3","1 em atendimento"]}
+ else {k4=["Km de cabos lançados",fmt(kmf*mult,0)+" km","de "+fmt(km,0)+" km previstos"];k5=["Torres montadas",fmt(Math.min(tm,Math.round(tf*mult)),0),"de "+fmt(tm,0)+" estruturas"]}
+ var dias=SEG[F].dias;
+ var cards=[
+  ["Frentes na carteira",String(n),atv.length+" em andamento · "+(n-atv.length)+((n-atv.length)===1?" concluída":" concluídas"),"",null],
+  ["Avanço físico médio",fmt(avg,0)+"%",(avg-avgp>=0?"+":"")+fmt(avg-avgp,0)+" p.p. vs. previsto",avg-avgp<0?"k-warn":"k-ok",avg],
+  [k4[0],k4[1],k4[2],"",null],
+  [k5[0],k5[1],k5[2],"",null],
+  ["Janelas de desligamento",String(jan),"programadas com ONS/concessionária",jan?"k-red":"",null],
+  ["Dias sem afastamento",String(dias),"segurança · ilustrativo","k-ok",null]
+ ];
+ if(F==="lt"){cards[4]=["Janelas de desligamento",String(jan),"travessias e conexões programadas","k-red",null]}
+ $("kpis").innerHTML=cards.map(function(c){var v=c[1].split(" ");return '<div class="kpi '+c[3]+'"><div class="l">'+c[0]+'</div><div class="v">'+v[0]+(v.length>1?' <small>'+v.slice(1).join(" ")+'</small>':'')+'</div><div class="d">'+c[2]+'</div>'+(c[4]!=null?'<div class="bar"><i style="width:'+c[4]+'%"></i></div>':'')+'</div>'}).join("");
+ $("scopeTag").textContent=FR[F]+" · "+PER[P];
+ var A=(ATTN[F]||[]);
+ $("attnN").textContent=A.length;
+ $("attn").innerHTML=A.length?A.map(function(a){return '<div class="attn-item"><span class="sev '+a[0]+'"></span><div><b>'+a[1]+'</b><span class="m">'+a[2]+'</span></div><span class="fr">'+a[3]+'</span></div>'}).join(""):'<p style="color:var(--mut)">Nenhuma exceção no filtro atual.</p>';
+}
+function etapas(o){return o.f==="se"?ES:(o.f==="lv"?["Planejamento","Análise de risco e APR","Mobilização","Instalação em linha viva","Lançamento / substituição","Inspeção","Comissionamento","Entrega"]:(o.f==="man"?["Programação","APR","Mobilização","Isolação / linha viva","Execução","Testes","Relatório técnico","Encerramento"]:ET))}
+function tabela(){
+ var L=lista().map(ajust).filter(function(o){return FS==="all"||o.st===FS}).filter(function(o){var q=Q.toLowerCase();return !q||(o.nm+" "+o.cli+" "+o.kv+" "+o.id).toLowerCase().indexOf(q)>=0});
+ if(!L.some(function(o){return o.id===SEL}))SEL=L.length?L[0].id:null;
+ $("tbody").innerHTML=L.length?L.map(function(o){var E=etapas(o);return '<tr tabindex="0" data-id="'+o.id+'" aria-selected="'+(o.id===SEL)+'"><td data-l="Frente / Linha"><span class="nm"><span class="kv">'+o.kv+'</span>'+esc(o.nm)+'</span><span class="mt">'+o.id+' · '+FR[o.f]+'</span></td><td data-l="Cliente / Tipo">'+esc(o.cli)+'</td><td data-l="Etapa atual">'+E[Math.min(o.et,E.length-1)]+'</td><td data-l="Avanço físico"><div class="prog"><div class="t"><i style="width:'+o.real+'%"></i><u style="left:calc('+o.prev+'% - 1px)" title="Previsto '+o.prev+'%"></u></div><b>'+o.real+'%</b></div></td><td data-l="Janela / Energização">'+esc(o.jan)+'</td><td data-l="Status"><span class="pill '+ST[o.st][1]+'">'+ST[o.st][0]+'</span></td></tr>'}).join(""):'<tr><td colspan="6" style="color:var(--mut)">Nenhuma obra encontrada com esses filtros.</td></tr>';
+ $("cnt").textContent=L.length+(L.length===1?" obra":" obras");
+ detalhe();
+}
+function detalhe(){
+ var o=OBRAS.filter(function(x){return x.id===SEL})[0];
+ if(!o){$("detail").innerHTML='<p style="color:var(--mut)">Selecione uma obra da lista.</p>';return}
+ o=ajust(o);var E=etapas(o);
+ $("detail").innerHTML='<div class="dh"><div><span class="kv">'+o.kv+'</span><h3 style="display:inline">'+esc(o.nm)+'</h3><p class="ph" style="margin:4px 0 0">'+esc(o.cli)+' · '+FR[o.f]+'</p></div><span class="pill '+ST[o.st][1]+'">'+ST[o.st][0]+'</span></div>'+
+ '<div class="kvgrid"><div class="kvb"><span>Avanço realizado</span><b>'+o.real+'%</b></div><div class="kvb"><span>Avanço previsto</span><b>'+o.prev+'%</b></div><div class="kvb"><span>Licenciamento</span><b>'+esc(o.lic)+'</b></div><div class="kvb"><span>Marco contratual</span><b>'+esc(o.prazo)+'</b></div></div>'+
+ '<p class="lbl" style="margin-top:6px">Etapas</p><ol class="steps">'+E.map(function(e,i){var c=i<o.et?"done":(i===o.et?"now":"");return '<li class="'+c+'"><span class="dot"></span><span>'+e+'</span><small>'+(i<o.et?"concluída":(i===o.et?"em andamento":"prevista"))+'</small></li>'}).join("")+'</ol>'+
+ '<p class="note">'+esc(o.jan)+' · dados ilustrativos</p>';
+}
+function chart(){
+ var C=CURVAS[F],rg=PERIDX[P],a=rg[0],b=rg[1];
+ var idx=[];for(var i=a;i<=b;i++)idx.push(i);
+ if(idx.length<4){a=Math.max(0,b-5);idx=[];for(var j=a;j<=b;j++)idx.push(j)}
+ var mob=$("chart").clientWidth<560,W=mob?420:960,H=mob?330:380,ml=mob?40:58,mr=mob?12:30,mt=mob?26:22,mb=40,iw=W-ml-mr,ih=H-mt-mb,FS=mob?13:12;
+ $("chart").setAttribute("viewBox","0 0 "+W+" "+H);
+ var maxP=Math.max.apply(null,idx.map(function(i){return C.prod[i]}))*1.35;
+ var bw=Math.min(mob?30:46,(iw-40)/idx.length*.42),pd=bw/2+(mob?16:12);ml=mob?46:64;
+ var X=function(k){return ml+pd+(idx.length===1?(iw-2*pd)/2:(iw-2*pd)*k/(idx.length-1))};
+ var Y=function(v){return mt+ih-(v/100)*ih};
+ var YB=function(v){return mt+ih-(v/maxP)*ih};
+ var s='';
+ for(var g=0;g<=5;g++){var v=g*20,y=Y(v);s+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+y+'" y2="'+y+'" stroke="rgba(214,232,220,.1)"/><text x="'+(ml-8)+'" y="'+(y+4)+'" text-anchor="end" fill="#A9B9B0" font-size="'+FS+'">'+v+'%</text>'}
+ 
+ idx.forEach(function(i,k){var x=X(k),y=YB(C.prod[i]);s+='<rect x="'+(x-bw/2)+'" y="'+y+'" width="'+bw+'" height="'+(mt+ih-y)+'" rx="4" fill="rgba(205,54,58,.62)"/>';s+='<text x="'+x+'" y="'+(H-mb+20)+'" text-anchor="middle" fill="#C3D0C8" font-size="'+(mob?13:13)+'">'+MESES[i]+'</text>';if(mt+ih-y>26)s+='<text x="'+x+'" y="'+(y+16)+'" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">'+C.prod[i]+'</text>'});
+ function path(arr){return idx.map(function(i,k){return (k?"L":"M")+X(k).toFixed(1)+" "+Y(arr[i]).toFixed(1)}).join(" ")}
+ var area=path(C.real)+" L"+X(idx.length-1).toFixed(1)+" "+(mt+ih)+" L"+X(0).toFixed(1)+" "+(mt+ih)+" Z";
+ s+='<path d="'+area+'" fill="rgba(94,167,94,.14)"/>';
+ s+='<path d="'+path(C.plan)+'" fill="none" stroke="#C3D0C8" stroke-width="2.5" stroke-dasharray="7 5"/>';
+ s+='<path d="'+path(C.real)+'" fill="none" stroke="#8FD68F" stroke-width="3.5" stroke-linejoin="round"/>';
+ idx.forEach(function(i,k){s+='<circle cx="'+X(k)+'" cy="'+Y(C.plan[i])+'" r="3.5" fill="#0E1512" stroke="#C3D0C8" stroke-width="2"/>';s+='<circle class="pt" data-k="'+k+'" cx="'+X(k)+'" cy="'+Y(C.real[i])+'" r="5.5" fill="#8FD68F" stroke="#0E1512" stroke-width="2"/>'});
+ idx.forEach(function(i,k){s+='<rect class="hz" data-k="'+k+'" x="'+(X(k)-iw/idx.length/2)+'" y="'+mt+'" width="'+(iw/idx.length)+'" height="'+ih+'" fill="transparent"/>'});
+ $("chart").innerHTML='<title id="chartT">Curva S de avanço físico previsto e realizado — '+FR[F]+'</title>'+s;
+ $("prodLbl").textContent="Produção mensal ("+C.u+")";
+ $("curvaTag").textContent=FR[F]+" · "+MESES[idx[0]]+"–"+MESES[idx[idx.length-1]]+" 2026";
+ var last=idx[idx.length-1],first=idx[0];
+ var dR=C.real[last]-C.real[first], dv=C.real[last]-C.plan[last];
+ var prodT=idx.reduce(function(t,i){return t+C.prod[i]},0);
+ $("curvaCards").innerHTML=[["Realizado acumulado",C.real[last]+"%","em "+MESES[last]+"/2026"],["Previsto acumulado",C.plan[last]+"%","em "+MESES[last]+"/2026"],["Desvio vs. previsto",(dv>0?"+":"")+dv+" p.p.",dv<0?"abaixo do planejado":"aderente ao plano"],["Produção no intervalo",fmt(prodT,0),"total de "+C.u]].map(function(c){return '<div class="card"><span>'+c[0]+'</span><b>'+c[1]+'</b><small>'+c[2]+'</small></div>'}).join("");
+ var tip=$("tip");
+ $("chart").querySelectorAll(".hz").forEach(function(h){
+  h.addEventListener("mouseenter",function(){var k=+h.dataset.k,i=idx[k];tip.style.display="block";tip.innerHTML="<b>"+MESES[i]+"/2026</b> · realizado "+C.real[i]+"% · previsto "+C.plan[i]+"% · "+C.prod[i]+" "+C.u;var r=$("chart").getBoundingClientRect(),cb=$("chart").parentNode.getBoundingClientRect();tip.style.left=(r.left-cb.left+X(k)/W*r.width)+"px";tip.style.top=(r.top-cb.top+Y(C.real[i])/H*r.height)+"px"});
+  h.addEventListener("mouseleave",function(){tip.style.display="none"});
+ });
+}
+function lv(){
+ var D=LV[F];
+ $("lvCards").innerHTML=D.cards.map(function(c){return '<div class="card"><span>'+c[0]+'</span><b>'+c[1]+'</b><small>'+c[2]+'</small></div>'}).join("");
+ $("teams").innerHTML=D.eq.map(function(t){return '<div class="team"><span class="id">'+t[0]+'</span><div><b>'+t[1]+'</b><span class="m">'+t[2]+'</span></div><span class="pill '+t[3]+'">'+t[4]+'</span></div>'}).join("");
+ $("calls").innerHTML=D.calls.map(function(t){return '<div class="mrow"><div>'+t[0]+'<span class="m">'+t[1]+'</span></div><span class="pill '+t[2]+'">'+t[3]+'</span></div>'}).join("");
+}
+function seg(){
+ var D=SEG[F];
+ $("safety").innerHTML='<div class="card"><span>Dias sem acidente com afastamento</span><b>'+D.dias+'</b><small>ilustrativo</small></div>'+D.m.map(function(m){return '<div class="meter'+(m[1]<96?" w":"")+'"><div class="mh"><b>'+m[0]+'</b><span>'+m[1]+'%</span></div><div class="t"><i style="width:'+m[1]+'%"></i></div></div>'}).join("");
+ function rows(a){return a.map(function(d){return '<div class="doc"><div>'+d[0]+'<span class="m">'+d[1]+'</span></div><span class="pill '+d[2]+'">'+d[3]+'</span></div>'}).join("")}
+ $("docs").innerHTML=rows(D.docs);$("marcos").innerHTML=rows(D.mar);
+ $("fleet").innerHTML=FROTA.map(function(f){return '<div class="fl-card"><span>'+f[0]+'</span><b>'+f[1]+'</b><small>'+f[2]+'</small></div>'}).join("");
+}
+function render(){kpis();tabela();chart();lv();seg()}
+document.querySelectorAll(".fbtn").forEach(function(b){b.addEventListener("click",function(){F=b.dataset.f;document.querySelectorAll(".fbtn").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});SEL=null;render()})});
+$("periodo").addEventListener("change",function(e){P=e.target.value;render()});
+$("busca").addEventListener("input",function(e){Q=e.target.value;tabela()});
+$("fst").addEventListener("change",function(e){FS=e.target.value;tabela()});
+$("tbody").addEventListener("click",function(e){var tr=e.target.closest("tr[data-id]");if(tr){SEL=tr.dataset.id;tabela()}});
+$("tbody").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){var tr=e.target.closest("tr[data-id]");if(tr){e.preventDefault();SEL=tr.dataset.id;tabela();var n=$("tbody").querySelector('tr[data-id="'+SEL+'"]');n&&n.focus()}}});
+render();
+var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(chart,120)});
+var tabs=[].slice.call(document.querySelectorAll(".tab[data-go]"));
+function spy(){var y=window.scrollY+ (document.querySelector(".nav").offsetHeight||80)+24,cur=tabs[0];tabs.forEach(function(t){var s=document.getElementById(t.dataset.go);if(s&&s.offsetTop<=y)cur=t});if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)cur=tabs[tabs.length-1];tabs.forEach(function(t){if(t===cur)t.setAttribute("aria-current","true");else t.removeAttribute("aria-current")})}
+var st;window.addEventListener("scroll",function(){clearTimeout(st);st=setTimeout(spy,60)},{passive:true});spy();
+})();
+</script>
+</body>
+</html>
