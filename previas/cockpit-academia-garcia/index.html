@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
+  <title>Cockpit Executivo · Academia Garcia (Prévia Demonstrativa)</title>
+  <meta name="description" content="Painel executivo demonstrativo para gestão ao vivo da Academia Garcia: check-ins por origem, ocupação por hora, receita, evasão, leads e metas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/logo-academia-garcia.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/cockpit.css?v=20261223b">
+</head>
+<body>
+  <div class="demo-strip">
+    <div class="container">
+      <span><strong>MODO DEMONSTRAÇÃO:</strong> Todos os números, nomes e valores abaixo são exemplos ilustrativos para validação visual do dono.</span>
+      <span>Conexão real: integra via API/planilha à catraca, extratos Wellhub/TotalPass e WhatsApp da unidade.</span>
+    </div>
+  </div>
+
+  <header class="top-bar">
+    <div class="container top-inner">
+      <div class="brand">
+        <img src="assets/logo-academia-garcia.svg" alt="Logo oficial Academia Garcia" width="40" height="40">
+        <div>
+          <h1 class="brand-h1">Cockpit · Academia Garcia</h1>
+          <span>Rocio Pequeno · São Francisco do Sul · Gestão Operacional</span>
+        </div>
+      </div>
+      <div class="controls">
+        <span class="pulse-pill"><span class="pulse-dot"></span>Painel Simulado</span>
+        <button class="seg-btn active" type="button" data-period="hoje">Hoje</button>
+        <button class="seg-btn" type="button" data-period="semana">7 dias</button>
+        <button class="seg-btn" type="button" data-period="mes">Mês (Dez)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TOP KPIS -->
+    <section class="kpi-grid" aria-label="Indicadores principais">
+      <article class="card">
+        <div class="card-head"><span class="kpi-label">Check-ins Totais</span><span class="tag tag-accent">Demo</span></div>
+        <div class="kpi-val mono" id="kCheckins">214</div>
+        <div class="kpi-sub" id="kCheckinsSub">Hoje (simulado)</div>
+      </article>
+      <article class="card">
+        <div class="card-head"><span class="kpi-label">Receita &amp; Projeção</span><span class="tag tag-ok">+11%</span></div>
+        <div class="kpi-val mono" id="kReceita">R$ 38.450</div>
+        <div class="kpi-sub" id="kReceitaSub">Projeção fim do mês: R$ 44.200</div>
+      </article>
+      <article class="card">
+        <div class="card-head"><span class="kpi-label">Ocupação do Salão</span><span class="tag tag-warn">24h Temp.</span></div>
+        <div class="kpi-val mono" id="kOcup">68% agora</div>
+        <div class="kpi-sub" id="kOcupSub">Pico previsto às 19h (94%)</div>
+      </article>
+      <article class="card">
+        <div class="card-head"><span class="kpi-label">WhatsApp &amp; Loja</span><span class="tag tag-ok">Ativo</span></div>
+        <div class="kpi-val mono" id="kLeads" style="font-size:1.38rem;padding-top:.2rem">19 leads · 6 pedidos</div>
+        <div class="kpi-sub" id="kLeadsSub">WhatsApp + vitrine ilustrativa</div>
+      </article>
+    </section>
+
+    <!-- ORIGINS + HOURLY OCCUPANCY -->
+    <section class="grid-2">
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">Ocupação por Hora · Janela 24h (Demo)</h2>
+          <span class="tag">Verde = livre · Âmbar = pico</span>
+        </div>
+        <div class="hour-chart" id="hourChart"></div>
+        <p style="margin:.85rem 0 0;font-size:.8rem;color:var(--muted)">Insight operacional: faixa 11h–15h e madrugada (00h–05h) têm capacidade ociosa ideal para campanhas de horário econômico e atletas de turno.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">Check-ins por Origem &amp; Alertas</h2>
+          <span class="tag tag-accent">Mix de canais</span>
+        </div>
+        <div class="stack-bar" role="img" aria-label="Distribuição de check-ins por origem">
+          <div class="stack-seg" id="segM" style="width:52%;background:#2575FC"></div>
+          <div class="stack-seg" id="segW" style="width:30%;background:#22C55E"></div>
+          <div class="stack-seg" id="segT" style="width:18%;background:#F59E0B"></div>
+        </div>
+        <div class="legend-row">
+          <span><i class="lg-dot" style="background:#2575FC"></i><span id="lgM">Mensalista: 112 (52%)</span></span>
+          <span><i class="lg-dot" style="background:#22C55E"></i><span id="lgW">Wellhub: 64 (30%)</span></span>
+          <span><i class="lg-dot" style="background:#F59E0B"></i><span id="lgT">TotalPass: 38 (18%)</span></span>
+        </div>
+
+        <div class="list-stack" style="margin-top:1.1rem">
+          <div class="row-item">
+            <div><strong>8 renovações vencem nos próximos 5 dias</strong><span>Ação: disparo de lembrete preventivo no WhatsApp.</span></div>
+            <span class="tag tag-warn">Renovação</span>
+          </div>
+          <div class="row-item">
+            <div><strong>6 alunos sem check-in há mais de 12 dias</strong><span>Risco moderado de evasão (exemplo ilustrativo).</span></div>
+            <span class="tag tag-rose">Retenção</span>
+          </div>
+          <div class="row-item">
+            <div><strong>Conferência de repasse Wellhub &amp; TotalPass</strong><span>Fechamento mensal de check-ins validados na catraca.</span></div>
+            <span class="tag tag-ok">Financeiro</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- RETENTION TABLE + GROWTH GOALS -->
+    <section class="grid-2">
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">Alunos em Risco de Evasão &amp; Renovações (Exemplos Fictícios)</h2>
+          <span class="tag tag-rose">Prioridade semanal</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Aluno (fictício)</th><th>Origem</th><th>Status</th><th>Ação rápida</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Exemplo A. (Mensal)</strong></td><td>Direto</td><td><span class="tag tag-rose">14 dias sem treinar</span></td><td><button class="btn-xs" type="button" data-copy="Olá! Sentimos sua falta nos treinos na Academia Garcia. Quer ajustar o horário ou revisão de treino com nossa equipe?">Copiar WhatsApp</button></td></tr>
+              <tr><td><strong>Exemplo B. (Trimestral)</strong></td><td>Direto</td><td><span class="tag tag-warn">Vence em 3 dias</span></td><td><button class="btn-xs" type="button" data-copy="Olá! Seu plano na Academia Garcia vence em 3 dias. Quer garantir a renovação com condição especial da temporada?">Copiar WhatsApp</button></td></tr>
+              <tr><td><strong>Exemplo C. (Convênio)</strong></td><td>Wellhub</td><td><span class="tag tag-warn">Queda de frequência</span></td><td><button class="btn-xs" type="button" data-copy="Olá! Que tal testar nosso horário mais tranquilo (11h–15h ou 24h na temporada) na Academia Garcia esta semana?">Copiar WhatsApp</button></td></tr>
+              <tr><td><strong>Exemplo D. (Avaliação)</strong></td><td>TotalPass</td><td><span class="tag tag-ok">Interesse em Nutrição</span></td><td><button class="btn-xs" type="button" data-copy="Olá! Temos a parceria nutricional com o Daniel Neves para alunos da Garcia. Quer receber os horários?">Copiar WhatsApp</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">Metas do Plano de Crescimento (Jan–Jun/2027)</h2>
+          <span class="tag tag-accent">Roadmap</span>
+        </div>
+        <div class="list-stack">
+          <div class="goal-row">
+            <div style="display:flex;justify-content:space-between;font-size:.84rem"><strong>Jan/27 · Campanha 24h Temporada + Google Perfil</strong><span class="mono">Meta: +35 matrículas</span></div>
+            <div class="prog-track"><div class="prog-fill" style="width:72%"></div></div>
+          </div>
+          <div class="goal-row">
+            <div style="display:flex;justify-content:space-between;font-size:.84rem"><strong>Fev/27 · Captação Wellhub Basic &amp; TotalPass TP1</strong><span class="mono">Meta: +40 recorrentes</span></div>
+            <div class="prog-track"><div class="prog-fill" style="width:54%"></div></div>
+          </div>
+          <div class="goal-row">
+            <div style="display:flex;justify-content:space-between;font-size:.84rem"><strong>Mar/27 · Programa "Traga 1 Amigo" + Nutri Daniel Neves</strong><span class="mono">Meta: -25% evasão</span></div>
+            <div class="prog-track"><div class="prog-fill" style="width:38%"></div></div>
+          </div>
+          <div class="goal-row">
+            <div style="display:flex;justify-content:space-between;font-size:.84rem"><strong>Abr–Jun/27 · Loja Virtual + Pacotes de Inverno</strong><span class="mono">Meta: +18% ticket médio</span></div>
+            <div class="prog-track"><div class="prog-fill" style="width:22%"></div></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- LEADS & STORE FEED -->
+    <section class="grid-eq">
+      <article class="card">
+        <div class="card-head"><h2 class="card-title">Últimos Leads do Site → WhatsApp (Demo)</h2><span class="tag tag-ok">Simulador</span></div>
+        <div class="list-stack">
+          <div class="row-item"><div><strong>Lead #104 · Montador de Treino (Hipertrofia · 4x/sem)</strong><span>Preferência: Madrugada 24h · Origem: Site Prévia</span></div><span class="tag tag-accent">Quente</span></div>
+          <div class="row-item"><div><strong>Lead #103 · Simulador Convênio (Wellhub Basic)</strong><span>Dúvida: primeiro check-in na unidade Rocio Pequeno</span></div><span class="tag tag-ok">Elegível</span></div>
+          <div class="row-item"><div><strong>Lead #102 · Laboratório de Biomecânica (Agachamento)</strong><span>Pediu orientação técnica e aula experimental</span></div><span class="tag tag-accent">Visita</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-head"><h2 class="card-title">Pedidos da Loja Virtual (Demo)</h2><span class="tag tag-warn">Catálogo ilustrativo</span></div>
+        <div class="list-stack">
+          <div class="row-item"><div><strong>Pedido #41 · 1x Whey 900g + 1x Creatina 300g</strong><span>Retirada na recepção · Est. R$ 219,80</span></div><span class="tag tag-ok">Confirmar</span></div>
+          <div class="row-item"><div><strong>Pedido #40 · 1x Avaliação Física + 1x Coqueteleira</strong><span>Agendamento pós-treino · Est. R$ 119,90</span></div><span class="tag tag-warn">Aguardando</span></div>
+          <div class="row-item"><div><strong>Pedido #39 · 1x Par de Straps + 1x Camiseta Dry-Fit</strong><span>Tamanho G · Est. R$ 119,80</span></div><span class="tag tag-ok">Pronto</span></div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-row">
+      <span>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida</span>
+      <button class="link-btn" id="openTermsBtn" type="button">Termos da prévia</button>
+    </div>
+  </footer>
+
+  <dialog id="termsModal">
+    <h3 style="margin-top:0">Termos desta prévia (Cockpit)</h3>
+    <p style="font-size:.86rem;color:var(--muted);line-height:1.6">Painel demonstrativo criado pela <strong>Propus · Ricardo Rückert</strong> (propus.ia.br · Engenharia de Prompt e Inteligência Artificial Especializada). Todos os dados operacionais são fictícios/ilustrativos. Em produção, a integração conecta ao sistema de catraca, extratos Wellhub/TotalPass e WhatsApp da Academia Garcia. Reprodução proibida (Lei 9.610/98).</p>
+    <div style="text-align:right"><button class="seg-btn active" id="closeTermsBtn" type="button">Fechar</button></div>
+  </dialog>
+
+  <script src="assets/cockpit.js?v=20261223a" defer></script>
+</body>
+</html>
