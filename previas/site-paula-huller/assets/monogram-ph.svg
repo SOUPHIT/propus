@@ -1,16 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Monograma Paula Huller">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Paula Huller — Conceito 1 Monoline">
   <defs>
-    <linearGradient id="goldMono" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#DFC08B"/>
-      <stop offset="50%" stop-color="#C9A46A"/>
-      <stop offset="100%" stop-color="#A88247"/>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E5C890"/>
+      <stop offset="50%" stop-color="#B08A4F"/>
+      <stop offset="100%" stop-color="#8A6732"/>
     </linearGradient>
   </defs>
-  <rect width="120" height="120" rx="26" fill="#1B1311"/>
-  <circle cx="60" cy="60" r="47" fill="none" stroke="url(#goldMono)" stroke-width="1.5"/>
-  <circle cx="60" cy="60" r="42" fill="none" stroke="url(#goldMono)" stroke-width="0.6" stroke-dasharray="2 2.5"/>
-  <path d="M60 11 L61.5 14.8 L65.2 16.2 L61.5 17.6 L60 21.4 L58.5 17.6 L54.8 16.2 L58.5 14.8 Z" fill="url(#goldMono)"/>
-  <path d="M60 98.6 L61.5 102.4 L65.2 103.8 L61.5 105.2 L60 109 L58.5 105.2 L54.8 103.8 L58.5 102.4 Z" fill="url(#goldMono)"/>
-  <text x="32" y="75" font-family="Georgia, 'Times New Roman', serif" font-size="46" font-weight="400" fill="#F8F4EE" letter-spacing="-2">P</text>
-  <text x="54" y="79" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-style="italic" font-weight="400" fill="url(#goldMono)">H</text>
+  <rect width="120" height="120" rx="28" fill="#231815"/>
+  <rect x="7" y="7" width="106" height="106" rx="22" fill="none" stroke="url(#g1)" stroke-width="1.6" opacity="0.7"/>
+  <!-- Architectural P-H Monoline + 3-tier cake crown -->
+  <path d="M31 86 V34 H55 C68 34 74 41 74 50 C74 59 68 65 55 65 H31" fill="none" stroke="#F8F4EE" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M58 65 H89 M89 34 V86" fill="none" stroke="url(#g1)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M58 34 V86" fill="none" stroke="url(#g1)" stroke-width="3.6" stroke-linecap="round" opacity="0.88"/>
+  <!-- Subtle tiered base + piping star -->
+  <path d="M26 95 H94 M36 101 H84" fill="none" stroke="url(#g1)" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M60 15 L62.4 20.6 L68 23 L62.4 25.4 L60 31 L57.6 25.4 L52 23 L57.6 20.6 Z" fill="url(#g1)"/>
 </svg>

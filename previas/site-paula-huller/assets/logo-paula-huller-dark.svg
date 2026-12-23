@@ -1,22 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 120" width="420" height="120" role="img" aria-label="Paula Huller — Confeitaria Fina">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 120" width="430" height="120" role="img" aria-label="Paula Huller — Confeitaria Fina (Conceito 1 Escuro)">
   <defs>
-    <linearGradient id="goldDark" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#DFC08B"/>
-      <stop offset="50%" stop-color="#C9A46A"/>
-      <stop offset="100%" stop-color="#A88247"/>
+    <linearGradient id="g1d" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECD19D"/>
+      <stop offset="50%" stop-color="#C8A262"/>
+      <stop offset="100%" stop-color="#9A7538"/>
     </linearGradient>
   </defs>
-  <g transform="translate(14, 10)">
-    <circle cx="50" cy="50" r="46" fill="none" stroke="url(#goldDark)" stroke-width="1.4"/>
-    <circle cx="50" cy="50" r="41" fill="none" stroke="url(#goldDark)" stroke-width="0.6" stroke-dasharray="2 2.5"/>
-    <path d="M50 2 L51.4 5.6 L55 7 L51.4 8.4 L50 12 L48.6 8.4 L45 7 L48.6 5.6 Z" fill="url(#goldDark)"/>
-    <path d="M50 88 L51.4 91.6 L55 93 L51.4 94.4 L50 98 L48.6 94.4 L45 93 L48.6 91.6 Z" fill="url(#goldDark)"/>
-    <text x="24" y="65" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="400" fill="#F8F4EE" letter-spacing="-2">P</text>
-    <text x="45" y="69" font-family="Georgia, 'Times New Roman', serif" font-size="42" font-style="italic" font-weight="400" fill="url(#goldDark)">H</text>
+  <g transform="translate(10, 10) scale(0.833)">
+    <rect width="120" height="120" rx="28" fill="#5C1E2B"/>
+    <rect x="7" y="7" width="106" height="106" rx="22" fill="none" stroke="url(#g1d)" stroke-width="1.6" opacity="0.8"/>
+    <path d="M31 86 V34 H55 C68 34 74 41 74 50 C74 59 68 65 55 65 H31" fill="none" stroke="#F8F4EE" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M58 65 H89 M89 34 V86" fill="none" stroke="url(#g1d)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M58 34 V86" fill="none" stroke="url(#g1d)" stroke-width="3.6" stroke-linecap="round" opacity="0.88"/>
+    <path d="M26 95 H94 M36 101 H84" fill="none" stroke="url(#g1d)" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M60 15 L62.4 20.6 L68 23 L62.4 25.4 L60 31 L57.6 25.4 L52 23 L57.6 20.6 Z" fill="url(#g1d)"/>
   </g>
-  <g transform="translate(130, 0)">
-    <text x="0" y="57" font-family="Georgia, 'Times New Roman', serif" font-size="31" font-weight="400" fill="#F8F4EE" letter-spacing="4.2">PAULA HULLER</text>
-    <line x1="0" y1="69" x2="262" y2="69" stroke="url(#goldDark)" stroke-width="0.85"/>
-    <text x="2" y="88" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#DFC08B" letter-spacing="5.4">CONFEITARIA FINA</text>
+  <g transform="translate(128, 0)">
+    <text x="0" y="57" font-family="'Cormorant Garamond', Georgia, serif" font-size="33" font-weight="600" fill="#F8F4EE" letter-spacing="4.2">PAULA HULLER</text>
+    <line x1="0" y1="68" x2="274" y2="68" stroke="url(#g1d)" stroke-width="1"/>
+    <text x="2" y="88" font-family="'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#E5C890" letter-spacing="5.6">CONFEITARIA FINA</text>
   </g>
 </svg>
