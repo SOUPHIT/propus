@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<!--
+  Prévia institucional exclusiva — Clínica CEIPE (Joinville/SC)
+  Autoria: Propus · Ricardo Rückert · propus.ia.br
+  Data: 2026-12-23 · Protegido pela Lei 9.610/98 · Reprodução proibida sem autorização
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/logo-ceipe.svg" type="image/png">
+  <title>Clínica CEIPE · Odontologia e Estética Facial em Joinville</title>
+  <meta name="description" content="Clínica CEIPE em Joinville/SC: 24 anos de odontologia especializada, 9 especialistas com CRO e 17 tratamentos em implantes, ortodontia e estética facial.">
+  <meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
+  <meta name="copyright" content="© 2026 Propus · Ricardo Rückert · Lei 9.610/98">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Clínica CEIPE · Odontologia e Estética Facial em Joinville">
+  <meta property="og:description" content="24 anos de tradição em odontologia especializada no bairro América, Joinville/SC. Agende sua avaliação pelo WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F7F6F2;
+      --surface-1: #FFFFFF;
+      --surface-2: #EEF4F5;
+      --ink: #102328;
+      --ink-muted: #435A61;
+      --accent: #0D7682;
+      --accent-hover: #0A5E68;
+      --brand-cyan: #26B5C2;
+      --dark: #0D2026;
+      --dark-surface: #142D35;
+      --line: rgba(16, 35, 40, 0.11);
+      --line-dark: rgba(255, 255, 255, 0.14);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --section-py: clamp(3.75rem, 6.5vw, 6.25rem);
+      --text-hero: clamp(2.15rem, 1.35rem + 3.1vw, 3.65rem);
+      --text-h2: clamp(1.65rem, 1.15rem + 1.9vw, 2.55rem);
+      --text-body: clamp(0.96rem, 0.94rem + 0.12vw, 1.04rem);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .container { width: min(1160px, 100% - 2.5rem); margin-inline: auto; }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
+      color: var(--accent);
+    }
+    .kicker::before { content: ""; width: 22px; height: 2px; background: var(--brand-cyan); border-radius: 2px; }
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 600; color: var(--ink); margin: 0; text-wrap: balance; }
+    h1 { font-size: var(--text-hero); line-height: 1.07; letter-spacing: -0.025em; }
+    h2 { font-size: var(--text-h2); line-height: 1.12; letter-spacing: -0.02em; }
+    p { margin: 0; max-width: 64ch; text-wrap: pretty; }
+    .muted { color: var(--ink-muted); }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(247, 246, 242, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      min-height: 76px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+    .brand img { width: 46px; height: 46px; object-fit: contain; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-name { font-weight: 700; font-size: 1rem; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 0.76rem; color: var(--ink-muted); }
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { font-size: 0.9rem; font-weight: 500; text-decoration: none; color: var(--ink-muted); transition: color 0.2s var(--ease); }
+    .nav-links a:hover { color: var(--accent); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.82rem 1.35rem; border-radius: 999px; font-weight: 600; font-size: 0.92rem;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .btn-primary { background: var(--accent); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-secondary { background: var(--surface-1); color: var(--ink); border-color: var(--line); }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .menu-toggle {
+      display: none; background: var(--surface-1); border: 1px solid var(--line);
+      border-radius: 10px; padding: 0.55rem 0.8rem; font: inherit; font-weight: 600; font-size: 0.88rem; color: var(--ink); cursor: pointer;
+    }
+
+    /* Hero */
+    .hero { padding: clamp(2.5rem, 5vw, 4.5rem) 0 var(--section-py); border-bottom: 1px solid var(--line); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr); gap: clamp(2rem, 4vw, 3.5rem); align-items: start; }
+    .hero-copy { display: flex; flex-direction: column; gap: 1.25rem; }
+    .hero-lead { font-size: clamp(1.02rem, 0.98rem + 0.25vw, 1.16rem); color: var(--ink-muted); max-width: 56ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; padding-top: 0.35rem; }
+    .trust-strip {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem;
+      padding-top: 1.5rem; margin-top: 0.5rem; border-top: 1px solid var(--line);
+    }
+    .trust-item strong { display: block; font-family: var(--font-display); font-size: 1.55rem; line-height: 1.1; color: var(--ink); }
+    .trust-item span { font-size: 0.82rem; color: var(--ink-muted); }
+
+    .hero-card {
+      background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 1.75rem; display: flex; flex-direction: column; gap: 1.25rem;
+    }
+    .hero-card-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+    .hero-card-head img { width: 58px; height: 58px; object-fit: contain; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.32rem 0.75rem; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
+      background: var(--surface-2); color: var(--accent);
+    }
+    .pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--brand-cyan); }
+    .info-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.9rem; }
+    .info-list li { display: flex; flex-direction: column; gap: 0.15rem; padding-bottom: 0.85rem; border-bottom: 1px solid var(--line); }
+    .info-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .info-label { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); }
+    .info-value { font-weight: 600; font-size: 0.96rem; color: var(--ink); }
+    .info-value a { text-decoration: none; color: var(--accent); }
+    .info-value a:hover { text-decoration: underline; }
+
+    /* Sections */
+    section { padding: var(--section-py) 0; }
+    .section-alt { background: var(--surface-1); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .section-head { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: clamp(2rem, 4vw, 3rem); max-width: 68ch; }
+
+    /* Prova + Triagem */
+    .split-2 { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(1.5rem, 3.5vw, 3rem); align-items: start; }
+    .pillar-stack { display: flex; flex-direction: column; gap: 1rem; }
+    .pillar-card {
+      background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm);
+      padding: 1.25rem 1.35rem; display: grid; grid-template-columns: 36px 1fr; gap: 1rem;
+    }
+    .pillar-num { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; color: var(--accent); }
+    .pillar-card h3 { font-family: var(--font-sans); font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .pillar-card p { font-size: 0.92rem; color: var(--ink-muted); }
+
+    .triage-box {
+      background: var(--dark); color: #F2F7F8; border-radius: var(--radius);
+      padding: 1.75rem; display: flex; flex-direction: column; gap: 1.15rem;
+    }
+    .triage-box h3 { color: #FFFFFF; font-size: 1.35rem; }
+    .triage-box p { color: rgba(242, 247, 248, 0.78); font-size: 0.92rem; }
+    .triage-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .triage-label { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--brand-cyan); }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .chip {
+      background: var(--dark-surface); color: #E8F1F2; border: 1px solid var(--line-dark);
+      border-radius: 999px; padding: 0.45rem 0.9rem; font: inherit; font-size: 0.84rem; font-weight: 500;
+      cursor: pointer; transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .chip[aria-pressed="true"] { background: var(--brand-cyan); color: #082026; border-color: var(--brand-cyan); font-weight: 700; }
+    .triage-preview {
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line-dark); border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem; font-size: 0.88rem; color: #E8F1F2; line-height: 1.5;
+    }
+
+    /* Corpo Clínico (9 especialistas) */
+    .team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+    .doc-card {
+      background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--radius-sm);
+      padding: 1.25rem; display: flex; flex-direction: column; gap: 0.45rem;
+    }
+    .doc-cro { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; color: var(--accent); text-transform: uppercase; }
+    .doc-card h3 { font-family: var(--font-sans); font-size: 1.02rem; font-weight: 700; color: var(--ink); }
+    .doc-spec { font-size: 0.88rem; color: var(--ink-muted); }
+    .doc-badge { font-size: 0.74rem; font-weight: 600; color: var(--ink); background: var(--surface-2); padding: 0.2rem 0.55rem; border-radius: 6px; width: fit-content; margin-top: 0.2rem; }
+
+    /* Tratamentos (6 pilares) */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.75rem; }
+    .filter-btn {
+      background: var(--bg); color: var(--ink-muted); border: 1px solid var(--line);
+      border-radius: 999px; padding: 0.5rem 1rem; font: inherit; font-size: 0.86rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s var(--ease);
+    }
+    .filter-btn[aria-pressed="true"] { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+    .treat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+    .treat-card {
+      background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 1.45rem; display: flex; flex-direction: column; gap: 0.65rem;
+    }
+    .treat-card[hidden] { display: none; }
+    .treat-num { font-family: var(--font-display); font-size: 0.9rem; font-weight: 600; color: var(--accent); }
+    .treat-card h3 { font-family: var(--font-sans); font-size: 1.06rem; font-weight: 700; }
+    .treat-card p { font-size: 0.9rem; color: var(--ink-muted); }
+    .treat-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; padding-top: 0.4rem; }
+    .treat-tags span { font-size: 0.76rem; background: var(--surface-1); border: 1px solid var(--line); border-radius: 6px; padding: 0.22rem 0.55rem; color: var(--ink-muted); }
+
+    /* Método (3 passos) + FAQ (6 perguntas) */
+    .steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-bottom: 3rem; }
+    .step-card {
+      background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 1.5rem; display: flex; flex-direction: column; gap: 0.55rem;
+    }
+    .step-card strong { font-family: var(--font-display); font-size: 1.5rem; color: var(--accent); line-height: 1; }
+    .step-card h3 { font-family: var(--font-sans); font-size: 1.02rem; font-weight: 700; }
+    .step-card p { font-size: 0.9rem; color: var(--ink-muted); }
+
+    .faq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    details.faq-item {
+      background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--radius-sm);
+      padding: 1.1rem 1.25rem;
+    }
+    details.faq-item summary {
+      font-weight: 600; font-size: 0.95rem; cursor: pointer; list-style: none;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: "+"; font-size: 1.2rem; color: var(--accent); font-weight: 500; flex-shrink: 0; }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p { margin-top: 0.7rem; font-size: 0.9rem; color: var(--ink-muted); }
+
+    /* Comando / Contato */
+    .cta-band {
+      background: var(--dark); color: #F2F7F8; border-radius: var(--radius);
+      padding: clamp(2rem, 4.5vw, 3.5rem);
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 2rem; align-items: center;
+    }
+    .cta-band h2 { color: #FFFFFF; }
+    .cta-band p { color: rgba(242, 247, 248, 0.8); }
+    .cta-channels { display: flex; flex-direction: column; gap: 0.85rem; }
+    .channel-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      background: var(--dark-surface); border: 1px solid var(--line-dark); border-radius: var(--radius-sm);
+      padding: 0.9rem 1.1rem; text-decoration: none; color: #FFFFFF; transition: border-color 0.2s var(--ease);
+    }
+    .channel-row:hover { border-color: var(--brand-cyan); }
+    .channel-row span { font-size: 0.78rem; color: var(--brand-cyan); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+    .channel-row strong { font-size: 0.98rem; }
+
+    /* Footer */
+    .site-footer { background: var(--dark); color: rgba(242, 247, 248, 0.82); padding: 3rem 0 2rem; border-top: 1px solid var(--line-dark); }
+    .footer-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; padding-bottom: 1.75rem; border-bottom: 1px solid var(--line-dark); }
+    .footer-brand { display: flex; align-items: center; gap: 0.9rem; }
+    .footer-brand img { width: 52px; height: 52px; object-fit: contain; }
+    .footer-social { display: flex; flex-wrap: wrap; gap: 1.1rem; font-size: 0.88rem; }
+    .footer-social a { text-decoration: none; color: rgba(242, 247, 248, 0.85); }
+    .footer-social a:hover { color: var(--brand-cyan); }
+    .footer-legal {
+      padding-top: 1.35rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+      font-size: 0.78rem; color: rgba(242, 247, 248, 0.66);
+    }
+    .terms-link {
+      background: none; border: 0; padding: 0; font: inherit; color: var(--brand-cyan);
+      text-decoration: underline; cursor: pointer;
+    }
+
+    /* Dialog Termos da Prévia */
+    dialog.terms-modal {
+      max-width: 500px; width: calc(100% - 2rem); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 1.6rem; background: var(--surface-1); color: var(--ink);
+    }
+    dialog.terms-modal::backdrop { background: rgba(13, 32, 38, 0.65); backdrop-filter: blur(3px); }
+    dialog.terms-modal h3 { font-size: 1.25rem; margin-bottom: 0.65rem; }
+    dialog.terms-modal p { font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 0.8rem; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid, .split-2, .cta-band { grid-template-columns: 1fr; }
+      .team-grid, .treat-grid, .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .faq-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .header-inner { min-height: 68px; }
+      .nav-wrap { display: none; position: absolute; top: 68px; left: 0; right: 0; background: var(--surface-1); border-bottom: 1px solid var(--line); padding: 1rem 1.25rem 1.25rem; }
+      .nav-wrap.open { display: block; }
+      .nav-links { flex-direction: column; align-items: flex-start; gap: 0.85rem; }
+      .header-cta { display: none; }
+      .menu-toggle { display: inline-flex; align-items: center; }
+      .team-grid, .treat-grid, .steps-grid { grid-template-columns: 1fr; }
+      .trust-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem; }
+      .trust-item strong { font-size: 1.28rem; }
+      .hero-actions .btn { width: 100%; }
+      .channel-row { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#topo" aria-label="Clínica CEIPE — Início">
+        <img src="assets/logo-ceipe.svg" alt="Logo oficial Clínica CEIPE Odontologia e Arte" width="46" height="46">
+        <span class="brand-text">
+          <span class="brand-name">Clínica CEIPE</span>
+          <span class="brand-sub">Odontologia e Estética Facial · Joinville</span>
+        </span>
+      </a>
+      <nav class="nav-wrap" id="mainNav" aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="#historia">História</a></li>
+          <li><a href="#equipe">Corpo Clínico</a></li>
+          <li><a href="#tratamentos">Tratamentos</a></li>
+          <li><a href="#metodo">Atendimento</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-primary header-cta" href="https://wa.me/5547991759457?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Cl%C3%ADnica%20CEIPE." target="_blank" rel="noopener">Agendar no WhatsApp</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- 1. MITO / HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="kicker">Odontologia e Arte · Joinville/SC · Desde 2002</span>
+          <h1>Odontologia especializada com 24 anos de precisão clínica.</h1>
+          <p class="hero-lead">Tradição não precisa significar burocracia para agendar. No bairro América, a Clínica CEIPE reúne 9 especialistas com CRO ativo e 17 tratamentos em reabilitação, ortodontia e estética facial com atendimento direto pelo WhatsApp.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/5547991759457?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Cl%C3%ADnica%20CEIPE." target="_blank" rel="noopener">Agendar avaliação pelo WhatsApp</a>
+            <a class="btn btn-secondary" href="#equipe">Conhecer os 9 especialistas</a>
+          </div>
+          <div class="trust-strip" aria-label="Indicadores factuais da clínica">
+            <div class="trust-item">
+              <strong class="tabular">24 anos</strong>
+              <span>Fundada em julho de 2002</span>
+            </div>
+            <div class="trust-item">
+              <strong class="tabular">6.000+</strong>
+              <span>Pacientes atendidos</span>
+            </div>
+            <div class="trust-item">
+              <strong class="tabular">9 CROs</strong>
+              <span>Corpo clínico multidisciplinar</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Informações rápidas de atendimento">
+          <div class="hero-card-head">
+            <img src="assets/logo-ceipe.svg" alt="Marca Clínica CEIPE" width="58" height="58">
+            <span class="pill">Atendimento Seg–Sex</span>
+          </div>
+          <ul class="info-list">
+            <li>
+              <span class="info-label">Endereço em Joinville</span>
+              <span class="info-value">R. Max Colin, 1095 · América, Joinville/SC</span>
+            </li>
+            <li>
+              <span class="info-label">Horário de funcionamento</span>
+              <span class="info-value">Segunda a Sexta · 08h00–12h00 e 13h15–18h00</span>
+            </li>
+            <li>
+              <span class="info-label">Canais diretos</span>
+              <span class="info-value"><a href="https://wa.me/5547991759457" target="_blank" rel="noopener">(47) 99175-9457 (WhatsApp)</a> · <a href="tel:+554734229828">(47) 3422-9828</a></span>
+            </li>
+            <li>
+              <span class="info-label">Estrutura para o paciente</span>
+              <span class="info-value">Estacionamento amplo, ambiente climatizado e acessibilidade</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. PROVA -->
+    <section class="section-alt" id="historia">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Prova clínica · Norte catarinense</span>
+          <h2>Estrutura consolidada para todas as fases do seu tratamento.</h2>
+          <p class="muted">Fundada em julho de 2002 pelos Drs. Rafael Oliveira Rosa e Sérgio Luiz Schroeder, a CEIPE combina equipe multidisciplinar própria e atualização constante em congressos nacionais e internacionais.</p>
+        </div>
+        <div class="split-2">
+          <div class="pillar-stack">
+            <article class="pillar-card">
+              <span class="pillar-num tabular">01</span>
+              <div>
+                <h3>Referência desde julho de 2002</h3>
+                <p>Mais de duas décadas de atuação contínua em Joinville, integrando implantodontia, ortodontia, estética dental e harmonização orofacial no mesmo endereço.</p>
+              </div>
+            </article>
+            <article class="pillar-card">
+              <span class="pillar-num tabular">02</span>
+              <div>
+                <h3>Atualização científica contínua</h3>
+                <p>Participação recorrente do corpo clínico em congressos nacionais e internacionais, aplicando equipamentos e materiais modernos na recuperação da saúde bucal.</p>
+              </div>
+            </article>
+            <article class="pillar-card">
+              <span class="pillar-num tabular">03</span>
+              <div>
+                <h3>Conforto e acessibilidade no bairro América</h3>
+                <p>Consultórios planejados na região central de Joinville com amplo estacionamento, climatização e acessibilidade para pessoas com necessidades especiais.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="triage-box" aria-label="Pré-agendamento rápido para WhatsApp">
+            <div>
+              <h3>Prepare seu contato em 3 segundos</h3>
+              <p>Escolha o foco da sua avaliação e o melhor período. A mensagem abre pronta no WhatsApp oficial da recepção.</p>
+            </div>
+            <div class="triage-group">
+              <span class="triage-label">1. Área de interesse</span>
+              <div class="chip-row" data-group="area">
+                <button type="button" class="chip" aria-pressed="true" data-value="Implantes ou Prótese">Implantes</button>
+                <button type="button" class="chip" aria-pressed="false" data-value="Ortodontia ou Invisalign">Ortodontia</button>
+                <button type="button" class="chip" aria-pressed="false" data-value="Estética ou Harmonização">Estética</button>
+                <button type="button" class="chip" aria-pressed="false" data-value="Avaliação Preventiva ou Família">Preventiva</button>
+              </div>
+            </div>
+            <div class="triage-group">
+              <span class="triage-label">2. Período preferido</span>
+              <div class="chip-row" data-group="period">
+                <button type="button" class="chip" aria-pressed="true" data-value="manhã (08h às 12h)">Manhã</button>
+                <button type="button" class="chip" aria-pressed="false" data-value="tarde (13h15 às 18h)">Tarde</button>
+                <button type="button" class="chip" aria-pressed="false" data-value="qualquer horário disponível">Flexível</button>
+              </div>
+            </div>
+            <div class="triage-preview" id="triagePreview" aria-live="polite">
+              Olá, gostaria de agendar uma avaliação para Implantes ou Prótese na Clínica CEIPE, preferencialmente no período da manhã (08h às 12h).
+            </div>
+            <a class="btn btn-primary" id="triageCta" href="https://wa.me/5547991759457?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20para%20Implantes%20ou%20Pr%C3%B3tese%20na%20Cl%C3%ADnica%20CEIPE%2C%20preferencialmente%20no%20per%C3%ADodo%20da%20manh%C3%A3%20(08h%20%C3%A0s%2012h)." target="_blank" rel="noopener">Enviar mensagem no WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. AUTORIDADE (9 ESPECIALISTAS) -->
+    <section id="equipe">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Autoridade · 9 especialistas com CRO</span>
+          <h2>Corpo clínico completo, do preventivo à reabilitação complexa.</h2>
+          <p class="muted">Cada caso é avaliado por especialistas dedicados em sua área de atuação, garantindo diagnóstico preciso e continuidade no tratamento dentro da própria clínica.</p>
+        </div>
+        <div class="team-grid">
+          <article class="doc-card">
+            <span class="doc-cro">CRO-SC 2225</span>
+            <h3>Dr. Rafael Oliveira Rosa</h3>
+            <p class="doc-spec">Implantodontia, Periodontia e Prótese</p>
+            <span class="doc-badge">Sócio-fundador</span>
+          </article>
+          <article class="doc-card">
+            <span class="doc-cro">CRO-SC 1509</span>
+            <h3>Dr. Sérgio Luiz Schroeder</h3>
+            <p class="doc-spec">Implantodontia, Periodontia e Prótese</p>
+            <span class="doc-badge">Sócio-fundador</span>
+          </article>
+          <article class="doc-card">
+            <span class="doc-cro">CRO-SC 7644</span>
+            <h3>Dra. Ana Cristina O. Nunes</h3>
+            <p class="doc-spec">Harmonização Orofacial</p>
+          </article>
+          <article class="doc-card">
+            <span class="doc-cro">CRO-SC 11762</span>
+            <h3>Dra. Carla Helena Schulze Socha</h3>
+            <p class="doc-spec">Ortodontia e Clínica Geral</p>
+          </article>
+          <article class="doc-card">
+            <span class="doc-cro">CRO-SC 5691</span>
+            <h3>Dra. Emanoela Volles de Souza</h3>
+            <p class="doc-spec">Ortodontia e Ortopedia Facial</p>
+          </article>
+          <article class="doc-card">
+            <span class="doc-cro">CRO-SC 7625</span>
+            <h3>Dra. Helen C. Muller Nagano</h3>
+            <p class="doc-spec">Odontopediatria e Ortopedia Funcional dos Maxilares</p>
+          </article>
+          <article class="doc-card">
+            <span class="doc-cro">CRO-SC 14097</span>
+            <h3>Dra. Isabelle Dalcol</h3>
+            <p class="doc-spec">Dentística, Harmonização Orofacial e Implantodontia</p>
+          </article>
+          <article class="doc-card">
+            <span class="doc-cro">CRO-SC 13502</span>
+            <h3>Dra. Rosana Paiva</h3>
+            <p class="doc-spec">Dentística e Clínica Geral</p>
+          </article>
+          <article class="doc-card">
+            <span class="doc-cro">CRO-SC 11226</span>
+            <h3>Dr. Vitor Mattos Rosa</h3>
+            <p class="doc-spec">Dentística, Endodontia e Harmonização Orofacial</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ELO (6 PILARES DE TRATAMENTOS) -->
+    <section class="section-alt" id="tratamentos">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Elo · 6 frentes de cuidado</span>
+          <h2>Os 17 tratamentos da CEIPE organizados por objetivo clínico.</h2>
+          <p class="muted">Filtre por necessidade para encontrar rapidamente a frente indicada para você ou sua família.</p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filtrar tratamentos por categoria">
+          <button type="button" class="filter-btn" aria-pressed="true" data-filter="all">Todos (6 frentes)</button>
+          <button type="button" class="filter-btn" aria-pressed="false" data-filter="reab">Reabilitação & Cirurgia</button>
+          <button type="button" class="filter-btn" aria-pressed="false" data-filter="estetica">Estética & Facial</button>
+          <button type="button" class="filter-btn" aria-pressed="false" data-filter="familia">Ortodontia & Família</button>
+        </div>
+        <div class="treat-grid" id="treatGrid">
+          <article class="treat-card" data-cat="reab">
+            <span class="treat-num tabular">01</span>
+            <h3>Implantes & Protocolo All-On-Four</h3>
+            <p>Reabilitação funcional e estética para reposição unitária ou arcada completa com planejamento individualizado.</p>
+            <div class="treat-tags"><span>Implantes</span><span>Protocolo All-On-Four</span></div>
+          </article>
+          <article class="treat-card" data-cat="familia">
+            <span class="treat-num tabular">02</span>
+            <h3>Ortodontia & Aparelho Invisalign</h3>
+            <p>Alinhamento dentário e ortopedia facial para crianças, jovens e adultos com opções convencionais e alinhadores transparentes.</p>
+            <div class="treat-tags"><span>Aparelho Invisalign</span><span>Ortodontia</span></div>
+          </article>
+          <article class="treat-card" data-cat="estetica">
+            <span class="treat-num tabular">03</span>
+            <h3>Estética Dental & Porcelana</h3>
+            <p>Procedimentos focados em harmonia do sorriso, cor, formato e naturalidade dos dentes com materiais de alta precisão.</p>
+            <div class="treat-tags"><span>Lentes de contato</span><span>Facetas e coroas</span><span>Clareamento</span><span>Odontologia estética</span></div>
+          </article>
+          <article class="treat-card" data-cat="estetica">
+            <span class="treat-num tabular">04</span>
+            <h3>Harmonização & Preenchimento Facial</h3>
+            <p>Equilíbrio estético orofacial conduzido por cirurgiões-dentistas habilitados, integrando sorriso e contornos faciais.</p>
+            <div class="treat-tags"><span>Preenchimento facial</span><span>Harmonização orofacial</span></div>
+          </article>
+          <article class="treat-card" data-cat="familia">
+            <span class="treat-num tabular">05</span>
+            <h3>Odontopediatria, Prevenção & Conforto</h3>
+            <p>Acompanhamento contínuo da saúde bucal em todas as idades, prevenindo desgastes, cáries e tensões musculares.</p>
+            <div class="treat-tags"><span>Odontopediatria</span><span>Odontologia preventiva</span><span>Limpeza</span><span>Restauração</span><span>Placa miorrelaxante</span></div>
+          </article>
+          <article class="treat-card" data-cat="reab">
+            <span class="treat-num tabular">06</span>
+            <h3>Endodontia, Periodontia & Cirurgia</h3>
+            <p>Tratamentos especializados para preservação dentária, saúde gengival e intervenções cirúrgicas seguras.</p>
+            <div class="treat-tags"><span>Tratamento de canal</span><span>Gengivectomia</span><span>Exodontia de sisos</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MÉTODO (3 PASSOS) + FAQ (6 PERGUNTAS) -->
+    <section id="metodo">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Método · Jornada do paciente</span>
+          <h2>Do primeiro contato ao acompanhamento em 3 etapas claras.</h2>
+          <p class="muted">Atendimento humanizado e transparente para que você entenda cada decisão antes de iniciar o procedimento.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <strong class="tabular">01</strong>
+            <h3>Avaliação & Diagnóstico</h3>
+            <p>Escuta atenta da sua queixa e exame clínico completo para mapear necessidades reais sem pressa.</p>
+          </article>
+          <article class="step-card">
+            <strong class="tabular">02</strong>
+            <h3>Plano Personalizado</h3>
+            <p>Indicação clara das especialidades envolvidas, etapas previstas e cuidados recomendados para o seu caso.</p>
+          </article>
+          <article class="step-card">
+            <strong class="tabular">03</strong>
+            <h3>Tratamento & Manutenção</h3>
+            <p>Execução integrada pelos especialistas da CEIPE com foco em conforto, saúde duradoura e acompanhamento.</p>
+          </article>
+        </div>
+
+        <div class="section-head" style="margin-bottom: 1.5rem;">
+          <span class="kicker">Dúvidas frequentes</span>
+          <h2>Informações essenciais antes da sua consulta.</h2>
+        </div>
+        <div class="faq-grid">
+          <details class="faq-item">
+            <summary>Qual é o horário de atendimento da Clínica CEIPE?</summary>
+            <p>Atendemos de segunda a sexta-feira, das 08h00 às 12h00 e das 13h15 às 18h00.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Onde fica a clínica e há estacionamento?</summary>
+            <p>Estamos na R. Max Colin, 1095, bairro América, região central de Joinville/SC, com amplo estacionamento próprio para pacientes.</p>
+          </details>
+          <details class="faq-item">
+            <summary>A clínica possui acessibilidade?</summary>
+            <p>Sim. Nossas instalações climatizadas foram planejadas com acessibilidade para pessoas com necessidades especiais.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Como faço para agendar minha avaliação?</summary>
+            <p>Você pode falar diretamente pelo WhatsApp (47) 99175-9457, ligar para (47) 3422-9828 ou escrever para clinicaceipe@gmail.com.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Vocês atendem crianças e adultos no mesmo local?</summary>
+            <p>Sim. O corpo clínico conta com 9 especialistas, incluindo odontopediatria, ortodontia, implantodontia, estética e harmonização orofacial.</p>
+          </details>
+          <details class="faq-item">
+            <summary>É possível fazer avaliação para Invisalign e implantes?</summary>
+            <p>Sim. Realizamos avaliação especializada tanto para aparelho Invisalign e ortodontia quanto para implantes e protocolo All-On-Four.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. COMANDO -->
+    <section class="section-alt" id="contato">
+      <div class="container">
+        <div class="cta-band">
+          <div style="display:flex;flex-direction:column;gap:1rem;">
+            <span class="kicker" style="color:var(--brand-cyan);">Comando · Agendamento direto</span>
+            <h2>Agende sua avaliação na Clínica CEIPE hoje mesmo.</h2>
+            <p>Escolha o canal mais prático e fale diretamente com nossa recepção no bairro América, em Joinville/SC.</p>
+          </div>
+          <div class="cta-channels">
+            <a class="channel-row" href="https://wa.me/5547991759457?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Cl%C3%ADnica%20CEIPE." target="_blank" rel="noopener">
+              <span>WhatsApp Oficial</span>
+              <strong>(47) 99175-9457</strong>
+            </a>
+            <a class="channel-row" href="tel:+554734229828">
+              <span>Telefone Fixo</span>
+              <strong>(47) 3422-9828</strong>
+            </a>
+            <a class="channel-row" href="mailto:clinicaceipe@gmail.com">
+              <span>E-mail</span>
+              <strong>clinicaceipe@gmail.com</strong>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="assets/logo-ceipe-small.svg" alt="Logo oficial Clínica CEIPE versão clara" width="52" height="52">
+          <div>
+            <strong style="color:#FFFFFF;display:block;">Clínica CEIPE · Odontologia e Estética Facial</strong>
+            <span style="font-size:0.84rem;">R. Max Colin, 1095 · América, Joinville/SC · Seg–Sex 08h00–12h00 e 13h15–18h00</span>
+          </div>
+        </div>
+        <div class="footer-social">
+          <a href="https://instagram.com/ceipeodontologia" target="_blank" rel="noopener">Instagram @ceipeodontologia</a>
+          <a href="https://www.facebook.com/ceipeodontologia" target="_blank" rel="noopener">Facebook</a>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <span>© 2026 Propus · Ricardo Rückert · propus.ia.br — Prévia exclusiva sob Lei 9.610/98 · Reprodução proibida</span>
+        <button type="button" class="terms-link" id="openTerms">Termos da prévia</button>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="terms-modal" id="termsModal" aria-labelledby="termsTitle">
+    <h3 id="termsTitle">Termos da prévia exclusiva</h3>
+    <p>Esta página é uma prévia demonstrativa criada sob medida por <strong>Propus · Ricardo Rückert (propus.ia.br)</strong> exclusivamente para avaliação interna da Clínica CEIPE.</p>
+    <p>É proibida a cópia, reprodução parcial ou total, hospedagem ou republicação do código, layout ou textos sem autorização prévia por escrito (Lei 9.610/98).</p>
+    <button type="button" class="btn btn-primary" id="closeTerms" style="margin-top:0.4rem;">Fechar</button>
+  </dialog>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById("menuToggle");
+      const nav = document.getElementById("mainNav");
+      if (toggle && nav) {
+        toggle.addEventListener("click", () => {
+          const open = nav.classList.toggle("open");
+          toggle.setAttribute("aria-expanded", String(open));
+        });
+        nav.querySelectorAll("a").forEach((a) =>
+          a.addEventListener("click", () => {
+            nav.classList.remove("open");
+            toggle.setAttribute("aria-expanded", "false");
+          })
+        );
+      }
+
+      // Interactive triage message builder
+      const state = { area: "Implantes ou Prótese", period: "manhã (08h às 12h)" };
+      const preview = document.getElementById("triagePreview");
+      const cta = document.getElementById("triageCta");
+      const updateTriage = () => {
+        const msg = "Olá, gostaria de agendar uma avaliação para " + state.area + " na Clínica CEIPE, preferencialmente no período da " + state.period + ".";
+        if (preview) preview.textContent = msg;
+        if (cta) cta.href = "https://wa.me/5547991759457?text=" + encodeURIComponent(msg);
+      };
+      document.querySelectorAll(".chip-row").forEach((row) => {
+        const group = row.getAttribute("data-group");
+        row.querySelectorAll(".chip").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            row.querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", "false"));
+            btn.setAttribute("aria-pressed", "true");
+            if (group) state[group] = btn.getAttribute("data-value") || state[group];
+            updateTriage();
+          });
+        });
+      });
+
+      // Treatment filter
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const cards = document.querySelectorAll("#treatGrid .treat-card");
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cat = btn.getAttribute("data-filter");
+          filterBtns.forEach((b) => b.setAttribute("aria-pressed", "false"));
+          btn.setAttribute("aria-pressed", "true");
+          cards.forEach((c) => {
+            const match = cat === "all" || c.getAttribute("data-cat") === cat;
+            c.hidden = !match;
+          });
+        });
+      });
+
+      // Terms modal
+      const modal = document.getElementById("termsModal");
+      const openBtn = document.getElementById("openTerms");
+      const closeBtn = document.getElementById("closeTerms");
+      if (modal && openBtn && closeBtn) {
+        openBtn.addEventListener("click", () => modal.showModal());
+        closeBtn.addEventListener("click", () => modal.close());
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) modal.close();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
