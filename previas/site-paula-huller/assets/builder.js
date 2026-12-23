@@ -133,41 +133,77 @@
 
   function renderCakeSvg() {
     if (!svgWrap) return;
-    const { m, f, isNaked, hasGold, hasFlowers, tiers, coat, stroke } = getColors();
+    const { m, f, isNaked, hasGold, hasFlowers, tiers } = getColors();
+    const imgExt = document.querySelector('img[src$=".svg"][src*="assets/img/"]') ? '.svg' : '.webp';
+    const finishPhotos = {
+      ouro: { src: 'assets/img/v4-cake-detail' + imgExt, title: 'Acabamento com folhas de ouro 24k (referência visual)' },
+      flores: { src: 'assets/img/v4-sugar-flowers' + imgExt, title: 'Flores delicadas e detalhes botânicos (referência visual)' },
+      liso: { src: 'assets/img/v4-macro-buttercream' + imgExt, title: 'Buttercream aveludado minimalista (referência visual)' },
+      naked: { src: 'assets/img/v4-atelier-hands' + imgExt, title: 'Espatulado artesanal de ateliê (referência visual)' }
+    };
+    const fp = hasGold ? finishPhotos.ouro : hasFlowers ? finishPhotos.flores : isNaked ? finishPhotos.naked : finishPhotos.liso;
+
     const tierDefs = [
-      { x: 64, y: 176, w: 192, h: 62 },
-      { x: 92, y: 120, w: 136, h: 56 },
-      { x: 118, y: 72, w: 84, h: 48 }
+      { x: 58, y: 174, w: 204, h: 64 },
+      { x: 88, y: 118, w: 144, h: 56 },
+      { x: 116, y: 70, w: 88, h: 48 }
     ].slice(0, tiers);
+
+    const coatBase = isNaked ? m : '#FBF7F1';
+    const coatHi = isNaked ? '#F6EBDC' : '#FFFFFF';
+    const coatShade = isNaked ? '#B79572' : '#DFD2C2';
+    const coatEdge = isNaked ? '#8E6D4B' : '#C9B7A2';
 
     let tiersMarkup = '';
     tierDefs.forEach((t, idx) => {
+      const gid = 'tg' + idx;
       tiersMarkup += '<g class="tier">';
-      tiersMarkup += '<rect x="' + t.x + '" y="' + t.y + '" width="' + t.w + '" height="' + t.h + '" rx="8" fill="' + coat + '" stroke="' + stroke + '" stroke-width="1.6"/>';
-      // Subtle highlight
-      tiersMarkup += '<rect x="' + (t.x + 8) + '" y="' + (t.y + 4) + '" width="18" height="' + (t.h - 8) + '" rx="6" fill="#FFFFFF" opacity="0.28"/>';
+      // Ambient occlusion shadow beneath upper tier
+      if (idx > 0) {
+        tiersMarkup += '<ellipse cx="160" cy="' + (t.y + t.h + 1) + '" rx="' + Math.round(t.w * 0.52) + '" ry="5.5" fill="#1A0E0A" opacity="0.28"/>';
+      }
+      // Sculpted cylindrical tier body with 3D side-lighting gradient
+      tiersMarkup += '<defs><linearGradient id="' + gid + '" x1="0%" y1="0%" x2="100%" y2="0%">'
+        + '<stop offset="0%" stop-color="' + coatShade + '"/>'
+        + '<stop offset="22%" stop-color="' + coatHi + '"/>'
+        + '<stop offset="54%" stop-color="' + coatBase + '"/>'
+        + '<stop offset="86%" stop-color="' + coatShade + '"/>'
+        + '<stop offset="100%" stop-color="' + coatEdge + '"/>'
+        + '</linearGradient></defs>';
+      tiersMarkup += '<rect x="' + t.x + '" y="' + t.y + '" width="' + t.w + '" height="' + t.h + '" rx="9" fill="url(#' + gid + ')" stroke="' + coatEdge + '" stroke-width="0.9"/>';
+      // Top bevel ellipse for 3D cylindrical realism
+      tiersMarkup += '<ellipse cx="160" cy="' + (t.y + 4) + '" rx="' + Math.round(t.w * 0.49) + '" ry="4.5" fill="' + coatHi + '" opacity="0.65"/>';
+      // Subtle buttercream horizontal spatula grooves
+      tiersMarkup += '<line x1="' + (t.x + 8) + '" y1="' + (t.y + Math.round(t.h * 0.34)) + '" x2="' + (t.x + t.w - 8) + '" y2="' + (t.y + Math.round(t.h * 0.34)) + '" stroke="' + coatHi + '" stroke-width="0.9" opacity="0.45"/>';
+      tiersMarkup += '<line x1="' + (t.x + 8) + '" y1="' + (t.y + Math.round(t.h * 0.68)) + '" x2="' + (t.x + t.w - 8) + '" y2="' + (t.y + Math.round(t.h * 0.68)) + '" stroke="' + coatShade + '" stroke-width="0.8" opacity="0.35"/>';
+
       if (isNaked) {
-        tiersMarkup += '<rect x="' + (t.x + 2) + '" y="' + (t.y + Math.round(t.h * 0.42)) + '" width="' + (t.w - 4) + '" height="9" rx="3" fill="' + f + '" opacity="0.92"/>';
-        tiersMarkup += '<rect x="' + (t.x + 2) + '" y="' + (t.y + Math.round(t.h * 0.42) - 4) + '" width="' + (t.w - 4) + '" height="3" fill="#F8F4EE" opacity="0.65"/>';
+        tiersMarkup += '<rect x="' + (t.x + 2) + '" y="' + (t.y + Math.round(t.h * 0.43)) + '" width="' + (t.w - 4) + '" height="10" rx="4" fill="' + f + '" opacity="0.92"/>';
+        tiersMarkup += '<rect x="' + (t.x + 4) + '" y="' + (t.y + Math.round(t.h * 0.43) - 3) + '" width="' + (t.w - 8) + '" height="3.5" rx="2" fill="#FDF8F2" opacity="0.85"/>';
       } else {
-        // Subtle filling indicator ribbon at base of each tier
-        tiersMarkup += '<rect x="' + (t.x + 6) + '" y="' + (t.y + t.h - 6) + '" width="' + (t.w - 12) + '" height="4" rx="2" fill="' + f + '" opacity="0.38"/>';
+        // Delicate silk ribbon / pearl trim at base of tier
+        tiersMarkup += '<rect x="' + (t.x + 3) + '" y="' + (t.y + t.h - 6) + '" width="' + (t.w - 6) + '" height="4.5" rx="2" fill="' + f + '" opacity="0.52"/>';
       }
+
       if (hasGold) {
-        const gx = t.x + t.w * 0.68;
-        const gy = t.y + t.h * 0.36;
-        tiersMarkup += '<path d="M' + gx + ' ' + gy + ' l10 -4 l5 8 l-9 6 z" fill="#D9B46E" opacity="0.92"/>';
-        tiersMarkup += '<path d="M' + (t.x + 26) + ' ' + (t.y + t.h * 0.62) + ' l7 -3 l4 6 l-8 3 z" fill="#C29A52" opacity="0.82"/>';
-        if (idx === 0) tiersMarkup += '<path d="M' + (t.x + t.w * 0.45) + ' ' + (t.y + 18) + ' l8 -2 l3 7 l-9 2 z" fill="#EBD09B" opacity="0.85"/>';
+        const gx = t.x + t.w * 0.66;
+        const gy = t.y + t.h * 0.30;
+        tiersMarkup += '<path d="M' + gx + ' ' + gy + ' l12 -5 l6 9 l-11 7 l-5 -4 z" fill="url(#goldLeaf)" opacity="0.95"/>';
+        tiersMarkup += '<path d="M' + (t.x + 24) + ' ' + (t.y + t.h * 0.56) + ' l9 -4 l5 7 l-9 4 z" fill="url(#goldLeaf)" opacity="0.88"/>';
+        tiersMarkup += '<circle cx="' + (t.x + t.w * 0.46) + '" cy="' + (t.y + 18) + '" r="2.2" fill="#F2DBA8" opacity="0.9"/>';
+        if (idx === 0) tiersMarkup += '<path d="M' + (t.x + t.w * 0.38) + ' ' + (t.y + 24) + ' l11 -3 l4 8 l-10 3 z" fill="url(#goldLeaf)" opacity="0.9"/>';
       }
+
       if (hasFlowers) {
-        const fx = t.x + (idx % 2 === 0 ? 22 : t.w - 24);
-        const fy = t.y + t.h - 10;
+        const fx = t.x + (idx % 2 === 0 ? 24 : t.w - 26);
+        const fy = t.y + t.h - 11;
         tiersMarkup += '<g transform="translate(' + fx + ',' + fy + ')">'
-          + '<ellipse cx="-10" cy="2" rx="7" ry="3.5" fill="#6E8259" transform="rotate(-22)"/>'
-          + '<ellipse cx="10" cy="3" rx="7" ry="3.5" fill="#5D7049" transform="rotate(18)"/>'
-          + '<circle cx="0" cy="0" r="8" fill="#F2D7DC" stroke="#8C394B" stroke-width="1"/>'
-          + '<circle cx="0" cy="0" r="3.5" fill="#C9A25B"/>'
+          + '<ellipse cx="-13" cy="3" rx="9" ry="4" fill="#5D7249" transform="rotate(-24)"/>'
+          + '<ellipse cx="12" cy="4" rx="9" ry="4" fill="#6F8658" transform="rotate(20)"/>'
+          + '<circle cx="-5" cy="1" r="7.5" fill="url(#roseGrad)"/>'
+          + '<circle cx="5" cy="2" r="7" fill="url(#roseGrad)"/>'
+          + '<circle cx="0" cy="-2" r="9" fill="url(#roseGrad)" stroke="#C28D97" stroke-width="0.6"/>'
+          + '<circle cx="0" cy="-2" r="3" fill="#E5C890"/>'
           + '</g>';
       }
       tiersMarkup += '</g>';
@@ -175,24 +211,29 @@
 
     const topTier = tierDefs[tierDefs.length - 1];
     const topY = topTier.y;
-    let topper = '<path d="M160 ' + (topY - 24) + ' L163 ' + (topY - 14) + ' L173 ' + (topY - 11) + ' L163 ' + (topY - 8) + ' L160 ' + (topY + 2) + ' L157 ' + (topY - 8) + ' L147 ' + (topY - 11) + ' L157 ' + (topY - 14) + ' Z" fill="#E5C890"/>';
+    let topper = '<path d="M160 ' + (topY - 24) + ' L163.5 ' + (topY - 13.5) + ' L174 ' + (topY - 10) + ' L163.5 ' + (topY - 6.5) + ' L160 ' + (topY + 4) + ' L156.5 ' + (topY - 6.5) + ' L146 ' + (topY - 10) + ' L156.5 ' + (topY - 13.5) + ' Z" fill="url(#goldLeaf)"/>';
     if (hasFlowers) {
-      topper = '<g transform="translate(160,' + (topY - 6) + ')">'
-        + '<ellipse cx="-16" cy="4" rx="10" ry="4" fill="#6E8259" transform="rotate(-18)"/>'
-        + '<ellipse cx="16" cy="4" rx="10" ry="4" fill="#5D7049" transform="rotate(18)"/>'
-        + '<circle cx="-9" cy="0" r="8" fill="#F6E5E8" stroke="#8C394B" stroke-width="1"/>'
-        + '<circle cx="9" cy="1" r="7.5" fill="#EED0D6" stroke="#8C394B" stroke-width="1"/>'
-        + '<circle cx="0" cy="-4" r="9.5" fill="#FFF8F9" stroke="#B08A4F" stroke-width="1.1"/>'
-        + '<circle cx="0" cy="-4" r="3.2" fill="#C9A25B"/>'
+      topper = '<g transform="translate(160,' + (topY - 5) + ')">'
+        + '<ellipse cx="-18" cy="4" rx="12" ry="4.5" fill="#5D7249" transform="rotate(-18)"/>'
+        + '<ellipse cx="18" cy="4" rx="12" ry="4.5" fill="#6F8658" transform="rotate(18)"/>'
+        + '<circle cx="-11" cy="0" r="9" fill="url(#roseGrad)"/>'
+        + '<circle cx="11" cy="1" r="8.5" fill="url(#roseGrad)"/>'
+        + '<circle cx="0" cy="-5" r="11" fill="url(#roseGrad)" stroke="#D4A6AE" stroke-width="0.7"/>'
+        + '<circle cx="0" cy="-5" r="3.4" fill="#E5C890"/>'
         + '</g>';
     }
 
-    svgWrap.innerHTML = '<svg viewBox="0 0 320 290" width="320" height="290" role="img" aria-label="Ilustração do bolo configurado: ' + state.andares + ', massa ' + state.massa + ', recheio ' + state.recheio + ', acabamento ' + state.acabamento + '">'
-      + '<defs><linearGradient id="standGold" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#9A7538"/><stop offset="50%" stop-color="#ECD19D"/><stop offset="100%" stop-color="#8A6732"/></linearGradient></defs>'
-      + '<ellipse cx="160" cy="276" rx="74" ry="8" fill="#000" opacity="0.35"/>'
-      + '<path d="M148 244 H172 L178 272 H142 Z" fill="url(#standGold)"/>'
-      + '<rect x="116" y="270" width="88" height="7" rx="3.5" fill="url(#standGold)"/>'
-      + '<rect x="44" y="238" width="232" height="9" rx="4.5" fill="url(#standGold)"/>'
+    svgWrap.innerHTML = '<svg viewBox="0 0 320 290" width="320" height="290" role="img" aria-label="Ilustração realista do bolo configurado: ' + state.andares + ', massa ' + state.massa + ', recheio ' + state.recheio + ', acabamento ' + state.acabamento + '">'
+      + '<defs>'
+      + '<linearGradient id="standGold" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#8A6732"/><stop offset="28%" stop-color="#F5DFB0"/><stop offset="55%" stop-color="#C9A25B"/><stop offset="85%" stop-color="#9A7538"/><stop offset="100%" stop-color="#6F4F20"/></linearGradient>'
+      + '<linearGradient id="goldLeaf" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFF0C4"/><stop offset="50%" stop-color="#D4AF6A"/><stop offset="100%" stop-color="#9A7332"/></linearGradient>'
+      + '<radialGradient id="roseGrad" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#FFF7F8"/><stop offset="55%" stop-color="#F1D0D7"/><stop offset="100%" stop-color="#C68D99"/></radialGradient>'
+      + '</defs>'
+      + '<ellipse cx="160" cy="277" rx="82" ry="9" fill="#000" opacity="0.42"/>'
+      + '<path d="M148 244 H172 L180 272 H140 Z" fill="url(#standGold)"/>'
+      + '<rect x="112" y="269" width="96" height="8" rx="4" fill="url(#standGold)"/>'
+      + '<rect x="40" y="236" width="240" height="10" rx="5" fill="url(#standGold)"/>'
+      + '<ellipse cx="160" cy="238" rx="108" ry="4" fill="#1A0E0A" opacity="0.24"/>'
       + tiersMarkup
       + topper
       + '</svg>';
@@ -203,7 +244,8 @@
         '<div><span>Massa</span><strong>' + state.massa + '</strong></div>' +
         '<div><span>Recheio</span><strong>' + state.recheio + '</strong></div>' +
         '<div><span>Acabamento</span><strong>' + state.acabamento + '</strong></div>' +
-        '<div style="grid-column:1/-1"><span>Tamanho estimado</span><strong>' + state.tamanho + '</strong></div>';
+        '<div style="grid-column:1/-1"><span>Tamanho estimado</span><strong>' + state.tamanho + '</strong></div>' +
+        '<div class="finish-photo-bar" style="grid-column:1/-1"><img src="' + fp.src + '" width="68" height="52" alt="' + fp.title + '"><div><span>Referência do acabamento</span><strong>' + fp.title + '</strong></div></div>';
     }
   }
 
@@ -479,4 +521,29 @@
   window.addEventListener('focus', () => { if (!document.hidden) { paused = false; start(); } });
   window.addEventListener('resize', resize, { passive: true });
   start();
+})();
+
+// === PARALLAX V4 ===
+(() => {
+  'use strict';
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) return;
+  const els = Array.from(document.querySelectorAll('img[data-parallax]'));
+  if (!els.length) return;
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const vh = window.innerHeight || 900;
+    for (let i = 0; i < els.length; i++) {
+      const rect = els[i].getBoundingClientRect();
+      if (rect.bottom < -60 || rect.top > vh + 60) continue;
+      const ratio = ((rect.top + rect.height * 0.5) / vh) - 0.5;
+      const y = Math.max(-14, Math.min(14, ratio * -24));
+      els[i].style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0) scale(1.04)';
+    }
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
 })();
