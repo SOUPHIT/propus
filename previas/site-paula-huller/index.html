@@ -14,13 +14,13 @@
 <meta property="og:site_name" content="Paula Huller · Confeitaria Fina">
 <meta property="og:title" content="Paula Huller · Confeitaria Fina | Bolos &amp; Doces Finos">
 <meta property="og:description" content="Bolos autorais de casamento, brigadeiros gourmet em kits 3-6-9 e mesas de doces finos sob encomenda em Santa Catarina.">
-<meta property="og:image" content="assets/img/hero-wedding-cake.svg">
+<meta property="og:image" content="assets/og-paula-huller.svg">
 <link rel="icon" type="image/svg+xml" href="assets/monogram-ph.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="assets/img/hero-wedding-cake.svg">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261223b">
+<link rel="stylesheet" href="assets/site.css?v=20261223v2">
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -28,7 +28,7 @@
 <div class="pv">
   <div class="wrap pv-in">
     <b><i aria-hidden="true"></i>PRÉVIA EXCLUSIVA · PAULA HULLER</b>
-    <span>Proposta editorial para revisão. Imagens ilustrativas; valores sob consulta.</span>
+    <span>Proposta editorial para revisão. Imagens e vídeo ilustrativos; valores sob consulta.</span>
   </div>
 </div>
 
@@ -41,13 +41,13 @@
       <span aria-hidden="true"></span>
     </button>
     <nav class="nav" id="menu" aria-label="Navegação principal">
-      <a href="#atelie">O Ateliê</a>
+      <a href="#monte-seu-bolo">Monte seu Bolo</a>
       <a href="#criacoes">Criações</a>
       <a href="#loja">Loja 3·6·9</a>
-      <a href="#encomendas">Como encomendar</a>
+      <a href="#pedido-encomenda">Encomenda</a>
       <a href="#duvidas">Dúvidas</a>
       <a class="btn btn-p btn-sm" href="#loja">
-        Encomendar <span class="cart-pill" id="nav-cart-count" hidden>0</span>
+        Sacola <span class="cart-pill" id="nav-cart-count" hidden>0</span>
       </a>
     </nav>
   </div>
@@ -62,7 +62,7 @@
         <h1 id="t-hero">Bolos e doces finos <em>para celebrações inesquecíveis.</em></h1>
         <p class="lead">Criações artesanais sob encomenda para casamentos, debutantes e eventos — feitas com ingredientes selecionados e acabamento de alta confeitaria.</p>
         <div class="ctas">
-          <a class="btn btn-p" href="#loja">Montar encomenda na loja <span aria-hidden="true">→</span></a>
+          <a class="btn btn-p" href="#monte-seu-bolo">Monte seu Bolo agora <span aria-hidden="true">→</span></a>
           <a class="btn btn-s" href="https://wa.me/5547999297347?text=Ol%C3%A1%2C%20Paula!%20Gostaria%20de%20conversar%20sobre%20uma%20encomenda%20de%20doces%20e%20bolos%20finos." target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
         </div>
         <ul class="trust" aria-label="Diferenciais do ateliê">
@@ -73,10 +73,13 @@
       </div>
       <figure class="hero-media">
         <div class="frame">
-          <img src="assets/img/hero-wedding-cake.svg" width="1152" height="864" fetchpriority="high" alt="Bolo de casamento artesanal em buttercream marfim com folhas de ouro e rosas delicadas sobre pedestal de travertino">
-          <span class="frame-tag">Alta Confeitaria · Sob Encomenda</span>
+          <video class="hero-vid" id="hero-vid" autoplay muted loop playsinline preload="metadata" poster="assets/img/hero-wedding-cake.svg" data-lazy-script="assets/hero-video-data.js?v=20261223v2" width="640" height="480" aria-label="Bolo de casamento artesanal girando suavemente em 360 graus sobre pedestal dourado"></video>
+          <img class="hero-fallback" src="assets/img/hero-wedding-cake.svg" width="1152" height="864" fetchpriority="high" alt="Bolo de casamento artesanal em buttercream marfim com folhas de ouro e rosas delicadas sobre pedestal de travertino">
+          <span class="hero-shimmer" aria-hidden="true"></span>
+          <span class="gold-sparks" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="frame-tag">Alta Confeitaria · 360° Sob Encomenda</span>
         </div>
-        <figcaption class="img-note">Imagem ilustrativa · espaço reservado para fotografias reais do ateliê Paula Huller.</figcaption>
+        <figcaption class="img-note">Imagens e vídeo ilustrativos · espaço reservado para fotografias reais do ateliê Paula Huller.</figcaption>
       </figure>
     </div>
   </section>
@@ -168,7 +171,28 @@
   </section>
 
   <!-- LOJA VIRTUAL EMBUTIDA (3-6-9 + BOLOS + WHATSAPP) -->
-  <section class="sec sec-alt" id="loja" aria-labelledby="t-loja">
+  
+  <!-- MONTE SEU BOLO (Exclusivo & Ultra-Acessível) -->
+  <section class="sec builder-sec reveal" id="monte-seu-bolo" aria-labelledby="t-monte">
+    <div class="wrap">
+      <span class="kicker">Experiência Exclusiva · Passo a Passo Simples</span>
+      <h2 id="t-monte">Monte seu Bolo <em>do seu jeito.</em></h2>
+      <p class="lead">Escolha uma opção por tela em 5 passos rápidos. O desenho do bolo muda na hora e, ao final, você envia tudo pronto no WhatsApp da Paula. Valores sob consulta.</p>
+      <div class="builder-shell">
+        <aside class="cake-stage" aria-label="Visualização ao vivo do bolo configurado">
+          <div class="cake-stage-hd">
+            <span class="cake-badge">Prévia ao vivo</span>
+            <span class="cake-price-tag">Valor sob consulta</span>
+          </div>
+          <div class="cake-svg-wrap" id="cake-svg-wrap"></div>
+          <div class="cake-live-specs" id="cake-live-specs"></div>
+        </aside>
+        <div class="wizard-card" id="cake-wizard"></div>
+      </div>
+    </div>
+  </section>
+
+<section class="sec sec-alt" id="loja" aria-labelledby="t-loja">
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -387,7 +411,67 @@
   </section>
 
   <!-- FAQ -->
-  <section class="sec sec-alt" id="duvidas" aria-labelledby="t-faq">
+  
+  <!-- PEDIDO FORMAL DE BOLO / ENCOMENDA -->
+  <section class="sec reveal" id="pedido-encomenda" aria-labelledby="t-pedido">
+    <div class="wrap">
+      <span class="kicker">Atendimento Personalizado · Sem Cadastro</span>
+      <h2 id="t-pedido">Pedido de bolo <em>ou encomenda.</em></h2>
+      <p class="lead">Prefere enviar os dados do seu evento de uma vez? Preencha apenas o essencial abaixo e abra o WhatsApp com a sua solicitação organizada.</p>
+      <form class="order-wrap" id="formal-order-form" novalidate>
+        <div class="ord-err" id="ord-err" role="alert"></div>
+        <div class="ord-grid">
+          <div class="ord-field">
+            <label for="ord-nome">Seu nome completo *</label>
+            <input type="text" id="ord-nome" name="nome" autocomplete="name" placeholder="Ex.: Maria Aparecida Silva" required>
+          </div>
+          <div class="ord-field">
+            <label for="ord-data">Data do evento *</label>
+            <input type="date" id="ord-data" name="data" required>
+          </div>
+          <fieldset class="ord-fieldset ord-full">
+            <legend>Tipo de evento *</legend>
+            <div class="ord-pills">
+              <label class="ord-pill"><input type="radio" name="ord-tipo" value="Casamento" checked><span>Casamento</span></label>
+              <label class="ord-pill"><input type="radio" name="ord-tipo" value="Aniversário"><span>Aniversário</span></label>
+              <label class="ord-pill"><input type="radio" name="ord-tipo" value="Debutante / 15 anos"><span>Debutante / 15 anos</span></label>
+              <label class="ord-pill"><input type="radio" name="ord-tipo" value="Bodas / Batizado"><span>Bodas / Batizado</span></label>
+              <label class="ord-pill"><input type="radio" name="ord-tipo" value="Evento corporativo / Outro"><span>Corporativo / Outro</span></label>
+            </div>
+          </fieldset>
+          <div class="ord-field">
+            <label for="ord-convidados">Número aproximado de convidados *</label>
+            <input type="number" id="ord-convidados" name="convidados" min="5" max="2000" inputmode="numeric" placeholder="Ex.: 50" value="40" required>
+            <div class="ord-quick" aria-label="Atalhos de quantidade de convidados">
+              <button type="button" data-guests="20">20 pessoas</button>
+              <button type="button" data-guests="40">40 pessoas</button>
+              <button type="button" data-guests="80">80 pessoas</button>
+              <button type="button" data-guests="120">120+ pessoas</button>
+            </div>
+          </div>
+          <fieldset class="ord-fieldset">
+            <legend>Entrega ou Retirada *</legend>
+            <div class="ord-pills">
+              <label class="ord-pill"><input type="radio" name="ord-entrega" value="Retirada agendada" checked><span>Retirada agendada</span></label>
+              <label class="ord-pill"><input type="radio" name="ord-entrega" value="Entrega no local do evento"><span>Entrega no local</span></label>
+            </div>
+          </fieldset>
+          <div class="ord-field ord-full">
+            <label for="ord-cidade">Cidade e Bairro * (não precisa informar número da rua)</label>
+            <input type="text" id="ord-cidade" name="cidade" placeholder="Ex.: Joinville — América ou São Francisco do Sul — Centro" required>
+          </div>
+          <div class="ord-field ord-full">
+            <label for="ord-obs">Observações (sabores desejados, cores da festa, restrições)</label>
+            <textarea id="ord-obs" name="obs" placeholder="Conte livremente o que você sonha para o bolo ou mesa de doces..."></textarea>
+          </div>
+        </div>
+        <p class="ord-privacy">Privacidade: não solicitamos CPF nem endereço residencial completo. Nenhum dado fica gravado no site — ao clicar abaixo, a mensagem pronta abre diretamente no seu WhatsApp.</p>
+        <button type="submit" class="ord-submit">Enviar pedido formal no WhatsApp →</button>
+      </form>
+    </div>
+  </section>
+
+<section class="sec sec-alt" id="duvidas" aria-labelledby="t-faq">
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -460,7 +544,7 @@
       <details class="terms">
         <summary>Termos da prévia</summary>
         <div class="terms-box">
-          Esta página é uma prévia editorial exclusiva desenvolvida por Propus (Ricardo Rückert · propus.ia.br) para apresentação e validação privada. Imagens utilizadas têm caráter ilustrativo até a inserção do acervo fotográfico oficial de Paula Huller. Não há venda direta, coleta de dados pessoais ou cobrança nesta prévia. Protegido pela Lei nº 9.610/98 (Direitos Autorais).
+          Esta página é uma prévia editorial exclusiva desenvolvida por Propus (Ricardo Rückert · propus.ia.br) para apresentação e validação privada. Imagens e vídeo utilizados têm caráter ilustrativo até a inserção do acervo fotográfico oficial de Paula Huller. Não há venda direta, coleta de dados pessoais ou cobrança nesta prévia. Protegido pela Lei nº 9.610/98 (Direitos Autorais).
         </div>
       </details>
     </div>
@@ -473,5 +557,6 @@
 </a>
 
 <script src="assets/store.js?v=20261223a" defer></script>
+<script src="assets/builder.js?v=20261223v2" defer></script>
 </body>
 </html>
