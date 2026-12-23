@@ -15,9 +15,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/logo-academia-garcia.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=20261223b">
+  <link rel="preload" as="image" href="assets/foto-salao-hero.svg" fetchpriority="high">
+  <link rel="stylesheet" href="assets/styles.css?v=20261223c">
 </head>
-<body>
+<body class="no-js">
   <div class="ambient-aura" aria-hidden="true"></div>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
@@ -31,6 +32,7 @@
         </span>
       </a>
       <nav class="nav" aria-label="Navegação principal">
+        <a href="#sem-amarra">Sem amarra</a>
         <a href="#biomecanica">Biomecânica</a>
         <a href="#montador">Seu Treino</a>
         <a href="#convenios">Wellhub &amp; TotalPass</a>
@@ -68,7 +70,7 @@
 
           <div>
             <div class="hero-media">
-              <img src="assets/hero-gym.svg" alt="Ambiente ilustrativo de musculação e performance com racks e halteres" width="1280" height="720">
+              <img class="kb" src="assets/foto-salao-hero.svg" alt="Salão real da Academia Garcia com alunos treinando entre aparelhos de musculação, sob iluminação azul" width="1280" height="720" fetchpriority="high" decoding="async">
               <div class="hero-scrim"></div>
               <div class="hero-overlay">
                 <div class="hero-stat-pill">
@@ -81,7 +83,7 @@
                 </div>
               </div>
             </div>
-            <div class="photo-caption">Imagem ilustrativa de referência visual — substituível por fotos reais da unidade.</div>
+            <div class="photo-caption">Foto real da Academia Garcia · fonte: página oficial da unidade na TotalPass.</div>
           </div>
         </div>
 
@@ -91,6 +93,28 @@
           <div class="kpi-card"><div class="num">Basic · TP1</div><div class="lbl">Planos mínimos Wellhub e TotalPass</div></div>
           <div class="kpi-card"><div class="num">5 frentes</div><div class="lbl">Musculação, cardio, core, fisiculturismo e personal</div></div>
         </div>
+      </div>
+    </section>
+
+    <!-- GALERIA REAL -->
+    <section class="section gallery-sec" id="galeria">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <span class="kicker">FOTOS REAIS DA UNIDADE · ROCIO PEQUENO</span>
+            <h2 style="margin-top:.5rem">Conheça a Academia Garcia por dentro.</h2>
+            <p class="lead">Fotos reais da fachada e dos espaços de treino, tratadas apenas com ajuste de cor, nitidez e compressão — sem alterar o conteúdo.</p>
+          </div>
+          <span class="badge badge-accent">Fotos reais da unidade</span>
+        </div>
+        <div class="gallery">
+          <figure class="g-item g-wide reveal" data-par><img src="assets/foto-fachada.svg" alt="Fachada real da Academia Garcia com letreiro iluminado em azul e esteiras visíveis pela vitrine" width="1280" height="348" loading="lazy" decoding="async"><figcaption>Fachada · R. Almirante Barroso, 1200</figcaption></figure>
+          <figure class="g-item reveal" data-par><img src="assets/foto-musculacao.svg" alt="Área real de musculação da Academia Garcia com aparelhos e bancos" width="859" height="495" loading="lazy" decoding="async"><figcaption>Área de musculação</figcaption></figure>
+          <figure class="g-item reveal" data-par><img src="assets/foto-halteres.svg" alt="Área real de pesos livres da Academia Garcia com estante de halteres e bancos" width="861" height="495" loading="lazy" decoding="async"><figcaption>Pesos livres e halteres</figcaption></figure>
+          <figure class="g-item g-tall reveal" data-par><img src="assets/foto-pesos-livres.svg" alt="Espaço real de musculação da Academia Garcia com bancos e aparelhos sob luz azul" width="794" height="900" loading="lazy" decoding="async"><figcaption>Bancos e aparelhos</figcaption></figure>
+          <figure class="g-item g-tall reveal" data-par><img src="assets/foto-cardio.svg" alt="Área real de cardio da Academia Garcia com esteiras, bicicleta e teto com luminárias hexagonais" width="799" height="900" loading="lazy" decoding="async"><figcaption>Cardio e teto iluminado</figcaption></figure>
+        </div>
+        <p class="photo-caption" style="text-align:left">Fotos reais publicadas pela academia na TotalPass. Tratamento: corte dos painéis, leve redução de ruído, contraste, nitidez e gradação de cor unificada.</p>
       </div>
     </section>
 
@@ -279,62 +303,56 @@
           </div>
         </div>
 
-        <div style="margin-top:2.2rem" class="reveal">
-          <div class="tabs" role="tablist">
-            <button class="tab-btn active" type="button" data-btab="wellhub">Passo a passo · Wellhub (ex-Gympass)</button>
-            <button class="tab-btn" type="button" data-btab="totalpass">Passo a passo · TotalPass</button>
+        <div class="howto reveal">
+          <div class="howto-head">
+            <h3>Como usar seu benefício na Academia Garcia</h3>
+            <div class="tabs" role="tablist" aria-label="Escolha seu benefício">
+              <button class="tab-btn active" type="button" role="tab" id="tab-wh" aria-controls="steps-wellhub" aria-selected="true" data-btab="wellhub">Wellhub (ex-Gympass)</button>
+              <button class="tab-btn" type="button" role="tab" id="tab-tp" aria-controls="steps-totalpass" aria-selected="false" data-btab="totalpass">TotalPass</button>
+            </div>
           </div>
-          <div id="steps-wellhub" class="steps-grid">
-            <div class="step-card"><div class="step-num">PASSO 01</div><h3>Ative o plano Basic+</h3><p style="font-size:.85rem;color:var(--text-muted)">No app Wellhub, confirme seu vínculo corporativo e selecione o plano <strong>Basic (R$ 69,99/mês)</strong> ou superior.</p></div>
-            <div class="step-card"><div class="step-num">PASSO 02</div><h3>Localize a Garcia</h3><p style="font-size:.85rem;color:var(--text-muted)">Busque por <strong>Academia Garcia - Rocio Pequeno</strong> (R. Alm. Barroso, 1200) com o GPS ligado.</p></div>
-            <div class="step-card"><div class="step-num">PASSO 03</div><h3>Check-in na chegada</h3><p style="font-size:.85rem;color:var(--text-muted)">Ao estar próximo à unidade, faça o check-in no app e apresente a confirmação na recepção.</p></div>
-            <div class="step-card"><div class="step-num">PASSO 04</div><h3>Limite diário</h3><p style="font-size:.85rem;color:var(--text-muted)">Todos os planos presenciais incluem <strong>1 check-in por dia</strong> (exceto o plano Digital, que cobre apenas apps).</p></div>
-          </div>
-          <div id="steps-totalpass" class="steps-grid" hidden>
-            <div class="step-card"><div class="step-num">PASSO 01</div><h3>Ative o plano TP1+</h3><p style="font-size:.85rem;color:var(--text-muted)">No app TotalPass, valide sua conta pela empresa parceira e ative o plano <strong>TP1 (R$ 59,90/mês)</strong> ou superior.</p></div>
-            <div class="step-card"><div class="step-num">PASSO 02</div><h3>Aba Explorar</h3><p style="font-size:.85rem;color:var(--text-muted)">Com a localização autorizada no celular, selecione <strong>Academia Garcia</strong> na aba "Explorar".</p></div>
-            <div class="step-card"><div class="step-num">PASSO 03</div><h3>Geolocalização</h3><p style="font-size:.85rem;color:var(--text-muted)">A forma principal de acesso é o <strong>check-in por geolocalização</strong> próximo à academia + validação na recepção.</p></div>
-            <div class="step-card"><div class="step-num">PASSO 04</div><h3>1 por dia (+ Extra)</h3><p style="font-size:.85rem;color:var(--text-muted)">Padrão de 1 check-in diário. A TotalPass também oferece o recurso opcional de <strong>Check-in Extra</strong> pago no app.</p></div>
-          </div>
+          <div id="steps-wellhub" role="tabpanel" aria-labelledby="tab-wh"><ol class="steps6"><li class="st"><div class="st-n" aria-hidden="true">1</div><div class="st-b"><div class="st-h"><svg class="st-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M15 9h4a1 1 0 0 1 1 1v11"/><path d="M8 8h3M8 12h3M8 16h3M3 21h18"/></svg><h3>Veja se sua empresa oferece</h3></div><p>Pergunte ao RH ou confira no app se a sua empresa é parceira do Wellhub e quais planos ela libera.</p></div></li><li class="st"><div class="st-n" aria-hidden="true">2</div><div class="st-b"><div class="st-h"><svg class="st-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg><h3>Baixe o app e ative seu acesso</h3></div><p>Baixe o app <strong>Wellhub</strong> (antigo Gympass) e ative o cadastro com o e-mail da empresa ou CPF, <strong>dentro do próprio app</strong>. Este site não pede nem guarda nenhum dado seu.</p></div></li><li class="st"><div class="st-n" aria-hidden="true">3</div><div class="st-b"><div class="st-h"><svg class="st-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg><h3>Escolha um plano que inclua a Garcia</h3></div><p>A Academia Garcia aceita a partir do <strong>Basic (R$ 69,99/mês)</strong>. Basic+ e superiores também entram. Digital, Starter e Starter+ não incluem a unidade.</p></div></li><li class="st"><div class="st-n" aria-hidden="true">4</div><div class="st-b"><div class="st-h"><svg class="st-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.7 5 5.8"/></svg><h3>Inclua dependentes, se a empresa permitir</h3></div><p>O titular pode adicionar <strong>até 3 familiares</strong>, se a empresa permitir e o plano estiver ativo.</p></div></li><li class="st"><div class="st-n" aria-hidden="true">5</div><div class="st-b"><div class="st-h"><svg class="st-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><h3>Na recepção: faça o check-in</h3></div><p>Abra o app, busque <strong>Academia Garcia - Rocio Pequeno</strong> e faça o check-in perto da unidade. Mostre a confirmação na recepção. Limite: <strong>1 check-in por dia</strong>.</p></div></li><li class="st"><div class="st-n" aria-hidden="true">6</div><div class="st-b"><div class="st-h"><svg class="st-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.9l-5.3 2.7 1-5.8-4.2-4.1 5.9-.9z"/></svg><h3>Dicas para a primeira visita</h3></div><p>Leve um <strong>documento com foto</strong>. Horários: <strong>seg–sex 24h na temporada</strong> (fora dela, 05h–23h), <strong>sáb 05h–13h</strong>, <strong>domingo fechado</strong>. Dúvidas? WhatsApp <a href="https://wa.me/5547984831271" target="_blank" rel="noopener">(47) 98483-1271</a>.</p></div></li></ol></div>
+          <div id="steps-totalpass" role="tabpanel" aria-labelledby="tab-tp" hidden><ol class="steps6"><li class="st"><div class="st-n" aria-hidden="true">1</div><div class="st-b"><div class="st-h"><svg class="st-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M15 9h4a1 1 0 0 1 1 1v11"/><path d="M8 8h3M8 12h3M8 16h3M3 21h18"/></svg><h3>Veja se sua empresa oferece</h3></div><p>Pergunte ao RH ou confira no app se a sua empresa é parceira da TotalPass. Sem vínculo com empresa parceira, só é possível usar como dependente de um titular.</p></div></li><li class="st"><div class="st-n" aria-hidden="true">2</div><div class="st-b"><div class="st-h"><svg class="st-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg><h3>Baixe o app e ative seu acesso</h3></div><p>Baixe o app <strong>TotalPass</strong> e ative o cadastro com o e-mail da empresa ou CPF, <strong>dentro do próprio app</strong>. Este site não pede nem guarda nenhum dado seu.</p></div></li><li class="st"><div class="st-n" aria-hidden="true">3</div><div class="st-b"><div class="st-h"><svg class="st-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg><h3>Escolha um plano que inclua a Garcia</h3></div><p>A Academia Garcia aceita a partir do <strong>TP1 (R$ 59,90/mês)</strong> e planos superiores.</p></div></li><li class="st"><div class="st-n" aria-hidden="true">4</div><div class="st-b"><div class="st-h"><svg class="st-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.7 5 5.8"/></svg><h3>Inclua dependentes, se a empresa permitir</h3></div><p>Em empresas com mais de 20 funcionários, o colaborador pode cadastrar <strong>até 3 dependentes</strong>, salvo regra diferente da empresa. O dependente tem mensalidade própria.</p></div></li><li class="st"><div class="st-n" aria-hidden="true">5</div><div class="st-b"><div class="st-h"><svg class="st-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><h3>Na recepção: faça o check-in</h3></div><p>Abra o app, vá em <strong>Explorar</strong>, busque <strong>Academia Garcia</strong> e faça o check-in por geolocalização perto da unidade. Mostre a confirmação na recepção. Limite: <strong>1 check-in por dia</strong>.</p></div></li><li class="st"><div class="st-n" aria-hidden="true">6</div><div class="st-b"><div class="st-h"><svg class="st-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.9l-5.3 2.7 1-5.8-4.2-4.1 5.9-.9z"/></svg><h3>Dicas para a primeira visita</h3></div><p>Leve um <strong>documento com foto</strong>. Horários: <strong>seg–sex 24h na temporada</strong> (fora dela, 05h–23h), <strong>sáb 05h–13h</strong>, <strong>domingo fechado</strong>. Dúvidas? WhatsApp <a href="https://wa.me/5547984831271" target="_blank" rel="noopener">(47) 98483-1271</a>.</p></div></li></ol></div>
         </div>
 
-        <div class="table-wrap reveal">
-          <table>
-            <thead>
-              <tr>
-                <th>Exceção / Regra por Empresa</th>
-                <th>Wellhub (antigo Gympass)</th>
-                <th>TotalPass</th>
-                <th>O que fazer se variar</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Elegibilidade (CLT × PJ × Estágio)</strong></td>
-                <td>Modelo B2B (autônomo individual não contrata). Para PJ, exige vínculo com empresa parceira e pode pedir contrato de prestação de serviços assinado.</td>
-                <td>Benefício corporativo exclusivo para colaboradores de empresas parceiras e dependentes. Elegibilidade de PJ/estágio é definida pela empresa.</td>
-                <td>Confirme no app/RH da sua empresa se seu tipo de contrato está na base ativa.</td>
-              </tr>
-              <tr>
-                <td><strong>Planos liberados &amp; coparticipação</strong></td>
-                <td>Valores de tabela começam no Basic (R$ 69,99), mas a empresa pode subsidiar parte ou restringir faixas de planos disponíveis.</td>
-                <td>TP1 a partir de R$ 59,90/mês para colaboradores; subsídio, coparticipação ou teto de plano variam conforme contrato corporativo.</td>
-                <td>Veja o valor final exibido diretamente no seu app após logar com o e-mail/CPF corporativo.</td>
-              </tr>
-              <tr>
-                <td><strong>Dependentes / Familiares</strong></td>
-                <td>Até <strong>3 familiares</strong>, <em>se a empresa permitir</em> e o plano do titular estiver ativo. Quem sai da empresa não pode manter dependentes.</td>
-                <td>Até <strong>3 dependentes</strong> em empresas com mais de 20 funcionários (vínculo livre pela TotalPass, salvo restrição da empresa; dependente paga mensalidade própria).</td>
-                <td>Confirme na aba Dependentes do app ou com o RH se a opção está habilitada (ex.: TP Lite pode ter restrições).</td>
-              </tr>
-              <tr>
-                <td><strong>Mudança de empresa / desligamento</strong></td>
-                <td>Regras de continuidade variam e não mantêm dependentes após desligamento.</td>
-                <td>Vínculo de titular depende de empresa parceira ativa; sem vínculo, só como dependente de outro titular.</td>
-                <td>Em caso de transição, a recepção da Academia Garcia orienta planos diretos sem perder o ritmo.</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="exc reveal"><h3 class="exc-t">Exceções e dúvidas</h3><div class="faq-list"><details><summary>Sou MEI ou autônomo. Posso assinar sozinho?</summary><p>Não. Wellhub e TotalPass são benefícios corporativos: o acesso depende de vínculo com uma empresa parceira. Sem esse vínculo, você pode treinar na Academia Garcia com um plano direto ou, na TotalPass, como dependente de um titular.</p></details><details><summary>Trabalho como PJ. Tenho direito?</summary><p>Depende da empresa contratante. No Wellhub, empresas parceiras podem incluir prestadores PJ, e pode ser pedido o contrato de prestação de serviços. Confirme no app ou com o RH.</p></details><details><summary>Posso subir ou baixar de plano?</summary><p>Sim, a troca de plano é feita no próprio app. Para treinar na Garcia, o plano precisa ser Basic ou superior (Wellhub) ou TP1 ou superior (TotalPass). Quando a mudança passa a valer, confira no app.</p></details><details><summary>Posso treinar duas vezes no mesmo dia?</summary><p>O padrão é 1 check-in por dia. A TotalPass oferece o <strong>Check-in Extra</strong>, opcional e pago no app, para uma segunda atividade no mesmo dia.</p></details><details><summary>Meu check-in não validou. O que faço?</summary><p>Confira se a localização do celular está ativada, se você está perto da unidade e se o seu plano inclui a Garcia. Se continuar, fale com a recepção ou pelo WhatsApp (47) 98483-1271.</p></details><details><summary>E se eu sair da empresa?</summary><p>As regras de continuidade variam. No Wellhub, quem continua após sair da empresa não pode adicionar nem manter dependentes. Confirme no app.</p></details></div><p class="exc-note"><strong>Regras podem variar por empresa — confirme no app ou com o RH.</strong></p></div>
+      </div>
+    </section>
+
+    <!-- PLANOS SEM AMARRA -->
+    <section class="section" id="sem-amarra">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <span class="kicker">PARA QUEM TREINA POUCO OU TEM MEDO DE CONTRATO</span>
+            <h2 style="margin-top:.5rem">Planos sem amarra.</h2>
+            <p class="lead">Propostas de planos flexíveis para a Academia Garcia avaliar: você paga pelo que usa, pode pausar ou experimentar antes de decidir. <strong style="color:#FCD34D">Valores sugeridos — sujeitos à aprovação da Academia Garcia.</strong></p>
+          </div>
+        </div>
+        <div class="flex-grid reveal">
+          <article class="flex-card"><span class="flex-tag">Experimentar</span><h3>7 dias para conhecer</h3><div class="flex-price">R$ 29,90 <small>sugerido</small></div><p>Uma semana corrida para testar estrutura, horários e professores antes de escolher qualquer plano.</p></article>
+          <article class="flex-card"><span class="flex-tag">Treino ocasional</span><h3>Pacote 10 check-ins · 90 dias</h3><div class="flex-price">R$ 149,90 <small>sugerido · ~R$ 15 por treino</small></div><p>Dez entradas para usar quando quiser dentro de 90 dias, sem mensalidade e sem renovação automática.</p></article>
+          <article class="flex-card"><span class="flex-tag">Turista / fim de semana</span><h3>Diária + Passe fim de semana</h3><div class="flex-price">R$ 25 <small>por diária · fim de semana R$ 39,90 (sugeridos)</small></div><p>Para quem está de passagem em São Francisco do Sul na temporada ou quer treinar só no sábado.</p></article>
+          <article class="flex-card"><span class="flex-tag">Mensal livre</span><h3>Mensal "Pausa livre"</h3><div class="flex-price">R$ 89,90 <small>sugerido / mês</small></div><p>Mensal sem fidelidade: pause em viagem, férias ou semana corrida e cancele quando quiser, sem multa.</p></article>
+        </div>
+
+        <div class="panel flex-sim reveal">
+          <div>
+            <h3 style="margin-bottom:.9rem">Qual plano combina com você?</h3>
+            <div class="form-group"><label class="form-label" for="fxFreq">Quantas vezes por semana você pretende treinar?</label>
+              <select class="select-field" id="fxFreq"><option value="0.5">Menos de 1 vez</option><option value="1" selected>1 vez</option><option value="2">2 vezes</option><option value="3">3 vezes</option><option value="4">4 vezes ou mais</option></select></div>
+            <div class="form-group"><label class="form-label" for="fxStay">Por quanto tempo você fica em São Francisco do Sul?</label>
+              <select class="select-field" id="fxStay"><option value="visita">Poucos dias (viagem/temporada)</option><option value="teste">Quero experimentar antes</option><option value="morador" selected>Moro aqui</option></select></div>
+            <label class="fx-check"><input type="checkbox" id="fxFear" checked> Tenho receio de contrato mensal ou fidelidade</label>
+          </div>
+          <div class="verdict-box" id="fxOut" aria-live="polite">
+            <span class="kicker" style="font-size:.72rem">RECOMENDAÇÃO</span>
+            <h3 id="fxTitle" style="font-size:1.3rem;margin:.45rem 0"></h3>
+            <p id="fxText" style="color:var(--text-muted);font-size:.92rem;margin:0 0 .7rem"></p>
+            <div class="fx-compare mono" id="fxCompare"></div>
+            <p class="prod-note" style="margin:.6rem 0 .9rem">Comparação usa apenas valores sugeridos. A mensalidade real da Academia Garcia não é pública.</p>
+            <a class="btn btn-wa" id="fxWa" href="#" target="_blank" rel="noopener">Perguntar sobre este plano no WhatsApp</a>
+          </div>
         </div>
       </div>
     </section>
@@ -368,26 +386,26 @@
             <span class="kicker">ESTRUTURA &amp; PARCERIAS VERIFICADAS</span>
             <h2 style="margin-top:.5rem">Tudo pensado para você chegar, treinar e evoluir.</h2>
           </div>
-          <span class="badge">Imagens de ambiente ilustrativas</span>
+          <span class="badge badge-accent">Fotos reais da unidade</span>
         </div>
 
         <div class="bento-grid reveal">
           <article class="bento-card">
-            <img src="assets/area-musculacao.svg" alt="Imagem ilustrativa de área de musculação e agachamento" width="960" height="720" loading="lazy">
+            <img src="assets/foto-musculacao.svg" alt="Área real de musculação da Academia Garcia" width="859" height="495" loading="lazy" decoding="async">
             <div class="bento-body">
               <h3>Musculação &amp; Fisiculturismo</h3>
               <p style="font-size:.88rem;color:var(--text-muted);margin:.4rem 0 0">Equipamentos completos para hipertrofia, força, treino personalizado e preparação física.</p>
             </div>
           </article>
           <article class="bento-card">
-            <img src="assets/area-cardio.svg" alt="Imagem ilustrativa de zona cardio e core" width="960" height="720" loading="lazy">
+            <img src="assets/foto-cardio.svg" alt="Área real de cardio da Academia Garcia" width="799" height="900" loading="lazy" decoding="async">
             <div class="bento-body">
               <h3>Cardio &amp; Treino de Core</h3>
               <p style="font-size:.88rem;color:var(--text-muted);margin:.4rem 0 0">Condicionamento cardiovascular e fortalecimento do core integrados à sua rotina.</p>
             </div>
           </article>
           <article class="bento-card">
-            <img src="assets/loja-produtos.svg" alt="Imagem ilustrativa de parcerias e conveniência fitness" width="960" height="720" loading="lazy">
+            <img src="assets/foto-halteres.svg" alt="Área real de pesos livres e halteres da Academia Garcia" width="861" height="495" loading="lazy" decoding="async">
             <div class="bento-body">
               <h3>Parcerias &amp; Comodidades</h3>
               <p style="font-size:.88rem;color:var(--text-muted);margin:.4rem 0 0">Acompanhamento nutricional (presencial ou online) com o nutricionista <strong>Daniel Neves</strong> e desconto em loja parceira para alunos.</p>
@@ -474,12 +492,12 @@
 
   <dialog class="terms-modal" id="termsModal">
     <h3>Termos desta prévia</h3>
-    <p style="font-size:.88rem;color:var(--text-muted);line-height:1.6">Esta página é uma prévia demonstrativa exclusiva preparada pela <strong>Propus · Ricardo Rückert</strong> (propus.ia.br · Engenharia de Prompt e Inteligência Artificial Especializada) para avaliação da Academia Garcia. A reprodução, cópia ou uso comercial sem autorização expressa é proibida nos termos da Lei 9.610/98. Imagens de ambiente, mapa de lotação e catálogo da loja são ilustrativos até validação oficial da academia.</p>
+    <p style="font-size:.88rem;color:var(--text-muted);line-height:1.6">Esta página é uma prévia demonstrativa exclusiva preparada pela <strong>Propus · Ricardo Rückert</strong> (propus.ia.br · Engenharia de Prompt e Inteligência Artificial Especializada) para avaliação da Academia Garcia. A reprodução, cópia ou uso comercial sem autorização expressa é proibida nos termos da Lei 9.610/98. As fotos são reais da unidade. O mapa de lotação e o catálogo da loja são ilustrativos até validação oficial da academia.</p>
     <div style="text-align:right;margin-top:1rem">
       <button class="btn btn-primary btn-sm" id="closeTermsBtn" type="button">Entendi</button>
     </div>
   </dialog>
 
-  <script src="assets/app.js?v=20261223a" defer></script>
+  <script src="assets/app.js?v=20261223c" defer></script>
 </body>
 </html>

@@ -1,4 +1,5 @@
 (() => {
+  document.body.classList.remove("no-js");
   const WA = "5547984831271";
   const waUrl = (msg) => "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
 
@@ -10,6 +11,10 @@
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+
+  document.querySelectorAll(".gallery .reveal").forEach((el) => el.classList.add("rv-z"));
+  document.querySelectorAll(".bento-card").forEach((el, i) => { el.classList.add("reveal", i === 0 ? "rv-l" : i === 2 ? "rv-r" : "rv-z"); el.style.transitionDelay = (i * 90) + "ms"; });
+  document.querySelectorAll(".kpi-card").forEach((el, i) => { el.classList.add("reveal"); el.style.transitionDelay = (i * 80) + "ms"; });
 
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver((entries) => {
@@ -322,7 +327,7 @@
   document.querySelectorAll("[data-btab]").forEach((t) => {
     t.addEventListener("click", () => {
       const id = t.getAttribute("data-btab");
-      document.querySelectorAll("[data-btab]").forEach((b) => b.classList.toggle("active", b === t));
+      document.querySelectorAll("[data-btab]").forEach((b) => { b.classList.toggle("active", b === t); b.setAttribute("aria-selected", b === t ? "true" : "false"); });
       document.getElementById("steps-wellhub").hidden = id !== "wellhub";
       document.getElementById("steps-totalpass").hidden = id !== "totalpass";
     });
@@ -404,6 +409,29 @@
   document.getElementById("closeCartBtn").addEventListener("click", () => document.getElementById("cartDrawer").classList.remove("open"));
   renderStore();
   renderCart();
+
+  // Planos sem amarra simulator (valores sugeridos)
+  const fxF = document.getElementById("fxFreq"), fxS = document.getElementById("fxStay"), fxR = document.getElementById("fxFear");
+  const fxRun = () => {
+    const f = parseFloat(fxF.value), stay = fxS.value, fear = fxR.checked;
+    const perMonth = f * 4.33;
+    let title, text, cost;
+    if (stay === "visita") { title = "Diária ou Passe fim de semana"; text = "Para poucos dias, pague só os dias que treinar."; cost = Math.min(2, Math.max(1, Math.round(f))) * 25; }
+    else if (stay === "teste") { title = "7 dias para conhecer"; text = "Experimente a semana inteira antes de decidir."; cost = 29.9; }
+    else if (perMonth <= 5.5) { title = "Pacote 10 check-ins · 90 dias"; text = "Com até ~1 treino por semana, o pacote sai mais barato que pagar todo mês e não tem renovação automática."; cost = (perMonth / 10) * 149.9; }
+    else if (fear) { title = 'Mensal "Pausa livre"'; text = "Você treina com frequência, mas sem ficar preso: pausa ou cancela sem multa."; cost = 89.9; }
+    else { title = 'Mensal "Pausa livre" ou plano mensal da academia'; text = "Com 2 ou mais treinos por semana, o mensal tende a compensar. Confirme os planos mensais na recepção."; cost = 89.9; }
+    const brl = (n) => "R$ " + n.toFixed(2).replace(".", ",");
+    document.getElementById("fxTitle").textContent = title;
+    document.getElementById("fxText").textContent = text;
+    document.getElementById("fxCompare").innerHTML =
+      "<div><span>" + (stay === "visita" ? "Custo estimado da estadia (1–2 diárias)" : stay === "teste" ? "Custo da semana de teste" : "Custo mensal estimado desta opção") + "</span><strong>" + brl(cost) + "</strong></div>" +
+      "<div><span>Referência Wellhub Basic (mensal)</span><strong>R$ 69,99</strong></div>" +
+      "<div><span>Referência TotalPass TP1 (mensal)</span><strong>R$ 59,90</strong></div>";
+    document.getElementById("fxWa").href = "https://wa.me/5547984831271?text=" + encodeURIComponent("Olá Academia Garcia! Fiz o simulador 'Qual plano combina com você?' no site e a sugestão foi: " + title + ". Vocês oferecem esse plano? Quais os valores?");
+  };
+  [fxF, fxS, fxR].forEach((el) => el.addEventListener("change", fxRun));
+  fxRun();
 
   // Terms modal
   const dlg = document.getElementById("termsModal");
