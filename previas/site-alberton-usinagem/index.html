@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<!--
+  Prévia Exclusiva · Propus · Ricardo Rückert (propus.ia.br)
+  Autoria técnica: Engenharia de Prompt e Inteligência Artificial Especializada
+  Data de criação: 2026-12-23 · Protegido pela Lei 9.610/98 (Direitos Autorais)
+  Reprodução, cópia ou republicação proibidas sem autorização expressa.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-alberton.svg">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
+  <meta name="copyright" content="© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98">
+  <meta name="dcterms.created" content="2026-12-23">
+  <title>Alberton Usinagem &amp; Mecânica Industrial | Araquari e BR-280</title>
+  <meta name="description" content="Usinagem CNC Romi Discovery, fresamento CAD/CAM, cilindros hidráulicos e mecânica industrial em Porto Grande, Araquari/SC, próximo à BR-280.">
+  <meta property="og:title" content="Alberton Usinagem &amp; Mecânica Industrial · Araquari/SC">
+  <meta property="og:description" content="Usinagem CNC, programação CAD/CAM, moldes, automação e manutenção industrial desde 2019 no corredor da BR-280.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #F6F5F1;
+      --surface-1: #FFFFFF;
+      --surface-2: #ECEAE3;
+      --steel-950: #11161D;
+      --steel-900: #19212B;
+      --steel-800: #24303F;
+      --ink: #141920;
+      --ink-muted: #4A5564;
+      --ink-on-dark: #F3F5F8;
+      --ink-on-dark-muted: #B6C0CE;
+      --accent: #E5A910;
+      --accent-hover: #CFA00C;
+      --accent-ink: #11161D;
+      --blue-tech: #1E3A5F;
+      --border: rgba(20, 25, 32, 0.11);
+      --border-dark: rgba(255, 255, 255, 0.12);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --section-py: clamp(4rem, 7vw, 7rem);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --text-hero: clamp(2.15rem, 1.35rem + 3.1vw, 3.85rem);
+      --text-h2: clamp(1.65rem, 1.15rem + 1.9vw, 2.65rem);
+      --text-body: clamp(0.96rem, 0.94rem + 0.15vw, 1.04rem);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: var(--text-body);
+      line-height: 1.62;
+      color: var(--ink);
+      background: var(--canvas);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+    .container { width: min(1180px, 100% - 2.2rem); margin-inline: auto; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue-tech);
+    }
+    .kicker::before {
+      content: ""; width: 22px; height: 2px; background: var(--accent); display: inline-block;
+    }
+    .kicker--light { color: var(--accent); }
+
+    h1, h2, h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      margin: 0; color: var(--ink); text-wrap: balance;
+    }
+    h1 { font-size: var(--text-hero); line-height: 1.06; letter-spacing: -0.03em; font-weight: 700; }
+    h2 { font-size: var(--text-h2); line-height: 1.12; letter-spacing: -0.025em; font-weight: 700; }
+    h3 { font-size: 1.14rem; line-height: 1.28; font-weight: 600; }
+    p { margin: 0; max-width: 64ch; text-wrap: pretty; }
+
+    /* Preview top ribbon */
+    .preview-bar {
+      background: var(--steel-950); color: var(--ink-on-dark-muted);
+      font-size: 0.76rem; border-bottom: 1px solid var(--border-dark);
+    }
+    .preview-bar .container {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.75rem; padding: 0.45rem 0; flex-wrap: wrap;
+    }
+    .preview-bar strong { color: var(--accent); font-weight: 600; }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(246, 245, 241, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1.2rem; padding: 0.7rem 0;
+    }
+    .brand-link {
+      display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none;
+      background: #FFFFFF; padding: 0.22rem 0.55rem; border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .brand-link img { height: 44px; width: auto; object-fit: contain; }
+    .nav-list {
+      display: flex; align-items: center; gap: 1.5rem; list-style: none; margin: 0; padding: 0;
+    }
+    .nav-list a {
+      text-decoration: none; font-size: 0.9rem; font-weight: 500; color: var(--ink-muted);
+      transition: color 0.2s var(--ease);
+    }
+    .nav-list a:hover { color: var(--ink); }
+    .header-actions { display: flex; align-items: center; gap: 0.65rem; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.8rem 1.35rem; border-radius: var(--radius-sm);
+      font-weight: 600; font-size: 0.92rem; text-decoration: none; border: 1px solid transparent;
+      cursor: pointer; transition: transform 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); border-color: rgba(17,22,29,0.12); }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--surface-1); color: var(--ink); border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--ink); }
+    .btn-dark { background: var(--steel-950); color: var(--ink-on-dark); }
+    .btn-dark:hover { background: var(--steel-800); }
+    .btn-sm { padding: 0.58rem 1rem; font-size: 0.86rem; }
+
+    /* Mobile menu button */
+    .menu-toggle {
+      display: none; background: var(--surface-1); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 0.5rem 0.7rem; color: var(--ink);
+      font-weight: 600; font-size: 0.88rem; cursor: pointer;
+    }
+    .mobile-drawer {
+      display: none; background: var(--surface-1); border-bottom: 1px solid var(--border);
+      padding: 1rem 0 1.25rem;
+    }
+    .mobile-drawer.open { display: block; }
+    .mobile-drawer a:not(.btn) {
+      display: block; padding: 0.68rem 0; text-decoration: none; font-weight: 500;
+      border-bottom: 1px solid var(--border); color: var(--ink);
+    }
+    .mobile-drawer a.btn { display: flex; margin-top: 0.95rem; width: 100%; padding: 0.85rem 1.1rem; }
+
+    /* Hero */
+    .hero { padding: clamp(2.8rem, 5vw, 4.75rem) 0 clamp(3rem, 5.5vw, 5rem); }
+    .hero-grid {
+      display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.95fr);
+      gap: clamp(2rem, 4vw, 3.5rem); align-items: center;
+    }
+    .hero-copy { display: flex; flex-direction: column; gap: 1.25rem; }
+    .hero-lead { font-size: clamp(1.02rem, 0.98rem + 0.35vw, 1.18rem); color: var(--ink-muted); max-width: 54ch; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 0.25rem; }
+    .trust-strip {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem; margin-top: 0.75rem; padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+    .trust-item strong { display: block; font-size: 0.9rem; color: var(--ink); }
+    .trust-item span { font-size: 0.82rem; color: var(--ink-muted); }
+
+    /* Hero technical spec card */
+    .spec-panel {
+      background: var(--steel-950); color: var(--ink-on-dark);
+      border-radius: 18px; padding: 1.65rem; border: 1px solid rgba(255,255,255,0.08);
+      position: relative; overflow: hidden;
+    }
+    .spec-panel::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at 92% 8%, rgba(229,169,16,0.16), transparent 48%);
+    }
+    .spec-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      padding-bottom: 1rem; border-bottom: 1px solid var(--border-dark);
+    }
+    .spec-badge {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+      color: var(--accent); background: rgba(229,169,16,0.12);
+      padding: 0.3rem 0.65rem; border-radius: 999px;
+    }
+    .spec-metrics {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem; margin: 1.25rem 0;
+    }
+    .metric-box {
+      background: var(--steel-900); border: 1px solid var(--border-dark);
+      border-radius: 10px; padding: 0.85rem 0.75rem;
+    }
+    .metric-box .val {
+      display: block; font-family: 'Space Grotesk', sans-serif; font-size: 1.45rem;
+      font-weight: 700; color: #FFFFFF; line-height: 1.1; font-variant-numeric: tabular-nums;
+    }
+    .metric-box .lbl { display: block; font-size: 0.74rem; color: var(--ink-on-dark-muted); margin-top: 0.3rem; }
+    .spec-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+    .spec-list li {
+      display: flex; justify-content: space-between; gap: 0.75rem; align-items: baseline;
+      padding: 0.6rem 0.8rem; border-radius: 8px; background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06); font-size: 0.84rem;
+    }
+    .spec-list strong { color: #FFFFFF; font-weight: 600; }
+    .spec-list span { color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; text-align: right; }
+
+    /* Sections */
+    section.band { padding: var(--section-py) 0; }
+    section.band--alt { background: var(--surface-1); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    section.band--dark { background: var(--steel-950); color: var(--ink-on-dark); }
+    section.band--dark h2, section.band--dark h3 { color: #FFFFFF; }
+    section.band--dark p { color: var(--ink-on-dark-muted); }
+
+    .section-head {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 1.25rem; margin-bottom: 2.25rem;
+    }
+    .section-head-copy { display: flex; flex-direction: column; gap: 0.65rem; max-width: 62ch; }
+    .section-head-copy p { color: var(--ink-muted); }
+    section.band--dark .section-head-copy p { color: var(--ink-on-dark-muted); }
+
+    /* Filter Tabs (3 categories) */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .filter-btn {
+      background: var(--canvas); color: var(--ink-muted); border: 1px solid var(--border);
+      padding: 0.52rem 0.95rem; border-radius: 999px; font-size: 0.84rem; font-weight: 600;
+      cursor: pointer; transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--steel-950); color: #FFFFFF; border-color: var(--steel-950);
+    }
+
+    /* 9 Services Grid */
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+    .service-card {
+      background: var(--canvas); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.4rem;
+      display: flex; flex-direction: column; gap: 0.65rem;
+      transition: transform 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .service-card:hover { transform: translateY(-2px); border-color: rgba(20,25,32,0.28); }
+    .service-card[hidden] { display: none; }
+    .service-tag {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 600;
+      color: var(--blue-tech); text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .service-card p { font-size: 0.91rem; color: var(--ink-muted); }
+
+    /* Dark Park Section */
+    .park-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem; margin-bottom: 1.75rem;
+    }
+    .park-card {
+      background: var(--steel-900); border: 1px solid var(--border-dark);
+      border-radius: var(--radius); padding: 1.45rem; display: flex; flex-direction: column; gap: 0.75rem;
+    }
+    .park-card .mono { font-size: 0.76rem; color: var(--accent); }
+    .park-specs {
+      margin-top: auto; padding-top: 0.85rem; border-top: 1px solid var(--border-dark);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #FFFFFF;
+    }
+    .values-strip {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem; padding-top: 1.75rem; border-top: 1px solid var(--border-dark);
+    }
+    .value-box {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border-dark);
+      border-radius: 10px; padding: 1.1rem;
+    }
+    .value-box strong { display: block; color: var(--accent); font-size: 0.95rem; margin-bottom: 0.3rem; }
+    .value-box p { font-size: 0.88rem; }
+
+    /* Method + Interactive Quote Builder */
+    .method-layout {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 2rem; align-items: start;
+    }
+    .steps-list { display: grid; gap: 1rem; }
+    .step-card {
+      background: var(--surface-1); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.35rem;
+      display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 1rem; align-items: start;
+    }
+    .step-num {
+      width: 44px; height: 44px; border-radius: 10px; background: var(--steel-950);
+      color: var(--accent); font-family: 'JetBrains Mono', monospace; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; font-size: 0.95rem;
+    }
+    .step-card p { font-size: 0.92rem; color: var(--ink-muted); margin-top: 0.3rem; }
+
+    .quote-box {
+      background: var(--surface-1); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.65rem;
+    }
+    .quote-box h3 { font-size: 1.25rem; margin-bottom: 0.35rem; }
+    .quote-box .sub { font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 1.25rem; }
+    .field { display: flex; flex-direction: column; gap: 0.38rem; margin-bottom: 0.95rem; }
+    .field label { font-size: 0.84rem; font-weight: 600; color: var(--ink); }
+    .field select, .field input, .field textarea {
+      width: 100%; padding: 0.72rem 0.85rem; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--canvas); color: var(--ink);
+      font-family: inherit; font-size: 0.93rem;
+    }
+    .field textarea { min-height: 78px; resize: vertical; }
+    .quote-note { font-size: 0.8rem; color: var(--ink-muted); margin-top: 0.75rem; }
+
+    /* FAQ (6 items) */
+    .faq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.95rem; }
+    details.faq-item {
+      background: var(--canvas); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.1rem 1.25rem;
+    }
+    details.faq-item summary {
+      cursor: pointer; font-weight: 600; font-size: 0.97rem; color: var(--ink);
+      list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "+"; font-family: 'JetBrains Mono', monospace; font-size: 1.15rem; color: var(--blue-tech);
+    }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p { margin-top: 0.75rem; font-size: 0.91rem; color: var(--ink-muted); }
+
+    /* Contact / Closing */
+    .contact-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.1rem; margin-top: 2rem;
+    }
+    .contact-card {
+      background: var(--steel-900); border: 1px solid var(--border-dark);
+      border-radius: var(--radius); padding: 1.35rem; display: flex; flex-direction: column; gap: 0.45rem;
+    }
+    .contact-card .mono { font-size: 0.72rem; color: var(--accent); text-transform: uppercase; }
+    .contact-card strong { color: #FFFFFF; font-size: 1.02rem; }
+    .contact-card a { color: var(--ink-on-dark); text-decoration: underline; text-underline-offset: 3px; }
+    .contact-card p { font-size: 0.88rem; }
+
+    /* Footer + Discreet Copyright */
+    .site-footer {
+      background: #0B0F14; color: var(--ink-on-dark-muted);
+      border-top: 1px solid var(--border-dark); padding: 2.25rem 0 1.6rem;
+    }
+    .footer-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 1.25rem; padding-bottom: 1.35rem; border-bottom: 1px solid var(--border-dark);
+    }
+    .footer-brand {
+      display: inline-flex; align-items: center; gap: 0.85rem;
+      background: #FFFFFF; padding: 0.35rem 0.75rem; border-radius: 10px;
+    }
+    .footer-brand img { height: 34px; width: auto; }
+    .footer-meta {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.75rem; padding-top: 1.1rem; font-size: 0.76rem; color: #8F9AA9;
+    }
+    .terms-trigger {
+      background: none; border: none; padding: 0; color: #B6C0CE;
+      font: inherit; text-decoration: underline; cursor: pointer;
+    }
+    .terms-trigger:hover { color: var(--accent); }
+
+    /* Modal Terms */
+    dialog.terms-modal {
+      max-width: 520px; width: calc(100% - 2rem); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.5rem; background: var(--surface-1); color: var(--ink);
+    }
+    dialog.terms-modal::backdrop { background: rgba(11, 15, 20, 0.72); }
+    dialog.terms-modal h3 { margin-bottom: 0.65rem; }
+    dialog.terms-modal p { font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 0.75rem; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid, .method-layout { grid-template-columns: 1fr; }
+      .services-grid, .park-grid, .values-strip, .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .faq-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .nav-list, .header-actions .btn-primary { display: none; }
+      .menu-toggle { display: inline-flex; align-items: center; gap: 0.35rem; }
+      .services-grid, .park-grid, .values-strip, .contact-grid, .trust-strip { grid-template-columns: 1fr; }
+      .spec-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+      .metric-box { padding: 0.7rem 0.5rem; }
+      .metric-box .val { font-size: 1.18rem; }
+      .brand-link img { height: 36px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-bar" role="region" aria-label="Aviso de prévia">
+    <div class="container">
+      <span><strong>Prévia conceitual exclusiva</strong> · Proposta de modernização digital para Alberton Usinagem</span>
+      <span class="mono">Araquari / SC · BR-280</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#inicio" aria-label="Alberton Mecânica Industrial e Usinagem — Início">
+        <img src="assets/logo-alberton.svg" alt="Logo oficial Alberton Mecânica Industrial e Usinagem" width="152" height="76">
+      </a>
+      <nav aria-label="Navegação principal">
+        <ul class="nav-list">
+          <li><a href="#servicos">Serviços (9)</a></li>
+          <li><a href="#parque">Parque CNC</a></li>
+          <li><a href="#metodo">Orçamento</a></li>
+          <li><a href="#duvidas">Dúvidas</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="https://wa.me/5547984079859?text=Ol%C3%A1%2C%20Alberton%20Usinagem!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20t%C3%A9cnico." target="_blank" rel="noopener">WhatsApp Técnico</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer" aria-label="Menu móvel">
+      <div class="container">
+        <a href="#servicos">Serviços Técnicos (9)</a>
+        <a href="#parque">Parque de Máquinas CNC</a>
+        <a href="#metodo">Método &amp; Pré-Orçamento</a>
+        <a href="#duvidas">Perguntas Frequentes</a>
+        <a href="#contato">Localização &amp; Contato</a>
+        <a class="btn btn-primary" href="https://wa.me/5547984079859?text=Ol%C3%A1%2C%20Alberton%20Usinagem!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20t%C3%A9cnico." target="_blank" rel="noopener">Falar no WhatsApp (47) 98407-9859</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- SEÇÃO 1 · HERO (MITO & PROVA) -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="kicker">Usinagem CNC &amp; Mecânica Industrial · Araquari/SC</span>
+          <h1>Precisão em aço para a indústria que não pode parar.</h1>
+          <p class="hero-lead">Usinagem CNC em Centros Romi Discovery, fresamento CAD/CAM, cilindros hidráulicos e manutenção industrial sob medida em Porto Grande, próximo à BR-280.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#metodo">Montar pré-orçamento técnico</a>
+            <a class="btn btn-secondary" href="#parque">Ver parque de máquinas</a>
+          </div>
+          <div class="trust-strip" aria-label="Destaques verificados">
+            <div class="trust-item">
+              <strong>Desde 2019</strong>
+              <span>Operação industrial ativa em Araquari/SC</span>
+            </div>
+            <div class="trust-item">
+              <strong>Centros CNC Romi</strong>
+              <span>Discovery 1250 e A308 com CAD/CAM</span>
+            </div>
+            <div class="trust-item">
+              <strong>Corredor BR-280</strong>
+              <span>Acesso ágil para Araquari, Joinville e SFS</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="spec-panel" aria-label="Capacidade produtiva real">
+          <div class="spec-top">
+            <div>
+              <div class="mono" style="font-size:0.72rem;color:#B6C0CE;">CAPACIDADE INDUSTRIAL VERIFICADA</div>
+              <strong style="font-size:1.05rem;color:#FFFFFF;">Alberton Mecânica Industrial</strong>
+            </div>
+            <span class="spec-badge">CAD/CAM · CNC</span>
+          </div>
+          <div class="spec-metrics">
+            <div class="metric-box">
+              <span class="val">1.250</span>
+              <span class="lbl">mm curso X (Romi)</span>
+            </div>
+            <div class="metric-box">
+              <span class="val">9</span>
+              <span class="lbl">linhas técnicas</span>
+            </div>
+            <div class="metric-box">
+              <span class="val">2019</span>
+              <span class="lbl">início oficial</span>
+            </div>
+          </div>
+          <ul class="spec-list">
+            <li><strong>Romi Discovery 1250</strong><span>X 1250 · Y 600 · Z 650</span></li>
+            <li><strong>Romi Discovery A308</strong><span>X 500 · Y 300 · Z 400</span></li>
+            <li><strong>Torno J&amp;W + MITTO TPU</strong><span>400×1000 · TPU 650</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2 · 9 SERVIÇOS TÉCNICOS (3 × 3 = 9) -->
+    <section class="band band--alt" id="servicos">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="kicker">Portfólio Técnico · 9 Soluções</span>
+            <h2>Engenharia sob medida do protótipo à peça seriada.</h2>
+            <p>Não basta ter máquina: indústrias exigem repetibilidade dimensional, prazo cumprido e leitura fiel de projeto. Escolha a frente técnica para filtrar nossas 9 linhas de atuação.</p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filtrar serviços">
+            <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">Todos (9)</button>
+            <button class="filter-btn" type="button" data-filter="cnc" aria-pressed="false">Usinagem &amp; CNC (3)</button>
+            <button class="filter-btn" type="button" data-filter="hidraulica" aria-pressed="false">Hidráulica &amp; Moldes (3)</button>
+            <button class="filter-btn" type="button" data-filter="manutencao" aria-pressed="false">Manutenção &amp; Frota (3)</button>
+          </div>
+        </div>
+
+        <div class="services-grid" id="servicesGrid">
+          <article class="service-card" data-cat="cnc">
+            <span class="service-tag">01 · Usinagem &amp; CNC</span>
+            <h3>Usinagem CNC de Precisão</h3>
+            <p>Produção de componentes complexos em diversos materiais metálicos e técnicos com controle dimensional rigoroso.</p>
+          </article>
+          <article class="service-card" data-cat="cnc">
+            <span class="service-tag">02 · Usinagem &amp; CNC</span>
+            <h3>Fresamento Técnico CAD/CAM</h3>
+            <p>Programação assistida por computador para geometrias minuciosas, cavidades, canais e acabamento consistente.</p>
+          </article>
+          <article class="service-card" data-cat="cnc">
+            <span class="service-tag">03 · Usinagem &amp; CNC</span>
+            <h3>Peças Personalizadas e Seriadas</h3>
+            <p>Atendimento tanto para lotes repetitivos quanto para peças exclusivas fabricadas a partir de desenho ou amostra.</p>
+          </article>
+
+          <article class="service-card" data-cat="hidraulica">
+            <span class="service-tag">04 · Hidráulica &amp; Moldes</span>
+            <h3>Conserto de Cilindros Hidráulicos</h3>
+            <p>Recuperação técnica, usinagem de hastes, camisas, êmbolos e vedações para equipamentos industriais e móveis.</p>
+          </article>
+          <article class="service-card" data-cat="hidraulica">
+            <span class="service-tag">05 · Hidráulica &amp; Moldes</span>
+            <h3>Dispositivos para Automação</h3>
+            <p>Desenvolvimento e fabricação de gabaritos, fixadores e conjuntos mecânicos para ganho de produtividade em fábrica.</p>
+          </article>
+          <article class="service-card" data-cat="hidraulica">
+            <span class="service-tag">06 · Hidráulica &amp; Moldes</span>
+            <h3>Moldes Industriais e Estampas</h3>
+            <p>Projetos e usinagem de moldes de compactação, transferência, injeção e estampa com precisão de encaixe.</p>
+          </article>
+
+          <article class="service-card" data-cat="manutencao">
+            <span class="service-tag">07 · Manutenção &amp; Frota</span>
+            <h3>Manutenção Industrial e Rodoviária</h3>
+            <p>Intervenções corretivas e preventivas em conjuntos mecânicos para reduzir tempo de máquina parada.</p>
+          </article>
+          <article class="service-card" data-cat="manutencao">
+            <span class="service-tag">08 · Manutenção &amp; Frota</span>
+            <h3>Torno, Solda e Ajustes Mecânicos</h3>
+            <p>Torneamento convencional, enchimento por solda, recuperação de alojamentos e ajustes finos sob medida.</p>
+          </article>
+          <article class="service-card" data-cat="manutencao">
+            <span class="service-tag">09 · Manutenção &amp; Frota</span>
+            <h3>Cardã, Cabeçotes e Linha Pesada</h3>
+            <p>Alinhamento de cardã, cabeçotes, discos de freio, embuchamento e recuperação especializada de eixos Peugeot.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3 · PARQUE DE MÁQUINAS & AUTORIDADE -->
+    <section class="band band--dark" id="parque">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="kicker kicker--light">Autoridade Produtiva · Chão de Fábrica</span>
+            <h2>Equipamentos prontos para alta exigência dimensional.</h2>
+            <p>Estrutura instalada na Rua Roberto Nagel, 111 (Porto Grande, Araquari/SC) combinando centros de usinagem Romi Discovery e tornos de médio e grande porte.</p>
+          </div>
+        </div>
+
+        <div class="park-grid">
+          <article class="park-card">
+            <span class="mono">CENTRO DE USINAGEM CNC · GRANDE PORTE</span>
+            <h3>Romi Discovery 1250</h3>
+            <p>Capacidade ampliada para blocos, bases de moldes, dispositivos de automação e peças estruturais com programação CAD/CAM.</p>
+            <div class="park-specs">Cursos: X 1250 mm · Y 600 mm · Z 650 mm</div>
+          </article>
+          <article class="park-card">
+            <span class="mono">CENTRO DE USINAGEM CNC · PRECISÃO</span>
+            <h3>Romi Discovery A308</h3>
+            <p>Agilidade em peças técnicas compactas, lotes seriados e fresamento de detalhes minuciosos com repetibilidade.</p>
+            <div class="park-specs">Cursos: X 500 mm · Y 300 mm · Z 400 mm</div>
+          </article>
+          <article class="park-card">
+            <span class="mono">TORNEAMENTO &amp; RECUPERAÇÃO</span>
+            <h3>Tornos J&amp;W e MITTO TPU</h3>
+            <p>Cobertura completa para eixos, buchas, camisas hidráulicas, flanges, cardãs e ajustes mecânicos com suporte de solda.</p>
+            <div class="park-specs">J&amp;W 400 × 1000 mm · MITTO TPU 650</div>
+          </article>
+        </div>
+
+        <div class="values-strip" aria-label="Pilares institucionais">
+          <div class="value-box">
+            <strong>Qualidade verificada</strong>
+            <p>Excelência técnica em cada operação, do desbaste ao acabamento final da peça.</p>
+          </div>
+          <div class="value-box">
+            <strong>Confiança de longo prazo</strong>
+            <p>Relacionamento transparente com compradores, engenheiros e oficinas da região.</p>
+          </div>
+          <div class="value-box">
+            <strong>Inovação em processos</strong>
+            <p>Uso contínuo de programação CAD/CAM e processos modernos de fabricação.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 4 · MÉTODO EM 3 ETAPAS + PRÉ-ORÇAMENTO INTERATIVO -->
+    <section class="band" id="metodo">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="kicker">Elo &amp; Método · Atendimento Técnico Direto</span>
+            <h2>Da demanda técnica ao orçamento sem ruído.</h2>
+            <p>Organize sua solicitação em menos de 1 minuto e envie direto para o WhatsApp técnico da Alberton com os dados que aceleram a cotação.</p>
+          </div>
+        </div>
+
+        <div class="method-layout">
+          <div class="steps-list">
+            <article class="step-card">
+              <div class="step-num">01</div>
+              <div>
+                <h3>Envio de desenho, foto ou amostra</h3>
+                <p>Compartilhe o desenho técnico (PDF/CAD), medidas aproximadas ou foto da peça danificada direto pelo WhatsApp comercial.</p>
+              </div>
+            </article>
+            <article class="step-card">
+              <div class="step-num">02</div>
+              <div>
+                <h3>Triagem de viabilidade e prazo</h3>
+                <p>Nossa equipe avalia material, processo (CNC, torno, solda ou hidráulica) e retorna com previsão objetiva em horário comercial.</p>
+              </div>
+            </article>
+            <article class="step-card">
+              <div class="step-num">03</div>
+              <div>
+                <h3>Fabricação e entrega na BR-280</h3>
+                <p>Execução em equipamentos Romi, J&amp;W e MITTO com retirada facilitada em Porto Grande, Araquari, ou envio combinado.</p>
+              </div>
+            </article>
+          </div>
+
+          <form class="quote-box" id="quoteForm" novalidate>
+            <h3>Gerar mensagem de orçamento técnico</h3>
+            <p class="sub">Preencha os 3 campos abaixo para abrir o WhatsApp oficial (47) 98407-9859 com a ficha pronta.</p>
+            <div class="field">
+              <label for="qService">Linha de serviço</label>
+              <select id="qService" name="service">
+                <option value="Usinagem CNC de Precisão">01 · Usinagem CNC de Precisão</option>
+                <option value="Fresamento Técnico CAD/CAM">02 · Fresamento Técnico CAD/CAM</option>
+                <option value="Peças Personalizadas e Seriadas">03 · Peças Personalizadas e Seriadas</option>
+                <option value="Conserto de Cilindro Hidráulico">04 · Conserto de Cilindro Hidráulico</option>
+                <option value="Dispositivo para Automação Industrial">05 · Dispositivo para Automação Industrial</option>
+                <option value="Moldes Industriais e Estampas">06 · Moldes Industriais e Estampas</option>
+                <option value="Manutenção Industrial e Rodoviária">07 · Manutenção Industrial e Rodoviária</option>
+                <option value="Torno, Solda e Ajustes Mecânicos">08 · Torno, Solda e Ajustes Mecânicos</option>
+                <option value="Cardã, Cabeçote, Eixo Peugeot ou Disco de Freio">09 · Cardã, Cabeçote, Eixo ou Disco</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="qCompany">Empresa ou nome</label>
+              <input id="qCompany" name="company" type="text" placeholder="Ex.: Indústria / Oficina / Seu nome" maxlength="80">
+            </div>
+            <div class="field">
+              <label for="qDetails">Resumo da peça, material ou urgência</label>
+              <textarea id="qDetails" name="details" placeholder="Ex.: Tenho desenho em PDF / peça amostra para recuperação..."></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit" style="width:100%;">Abrir solicitação no WhatsApp</button>
+            <p class="quote-note">Atendimento comercial: segunda a sexta, das 08h00 às 18h00 · Telefone fixo: (47) 3452-2023.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 5 · 6 PERGUNTAS FREQUENTES -->
+    <section class="band band--alt" id="duvidas">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="kicker">Transparência Operacional · 6 Dúvidas</span>
+            <h2>Perguntas frequentes de compradores e manutenção.</h2>
+          </div>
+        </div>
+        <div class="faq-grid">
+          <details class="faq-item">
+            <summary>Qual a capacidade máxima de usinagem CNC?</summary>
+            <p>O Centro de Usinagem Romi Discovery 1250 opera com cursos de X 1250 mm, Y 600 mm e Z 650 mm, complementado pelo Romi Discovery A308 (X 500 · Y 300 · Z 400 mm).</p>
+          </details>
+          <details class="faq-item">
+            <summary>Vocês fabricam peça única a partir de amostra?</summary>
+            <p>Sim. Atendemos tanto peças personalizadas unitárias (por desenho técnico ou amostra física) quanto lotes seriados sob demanda industrial.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Onde fica a oficina da Alberton Usinagem?</summary>
+            <p>Estamos na Rua Roberto Nagel, nº 111, Bairro Porto Grande, Araquari/SC (CEP 89245-000), próximo à BR-280, com acesso rápido para Joinville e São Francisco do Sul.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Vocês fazem conserto de cilindros hidráulicos?</summary>
+            <p>Sim. Realizamos manutenção e recuperação de cilindros hidráulicos, além de manutenção mecânica para equipamentos industriais e rodoviários.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Trabalham com dispositivos para automação e moldes?</summary>
+            <p>Sim. Desenvolvemos projetos e usinagem de dispositivos para automação, moldes de compactação, transferência, injeção e estampas com programação CAD/CAM.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Qual o horário de atendimento e canais oficiais?</summary>
+            <p>Atendemos de segunda a sexta-feira, das 08h00 às 18h00, pelos telefones (47) 3452-2023, WhatsApp (47) 98407-9859 e e-mail albertonusinagem@gmail.com.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 6 · FECHAMENTO & COMANDO (3 CANAIS VERIFICADOS) -->
+    <section class="band band--dark" id="contato">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="kicker kicker--light">Comando · Próximo Passo</span>
+            <h2>Fale diretamente com a equipe técnica da Alberton.</h2>
+            <p>Traga seu projeto, desenho CAD ou peça para avaliação em Porto Grande, Araquari/SC.</p>
+          </div>
+          <a class="btn btn-primary" href="https://wa.me/5547984079859?text=Ol%C3%A1%2C%20Alberton%20Usinagem!%20Quero%20conversar%20sobre%20um%20servi%C3%A7o%20de%20usinagem." target="_blank" rel="noopener">Chamar no WhatsApp agora</a>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <span class="mono">01 · Telefones &amp; WhatsApp</span>
+            <strong>(47) 98407-9859</strong>
+            <p>Fixo: <a href="tel:+554734522023">(47) 3452-2023</a><br>Secundário: <a href="tel:+5547984079739">(47) 98407-9739</a></p>
+          </div>
+          <div class="contact-card">
+            <span class="mono">02 · Endereço Industrial</span>
+            <strong>Porto Grande · Araquari/SC</strong>
+            <p>Rua Roberto Nagel, nº 111 (Próx. à BR-280)<br>CEP 89245-000 · Seg a Sex, 08h00 às 18h00</p>
+          </div>
+          <div class="contact-card">
+            <span class="mono">03 · Canais Digitais</span>
+            <strong>@allberton_usinagem19</strong>
+            <p>E-mail: <a href="mailto:albertonusinagem@gmail.com">albertonusinagem@gmail.com</a><br>Instagram: <a href="https://www.instagram.com/allberton_usinagem19" target="_blank" rel="noopener">instagram.com/allberton_usinagem19</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="assets/logo-alberton.svg" alt="Alberton Mecânica Industrial e Usinagem" width="136" height="68" loading="lazy">
+        </div>
+        <div style="font-size:0.84rem;">
+          Alberton Usinagem · Rua Roberto Nagel, 111 · Porto Grande, Araquari/SC · (47) 3452-2023
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>© 2026 Propus · Ricardo Rückert · propus.ia.br — Prévia exclusiva sob Lei 9.610/98 · Reprodução proibida</span>
+        <button class="terms-trigger" type="button" id="openTerms">Termos da prévia</button>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="terms-modal" id="termsModal" aria-labelledby="termsTitle">
+    <h3 id="termsTitle">Termos desta prévia exclusiva</h3>
+    <p>Este layout, arquitetura de conteúdo, código-fonte e direção visual foram produzidos como demonstração exclusiva pela Propus (Ricardo Rückert · propus.ia.br) sob proteção da Lei nº 9.610/98 (Direitos Autorais).</p>
+    <p>É proibida a cópia, reprodução total ou parcial, engenharia reversa ou republicação desta prévia sem autorização expressa e cessão formal.</p>
+    <p>Marcas e logotipos originais exibidos pertencem aos respectivos titulares e são utilizados exclusivamente para fins ilustrativos de proposta comercial privada (página não indexada).</p>
+    <button class="btn btn-dark btn-sm" type="button" id="closeTerms">Fechar</button>
+  </dialog>
+
+  <script>
+    (() => {
+      const toggle = document.getElementById('menuToggle');
+      const drawer = document.getElementById('mobileDrawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', () => {
+          const open = drawer.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', String(open));
+        });
+        drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+          drawer.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+        }));
+      }
+
+      const buttons = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('#servicesGrid .service-card');
+      buttons.forEach(btn => btn.addEventListener('click', () => {
+        const cat = btn.dataset.filter;
+        buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        cards.forEach(c => {
+          c.hidden = (cat !== 'all' && c.dataset.cat !== cat);
+        });
+      }));
+
+      const form = document.getElementById('quoteForm');
+      if (form) {
+        form.addEventListener('submit', e => {
+          e.preventDefault();
+          const svc = document.getElementById('qService').value;
+          const comp = document.getElementById('qCompany').value.trim();
+          const det = document.getElementById('qDetails').value.trim();
+          const lines = [
+            'Olá, Alberton Usinagem! Gostaria de solicitar um orçamento técnico:',
+            '• Serviço: ' + svc,
+            comp ? '• Empresa/Contato: ' + comp : '',
+            det ? '• Detalhes: ' + det : ''
+          ].filter(Boolean);
+          window.open('https://wa.me/5547984079859?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+        });
+      }
+
+      const modal = document.getElementById('termsModal');
+      const openBtn = document.getElementById('openTerms');
+      const closeBtn = document.getElementById('closeTerms');
+      if (modal && openBtn && closeBtn) {
+        openBtn.addEventListener('click', () => modal.showModal());
+        closeBtn.addEventListener('click', () => modal.close());
+        modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+      }
+    })();
+  </script>
+</body>
+</html>
