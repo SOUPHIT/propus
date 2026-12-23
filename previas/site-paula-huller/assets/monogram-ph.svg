@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Monograma Paula Huller">
+  <defs>
+    <linearGradient id="goldMono" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DFC08B"/>
+      <stop offset="50%" stop-color="#C9A46A"/>
+      <stop offset="100%" stop-color="#A88247"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="26" fill="#1B1311"/>
+  <circle cx="60" cy="60" r="47" fill="none" stroke="url(#goldMono)" stroke-width="1.5"/>
+  <circle cx="60" cy="60" r="42" fill="none" stroke="url(#goldMono)" stroke-width="0.6" stroke-dasharray="2 2.5"/>
+  <path d="M60 11 L61.5 14.8 L65.2 16.2 L61.5 17.6 L60 21.4 L58.5 17.6 L54.8 16.2 L58.5 14.8 Z" fill="url(#goldMono)"/>
+  <path d="M60 98.6 L61.5 102.4 L65.2 103.8 L61.5 105.2 L60 109 L58.5 105.2 L54.8 103.8 L58.5 102.4 Z" fill="url(#goldMono)"/>
+  <text x="32" y="75" font-family="Georgia, 'Times New Roman', serif" font-size="46" font-weight="400" fill="#F8F4EE" letter-spacing="-2">P</text>
+  <text x="54" y="79" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-style="italic" font-weight="400" fill="url(#goldMono)">H</text>
+</svg>
