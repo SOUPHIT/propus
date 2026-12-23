@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 56" width="260" height="56" role="img" aria-label="Monograma provisório L.L.A. Logística e Armazéns">
+  <rect x="1" y="4" width="48" height="48" rx="10" fill="#163028" stroke="#D49A2A" stroke-width="2"/>
+  <path d="M13 38V18h4.2v16.2h9.2V38H13z" fill="#F7F4EC"/>
+  <path d="M29.2 38V18h4.2v16.2h7.6V38H29.2z" fill="#D49A2A"/>
+  <circle cx="38.5" cy="20.5" r="2.6" fill="#D49A2A"/>
+  <text x="61" y="29" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="0.06em" fill="#F7F4EC">L.L.A.</text>
+  <text x="61" y="45" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.16em" fill="#E3B34C">LOGÍSTICA &amp; ARMAZÉNS</text>
+</svg>
