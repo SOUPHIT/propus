@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cockpit Multi-CD · Armazenagem &amp; Distribuição — Freitas (DEMO)</title>
+  <meta name="description" content="Prévia demonstrativa de Cockpit Operacional Multi-CD de armazenagem e distribuição desenhado para o porte da Freitas (4 CDs, 38 lojas, 7 estados).">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23002155'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-size='18' font-weight='800'%3EF%3C/text%3E%3C/svg%3E">
+  <meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-0: #061022;
+      --bg-1: #0C1A35;
+      --bg-2: #122447;
+      --navy-accent: #2E6BD6;
+      --navy-soft: #6BA3FF;
+      --burgundy: #8E1B2B;
+      --burgundy-soft: #F28B99;
+      --ok: #10B981;
+      --warn: #F59E0B;
+      --ink-0: #F4F7FC;
+      --ink-1: #C2D1E8;
+      --ink-2: #8FA4C7;
+      --line: rgba(154, 184, 232, 0.16);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-0);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(46, 107, 214, 0.2), transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(142, 27, 43, 0.16), transparent 36%);
+      color: var(--ink-0);
+      font-size: 0.94rem;
+      line-height: 1.5;
+      overflow-x: clip;
+    }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+    .nums { font-variant-numeric: tabular-nums; }
+    .wrap { width: min(1320px, 100% - 2rem); margin-inline: auto; }
+    :focus-visible { outline: 2px solid var(--navy-soft); outline-offset: 2px; border-radius: 4px; }
+
+    /* Topbar */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(6, 16, 34, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 0.72rem 0;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+    .logo-pill {
+      background: #F8FAFD;
+      padding: 0.36rem 0.68rem;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .logo-pill img { height: 24px; width: auto; display: block; }
+    .brand-title h1 {
+      font-size: clamp(0.98rem, 0.85rem + 0.45vw, 1.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+    .brand-title p { font-size: 0.76rem; color: var(--ink-2); }
+    .status-group {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .demo-pill {
+      background: rgba(245, 158, 11, 0.16);
+      color: #FCD34D;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .live-pill {
+      background: rgba(16, 185, 129, 0.14);
+      color: #6EE7B7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+    }
+
+    /* CD Selector Bar */
+    .selector-bar {
+      padding: 1.05rem 0 0.7rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .cd-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .cd-tab {
+      background: var(--bg-1);
+      color: var(--ink-1);
+      border: 1px solid var(--line);
+      padding: 0.5rem 0.85rem;
+      border-radius: 9px;
+      font: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s var(--ease), border-color 0.18s var(--ease), transform 0.18s var(--ease);
+    }
+    .cd-tab:hover { background: var(--bg-2); transform: translateY(-1px); }
+    .cd-tab[aria-pressed="true"] {
+      background: linear-gradient(135deg, #003482 0%, #1E54B5 70%, #7A1624 100%);
+      color: #FFFFFF;
+      border-color: rgba(107, 163, 255, 0.55);
+    }
+    .cd-meta {
+      font-size: 0.8rem;
+      color: var(--ink-2);
+    }
+    .cd-meta strong { color: #FFFFFF; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1.05rem;
+    }
+    .kpi {
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 0.95rem 1.05rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: var(--navy-accent);
+    }
+    .kpi.ok::before { background: var(--ok); }
+    .kpi.warn::before { background: var(--warn); }
+    .kpi.alert::before { background: var(--burgundy); }
+    .kpi-lbl { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-2); }
+    .kpi-val { font-size: clamp(1.4rem, 1.15rem + 0.8vw, 1.85rem); font-weight: 800; color: #FFFFFF; margin: 0.2rem 0; line-height: 1.1; }
+    .kpi-sub { font-size: 0.78rem; color: var(--ink-1); display: flex; justify-content: space-between; gap: 0.5rem; }
+    .delta-ok { color: #6EE7B7; font-weight: 700; }
+    .delta-warn { color: #FCD34D; font-weight: 700; }
+    .delta-bad { color: var(--burgundy-soft); font-weight: 700; }
+
+    /* Main Panels */
+    .panel-grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .panel-grid-2 > * { min-width: 0; }
+    .panel {
+      min-width: 0;
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.1rem 1.2rem;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .panel-head h2 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+    }
+    .panel-tag {
+      font-size: 0.72rem;
+      color: var(--ink-2);
+      background: var(--bg-2);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table.ops {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      min-width: 520px;
+    }
+    table.ops th {
+      text-align: left;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-2);
+      padding: 0.5rem 0.55rem;
+      border-bottom: 1px solid var(--line);
+    }
+    table.ops td {
+      padding: 0.58rem 0.55rem;
+      border-bottom: 1px solid rgba(154, 184, 232, 0.09);
+      color: var(--ink-1);
+      vertical-align: middle;
+    }
+    table.ops tr:hover td { background: rgba(46, 107, 214, 0.08); }
+    .badge {
+      display: inline-block;
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .b-ok { background: rgba(16, 185, 129, 0.16); color: #6EE7B7; }
+    .b-warn { background: rgba(245, 158, 11, 0.18); color: #FCD34D; }
+    .b-bad { background: rgba(142, 27, 43, 0.38); color: #FCA5A5; }
+
+    /* Bar chart SVG */
+    .chart-box svg { width: 100%; height: auto; display: block; }
+
+    /* Alerts & Actions */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      margin-bottom: 0.8rem;
+    }
+    .flt-btn {
+      background: var(--bg-2);
+      color: var(--ink-1);
+      border: 1px solid var(--line);
+      padding: 0.32rem 0.65rem;
+      border-radius: 7px;
+      font: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .flt-btn[aria-pressed="true"] { background: var(--navy-accent); color: #FFFFFF; border-color: var(--navy-soft); }
+    .alert-list { list-style: none; display: grid; gap: 0.6rem; }
+    .alert-item {
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--warn);
+      border-radius: 10px;
+      padding: 0.75rem 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .alert-item.crit { border-left-color: #E14D60; }
+    .alert-item.done { opacity: 0.58; border-left-color: var(--ok); }
+    .alert-item strong { display: block; color: #FFFFFF; font-size: 0.86rem; }
+    .alert-item span { font-size: 0.78rem; color: var(--ink-2); }
+    .act-btn {
+      background: rgba(46, 107, 214, 0.2);
+      color: #DCE9FF;
+      border: 1px solid rgba(107, 163, 255, 0.4);
+      padding: 0.38rem 0.72rem;
+      border-radius: 7px;
+      font: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .act-btn:hover { background: var(--navy-accent); color: #FFFFFF; }
+
+    /* Footer */
+    footer.cockpit-footer {
+      margin-top: 1.5rem;
+      padding: 1.15rem 0 1.6rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.77rem;
+      color: var(--ink-2);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem 1rem;
+    }
+    .terms-btn {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--ink-1);
+      padding: 0.28rem 0.65rem;
+      border-radius: 6px;
+      font: inherit;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    dialog.terms-modal {
+      margin: auto;
+      max-width: 520px;
+      width: calc(100% - 2rem);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.35rem;
+      background: var(--bg-1);
+      color: var(--ink-0);
+    }
+    dialog.terms-modal::backdrop { background: rgba(0, 8, 20, 0.72); }
+    dialog.terms-modal p { font-size: 0.86rem; color: var(--ink-1); margin: 0.6rem 0; }
+
+    @media (max-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .panel-grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .logo-pill img { height: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand-group">
+        <div class="logo-pill">
+          <img src="logo-freitas.svg" alt="Logo oficial Freitas" width="247" height="62">
+        </div>
+        <div class="brand-title">
+          <h1>Cockpit Operacional Multi-CD · Armazenagem &amp; Distribuição</h1>
+          <p>Rede 4 CDs · 38 Lojas Próprias · 19+ Freitas Express · Atacado Nacional (+20.000 SKUs)</p>
+        </div>
+      </div>
+      <div class="status-group">
+        <span class="demo-pill">DADOS DEMO ILUSTRATIVOS</span>
+        <span class="live-pill mono" id="clock-tag">TURNO ATIVO · 7 ESTADOS</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- CD Selector -->
+    <section class="selector-bar" aria-label="Filtro por Centro de Distribuição">
+      <div class="cd-tabs" role="group" aria-label="Centros de Distribuição">
+        <button type="button" class="cd-tab" data-cd="REDE" aria-pressed="true">Rede Consolidada (4 CDs)</button>
+        <button type="button" class="cd-tab" data-cd="CD1" aria-pressed="false">CD 01 · Maracanaú/CE</button>
+        <button type="button" class="cd-tab" data-cd="CD2" aria-pressed="false">CD 02 · Camaçari/BA</button>
+        <button type="button" class="cd-tab" data-cd="CD3" aria-pressed="false">CD 03 · Hub PE/NE*</button>
+        <button type="button" class="cd-tab" data-cd="CD4" aria-pressed="false">CD 04 · Hub RMF/B2B*</button>
+      </div>
+      <div class="cd-meta" id="cd-meta-desc">
+        <strong>Visão Consolidada:</strong> 4 CDs (Maracanaú/CE e Camaçari/BA confirmados; *CD 03 e CD 04 ilustrativos)
+      </div>
+    </section>
+
+    <!-- 8 Executive KPIs -->
+    <section class="kpi-grid nums" id="kpi-grid" aria-label="Indicadores principais de armazenagem e distribuição"></section>
+
+    <!-- Row 1: Network Map + Inbound/Outbound Chart -->
+    <section class="panel-grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Mapa Esquemático da Malha Nordeste (4 CDs → 7 Estados)</h2>
+          <span class="panel-tag mono">Clique num CD para filtrar</span>
+        </div>
+        <div class="chart-box">
+          <svg viewBox="0 0 640 330" role="img" aria-label="Mapa esquemático dos 4 CDs e 7 estados atendidos pela Freitas">
+            <defs>
+              <linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#6BA3FF" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#E14D60" stop-opacity="0.85"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="640" height="330" rx="10" fill="#08142B" stroke="rgba(154,184,232,0.16)"/>
+            <!-- Routes -->
+            <g stroke="url(#routeGrad)" stroke-width="2.2" fill="none" stroke-dasharray="5 4">
+              <path d="M 195 78 Q 275 68 355 82"/>
+              <path d="M 195 78 Q 310 112 430 132"/>
+              <path d="M 195 78 Q 290 155 475 182"/>
+              <path d="M 430 132 L 520 154"/>
+              <path d="M 475 182 L 365 234"/>
+              <path d="M 365 234 L 515 218"/>
+              <path d="M 195 78 L 130 142"/>
+            </g>
+            <!-- State Nodes -->
+            <g font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">
+              <!-- CE / CD1 -->
+              <g class="map-node" data-cd-pick="CD1" style="cursor:pointer;">
+                <circle cx="195" cy="78" r="18" fill="#00419E" stroke="#93C5FD" stroke-width="2.5"/>
+                <text x="195" y="82" text-anchor="middle" fill="#FFFFFF">CE</text>
+                <text x="195" y="48" text-anchor="middle" fill="#FDE68A" font-size="10">CD 01 · Maracanaú (Matriz)</text>
+                <text x="195" y="109" text-anchor="middle" fill="#C2D1E8" font-size="9.5">24+ lojas · 38ª Ant. Bezerra</text>
+              </g>
+              <!-- CD4 RMF B2B -->
+              <g class="map-node" data-cd-pick="CD4" style="cursor:pointer;">
+                <rect x="74" y="128" width="112" height="32" rx="7" fill="#122447" stroke="#6BA3FF" stroke-width="1.5"/>
+                <text x="130" y="142" text-anchor="middle" fill="#FFFFFF" font-size="9.5">CD 04 · Hub RMF/B2B*</text>
+                <text x="130" y="154" text-anchor="middle" fill="#93C5FD" font-size="8.5">E-comm + Atacado BR</text>
+              </g>
+              <!-- RN -->
+              <circle cx="355" cy="82" r="13" fill="#122447" stroke="#6BA3FF" stroke-width="1.8"/>
+              <text x="355" y="86" text-anchor="middle" fill="#FFFFFF">RN</text>
+              <text x="355" y="62" text-anchor="middle" fill="#C2D1E8" font-size="9.5">Mossoró (1)</text>
+              <!-- PB -->
+              <circle cx="430" cy="132" r="13" fill="#122447" stroke="#6BA3FF" stroke-width="1.8"/>
+              <text x="430" y="136" text-anchor="middle" fill="#FFFFFF">PB</text>
+              <text x="430" y="112" text-anchor="middle" fill="#C2D1E8" font-size="9.5">JP / C. Grande (2)</text>
+              <!-- PE / CD3 -->
+              <g class="map-node" data-cd-pick="CD3" style="cursor:pointer;">
+                <circle cx="475" cy="182" r="16" fill="#003580" stroke="#93C5FD" stroke-width="2"/>
+                <text x="475" y="186" text-anchor="middle" fill="#FFFFFF">PE</text>
+                <text x="556" y="180" text-anchor="middle" fill="#FDE68A" font-size="9.5">CD 03 · Hub PE*</text>
+                <text x="556" y="193" text-anchor="middle" fill="#C2D1E8" font-size="9">Recife/Jab./Petrolina (4)</text>
+              </g>
+              <!-- AL -->
+              <circle cx="520" cy="154" r="11" fill="#122447" stroke="#6BA3FF" stroke-width="1.6"/>
+              <text x="520" y="158" text-anchor="middle" fill="#FFFFFF" font-size="9.5">AL</text>
+              <text x="572" y="157" text-anchor="middle" fill="#C2D1E8" font-size="9">Maceió (1)</text>
+              <!-- SE -->
+              <circle cx="515" cy="224" r="12" fill="#122447" stroke="#6BA3FF" stroke-width="1.6"/>
+              <text x="515" y="228" text-anchor="middle" fill="#FFFFFF" font-size="9.5">SE</text>
+              <text x="574" y="228" text-anchor="middle" fill="#C2D1E8" font-size="9">Aracaju (1)</text>
+              <!-- BA / CD2 -->
+              <g class="map-node" data-cd-pick="CD2" style="cursor:pointer;">
+                <circle cx="365" cy="234" r="18" fill="#7A1624" stroke="#FCA5A5" stroke-width="2.5"/>
+                <text x="365" y="238" text-anchor="middle" fill="#FFFFFF">BA</text>
+                <text x="365" y="266" text-anchor="middle" fill="#FDE68A" font-size="10">CD 02 · Camaçari/BA (Confirmado)</text>
+                <text x="365" y="279" text-anchor="middle" fill="#C2D1E8" font-size="9.5">Salvador / Lauro / Feira (3) + SE</text>
+              </g>
+            </g>
+            <!-- Legend -->
+            <text x="16" y="316" fill="#8FA4C7" font-family="JetBrains Mono, monospace" font-size="9">* CD 03 e CD 04: localizações ilustrativas para demo dos 4 CDs</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Capacidade &amp; Fluxo Diário por CD (Paletes)</h2>
+          <span class="panel-tag mono">Inbound vs. Outbound</span>
+        </div>
+        <div class="chart-box" id="bar-chart-wrap"></div>
+        <div style="display:flex;gap:1rem;font-size:0.76rem;color:var(--ink-2);margin-top:0.55rem;flex-wrap:wrap;">
+          <span><strong style="color:#6BA3FF;">■</strong> Ocupação (%)</span>
+          <span><strong style="color:#10B981;">■</strong> Inbound (paletes/dia)</span>
+          <span><strong style="color:#F59E0B;">■</strong> Outbound (paletes/dia)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 2: SLA by State/Route + Fleet Status -->
+    <section class="panel-grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>SLA de Entrega, Retirada em Loja &amp; Frota por Estado</h2>
+          <span class="panel-tag mono">Meta OTIF ≥ 95%</span>
+        </div>
+        <div class="table-wrap">
+          <table class="ops nums">
+            <thead>
+              <tr>
+                <th>UF / Praça</th>
+                <th>CD Origem</th>
+                <th>Frota / Rotas</th>
+                <th>OTIF</th>
+                <th>Retirada Loja</th>
+                <th>Ruptura</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="sla-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Alertas Críticos &amp; Fila de Ação Operacional</h2>
+          <span class="panel-tag mono" id="alert-counter">0 pendentes</span>
+        </div>
+        <div class="filter-row" role="group" aria-label="Filtrar alertas">
+          <button type="button" class="flt-btn" data-flt="ALL" aria-pressed="true">Todos</button>
+          <button type="button" class="flt-btn" data-flt="SLA" aria-pressed="false">Atraso / SLA</button>
+          <button type="button" class="flt-btn" data-flt="RUPTURA" aria-pressed="false">Ruptura SKU</button>
+          <button type="button" class="flt-btn" data-flt="DOCA" aria-pressed="false">Doca / Frota</button>
+          <button type="button" class="flt-btn" data-flt="INV" aria-pressed="false">Inventário</button>
+        </div>
+        <ul class="alert-list" id="alert-list"></ul>
+      </div>
+    </section>
+
+    <footer class="cockpit-footer">
+      <span>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida · Prévia DEMO com dados ilustrativos</span>
+      <button type="button" class="terms-btn" id="open-terms">Termos da prévia</button>
+    </footer>
+  </main>
+
+  <dialog class="terms-modal" id="terms-dialog" aria-labelledby="terms-title">
+    <h3 id="terms-title">Termos da prévia do Cockpit Multi-CD</h3>
+    <p>Este painel é uma demonstração interativa criada exclusivamente pela Propus (Ricardo Rückert · propus.ia.br) para apresentação à Freitas, protegida pela Lei nº 9.610/98.</p>
+    <p><strong>Aviso de dados:</strong> todos os indicadores numéricos (ocupação, OTIF, picking, ruptura, aging e frota) são <strong>DADOS DEMO ILUSTRATIVOS</strong> desenhados para refletir o porte real de uma operação de 4 CDs e 38 lojas. Na implantação real, o cockpit conecta-se ao WMS/ERP e relatórios oficiais da empresa.</p>
+    <button type="button" class="act-btn" id="close-terms" style="width:100%;padding:0.55rem;">Fechar</button>
+  </dialog>
+
+  <script>
+    (function () {
+      var CDS = {
+        REDE: {
+          meta: '<strong>Visão Consolidada:</strong> 4 CDs · 38 Lojas Próprias · 19+ Freitas Express · Frota Própria Atacado',
+          kpis: [
+            { lbl: 'Ocupação Armazenagem', val: '84,6%', sub: '33.840 / 40.000 posições', delta: '+2,1% sem.', cls: 'ok', dcls: 'delta-ok' },
+            { lbl: 'Inbound / Outbound', val: '612 / 684', sub: 'Paletes movimentados hoje', delta: 'Docas 91%', cls: 'ok', dcls: 'delta-ok' },
+            { lbl: 'Produtividade Picking', val: '148 it/h', sub: 'Meta turno: 140 itens/h', delta: '+5,7%', cls: 'ok', dcls: 'delta-ok' },
+            { lbl: 'OTIF Rede (On-Time)', val: '91,4%', sub: 'Meta: ≥ 95,0% (foco pós-venda)', delta: '-3,6 p.p.', cls: 'warn', dcls: 'delta-warn' },
+            { lbl: 'Acuracidade Inventário', val: '97,8%', sub: '+20.000 SKUs ativos', delta: 'Meta 99%', cls: 'warn', dcls: 'delta-warn' },
+            { lbl: 'Ruptura SKUs Curva A', val: '3,9%', sub: '78 SKUs críticos abaixo min.', delta: 'Atenção', cls: 'alert', dcls: 'delta-bad' },
+            { lbl: 'Aging Estoque > 90d', val: '7,2%', sub: 'Giro lento / sazonal', delta: '-0,8 p.p.', cls: 'ok', dcls: 'delta-ok' },
+            { lbl: 'SLA Retirada Loja', val: '86,5%', sub: 'Devoluções: 2,4% (foco SAC)', delta: 'Prioridade', cls: 'alert', dcls: 'delta-bad' }
+          ]
+        },
+        CD1: {
+          meta: '<strong>CD 01 · Maracanaú/CE (Matriz Confirmada):</strong> Abastecimento CE, RN, PB e apoio New Plastic',
+          kpis: [
+            { lbl: 'Ocupação Armazenagem', val: '89,2%', sub: '14.272 / 16.000 posições', delta: 'Alta carga', cls: 'warn', dcls: 'delta-warn' },
+            { lbl: 'Inbound / Outbound', val: '248 / 275', sub: 'Paletes/dia · 14 docas', delta: '96% docas', cls: 'ok', dcls: 'delta-ok' },
+            { lbl: 'Produtividade Picking', val: '156 it/h', sub: 'Separação por onda WMS', delta: '+11,4%', cls: 'ok', dcls: 'delta-ok' },
+            { lbl: 'OTIF Regional CE/RN', val: '94,2%', sub: 'Meta: ≥ 95,0%', delta: '-0,8 p.p.', cls: 'ok', dcls: 'delta-ok' },
+            { lbl: 'Acuracidade Inventário', val: '98,4%', sub: 'Contagem cíclica ativa', delta: '+0,4 p.p.', cls: 'ok', dcls: 'delta-ok' },
+            { lbl: 'Ruptura SKUs Curva A', val: '2,8%', sub: '26 SKUs abaixo do mínimo', delta: 'Controlado', cls: 'ok', dcls: 'delta-ok' },
+            { lbl: 'Aging Estoque > 90d', val: '6,4%', sub: 'Itens sazonais / móveis', delta: '-1,1 p.p.', cls: 'ok', dcls: 'delta-ok' },
+            { lbl: 'SLA Retirada Fortaleza', val: '89,0%', sub: 'Devoluções: 1,9%', delta: 'Em melhora', cls: 'warn', dcls: 'delta-warn' }
+          ]
+        },
+        CD2: {
+          meta: '<strong>CD 02 · Camaçari/BA (Confirmado):</strong> Expansão Bahia (Salvador, Lauro, Feira) e Sergipe (Aracaju)',
+          kpis: [
+            { lbl: 'Ocupação Armazenagem', val: '78,5%', sub: '7.850 / 10.000 posições', delta: 'Folga 21%', cls: 'ok', dcls: 'delta-ok' },
+            { lbl: 'Inbound / Outbound', val: '142 / 158', sub: 'Paletes/dia · 8 docas', delta: '84% docas', cls: 'ok', dcls: 'delta-ok' },
+            { lbl: 'Produtividade Picking', val: '141 it/h', sub: 'Meta turno: 140 itens/h', delta: '+0,7%', cls: 'ok', dcls: 'delta-ok' },
+            { lbl: 'OTIF Regional BA/SE', val: '88,6%', sub: 'Gargalo rota Aracaju/Feira', delta: '-6,4 p.p.', cls: 'alert', dcls: 'delta-bad' },
+            { lbl: 'Acuracidade Inventário', val: '97,1%', sub: 'Divergência em miudezas', delta: 'Revisar', cls: 'warn', dcls: 'delta-warn' },
+            { lbl: 'Ruptura SKUs Curva A', val: '4,6%', sub: '24 SKUs (Útil Eletro/Bazar)', delta: 'Crítico', cls: 'alert', dcls: 'delta-bad' },
+            { lbl: 'Aging Estoque > 90d', val: '8,1%', sub: 'Mix em calibração BA/SE', delta: '+0,5 p.p.', cls: 'warn', dcls: 'delta-warn' },
+            { lbl: 'SLA Retirada Salvador', val: '83,2%', sub: 'Devoluções: 3,1%', delta: 'Ação hoje', cls: 'alert', dcls: 'delta-bad' }
+          ]
+        },
+        CD3: {
+          meta: '<strong>CD 03 · Hub PE/NE Oriental (*Ilustrativo):</strong> Apoio Recife, Jaboatão, Petrolina e Maceió',
+          kpis: [
+            { lbl: 'Ocupação Armazenagem', val: '83,0%', sub: '6.640 / 8.000 posições', delta: 'Estável', cls: 'ok', dcls: 'delta-ok' },
+            { lbl: 'Inbound / Outbound', val: '118 / 136', sub: 'Paletes/dia · 6 docas', delta: '88% docas', cls: 'ok', dcls: 'delta-ok' },
+            { lbl: 'Produtividade Picking', val: '144 it/h', sub: 'Meta turno: 140 itens/h', delta: '+2,8%', cls: 'ok', dcls: 'delta-ok' },
+            { lbl: 'OTIF Regional PE/AL', val: '90,8%', sub: 'Shoppings Tacaruna/Guararapes', delta: '-4,2 p.p.', cls: 'warn', dcls: 'delta-warn' },
+            { lbl: 'Acuracidade Inventário', val: '97,6%', sub: 'Auditoria semanal', delta: 'Na média', cls: 'ok', dcls: 'delta-ok' },
+            { lbl: 'Ruptura SKUs Curva A', val: '4,1%', sub: '17 SKUs (Papelaria Rabiscar)', delta: 'Sazonal', cls: 'warn', dcls: 'delta-warn' },
+            { lbl: 'Aging Estoque > 90d', val: '7,0%', sub: 'Dentro do limite', delta: '-0,3 p.p.', cls: 'ok', dcls: 'delta-ok' },
+            { lbl: 'SLA Retirada Recife', val: '86,0%', sub: 'Devoluções: 2,5%', delta: 'Ajustar', cls: 'warn', dcls: 'delta-warn' }
+          ]
+        },
+        CD4: {
+          meta: '<strong>CD 04 · Hub RMF E-commerce &amp; Atacado (*Ilustrativo):</strong> Separação fracionada VTEX + frota B2B nacional',
+          kpis: [
+            { lbl: 'Ocupação Armazenagem', val: '84,6%', sub: '5.078 / 6.000 posições', delta: 'Pico fim ano', cls: 'warn', dcls: 'delta-warn' },
+            { lbl: 'Inbound / Outbound', val: '104 / 115', sub: 'Paletes + 1.840 vol. e-comm', delta: '94% docas', cls: 'ok', dcls: 'delta-ok' },
+            { lbl: 'Produtividade Picking', val: '151 it/h', sub: 'Picking fracionado', delta: '+7,8%', cls: 'ok', dcls: 'delta-ok' },
+            { lbl: 'OTIF E-comm / Atacado', val: '89,4%', sub: 'Foco prazo prometido site', delta: '-5,6 p.p.', cls: 'alert', dcls: 'delta-bad' },
+            { lbl: 'Acuracidade Inventário', val: '97,9%', sub: 'Integração estoque VTEX', delta: 'Atenção', cls: 'warn', dcls: 'delta-warn' },
+            { lbl: 'Ruptura SKUs Curva A', val: '4,2%', sub: '11 SKUs alto giro online', delta: 'Repor', cls: 'alert', dcls: 'delta-bad' },
+            { lbl: 'Aging Estoque > 90d', val: '7,5%', sub: 'Ponta de estoque bazar', delta: 'Campanha', cls: 'warn', dcls: 'delta-warn' },
+            { lbl: 'SLA Expedição 24h', val: '85,1%', sub: 'Devoluções: 2,3%', delta: 'Prioridade', cls: 'alert', dcls: 'delta-bad' }
+          ]
+        }
+      };
+
+      var BAR_DATA = [
+        { id: 'CD1', name: 'CD 01 Maracanaú', occ: 89, inb: 248, out: 275 },
+        { id: 'CD2', name: 'CD 02 Camaçari', occ: 79, inb: 142, out: 158 },
+        { id: 'CD3', name: 'CD 03 Hub PE*', occ: 83, inb: 118, out: 136 },
+        { id: 'CD4', name: 'CD 04 RMF/B2B*', occ: 85, inb: 104, out: 115 }
+      ];
+
+      var SLA_ROWS = [
+        { uf: 'CE · Fortaleza/RMF (24+)', cd: 'CD1', cdLbl: 'CD 01 Maracanaú', fleet: '18 veículos · 4 em doca', otif: '94,2%', ret: '89,0%', rup: '2,8%', st: 'b-ok', stLbl: 'No padrão' },
+        { uf: 'BA · Salvador/Lauro/Feira (3)', cd: 'CD2', cdLbl: 'CD 02 Camaçari', fleet: '9 veículos · 2 em atraso', otif: '88,6%', ret: '83,2%', rup: '4,6%', st: 'b-bad', stLbl: 'Ação imediata' },
+        { uf: 'PE · Recife/Jab./Petrolina (4)', cd: 'CD3', cdLbl: 'CD 03 Hub PE*', fleet: '8 veículos · 1 em doca', otif: '90,8%', ret: '86,0%', rup: '4,1%', st: 'b-warn', stLbl: 'Monitorar' },
+        { uf: 'PB · Cabedelo/C. Grande (2)', cd: 'CD1', cdLbl: 'CD 01 Maracanaú', fleet: '4 veículos · em rota', otif: '92,1%', ret: '88,4%', rup: '3,4%', st: 'b-warn', stLbl: 'Monitorar' },
+        { uf: 'AL · Maceió Farol (1)', cd: 'CD3', cdLbl: 'CD 03 Hub PE*', fleet: '3 veículos · em rota', otif: '91,0%', ret: '87,5%', rup: '3,7%', st: 'b-warn', stLbl: 'Monitorar' },
+        { uf: 'RN · Mossoró Centro (1)', cd: 'CD1', cdLbl: 'CD 01 Maracanaú', fleet: '2 veículos · entregue', otif: '95,4%', ret: '93,0%', rup: '2,1%', st: 'b-ok', stLbl: 'Excelente' },
+        { uf: 'SE · Aracaju RioMar (1)', cd: 'CD2', cdLbl: 'CD 02 Camaçari', fleet: '2 veículos · janela apertada', otif: '87,9%', ret: '84,0%', rup: '4,9%', st: 'b-bad', stLbl: 'Ação imediata' },
+        { uf: 'Atacado Nacional B2B', cd: 'CD4', cdLbl: 'CD 04 RMF/B2B*', fleet: '12 carretas frota própria', otif: '89,4%', ret: '—', rup: '4,2%', st: 'b-warn', stLbl: 'Priorizar' }
+      ];
+
+      var ALERTS = [
+        { id: 1, cd: 'CD2', cat: 'SLA', crit: true, title: 'Rota BA → SE (RioMar Aracaju) com risco de janela', desc: '2 caminhões aguardando faturamento no CD Camaçari · impacto direto no SLA de retirada.', done: false },
+        { id: 2, cd: 'CD4', cat: 'SLA', crit: true, title: '19 pedidos e-commerce com retirada em loja > 24h', desc: 'Sincronização estoque VTEX × loja física Antônio Bezerra e Mares pendente de conferência.', done: false },
+        { id: 3, cd: 'CD2', cat: 'RUPTURA', crit: true, title: 'Ruptura curva A em Útil Eletro (24 SKUs)', desc: 'Air fryers e ventiladores abaixo do estoque mínimo na Bahia antes do pico de verão.', done: false },
+        { id: 4, cd: 'CD1', cat: 'DOCA', crit: false, title: 'Ocupação de 89,2% no CD Maracanaú', desc: 'Redirecionar 2 carretas de reposição New Plastic para cross-docking imediato.', done: false },
+        { id: 5, cd: 'CD3', cat: 'RUPTURA', crit: false, title: 'Reforço Volta às Aulas · linha Rabiscar (PE/AL)', desc: '17 SKUs de papelaria com giro 38% acima da média nas lojas de shopping.', done: false },
+        { id: 6, cd: 'CD1', cat: 'INV', crit: false, title: 'Contagem cíclica semanal · corredor miudezas B4', desc: 'Ajustar divergência de 1,6% em potes herméticos e utilidades plásticas.', done: false }
+      ];
+
+      var activeCD = 'REDE';
+      var activeFlt = 'ALL';
+
+      function renderKPIs() {
+        var d = CDS[activeCD];
+        document.getElementById('cd-meta-desc').innerHTML = d.meta;
+        document.getElementById('kpi-grid').innerHTML = d.kpis.map(function (k) {
+          return '<article class="kpi ' + k.cls + '">' +
+            '<div class="kpi-lbl">' + k.lbl + '</div>' +
+            '<div class="kpi-val">' + k.val + '</div>' +
+            '<div class="kpi-sub"><span>' + k.sub + '</span><span class="' + k.dcls + '">' + k.delta + '</span></div>' +
+          '</article>';
+        }).join('');
+      }
+
+      function renderBars() {
+        var maxP = 300;
+        var svg = '<svg viewBox="0 0 500 220" role="img" aria-label="Comparativo de ocupação, inbound e outbound por CD">';
+        BAR_DATA.forEach(function (b, idx) {
+          var y = 18 + idx * 50;
+          var hi = (activeCD === 'REDE' || activeCD === b.id) ? 1 : 0.35;
+          var wOcc = Math.round((b.occ / 100) * 260);
+          var wIn = Math.round((b.inb / maxP) * 260);
+          var wOut = Math.round((b.out / maxP) * 260);
+          svg += '<g opacity="' + hi + '">' +
+            '<text x="4" y="' + (y + 13) + '" fill="#E2ECFB" font-family="Plus Jakarta Sans,sans-serif" font-size="11.5" font-weight="700">' + b.name + '</text>' +
+            '<rect x="135" y="' + y + '" width="' + wOcc + '" height="9" rx="4" fill="#6BA3FF"/>' +
+            '<text x="' + (142 + wOcc) + '" y="' + (y + 8) + '" fill="#C2D1E8" font-family="JetBrains Mono,monospace" font-size="9.5">' + b.occ + '%</text>' +
+            '<rect x="135" y="' + (y + 12) + '" width="' + wIn + '" height="8" rx="4" fill="#10B981"/>' +
+            '<text x="' + (142 + wIn) + '" y="' + (y + 20) + '" fill="#6EE7B7" font-family="JetBrains Mono,monospace" font-size="9">' + b.inb + ' in</text>' +
+            '<rect x="135" y="' + (y + 23) + '" width="' + wOut + '" height="8" rx="4" fill="#F59E0B"/>' +
+            '<text x="' + (142 + wOut) + '" y="' + (y + 31) + '" fill="#FCD34D" font-family="JetBrains Mono,monospace" font-size="9">' + b.out + ' out</text>' +
+          '</g>';
+        });
+        svg += '</svg>';
+        document.getElementById('bar-chart-wrap').innerHTML = svg;
+      }
+
+      function renderSLA() {
+        var rows = SLA_ROWS.filter(function (r) { return activeCD === 'REDE' || r.cd === activeCD; });
+        document.getElementById('sla-tbody').innerHTML = rows.map(function (r) {
+          return '<tr>' +
+            '<td><strong style="color:#FFF;">' + r.uf + '</strong></td>' +
+            '<td>' + r.cdLbl + '</td>' +
+            '<td>' + r.fleet + '</td>' +
+            '<td class="mono">' + r.otif + '</td>' +
+            '<td class="mono">' + r.ret + '</td>' +
+            '<td class="mono">' + r.rup + '</td>' +
+            '<td><span class="badge ' + r.st + '">' + r.stLbl + '</span></td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      function renderAlerts() {
+        var list = ALERTS.filter(function (a) {
+          var okCd = activeCD === 'REDE' || a.cd === activeCD;
+          var okCat = activeFlt === 'ALL' || a.cat === activeFlt;
+          return okCd && okCat;
+        });
+        var pending = list.filter(function (a) { return !a.done; }).length;
+        document.getElementById('alert-counter').textContent = pending + ' pendente' + (pending === 1 ? '' : 's');
+        document.getElementById('alert-list').innerHTML = list.map(function (a) {
+          return '<li class="alert-item ' + (a.crit ? 'crit' : '') + (a.done ? ' done' : '') + '">' +
+            '<div><strong>' + a.title + '</strong><span>' + a.desc + '</span></div>' +
+            '<button type="button" class="act-btn" data-aid="' + a.id + '">' + (a.done ? 'Encaminhado ✓' : 'Encaminhar ação') + '</button>' +
+          '</li>';
+        }).join('');
+      }
+
+      function setCD(cd) {
+        activeCD = cd;
+        document.querySelectorAll('.cd-tab').forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-cd') === cd ? 'true' : 'false');
+        });
+        renderKPIs();
+        renderBars();
+        renderSLA();
+        renderAlerts();
+      }
+
+      document.querySelectorAll('.cd-tab').forEach(function (b) {
+        b.addEventListener('click', function () { setCD(b.getAttribute('data-cd')); });
+      });
+      document.querySelectorAll('.map-node').forEach(function (n) {
+        n.addEventListener('click', function () { setCD(n.getAttribute('data-cd-pick')); });
+      });
+      document.querySelectorAll('.flt-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          activeFlt = b.getAttribute('data-flt');
+          document.querySelectorAll('.flt-btn').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          renderAlerts();
+        });
+      });
+      document.getElementById('alert-list').addEventListener('click', function (e) {
+        var btn = e.target.closest('.act-btn');
+        if (!btn) return;
+        var id = Number(btn.getAttribute('data-aid'));
+        var item = ALERTS.find(function (x) { return x.id === id; });
+        if (item) { item.done = !item.done; renderAlerts(); }
+      });
+
+      var dlg = document.getElementById('terms-dialog');
+      document.getElementById('open-terms').addEventListener('click', function () { dlg.showModal(); });
+      document.getElementById('close-terms').addEventListener('click', function () { dlg.close(); });
+
+      setCD('REDE');
+    })();
+  </script>
+</body>
+</html>
