@@ -594,3 +594,6 @@ body.lb-open { overflow: hidden; }
       linear-gradient(180deg, rgba(9, 24, 35, 0) 0%, rgba(9, 24, 35, 0.04) 16%, rgba(9, 24, 35, 0.36) 32%, rgba(9, 24, 35, 0.52) 46%, rgba(9, 24, 35, 0.50) 100%);
   }
 }
+
+/* Kaizen 24/12/2026 (3): no celular, o número 1981 não fica atrás do botão de música */
+@media (max-width: 600px) { .hero-proof > div:first-child { padding-left: 52px; } }
