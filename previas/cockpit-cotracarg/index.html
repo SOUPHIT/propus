@@ -148,7 +148,7 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;justify-content:spac
 <p class="sub">Descarga de navios, ciclo porto → armazém, balança, transbordo e cooperados da Cotracarg, com o consolidado da operação de granel para a Diretoria.</p>
 <p class="units-note"><b>Frentes ilustrativas da operação:</b> Descarga de Navios · Ciclo Porto → Armazém · Armazéns da Retroárea · Balança e Pesagem · Transbordo · Cooperados e Frota · base na Rod. Olívio Nóbrega, São Francisco do Sul/SC.</p>
 </div></div>
-<div class="live" aria-live="off"><span>Relógio simulado</span><strong id="clock">10:42:18</strong><small id="liveState">● Telemetria simulada ativa</small></div>
+<div class="live" aria-live="off"><span>Horário de Brasília</span><strong id="clock">--:--:--</strong><small id="liveState">● Telemetria simulada ativa</small></div>
 </div></header>
 
 <nav class="selector" aria-label="Seletor de frentes"><div class="wrap">
@@ -227,7 +227,7 @@ balanca:{lbl:'Fila na Balança · Giro Lento',f:{prod:.86,exp:.82,occ:1.02,fila:
 chuva:{lbl:'Chuva no Cais · Granel Parado',f:{prod:.62,exp:.58,occ:1.0,fila:2.4,giro:1.55},flags:{nav:'crit',arm:'warn'}}
 };
 var MATS=[['Armazém A','Fertilizantes a granel'],['Armazém B','Grãos'],['Armazém C','Farelo e insumos'],['Armazém D','Granel geral'],['Descarga direta','Cliente final'],['Transbordo','Entre armazéns'],['Produtos perigosos','Granel controlado'],['Pátio de espera','Caminhões aguardando']];
-var cur='normal',unit='all',selMat=0,paused=false,tick=0,clock=10*3600+42*60+18,spark=[];
+var cur='normal',unit='all',selMat=0,paused=false,tick=0,spark=[];
 function fmt(n,d){return n.toLocaleString('pt-BR',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
 function wob(i,a){return paused?0:Math.sin(tick*.7+i*1.3)*a+Math.cos(tick*.31+i)*a*.5}
 function data(u,i){var f=S[cur].f;
@@ -302,7 +302,10 @@ $('alHint').textContent=(unit==='all'?'Operação inteira':U[idx(unit)].name)+' 
 var t=totals(),c=data(U[1],1);
 $('owner').innerHTML='<div><span>Movimentado hoje</span><b>'+fmt(t.exp)+' t</b></div><div><span>Viagens porto → armazém</span><b>'+fmt(Math.round(c.exp/27))+'</b></div><div><span>Caminhões em fila</span><b>'+fmt(t.fila)+'</b></div><div><span>Frentes em atenção</span><b>'+t.al+' de 6</b></div><div><span>Divergência de pesagem</span><b>'+(cur==='balanca'?'1 tíquete em conferência':'Sem divergência')+'</b></div><div><span>Produção por cooperado</span><b>Por cooperado (conceitual)</b></div>'}
 function render(){renderTabs();renderKpis();renderUnits();renderFlow();renderChart();renderMats();renderAlerts();document.querySelectorAll('.scn').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.scn===cur)});
-var t=Math.floor(clock)%86400,p=function(v){return String(v).padStart(2,'0')};$('clock').textContent=p(Math.floor(t/3600))+':'+p(Math.floor(t%3600/60))+':'+p(t%60)}
+updateClock()}
+var fmtClockT=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+function updateClock(){var n=new Date();$('clock').textContent=fmtClockT.format(n).replace(/^24:/,'00:');}
+setInterval(updateClock,1000);
 function pushSpark(){var v=unit==='all'?totals().prod:data(U[idx(unit)],idx(unit)).prod;spark.push(v);if(spark.length>24)spark.shift()}
 function seed(){spark=[];for(var i=0;i<24;i++){tick++;pushSpark()}tick=0}
 function setUnit(id){unit=id;seed();render()}
@@ -311,7 +314,7 @@ function setPaused(v){paused=v;$('pauseBtn').setAttribute('aria-pressed',v);$('p
 $('pauseBtn').addEventListener('click',function(){setPaused(!paused)});
 if(reduce)setPaused(true);
 seed();render();
-setInterval(function(){if(paused)return;tick++;clock+=2;pushSpark();render()},2200);
+setInterval(function(){if(paused)return;tick++;pushSpark();render()},2200);
 })();
 </script>
 </body>
