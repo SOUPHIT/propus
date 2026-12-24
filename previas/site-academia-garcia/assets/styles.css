@@ -415,3 +415,15 @@ section[id]{scroll-margin-top:84px}
   body{padding-bottom:76px}
   .cart-drawer{z-index:130}
 }
+
+/* fix 23/12: espaço entre o nome e o botão Pedido no celular */
+@media(max-width:560px){
+.header-inner{gap:.7rem}
+.brand{flex:1 1 auto;min-width:0;gap:.55rem}
+.brand-text{min-width:0}
+.brand-text strong{font-size:.9rem;line-height:1.12}
+.header-actions{gap:.45rem;flex-shrink:0}
+.cart-pill{padding:.46rem .62rem;font-size:.8rem}
+.header-actions .btn-sm{padding:.5rem .72rem;font-size:.8rem}
+}
+@media(max-width:374px){.brand img.brand-logo{width:44px;height:44px}.brand-text strong{font-size:.84rem}}
