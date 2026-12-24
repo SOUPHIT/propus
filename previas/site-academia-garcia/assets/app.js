@@ -462,4 +462,60 @@
   const dlg = document.getElementById("termsModal");
   document.getElementById("openTermsBtn").addEventListener("click", () => dlg.showModal());
   document.getElementById("closeTermsBtn").addEventListener("click", () => dlg.close());
+
+  // Player de música de treino (só toca ao clicar; entra e sai com fade, como no propus.ia.br)
+  const gymBtn = document.getElementById("gymBtn"), gymAudio = document.getElementById("gymAudio");
+  if (gymBtn && gymAudio) {
+    const GYM_VOL = 0.35, reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const gymState = gymBtn.querySelector(".amb-state");
+    let gymOn = false, gymFade = null;
+    const gymUI = (on) => {
+      gymBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      gymBtn.setAttribute("aria-label", on ? "Pausar música de treino" : "Tocar música de treino");
+      if (gymState) gymState.textContent = on ? "tocando" : "desligado";
+    };
+    const fadeTo = (target, ms, done) => {
+      if (gymFade) cancelAnimationFrame(gymFade);
+      if (reduce) ms = Math.min(ms, 200);
+      const from = gymAudio.volume; let start = null;
+      const step = (ts) => {
+        if (start === null) start = ts;
+        const t = Math.min(1, (ts - start) / ms);
+        const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        gymAudio.volume = Math.max(0, Math.min(1, from + (target - from) * e));
+        if (t < 1) gymFade = requestAnimationFrame(step);
+        else { gymFade = null; if (done) done(); }
+      };
+      gymFade = requestAnimationFrame(step);
+    };
+    gymBtn.addEventListener("click", () => {
+      if (!gymOn) {
+        gymOn = true; gymUI(true);
+        gymAudio.volume = 0;
+        // O MP3 fica hospedado como texto base64 (o deploy aceita só texto); é baixado só no primeiro clique
+        const p = gymAudio.dataset.loaded ? gymAudio.play() : gymLoad().then(() => gymAudio.play());
+        if (p && p.catch) p.catch(() => { gymOn = false; gymUI(false); });
+        fadeTo(GYM_VOL, 1200);
+      } else {
+        gymOn = false; gymUI(false);
+        fadeTo(0, 600, () => { if (!gymOn) gymAudio.pause(); });
+      }
+    });
+    // Aparece depois de rolar, para não cobrir os botões do topo da página (igual ao propus.ia.br)
+    let gymLoading = null;
+    const gymLoad = () => {
+      if (gymAudio.dataset.loaded) return Promise.resolve();
+      if (!gymLoading) gymLoading = fetch("assets/academia-gym-phonk.b64.txt?v=20261223a").then((r) => { if (!r.ok) throw new Error("audio " + r.status); return r.text(); }).then((b64) => {
+        const bin = atob(b64.trim()); const buf = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+        gymAudio.src = URL.createObjectURL(new Blob([buf], { type: "audio/mpeg" }));
+        gymAudio.dataset.loaded = "1";
+      }).catch((e) => { gymLoading = null; throw e; });
+      return gymLoading;
+    };
+    // aparece depois de rolar (igual ao propus.ia.br) e já prepara a música, para o play sair direto do clique (iPhone exige isso)
+    const gymVis = () => { const show = window.scrollY >= 380; gymBtn.classList.toggle("amb-hide", !show); if (show) gymLoad().catch(() => {}); };
+    window.addEventListener("scroll", gymVis, { passive: true });
+    gymVis();
+  }
 })();

@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/logo-academia-garcia.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/foto-salao-hero.svg" fetchpriority="high">
-  <link rel="stylesheet" href="assets/styles.css?v=20261223e">
+  <link rel="stylesheet" href="assets/styles.css?v=20261223f">
 </head>
 <body class="no-js">
   <div class="ambient-aura" aria-hidden="true"></div>
@@ -497,6 +497,7 @@
       <div class="legal-bar">
         <span>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida</span>
         <button class="link-btn" id="openTermsBtn" type="button">Termos da prévia</button>
+        <span class="foot-audio">Música: <a href="https://pixabay.com/music/phonk-sport-phonk-gym-workout-586978/" target="_blank" rel="noopener">"Sport Phonk Gym Workout" por echoes_of_lumen</a> (Pixabay Content License). Trecho com início e fim suavizados para repetição contínua.</span>
       </div>
     </div>
   </footer>
@@ -509,6 +510,13 @@
     </div>
   </dialog>
 
-  <script src="assets/app.js?v=20261223d" defer></script>
+  <script src="assets/app.js?v=20261223e" defer></script>
+
+  <!-- Player de música (canto inferior esquerdo, igual ao som ambiente do propus.ia.br; só toca ao clicar) -->
+  <button class="amb-btn amb-hide" id="gymBtn" type="button" aria-pressed="false" aria-label="Tocar música de treino">
+    <span class="amb-ico" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="amb-txt"><span class="amb-label">Música de treino</span><span class="amb-short" aria-hidden="true">Música</span><span class="amb-sub">Phonk · <span class="amb-state">desligado</span></span></span>
+  </button>
+  <audio id="gymAudio" loop preload="none"></audio>
 </body>
 </html>
