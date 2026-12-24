@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Análise Estratégica 3 Páginas · Cotracarg | Propus</title>
+  <meta name="description" content="Análise executiva em 3 páginas da Cotracarg: Google Business Profile, auditoria do site, mapeamento completo das 12 linhas de serviço, mercado, concorrência e estratégias de crescimento." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="author" content="Propus · Ricardo Rückert · propus.ia.br" />
+  <meta name="copyright" content="© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98" />
+  <link rel="icon" href="logo-cotracarg.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #000338;
+      --navy-mid: #101c66;
+      --green: #00bd50;
+      --green-deep: #008236;
+      --canvas: #dfe5f0;
+      --paper: #f8f9fc;
+      --tint: #edf1f8;
+      --ink: #0d1330;
+      --muted: #465070;
+      --line: rgba(0, 3, 56, 0.14);
+      --warn: #9a3412;
+      --warn-bg: #ffedd5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: 'Inter', system-ui, sans-serif; color: var(--ink);
+      background: var(--canvas); line-height: 1.42; font-size: 11.6px;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 30; background: var(--navy); color: #f4f6fb;
+      padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      border-bottom: 1px solid rgba(255,255,255,.15);
+    }
+    .topbar-links { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .tbtn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px;
+      font-weight: 700; font-size: 12px; text-decoration: none;
+    }
+    .tbtn-green { background: var(--green); color: var(--navy); }
+    .tbtn-out { border: 1px solid rgba(255,255,255,.32); color: #f4f6fb; }
+    .sheet-wrap { padding: 20px 14px 40px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+    .page {
+      position: relative; width: 210mm; min-height: 297mm; max-height: 297mm;
+      background: var(--paper); padding: 10mm 11.5mm 9.5mm;
+      box-shadow: 0 14px 36px rgba(0, 3, 56, 0.16);
+      border: 1px solid var(--line); overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .watermark {
+      position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .watermark span {
+      transform: rotate(-32deg); font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 36px; font-weight: 800; letter-spacing: 4px; white-space: nowrap;
+      color: rgba(0, 3, 56, 0.05); user-select: none;
+    }
+    .page-body { position: relative; z-index: 1; }
+    .p-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding-bottom: 8px; border-bottom: 2px solid var(--navy); margin-bottom: 10px;
+    }
+    .p-head-left { display: flex; align-items: center; gap: 10px; }
+    .logo-pill { background: var(--navy); padding: 6px 11px; border-radius: 8px; display: inline-flex; align-items: center; flex-shrink: 0; }
+    .logo-pill img { height: 24px; width: auto; display: block; }
+    .p-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 800; color: var(--navy); margin: 0; }
+    .p-sub { font-size: 10.5px; color: var(--muted); margin: 2px 0 0; }
+    .p-badge {
+      background: var(--navy); color: #fff; font-weight: 700; font-size: 10px;
+      padding: 4px 10px; border-radius: 999px; letter-spacing: .04em; text-transform: uppercase;
+    }
+    .verdict {
+      background: linear-gradient(110deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: #f4f6fb; border-radius: 10px; padding: 10px 13px; margin-bottom: 10px;
+    }
+    .verdict strong { color: var(--green); }
+    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .kpis-4 { grid-template-columns: repeat(4, 1fr); }
+    .kpi {
+      background: var(--tint); border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px;
+    }
+    .kpi .v { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; }
+    .kpi .l { font-size: 10px; color: var(--muted); margin-top: 1px; }
+    h2.sec {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12.2px; font-weight: 800;
+      color: var(--navy); text-transform: uppercase; letter-spacing: .05em;
+      margin: 10px 0 6px; padding-left: 8px; border-left: 3px solid var(--green);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 9.8px; margin-bottom: 6px; }
+    th, td { border: 1px solid var(--line); padding: 3.6px 5.5px; text-align: left; vertical-align: top; }
+    th { background: var(--navy); color: #f4f6fb; font-weight: 700; font-size: 10px; }
+    tr:nth-child(even) td { background: rgba(0, 3, 56, 0.025); }
+    .prio-alta { color: var(--warn); background: var(--warn-bg); font-weight: 700; padding: 1px 5px; border-radius: 4px; display: inline-block; font-size: 9.5px; }
+    .prio-med { color: var(--navy); background: #dbeafe; font-weight: 700; padding: 1px 5px; border-radius: 4px; display: inline-block; font-size: 9.5px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .box {
+      background: var(--tint); border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px;
+    }
+    .box h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11.2px; color: var(--navy); margin: 0 0 4px; }
+    .box ul { margin: 0; padding-left: 15px; font-size: 10.5px; }
+    .box li { margin-bottom: 3px; }
+    .tag-f { font-weight: 700; color: var(--green-deep); }
+    .tag-e { font-weight: 700; color: #1d4ed8; }
+    .tag-h { font-weight: 700; color: #9a3412; }
+    .p-foot {
+      position: relative; z-index: 1; padding-top: 6px; border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center; font-size: 9.2px; color: var(--muted);
+    }
+    @media screen and (max-width: 820px) {
+      .page { width: 100%; min-height: auto; max-height: none; padding: 16px; }
+      .kpis, .kpis-4, .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+      body { background: #fff; }
+      .topbar { display: none !important; }
+      .sheet-wrap { padding: 0; gap: 0; }
+      .page {
+        width: 210mm; height: 297mm; min-height: 297mm; max-height: 297mm;
+        box-shadow: none; border: 0; page-break-after: always; break-after: page;
+      }
+      .page:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div><strong>Propus · Análise Estratégica Cotracarg (3 Páginas)</strong> · Prévia privada não indexada</div>
+    <div class="topbar-links">
+      <button type="button" class="tbtn tbtn-green" style="border:0;cursor:pointer;" onclick="window.print()">Salvar / Imprimir PDF A4 (3 páginas)</button>
+      <a class="tbtn tbtn-out" href="../site-cotracarg/">Abrir Site Novo Refinado</a>
+      <a class="tbtn tbtn-out" href="../cockpit-cotracarg/">Abrir Cockpit Operacional</a>
+    </div>
+  </div>
+
+  <div class="sheet-wrap">
+    <!-- PAGINA 1 -->
+    <article class="page" id="pagina-1">
+      <div class="watermark" aria-hidden="true"><span>PRÉVIA EXCLUSIVA · PROPUS · propus.ia.br</span></div>
+      <div class="page-body">
+        <header class="p-head">
+          <div class="p-head-left">
+            <span class="logo-pill"><img src="logo-cotracarg.svg" alt="Cotracarg" /></span>
+            <div>
+              <h1 class="p-title">Análise Executiva · Cotracarg</h1>
+              <p class="p-sub">Cooperativa de Transporte de Cargas em Geral · São Francisco do Sul, Itapoá e Imbituba/SC · Dez/2026</p>
+            </div>
+          </div>
+          <span class="p-badge">Página 1 de 3 · Digital &amp; Google</span>
+        </header>
+
+        <div class="verdict">
+          <strong>VEREDITO EXECUTIVO:</strong> A Cotracarg tem porte de gigante regional (<strong>3,63 mi t</strong> e <strong>&gt;R$ 71 mi</strong> em 2025, auditoria externa sem ressalvas e 8 licenças regulatórias críticas), mas sua vitrine digital opera como se estivesse parada em 2021–2023 — deixando contratos B2B e credibilidade na mesa.
+        </div>
+
+        <div class="kpis">
+          <div class="kpi"><div class="v">5,0 ★ (7 aval.)</div><div class="l">Google Business Profile · nota máxima, volume baixíssimo</div></div>
+          <div class="kpi"><div class="v">231 KB / 0 H1</div><div class="l">Home atual (cotracarg.com.br) sem H1 e pesada</div></div>
+          <div class="kpi"><div class="v">6 falhas críticas</div><div class="l">Lorem ipsum ao vivo, CEP errado, Fatma (2018), blog 2021</div></div>
+        </div>
+
+        <h2 class="sec">1. Diagnóstico do Google Business Profile &amp; Presença Digital</h2>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div class="box">
+            <h3>Google Business Profile (verificado)</h3>
+            <ul>
+              <li><span class="tag-f">[Fato]</span> Ficha ativa: <em>COTRACARG - Cooperativa de Transportes de Cargas em Geral</em>, nota <strong>5,0 ★ (7 avaliações)</strong>, categoria única genérica <em>"Serviço de transporte"</em>.</li>
+              <li><span class="tag-f">[Fato]</span> Endereço GBP: Rod. Senador Luiz Henrique da Silveira, 1710 - Acaraí, SFS/SC, CEP <strong>89240-000</strong>; tel. (47) 3444-2772; acessibilidade marcada.</li>
+              <li><span class="tag-f">[Fato]</span> Horário no GBP confirma abertura às 08:00 e fechamento às 17:30 em dias úteis (alinhado ao site: Seg–Sex 08h–12h / 13h30–17h30; Operacional 24h). Grade de fim de semana pendente de validação final.</li>
+              <li><span class="tag-e">[Oportunidade]</span> Adicionar categorias secundárias (Transporte de cargas, Empresa de logística), fotos da frota/certificações e rotina para ampliar avaliações de cooperados e clientes.</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>Redes Sociais &amp; Ecossistema</h3>
+            <ul>
+              <li><span class="tag-f">[Fato]</span> <strong>Instagram (@cotracarg):</strong> perfil ativo em 2026 com posts institucionais e educativos (ex.: berço de atracação, datas comemorativas) — muito mais atualizado que o site.</li>
+              <li><span class="tag-f">[Fato]</span> <strong>LinkedIn:</strong> página ativa listando 46 funcionários vinculados, mas linka <code>http://cotracarg.com.br/</code> (sem HTTPS explícito).</li>
+              <li><span class="tag-f">[Fato]</span> <strong>Ativos úteis subaproveitados:</strong> Line-up Praticagem SFS (<code>praticagemsf.com.br/movimentacoes/</code>), Portal Restrito (<code>cotracarg.projectta.com</code>) e Balanços Sociais 2020–2025 em PDF.</li>
+              <li><span class="tag-h">[Hipótese]</span> Compradores de tradings/indústrias validam fornecedores no Google + site antes de homologar; site desatualizado gera atrito de confiança.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2 class="sec">2. Auditoria Técnica e de Conversão do Site Atual (cotracarg.com.br)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:18%;">Problema</th>
+              <th style="width:31%;">Evidência verificada ao vivo</th>
+              <th style="width:20%;">Impacto</th>
+              <th style="width:9%;">Prio.</th>
+              <th style="width:22%;">Correção recomendada</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Lorem ipsum em produção</strong></td>
+              <td>Página <code>/portfolio/</code> exibe <em>"Image #2 Lorem ipsum dolor sit amet..."</em> e <em>"Image #3 Lorem ipsum..."</em> ao vivo.</td>
+              <td>Quebra imediata de credibilidade institucional em auditoria de cliente B2B.</td>
+              <td><span class="prio-alta">Alta</span></td>
+              <td>Remover/redirecionar <code>/portfolio/</code> e centralizar Balanços em Publicações.</td>
+            </tr>
+            <tr>
+              <td><strong>CEP errado no Contato</strong></td>
+              <td><code>/contato/</code> informa CEP <strong>89.300-279</strong> (faixa de Mafra/SC, inválido no ViaCEP), divergindo do GBP (<strong>89240-000</strong>).</td>
+              <td>Inconsistência NAP (Nome/Endereço/Telefone) prejudica SEO local e cadastros.</td>
+              <td><span class="prio-alta">Alta</span></td>
+              <td>Padronizar Rod. Sen. Luiz Henrique da Silveira (BR-280), 1710, CEP 89240-000.</td>
+            </tr>
+            <tr>
+              <td><strong>0 &lt;h1&gt; e HTML 231 KB</strong></td>
+              <td>Home (231 KB), A Cooperativa (210 KB) e Serviços (200 KB) têm <strong>0 tags &lt;h1&gt;</strong>, menu duplicado 4x e sem meta description em 5/6 páginas.</td>
+              <td>Perda de ranqueamento orgânico no Google e lentidão no 4G de motoristas/clientes.</td>
+              <td><span class="prio-alta">Alta</span></td>
+              <td>Migrar para arquitetura ultraleve (&lt;50 KB), 1 H1 claro e SEO técnico completo.</td>
+            </tr>
+            <tr>
+              <td><strong>Dados desatualizados e contraditórios</strong></td>
+              <td>Meta description cita <em>"mais de 180 caminhões"</em> vs corpo <em>"~150"</em>; Home diz <em>"Quase 20 anos"</em> (já são 23 anos); rodapé <em>"2023"</em>; cita <strong>Fatma</strong> (extinta em 2018, hoje IMA).</td>
+              <td>Sinaliza abandono digital e conflito de dados regulatórios.</td>
+              <td><span class="prio-alta">Alta</span></td>
+              <td>Sincronizar 100% com Balanço Social 2025 (3,63 mi t, IMA/LAC, 23 anos).</td>
+            </tr>
+            <tr>
+              <td><strong>Blog parado em 2021</strong></td>
+              <td>Últimos 4 posts tratam de vacinação Covid-19 e dados portuários de 2020.</td>
+              <td>Sensação de site abandonado há 5 anos.</td>
+              <td><span class="prio-med">Média</span></td>
+              <td>Ocultar blog antigo ou publicar notas trimestrais de movimentação/ESG.</td>
+            </tr>
+            <tr>
+              <td><strong>Serviços e filiais ocultos</strong></td>
+              <td>Site não destaca filiais ativas (Itapoá/Imbituba), OTM, Operador Portuário, depósito, rastreador próprio nem resposta rápida ambiental.</td>
+              <td>Perda de negócios fora do transporte básico porto↔retroárea.</td>
+              <td><span class="prio-alta">Alta</span></td>
+              <td>Criar vitrine completa das 12 linhas + simulador interativo de lote + tracking.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="box" style="margin-top:6px;">
+          <h3>Pré-filtro de Risco Público (Compliance Propus — Uso Interno)</h3>
+          <p style="margin:0;font-size:10.3px;">Verificação pública realizada via operadores do Google (<code>site:jusbrasil.com.br</code>, <code>filetype:pdf</code>, consultas por razão social, presidente e termos de restrição). <strong>Resultado: APROVADA</strong> — sem registro público de falência, recuperação judicial ou execução fiscal grave; CND vigente, parecer de auditoria externa 2025 sem ressalvas e Selo Responsabilidade Social ALESC (2022/2024/2025).</p>
+        </div>
+      </div>
+
+      <footer class="p-foot">
+        <span>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida</span>
+        <span>Fontes: cotracarg.com.br, Balanço Social 2025, Google Maps, Receita Federal (dados públicos)</span>
+      </footer>
+    </article>
+
+    <!-- PAGINA 2 -->
+    <article class="page" id="pagina-2">
+      <div class="watermark" aria-hidden="true"><span>PRÉVIA EXCLUSIVA · PROPUS · propus.ia.br</span></div>
+      <div class="page-body">
+        <header class="p-head">
+          <div class="p-head-left">
+            <span class="logo-pill"><img src="logo-cotracarg.svg" alt="Cotracarg" /></span>
+            <div>
+              <h1 class="p-title">Operação, Porte &amp; Mapeamento Completo de Serviços</h1>
+              <p class="p-sub">Cobertura 100% integral de todas as linhas operacionais, CNAEs, filiais e ativos verificados</p>
+            </div>
+          </div>
+          <span class="p-badge">Página 2 de 3 · Operação</span>
+        </header>
+
+        <div class="kpis kpis-4">
+          <div class="kpi"><div class="v">3.637.682 t</div><div class="l">Movimentação 2025 (+7,27% vs 2024)</div></div>
+          <div class="kpi"><div class="v">&gt; R$ 71 mi</div><div class="l">Faturamento anual 2025 (médio porte)</div></div>
+          <div class="kpi"><div class="v">~150 veículos</div><div class="l">78 cooperados · ~80% seminovos</div></div>
+          <div class="kpi"><div class="v">~93 navios</div><div class="l">Pico 389.224 t (abr) · Piso 147.147 t (mar)</div></div>
+        </div>
+
+        <h2 class="sec">1. Radiografia Operacional (Fatos · Balanço Social 2025 &amp; Site Oficial)</h2>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div class="box">
+            <h3>Estrutura &amp; Sazonalidade</h3>
+            <ul>
+              <li><span class="tag-f">[Fato]</span> Fundada em jul/2003 por 20 motoristas; hoje soma <strong>78 cooperados ativos</strong>, <strong>17 colaboradores</strong> e ~150 caminhões (carretas, trucks e bitrucks).</li>
+              <li><span class="tag-f">[Fato]</span> Em 2025 cresceu <strong>+246.675 t (+7,27%)</strong>, com forte concentração no 2º semestre (julho, setembro e outubro) e pico histórico em abril (389.224 t) vs vale em março (147.147 t — amplitude de 2,64x).</li>
+              <li><span class="tag-f">[Fato]</span> Diretoria liderada por <strong>Valdecir de Mira</strong> (Presidente), Ricardo Zattar de Oliveira (Vice), Anderson R. de Oliveira (Secretário) e Hélio J. da Rosa (Suplente), filiada à OCESC/OCB.</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>Tecnologia, ESG &amp; Governança</h3>
+            <ul>
+              <li><span class="tag-f">[Fato]</span> <strong>Integração Portuária:</strong> dados operacionais do Porto de SFS integrados aos dashboards gerenciais para reduzir tempo de permanência e acelerar o giro da frota.</li>
+              <li><span class="tag-f">[Fato]</span> <strong>Rastreador Próprio:</strong> projeto consolidado em 2025 conectando veículos, Sistema de Gestão Cotracarg e aplicativo dos cooperados.</li>
+              <li><span class="tag-f">[Fato]</span> <strong>Governança &amp; ESG:</strong> auditoria independente sem ressalvas, Comitê de Ética e Compliance criado em 2025, sede com energia solar, segregação de resíduos e Fundo Social local.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2 class="sec">2. Mapeamento Integral das 12 Linhas de Serviço (Zero Omissões)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:4%;">#</th>
+              <th style="width:27%;">Linha de Serviço / Frente</th>
+              <th style="width:45%;">Escopo detalhado e diferenciais</th>
+              <th style="width:24%;">Fonte verificada</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td><strong>Transporte de Granel Porto ↔ Retroárea (Municipal)</strong></td><td>Eixo principal em São Francisco do Sul ligando berços de atracação aos armazéns da retroárea (grãos, fertilizantes e insumos a granel).</td><td>CNAE 4930-2/01 · Balanço 2025 · Site</td></tr>
+            <tr><td>2</td><td><strong>Carga, Descarga de Navios e Transbordos</strong></td><td>Operações contínuas 24h de carga/descarga (~93 navios/ano) e transbordos internos para múltiplos terminais e clientes na retroárea.</td><td>Balanço Social 2025 (P13)</td></tr>
+            <tr><td>3</td><td><strong>Transporte Intermunicipal, Interestadual e Internacional</strong></td><td>Habilitação rodoviária além do perímetro municipal de SFS para rotas estaduais, interestaduais e internacionais.</td><td>CNAE 4930-2/02 · IBAMA</td></tr>
+            <tr><td>4</td><td><strong>Produtos Perigosos e Químicos Controlados</strong></td><td>Transporte especializado com licenças <strong>IBAMA</strong> (interestadual), <strong>Exército (CR)</strong>, <strong>Polícia Federal (CLF)</strong>, <strong>IMA/SC (LAC)</strong>, Polícia Civil, ANTT e INMETRO.</td><td>CNAE 4930-2/03 · Balanço 2025 (P60–62)</td></tr>
+            <tr><td>5</td><td><strong>Atividades de Operador Portuário</strong></td><td>Habilitação societária para atuação integrada em operações portuárias.</td><td>CNAE 5231-1/02 (Receita Federal)</td></tr>
+            <tr><td>6</td><td><strong>Operador de Transporte Multimodal (OTM)</strong></td><td>Enquadramento para integrar transporte rodoviário com modais aquaviário e ferroviário (pátio Rumo/BR-280).</td><td>CNAE 5250-8/05 (Receita Federal)</td></tr>
+            <tr><td>7</td><td><strong>Depósito de Mercadorias para Terceiros</strong></td><td>Escopo para armazenagem complementar de mercadorias de terceiros (exceto armazéns gerais/guarda-móveis).</td><td>CNAE 5211-7/99 (Receita Federal)</td></tr>
+            <tr><td>8</td><td><strong>Presença Multiterminal — Filiais Itapoá e Imbituba</strong></td><td>Além da matriz na BR-280 (SFS), mantém <strong>duas filiais ativas</strong> em Itapoá/SC e Imbituba/SC, cobrindo 3 polos portuários de SC.</td><td>Receita Federal (filiais ativas)</td></tr>
+            <tr><td>9</td><td><strong>Monitoramento 24h, Rastreador Próprio &amp; Dashboards</strong></td><td>100% da frota monitorada 24h, rastreador próprio em integração com ERP/App dos cooperados e dados do Porto SFS + Line-up.</td><td>Balanço Social 2025 (P70) · Site</td></tr>
+            <tr><td>10</td><td><strong>Resposta Rápida a Contingências Ambientais</strong></td><td>Equipe própria de prontidão + terceirizada especializada para contenção, isolamento, limpeza e destinação final de resíduos em sinistros.</td><td>Balanço Social 2025 (P57)</td></tr>
+            <tr><td>11</td><td><strong>Serviços Acessórios (Peças &amp; Locação de Máquinas)</strong></td><td>Comércio varejista de peças/acessórios novos para veículos automotores e aluguel de máquinas/equipamentos industriais sem operador.</td><td>CNAEs 4530-7/03 e 7739-0/99</td></tr>
+            <tr><td>12</td><td><strong>Governança, Compliance, Ouvidoria &amp; Portal Restrito</strong></td><td>Auditoria externa sem ressalvas, Comitê de Ética, Selo ALESC, Ouvidoria confidencial e Portal Restrito (<code>projectta.com</code>).</td><td>Balanço 2025 (P71–72) · Site</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <footer class="p-foot">
+        <span>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida</span>
+        <span>Nota: Todas as 12 linhas acima foram incorporadas no Site Novo Refinado (propus.ia.br/previas/site-cotracarg/).</span>
+      </footer>
+    </article>
+
+    <!-- PAGINA 3 -->
+    <article class="page" id="pagina-3">
+      <div class="watermark" aria-hidden="true"><span>PRÉVIA EXCLUSIVA · PROPUS · propus.ia.br</span></div>
+      <div class="page-body">
+        <header class="p-head">
+          <div class="p-head-left">
+            <span class="logo-pill"><img src="logo-cotracarg.svg" alt="Cotracarg" /></span>
+            <div>
+              <h1 class="p-title">Mercado, Concorrência &amp; Estratégias de Crescimento</h1>
+              <p class="p-sub">Porto de São Francisco do Sul, players regionais, SWOT e plano de expansão contínua</p>
+            </div>
+          </div>
+          <span class="p-badge">Página 3 de 3 · Estratégia</span>
+        </header>
+
+        <h2 class="sec">1. Cenário de Mercado — Porto de São Francisco do Sul (2025–2026)</h2>
+        <div class="kpis kpis-4">
+          <div class="kpi"><div class="v">17,5 mi t</div><div class="l">Recorde do Porto SFS em 2025 (+39% em 3 anos)</div></div>
+          <div class="kpi"><div class="v">2,75 mi t</div><div class="l">Importação de fertilizantes (+10% vs 2024)</div></div>
+          <div class="kpi"><div class="v">~20,8%*</div><div class="l">Relação volumétrica estimada Cotracarg / Porto</div></div>
+          <div class="kpi"><div class="v">R$ 27 mi + TUP</div><div class="l">Obras BR-280/armazéns + novo Terminal Bunge (nov/26)</div></div>
+        </div>
+        <p style="margin:0 0 8px;font-size:10px;color:var(--muted);">
+          <span class="tag-f">[Fatos]</span> Fontes: SECOM/SC (jan–fev/2026), DatamarNews (jan e nov/2026), Portogente (jul/2026) e NSCTotal. Grãos representam ~35% da movimentação do porto; o novo <strong>Bunge Terminal Graneleiro de SFS (TUP)</strong> iniciou embarques em 02/11/2026. <span class="tag-e">[*Estimativa comparativa]</span> 3,637 mi t da Cotracarg ÷ 17,5 mi t do Porto = 20,8% (parte inclui transbordos internos na retroárea).
+        </p>
+
+        <h2 class="sec">2. Mapa de Concorrência e Ecossistema Regional (Nomes Reais com Fonte)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:23%;">Grupo / Player</th>
+              <th style="width:28%;">Atuação verificada</th>
+              <th style="width:29%;">Relação com a Cotracarg</th>
+              <th style="width:20%;">Fonte pública</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Cootravale</strong> (Videira/SC)</td>
+              <td>Cooperativa de transporte desde 1995; fechou parceria Fecoagro (2025) para fertilizantes nos portos de SC.</td>
+              <td>Concorrente cooperativista em rotas rodoviárias de fertilizantes e grãos.</td>
+              <td>cootravale.com.br · Fecoagro</td>
+            </tr>
+            <tr>
+              <td><strong>Cootrasul</strong> (Xaxim/SC) &amp; <strong>Coopercarga</strong> (SC)</td>
+              <td>Cooperativas catarinenses de transporte rodoviário e logística interestadual.</td>
+              <td>Concorrentes em cargas intermunicipais/interestaduais e licitações B2B.</td>
+              <td>cootrasul.com.br · OCESC</td>
+            </tr>
+            <tr>
+              <td><strong>Global Intermodal</strong> (SFS)</td>
+              <td>A 6 km do Porto junto à malha Rumo; movimenta soja, milho, trigo e fertilizantes.</td>
+              <td>Concorrente em transbordo/multimodal e potencial parceiro de ponta rodoviária.</td>
+              <td>globalintermodal.com.br</td>
+            </tr>
+            <tr>
+              <td><strong>Logimodal, Rocha Terminais, Full Port 8, Master Op.</strong></td>
+              <td>Operadores portuários de granel sólido/líquido e armazenagem em SFS (Master vizinha na BR-280, nº 2100).</td>
+              <td>Concorrem na captura integrada porto↔armazém, mas contratam frota cooperativa em picos.</td>
+              <td>portosaofrancisco.com.br</td>
+            </tr>
+            <tr>
+              <td><strong>Terlogs (Marubeni)</strong> &amp; <strong>Bunge TUP</strong></td>
+              <td>Terminais graneleiros de grande escala em SFS (Terlogs: 180 mil t; Bunge: novo TUP nov/2026).</td>
+              <td>Grandes geradores de demanda; risco de verticalização se não houver SLA superior.</td>
+              <td>terlogs.com.br · DatamarNews</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 class="sec">3. Vantagens, Desvantagens &amp; Oportunidades</h2>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div class="box">
+            <h3>Vantagens Competitivas [Fatos]</h3>
+            <ul>
+              <li><strong>Escala local imbatível:</strong> ~150 caminhões (80% seminovos) colados à BR-280 e à retroárea.</li>
+              <li><strong>Barreira regulatória alta:</strong> combo IMA + IBAMA + Exército (CR) + PF (CLF) + auditoria sem ressalvas elimina concorrentes informais.</li>
+              <li><strong>3 polos portuários ativos:</strong> Matriz SFS + Filiais Itapoá e Imbituba.</li>
+              <li><strong>Tecnologia própria:</strong> rastreador próprio + dashboards integrados ao Porto SFS.</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>Desvantagens &amp; Riscos [Fatos + Hipóteses]</h3>
+            <ul>
+              <li><strong>Sazonalidade severa (2,64x):</strong> vale de 147 mil t (mar) vs pico de 389 mil t (abr) pressiona ociosidade de cooperados.</li>
+              <li><strong>Vitrine digital fraca:</strong> site desatualizado com <em>Lorem ipsum</em>, CEP errado e apenas 7 avaliações no Google.</li>
+              <li><strong>Subcomunicação de portfólio:</strong> mercado enxerga "só granel SFS" e desconhece produtos perigosos, OTM e filiais Itapoá/Imbituba.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2 class="sec">4. Cinco Estratégias Práticas de Crescimento Contínuo</h2>
+        <div class="box">
+          <ul>
+            <li><strong>1. Capturar a onda do novo Terminal Bunge (TUP) e fertilizantes (+10%/ano) [Oportunidade imediata]:</strong> ofertar pacote dedicado de giro rápido com SLA transparente via dashboards integrados ao porto e Cockpit Operacional ao vivo para embarcadores.</li>
+            <li><strong>2. Comercializar ativamente Produtos Perigosos/Controlados (margem maior) [Hipótese de margem]:</strong> usar o combo raro IBAMA + Exército + PF + Prontidão Ambiental para fechar contratos industriais de químicos/insumos fora da safra de grãos, suavizando o vale de 1º trimestre.</li>
+            <li><strong>3. Ativar comercialmente as filiais de Itapoá e Imbituba + OTM:</strong> estruturar landing pages locais e abordagem B2B nos três polos portuários, transformando a Cotracarg em solução multiterminal catarinense.</li>
+            <li><strong>4. Reposicionar a vitrine digital e o Google Business Profile (custo baixo, retorno rápido):</strong> substituir o site atual pela nova versão refinada (&lt;50 KB, simulador de lote, 12 linhas claras, rastreamento GA4/Ads) e elevar avaliações no Google de 7 para 50+ em 90 dias.</li>
+            <li><strong>5. Transformar governança e ESG em arma de licitação:</strong> destacar Selo ALESC, auditoria sem ressalvas, energia solar e resposta rápida ambiental nos dossiers comerciais exigidos por tradings multinacionais.</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="p-foot">
+        <span>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida</span>
+        <span>Propus · Engenharia de Prompt e Inteligência Artificial Especializada · WhatsApp (47) 99172-2080</span>
+      </footer>
+    </article>
+  </div>
+</body>
+</html>
