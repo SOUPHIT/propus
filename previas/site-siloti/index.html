@@ -14,6 +14,18 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- FUNDO CINEMATOGRÁFICO CONTROLADO PELA ROLAGEM -->
+  <div class="cine-bg" aria-hidden="true">
+    <picture class="cine-poster">
+      <source id="cine-poster-webp" type="image/webp">
+      <img id="cine-poster-img" alt="" width="854" height="480" decoding="async">
+    </picture>
+    <video id="cine-video" class="cine-video" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+    <div class="cine-scrim"></div>
+    <div class="cine-grain"></div>
+    <div class="cine-letterbox"></div>
+  </div>
+  <div class="cine-progress" aria-hidden="true"><span id="cine-progress-bar"></span></div>
   <div class="homage-ribbon">
     <span>Prévia privada preparada com gratidão e respeito à história da família Siloti · Loja vitrine DEMO (sem cobrança online)</span>
   </div>
@@ -39,7 +51,7 @@
 
   <main id="topo">
     <!-- HERO EDITORIAL -->
-    <section class="hero" data-bg-asset="hero-milho-silos">
+    <section class="hero">
       <div class="hero-scrim"></div>
       <div class="container hero-content">
         <div class="hero-kicker">
@@ -299,7 +311,33 @@
     </div>
   </div>
 
+  <!-- PLAYER DE MÚSICA DE FUNDO (desligado por padrão) -->
+  <div class="music-dock" id="music-dock">
+    <div class="music-panel" id="music-panel" role="dialog" aria-label="Música de fundo" hidden>
+      <div class="music-head">
+        <strong>Trilha sonora</strong>
+        <button type="button" class="music-close" id="music-close" aria-label="Fechar opções de música">✕</button>
+      </div>
+      <p class="music-note">Instrumental, começa desligada. Escolha uma das três trilhas:</p>
+      <div class="music-tracks" role="radiogroup" aria-label="Escolha da trilha">
+        <button type="button" class="music-track" role="radio" aria-checked="true" data-src="media/trilha-1-viola-campo.mp3" data-id="1" data-track="musica_trilha_1"><span class="mt-num">1</span><span><b>Viola e campo</b><small>“Wind Leaves” · violão country instrumental</small></span></button>
+        <button type="button" class="music-track" role="radio" aria-checked="false" data-src="media/trilha-2-sertanejo-raiz.mp3" data-id="2" data-track="musica_trilha_2"><span class="mt-num">2</span><span><b>Sertanejo raiz / country acústico</b><small>“Relaxing Country” · violão e clima de roça</small></span></button>
+        <button type="button" class="music-track" role="radio" aria-checked="false" data-src="media/trilha-3-folk-acustico.mp3" data-id="3" data-track="musica_trilha_3"><span class="mt-num">3</span><span><b>Folk acústico caloroso</b><small>“Hope and Kindness” · violão suave</small></span></button>
+      </div>
+      <div class="music-controls">
+        <button type="button" class="music-play" id="music-play" aria-pressed="false" data-track="musica_play_pause">▶ Tocar</button>
+        <label class="music-vol"><span>Volume</span><input type="range" id="music-volume" min="0" max="100" value="35" aria-label="Volume da música"></label>
+      </div>
+      <p class="music-credit">Trilhas instrumentais Mixkit · Mixkit Stock Music Free License</p>
+    </div>
+    <button type="button" class="music-fab" id="music-fab" aria-expanded="false" aria-controls="music-panel" aria-label="Abrir música de fundo" data-track="musica_abrir">
+      <span class="music-ico" aria-hidden="true">♪</span><span class="music-fab-label">Música</span>
+    </button>
+    <audio id="bg-audio" loop preload="none"></audio>
+  </div>
+
   <script src="assets/media.js"></script>
   <script src="app.js"></script>
+  <script src="cine.js"></script>
 </body>
 </html>
