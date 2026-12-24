@@ -16,360 +16,253 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 <style>
-:root {
---navy: #000338;
---navy-mid: #0b1457;
---navy-soft: #142173;
---green: #00bd50;
---green-deep: #008638;
---green-tint: rgba(0, 189, 80, 0.12);
---canvas: #eaedf4;
---surface-1: #f4f6fb;
---surface-2: #e1e6f0;
---ink: #0a102e;
---ink-muted: #424b6b;
---line: rgba(0, 3, 56, 0.11);
---line-light: rgba(255, 255, 255, 0.14);
---radius-lg: 28px;
---radius-md: 18px;
---ease-out: cubic-bezier(0.16, 1, 0.3, 1);
---section-py: clamp(4.2rem, 7vw, 7.2rem);
---text-hero: clamp(2.25rem, 1.3rem + 3.4vw, 4.15rem);
---text-h2: clamp(1.7rem, 1.15rem + 2vw, 2.85rem);
---text-body: clamp(0.97rem, 0.94rem + 0.14vw, 1.05rem);
+:root{
+--navy:#000338;--navy-mid:#0b195c;--ocean:#0e5a8a;--petrol:#09223b;--petrol-2:#103a57;
+--green:#00bd50;--green-deep:#007d34;--green-tint:rgba(0,189,80,.13);
+--amber:#f2b84b;--amber-deep:#9e6208;--amber-tint:rgba(242,184,75,.2);
+--ocean-tint:rgba(14,90,138,.12);
+--sand:#f2efe8;--sand-card:#faf8f3;--mist:#e5ecf6;--mist-card:#f6f9fd;
+--ink:#0b112e;--ink-muted:#424c6b;--line:rgba(0,3,56,.11);--line-light:rgba(255,255,255,.15);
+--r-lg:26px;--r-md:18px;--ease:cubic-bezier(.16,1,.3,1);
+--py:clamp(4rem,6.8vw,6.8rem);
+--t-hero:clamp(2.2rem,1.25rem + 3.3vw,4.05rem);
+--t-h2:clamp(1.68rem,1.1rem + 2vw,2.78rem);
+--t-body:clamp(.96rem,.93rem + .14vw,1.04rem);
 }
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-margin: 0;
-font-family: 'Inter', system-ui, -apple-system, sans-serif;
-font-size: var(--text-body);
-line-height: 1.62;
-color: var(--ink);
-background-color: var(--canvas);
-background-image:
-radial-gradient(circle at 12% 8%, rgba(0, 189, 80, 0.08), transparent 34%),
-radial-gradient(circle at 88% 28%, rgba(0, 3, 56, 0.07), transparent 38%);
-overflow-x: hidden;
-}
-h1, h2, h3, h4 {
-font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-margin: 0;
-line-height: 1.1;
-letter-spacing: -0.028em;
-text-wrap: balance;
-}
-p { margin: 0; text-wrap: pretty; }
-img { max-width: 100%; height: auto; display: block; }
-a { color: inherit; text-decoration: none; }
-:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 6px; }
-.num { font-variant-numeric: tabular-nums; }
-.container { width: min(1220px, 100% - 2.4rem); margin-inline: auto; }
-.skip-link {
-position: absolute; left: -999px; top: 0; background: var(--navy); color: #fff;
-padding: .7rem 1.1rem; z-index: 999; font-weight: 600;
-}
-.skip-link:focus { left: 1rem; top: 1rem; }
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Inter',system-ui,sans-serif;font-size:var(--t-body);line-height:1.62;color:var(--ink);background:var(--sand);overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Plus Jakarta Sans',system-ui,sans-serif;margin:0;line-height:1.1;letter-spacing:-.028em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+img,video{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
+.num{font-variant-numeric:tabular-nums}
+.container{width:min(1220px,100% - 2.2rem);margin-inline:auto}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--navy);color:#fff;padding:.7rem 1.1rem;z-index:999;font-weight:700}
+.skip-link:focus{left:1rem;top:1rem}
+
 /* Header */
-.site-header {
-position: sticky; top: 0; z-index: 80;
-background: rgba(0, 3, 56, 0.92);
-backdrop-filter: blur(12px);
-border-bottom: 1px solid var(--line-light);
-}
-.header-inner {
-display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-min-height: 74px;
-}
-.brand-link { display: inline-flex; align-items: center; gap: .75rem; padding: 4px 0; flex-shrink: 0; }
-.brand-link img { height: 34px; width: auto; }
-.nav-links { display: flex; align-items: center; gap: 1.6rem; color: #e7ecf7; font-weight: 500; font-size: .95rem; }
-.nav-links a { position: relative; padding: .35rem 0; transition: color .25s var(--ease-out); }
-.nav-links a:hover { color: var(--green); }
-.header-actions { display: flex; align-items: center; gap: .7rem; }
-.btn {
-display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
-font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: .94rem;
-padding: .82rem 1.35rem; border-radius: 999px; border: 1px solid transparent;
-cursor: pointer; transition: transform .25s var(--ease-out), background-color .25s var(--ease-out), border-color .25s;
-white-space: normal; text-align: center;
-}
-.btn:hover { transform: translateY(-2px); }
-.btn-primary { background: var(--green); color: var(--navy); }
-.btn-primary:hover { background: #16d163; }
-.btn-outline-light { background: rgba(255, 255, 255, 0.08); color: #f4f6fb; border-color: rgba(255, 255, 255, 0.28); }
-.btn-outline-light:hover { background: rgba(255, 255, 255, 0.16); border-color: #fff; }
-.btn-navy { background: var(--navy); color: #f4f6fb; }
-.btn-navy:hover { background: var(--navy-mid); }
-.menu-toggle {
-display: none; background: rgba(255,255,255,.1); color: #fff;
-border: 1px solid rgba(255,255,255,.22); border-radius: 10px;
-padding: .5rem .75rem; font-weight: 600; cursor: pointer;
-}
-.mobile-nav {
-display: none; flex-direction: column; gap: .5rem; padding: .8rem 1.2rem 1.2rem;
-background: var(--navy); border-top: 1px solid var(--line-light);
-}
-.mobile-nav.open { display: flex; }
-.mobile-nav a { color: #eef2fa; padding: .55rem .4rem; font-weight: 600; border-bottom: 1px solid rgba(255,255,255,.07); }
-/* Hero */
-.hero {
-position: relative; color: #f4f6fb; overflow: hidden;
-background: var(--navy);
-padding: clamp(3.4rem, 6vw, 5.5rem) 0 clamp(6rem, 9vw, 8.5rem);
-}
-.hero-bg {
-position: absolute; inset: 0; z-index: 0;
-}
-.hero-bg img {
-width: 100%; height: 100%; object-fit: cover; object-position: center 45%;
-opacity: .42; transform: scale(1.02);
-}
-.hero-bg::after {
-content: ""; position: absolute; inset: 0;
-background: linear-gradient(108deg, rgba(0, 3, 56, 0.94) 10%, rgba(0, 3, 56, 0.78) 54%, rgba(6, 16, 78, 0.62) 100%);
-}
-.hero-grid {
-position: relative; z-index: 2;
-display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .82fr);
-gap: clamp(2rem, 4vw, 3.8rem); align-items: end;
-}
-.kicker {
-display: inline-flex; align-items: center; gap: .5rem;
-font-size: .78rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
-color: var(--green); background: rgba(0, 189, 80, 0.14);
-border: 1px solid rgba(0, 189, 80, 0.34); padding: .42rem .9rem; border-radius: 999px;
-margin-bottom: 1.25rem;
-}
-.hero h1 { font-size: var(--text-hero); color: #f8fafd; margin-bottom: 1.2rem; }
-.hero h1 .accent { color: var(--green); }
-.hero-sub { font-size: clamp(1.02rem, .98rem + .3vw, 1.18rem); color: #d5ddf0; max-width: 56ch; margin-bottom: 1.8rem; }
-.hero-ctas { display: flex; flex-wrap: wrap; gap: .85rem; margin-bottom: 1.8rem; }
-.hero-trust {
-display: flex; flex-wrap: wrap; gap: .75rem 1.4rem;
-font-size: .88rem; color: #c8d2eb;
-}
-.hero-trust span { display: inline-flex; align-items: center; gap: .4rem; }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); display: inline-block; flex-shrink: 0; }
-.hero-card {
-background: rgba(8, 16, 74, 0.82);
-border: 1px solid rgba(255, 255, 255, 0.16);
-border-radius: var(--radius-lg);
-padding: 1.65rem;
-backdrop-filter: blur(10px);
-}
-.hero-card-label { font-size: .76rem; text-transform: uppercase; letter-spacing: .08em; color: var(--green); font-weight: 700; margin-bottom: .75rem; }
-.hero-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.15rem; }
-.metric-box { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: .95rem; }
-.metric-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.55rem; font-weight: 800; color: #fff; line-height: 1.1; }
-.metric-lbl { font-size: .8rem; color: #c6d0e9; margin-top: .25rem; }
-.hero-card-foot {
-font-size: .82rem; color: #bfc9e4; padding-top: .95rem; border-top: 1px solid rgba(255,255,255,0.12);
-display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap;
-}
-.curve-divider {
-position: absolute; left: 0; right: 0; bottom: -1px; z-index: 3; line-height: 0; pointer-events: none;
-}
-.curve-divider svg { width: 100%; height: clamp(42px, 5.5vw, 76px); display: block; }
-/* Faixa prova */
-.proof-strip { margin-top: -1.4rem; position: relative; z-index: 4; }
-.proof-inner {
-background: var(--surface-1); border: 1px solid var(--line);
-border-radius: var(--radius-lg); padding: 1.35rem 1.8rem;
-display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem;
-}
-.proof-item strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.35rem; color: var(--navy); }
-.proof-item span { font-size: .86rem; color: var(--ink-muted); }
-/* Secoes gerais */
-section.band { padding: var(--section-py) 0; position: relative; }
-.section-head { max-width: 66ch; margin-bottom: clamp(2rem, 4vw, 3.2rem); }
-.section-kicker {
-display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .09em;
-text-transform: uppercase; color: var(--green-deep); margin-bottom: .55rem;
-}
-.section-head h2 { font-size: var(--text-h2); color: var(--navy); margin-bottom: .75rem; }
-.section-head p { color: var(--ink-muted); max-width: 62ch; }
-/* Bento Servicos (todas as linhas) */
-.bento {
-display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.25rem;
-}
-.card, .unit-card, .sim-panel, .sim-result, .sede-card, .cert-item { min-width: 0; overflow-wrap: break-word; }
-.card {
-background: var(--surface-1); border: 1px solid var(--line);
-border-radius: var(--radius-lg); padding: 1.65rem;
-transition: transform .3s var(--ease-out), border-color .3s;
-}
-.card:hover { transform: translateY(-4px); border-color: rgba(0, 189, 80, 0.45); }
-.span-7 { grid-column: span 7; }
-.span-5 { grid-column: span 5; }
-.span-6 { grid-column: span 6; }
-.span-4 { grid-column: span 4; }
-.span-12 { grid-column: span 12; }
-.card-tag {
-display: inline-block; font-size: .74rem; font-weight: 700; text-transform: uppercase;
-letter-spacing: .07em; color: var(--navy); background: var(--green-tint);
-padding: .3rem .72rem; border-radius: 999px; margin-bottom: .85rem;
-}
-.card h3 { font-size: 1.28rem; color: var(--navy); margin-bottom: .6rem; }
-.card p { color: var(--ink-muted); font-size: .95rem; }
-.card-list { margin: .95rem 0 0; padding: 0; list-style: none; display: grid; gap: .48rem; }
-.card-list li { position: relative; padding-left: 1.15rem; font-size: .92rem; color: var(--ink); }
-.card-list li::before {
-content: ""; position: absolute; left: 0; top: .56rem; width: 7px; height: 7px;
-border-radius: 50%; background: var(--green-deep);
-}
-.photo-card { padding: 0; overflow: hidden; display: grid; grid-template-columns: 1.05fr 1fr; }
-.photo-card .photo-wrap { position: relative; min-height: 260px; background: var(--navy); }
-.photo-card .photo-wrap img { width: 100%; height: 100%; object-fit: cover; }
-.photo-card .photo-body { padding: 1.7rem; display: flex; flex-direction: column; justify-content: center; }
-/* Simulador Interacao por Nicho v1 */
-.sim-band {
-background: linear-gradient(155deg, #dfe6f4 0%, #e9eef7 55%, #dce9e4 100%);
-border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-}
-.sim-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 1.6rem; align-items: stretch; }
-.sim-panel {
-background: var(--surface-1); border: 1px solid var(--line);
-border-radius: var(--radius-lg); padding: 1.8rem;
-}
-.sim-result {
-background: var(--navy); color: #f4f6fb;
-border-radius: var(--radius-lg); padding: 1.85rem;
-display: flex; flex-direction: column; justify-content: space-between; gap: 1.3rem;
-}
-.field { margin-bottom: 1.25rem; }
-.field label { display: flex; justify-content: space-between; font-weight: 700; font-size: .9rem; color: var(--navy); margin-bottom: .5rem; }
-.pill-group { display: flex; flex-wrap: wrap; gap: .5rem; }
-.pill-btn {
-background: var(--surface-2); color: var(--navy); border: 1px solid var(--line);
-border-radius: 999px; padding: .52rem .92rem; font-weight: 600; font-size: .86rem; cursor: pointer;
-transition: background-color .2s, color .2s, border-color .2s;
-}
-.pill-btn[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
-input[type="range"] { width: 100%; accent-color: var(--green-deep); cursor: pointer; height: 8px; }
-.res-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
-.res-kpi { background: rgba(255,255,255,0.07); border: 1px solid var(--line-light); border-radius: 16px; padding: 1rem; }
-.res-kpi strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.55rem; color: var(--green); }
-.res-kpi span { font-size: .8rem; color: #cfd8ef; }
-.res-badges { display: flex; flex-wrap: wrap; gap: .45rem; }
-.res-badge {
-font-size: .76rem; font-weight: 600; color: #eef2fb;
-background: rgba(0, 189, 80, 0.18); border: 1px solid rgba(0, 189, 80, 0.36);
-padding: .28rem .68rem; border-radius: 999px;
-}
-.sim-note { font-size: .78rem; color: #b7c3e2; }
-/* Faixa escura Certificacoes e Governanca */
-.dark-band {
-background: var(--navy); color: #eef2fb;
-padding: clamp(5rem, 8vw, 7.8rem) 0;
-position: relative; overflow: hidden;
-}
-.dark-band .section-kicker { color: var(--green); }
-.dark-band .section-head h2 { color: #f8fafd; }
-.dark-band .section-head p { color: #c7d1eb; }
-.gov-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 2rem; align-items: start; }
-.cert-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
-.cert-item {
-background: rgba(255,255,255,0.06); border: 1px solid var(--line-light);
-border-radius: var(--radius-md); padding: 1.05rem 1.15rem;
-}
-.cert-item strong { display: block; color: var(--green); font-size: .95rem; margin-bottom: .25rem; }
-.cert-item span { font-size: .85rem; color: #d3dcf2; }
-.sede-card {
-background: rgba(255,255,255,0.06); border: 1px solid var(--line-light);
-border-radius: var(--radius-lg); overflow: hidden;
-}
-.sede-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-.sede-body { padding: 1.4rem; }
-.sede-body h3 { color: #fff; font-size: 1.2rem; margin-bottom: .5rem; }
-.sede-body p { color: #cbd5ee; font-size: .9rem; margin-bottom: .9rem; }
-.portal-links { display: flex; flex-wrap: wrap; gap: .6rem; }
-/* Unidades e Contato + FAQ */
-.units-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; margin-bottom: 2rem; }
-.unit-card {
-background: var(--surface-1); border: 1px solid var(--line);
-border-radius: var(--radius-md); padding: 1.4rem;
-}
-.unit-badge {
-display: inline-block; font-size: .72rem; font-weight: 700; text-transform: uppercase;
-letter-spacing: .07em; padding: .24rem .62rem; border-radius: 999px;
-background: var(--navy); color: #fff; margin-bottom: .7rem;
-}
-.unit-card h3 { font-size: 1.15rem; color: var(--navy); margin-bottom: .4rem; }
-.unit-card p { font-size: .9rem; color: var(--ink-muted); }
-.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
-.faq-list { display: grid; gap: .75rem; }
-details.faq-item {
-background: var(--surface-1); border: 1px solid var(--line);
-border-radius: var(--radius-md); padding: 1rem 1.2rem;
-}
-details.faq-item summary {
-cursor: pointer; font-weight: 700; color: var(--navy); list-style: none;
-display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-}
-details.faq-item summary::after { content: "+"; font-size: 1.25rem; color: var(--green-deep); }
-details.faq-item[open] summary::after { content: "−"; }
-details.faq-item p { margin-top: .7rem; color: var(--ink-muted); font-size: .92rem; }
+.site-header{position:sticky;top:0;z-index:80;background:rgba(0,3,56,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-light)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:72px}
+.brand-link{display:inline-flex;align-items:center;padding:4px 0;flex-shrink:0}
+.brand-link img{height:34px;width:auto}
+.nav-links{display:flex;align-items:center;gap:1.5rem;color:#e7ecf7;font-weight:500;font-size:.94rem}
+.nav-links a{padding:.35rem 0;transition:color .25s var(--ease)}
+.nav-links a:hover{color:var(--amber)}
+.header-actions{display:flex;align-items:center;gap:.7rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.93rem;padding:.8rem 1.32rem;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:transform .25s var(--ease),background-color .25s,border-color .25s,box-shadow .25s;text-align:center}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,3,56,.18)}
+.btn-primary{background:linear-gradient(135deg,var(--green) 0%,#14d665 100%);color:var(--navy)}
+.btn-amber{background:linear-gradient(135deg,var(--amber) 0%,#f7cb72 100%);color:var(--navy)}
+.btn-outline-light{background:rgba(255,255,255,.09);color:#f6f8fd;border-color:rgba(255,255,255,.32)}
+.btn-outline-light:hover{background:rgba(255,255,255,.18);border-color:#fff}
+.btn-navy{background:var(--navy);color:#f6f8fd}
+.btn-navy:hover{background:var(--ocean)}
+.menu-toggle{display:none;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:.48rem .78rem;font-weight:700;cursor:pointer}
+.mobile-nav{display:none;flex-direction:column;gap:.45rem;padding:.8rem 1.1rem 1.15rem;background:var(--navy);border-top:1px solid var(--line-light)}
+.mobile-nav.open{display:flex}
+.mobile-nav a{color:#eef2fa;padding:.52rem .4rem;font-weight:600;border-bottom:1px solid rgba(255,255,255,.08)}
+
+/* Hero com Video Real da Cotracarg + Parallax */
+.hero{position:relative;color:#f5f8fd;overflow:hidden;background:var(--navy);padding:clamp(3.2rem,5.5vw,5.2rem) 0 clamp(5.8rem,8.5vw,8rem)}
+.hero-bg{position:absolute;inset:0;z-index:0;will-change:transform;transform:scale(1.04)}
+.hero-bg img,.hero-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 46%}
+.hero-bg video{opacity:0;transition:opacity .9s var(--ease)}
+.hero-bg video.vid-ready{opacity:.54}
+.hero-bg img{opacity:.44;transition:opacity .7s var(--ease)}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(106deg,rgba(0,3,56,.91) 8%,rgba(9,34,59,.74) 52%,rgba(14,90,138,.48) 100%)}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.82fr);gap:clamp(1.8rem,4vw,3.6rem);align-items:end}
+.kicker{display:inline-flex;align-items:center;gap:.55rem;font-size:.77rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--amber);background:rgba(242,184,75,.14);border:1px solid rgba(242,184,75,.4);padding:.42rem .92rem;border-radius:999px;margin-bottom:1.15rem}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(0,189,80,.7);animation:pulseDot 2.2s infinite}
+@keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(0,189,80,.7)}70%{box-shadow:0 0 0 10px rgba(0,189,80,0)}100%{box-shadow:0 0 0 0 rgba(0,189,80,0)}}
+.hero h1{font-size:var(--t-hero);color:#fff;margin-bottom:1.15rem}
+.hero h1 .accent{color:var(--green)}
+.hero h1 .gold{color:var(--amber)}
+.hero-sub{font-size:clamp(1rem,.97rem + .28vw,1.15rem);color:#dbe5f5;max-width:56ch;margin-bottom:1.7rem}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.6rem}
+.hero-trust{display:flex;flex-wrap:wrap;gap:.7rem 1.35rem;font-size:.87rem;color:#cfe0f5}
+.hero-trust span{display:inline-flex;align-items:center;gap:.4rem}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--amber);display:inline-block;flex-shrink:0}
+.hero-card{background:linear-gradient(155deg,rgba(9,34,59,.88) 0%,rgba(0,3,56,.86) 100%);border:1px solid rgba(242,184,75,.3);border-radius:var(--r-lg);padding:1.6rem;backdrop-filter:blur(10px);box-shadow:0 20px 44px rgba(0,0,0,.28)}
+.hero-card-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--amber);font-weight:700;margin-bottom:.75rem}
+.hero-metrics{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1.1rem}
+.metric-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:.9rem;transition:transform .25s var(--ease),border-color .25s}
+.metric-box:hover{transform:translateY(-3px);border-color:var(--green)}
+.metric-val{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.52rem;font-weight:800;color:#fff;line-height:1.1}
+.metric-lbl{font-size:.79rem;color:#cad8ee;margin-top:.22rem}
+.hero-card-foot{font-size:.81rem;color:#c5d4ec;padding-top:.9rem;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+.vid-ctrl{background:rgba(0,3,56,.62);color:#eef3fb;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.3rem .75rem;font-size:.76rem;font-weight:600;cursor:pointer}
+.vid-ctrl:hover{border-color:var(--amber);color:var(--amber)}
+.curve-divider{position:absolute;left:0;right:0;bottom:-1px;z-index:3;line-height:0;pointer-events:none}
+.curve-divider svg{width:100%;height:clamp(42px,5.2vw,74px);display:block}
+
+/* Faixa Prova (Areia Editorial Quente) */
+.proof-strip{margin-top:-1.5rem;position:relative;z-index:4}
+.proof-inner{background:linear-gradient(135deg,#faf7f0 0%,#f1ebdd 100%);border:1px solid rgba(158,98,8,.22);border-radius:var(--r-lg);padding:1.35rem 1.75rem;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.15rem;box-shadow:0 12px 30px rgba(0,3,56,.08)}
+.proof-item strong{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:1.38rem;color:var(--navy)}
+.proof-item span{font-size:.85rem;color:var(--ink-muted)}
+.proof-item b{color:var(--amber-deep)}
+
+/* Secao Operacao Real em Video (Azul Petroleo Oceanico) */
+.op-band{background:linear-gradient(145deg,var(--petrol) 0%,var(--petrol-2) 56%,#0b2e47 100%);color:#f2f6fc;padding:var(--py) 0;position:relative;margin-top:3rem}
+.op-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.85fr);gap:2rem;align-items:center}
+.video-stage{position:relative;border-radius:var(--r-lg);overflow:hidden;border:1px solid rgba(242,184,75,.32);background:#04111f;box-shadow:0 22px 50px rgba(0,0,0,.35);aspect-ratio:16/9}
+.video-stage img,.video-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.video-stage video{opacity:0;transition:opacity .8s var(--ease)}
+.video-stage video.vid-ready{opacity:1}
+.video-bar{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(4,17,31,.76);backdrop-filter:blur(8px);padding:.45rem .8rem;border-radius:999px;font-size:.77rem;color:#dce8f7}
+.op-steps{display:grid;gap:.85rem}
+.op-step{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:var(--r-md);padding:1rem 1.15rem;transition:transform .25s var(--ease),border-color .25s}
+.op-step:hover{transform:translateX(4px);border-color:var(--amber)}
+.op-step strong{display:block;color:var(--amber);font-size:.96rem;margin-bottom:.2rem}
+.op-step span{font-size:.87rem;color:#d2e2f4}
+
+/* Secoes Gerais */
+section.band{padding:var(--py) 0;position:relative}
+.sand-band{background:var(--sand);background-image:radial-gradient(circle at 8% 12%,rgba(242,184,75,.14),transparent 34%),radial-gradient(circle at 92% 72%,rgba(0,189,80,.09),transparent 38%)}
+.mist-band{background:var(--mist);background-image:radial-gradient(circle at 85% 15%,rgba(14,90,138,.1),transparent 36%)}
+.section-head{max-width:66ch;margin-bottom:clamp(1.9rem,3.8vw,3rem)}
+.section-kicker{display:inline-block;font-size:.77rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ocean);margin-bottom:.5rem}
+.section-head h2{font-size:var(--t-h2);color:var(--navy);margin-bottom:.7rem}
+.section-head p{color:var(--ink-muted);max-width:62ch}
+
+/* Bento Servicos (12 linhas com acentos variados) */
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1.2rem}
+.card,.unit-card,.sim-panel,.sim-result,.sede-card,.cert-item{min-width:0;overflow-wrap:break-word}
+.card{background:var(--sand-card);border:1px solid var(--line);border-radius:var(--r-lg);padding:1.6rem;transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-4px);border-color:rgba(14,90,138,.45);box-shadow:0 14px 30px rgba(0,3,56,.08)}
+.span-12{grid-column:span 12}.span-6{grid-column:span 6}.span-4{grid-column:span 4}
+.card-tag{display:inline-block;font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;padding:.3rem .72rem;border-radius:999px;margin-bottom:.8rem;background:var(--green-tint);color:var(--green-deep)}
+.tag-amber{background:var(--amber-tint);color:var(--amber-deep)}
+.tag-ocean{background:var(--ocean-tint);color:var(--ocean)}
+.card h3{font-size:1.25rem;color:var(--navy);margin-bottom:.55rem}
+.card p{color:var(--ink-muted);font-size:.94rem}
+.card-list{margin:.9rem 0 0;padding:0;list-style:none;display:grid;gap:.45rem}
+.card-list li{position:relative;padding-left:1.1rem;font-size:.91rem;color:var(--ink)}
+.card-list li::before{content:"";position:absolute;left:0;top:.55rem;width:7px;height:7px;border-radius:50%;background:var(--green-deep)}
+.photo-card{padding:0;overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr}
+.photo-card .photo-wrap{position:relative;min-height:255px;background:var(--navy);overflow:hidden}
+.photo-card .photo-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.photo-card:hover .photo-wrap img{transform:scale(1.04)}
+.photo-card .photo-body{padding:1.65rem;display:flex;flex-direction:column;justify-content:center}
+
+/* Simulador (Gradiente Menta-Oceano-Areia) */
+.sim-band{background:linear-gradient(140deg,#d8efe3 0%,#e2ecf8 52%,#f4eee0 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sim-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:1.5rem;align-items:stretch}
+.sim-panel{background:var(--mist-card);border:1px solid var(--line);border-radius:var(--r-lg);padding:1.75rem}
+.sim-result{background:linear-gradient(160deg,var(--navy) 0%,var(--petrol) 100%);color:#f4f6fb;border:1px solid rgba(0,189,80,.34);border-radius:var(--r-lg);padding:1.8rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.25rem}
+.field{margin-bottom:1.2rem}
+.field label{display:flex;justify-content:space-between;font-weight:700;font-size:.89rem;color:var(--navy);margin-bottom:.48rem}
+.pill-group{display:flex;flex-wrap:wrap;gap:.48rem}
+.pill-btn{background:#e7edf6;color:var(--navy);border:1px solid var(--line);border-radius:999px;padding:.5rem .9rem;font-weight:600;font-size:.85rem;cursor:pointer;transition:background-color .2s,color .2s,transform .2s}
+.pill-btn:hover{transform:translateY(-1px)}
+.pill-btn[aria-pressed="true"]{background:var(--ocean);color:#fff;border-color:var(--ocean)}
+input[type="range"]{width:100%;accent-color:var(--green-deep);cursor:pointer;height:8px}
+.res-kpis{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.res-kpi{background:rgba(255,255,255,.07);border:1px solid var(--line-light);border-radius:15px;padding:.95rem}
+.res-kpi strong{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:1.5rem;color:var(--amber)}
+.res-kpi span{font-size:.79rem;color:#cfe0f5}
+.res-badges{display:flex;flex-wrap:wrap;gap:.42rem}
+.res-badge{font-size:.75rem;font-weight:600;color:#eef4fc;background:rgba(0,189,80,.18);border:1px solid rgba(0,189,80,.38);padding:.26rem .66rem;border-radius:999px}
+.sim-note{font-size:.77rem;color:#b8c8e2}
+
+/* Certificacoes & Governanca */
+.dark-band{background:linear-gradient(155deg,#050b2e 0%,#0b2246 60%,#0a324d 100%);color:#eef2fb;padding:clamp(4.6rem,7.5vw,7.2rem) 0;position:relative;overflow:hidden}
+.dark-band .section-kicker{color:var(--amber)}
+.dark-band .section-head h2{color:#fff}
+.dark-band .section-head p{color:#cad8ef}
+.gov-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:1.9rem;align-items:start}
+.cert-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+.cert-item{background:rgba(255,255,255,.06);border:1px solid var(--line-light);border-radius:var(--r-md);padding:1rem 1.1rem;transition:transform .25s var(--ease),border-color .25s}
+.cert-item:hover{transform:translateY(-3px);border-color:var(--amber)}
+.cert-item strong{display:block;color:var(--green);font-size:.94rem;margin-bottom:.22rem}
+.cert-item span{font-size:.84rem;color:#d4e0f4}
+.sede-card{background:rgba(255,255,255,.07);border:1px solid rgba(242,184,75,.28);border-radius:var(--r-lg);overflow:hidden}
+.sede-card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.sede-body{padding:1.35rem}
+.sede-body h3{color:#fff;font-size:1.18rem;margin-bottom:.48rem}
+.sede-body p{color:#ccd9f0;font-size:.89rem;margin-bottom:.9rem}
+.portal-links{display:flex;flex-wrap:wrap;gap:.6rem}
+
+/* Unidades, Contato & FAQ */
+.units-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;margin-bottom:1.9rem}
+.unit-card{background:var(--mist-card);border:1px solid var(--line);border-radius:var(--r-md);padding:1.35rem;transition:transform .25s var(--ease)}
+.unit-card:hover{transform:translateY(-3px)}
+.unit-badge{display:inline-block;font-size:.71rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;padding:.24rem .62rem;border-radius:999px;background:var(--ocean);color:#fff;margin-bottom:.65rem}
+.unit-card h3{font-size:1.13rem;color:var(--navy);margin-bottom:.35rem}
+.unit-card p{font-size:.89rem;color:var(--ink-muted)}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.45rem;align-items:start}
+.faq-list{display:grid;gap:.72rem}
+details.faq-item{background:var(--mist-card);border:1px solid var(--line);border-radius:var(--r-md);padding:.98rem 1.18rem}
+details.faq-item summary{cursor:pointer;font-weight:700;color:var(--navy);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+details.faq-item summary::after{content:"+";font-size:1.25rem;color:var(--ocean)}
+details.faq-item[open] summary::after{content:"−"}
+details.faq-item p{margin-top:.65rem;color:var(--ink-muted);font-size:.91rem}
+
 /* Footer */
-.site-footer {
-background: #040724; color: #c7d1eb; padding: 2.6rem 0 2rem;
-border-top: 1px solid var(--line-light);
-}
-.footer-top {
-display: flex; justify-content: space-between; align-items: center; gap: 1.5rem;
-flex-wrap: wrap; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.1);
-}
-.footer-bottom {
-padding-top: 1.2rem; display: flex; justify-content: space-between; align-items: center;
-flex-wrap: wrap; gap: .8rem; font-size: .82rem; color: #9eaad0;
-}
-.terms-btn {
-background: transparent; border: 1px solid rgba(255,255,255,0.22); color: #dce3f6;
-border-radius: 999px; padding: .34rem .82rem; font-size: .8rem; cursor: pointer;
-}
-.terms-btn:hover { border-color: var(--green); color: var(--green); }
+.site-footer{background:#040822;color:#c7d3eb;padding:2.5rem 0 4.5rem;border-top:1px solid var(--line-light)}
+.footer-top{display:flex;justify-content:space-between;align-items:center;gap:1.4rem;flex-wrap:wrap;padding-bottom:1.4rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.footer-bottom{padding-top:1.15rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem;font-size:.81rem;color:#9eaad0}
+.terms-btn{background:transparent;border:1px solid rgba(255,255,255,.24);color:#dce4f7;border-radius:999px;padding:.34rem .82rem;font-size:.79rem;cursor:pointer}
+.terms-btn:hover{border-color:var(--amber);color:var(--amber)}
+
+/* Player Flutuante Discreto (3 Musicas YouTube Embed — SO toca ao clicar) */
+.radio-dock{position:fixed;right:16px;bottom:16px;z-index:90;display:flex;flex-direction:column;align-items:flex-end;gap:10px;max-width:calc(100vw - 32px)}
+.radio-fab{display:inline-flex;align-items:center;gap:.55rem;background:linear-gradient(135deg,var(--navy) 0%,var(--ocean) 100%);color:#fff;border:1px solid rgba(242,184,75,.55);border-radius:999px;padding:.62rem 1.05rem;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.84rem;cursor:pointer;box-shadow:0 12px 28px rgba(0,3,56,.34);transition:transform .25s var(--ease)}
+.radio-fab:hover{transform:translateY(-2px)}
+.radio-panel{display:none;width:min(340px,calc(100vw - 32px));background:rgba(5,12,46,.96);color:#f2f6fd;border:1px solid rgba(242,184,75,.42);border-radius:20px;padding:1rem;backdrop-filter:blur(14px);box-shadow:0 20px 48px rgba(0,0,0,.42)}
+.radio-panel.open{display:block}
+.radio-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:.65rem}
+.radio-head strong{font-size:.9rem;color:var(--amber)}
+.radio-close{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:8px;padding:.25rem .6rem;font-size:.76rem;font-weight:700;cursor:pointer}
+.radio-now{font-size:.78rem;color:#c7d8f0;margin-bottom:.65rem}
+.radio-embed{display:none;border-radius:12px;overflow:hidden;margin-bottom:.7rem;background:#000}
+.radio-list{display:grid;gap:.48rem}
+.track-btn{text-align:left;width:100%;background:rgba(255,255,255,.06);color:#eef4fc;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:.58rem .75rem;cursor:pointer;transition:border-color .2s,background-color .2s}
+.track-btn:hover,.track-btn[aria-pressed="true"]{background:rgba(0,189,80,.18);border-color:var(--green)}
+.t-role{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--amber);font-weight:700}
+.track-btn strong{display:block;font-size:.84rem;color:#fff;margin:.1rem 0}
+.t-why{display:block;font-size:.73rem;color:#c7d6ee;line-height:1.3}
+
 /* Modal Termos */
-dialog.terms-modal {
-max-width: 560px; width: calc(100% - 2rem); border: 1px solid var(--line);
-border-radius: var(--radius-md); padding: 1.6rem; background: var(--surface-1); color: var(--ink);
+dialog.terms-modal{max-width:560px;width:calc(100% - 2rem);border:1px solid var(--line);border-radius:var(--r-md);padding:1.55rem;background:var(--sand-card);color:var(--ink)}
+dialog.terms-modal::backdrop{background:rgba(0,3,56,.72);backdrop-filter:blur(4px)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.85rem}
+.modal-close{background:var(--mist);border:0;border-radius:8px;padding:.4rem .75rem;font-weight:700;cursor:pointer;color:var(--navy)}
+
+@media(max-width:980px){
+.hero-grid,.op-grid,.sim-grid,.gov-layout,.contact-grid,.photo-card{grid-template-columns:1fr}
+.proof-inner{grid-template-columns:repeat(2,minmax(0,1fr))}
+.units-grid{grid-template-columns:1fr}
+.span-6,.span-4{grid-column:span 12}
 }
-dialog.terms-modal::backdrop { background: rgba(0, 3, 56, 0.72); backdrop-filter: blur(4px); }
-.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: .9rem; }
-.modal-close {
-background: var(--surface-2); border: 0; border-radius: 8px; padding: .4rem .75rem;
-font-weight: 700; cursor: pointer; color: var(--navy);
+@media(max-width:760px){
+.nav-links,.header-actions .btn-desktop{display:none}
+.menu-toggle{display:inline-flex}
+.proof-inner,.cert-grid,.res-kpis,.hero-metrics{grid-template-columns:1fr}
+.hero{padding-top:2.3rem}
+.brand-link img{height:28px}
+.site-footer{padding-bottom:5.5rem}
+.hero{padding-bottom:7.2rem}
+.radio-dock{right:10px;bottom:10px}
+.radio-fab{padding:.46rem .78rem;font-size:.75rem}
+.hero-trust{padding-right:135px}
 }
-/* Animacao reveal leve GPU-only */
-.reveal { opacity: 1; transform: translateY(0); transition: opacity .55s var(--ease-out), transform .55s var(--ease-out); }
-.reveal.visible { opacity: 1; transform: translateY(0); }
-@media (max-width: 980px) {
-.hero-grid, .sim-grid, .gov-layout, .contact-grid, .photo-card { grid-template-columns: 1fr; }
-.proof-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.units-grid { grid-template-columns: 1fr; }
-.span-7, .span-5, .span-6, .span-4 { grid-column: span 12; }
-}
-@media (max-width: 760px) {
-.nav-links, .header-actions .btn-desktop { display: none; }
-.menu-toggle { display: inline-flex; }
-.proof-inner, .cert-grid, .res-kpis, .hero-metrics { grid-template-columns: 1fr; }
-.hero { padding-top: 2.5rem; }
-.brand-link img { height: 28px; }
-}
-@media (prefers-reduced-motion: reduce) {
-html { scroll-behavior: auto; }
-*, *::before, *::after { animation: none !important; transition: none !important; }
-.reveal { opacity: 1; transform: none; }
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
 <header class="site-header">
 <div class="container header-inner">
-<a class="brand-link" href="#topo" aria-label="Cotracarg início">
-<img src="logo-cotracarg.svg" alt="Logotipo oficial da Cotracarg" width="142" height="34" />
-</a>
+<a class="brand-link" href="#topo" aria-label="Cotracarg início"><img src="logo-cotracarg.svg" alt="Logotipo oficial da Cotracarg" width="142" height="34" /></a>
 <nav class="nav-links" aria-label="Navegação principal">
+<a href="#operacao-real">Operação Real</a>
 <a href="#servicos">Serviços</a>
 <a href="#simulador">Simulador</a>
 <a href="#certificacoes">Certificações</a>
@@ -381,116 +274,141 @@ html { scroll-behavior: auto; }
 </div>
 </div>
 <nav class="mobile-nav" id="mobile-nav" aria-label="Navegação móvel">
-<a href="#servicos">Todas as Linhas de Serviço</a>
+<a href="#operacao-real">Operação Real em Vídeo</a>
+<a href="#servicos">Todas as 12 Linhas de Serviço</a>
 <a href="#simulador">Simulador de Lote</a>
 <a href="#certificacoes">Certificações &amp; Governança</a>
 <a href="#unidades">Unidades &amp; Contato</a>
 <a href="https://wa.me/5547992656826?text=Ol%C3%A1%2C%20Cotracarg!%20Gostaria%20de%20falar%20sobre%20uma%20opera%C3%A7%C3%A3o." target="_blank" rel="noopener" data-track="cta_whatsapp_mobile">Falar no WhatsApp</a>
 </nav>
 </header>
+
 <main id="conteudo">
 <section class="hero" id="topo">
-<div class="hero-bg" aria-hidden="true">
-<img src="img/hero-porto.svg" alt="" width="1280" height="720" fetchpriority="high" />
+<div class="hero-bg" id="heroParallax" aria-hidden="true">
+<img src="img/poster-hero-real.svg" alt="" width="960" height="540" fetchpriority="high" />
+<video id="heroVideo" muted loop playsinline preload="none" poster="img/poster-hero-real.svg" aria-hidden="true"></video>
 </div>
 <div class="container hero-grid">
 <div>
-<span class="kicker">São Francisco do Sul · Itapoá · Imbituba · Desde 2003</span>
-<h1><span class="num">3,63</span> milhões de toneladas por ano entre o berço e o armazém — <span class="accent">sem gargalo.</span></h1>
-<p class="hero-sub">A cooperativa catarinense especializada em granéis sólidos, produtos perigosos/controlados e operação portuária contínua: ~150 caminhões rastreados 24h, 78 cooperados e licenças IMA, IBAMA, Exército e Polícia Federal.</p>
+<span class="kicker"><i class="pulse" aria-hidden="true"></i>São Francisco do Sul · Itapoá · Imbituba · Desde 2003</span>
+<h1><span class="num gold">3,63</span> milhões de toneladas por ano entre o berço e o armazém — <span class="accent">sem gargalo.</span></h1>
+<p class="hero-sub">A cooperativa catarinense líder em granéis sólidos, produtos perigosos/controlados e operação portuária 24h: ~150 caminhões rastreados, 78 cooperados e licenças IMA, IBAMA, Exército e Polícia Federal.</p>
 <div class="hero-ctas">
 <a class="btn btn-primary" href="#simulador" data-track="cta_simulador_hero">Simular operação de lote</a>
-<a class="btn btn-outline-light" href="https://wa.me/5547992656826?text=Ol%C3%A1%2C%20Cotracarg!%20Quero%20programar%20uma%20opera%C3%A7%C3%A3o%20portu%C3%A1ria." target="_blank" rel="noopener" data-track="cta_whatsapp_hero">Operacional 24h · WhatsApp</a>
+<a class="btn btn-amber" href="#operacao-real" data-track="cta_video_hero">Ver operação real no cais</a>
+<a class="btn btn-outline-light" href="https://wa.me/5547992656826?text=Ol%C3%A1%2C%20Cotracarg!%20Quero%20programar%20uma%20opera%C3%A7%C3%A3o%20portu%C3%A1ria." target="_blank" rel="noopener" data-track="cta_whatsapp_hero">WhatsApp 24h</a>
 </div>
 <div class="hero-trust">
-<span><i class="dot" aria-hidden="true"></i>23 anos de operação cooperativa</span>
+<span><i class="dot" aria-hidden="true"></i>23 anos de cooperativismo</span>
 <span><i class="dot" aria-hidden="true"></i>Auditoria externa 2025 sem ressalvas</span>
-<span><i class="dot" aria-hidden="true"></i>Selo Responsabilidade Social ALESC</span>
+<span><i class="dot" aria-hidden="true"></i>Selo ALESC 2022 · 2024 · 2025</span>
 </div>
 </div>
+
 <aside class="hero-card" aria-label="Indicadores oficiais Balanço Social 2025">
 <div class="hero-card-label">Resultados verificados · Balanço Social 2025</div>
 <div class="hero-metrics">
-<div class="metric-box">
-<div class="metric-val num">3,63 mi t</div>
-<div class="metric-lbl">Cargas movimentadas (+7,27%)</div>
-</div>
-<div class="metric-box">
-<div class="metric-val num">~150</div>
-<div class="metric-lbl">Caminhões (80% seminovos)</div>
-</div>
-<div class="metric-box">
-<div class="metric-val num">~93</div>
-<div class="metric-lbl">Navios atendidos no ano</div>
-</div>
-<div class="metric-box">
-<div class="metric-val num">389 mil t</div>
-<div class="metric-lbl">Pico mensal em abril/2025</div>
-</div>
+<div class="metric-box"><div class="metric-val num" data-count="3.63" data-dec="2" data-suffix=" mi t">3,63 mi t</div><div class="metric-lbl">Cargas movimentadas (+7,27%)</div></div>
+<div class="metric-box"><div class="metric-val num" data-count="150" data-prefix="~">~150</div><div class="metric-lbl">Caminhões (80% seminovos)</div></div>
+<div class="metric-box"><div class="metric-val num" data-count="93" data-prefix="~">~93</div><div class="metric-lbl">Navios atendidos no ano</div></div>
+<div class="metric-box"><div class="metric-val num" data-count="389" data-suffix=" mil t">389 mil t</div><div class="metric-lbl">Pico mensal em abril/2025</div></div>
 </div>
 <div class="hero-card-foot">
-<span>Matriz SFS + Filiais Itapoá e Imbituba</span>
-<a href="https://praticagemsf.com.br/movimentacoes/" target="_blank" rel="noopener" style="color:var(--green);font-weight:700;" data-track="link_lineup_hero">Ver Line-up SFS ↗</a>
+<button type="button" class="vid-ctrl" id="heroVidToggle" aria-pressed="false">Pausar vídeo</button>
+<a href="https://praticagemsf.com.br/movimentacoes/" target="_blank" rel="noopener" style="color:var(--amber);font-weight:700;" data-track="link_lineup_hero">Ver Line-up SFS ↗</a>
 </div>
 </aside>
 </div>
 <div class="curve-divider" aria-hidden="true">
-<svg viewBox="0 0 1440 76" preserveAspectRatio="none"><path fill="#eaedf4" d="M0,26 C360,82 1080,-16 1440,42 L1440,76 L0,76 Z"/></svg>
+<svg viewBox="0 0 1440 74" preserveAspectRatio="none"><path fill="#f2efe8" d="M0,26 C360,80 1080,-14 1440,42 L1440,74 L0,74 Z"/></svg>
 </div>
 </section>
-<div class="container proof-strip reveal">
+
+<div class="container proof-strip">
 <div class="proof-inner">
-<div class="proof-item"><strong class="num">78 cooperados</strong><span>Frota própria de carretas, trucks e bitrucks</span></div>
-<div class="proof-item"><strong class="num">24 horas</strong><span>Operação portuária e monitoramento contínuo</span></div>
-<div class="proof-item"><strong class="num">8 CNAEs ativos</strong><span>Do granel comum a produtos perigosos e OTM</span></div>
-<div class="proof-item"><strong class="num">5,0 ★ Google</strong><span>Avaliação máxima no Google Business Profile</span></div>
+<div class="proof-item"><strong class="num">78 cooperados</strong><span>Frota própria de <b>carretas, trucks e bitrucks</b></span></div>
+<div class="proof-item"><strong class="num">24 horas</strong><span>Operação portuária e <b>monitoramento contínuo</b></span></div>
+<div class="proof-item"><strong class="num">8 CNAEs ativos</strong><span>Do granel sólido a <b>produtos perigosos e OTM</b></span></div>
+<div class="proof-item"><strong class="num">5,0 ★ Google</strong><span>Avaliação máxima no <b>Google Business Profile</b></span></div>
 </div>
 </div>
-<section class="band" id="servicos">
+
+<section class="op-band" id="operacao-real">
 <div class="container">
-<div class="section-head reveal">
-<span class="section-kicker">Cobertura Operacional Completa</span>
-<h2>Todas as linhas de serviço integradas na mesma cooperativa</h2>
-<p>Do berço de atracação ao armazém na retroárea — e das rotas rodoviárias estaduais aos produtos químicos controlados — a Cotracarg concentra licenças, frota e governança em uma única operação.</p>
+<div class="section-head">
+<span class="section-kicker" style="color:var(--amber);">Imagens Oficiais da Própria Cotracarg</span>
+<h2 style="color:#fff;">Da moega ao armazém: operação real 24h no Porto de São Francisco do Sul</h2>
+<p style="color:#cbe0f5;">Cenas reais do canal oficial da Cotracarg mostrando carregamento em armazém, passagem sob moega portuária, pesagem em balança e giro de graneleiros ao lado do navio.</p>
 </div>
+<div class="op-grid">
+<div class="video-stage">
+<img src="img/poster-operacao-real.svg" alt="Caminhão graneleiro oficial da Cotracarg operando sob a moega no porto" width="854" height="480" />
+<video id="opVideo" muted loop playsinline preload="none" poster="img/poster-operacao-real.svg" aria-label="Vídeo real da operação da Cotracarg no porto e armazém"></video>
+<div class="video-bar">
+<span>Acervo oficial Cotracarg · SFS/SC (mudo em loop)</span>
+<button type="button" class="vid-ctrl" id="opVidToggle" aria-pressed="false">Pausar vídeo</button>
+</div>
+</div>
+<div class="op-steps">
+<div class="op-step"><strong>1. Berço &amp; Moega Portuária</strong><span>Sincronia direta com o line-up de navios para descarga e embarque contínuos sem fila ociosa.</span></div>
+<div class="op-step"><strong>2. Balança &amp; Rastreamento 24h</strong><span>Pesagem controlada e monitoramento integrado aos dashboards gerenciais e rastreador próprio.</span></div>
+<div class="op-step"><strong>3. Armazéns &amp; Transbordo Retroárea</strong><span>Giro rápido entre cais e terminais para grãos, fertilizantes, químicos controlados e insumos.</span></div>
+<div class="op-step"><strong>4. Escala Multiterminal em SC</strong><span>Matriz na BR-280 (São Francisco do Sul) apoiada pelas filiais ativas em Itapoá e Imbituba.</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band sand-band" id="servicos">
+<div class="container">
+<div class="section-head">
+<span class="section-kicker">Cobertura Operacional Completa · 12 Frentes</span>
+<h2>Todas as linhas de serviço integradas na mesma cooperativa</h2>
+<p>Do transporte municipal porto↔retroárea às rotas interestaduais, produtos químicos controlados, operação portuária, multimodal (OTM) e prontidão ambiental.</p>
+</div>
+
 <div class="bento">
-<article class="card photo-card span-12 reveal">
+<article class="card photo-card span-12">
 <div class="photo-wrap">
-<img src="img/retroarea-armazem.svg" alt="Operação de caminhões graneleiros em balança e armazém de granéis sólidos na retroárea portuária" width="1100" height="825" loading="eager" />
+<img src="img/real-frota-cais.svg" alt="Carretas graneleiras reais da Cotracarg em operação de armazém e retroárea" width="960" height="540" loading="eager" />
 </div>
 <div class="photo-body">
 <span class="card-tag">Linha Principal · Porto ↔ Retroárea</span>
 <h3>Granéis Sólidos, Carga, Descarga de Navios e Transbordos</h3>
-<p>Atuação de alta cadência no complexo portuário de São Francisco do Sul, ligando o cais aos terminais e armazéns de retroárea com giro sincronizado para grãos (soja, milho), fertilizantes e insumos a granel.</p>
+<p>Atuação de alta cadência no complexo portuário de São Francisco do Sul, ligando o cais aos terminais e armazéns de retroárea para grãos (soja, milho), fertilizantes e insumos a granel.</p>
 <ul class="card-list">
 <li><strong>3.637.682 toneladas</strong> movimentadas em 2025 em ~93 navios e transbordos internos.</li>
-<li>Frota adaptada de carretas, trucks e bitrucks com controle rigoroso de manutenção.</li>
-<li>Integração de dashboards gerenciais aos dados operacionais do Porto de São Francisco do Sul.</li>
+<li>Frota adaptada de carretas, trucks e bitrucks (~80% seminovos) com manutenção rigorosa.</li>
+<li>Dashboards gerenciais conectados aos dados operacionais do Porto de São Francisco do Sul.</li>
 </ul>
 </div>
 </article>
-<article class="card span-6 reveal">
-<span class="card-tag">Alta Complexidade Regulatória</span>
+
+<article class="card span-6">
+<span class="card-tag tag-amber">Alta Complexidade Regulatória</span>
 <h3>Produtos Perigosos e Químicos Controlados</h3>
-<p>Habilitação completa para cargas que exigem rigor legal, rastreabilidade e protocolo ambiental, evitando paradas de fiscalização no porto ou na rodovia.</p>
+<p>Habilitação completa para cargas que exigem rigor legal, rastreabilidade e protocolo ambiental sem paradas de fiscalização.</p>
 <ul class="card-list">
 <li><strong>IBAMA:</strong> Autorização Ambiental para Transporte Interestadual de Produtos Perigosos.</li>
 <li><strong>Exército Brasileiro (CR)</strong> e <strong>Polícia Federal (CLF)</strong> para produtos controlados.</li>
 <li><strong>IMA/SC (LAC)</strong>, Polícia Civil, ANTT e INMETRO vigentes.</li>
 </ul>
 </article>
-<article class="card span-6 reveal">
-<span class="card-tag">Escala Estadual e Mercosul</span>
+
+<article class="card span-6">
+<span class="card-tag tag-ocean">Escala Estadual e Mercosul</span>
 <h3>Rotas Intermunicipais, Interestaduais, Internacionais e Multiterminal</h3>
-<p>Além da matriz na BR-280 em São Francisco do Sul, a Cotracarg mantém filiais ativas nos demais polos estratégicos da faixa portuária catarinense.</p>
+<p>Além da matriz na BR-280 em São Francisco do Sul, a Cotracarg mantém filiais ativas nos principais polos portuários catarinenses.</p>
 <ul class="card-list">
 <li>Transporte rodoviário municipal, intermunicipal, interestadual e internacional.</li>
 <li><strong>Filiais ativas em Itapoá/SC e Imbituba/SC</strong>, ampliando a cobertura portuária.</li>
-<li>Capacidade comprovada de absorver picos sazonais acima de 380 mil t/mês.</li>
+<li>Capacidade comprovada de absorver picos sazonais acima de 389 mil t/mês.</li>
 </ul>
 </article>
-<article class="card span-4 reveal">
-<span class="card-tag">Integração Logística</span>
+
+<article class="card span-4">
+<span class="card-tag tag-ocean">Integração Logística</span>
 <h3>Operador Portuário, Multimodal (OTM) e Depósito</h3>
 <p>Escopo societário preparado para conectar modais e dar fôlego à cadeia portuária.</p>
 <ul class="card-list">
@@ -499,18 +417,20 @@ html { scroll-behavior: auto; }
 <li>Depósito de mercadorias para terceiros.</li>
 </ul>
 </article>
-<article class="card span-4 reveal">
+
+<article class="card span-4">
 <span class="card-tag">Prontidão Ambiental</span>
 <h3>Resposta Rápida a Contingências</h3>
-<p>Estrutura própria em conjunto com empresa especializada para ação imediata em sinistros com carga.</p>
+<p>Estrutura própria com empresa terceirizada especializada para ação imediata em sinistros com carga.</p>
 <ul class="card-list">
 <li>Contenção imediata de resíduos e isolamento de perímetro.</li>
 <li>Limpeza, descontaminação e destinação final certificada.</li>
 <li>Proteção ao ecossistema costeiro e às comunidades vizinhas.</li>
 </ul>
 </article>
-<article class="card span-4 reveal">
-<span class="card-tag">Apoio Operacional</span>
+
+<article class="card span-4">
+<span class="card-tag tag-amber">Apoio Operacional</span>
 <h3>Serviços Acessórios de Frota e Equipamentos</h3>
 <p>Atividades complementares previstas na estrutura da cooperativa para suporte contínuo.</p>
 <ul class="card-list">
@@ -519,11 +439,12 @@ html { scroll-behavior: auto; }
 <li>Suporte administrativo e operacional aos 78 cooperados.</li>
 </ul>
 </article>
-<article class="card photo-card span-12 reveal">
+
+<article class="card photo-card span-12">
 <div class="photo-body">
-<span class="card-tag">Tecnologia &amp; Controle 24h</span>
+<span class="card-tag tag-ocean">Tecnologia &amp; Controle 24h</span>
 <h3>Monitoramento 24h, Rastreador Próprio e Giro de Frota em Tempo Real</h3>
-<p>Todos os veículos operam monitorados 24 horas. Em 2025, a Cotracarg consolidou o desenvolvimento do seu rastreador próprio integrado ao Sistema de Gestão, ao aplicativo dos cooperados e aos dados do Porto de São Francisco do Sul.</p>
+<p>Todos os veículos operam monitorados 24 horas. Em 2025, a Cotracarg consolidou o desenvolvimento do rastreador próprio integrado ao Sistema de Gestão, ao aplicativo dos cooperados e aos dados do Porto de São Francisco do Sul.</p>
 <ul class="card-list">
 <li>Redução de tempos de permanência em pátios, balanças e berços.</li>
 <li>Consulta rápida ao Line-up portuário e Portal Restrito para gestão operacional.</li>
@@ -531,20 +452,22 @@ html { scroll-behavior: auto; }
 </ul>
 </div>
 <div class="photo-wrap">
-<img src="img/frota-granel.svg" alt="Carretas graneleiras modernas em rodovia litorânea próxima ao complexo portuário" width="1100" height="825" loading="eager" />
+<img src="img/real-moega-limpa.svg" alt="Detalhe real de caminhão identificado com o selo oficial Cotracarg 120" width="960" height="540" loading="eager" />
 </div>
 </article>
 </div>
 </div>
 </section>
+
 <section class="band sim-band" id="simulador">
 <div class="container">
-<div class="section-head reveal">
-<span class="section-kicker">Simulador Operacional · Interação do Setor</span>
+<div class="section-head">
+<span class="section-kicker" style="color:var(--green-deep);">Simulador Operacional · Interação do Setor</span>
 <h2>Dimensione viagens, frota e licenças do seu lote em segundos</h2>
 <p>Simule uma operação de carga, descarga ou transbordo de granéis e envie o resumo pronto para a equipe operacional 24h da Cotracarg.</p>
 </div>
-<div class="sim-grid reveal">
+
+<div class="sim-grid">
 <div class="sim-panel">
 <div class="field">
 <label>1. Linha de operação</label>
@@ -578,10 +501,11 @@ html { scroll-behavior: auto; }
 </div>
 </div>
 </div>
+
 <div class="sim-result" aria-live="polite">
 <div>
 <div class="hero-card-label">Estimativa ilustrativa da operação</div>
-<h3 id="simTitle" style="font-size:1.35rem;color:#fff;margin-bottom:1rem;">Descarga de navio · 5.000 t em 24h</h3>
+<h3 id="simTitle" style="font-size:1.32rem;color:#fff;margin-bottom:1rem;">Descarga de navio · 5.000 t em 24h</h3>
 <div class="res-kpis">
 <div class="res-kpi"><strong class="num" id="resTrips">136</strong><span>Viagens estimadas</span></div>
 <div class="res-kpi"><strong class="num" id="resTrucks">12</strong><span>Caminhões sugeridos/turno</span></div>
@@ -590,25 +514,26 @@ html { scroll-behavior: auto; }
 </div>
 </div>
 <div>
-<div style="font-size:.82rem;color:#cbd5ee;margin-bottom:.5rem;font-weight:600;">Licenças e estrutura acionadas:</div>
+<div style="font-size:.82rem;color:#cbd5ee;margin-bottom:.48rem;font-weight:600;">Licenças e estrutura acionadas:</div>
 <div class="res-badges" id="resBadges"></div>
 </div>
 <div>
 <a class="btn btn-primary" style="width:100%;" id="simWaBtn" href="https://wa.me/5547992656826" target="_blank" rel="noopener" data-track="simulador_whatsapp">Enviar simulação ao Operacional no WhatsApp</a>
-<p class="sim-note" style="margin-top:.7rem;">*Estimativa ilustrativa baseada em capacidade nominal média. Programação real sujeita ao line-up, balança e condições climáticas.</p>
+<p class="sim-note" style="margin-top:.68rem;">*Estimativa ilustrativa baseada em capacidade nominal média. Programação real sujeita ao line-up, balança e condições climáticas.</p>
 </div>
 </div>
 </div>
 </div>
 </section>
+
 <section class="dark-band" id="certificacoes">
 <div class="container">
-<div class="section-head reveal">
+<div class="section-head">
 <span class="section-kicker">Compliance, Licenças &amp; Governança</span>
 <h2>Blindagem regulatória e transparência auditada todo ano</h2>
 <p>Grandes embarcadores e terminais exigem comprovação documental rigorosa. A Cotracarg publica seu Balanço Social anual (NBC TG 09 / NBC T 15) e mantém auditoria externa independente sem ressalvas.</p>
 </div>
-<div class="gov-layout reveal">
+<div class="gov-layout">
 <div class="cert-grid">
 <div class="cert-item"><strong>IMA/SC · Licença LAC</strong><span>Conformidade ambiental estadual vigente para transporte de cargas.</span></div>
 <div class="cert-item"><strong>IBAMA · Interestadual</strong><span>Autorização Ambiental para produtos perigosos + regularidade ativa.</span></div>
@@ -619,11 +544,12 @@ html { scroll-behavior: auto; }
 <div class="cert-item"><strong>Auditoria &amp; Ética 2025</strong><span>Parecer sem ressalvas, Comitê de Ética e Compliance e Código de Conduta.</span></div>
 <div class="cert-item"><strong>ALESC &amp; Energia Solar</strong><span>Selo Responsabilidade Social (2022/2024/2025), ODS e sede com energia solar.</span></div>
 </div>
+
 <aside class="sede-card">
-<img src="img/sede-cotracarg.svg" alt="Fachada da sede administrativa da Cotracarg em São Francisco do Sul" width="1100" height="618" loading="eager" />
+<img src="img/sede-cotracarg.svg" alt="Fachada real da sede administrativa da Cotracarg em São Francisco do Sul" width="1000" height="562" loading="eager" />
 <div class="sede-body">
 <h3>Sede própria na BR-280 e canais oficiais de governança</h3>
-<p>Diretoria presidida por Valdecir de Mira, registro na OCESC/OCB e canal confidencial de Ouvidoria (<a href="mailto:ouvidoria@cotracarg.com.br" style="color:var(--green);" data-track="email_ouvidoria">ouvidoria@cotracarg.com.br</a>).</p>
+<p>Diretoria presidida por Valdecir de Mira, registro na OCESC/OCB e canal confidencial de Ouvidoria (<a href="mailto:ouvidoria@cotracarg.com.br" style="color:var(--amber);" data-track="email_ouvidoria">ouvidoria@cotracarg.com.br</a>).</p>
 <div class="portal-links">
 <a class="btn btn-outline-light" href="https://praticagemsf.com.br/movimentacoes/" target="_blank" rel="noopener" data-track="link_lineup_gov">Line-up Porto SFS ↗</a>
 <a class="btn btn-outline-light" href="https://cotracarg.projectta.com/" target="_blank" rel="noopener" data-track="link_portal_restrito">Acesso Restrito ↗</a>
@@ -633,35 +559,26 @@ html { scroll-behavior: auto; }
 </div>
 </div>
 </section>
-<section class="band" id="unidades">
+
+<section class="band mist-band" id="unidades">
 <div class="container">
-<div class="section-head reveal">
+<div class="section-head">
 <span class="section-kicker">Unidades &amp; Atendimento</span>
 <h2>Presença estratégica nos polos portuários de Santa Catarina</h2>
 <p>Atendimento administrativo em horário comercial e coordenação operacional 24 horas para acompanhar o ritmo dos navios.</p>
 </div>
-<div class="units-grid reveal">
-<div class="unit-card">
-<span class="unit-badge">Matriz · Sede</span>
-<h3>São Francisco do Sul / SC</h3>
-<p>Rod. Senador Luiz Henrique da Silveira (BR-280 / Olívio Nóbrega), 1710 — Acaraí, CEP 89240-000.</p>
+
+<div class="units-grid">
+<div class="unit-card"><span class="unit-badge">Matriz · Sede</span><h3>São Francisco do Sul / SC</h3><p>Rod. Senador Luiz Henrique da Silveira (BR-280 / Olívio Nóbrega), 1710 — Acaraí, CEP 89240-000.</p></div>
+<div class="unit-card"><span class="unit-badge" style="background:var(--green-deep);">Filial Ativa</span><h3>Itapoá / SC</h3><p>Unidade filial ativa para suporte ao corredor portuário do litoral norte catarinense.</p></div>
+<div class="unit-card"><span class="unit-badge" style="background:var(--amber-deep);">Filial Ativa</span><h3>Imbituba / SC</h3><p>Unidade filial ativa ampliando a cobertura no eixo portuário sul de Santa Catarina.</p></div>
 </div>
-<div class="unit-card">
-<span class="unit-badge">Filial Ativa</span>
-<h3>Itapoá / SC</h3>
-<p>Unidade filial ativa para suporte ao corredor portuário do litoral norte catarinense.</p>
-</div>
-<div class="unit-card">
-<span class="unit-badge">Filial Ativa</span>
-<h3>Imbituba / SC</h3>
-<p>Unidade filial ativa ampliando a cobertura no eixo portuário sul de Santa Catarina.</p>
-</div>
-</div>
-<div class="contact-grid reveal">
-<div class="card">
-<span class="card-tag">Canais Diretos</span>
+
+<div class="contact-grid">
+<div class="card" style="background:var(--mist-card);">
+<span class="card-tag tag-ocean">Canais Diretos</span>
 <h3>Fale com a Cotracarg</h3>
-<ul class="card-list" style="margin-bottom:1.3rem;">
+<ul class="card-list" style="margin-bottom:1.25rem;">
 <li><strong>WhatsApp Comercial/Geral:</strong> <a href="https://wa.me/5547992656826" target="_blank" rel="noopener" style="color:var(--green-deep);font-weight:700;" data-track="cta_whatsapp_contato">(47) 9 9265-6826</a></li>
 <li><strong>Operacional 24h:</strong> <a href="tel:+5547984059070" style="color:var(--navy);font-weight:700;" data-track="tel_operacional">(47) 9 8405-9070</a></li>
 <li><strong>Escritório:</strong> <a href="tel:+554734442772" style="color:var(--navy);font-weight:700;" data-track="tel_escritorio">(47) 3444-2772</a></li>
@@ -671,37 +588,29 @@ html { scroll-behavior: auto; }
 </ul>
 <a class="btn btn-navy" href="https://wa.me/5547992656826?text=Ol%C3%A1%2C%20Cotracarg!%20Gostaria%20de%20solicitar%20uma%20proposta%20comercial." target="_blank" rel="noopener" data-track="cta_whatsapp_footer_card">Solicitar proposta no WhatsApp</a>
 </div>
+
 <div class="faq-list">
-<details class="faq-item" open>
-<summary>A Cotracarg transporta fertilizantes e produtos perigosos ou controlados?</summary>
-<p>Sim. Além de granéis sólidos como grãos e fertilizantes, a cooperativa possui habilitações vigentes no IBAMA, Exército Brasileiro (CR), Polícia Federal (CLF), IMA/SC (LAC) e Polícia Civil para produtos perigosos e químicos controlados.</p>
-</details>
-<details class="faq-item">
-<summary>Qual a capacidade da frota para picos de descarga de navios?</summary>
-<p>A cooperativa conta com aproximadamente 150 caminhões (carretas, trucks e bitrucks, sendo ~80% seminovos) e 78 cooperados ativos. Em abril de 2025, atingiu pico mensal de 389.224 toneladas movimentadas.</p>
-</details>
-<details class="faq-item">
-<summary>Os veículos possuem rastreamento e controle de tempo de giro?</summary>
-<p>Sim. Toda a frota é monitorada 24 horas e a Cotracarg integra dados operacionais do Porto de São Francisco do Sul aos seus dashboards gerenciais, além de desenvolver rastreador próprio integrado ao sistema de gestão.</p>
-</details>
-<details class="faq-item">
-<summary>A cooperativa atende somente São Francisco do Sul?</summary>
-<p>A operação principal concentra-se no complexo portuário e retroárea de São Francisco do Sul, mas a Cotracarg possui CNAE intermunicipal, interestadual e internacional e mantém filiais ativas em Itapoá/SC e Imbituba/SC.</p>
-</details>
+<details class="faq-item" open><summary>A Cotracarg transporta fertilizantes e produtos perigosos ou controlados?</summary><p>Sim. Além de granéis sólidos como grãos e fertilizantes, a cooperativa possui habilitações vigentes no IBAMA, Exército Brasileiro (CR), Polícia Federal (CLF), IMA/SC (LAC) e Polícia Civil para produtos perigosos e químicos controlados.</p></details>
+<details class="faq-item"><summary>Qual a capacidade da frota para picos de descarga de navios?</summary><p>A cooperativa conta com aproximadamente 150 caminhões (carretas, trucks e bitrucks, sendo ~80% seminovos) e 78 cooperados ativos. Em abril de 2025, atingiu pico mensal de 389.224 toneladas movimentadas.</p></details>
+<details class="faq-item"><summary>Os veículos possuem rastreamento e controle de tempo de giro?</summary><p>Sim. Toda a frota é monitorada 24 horas e a Cotracarg integra dados operacionais do Porto de São Francisco do Sul aos seus dashboards gerenciais, além de desenvolver rastreador próprio integrado ao sistema de gestão.</p></details>
+<details class="faq-item"><summary>A cooperativa atende somente São Francisco do Sul?</summary><p>A operação principal concentra-se no complexo portuário e retroárea de São Francisco do Sul, mas a Cotracarg possui CNAE intermunicipal, interestadual e internacional e mantém filiais ativas em Itapoá/SC e Imbituba/SC.</p></details>
 </div>
 </div>
 </div>
 </section>
 </main>
+
 <footer class="site-footer">
 <div class="container">
 <div class="footer-top">
 <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
 <span class="brand-link" style="padding:4px 0;"><img src="logo-cotracarg.svg" alt="Cotracarg" width="126" height="30" /></span>
-<span style="font-size:.88rem;max-width:46ch;">Cooperativa de Transporte de Cargas em Geral · São Francisco do Sul, Itapoá e Imbituba (SC). Prévia institucional não indexada.</span>
+<span style="font-size:.87rem;max-width:46ch;">Cooperativa de Transporte de Cargas em Geral · São Francisco do Sul, Itapoá e Imbituba (SC). Prévia institucional não indexada.</span>
 </div>
-<div style="display:flex;gap:.8rem;flex-wrap:wrap;font-size:.88rem;">
+<div style="display:flex;gap:.8rem;flex-wrap:wrap;font-size:.87rem;">
 <a href="https://www.instagram.com/cotracarg/" target="_blank" rel="noopener" data-track="social_instagram">Instagram @cotracarg</a>
+<span>·</span>
+<a href="https://www.youtube.com/channel/UCfozn38KDvNKfQ7qI4mBM3Q" target="_blank" rel="noopener" data-track="social_youtube">YouTube Oficial</a>
 <span>·</span>
 <a href="https://br.linkedin.com/company/cooperativa-de-transporte-de-cargas-em-geral-cotracarg" target="_blank" rel="noopener" data-track="social_linkedin">LinkedIn</a>
 </div>
@@ -712,116 +621,30 @@ html { scroll-behavior: auto; }
 </div>
 </div>
 </footer>
+
+<aside class="radio-dock" aria-label="Player de música opcional">
+<div class="radio-panel" id="radioPanel" role="region" aria-label="Trilhas do setor de transportes">
+<div class="radio-head">
+<strong>Trilhas do Setor · 3 Faixas</strong>
+<button type="button" class="radio-close" id="radioClose" aria-label="Fechar player">Fechar</button>
+</div>
+<div class="radio-now" id="radioNow">Escolha uma faixa para abrir o player oficial do Spotify (sem som automático).</div>
+<div class="radio-embed" id="radioEmbedWrap"></div>
+<div class="radio-list" id="radioList"></div>
+</div>
+<button type="button" class="radio-fab" id="radioFab" aria-expanded="false" aria-controls="radioPanel" data-track="radio_toggle">♪ Trilhas do Setor (3)</button>
+</aside>
+
 <dialog class="terms-modal" id="termsModal" aria-labelledby="termsTitle">
 <div class="modal-head">
-<h3 id="termsTitle" style="color:var(--navy);font-size:1.15rem;">Termos da prévia privada</h3>
+<h3 id="termsTitle" style="color:var(--navy);font-size:1.14rem;">Termos da prévia privada</h3>
 <button type="button" class="modal-close" id="closeTerms" aria-label="Fechar">Fechar</button>
 </div>
-<p style="font-size:.9rem;color:var(--ink-muted);margin-bottom:.75rem;">Este layout é uma prévia conceitual exclusiva elaborada por <strong>Propus · Ricardo Rückert — Engenharia de Prompt e Inteligência Artificial Especializada (propus.ia.br)</strong> com base em dados públicos da Cotracarg (site oficial, Balanço Social 2025 e Google Business Profile).</p>
-<p style="font-size:.9rem;color:var(--ink-muted);margin-bottom:.75rem;">Protegida pela Lei 9.610/98 (Direitos Autorais). Reprodução, cópia de código ou uso comercial sem autorização expressa são proibidos. Eventos de conversão (<code>data-track</code>) estão prontos para ativação com o ID GA4 / Google Ads oficial da cooperativa após aprovação.</p>
-<p style="font-size:.86rem;color:var(--navy);font-weight:600;">Contato Propus: WhatsApp (47) 99172-2080 · propus.ia.br</p>
+<p style="font-size:.89rem;color:var(--ink-muted);margin-bottom:.7rem;">Este layout é uma prévia conceitual exclusiva elaborada por <strong>Propus · Ricardo Rückert — Engenharia de Prompt e Inteligência Artificial Especializada (propus.ia.br)</strong> com base em dados e vídeos públicos oficiais da Cotracarg (canal YouTube, site oficial, Balanço Social 2025 e Google Business Profile).</p>
+<p style="font-size:.89rem;color:var(--ink-muted);margin-bottom:.7rem;">Protegida pela Lei 9.610/98 (Direitos Autorais). Reprodução, cópia de código ou uso comercial sem autorização expressa são proibidos. Eventos de conversão (<code>data-track</code>) estão prontos para ativação com o ID GA4 / Google Ads oficial da cooperativa após aprovação.</p>
+<p style="font-size:.85rem;color:var(--navy);font-weight:600;">Contato Propus: WhatsApp (47) 99172-2080 · propus.ia.br</p>
 </dialog>
-<script>
-(function () {
-// Rastreamento de conversao pronto para GA4 / Google Ads
-window.propusEvents = [];
-function track(name, detail) {
-var evt = { event: name, detail: detail || '', ts: Date.now() };
-window.propusEvents.push(evt);
-if (typeof window.gtag === 'function') window.gtag('event', name, { event_label: detail || '' });
-if (Array.isArray(window.dataLayer)) window.dataLayer.push(evt);
-}
-document.querySelectorAll('[data-track]').forEach(function (el) {
-el.addEventListener('click', function () { track(el.getAttribute('data-track'), el.textContent.trim().slice(0, 48)); });
-});
-// Menu mobile
-var toggle = document.getElementById('menuToggle');
-var mNav = document.getElementById('mobile-nav');
-if (toggle && mNav) {
-toggle.addEventListener('click', function () {
-var open = mNav.classList.toggle('open');
-toggle.setAttribute('aria-expanded', String(open));
-});
-mNav.querySelectorAll('a').forEach(function (a) {
-a.addEventListener('click', function () { mNav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); });
-});
-}
-// Modal Termos
-var modal = document.getElementById('termsModal');
-var openBtn = document.getElementById('openTerms');
-var closeBtn = document.getElementById('closeTerms');
-if (modal && openBtn && closeBtn) {
-openBtn.addEventListener('click', function () { modal.showModal(); });
-closeBtn.addEventListener('click', function () { modal.close(); });
-modal.addEventListener('click', function (e) { if (e.target === modal) modal.close(); });
-}
-// Simulador de Lote Graneleiro
-var state = { op: 'descarga', vol: 5000, veh: 37, win: 24 };
-var opMeta = {
-descarga: { name: 'Descarga de navio', cycle: 2.0, badges: ['Monitoramento 24h', 'IMA/SC (LAC)', 'Line-up Porto SFS', 'Prontidão Ambiental'] },
-carga: { name: 'Carga / Embarque', cycle: 2.0, badges: ['Monitoramento 24h', 'IMA/SC (LAC)', 'Integração Portuária', 'Auditoria Compliance'] },
-transbordo: { name: 'Transbordo retroárea', cycle: 1.4, badges: ['Giro Rápido Retroárea', 'Monitoramento 24h', 'IMA/SC (LAC)', 'Balança & Controle'] },
-perigoso: { name: 'Produto perigoso / controlado', cycle: 2.5, badges: ['IBAMA Produtos Perigosos', 'Exército Brasileiro (CR)', 'Polícia Federal (CLF)', 'IMA/SC + Resposta Rápida'] },
-interestadual: { name: 'Rota interestadual', cycle: 6.0, badges: ['ANTT / CNAE Interestadual', 'IBAMA Regularidade', 'Rastreamento 24h', 'Cobertura SFS · Itapoá · Imbituba'] }
-};
-var volRange = document.getElementById('volRange');
-var volLabel = document.getElementById('volLabel');
-function updateSim() {
-var m = opMeta[state.op];
-var trips = Math.ceil(state.vol / state.veh);
-var rate = Math.round(state.vol / state.win);
-var tripsPerTruck = Math.max(1, Math.floor(state.win / m.cycle));
-var trucks = Math.min(150, Math.max(1, Math.ceil(trips / tripsPerTruck)));
-volLabel.textContent = state.vol.toLocaleString('pt-BR') + ' t';
-document.getElementById('simTitle').textContent = m.name + ' · ' + state.vol.toLocaleString('pt-BR') + ' t em ' + state.win + 'h';
-document.getElementById('resTrips').textContent = trips.toLocaleString('pt-BR');
-document.getElementById('resTrucks').textContent = trucks.toLocaleString('pt-BR');
-document.getElementById('resRate').textContent = rate.toLocaleString('pt-BR') + ' t/h';
-document.getElementById('resCycle').textContent = '~' + String(m.cycle).replace('.', ',') + 'h';
-var bWrap = document.getElementById('resBadges');
-bWrap.innerHTML = m.badges.map(function (b) { return '<span class="res-badge">' + b + '</span>'; }).join('');
-var msg = 'Olá, Cotracarg! Simulei uma operação no site: ' + m.name + ', volume de ' + state.vol.toLocaleString('pt-BR') + ' t, janela de ' + state.win + 'h, veículo de ~' + state.veh + ' t (' + trips + ' viagens estimadas / ~' + trucks + ' caminhões). Podemos conversar?';
-document.getElementById('simWaBtn').href = 'https://wa.me/5547992656826?text=' + encodeURIComponent(msg);
-}
-document.querySelectorAll('[data-op]').forEach(function (btn) {
-btn.addEventListener('click', function () {
-document.querySelectorAll('[data-op]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
-btn.setAttribute('aria-pressed', 'true');
-state.op = btn.getAttribute('data-op');
-updateSim();
-track('simulador_operacao', state.op);
-});
-});
-document.querySelectorAll('[data-veh]').forEach(function (btn) {
-btn.addEventListener('click', function () {
-document.querySelectorAll('[data-veh]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
-btn.setAttribute('aria-pressed', 'true');
-state.veh = Number(btn.getAttribute('data-veh'));
-updateSim();
-});
-});
-document.querySelectorAll('[data-win]').forEach(function (btn) {
-btn.addEventListener('click', function () {
-document.querySelectorAll('[data-win]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
-btn.setAttribute('aria-pressed', 'true');
-state.win = Number(btn.getAttribute('data-win'));
-updateSim();
-});
-});
-if (volRange) {
-volRange.addEventListener('input', function () { state.vol = Number(volRange.value); updateSim(); });
-}
-updateSim();
-// Reveal suave
-if ('IntersectionObserver' in window) {
-var io = new IntersectionObserver(function (entries) {
-entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); } });
-}, { threshold: 0.08 });
-document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
-} else {
-document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('visible'); });
-}
-})();
-</script>
+
+<script src="media-loader.js?v=20261224b" defer></script>
 </body>
 </html>
