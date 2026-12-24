@@ -184,4 +184,25 @@
   audio.addEventListener("play", ui);
   audio.addEventListener("pause", ui);
   ui();
+
+  // ---- Celular: recolhe o botão de música enquanto a loja é rolada, para não cobrir os cartões ----
+  (function () {
+    var dock = document.getElementById("music-dock");
+    var loja = document.getElementById("loja");
+    if (!dock || !loja || !window.matchMedia) return;
+    var mq = window.matchMedia("(max-width: 600px)");
+    var timer = 0;
+    function show() { dock.classList.remove("dock-hidden"); }
+    function onScroll() {
+      if (!mq.matches || (panel && !panel.hidden)) { show(); return; }
+      var r = loja.getBoundingClientRect();
+      var inStore = r.top < window.innerHeight && r.bottom > 0;
+      if (!inStore) { show(); return; }
+      dock.classList.add("dock-hidden");
+      clearTimeout(timer);
+      timer = setTimeout(show, 900);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    if (fab) fab.addEventListener("focus", show);
+  })();
 })();

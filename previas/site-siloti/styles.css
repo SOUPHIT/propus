@@ -597,3 +597,35 @@ body.lb-open { overflow: hidden; }
 
 /* Kaizen 24/12/2026 (3): no celular, o número 1981 não fica atrás do botão de música */
 @media (max-width: 600px) { .hero-proof > div:first-child { padding-left: 52px; } }
+
+/* ===== Kaizen 24/12/2026 (4): hero mobile — colheitadeira inteira acima do texto (somente até 899px; desktop inalterado) ===== */
+@media (max-width: 899px) {
+  .cine-video, .cine-poster img { object-position: 30% 50%; }
+  .hero { padding-top: calc(82svh - 150px); align-items: flex-start; }
+  .hero-content { position: relative; padding-left: 70px; padding-right: 8px; }
+  .hero-content::before {
+    content: ""; position: absolute; z-index: -1;
+    inset: -22px 4px -18px 60px;
+    border-radius: 22px;
+    background: linear-gradient(180deg, rgba(9, 24, 35, 0.55) 0%, rgba(9, 24, 35, 0.78) 18%, rgba(9, 24, 35, 0.80) 100%);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .hero-scrim { background: linear-gradient(180deg, rgba(9, 24, 35, 0) 0%, rgba(9, 24, 35, 0.05) 55%, rgba(9, 24, 35, 0.25) 100%); }
+}
+@media (max-width: 600px) {
+  .hero-proof > div:first-child { padding-left: 0; }
+  .hero-proof > div:nth-child(2) { padding-left: 0; }
+}
+/* Celular: botão de música menor e recolhido enquanto a loja é rolada */
+@media (max-width: 600px) {
+  .music-fab { min-height: 40px; }
+  .music-dock { transition: opacity 0.25s ease, transform 0.25s ease; }
+  .music-dock.dock-hidden { opacity: 0; transform: translateY(14px); pointer-events: none; }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) { .music-dock { transition: none; } }
+/* Tablet (601–899px): botão de música compacto (só ícone) para não cobrir o texto do hero */
+@media (min-width: 601px) and (max-width: 899px) {
+  .music-fab-label { display: none; }
+  .music-fab { padding: 0 9px; }
+}
