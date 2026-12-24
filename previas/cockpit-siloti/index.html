@@ -5,30 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
-  <meta name="description" content="Prévia privada do Cockpit Executivo Grupo Siloti · Central ao vivo — Assis Chateaubriand/PR.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1b26'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' font-family='Georgia,serif' font-weight='bold' fill='%23e0a82e'%3ES%3C/text%3E%3C/svg%3E">
-  <title>Grupo Siloti · Central ao vivo (Prévia Privada)</title>
+  <meta name="description" content="Prévia privada do Cockpit Operacional Animado do Grupo Siloti — Recebimento, Descarga, Silos, Moagem e Vendas em Assis Chateaubriand/PR.">
+  <meta property="og:title" content="Grupo Siloti · Cockpit Operacional ao Vivo (Prévia Privada)">
+  <meta property="og:description" content="Painel animado de recebimento de milho (tombador e ferrovia), silos, moagem, vendas por produto e revendas regionais.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308141d'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' font-family='Georgia,serif' font-weight='bold' fill='%23e0a82e'%3ES%3C/text%3E%3C/svg%3E">
+  <title>Grupo Siloti · Cockpit Operacional ao Vivo (Prévia)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261224b">
 </head>
 <body>
   <div class="homage-bar">
-    <span>Preparado com gratidão e respeito à história da família Siloti · Prévia privada exclusiva</span>
+    <span>Prévia privada exclusiva · Grupo Siloti (Assis Chateaubriand/PR) · Horário Google: Qua 07h40–18h00 (demais dias a confirmar)</span>
   </div>
 
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand-wrap">
         <img id="brand-logo" data-asset="logo-escuro" alt="Siloti Agrícola e Indústria" class="brand-logo" width="136" height="70">
-        <div>
+        <div class="brand-copy">
           <p class="eyebrow">GRUPO SILOTI · ASSIS CHATEAUBRIAND/PR</p>
-          <h1>Central ao vivo</h1>
+          <h1>Cockpit Operacional ao Vivo</h1>
         </div>
       </div>
       <div class="topbar-actions">
-        <span class="pill pill-demo" title="Todos os volumes, custos e agendas operacionais são ilustrativos">OPERAÇÃO: DEMO</span>
+        <span class="pill pill-live"><i class="live-dot" aria-hidden="true"></i>SIMULAÇÃO · DEMO</span>
         <button type="button" id="theme-toggle" class="btn btn-ghost" data-track="toggle_tema" aria-label="Alternar modo claro e escuro">
           <span id="theme-label">Modo Claro</span>
         </button>
@@ -40,73 +43,593 @@
   <nav class="module-nav" aria-label="Módulos do cockpit">
     <div class="container nav-scroll">
       <button type="button" class="nav-chip active" data-section="all" data-track="tab_todos">Visão Completa</button>
+      <button type="button" class="nav-chip" data-section="descarga" data-track="tab_descarga">Descarga &amp; Silos</button>
+      <button type="button" class="nav-chip" data-section="produtos" data-track="tab_produtos">Vendas &amp; Produtos</button>
+      <button type="button" class="nav-chip" data-section="revendas" data-track="tab_revendas">Revendas &amp; Regiões</button>
+      <button type="button" class="nav-chip" data-section="fabrica" data-track="tab_fabrica">Fábrica &amp; Moagem</button>
       <button type="button" class="nav-chip" data-section="grupo" data-track="tab_grupo">Grupo (8)</button>
-      <button type="button" class="nav-chip" data-section="fabrica" data-track="tab_fabrica">Fábrica</button>
-      <button type="button" class="nav-chip" data-section="produtos" data-track="tab_produtos">Vendas & Produtos</button>
-      <button type="button" class="nav-chip" data-section="revendas" data-track="tab_revendas">Revendas & Regiões</button>
-      <button type="button" class="nav-chip" data-section="milho" data-track="tab_milho">Compra de Milho</button>
       <button type="button" class="nav-chip" data-section="frota" data-track="tab_frota">Frota Rododez</button>
-      <button type="button" class="nav-chip" data-section="compliance" data-track="tab_compliance">Compliance</button>
-      <button type="button" class="nav-chip" data-section="seguranca" data-track="tab_seguranca">Segurança</button>
+      <button type="button" class="nav-chip" data-section="compliance" data-track="tab_compliance">Compliance &amp; Segurança</button>
       <button type="button" class="nav-chip" data-section="alertas" data-track="tab_alertas">Ações de Hoje</button>
     </div>
   </nav>
 
   <main class="container main-wrap">
-    <section class="notice-banner" aria-label="Aviso sobre origem dos dados">
-      <div>
-        <strong>Transparência dos dados:</strong> estrutura societária do grupo e preços de varejo sinalizados como <span class="tag tag-pub">PÚBLICA</span> vêm de fontes abertas verificadas em dez/2026. Volumes de moagem, vendas, frota, estoque, vencimentos e alertas marcados como <span class="tag tag-demo">INTERNA · DEMO</span> são exemplos ilustrativos prontos para ligação ao ERP da indústria.
+    <section class="notice-banner" aria-label="Transparência dos dados">
+      <p>
+        <strong>Transparência:</strong> itens <span class="tag tag-pub">PÚBLICA</span> vêm de fontes abertas (dez/2026); volumes, filas, silos e faturamento <span class="tag tag-demo">DEMO</span> são ilustrativos e prontos para integração ao ERP.
+      </p>
+    </section>
+
+    <!-- KPI STRIP AO VIVO (SINCRONIZADO COM A SIMULAÇÃO) -->
+    <section class="kpi-strip" aria-label="Indicadores operacionais principais">
+      <article class="kpi-card kpi-highlight">
+        <div class="kpi-head"><span class="kpi-label">Milho recebido hoje</span><span class="tag tag-demo">DEMO</span></div>
+        <p class="kpi-value mono" id="kpi-recebido">180,0 t</p>
+        <p class="kpi-sub" id="kpi-recebido-sub">Tombador + Ferrovia · 22,5 t/h médios</p>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-head"><span class="kpi-label">Docas &amp; Fila ativa</span><span class="tag tag-demo">DEMO</span></div>
+        <p class="kpi-value mono" id="kpi-fila">4 cargas</p>
+        <p class="kpi-sub" id="kpi-fila-sub">Doca 1: Tombando · Doca 2: Hopper ativo</p>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-head"><span class="kpi-label">Moagem estimada (dia)</span><span class="tag tag-demo">DEMO</span></div>
+        <p class="kpi-value mono" id="kpi-moagem">123,3 t</p>
+        <p class="kpi-sub" id="kpi-moagem-sub">Rendimento degerminado 68,5% · Moinho 94%</p>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-head"><span class="kpi-label">Nível médio dos silos</span><span class="tag tag-demo">DEMO</span></div>
+        <p class="kpi-value mono" id="kpi-silos">72%</p>
+        <p class="kpi-sub" id="kpi-silos-sub">Cobertura ~26 dias · Termometria 24,6 °C OK</p>
+      </article>
+    </section>
+
+    <!-- HERO OPERACIONAL ANIMADO: RECEBIMENTO, DESCARGA, SILOS E MOINHO -->
+    <section class="panel ops-hero" data-module="descarga" id="mod-descarga">
+      <div class="panel-header ops-head">
+        <div>
+          <div class="tag-row">
+            <span class="tag tag-demo">PAINEL ANIMADO · DEMO</span>
+            <span class="tag tag-ok" id="ops-status-badge">OPERAÇÃO EM FLUXO CONTÍNUO</span>
+          </div>
+          <h2>Central Animada de Descarga, Silos &amp; Moagem</h2>
+          <p class="panel-sub">Simulação ilustrativa em tempo real do recebimento rodoviário (caminhão tombador) e ferroviário (trem graneleiro), com escoamento de milho para moegas, elevador de canecas, bateria de silos e moinho.</p>
+        </div>
+        <div class="ops-controls-top">
+          <button type="button" id="toggle-motion" class="btn btn-ghost btn-sm" data-track="pausar_animacao" aria-pressed="false">Pausar movimento</button>
+        </div>
+      </div>
+
+      <!-- CONTROLES INTERATIVOS (INTERAÇÃO POR NICHO V1) -->
+      <div class="ops-toolbar" role="region" aria-label="Controles da simulação de descarga">
+        <div class="mode-pills" role="group" aria-label="Modal de descarga">
+          <button type="button" class="chip-btn active" data-ops-mode="ambos" data-track="sim_modal_ambos">Tombador + Trem</button>
+          <button type="button" class="chip-btn" data-ops-mode="caminhao" data-track="sim_modal_caminhao">Só Caminhão Tombador</button>
+          <button type="button" class="chip-btn" data-ops-mode="trem" data-track="sim_modal_trem">Só Trem Graneleiro</button>
+        </div>
+        <div class="ton-control">
+          <label for="ops-ton-range">Volume diário simulado (DEMO): <strong id="ops-ton-label" class="mono">180 t/dia</strong></label>
+          <input type="range" id="ops-ton-range" min="60" max="320" step="10" value="180" data-track="sim_tonelagem_descarga">
+        </div>
+      </div>
+
+      <!-- PALCO ILUSTRATIVO SVG + PARTÍCULAS ANIMADAS -->
+      <div class="stage-wrap" id="ops-stage-wrap">
+        <svg id="siloti-ops-svg" class="ops-svg" viewBox="0 0 1200 470" role="img" aria-label="Ilustração animada da operação de descarga de milho com caminhão tombador, trem graneleiro, esteiras, elevador de canecas, silos e moinho Siloti">
+          <defs>
+            <!-- Céu e atmosfera -->
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#07131c"/>
+              <stop offset="52%" stop-color="#102738"/>
+              <stop offset="100%" stop-color="#1c3b4d"/>
+            </linearGradient>
+            <radialGradient id="sunGlow" cx="78%" cy="18%" r="42%">
+              <stop offset="0%" stop-color="#f5c451" stop-opacity="0.34"/>
+              <stop offset="55%" stop-color="#e0a82e" stop-opacity="0.10"/>
+              <stop offset="100%" stop-color="#07131c" stop-opacity="0"/>
+            </radialGradient>
+            <!-- Solo / Pátio -->
+            <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1b2c38"/>
+              <stop offset="35%" stop-color="#14222c"/>
+              <stop offset="100%" stop-color="#0c1720"/>
+            </linearGradient>
+            <linearGradient id="hopperPitGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#09131a"/>
+              <stop offset="100%" stop-color="#162836"/>
+            </linearGradient>
+            <!-- Metais e Silos -->
+            <linearGradient id="siloMetal" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#607788"/>
+              <stop offset="22%" stop-color="#9cb2c2"/>
+              <stop offset="48%" stop-color="#d2dfe8"/>
+              <stop offset="76%" stop-color="#7c93a3"/>
+              <stop offset="100%" stop-color="#485d6c"/>
+            </linearGradient>
+            <linearGradient id="siloRoof" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#516878"/>
+              <stop offset="45%" stop-color="#b4c8d6"/>
+              <stop offset="100%" stop-color="#3e5260"/>
+            </linearGradient>
+            <pattern id="corrugated" width="8" height="8" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="4" x2="8" y2="4" stroke="#0b1b26" stroke-opacity="0.16" stroke-width="1"/>
+            </pattern>
+            <!-- Milho dourado -->
+            <linearGradient id="cornStream" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffe074"/>
+              <stop offset="45%" stop-color="#f2b82e"/>
+              <stop offset="100%" stop-color="#c98014"/>
+            </linearGradient>
+            <linearGradient id="cornFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f7c948"/>
+              <stop offset="55%" stop-color="#de9b1d"/>
+              <stop offset="100%" stop-color="#9e650d"/>
+            </linearGradient>
+            <!-- Caminhão e Trem -->
+            <linearGradient id="truckCab" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#22577a"/>
+              <stop offset="60%" stop-color="#143a54"/>
+              <stop offset="100%" stop-color="#0d2638"/>
+            </linearGradient>
+            <linearGradient id="truckBody" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e8d6a8"/>
+              <stop offset="55%" stop-color="#d4b97a"/>
+              <stop offset="100%" stop-color="#9e8245"/>
+            </linearGradient>
+            <linearGradient id="trainLoco" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1f4f6b"/>
+              <stop offset="55%" stop-color="#13344a"/>
+              <stop offset="100%" stop-color="#0a1f2e"/>
+            </linearGradient>
+            <linearGradient id="wagonSteel" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7c8f9e"/>
+              <stop offset="50%" stop-color="#556876"/>
+              <stop offset="100%" stop-color="#354652"/>
+            </linearGradient>
+            <linearGradient id="millWall" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#203b4d"/>
+              <stop offset="100%" stop-color="#112432"/>
+            </linearGradient>
+            <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- CAMADA 1: FUNDO CÉU, HORIZONTE E LAVOURA -->
+          <rect x="0" y="0" width="1200" height="335" fill="url(#skyGrad)"/>
+          <rect x="0" y="0" width="1200" height="335" fill="url(#sunGlow)"/>
+          <!-- Colinas sutis Oeste PR -->
+          <path d="M0 305 Q180 272 380 296 T790 288 T1200 298 L1200 335 L0 335 Z" fill="#132c3b" opacity="0.72"/>
+          <path d="M0 318 Q260 296 540 314 T1200 308 L1200 335 L0 335 Z" fill="#1a382c" opacity="0.48"/>
+
+          <!-- Pátio industrial -->
+          <rect x="0" y="330" width="1200" height="140" fill="url(#groundGrad)"/>
+          <line x1="0" y1="330" x2="1200" y2="330" stroke="#e0a82e" stroke-opacity="0.35" stroke-width="1.5"/>
+
+          <!-- Postes de iluminação do pátio -->
+          <g class="yard-lamps" opacity="0.8">
+            <rect x="448" y="218" width="4" height="114" fill="#465c6c"/>
+            <path d="M440 218 L460 218 L455 224 L445 224 Z" fill="#8ea3b2"/>
+            <ellipse cx="450" cy="226" rx="22" ry="8" fill="#f7cf60" opacity="0.22"/>
+            <rect x="978" y="210" width="4" height="122" fill="#465c6c"/>
+            <path d="M970 210 L990 210 L985 216 L975 216 Z" fill="#8ea3b2"/>
+            <ellipse cx="980" cy="218" rx="22" ry="8" fill="#f7cf60" opacity="0.22"/>
+          </g>
+
+          <!-- CAMADA 2: TÚNEL SUBTERRÂNEO DE ESTEIRAS + MOEGAS -->
+          <!-- Moega Rodoviária #1 -->
+          <g id="moega-rodoviaria">
+            <polygon points="168,332 252,332 232,394 188,394" fill="url(#hopperPitGrad)" stroke="#5b7385" stroke-width="2"/>
+            <!-- Grade metálica da moega -->
+            <g stroke="#8ea4b3" stroke-width="1.5" opacity="0.8">
+              <line x1="176" y1="334" x2="244" y2="334"/>
+              <line x1="184" y1="332" x2="184" y2="342"/>
+              <line x1="196" y1="332" x2="196" y2="342"/>
+              <line x1="208" y1="332" x2="208" y2="342"/>
+              <line x1="220" y1="332" x2="220" y2="342"/>
+              <line x1="232" y1="332" x2="232" y2="342"/>
+            </g>
+            <!-- Monte de milho na moega #1 -->
+            <path id="moega1-pile" d="M180,382 Q210,350 240,382 L232,393 L188,393 Z" fill="url(#cornFill)"/>
+            <text x="210" y="414" text-anchor="middle" class="svg-label">MOEGA RODOVIÁRIA #1</text>
+          </g>
+
+          <!-- Moega Ferroviária #2 -->
+          <g id="moega-ferroviaria">
+            <polygon points="338,376 486,376 462,424 362,424" fill="url(#hopperPitGrad)" stroke="#5b7385" stroke-width="2"/>
+            <path id="moega2-pile" d="M356,414 Q412,388 468,414 L460,423 L364,423 Z" fill="url(#cornFill)"/>
+            <text x="412" y="442" text-anchor="middle" class="svg-label">MOEGA FERROVIÁRIA #2</text>
+          </g>
+
+          <!-- Rosca / Esteira Subterrânea ligando Moegas ao Elevador -->
+          <g id="conveyor-underground">
+            <path d="M210,394 L556,394" stroke="#364a59" stroke-width="14" stroke-linecap="round"/>
+            <path d="M210,394 L556,394" stroke="#182733" stroke-width="9" stroke-linecap="round"/>
+            <path d="M412,420 L556,396" stroke="#364a59" stroke-width="12" stroke-linecap="round"/>
+            <path d="M412,420 L556,396" stroke="#182733" stroke-width="7" stroke-linecap="round"/>
+            <!-- Fluxo de milho animado nas esteiras -->
+            <path id="belt-flow-1" class="corn-belt-flow" d="M212,394 L552,394" stroke="#f5c445" stroke-width="4.5" stroke-dasharray="10 8" fill="none"/>
+            <path id="belt-flow-2" class="corn-belt-flow" d="M416,419 L552,396" stroke="#f5c445" stroke-width="4" stroke-dasharray="10 8" fill="none"/>
+          </g>
+
+          <!-- CAMADA 3: DOCA 1 — PLATAFORMA TOMBADORA + CAMINHÃO GRANELEIRO -->
+          <!-- Cobertura da moega rodoviária (estrutura metálica) -->
+          <g id="dock-canopy" opacity="0.92">
+            <rect x="60" y="186" width="6" height="146" fill="#4f6678"/>
+            <rect x="264" y="186" width="6" height="146" fill="#4f6678"/>
+            <polygon points="48,188 284,188 270,170 62,170" fill="#2a4354" stroke="#e0a82e" stroke-opacity="0.5" stroke-width="1.5"/>
+            <text x="166" y="183" text-anchor="middle" class="svg-badge-text">DOCA 1 · TOMBADOR RODOVIÁRIO</text>
+          </g>
+          <!-- Placa Doca 2 Ferrovia -->
+          <g id="dock2-sign" opacity="0.92">
+            <rect x="316" y="268" width="194" height="20" rx="4" fill="#183040" stroke="#e0a82e" stroke-opacity="0.45" stroke-width="1.2"/>
+            <text x="413" y="281" text-anchor="middle" class="svg-badge-text">DOCA 2 · TREM GRANELEIRO</text>
+          </g>
+
+          <!-- Fila de caminhão chegando (loop discreto no fundo esquerdo) -->
+          <g id="queue-truck" class="queue-truck-anim" opacity="0.82">
+            <rect x="8" y="303" width="44" height="18" rx="3" fill="#c7ae73" stroke="#132533" stroke-width="1"/>
+            <rect x="52" y="307" width="16" height="14" rx="2" fill="#1d4d6e" stroke="#132533" stroke-width="1"/>
+            <rect x="58" y="309" width="7" height="5" rx="1" fill="#89c4e1"/>
+            <circle cx="18" cy="323" r="4.5" fill="#1a242c" stroke="#7d909e" stroke-width="1.5"/>
+            <circle cx="40" cy="323" r="4.5" fill="#1a242c" stroke="#7d909e" stroke-width="1.5"/>
+            <circle cx="61" cy="323" r="4.5" fill="#1a242c" stroke="#7d909e" stroke-width="1.5"/>
+          </g>
+
+          <!-- Base fixa da plataforma tombadora -->
+          <rect x="76" y="324" width="132" height="8" rx="2" fill="#3a4f5e"/>
+          <!-- Pistão hidráulico telescópico -->
+          <g id="hydraulic-piston">
+            <line id="piston-outer" x1="112" y1="326" x2="132" y2="274" stroke="#6d8394" stroke-width="8" stroke-linecap="round"/>
+            <line id="piston-inner" x1="112" y1="326" x2="138" y2="258" stroke="#d5e2eb" stroke-width="4" stroke-linecap="round"/>
+          </g>
+
+          <!-- Conjunto basculante (pivô em 204, 324) -->
+          <g id="tipper-assembly" transform="rotate(0 204 324)">
+            <!-- Prancha metálica do tombador -->
+            <rect x="78" y="317" width="128" height="7" rx="2" fill="#e0a82e" stroke="#10212d" stroke-width="1"/>
+            <!-- Chassi do caminhão -->
+            <rect x="86" y="306" width="114" height="6" rx="2" fill="#233745"/>
+            <!-- Cabine do caminhão -->
+            <path d="M86,306 L86,281 Q86,274 94,274 L112,274 L116,286 L116,306 Z" fill="url(#truckCab)" stroke="#0c1b26" stroke-width="1.2"/>
+            <polygon points="90,287 95,277 109,277 111,287" fill="#9fd3eb" opacity="0.88"/>
+            <rect x="86" y="294" width="30" height="3" fill="#e0a82e"/>
+            <circle cx="88" cy="301" r="2.5" fill="#fff1b8"/>
+            <!-- Caçamba graneleira carregada -->
+            <rect x="120" y="270" width="80" height="36" rx="3" fill="url(#truckBody)" stroke="#6e5829" stroke-width="1.3"/>
+            <!-- Frisos metálicos da caçamba -->
+            <line x1="140" y1="271" x2="140" y2="305" stroke="#856b34" stroke-width="1.2"/>
+            <line x1="160" y1="271" x2="160" y2="305" stroke="#856b34" stroke-width="1.2"/>
+            <line x1="180" y1="271" x2="180" y2="305" stroke="#856b34" stroke-width="1.2"/>
+            <!-- Carga de milho visível no topo da caçamba -->
+            <path d="M123,270 Q160,256 197,270 Z" fill="url(#cornFill)"/>
+            <!-- Tampa traseira articulada -->
+            <rect id="truck-tailgate" x="197" y="272" width="4" height="32" rx="1" fill="#8f7235"/>
+            <!-- Rodas do caminhão -->
+            <g fill="#162129" stroke="#8ea3b2" stroke-width="2">
+              <circle cx="101" cy="311" r="7"/>
+              <circle cx="144" cy="311" r="7"/>
+              <circle cx="162" cy="311" r="7"/>
+              <circle cx="186" cy="311" r="7"/>
+            </g>
+            <g fill="#d5e2eb">
+              <circle cx="101" cy="311" r="2"/>
+              <circle cx="144" cy="311" r="2"/>
+              <circle cx="162" cy="311" r="2"/>
+              <circle cx="186" cy="311" r="2"/>
+            </g>
+          </g>
+
+          <!-- Cascata contínua de milho do caminhão tombador na moega #1 -->
+          <g id="truck-corn-pour">
+            <path id="truck-pour-core" d="M202,302 Q212,324 210,368" stroke="url(#cornStream)" stroke-width="12" stroke-linecap="round" fill="none" opacity="0.9"/>
+            <ellipse id="truck-dust" cx="210" cy="356" rx="18" ry="8" fill="#f7d574" opacity="0.28" filter="url(#softGlow)"/>
+          </g>
+
+          <!-- CAMADA 4: DOCA 2 — FERROVIA + TREM GRANELEIRO (HOPPER) -->
+          <g id="railway-track">
+            <!-- Lastro e trilhos -->
+            <rect x="275" y="370" width="265" height="6" fill="#2c3e4c"/>
+            <line x1="275" y1="369" x2="540" y2="369" stroke="#9db2c2" stroke-width="2.5"/>
+            <line x1="275" y1="375" x2="540" y2="375" stroke="#536878" stroke-width="1.5"/>
+            <!-- Semáforo ferroviário -->
+            <rect x="526" y="316" width="4" height="54" fill="#5e7585"/>
+            <rect x="522" y="308" width="12" height="22" rx="3" fill="#13222e" stroke="#6f8799" stroke-width="1"/>
+            <circle id="rail-signal-light" cx="528" cy="315" r="3" fill="#2fb573" filter="url(#softGlow)"/>
+            <circle cx="528" cy="324" r="2.5" fill="#465763"/>
+          </g>
+
+          <!-- Composição ferroviária animada (Locomotiva + 2 Vagões Hopper) -->
+          <clipPath id="railClip">
+            <rect x="270" y="292" width="272" height="92"/>
+          </clipPath>
+          <g clip-path="url(#railClip)">
+            <g id="train-consist">
+              <!-- Vagão Hopper #1 (descarregando sobre a moega) -->
+              <g class="hopper-wagon" transform="translate(280, 314)">
+                <polygon points="4,6 88,6 84,38 66,48 56,48 48,38 42,38 34,48 24,48 8,38" fill="url(#wagonSteel)" stroke="#1b2b36" stroke-width="1.4"/>
+                <rect x="6" y="18" width="80" height="4" fill="#e0a82e" opacity="0.88"/>
+                <path d="M12,6 Q46,-3 80,6 Z" fill="url(#cornFill)"/>
+                <!-- Comportas inferiores -->
+                <rect x="25" y="47" width="9" height="3" fill="#e0a82e"/>
+                <rect x="57" y="47" width="9" height="3" fill="#e0a82e"/>
+                <!-- Rodas ferroviárias -->
+                <circle cx="16" cy="50" r="5" fill="#1b262e" stroke="#9ab0bf" stroke-width="1.5"/>
+                <circle cx="30" cy="50" r="5" fill="#1b262e" stroke="#9ab0bf" stroke-width="1.5"/>
+                <circle cx="62" cy="50" r="5" fill="#1b262e" stroke="#9ab0bf" stroke-width="1.5"/>
+                <circle cx="76" cy="50" r="5" fill="#1b262e" stroke="#9ab0bf" stroke-width="1.5"/>
+              </g>
+              <!-- Engate -->
+              <rect x="368" y="346" width="8" height="4" fill="#2b3d4a"/>
+              <!-- Vagão Hopper #2 -->
+              <g class="hopper-wagon" transform="translate(376, 314)">
+                <polygon points="4,6 88,6 84,38 66,48 56,48 48,38 42,38 34,48 24,48 8,38" fill="url(#wagonSteel)" stroke="#1b2b36" stroke-width="1.4"/>
+                <rect x="6" y="18" width="80" height="4" fill="#e0a82e" opacity="0.88"/>
+                <path d="M12,6 Q46,-3 80,6 Z" fill="url(#cornFill)"/>
+                <rect x="25" y="47" width="9" height="3" fill="#e0a82e"/>
+                <rect x="57" y="47" width="9" height="3" fill="#e0a82e"/>
+                <circle cx="16" cy="50" r="5" fill="#1b262e" stroke="#9ab0bf" stroke-width="1.5"/>
+                <circle cx="30" cy="50" r="5" fill="#1b262e" stroke="#9ab0bf" stroke-width="1.5"/>
+                <circle cx="62" cy="50" r="5" fill="#1b262e" stroke="#9ab0bf" stroke-width="1.5"/>
+                <circle cx="76" cy="50" r="5" fill="#1b262e" stroke="#9ab0bf" stroke-width="1.5"/>
+              </g>
+              <!-- Engate -->
+              <rect x="464" y="346" width="8" height="4" fill="#2b3d4a"/>
+              <!-- Locomotiva Diesel -->
+              <g transform="translate(472, 306)">
+                <path d="M2,18 L34,18 L38,8 L56,8 L58,24 L62,28 L62,54 L2,54 Z" fill="url(#trainLoco)" stroke="#0d1e2b" stroke-width="1.4"/>
+                <rect x="39" y="13" width="14" height="9" rx="1.5" fill="#9fd3eb"/>
+                <rect x="2" y="34" width="60" height="4" fill="#e0a82e"/>
+                <circle cx="60" cy="24" r="3" fill="#fff2b8" filter="url(#softGlow)"/>
+                <circle cx="14" cy="58" r="5.5" fill="#1b262e" stroke="#9ab0bf" stroke-width="1.5"/>
+                <circle cx="30" cy="58" r="5.5" fill="#1b262e" stroke="#9ab0bf" stroke-width="1.5"/>
+                <circle cx="48" cy="58" r="5.5" fill="#1b262e" stroke="#9ab0bf" stroke-width="1.5"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- Jatos de milho escorrendo das comportas inferiores dos vagões hopper -->
+          <g id="train-corn-pour">
+            <path d="M368,366 L368,408" stroke="url(#cornStream)" stroke-width="8" stroke-linecap="round" opacity="0.88"/>
+            <path d="M418,366 L418,408" stroke="url(#cornStream)" stroke-width="9" stroke-linecap="round" opacity="0.92"/>
+            <path d="M450,366 L450,408" stroke="url(#cornStream)" stroke-width="8" stroke-linecap="round" opacity="0.88"/>
+            <ellipse cx="412" cy="404" rx="44" ry="8" fill="#f7d574" opacity="0.24" filter="url(#softGlow)"/>
+          </g>
+
+          <!-- CAMADA 5: TORRE DO ELEVADOR DE CANECAS + GALERIA SUPERIOR -->
+          <g id="elevator-tower">
+            <!-- Estrutura treliçada -->
+            <rect x="546" y="76" width="32" height="322" rx="3" fill="#23394a" stroke="#6c8496" stroke-width="1.6"/>
+            <line x1="562" y1="84" x2="562" y2="394" stroke="#0f1e29" stroke-width="10"/>
+            <!-- Fluxo de canecas subindo -->
+            <line id="elevator-buckets" class="elevator-flow" x1="562" y1="392" x2="562" y2="86" stroke="#f5c445" stroke-width="6" stroke-dasharray="6 10"/>
+            <!-- Cabeça do elevador -->
+            <rect x="538" y="62" width="48" height="22" rx="4" fill="#324d61" stroke="#e0a82e" stroke-opacity="0.6" stroke-width="1.5"/>
+            <circle cx="562" cy="73" r="6" fill="#e0a82e"/>
+            <!-- Galeria aérea distribuidora para os 4 silos -->
+            <rect x="578" y="88" width="376" height="16" rx="3" fill="#2a4254" stroke="#7c94a6" stroke-width="1.3"/>
+            <line id="gallery-flow" class="corn-belt-flow" x1="584" y1="96" x2="948" y2="96" stroke="#f7cb4d" stroke-width="4.5" stroke-dasharray="10 8"/>
+            <!-- Dutos descendo para cada silo -->
+            <g stroke="#5e788a" stroke-width="6">
+              <line x1="646" y1="104" x2="646" y2="128"/>
+              <line x1="738" y1="104" x2="738" y2="128"/>
+              <line x1="830" y1="104" x2="830" y2="128"/>
+              <line x1="922" y1="104" x2="922" y2="128"/>
+            </g>
+          </g>
+
+          <!-- CAMADA 6: BATERIA DE 4 SILOS METÁLICOS CORRUGADOS COM NÍVEL DINÂMICO -->
+          <g id="silos-battery">
+            <!-- Silo 1 -->
+            <g class="silo-unit" transform="translate(608, 126)">
+              <polygon points="0,34 38,0 76,34" fill="url(#siloRoof)" stroke="#3e5363" stroke-width="1.2"/>
+              <rect x="2" y="34" width="72" height="170" fill="url(#siloMetal)" stroke="#3e5363" stroke-width="1.2"/>
+              <rect x="2" y="34" width="72" height="170" fill="url(#corrugated)"/>
+              <!-- Janela de nível de milho -->
+              <rect x="24" y="48" width="28" height="142" rx="4" fill="#0d1e2b" stroke="#89a2b3" stroke-width="1.2"/>
+              <rect id="silo-fill-1" x="26" y="76" width="24" height="112" rx="2" fill="url(#cornFill)"/>
+              <text x="38" y="220" text-anchor="middle" class="svg-silo-lbl">SILO 01</text>
+              <text id="silo-pct-1" x="38" y="234" text-anchor="middle" class="svg-silo-pct">78%</text>
+            </g>
+            <!-- Silo 2 -->
+            <g class="silo-unit" transform="translate(700, 126)">
+              <polygon points="0,34 38,0 76,34" fill="url(#siloRoof)" stroke="#3e5363" stroke-width="1.2"/>
+              <rect x="2" y="34" width="72" height="170" fill="url(#siloMetal)" stroke="#3e5363" stroke-width="1.2"/>
+              <rect x="2" y="34" width="72" height="170" fill="url(#corrugated)"/>
+              <rect x="24" y="48" width="28" height="142" rx="4" fill="#0d1e2b" stroke="#89a2b3" stroke-width="1.2"/>
+              <rect id="silo-fill-2" x="26" y="96" width="24" height="92" rx="2" fill="url(#cornFill)"/>
+              <text x="38" y="220" text-anchor="middle" class="svg-silo-lbl">SILO 02</text>
+              <text id="silo-pct-2" x="38" y="234" text-anchor="middle" class="svg-silo-pct">64%</text>
+            </g>
+            <!-- Silo 3 -->
+            <g class="silo-unit" transform="translate(792, 126)">
+              <polygon points="0,34 38,0 76,34" fill="url(#siloRoof)" stroke="#3e5363" stroke-width="1.2"/>
+              <rect x="2" y="34" width="72" height="170" fill="url(#siloMetal)" stroke="#3e5363" stroke-width="1.2"/>
+              <rect x="2" y="34" width="72" height="170" fill="url(#corrugated)"/>
+              <rect x="24" y="48" width="28" height="142" rx="4" fill="#0d1e2b" stroke="#89a2b3" stroke-width="1.2"/>
+              <rect id="silo-fill-3" x="26" y="66" width="24" height="122" rx="2" fill="url(#cornFill)"/>
+              <text x="38" y="220" text-anchor="middle" class="svg-silo-lbl">SILO 03</text>
+              <text id="silo-pct-3" x="38" y="234" text-anchor="middle" class="svg-silo-pct">85%</text>
+            </g>
+            <!-- Silo 4 -->
+            <g class="silo-unit" transform="translate(884, 126)">
+              <polygon points="0,34 38,0 76,34" fill="url(#siloRoof)" stroke="#3e5363" stroke-width="1.2"/>
+              <rect x="2" y="34" width="72" height="170" fill="url(#siloMetal)" stroke="#3e5363" stroke-width="1.2"/>
+              <rect x="2" y="34" width="72" height="170" fill="url(#corrugated)"/>
+              <rect x="24" y="48" width="28" height="142" rx="4" fill="#0d1e2b" stroke="#89a2b3" stroke-width="1.2"/>
+              <rect id="silo-fill-4" x="26" y="106" width="24" height="82" rx="2" fill="url(#cornFill)"/>
+              <text x="38" y="220" text-anchor="middle" class="svg-silo-lbl">SILO 04</text>
+              <text id="silo-pct-4" x="38" y="234" text-anchor="middle" class="svg-silo-pct">58%</text>
+            </g>
+          </g>
+
+          <!-- Duto Silos -> Moinho -->
+          <g id="silo-to-mill">
+            <path d="M960,290 L1018,246" stroke="#455f73" stroke-width="12" stroke-linecap="round"/>
+            <path id="mill-feed-flow" class="corn-belt-flow" d="M962,289 L1016,247" stroke="#f5c445" stroke-width="4.5" stroke-dasharray="8 7" fill="none"/>
+          </g>
+
+          <!-- CAMADA 7: MOINHO SILOTI (DEGERMINAÇÃO & EMPACOTAMENTO) -->
+          <g id="siloti-mill" transform="translate(1012, 168)">
+            <polygon points="0,34 84,0 168,34" fill="#2c495e" stroke="#e0a82e" stroke-opacity="0.55" stroke-width="1.5"/>
+            <rect x="4" y="34" width="160" height="128" rx="3" fill="url(#millWall)" stroke="#5b768a" stroke-width="1.5"/>
+            <!-- Letreiro da fábrica -->
+            <rect x="22" y="46" width="124" height="24" rx="4" fill="#0b1b26" stroke="#e0a82e" stroke-opacity="0.6"/>
+            <text x="84" y="62" text-anchor="middle" class="svg-mill-brand">MOINHO SILOTI</text>
+            <!-- Indicador de operação + engrenagem animada -->
+            <g transform="translate(46, 108)">
+              <circle cx="0" cy="0" r="22" fill="#0d1e2b" stroke="#e0a82e" stroke-opacity="0.45" stroke-width="1.5"/>
+              <g id="mill-gear" class="gear-spin">
+                <circle cx="0" cy="0" r="12" fill="none" stroke="#e0a82e" stroke-width="3" stroke-dasharray="5 3"/>
+                <circle cx="0" cy="0" r="4" fill="#f7cb4d"/>
+              </g>
+            </g>
+            <!-- Janelas de empacotamento -->
+            <rect x="80" y="88" width="76" height="44" rx="3" fill="#0b1b26" stroke="#4d687a" stroke-width="1.2"/>
+            <rect x="90" y="114" width="14" height="14" rx="2" fill="#f2b82e"/>
+            <rect x="111" y="114" width="14" height="14" rx="2" fill="#e8d6a8"/>
+            <rect x="132" y="114" width="14" height="14" rx="2" fill="#f2b82e"/>
+            <text x="118" y="104" text-anchor="middle" class="svg-mini-tag">EMPACOTAMENTO</text>
+            <!-- Led de status -->
+            <circle cx="152" cy="46" r="4" fill="#2fb573" filter="url(#softGlow)"/>
+            <text x="84" y="152" text-anchor="middle" class="svg-silo-lbl" id="mill-rate-svg">MOAGEM ATIVA · 94%</text>
+          </g>
+
+          <!-- CAMADA 8: PARTÍCULAS DINÂMICAS DE GRÃOS DE MILHO (RENDERIZADAS VIA JS) -->
+          <g id="grain-particles" aria-hidden="true"></g>
+
+          <!-- LEGENDA / TELEMETRIA NO TOPO DO PALCO -->
+          <g class="stage-hud">
+            <rect x="16" y="14" width="290" height="42" rx="8" fill="#08141d" fill-opacity="0.82" stroke="#e0a82e" stroke-opacity="0.4"/>
+            <circle cx="32" cy="35" r="5" fill="#2fb573"/>
+            <text x="45" y="31" class="svg-hud-title" id="hud-dock-status">DOCA 1 + FERROVIA ATIVAS</text>
+            <text x="45" y="46" class="svg-hud-sub" id="hud-dock-rate">Fluxo combinado: 22,5 t/h (DEMO)</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- RESUMO DE TELEMETRIA SINCRONIZADO + CTA DE INTEGRAÇÃO -->
+      <div class="ops-footer-grid">
+        <div class="dock-card">
+          <div class="dock-head"><strong>Doca 1 · Tombador Rodoviário</strong><span class="tag tag-ok" id="dock1-badge">DESCARREGANDO</span></div>
+          <p class="dock-meta" id="dock1-meta">Bitrem graneleiro · 34 t por ciclo · Umidade média 12,8% (DEMO)</p>
+        </div>
+        <div class="dock-card">
+          <div class="dock-head"><strong>Doca 2 · Moega Ferroviária</strong><span class="tag tag-ok" id="dock2-badge">HOPPER ATIVO</span></div>
+          <p class="dock-meta" id="dock2-meta">Vagões graneleiros com abertura inferior · fluxo contínuo (DEMO)</p>
+        </div>
+        <div class="dock-card dock-cta-card">
+          <div class="dock-head"><strong>Conectar ao ERP da Siloti?</strong><span class="tag tag-pub">PRÓXIMO PASSO</span></div>
+          <p class="dock-meta">Ligue balança rodoviária, sensores de silo e produção real nesta tela.</p>
+          <a id="ops-whatsapp-cta" href="https://wa.me/5547991722080?text=Ol%C3%A1%20Ricardo%2C%20vi%20a%20pr%C3%A9via%20animada%20do%20Cockpit%20Siloti%20e%20quero%20conversar%20sobre%20integra%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm" data-track="cta_whatsapp_simulador">Falar com Ricardo (WhatsApp)</a>
+        </div>
       </div>
     </section>
 
-    <!-- RESUMO EXECUTIVO DO DIA -->
-    <section class="kpi-strip" aria-label="Indicadores principais do dia">
-      <article class="kpi-card">
-        <div class="kpi-head"><span class="kpi-label">Milho processado (dia)</span><span class="tag tag-demo">DEMO</span></div>
-        <p class="kpi-value" id="kpi-moagem">118,4 t</p>
-        <p class="kpi-sub">Rendimento médio degerminado: 68,5%</p>
-      </article>
-      <article class="kpi-card">
-        <div class="kpi-head"><span class="kpi-label">Faturamento fábrica (mês)</span><span class="tag tag-demo">DEMO</span></div>
-        <p class="kpi-value" id="kpi-faturamento">R$ 2,48 mi</p>
-        <p class="kpi-sub">Mix: 54% Embalagens · 46% Ensacados B2B</p>
-      </article>
-      <article class="kpi-card">
-        <div class="kpi-head"><span class="kpi-label">Cobertura de milho</span><span class="tag tag-demo">DEMO</span></div>
-        <p class="kpi-value">26 dias</p>
-        <p class="kpi-sub">Umidade média lotes: 12,8% (padrão OK)</p>
-      </article>
-      <article class="kpi-card">
-        <div class="kpi-head"><span class="kpi-label">Empresas no Grupo</span><span class="tag tag-pub">PÚBLICA</span></div>
-        <p class="kpi-value">8 CNPJs</p>
-        <p class="kpi-sub">6 ativas confirmadas · 2 em verificação</p>
-      </article>
-    </section>
-
-    <!-- MÓDULO 1: VISÃO DO GRUPO -->
-    <section class="panel" data-module="grupo" id="mod-grupo">
+    <!-- MÓDULO 2: VENDAS POR PRODUTO + MIX ANIMADO + SIMULADOR DE LOTE -->
+    <section class="panel" data-module="produtos" id="mod-produtos">
       <div class="panel-header">
         <div>
-          <span class="tag tag-pub">FONTE: PÚBLICA</span>
-          <h2>1. Visão do Grupo Siloti (8 empresas)</h2>
-          <p class="panel-sub">Estrutura societária pública ligada à administração da família (Assis Chateaubriand/PR e região). Sem exposição de documentos fiscais.</p>
+          <div class="tag-row">
+            <span class="tag tag-pub">PREÇOS VAREJO: PÚBLICA</span>
+            <span class="tag tag-demo">VOLUMES &amp; MIX: DEMO</span>
+          </div>
+          <h2>Vendas por Produto &amp; Mix Industrial (12 SKUs)</h2>
+          <p class="panel-sub">Portfólio real da Siloti (Fubá Italiano, Fubá Mimoso, Canjiquinha, Flocão, Gritz e linha B2B). Volumes e faturamento abaixo são ilustrativos e respondem à tonelagem simulada acima.</p>
         </div>
-        <div class="filter-group" role="group" aria-label="Filtrar empresas">
-          <button type="button" class="chip-btn active" data-group-filter="all" data-track="filtro_grupo_todas">Todas (8)</button>
-          <button type="button" class="chip-btn" data-group-filter="ativa" data-track="filtro_grupo_ativas">Ativas confirmadas (6)</button>
-          <button type="button" class="chip-btn" data-group-filter="verificar" data-track="filtro_grupo_verificar">Em verificação (2)</button>
+        <div class="filter-group" role="group" aria-label="Filtrar linha de produtos">
+          <button type="button" class="chip-btn active" data-prod-filter="all" data-track="prod_todos">Todos (12)</button>
+          <button type="button" class="chip-btn" data-prod-filter="varejo" data-track="prod_varejo">Varejo (7)</button>
+          <button type="button" class="chip-btn" data-prod-filter="industrial" data-track="prod_industrial">Industrial B2B (5)</button>
         </div>
       </div>
-      <div class="cards-grid" id="group-grid"></div>
+
+      <!-- MIX VISUAL DE VENDAS -->
+      <div class="mix-grid">
+        <div class="subcard">
+          <h3>Participação no mix de receita <span class="tag tag-demo">DEMO</span></h3>
+          <div id="sales-mix-bars" class="bar-list"></div>
+        </div>
+        <div class="subcard">
+          <h3>Resumo comercial do mix <span class="tag tag-demo">DEMO</span></h3>
+          <div class="metrics-2" id="sales-mix-kpis"></div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Produto Siloti</th>
+              <th>Embalagem</th>
+              <th>Preço de Referência</th>
+              <th>Volume/mês (DEMO)</th>
+              <th>Receita est. (DEMO)</th>
+              <th>Situação Pública</th>
+            </tr>
+          </thead>
+          <tbody id="products-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- SIMULADOR DE LOTE & MARGEM -->
+      <div class="simulator-box">
+        <div class="sim-head">
+          <div>
+            <span class="tag tag-demo">SIMULADOR DE MARGEM · DEMO</span>
+            <h3>Simulador Rápido de Lote de Moagem &amp; Margem</h3>
+            <p class="panel-sub">Ajuste produto, volume e custo da saca de milho (60 kg) para estimar matéria-prima, receita e margem bruta de um lote.</p>
+          </div>
+        </div>
+        <div class="sim-grid">
+          <label class="field">
+            <span>Produto</span>
+            <select id="sim-sku" data-track="sim_sku"></select>
+          </label>
+          <label class="field">
+            <span>Volume do lote (toneladas)</span>
+            <input type="range" id="sim-ton" min="5" max="120" step="5" value="30" data-track="sim_ton">
+            <strong id="sim-ton-val" class="mono">30 t (1.500 fardos)</strong>
+          </label>
+          <label class="field">
+            <span>Custo do milho (R$ / saca 60 kg)</span>
+            <input type="range" id="sim-corn" min="48" max="85" step="1" value="64" data-track="sim_corn">
+            <strong id="sim-corn-val" class="mono">R$ 64,00 / sc</strong>
+          </label>
+        </div>
+        <div class="sim-results" id="sim-results"></div>
+      </div>
     </section>
 
-    <!-- MÓDULO 2: FÁBRICA -->
+    <!-- MÓDULO 3: REVENDAS POR REGIÃO -->
+    <section class="panel" data-module="revendas" id="mod-revendas">
+      <div class="panel-header">
+        <div>
+          <div class="tag-row">
+            <span class="tag tag-pub">REVENDEDORES: PÚBLICA</span>
+            <span class="tag tag-demo">COBERTURA: A CONFIRMAR</span>
+          </div>
+          <h2>Revendas &amp; Distribuição por Região (2026)</h2>
+          <p class="panel-sub">Pontos confirmados em fontes públicas (dez/2026) e praças pendentes de confirmação direta com a diretoria — nenhuma revenda inventada.</p>
+        </div>
+        <div class="filter-group" role="group" aria-label="Filtrar região das revendas">
+          <button type="button" class="chip-btn active" data-reg-filter="all" data-track="reg_todas">Todas (6)</button>
+          <button type="button" class="chip-btn" data-reg-filter="confirmada" data-track="reg_confirmadas">Confirmadas (4)</button>
+          <button type="button" class="chip-btn" data-reg-filter="pendente" data-track="reg_pendentes">A confirmar (2)</button>
+        </div>
+      </div>
+      <div class="cards-grid" id="resellers-grid"></div>
+    </section>
+
+    <!-- MÓDULO 4: FÁBRICA, MOAGEM & ORIGINAÇÃO -->
     <section class="panel" data-module="fabrica" id="mod-fabrica">
       <div class="panel-header">
         <div>
           <span class="tag tag-demo">FONTE: INTERNA · DEMO</span>
-          <h2>2. Fábrica — Moagem, Empacotamento e Qualidade</h2>
-          <p class="panel-sub">Unidade Industrial · R. Antônio Siloti, 230 – Mini Parque Industrial, Assis Chateaubriand/PR</p>
+          <h2>Fábrica — Moagem, Empacotamento e Originação de Milho</h2>
+          <p class="panel-sub">Unidade Industrial · R. Antônio Siloti, 230 – Mini Parque Industrial, Assis Chateaubriand/PR. Após a venda dos imóveis de recebimento à Copacol (2023), a gestão foca suprimento direto para a planta industrial.</p>
         </div>
         <div class="filter-group" role="group" aria-label="Período da fábrica">
           <button type="button" class="chip-btn active" data-period="hoje" data-track="periodo_hoje">Hoje</button>
@@ -121,140 +644,56 @@
           <div id="yield-bars" class="bar-list"></div>
         </div>
         <div class="subcard">
-          <h3>Laboratório & Qualidade do Lote <span class="tag tag-demo">DEMO</span></h3>
+          <h3>Qualidade &amp; Originação na Planta <span class="tag tag-demo">DEMO</span></h3>
           <ul class="status-list">
             <li><span>Umidade do milho na entrada</span><strong class="ok">12,8% (meta ≤ 13,5%)</strong></li>
-            <li><span>Aflatoxina (triagem lote #418)</span><strong class="ok">&lt; 5 ppb (conforme ANVISA)</strong></li>
-            <li><span>Granulometria Fubá Italiano</span><strong class="ok">98,4% dentro da malha</strong></li>
-            <li><span>Enriquecimento Ferro + Ácido Fólico</span><strong class="ok">Dosagem validada turno A/B</strong></li>
-            <li><span>Validade padrão varejo (1 kg)</span><strong>6 meses (confirmado em varejo)</strong></li>
+            <li><span>Aflatoxina (triagem lote #418)</span><strong class="ok">&lt; 5 ppb (ANVISA OK)</strong></li>
+            <li><span>Estoque físico na planta</span><strong>3.080 t (26 dias)</strong></li>
+            <li><span>Contratos fixados (30 dias)</span><strong>1.850 t · R$ 63,40/sc</strong></li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- MÓDULO 3: VENDAS POR PRODUTO + SIMULADOR -->
-    <section class="panel" data-module="produtos" id="mod-produtos">
+    <!-- MÓDULO 5: VISÃO DO GRUPO -->
+    <section class="panel" data-module="grupo" id="mod-grupo">
       <div class="panel-header">
         <div>
-          <span class="tag tag-pub">PREÇOS REF.: PÚBLICA</span>
-          <span class="tag tag-demo">VOLUMES: DEMO</span>
-          <h2>3. Vendas por Produto (Linha Siloti 2025–2026)</h2>
-          <p class="panel-sub">Os 12 itens mapeados da indústria Siloti. Preços de varejo/fardo marcados como públicos foram coletados em dez/2026 (Concorde PR e Central de Alimentos SC); volumes e receita são ilustrativos (DEMO).</p>
+          <span class="tag tag-pub">FONTE: PÚBLICA</span>
+          <h2>Visão do Grupo Siloti (8 empresas)</h2>
+          <p class="panel-sub">Estrutura societária pública ligada à administração da família em Assis Chateaubriand/PR e região, sem exposição de documentos fiscais.</p>
         </div>
-        <div class="filter-group" role="group" aria-label="Filtrar linha de produtos">
-          <button type="button" class="chip-btn active" data-prod-filter="all" data-track="prod_todos">Todos (12)</button>
-          <button type="button" class="chip-btn" data-prod-filter="varejo" data-track="prod_varejo">Embalagens Varejo (7)</button>
-          <button type="button" class="chip-btn" data-prod-filter="industrial" data-track="prod_industrial">Ensacados B2B (5)</button>
+        <div class="filter-group" role="group" aria-label="Filtrar empresas">
+          <button type="button" class="chip-btn active" data-group-filter="all" data-track="filtro_grupo_todas">Todas (8)</button>
+          <button type="button" class="chip-btn" data-group-filter="ativa" data-track="filtro_grupo_ativas">Ativas confirmadas (6)</button>
+          <button type="button" class="chip-btn" data-group-filter="verificar" data-track="filtro_grupo_verificar">Em verificação (2)</button>
         </div>
       </div>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Produto Siloti</th>
-              <th>Linha / Embalagem</th>
-              <th>Preço Ref. (2026)</th>
-              <th>Volume Mês (DEMO)</th>
-              <th>Receita Mês (DEMO)</th>
-              <th>Status Catálogo</th>
-            </tr>
-          </thead>
-          <tbody id="products-tbody"></tbody>
-        </table>
-      </div>
-
-      <!-- INTERAÇÃO POR NICHO V1: SIMULADOR DE LOTE & MARGEM -->
-      <div class="simulator-box">
-        <div class="sim-head">
-          <div>
-            <span class="tag tag-demo">SIMULADOR INTERATIVO · DEMO</span>
-            <h3>Simulador Rápido de Lote de Moagem & Margem</h3>
-            <p class="panel-sub">Ajuste produto, volume e custo da saca de milho (60 kg) para simular receita bruta e margem estimada de um lote.</p>
-          </div>
-        </div>
-        <div class="sim-grid">
-          <label class="field">
-            <span>Produto</span>
-            <select id="sim-sku" data-track="sim_sku"></select>
-          </label>
-          <label class="field">
-            <span>Volume do lote (toneladas)</span>
-            <input type="range" id="sim-ton" min="5" max="120" step="5" value="30" data-track="sim_ton">
-            <strong id="sim-ton-val" class="mono">30 t (1.500 fardos / equivalente)</strong>
-          </label>
-          <label class="field">
-            <span>Custo do milho (R$ / saca 60 kg)</span>
-            <input type="range" id="sim-corn" min="48" max="85" step="1" value="64" data-track="sim_corn">
-            <strong id="sim-corn-val" class="mono">R$ 64,00 / sc</strong>
-          </label>
-        </div>
-        <div class="sim-results" id="sim-results"></div>
-      </div>
+      <div class="cards-grid" id="group-grid"></div>
     </section>
 
-    <!-- MÓDULO 3B: REVENDAS POR REGIÃO -->
-    <section class="panel" data-module="revendas" id="mod-revendas">
-      <div class="panel-header">
-        <div>
-          <span class="tag tag-pub">REVENDEDORES: PÚBLICA</span>
-          <span class="tag tag-demo">COBERTURA: A CONFIRMAR</span>
-          <h2>3B. Revendas & Distribuição por Região (2026)</h2>
-          <p class="panel-sub">Mapa comercial dos pontos confirmados em fontes públicas em dez/2026 e praças pendentes de confirmação direta com a Siloti (nenhuma loja inventada).</p>
-        </div>
-      </div>
-      <div class="cards-grid" id="resellers-grid"></div>
-    </section>
-
-    <!-- MÓDULO 4: COMPRA DE MILHO & ORIGINAÇÃO -->
-    <section class="panel" data-module="milho" id="mod-milho">
-      <div class="panel-header">
-        <div>
-          <span class="tag tag-demo">FONTE: INTERNA · DEMO</span>
-          <h2>4. Compra de Milho & Originação</h2>
-          <p class="panel-sub">Gestão de suprimento para a planta industrial (após a venda imobiliária das antigas unidades de recebimento em nov/2023, o foco é originação direta para a fábrica).</p>
-        </div>
-      </div>
-      <div class="metrics-4">
-        <div class="mini-kpi"><span>Estoque físico na planta</span><strong>3.080 t</strong><small>26 dias de moagem</small></div>
-        <div class="mini-kpi"><span>Contratos fixados (30d)</span><strong>1.850 t</strong><small>Preço médio R$ 63,40/sc</small></div>
-        <div class="mini-kpi"><span>Cargas em triagem hoje</span><strong>7 bitrens</strong><small>Oeste do PR · umidade OK</small></div>
-        <div class="mini-kpi"><span>Meta de reposição</span><strong>1.200 t</strong><small>Janela: próximos 10 dias</small></div>
-      </div>
-    </section>
-
-    <!-- MÓDULO 5: FROTA RODODEZ -->
+    <!-- MÓDULO 6: FROTA RODODEZ -->
     <section class="panel" data-module="frota" id="mod-frota">
       <div class="panel-header">
         <div>
-          <span class="tag tag-pub">EMPRESA: PÚBLICA</span>
-          <span class="tag tag-demo">STATUS FROTA: DEMO</span>
-          <h2>5. Frota Rododez Transportes</h2>
+          <div class="tag-row">
+            <span class="tag tag-pub">EMPRESA: PÚBLICA</span>
+            <span class="tag tag-demo">STATUS FROTA: DEMO</span>
+          </div>
+          <h2>Frota Rododez Transportes</h2>
           <p class="panel-sub">Operação logística integrada no mesmo endereço industrial (R. Antônio Siloti, 230) atendendo PR, SC e rotas interestaduais.</p>
         </div>
       </div>
       <div class="cards-grid" id="fleet-grid"></div>
     </section>
 
-    <!-- MÓDULO 6: CALENDÁRIO DE COMPLIANCE -->
+    <!-- MÓDULO 7: COMPLIANCE & SEGURANÇA INDUSTRIAL -->
     <section class="panel" data-module="compliance" id="mod-compliance">
       <div class="panel-header">
         <div>
-          <span class="tag tag-demo">VENCIMENTOS: INTERNA · DEMO</span>
-          <h2>6. Calendário de Compliance & Licenças</h2>
-          <p class="panel-sub">Controle centralizado de certidões, licenciamento ambiental, segurança contra incêndio e registros agroindustriais.</p>
-        </div>
-      </div>
-      <div class="cards-grid" id="compliance-grid"></div>
-    </section>
-
-    <!-- MÓDULO 7: SEGURANÇA INDUSTRIAL -->
-    <section class="panel" data-module="seguranca" id="mod-seguranca">
-      <div class="panel-header">
-        <div>
           <span class="tag tag-demo">FONTE: INTERNA · DEMO</span>
-          <h2>7. Segurança Industrial & Silos</h2>
-          <p class="panel-sub">Monitoramento preventivo de riscos críticos em moageiras e armazenagem de milho.</p>
+          <h2>Compliance, Licenças &amp; Segurança Industrial</h2>
+          <p class="panel-sub">Monitoramento preventivo de licenças, termometria de silos, poeira combustível e NR-33.</p>
         </div>
       </div>
       <div class="metrics-4">
@@ -263,6 +702,7 @@
         <div class="mini-kpi"><span>NR-33 Espaço Confinado</span><strong class="ok">0 entradas sem PET</strong><small>3 colaboradores reciclados</small></div>
         <div class="mini-kpi"><span>Dias sem acidente com afast.</span><strong class="ok">184 dias</strong><small>Checklist EPI 100%</small></div>
       </div>
+      <div class="cards-grid mt-14" id="compliance-grid"></div>
     </section>
 
     <!-- MÓDULO 8: ALERTAS & AÇÕES DE HOJE -->
@@ -270,10 +710,10 @@
       <div class="panel-header">
         <div>
           <span class="tag tag-demo">FONTE: INTERNA · DEMO</span>
-          <h2>8. Alertas & Ações de Hoje</h2>
-          <p class="panel-sub">Toque em cada item para marcar como conferido (salvo no seu aparelho).</p>
+          <h2>Alertas &amp; Ações de Hoje</h2>
+          <p class="panel-sub">Toque em cada item para marcar como conferido (salvo localmente no seu aparelho).</p>
         </div>
-        <button type="button" id="reset-actions" class="btn btn-ghost" data-track="reset_acoes">Reabrir lista</button>
+        <button type="button" id="reset-actions" class="btn btn-ghost btn-sm" data-track="reset_acoes">Reabrir lista</button>
       </div>
       <div id="actions-list" class="actions-list"></div>
     </section>
@@ -281,9 +721,13 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida</p>
+      <div>
+        <p class="footer-copy">© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida</p>
+        <p class="footer-hours">Siloti - Indústria (Google Business Profile): Quarta-feira 07h40–18h00 (confirmado) · Demais dias a confirmar · Rastreamento de eventos pronto para ativação GA4/Ads.</p>
+      </div>
       <div class="footer-links">
         <a href="../site-siloti/" data-track="footer_site">Prévia Site Siloti Indústria</a>
+        <a href="https://wa.me/5547991722080" target="_blank" rel="noopener noreferrer" data-track="footer_whatsapp">WhatsApp (47) 99172-2080</a>
         <button type="button" id="open-terms" class="link-btn" data-track="abrir_termos">Termos da prévia</button>
       </div>
     </div>
@@ -294,14 +738,14 @@
     <div class="modal-backdrop" id="close-terms-bg"></div>
     <div class="modal-card">
       <h3 id="terms-title">Termos da prévia privada</h3>
-      <p>Esta demonstração executiva foi preparada de forma privada e exclusiva para a família e diretoria do Grupo Siloti, com foco em organização gerencial, clareza de indicadores e valorização da história da indústria.</p>
-      <p>Os dados societários e preços de varejo sinalizados como <strong>PÚBLICA</strong> foram obtidos de fontes abertas em dezembro de 2026. Todos os números operacionais sinalizados como <strong>DEMO</strong> são meramente ilustrativos e não representam faturamento, estoque ou obrigações reais da empresa.</p>
+      <p>Esta demonstração executiva foi preparada de forma privada e exclusiva para a diretoria do Grupo Siloti por Ricardo Rückert (Engenharia de Prompt e Inteligência Artificial Especializada · propus.ia.br).</p>
+      <p>Os dados societários, endereço, horário de quarta-feira (07h40–18h00) e preços/revendas sinalizados como <strong>PÚBLICA</strong> foram obtidos de fontes abertas em dezembro de 2026. Todos os números operacionais, volumes de descarga, filas, níveis de silo e faturamento sinalizados como <strong>DEMO</strong> são meramente ilustrativos e não representam dados reais da empresa.</p>
       <p>Material protegido pela Lei nº 9.610/98 (Direitos Autorais) — © 2026 Propus · Ricardo Rückert · propus.ia.br. Reprodução ou distribuição a terceiros não autorizada.</p>
       <button type="button" id="close-terms" class="btn btn-gold">Fechar</button>
     </div>
   </div>
 
   <script src="assets/media.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=20261224b"></script>
 </body>
 </html>
