@@ -185,10 +185,11 @@
   audio.addEventListener("pause", ui);
   ui();
 
-  // ---- Celular: recolhe o botão de música enquanto a loja é rolada, para não cobrir os cartões ----
+  // ---- Celular: recolhe o botão de música enquanto a loja ou a seção de insumos é rolada, para não cobrir os cartões ----
   (function () {
     var dock = document.getElementById("music-dock");
     var loja = document.getElementById("loja");
+    var insumos = document.getElementById("fertilizantes");
     if (!dock || !loja || !window.matchMedia) return;
     var mq = window.matchMedia("(max-width: 600px)");
     var timer = 0;
@@ -197,10 +198,14 @@
       if (!mq.matches || (panel && !panel.hidden)) { show(); return; }
       var r = loja.getBoundingClientRect();
       var inStore = r.top < window.innerHeight && r.bottom > 0;
+      if (insumos) { var ri = insumos.getBoundingClientRect(); if (ri.top < window.innerHeight && ri.bottom > 0) inStore = true; }
       if (!inStore) { show(); return; }
       dock.classList.add("dock-hidden");
       clearTimeout(timer);
-      timer = setTimeout(show, 900);
+      // Na seção de insumos o botão fica recolhido enquanto a seção estiver visível (evita cobrir cartões e títulos no celular)
+      var ri2 = insumos ? insumos.getBoundingClientRect() : null;
+      var inInsumos = ri2 && ri2.top < window.innerHeight && ri2.bottom > 0;
+      if (!inInsumos) timer = setTimeout(show, 900);
     }
     window.addEventListener("scroll", onScroll, { passive: true });
     if (fab) fab.addEventListener("focus", show);

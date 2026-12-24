@@ -39,6 +39,7 @@
         <a href="#historia" data-track="nav_historia">História</a>
         <a href="#pacotes" data-track="nav_pacotes">Pacotes</a>
         <a href="#loja" data-track="nav_loja">Loja Vitrine</a>
+        <a href="#fertilizantes" data-track="nav_fertilizantes">Fertilizantes</a>
         <a href="#onde-comprar" data-track="nav_onde_comprar">Onde Comprar</a>
         <a href="#fabrica" data-track="nav_fabrica">Fábrica</a>
       </nav>
@@ -50,6 +51,13 @@
   </header>
 
   <main id="topo">
+    <nav class="mobile-quicknav" aria-label="Atalhos do site">
+      <a href="#historia" data-track="mnav_historia">História</a>
+      <a href="#loja" data-track="mnav_loja">Loja Vitrine</a>
+      <a href="#fertilizantes" data-track="mnav_fertilizantes">Fertilizantes e Insumos</a>
+      <a href="#onde-comprar" data-track="mnav_onde_comprar">Onde Comprar</a>
+      <a href="#fabrica" data-track="mnav_fabrica">Fábrica</a>
+    </nav>
     <!-- HERO EDITORIAL -->
     <section class="hero">
       <div class="hero-scrim"></div>
@@ -223,6 +231,80 @@
       </div>
     </div>
 
+    <!-- FERTILIZANTES E INSUMOS (FILIAL AV. BRASIL, 512) · INTERAÇÃO POR NICHO V1: PLANEJE SUA SAFRA -->
+    <section class="section section-insumos" id="fertilizantes" aria-labelledby="fert-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">SILOTI AGRÍCOLA · INSUMOS PARA O CAMPO</span>
+          <h2 id="fert-title">Fertilizantes e Insumos</h2>
+          <p class="section-sub">Fertilizantes e insumos de alta tecnologia para as culturas do milho e da soja, com assistência técnica especializada do plantio à colheita.</p>
+        </div>
+
+        <div class="fert-top">
+          <figure class="fert-photo">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 900px) 92vw, 440px">
+              <img alt="Produtor rural acompanhando a lavoura, em imagem publicada pela Siloti no Dia do Agricultor" width="500" height="624" loading="lazy" decoding="async">
+            </picture>
+            <figcaption>Do plantio à colheita, ao lado do produtor.</figcaption>
+          </figure>
+          <div class="fert-info">
+            <ul class="fert-cats" aria-label="Linhas de insumos">
+              <li><strong>Fertilizantes</strong><span>Nutrição para milho e soja</span></li>
+              <li><strong>Adubos</strong><span>Adubação da lavoura</span></li>
+              <li><strong>Defensivos agrícolas</strong><span>Manejo da lavoura</span></li>
+              <li><strong>Corretivos do solo</strong><span>Preparo e conservação do solo</span></li>
+            </ul>
+            <div class="fert-filial">
+              <span class="fert-filial-tag">FILIAL DE INSUMOS · DESDE 2002</span>
+              <p><strong>Av. Brasil, 512 – Jardim Paraná, Assis Chateaubriand/PR.</strong> Comércio atacadista de defensivos agrícolas, adubos, fertilizantes e corretivos do solo, com atividade desde 11/10/2002. A Siloti também presta serviços de agronomia e consultoria agrícola.</p>
+              <p class="fert-regioes">Em 2022, a página “Consultores de Vendas” da Siloti reunia 9 consultores, 3 deles agrônomos, atendendo Assis Chateaubriand, Brasilândia do Sul, Tupãssi, Jesuítas, Alto Piquiri, Palotina, Iporã, Cianorte e comunidades rurais vizinhas.</p>
+            </div>
+            <div class="fert-ctas">
+              <a href="tel:+554435285249" class="btn btn-navy" data-track="cta_consultor_insumos">Falar com um consultor · (44) 3528-5249</a>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Avenida+Brasil+512+Jardim+Parana+Assis+Chateaubriand+PR" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark" data-track="mapa_filial_insumos">Ver a filial no mapa</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="safra-box" id="planeje-safra">
+          <div class="safra-head">
+            <span class="eyebrow">PLANEJE SUA SAFRA · SIMULAÇÃO ILUSTRATIVA</span>
+            <h3>Escolha a cultura e a etapa: veja o apoio indicado para cada fase</h3>
+          </div>
+          <div class="safra-controls">
+            <fieldset class="safra-opts">
+              <legend>1. Cultura</legend>
+              <label><input type="radio" name="safra-cultura" value="milho" checked data-track="safra_cultura_milho"> <span>Milho</span></label>
+              <label><input type="radio" name="safra-cultura" value="soja" data-track="safra_cultura_soja"> <span>Soja</span></label>
+            </fieldset>
+            <fieldset class="safra-opts">
+              <legend>2. Etapa</legend>
+              <label><input type="radio" name="safra-etapa" value="plantio" checked data-track="safra_etapa_plantio"> <span>Plantio</span></label>
+              <label><input type="radio" name="safra-etapa" value="desenvolvimento" data-track="safra_etapa_desenvolvimento"> <span>Desenvolvimento</span></label>
+              <label><input type="radio" name="safra-etapa" value="colheita" data-track="safra_etapa_colheita"> <span>Colheita</span></label>
+            </fieldset>
+          </div>
+          <ol class="safra-steps" aria-hidden="true">
+            <li data-step="plantio" class="on">Plantio</li>
+            <li data-step="desenvolvimento">Desenvolvimento</li>
+            <li data-step="colheita">Colheita</li>
+          </ol>
+          <div class="safra-result" id="safra-result" aria-live="polite">
+            <p class="safra-result-kicker" id="safra-kicker">Milho · Plantio</p>
+            <h4 id="safra-title">Preparo do solo e adubação de base</h4>
+            <ul id="safra-list">
+              <li>Corretivos do solo e adubos para o preparo antes da semeadura.</li>
+              <li>Fertilizantes para a nutrição inicial da lavoura de milho.</li>
+              <li>Orientação técnica para planejar os insumos da safra.</li>
+            </ul>
+            <a href="tel:+554435285249" class="btn btn-gold" id="safra-cta" data-track="cta_consultor_safra">Conversar com um consultor sobre esta etapa</a>
+          </div>
+          <p class="safra-note">Orientação geral e ilustrativa, sem doses, receitas ou preços. A recomendação de cada lavoura é feita pelo consultor ou agrônomo.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ONDE COMPRAR + LOGÍSTICA INTELIGENTE (INTERAÇÃO POR NICHO V1) -->
     <section class="section section-dark" id="onde-comprar">
       <div class="container">
@@ -390,8 +472,10 @@
   </div>
 
   <script src="assets/media.js"></script>
+  <script src="assets/insumos-foto.js"></script>
   <script src="loja.js"></script>
   <script src="app.js"></script>
+  <script src="insumos.js"></script>
   <script src="cine.js"></script>
 </body>
 </html>

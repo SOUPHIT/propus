@@ -629,3 +629,84 @@ body.lb-open { overflow: hidden; }
   .music-fab-label { display: none; }
   .music-fab { padding: 0 9px; }
 }
+
+/* ===== Fertilizantes e Insumos (filial Av. Brasil, 512) · 24/12/2026 ===== */
+.mobile-quicknav { display: none; }
+@media (max-width: 980px) {
+  .mobile-quicknav {
+    display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+    padding: 10px max(16px, calc((100% - 1180px) / 2));
+    background: rgba(236, 227, 208, 0.94); border-bottom: 1px solid var(--border);
+  }
+  .mobile-quicknav::-webkit-scrollbar { display: none; }
+  .mobile-quicknav a {
+    flex: 0 0 auto; text-decoration: none; color: var(--navy); font-weight: 600; font-size: 0.84rem;
+    padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
+  }
+  .mobile-quicknav a[href="#fertilizantes"] { background: var(--green); color: #fbf8f1; border-color: var(--green); }
+}
+main .section.section-insumos {
+  background:
+    radial-gradient(1200px 420px at 8% 0%, rgba(29, 99, 64, 0.16), rgba(29, 99, 64, 0) 60%),
+    radial-gradient(900px 380px at 100% 100%, rgba(201, 142, 23, 0.16), rgba(201, 142, 23, 0) 60%),
+    rgba(236, 227, 208, 0.95);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+#fertilizantes { scroll-margin-top: 84px; }
+.fert-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: stretch; }
+.fert-photo { margin: 0; position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow); background: #d9e6ee; min-height: 360px; }
+.fert-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+.fert-photo:hover img { transform: scale(1.03); }
+.fert-photo figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 18px 14px; color: #fbf8f1; font-weight: 600; font-size: 0.92rem;
+  background: linear-gradient(180deg, rgba(13, 38, 54, 0) 0%, rgba(13, 38, 54, 0.86) 70%);
+}
+.fert-info { display: flex; flex-direction: column; gap: 18px; }
+.fert-cats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.fert-cats li { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--green); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; transition: transform 0.2s ease; }
+.fert-cats li:hover { transform: translateY(-2px); }
+.fert-cats strong { color: var(--navy); font-size: 0.98rem; }
+.fert-cats span { color: var(--muted); font-size: 0.86rem; }
+.fert-filial { background: rgba(13, 38, 54, 0.94); color: #f5efe2; border-radius: var(--radius); padding: 18px 20px; }
+.fert-filial p { margin: 0 0 8px; font-size: 0.94rem; line-height: 1.6; }
+.fert-filial p:last-child { margin-bottom: 0; }
+.fert-filial .fert-regioes { color: #d9e2e8; font-size: 0.88rem; }
+.fert-filial-tag { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; color: #f6d57f; margin-bottom: 8px; }
+.fert-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.safra-box { margin-top: 36px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: clamp(18px, 3vw, 30px); box-shadow: var(--shadow); }
+.safra-head h3 { margin: 6px 0 18px; font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.7rem); color: var(--navy); line-height: 1.2; text-wrap: balance; }
+.safra-controls { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px 28px; }
+.safra-opts { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; }
+.safra-opts legend { font-weight: 700; color: var(--navy); font-size: 0.86rem; margin-bottom: 8px; padding: 0; width: 100%; }
+.safra-opts label { position: relative; cursor: pointer; }
+.safra-opts input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.safra-opts span { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); font-weight: 600; font-size: 0.9rem; color: var(--navy); transition: background 0.18s ease, color 0.18s ease; }
+.safra-opts input:checked + span { background: var(--green); color: #fbf8f1; border-color: var(--green); }
+.safra-opts input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
+.safra-steps { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; counter-reset: safra; }
+.safra-steps li { position: relative; padding: 10px 8px 8px; text-align: center; font-size: 0.82rem; font-weight: 600; color: var(--muted); border-top: 4px solid rgba(29, 99, 64, 0.18); transition: border-color 0.25s ease, color 0.25s ease; }
+.safra-steps li.done, .safra-steps li.on { border-top-color: var(--green); color: var(--green); }
+.safra-result { margin-top: 14px; border-radius: 14px; padding: 18px 20px; background: linear-gradient(135deg, rgba(29, 99, 64, 0.10), rgba(201, 142, 23, 0.10)); border: 1px solid rgba(29, 99, 64, 0.22); }
+.safra-result.swap { animation: safraIn 0.32s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes safraIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.safra-result-kicker { margin: 0 0 4px; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); }
+.safra-result h4 { margin: 0 0 8px; font-size: 1.12rem; color: var(--navy); }
+.safra-result ul { margin: 0 0 16px; padding-left: 20px; color: var(--text); }
+.safra-result li { margin: 4px 0; line-height: 1.55; }
+.safra-note { margin: 12px 0 0; font-size: 0.84rem; color: var(--muted); }
+@media (max-width: 900px) {
+  .fert-top { grid-template-columns: 1fr; gap: 20px; }
+  .fert-photo { min-height: 0; aspect-ratio: 4 / 3; }
+  .safra-controls { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .fert-cats { grid-template-columns: 1fr; }
+  .fert-ctas .btn, .safra-result .btn { width: 100%; white-space: normal; text-align: center; }
+  .safra-steps li { font-size: 0.76rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .safra-result.swap { animation: none; }
+  .fert-photo img, .fert-cats li { transition: none; }
+  .fert-photo:hover img, .fert-cats li:hover { transform: none; }
+}

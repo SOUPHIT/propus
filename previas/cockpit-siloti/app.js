@@ -632,4 +632,63 @@
   syncOperationalKpis();
   renderOpsFrame(1.5);
   ensureRunning();
+
+  // INSUMOS · FILIAL AV. BRASIL (números ilustrativos, todos marcados DEMO)
+  (function () {
+    var kpis = document.getElementById("insumos-kpis");
+    if (!kpis) return;
+    var stock = {
+      all: [
+        { name: "Fertilizantes", pct: 74, qty: "148 t" },
+        { name: "Defensivos agrícolas", pct: 62, qty: "1.240 un" },
+        { name: "Corretivos do solo", pct: 81, qty: "210 t" },
+        { name: "Sementes", pct: 55, qty: "320 sacos" }
+      ],
+      milho: [
+        { name: "Fertilizantes", pct: 69, qty: "82 t" },
+        { name: "Defensivos agrícolas", pct: 58, qty: "640 un" },
+        { name: "Corretivos do solo", pct: 81, qty: "120 t" },
+        { name: "Sementes", pct: 48, qty: "150 sacos" }
+      ],
+      soja: [
+        { name: "Fertilizantes", pct: 80, qty: "66 t" },
+        { name: "Defensivos agrícolas", pct: 66, qty: "600 un" },
+        { name: "Corretivos do solo", pct: 81, qty: "90 t" },
+        { name: "Sementes", pct: 61, qty: "170 sacos" }
+      ]
+    };
+    var visits = [
+      { dia: "Segunda", cultura: "milho", txt: "Lavoura de milho · etapa de desenvolvimento", reg: "Assis Chateaubriand e Bragantina" },
+      { dia: "Terça", cultura: "soja", txt: "Lavoura de soja · etapa de plantio", reg: "Brasilândia do Sul" },
+      { dia: "Quarta", cultura: "milho", txt: "Lavoura de milho · planejamento de insumos", reg: "Tupãssi" },
+      { dia: "Quinta", cultura: "soja", txt: "Lavoura de soja · etapa de desenvolvimento", reg: "Alto Piquiri" },
+      { dia: "Sexta", cultura: "milho", txt: "Lavoura de milho · acompanhamento até a colheita", reg: "Jesuítas" }
+    ];
+    var labels = { all: "milho e soja", milho: "milho", soja: "soja" };
+    function render(filter) {
+      var rows = stock[filter];
+      var vs = visits.filter(function (v) { return filter === "all" || v.cultura === filter; });
+      var avg = Math.round(rows.reduce(function (a, r) { return a + r.pct; }, 0) / rows.length);
+      kpis.innerHTML =
+        '<div class="mini-kpi"><span>Estoque médio de insumos <span class="tag tag-demo">DEMO</span></span><strong>' + avg + '%</strong><small>Média das 4 categorias · ' + labels[filter] + '</small></div>' +
+        '<div class="mini-kpi"><span>Visitas técnicas na semana <span class="tag tag-demo">DEMO</span></span><strong>' + vs.length + '</strong><small>Previstas · ' + labels[filter] + '</small></div>' +
+        '<div class="mini-kpi"><span>Categorias de insumos <span class="tag tag-demo">DEMO</span></span><strong>4</strong><small>Fertilizantes, defensivos, corretivos, sementes</small></div>' +
+        '<div class="mini-kpi"><span>Filial de insumos <span class="tag tag-pub">PÚBLICA</span></span><strong>2002</strong><small>Av. Brasil, 512 · ativa desde 11/10/2002</small></div>';
+      document.getElementById("insumos-stock-bars").innerHTML = rows.map(function (r) {
+        return '<div class="bar-row"><div class="bar-top"><span>' + r.name + '</span><strong class="mono">' + r.pct + '% · ' + r.qty + ' (DEMO)</strong></div><div class="bar-track"><div class="bar-fill ins-fill" style="width:' + r.pct + '%"></div></div></div>';
+      }).join("");
+      document.getElementById("insumos-stock-note").textContent = "Nível de estoque ilustrativo (DEMO) para " + labels[filter] + ". Sementes aparecem como categoria ilustrativa; o registro público da filial cita defensivos, adubos, fertilizantes e corretivos.";
+      document.getElementById("insumos-visits").innerHTML = vs.map(function (v) {
+        return '<li><span><strong>' + v.dia + '</strong> · ' + v.txt + '<br><small>' + v.reg + ' · DEMO</small></span><strong class="ok">Agendada (DEMO)</strong></li>';
+      }).join("");
+    }
+    render("all");
+    document.querySelectorAll("[data-ins-filter]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll("[data-ins-filter]").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        render(btn.getAttribute("data-ins-filter"));
+      });
+    });
+  })();
 })();
