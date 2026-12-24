@@ -157,18 +157,71 @@
         </div>
 
         <div class="store-controls">
-          <div class="filter-tabs" role="tablist" aria-label="Filtrar produtos Siloti">
-            <button type="button" class="tab-btn active" data-cat="all" data-track="loja_cat_todos">Todos (12)</button>
-            <button type="button" class="tab-btn" data-cat="confirmado" data-track="loja_cat_2026">Confirmados 2026 (3)</button>
-            <button type="button" class="tab-btn" data-cat="varejo" data-track="loja_cat_varejo">Embalagens Varejo (7)</button>
-            <button type="button" class="tab-btn" data-cat="industrial" data-track="loja_cat_industrial">Ensacados B2B (5)</button>
+          <div class="filter-tabs" role="group" aria-label="Filtrar produtos Siloti">
+            <button type="button" class="tab-btn active" data-cat="all" aria-pressed="true" data-track="loja_cat_todos">Todos (12)</button>
+            <button type="button" class="tab-btn" data-cat="varejo" aria-pressed="false" data-track="loja_cat_varejo">Varejo (7)</button>
+            <button type="button" class="tab-btn" data-cat="industrial" aria-pressed="false" data-track="loja_cat_industrial">Indústria (5)</button>
           </div>
           <input type="search" id="store-search" class="search-input" placeholder="Buscar produto (ex.: fubá, canjiquinha, gritz, farelo)..." aria-label="Buscar produto">
         </div>
 
+        <p class="store-count" id="store-count" aria-live="polite"></p>
         <div class="products-grid" id="products-grid"></div>
+        <p class="store-photo-note">Fotos: embalagens reais Siloti publicadas por distribuidores e supermercados, tratadas em fundo de estúdio sem alterar a embalagem. Produtos sem foto pública aparecem como "Foto em breve".</p>
       </div>
     </section>
+
+    <!-- PALETE 3D (INTERAÇÃO POR NICHO · EMBALAGENS PALETIZADAS) -->
+    <section class="section section-tinted" id="palete" aria-labelledby="palete-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">MONTE SEU PALETE · SIMULAÇÃO ILUSTRATIVA</span>
+          <h2 id="palete-title">Veja como seu pedido fica paletizado</h2>
+          <p class="section-sub">Escolha o formato e a quantidade: o palete PBR (1,00 × 1,20 m) se monta em camadas, com fardos ou sacos, e mostra camadas, unidades, peso e altura aproximada. Arraste para girar.</p>
+        </div>
+        <div class="pallet-wrap">
+          <div class="pallet-controls">
+            <fieldset class="pallet-formats">
+              <legend>Formato</legend>
+              <label><input type="radio" name="pallet-format" value="fardo20" checked> <span>Fardo 20×1 kg</span></label>
+              <label><input type="radio" name="pallet-format" value="saco25"> <span>Saco 25 kg</span></label>
+              <label><input type="radio" name="pallet-format" value="saco50"> <span>Saco 50 kg</span></label>
+            </fieldset>
+            <div class="pallet-qty">
+              <label for="pallet-range" id="pallet-qty-label">Quantidade de fardos</label>
+              <div class="pallet-stepper">
+                <button type="button" class="step-btn" id="pallet-minus" aria-label="Diminuir quantidade" data-track="palete_menos">−</button>
+                <input type="number" id="pallet-qty" min="1" max="50" value="30" inputmode="numeric" aria-label="Quantidade">
+                <button type="button" class="step-btn" id="pallet-plus" aria-label="Aumentar quantidade" data-track="palete_mais">+</button>
+              </div>
+              <input type="range" id="pallet-range" min="1" max="50" value="30" aria-labelledby="pallet-qty-label">
+            </div>
+            <dl class="pallet-stats" aria-live="polite">
+              <div><dt>Camadas</dt><dd id="pst-layers">–</dd></div>
+              <div><dt id="pst-units-label">Fardos</dt><dd id="pst-units">–</dd></div>
+              <div><dt>Peso total</dt><dd id="pst-kg">–</dd></div>
+              <div><dt>Altura aprox.</dt><dd id="pst-h">–</dd></div>
+            </dl>
+            <p class="pallet-note" id="pallet-note"></p>
+            <a class="btn btn-gold" id="pallet-cta" href="#loja" data-track="palete_orcamento">Montar orçamento deste palete</a>
+          </div>
+          <div class="pallet-stage" id="pallet-stage" role="img" aria-label="Palete 3D ilustrativo">
+            <div class="pallet-scene" id="pallet-scene" aria-hidden="true"></div>
+            <div class="pallet-hint" aria-hidden="true">↔ arraste para girar</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIGHTBOX DAS FOTOS DE PRODUTO -->
+    <div class="lightbox" id="prod-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+      <div class="lightbox-bg" id="lightbox-bg"></div>
+      <div class="lightbox-box">
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fechar foto ampliada">✕</button>
+        <img id="lightbox-img" alt="" width="800" height="800">
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+      </div>
+    </div>
 
     <!-- ONDE COMPRAR + LOGÍSTICA INTELIGENTE (INTERAÇÃO POR NICHO V1) -->
     <section class="section section-dark" id="onde-comprar">
@@ -337,6 +390,7 @@
   </div>
 
   <script src="assets/media.js"></script>
+  <script src="loja.js"></script>
   <script src="app.js"></script>
   <script src="cine.js"></script>
 </body>

@@ -243,13 +243,26 @@
       const opts = p.units.map(function (u, idx) {
         return '<option value="' + idx + '">' + u.label + '</option>';
       }).join("");
+      const info = (window.__SILOTI_LOJA_INFO__ || {})[p.id] || {};
+      const photo = info.photo
+        ? '<button type="button" class="prod-photo" data-zoom="' + p.id + '" data-track="loja_ampliar_' + p.id + '" aria-label="Ampliar foto de ' + p.name + '">' +
+          '<img data-prod-img="' + p.id + '" alt="' + (info.alt || p.name) + '" width="400" height="400" loading="lazy" decoding="async">' +
+          '<span class="prod-zoom" aria-hidden="true">&#10530; Ampliar</span></button>'
+        : '<div class="prod-photo prod-soon" role="img" aria-label="Foto em breve: ' + p.name + '">' +
+          '<span class="soon-mark" aria-hidden="true">Siloti</span><span class="soon-text">Foto em breve</span>' +
+          '<span class="soon-sub">' + (p.cat === "varejo" ? "Embalagem varejo" : "Ensacado industrial") + '</span></div>';
       return '<article class="prod-card">' +
+        photo +
         '<div class="prod-badges">' +
         (p.confirmed2026 ? '<span class="badge-pub">Confirmado 2026</span>' : '') +
-        '<span class="' + (p.cat === "varejo" ? "badge-ref" : "badge-b2b") + '">' + (p.cat === "varejo" ? "Embalagem Varejo" : "Ensacado B2B") + '</span>' +
+        '<span class="' + (p.cat === "varejo" ? "badge-ref" : "badge-b2b") + '">' + (p.cat === "varejo" ? "Varejo" : "Indústria") + '</span>' +
         '</div>' +
         '<h3>' + p.name + '</h3>' +
         '<p class="prod-desc">' + p.desc + '</p>' +
+        '<dl class="prod-specs">' +
+        '<div><dt>Embalagem</dt><dd>' + (info.pack || "Sob consulta") + '</dd></div>' +
+        '<div><dt>Pedido mínimo</dt><dd>' + (info.min || "Sob consulta") + '</dd></div>' +
+        '</dl>' +
         '<div class="prod-price">' + p.priceDisplay + '</div>' +
         '<div class="prod-pack">' + p.sourceNote + '</div>' +
         '<div class="prod-actions">' +
@@ -257,6 +270,9 @@
         '<button type="button" class="btn btn-navy" data-add-prod="' + p.id + '" data-track="add_prod_' + p.id + '">+ Incluir</button>' +
         '</div></article>';
     }).join("");
+    const cnt = document.getElementById("store-count");
+    if (cnt) cnt.textContent = list.length + (list.length === 1 ? " produto" : " produtos") + (activeCat === "varejo" ? " da linha Varejo" : activeCat === "industrial" ? " da linha Indústria" : " na linha completa");
+    document.dispatchEvent(new CustomEvent("siloti:catalog-rendered"));
   }
   renderCatalog();
 
@@ -264,6 +280,7 @@
     btn.addEventListener("click", function () {
       document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); });
       btn.classList.add("active");
+      document.querySelectorAll(".tab-btn").forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
       activeCat = btn.getAttribute("data-cat");
       renderCatalog();
     });
