@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
+  <meta name="description" content="Prévia privada do Cockpit Executivo Grupo Siloti · Central ao vivo — Assis Chateaubriand/PR.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1b26'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' font-family='Georgia,serif' font-weight='bold' fill='%23e0a82e'%3ES%3C/text%3E%3C/svg%3E">
+  <title>Grupo Siloti · Central ao vivo (Prévia Privada)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="homage-bar">
+    <span>Preparado com gratidão e respeito à história da família Siloti · Prévia privada exclusiva</span>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-wrap">
+        <img id="brand-logo" data-asset="logo-escuro" alt="Siloti Agrícola e Indústria" class="brand-logo" width="136" height="70">
+        <div>
+          <p class="eyebrow">GRUPO SILOTI · ASSIS CHATEAUBRIAND/PR</p>
+          <h1>Central ao vivo</h1>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="pill pill-demo" title="Todos os volumes, custos e agendas operacionais são ilustrativos">OPERAÇÃO: DEMO</span>
+        <button type="button" id="theme-toggle" class="btn btn-ghost" data-track="toggle_tema" aria-label="Alternar modo claro e escuro">
+          <span id="theme-label">Modo Claro</span>
+        </button>
+        <a href="../site-siloti/" class="btn btn-gold" data-track="nav_site_siloti">Ver Site Indústria</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="module-nav" aria-label="Módulos do cockpit">
+    <div class="container nav-scroll">
+      <button type="button" class="nav-chip active" data-section="all" data-track="tab_todos">Visão Completa</button>
+      <button type="button" class="nav-chip" data-section="grupo" data-track="tab_grupo">Grupo (8)</button>
+      <button type="button" class="nav-chip" data-section="fabrica" data-track="tab_fabrica">Fábrica</button>
+      <button type="button" class="nav-chip" data-section="produtos" data-track="tab_produtos">Vendas & Produtos</button>
+      <button type="button" class="nav-chip" data-section="revendas" data-track="tab_revendas">Revendas & Regiões</button>
+      <button type="button" class="nav-chip" data-section="milho" data-track="tab_milho">Compra de Milho</button>
+      <button type="button" class="nav-chip" data-section="frota" data-track="tab_frota">Frota Rododez</button>
+      <button type="button" class="nav-chip" data-section="compliance" data-track="tab_compliance">Compliance</button>
+      <button type="button" class="nav-chip" data-section="seguranca" data-track="tab_seguranca">Segurança</button>
+      <button type="button" class="nav-chip" data-section="alertas" data-track="tab_alertas">Ações de Hoje</button>
+    </div>
+  </nav>
+
+  <main class="container main-wrap">
+    <section class="notice-banner" aria-label="Aviso sobre origem dos dados">
+      <div>
+        <strong>Transparência dos dados:</strong> estrutura societária do grupo e preços de varejo sinalizados como <span class="tag tag-pub">PÚBLICA</span> vêm de fontes abertas verificadas em dez/2026. Volumes de moagem, vendas, frota, estoque, vencimentos e alertas marcados como <span class="tag tag-demo">INTERNA · DEMO</span> são exemplos ilustrativos prontos para ligação ao ERP da indústria.
+      </div>
+    </section>
+
+    <!-- RESUMO EXECUTIVO DO DIA -->
+    <section class="kpi-strip" aria-label="Indicadores principais do dia">
+      <article class="kpi-card">
+        <div class="kpi-head"><span class="kpi-label">Milho processado (dia)</span><span class="tag tag-demo">DEMO</span></div>
+        <p class="kpi-value" id="kpi-moagem">118,4 t</p>
+        <p class="kpi-sub">Rendimento médio degerminado: 68,5%</p>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-head"><span class="kpi-label">Faturamento fábrica (mês)</span><span class="tag tag-demo">DEMO</span></div>
+        <p class="kpi-value" id="kpi-faturamento">R$ 2,48 mi</p>
+        <p class="kpi-sub">Mix: 54% Embalagens · 46% Ensacados B2B</p>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-head"><span class="kpi-label">Cobertura de milho</span><span class="tag tag-demo">DEMO</span></div>
+        <p class="kpi-value">26 dias</p>
+        <p class="kpi-sub">Umidade média lotes: 12,8% (padrão OK)</p>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-head"><span class="kpi-label">Empresas no Grupo</span><span class="tag tag-pub">PÚBLICA</span></div>
+        <p class="kpi-value">8 CNPJs</p>
+        <p class="kpi-sub">6 ativas confirmadas · 2 em verificação</p>
+      </article>
+    </section>
+
+    <!-- MÓDULO 1: VISÃO DO GRUPO -->
+    <section class="panel" data-module="grupo" id="mod-grupo">
+      <div class="panel-header">
+        <div>
+          <span class="tag tag-pub">FONTE: PÚBLICA</span>
+          <h2>1. Visão do Grupo Siloti (8 empresas)</h2>
+          <p class="panel-sub">Estrutura societária pública ligada à administração da família (Assis Chateaubriand/PR e região). Sem exposição de documentos fiscais.</p>
+        </div>
+        <div class="filter-group" role="group" aria-label="Filtrar empresas">
+          <button type="button" class="chip-btn active" data-group-filter="all" data-track="filtro_grupo_todas">Todas (8)</button>
+          <button type="button" class="chip-btn" data-group-filter="ativa" data-track="filtro_grupo_ativas">Ativas confirmadas (6)</button>
+          <button type="button" class="chip-btn" data-group-filter="verificar" data-track="filtro_grupo_verificar">Em verificação (2)</button>
+        </div>
+      </div>
+      <div class="cards-grid" id="group-grid"></div>
+    </section>
+
+    <!-- MÓDULO 2: FÁBRICA -->
+    <section class="panel" data-module="fabrica" id="mod-fabrica">
+      <div class="panel-header">
+        <div>
+          <span class="tag tag-demo">FONTE: INTERNA · DEMO</span>
+          <h2>2. Fábrica — Moagem, Empacotamento e Qualidade</h2>
+          <p class="panel-sub">Unidade Industrial · R. Antônio Siloti, 230 – Mini Parque Industrial, Assis Chateaubriand/PR</p>
+        </div>
+        <div class="filter-group" role="group" aria-label="Período da fábrica">
+          <button type="button" class="chip-btn active" data-period="hoje" data-track="periodo_hoje">Hoje</button>
+          <button type="button" class="chip-btn" data-period="7d" data-track="periodo_7d">Últimos 7 dias</button>
+          <button type="button" class="chip-btn" data-period="mes" data-track="periodo_mes">Mês</button>
+        </div>
+      </div>
+      <div class="metrics-4" id="factory-metrics"></div>
+      <div class="split-2">
+        <div class="subcard">
+          <h3>Rendimento por linha de moagem <span class="tag tag-demo">DEMO</span></h3>
+          <div id="yield-bars" class="bar-list"></div>
+        </div>
+        <div class="subcard">
+          <h3>Laboratório & Qualidade do Lote <span class="tag tag-demo">DEMO</span></h3>
+          <ul class="status-list">
+            <li><span>Umidade do milho na entrada</span><strong class="ok">12,8% (meta ≤ 13,5%)</strong></li>
+            <li><span>Aflatoxina (triagem lote #418)</span><strong class="ok">&lt; 5 ppb (conforme ANVISA)</strong></li>
+            <li><span>Granulometria Fubá Italiano</span><strong class="ok">98,4% dentro da malha</strong></li>
+            <li><span>Enriquecimento Ferro + Ácido Fólico</span><strong class="ok">Dosagem validada turno A/B</strong></li>
+            <li><span>Validade padrão varejo (1 kg)</span><strong>6 meses (confirmado em varejo)</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÓDULO 3: VENDAS POR PRODUTO + SIMULADOR -->
+    <section class="panel" data-module="produtos" id="mod-produtos">
+      <div class="panel-header">
+        <div>
+          <span class="tag tag-pub">PREÇOS REF.: PÚBLICA</span>
+          <span class="tag tag-demo">VOLUMES: DEMO</span>
+          <h2>3. Vendas por Produto (Linha Siloti 2025–2026)</h2>
+          <p class="panel-sub">Os 12 itens mapeados da indústria Siloti. Preços de varejo/fardo marcados como públicos foram coletados em dez/2026 (Concorde PR e Central de Alimentos SC); volumes e receita são ilustrativos (DEMO).</p>
+        </div>
+        <div class="filter-group" role="group" aria-label="Filtrar linha de produtos">
+          <button type="button" class="chip-btn active" data-prod-filter="all" data-track="prod_todos">Todos (12)</button>
+          <button type="button" class="chip-btn" data-prod-filter="varejo" data-track="prod_varejo">Embalagens Varejo (7)</button>
+          <button type="button" class="chip-btn" data-prod-filter="industrial" data-track="prod_industrial">Ensacados B2B (5)</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Produto Siloti</th>
+              <th>Linha / Embalagem</th>
+              <th>Preço Ref. (2026)</th>
+              <th>Volume Mês (DEMO)</th>
+              <th>Receita Mês (DEMO)</th>
+              <th>Status Catálogo</th>
+            </tr>
+          </thead>
+          <tbody id="products-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- INTERAÇÃO POR NICHO V1: SIMULADOR DE LOTE & MARGEM -->
+      <div class="simulator-box">
+        <div class="sim-head">
+          <div>
+            <span class="tag tag-demo">SIMULADOR INTERATIVO · DEMO</span>
+            <h3>Simulador Rápido de Lote de Moagem & Margem</h3>
+            <p class="panel-sub">Ajuste produto, volume e custo da saca de milho (60 kg) para simular receita bruta e margem estimada de um lote.</p>
+          </div>
+        </div>
+        <div class="sim-grid">
+          <label class="field">
+            <span>Produto</span>
+            <select id="sim-sku" data-track="sim_sku"></select>
+          </label>
+          <label class="field">
+            <span>Volume do lote (toneladas)</span>
+            <input type="range" id="sim-ton" min="5" max="120" step="5" value="30" data-track="sim_ton">
+            <strong id="sim-ton-val" class="mono">30 t (1.500 fardos / equivalente)</strong>
+          </label>
+          <label class="field">
+            <span>Custo do milho (R$ / saca 60 kg)</span>
+            <input type="range" id="sim-corn" min="48" max="85" step="1" value="64" data-track="sim_corn">
+            <strong id="sim-corn-val" class="mono">R$ 64,00 / sc</strong>
+          </label>
+        </div>
+        <div class="sim-results" id="sim-results"></div>
+      </div>
+    </section>
+
+    <!-- MÓDULO 3B: REVENDAS POR REGIÃO -->
+    <section class="panel" data-module="revendas" id="mod-revendas">
+      <div class="panel-header">
+        <div>
+          <span class="tag tag-pub">REVENDEDORES: PÚBLICA</span>
+          <span class="tag tag-demo">COBERTURA: A CONFIRMAR</span>
+          <h2>3B. Revendas & Distribuição por Região (2026)</h2>
+          <p class="panel-sub">Mapa comercial dos pontos confirmados em fontes públicas em dez/2026 e praças pendentes de confirmação direta com a Siloti (nenhuma loja inventada).</p>
+        </div>
+      </div>
+      <div class="cards-grid" id="resellers-grid"></div>
+    </section>
+
+    <!-- MÓDULO 4: COMPRA DE MILHO & ORIGINAÇÃO -->
+    <section class="panel" data-module="milho" id="mod-milho">
+      <div class="panel-header">
+        <div>
+          <span class="tag tag-demo">FONTE: INTERNA · DEMO</span>
+          <h2>4. Compra de Milho & Originação</h2>
+          <p class="panel-sub">Gestão de suprimento para a planta industrial (após a venda imobiliária das antigas unidades de recebimento em nov/2023, o foco é originação direta para a fábrica).</p>
+        </div>
+      </div>
+      <div class="metrics-4">
+        <div class="mini-kpi"><span>Estoque físico na planta</span><strong>3.080 t</strong><small>26 dias de moagem</small></div>
+        <div class="mini-kpi"><span>Contratos fixados (30d)</span><strong>1.850 t</strong><small>Preço médio R$ 63,40/sc</small></div>
+        <div class="mini-kpi"><span>Cargas em triagem hoje</span><strong>7 bitrens</strong><small>Oeste do PR · umidade OK</small></div>
+        <div class="mini-kpi"><span>Meta de reposição</span><strong>1.200 t</strong><small>Janela: próximos 10 dias</small></div>
+      </div>
+    </section>
+
+    <!-- MÓDULO 5: FROTA RODODEZ -->
+    <section class="panel" data-module="frota" id="mod-frota">
+      <div class="panel-header">
+        <div>
+          <span class="tag tag-pub">EMPRESA: PÚBLICA</span>
+          <span class="tag tag-demo">STATUS FROTA: DEMO</span>
+          <h2>5. Frota Rododez Transportes</h2>
+          <p class="panel-sub">Operação logística integrada no mesmo endereço industrial (R. Antônio Siloti, 230) atendendo PR, SC e rotas interestaduais.</p>
+        </div>
+      </div>
+      <div class="cards-grid" id="fleet-grid"></div>
+    </section>
+
+    <!-- MÓDULO 6: CALENDÁRIO DE COMPLIANCE -->
+    <section class="panel" data-module="compliance" id="mod-compliance">
+      <div class="panel-header">
+        <div>
+          <span class="tag tag-demo">VENCIMENTOS: INTERNA · DEMO</span>
+          <h2>6. Calendário de Compliance & Licenças</h2>
+          <p class="panel-sub">Controle centralizado de certidões, licenciamento ambiental, segurança contra incêndio e registros agroindustriais.</p>
+        </div>
+      </div>
+      <div class="cards-grid" id="compliance-grid"></div>
+    </section>
+
+    <!-- MÓDULO 7: SEGURANÇA INDUSTRIAL -->
+    <section class="panel" data-module="seguranca" id="mod-seguranca">
+      <div class="panel-header">
+        <div>
+          <span class="tag tag-demo">FONTE: INTERNA · DEMO</span>
+          <h2>7. Segurança Industrial & Silos</h2>
+          <p class="panel-sub">Monitoramento preventivo de riscos críticos em moageiras e armazenagem de milho.</p>
+        </div>
+      </div>
+      <div class="metrics-4">
+        <div class="mini-kpi"><span>Termometria Silos 1–4</span><strong class="ok">24,6 °C máx.</strong><small>Faixa segura (&lt; 28 °C)</small></div>
+        <div class="mini-kpi"><span>Poeira combustível (Moinho)</span><strong class="ok">Limpeza OK</strong><small>Inspeção turno manhã concluída</small></div>
+        <div class="mini-kpi"><span>NR-33 Espaço Confinado</span><strong class="ok">0 entradas sem PET</strong><small>3 colaboradores reciclados</small></div>
+        <div class="mini-kpi"><span>Dias sem acidente com afast.</span><strong class="ok">184 dias</strong><small>Checklist EPI 100%</small></div>
+      </div>
+    </section>
+
+    <!-- MÓDULO 8: ALERTAS & AÇÕES DE HOJE -->
+    <section class="panel" data-module="alertas" id="mod-alertas">
+      <div class="panel-header">
+        <div>
+          <span class="tag tag-demo">FONTE: INTERNA · DEMO</span>
+          <h2>8. Alertas & Ações de Hoje</h2>
+          <p class="panel-sub">Toque em cada item para marcar como conferido (salvo no seu aparelho).</p>
+        </div>
+        <button type="button" id="reset-actions" class="btn btn-ghost" data-track="reset_acoes">Reabrir lista</button>
+      </div>
+      <div id="actions-list" class="actions-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida</p>
+      <div class="footer-links">
+        <a href="../site-siloti/" data-track="footer_site">Prévia Site Siloti Indústria</a>
+        <button type="button" id="open-terms" class="link-btn" data-track="abrir_termos">Termos da prévia</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL TERMOS DA PRÉVIA -->
+  <div id="terms-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="terms-title" hidden>
+    <div class="modal-backdrop" id="close-terms-bg"></div>
+    <div class="modal-card">
+      <h3 id="terms-title">Termos da prévia privada</h3>
+      <p>Esta demonstração executiva foi preparada de forma privada e exclusiva para a família e diretoria do Grupo Siloti, com foco em organização gerencial, clareza de indicadores e valorização da história da indústria.</p>
+      <p>Os dados societários e preços de varejo sinalizados como <strong>PÚBLICA</strong> foram obtidos de fontes abertas em dezembro de 2026. Todos os números operacionais sinalizados como <strong>DEMO</strong> são meramente ilustrativos e não representam faturamento, estoque ou obrigações reais da empresa.</p>
+      <p>Material protegido pela Lei nº 9.610/98 (Direitos Autorais) — © 2026 Propus · Ricardo Rückert · propus.ia.br. Reprodução ou distribuição a terceiros não autorizada.</p>
+      <button type="button" id="close-terms" class="btn btn-gold">Fechar</button>
+    </div>
+  </div>
+
+  <script src="assets/media.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
