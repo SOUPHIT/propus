@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cockpit Gerencial · CD Freitas Araquari/SC (DEMO)</title>
+  <meta name="description" content="Cockpit gerencial dedicado ao Centro de Distribuição Freitas em Araquari/SC (BR-280, Itinga): contêineres, docas, porta-paletes, transferências NE, equipe e NR-11.">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23002155'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-size='18' font-weight='800'%3EF%3C/text%3E%3C/svg%3E">
+  <meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-0:#061022;--bg-1:#0C1A35;--bg-2:#122447;--bg-3:#172D57;
+      --blue:#2E6BD6;--blue-s:#7BB0FF;--burg:#8E1B2B;--burg-s:#FCA5A5;
+      --ok:#10B981;--ok-s:#6EE7B7;--warn:#F59E0B;--warn-s:#FCD34D;
+      --ink-0:#F4F7FC;--ink-1:#C8D6EC;--ink-2:#91A7CA;
+      --line:rgba(154,184,232,.17);--ease:cubic-bezier(.16,1,.3,1);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+      background-color:var(--bg-0);
+      background-image:radial-gradient(circle at 10% 0%,rgba(46,107,214,.22),transparent 42%),radial-gradient(circle at 90% 8%,rgba(142,27,43,.18),transparent 36%);
+      color:var(--ink-0);font-size:.93rem;line-height:1.48;overflow-x:clip;
+    }
+    .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+    .nums{font-variant-numeric:tabular-nums}
+    .wrap{width:min(1340px,100% - 2rem);margin-inline:auto}
+    :focus-visible{outline:2px solid var(--blue-s);outline-offset:2px;border-radius:4px}
+
+    /* Header */
+    header.topbar{position:sticky;top:0;z-index:40;background:rgba(6,16,34,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .top-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem;padding:.72rem 0}
+    .brand-grp{display:flex;align-items:center;gap:.85rem;min-width:0}
+    .logo-pill{background:#F8FAFD;padding:.35rem .65rem;border-radius:8px;display:inline-flex;align-items:center;flex-shrink:0}
+    .logo-pill img{height:24px;width:auto;display:block}
+    .title-grp h1{font-size:clamp(.98rem,.86rem + .45vw,1.22rem);font-weight:800;letter-spacing:-.02em;color:#FFF}
+    .title-grp p{font-size:.76rem;color:var(--ink-2)}
+    .mgr-pill{background:rgba(46,107,214,.18);border:1px solid rgba(123,176,255,.38);color:#DCEAFF;padding:.28rem .72rem;border-radius:999px;font-size:.75rem;font-weight:700}
+    .demo-pill{background:rgba(245,158,11,.16);color:var(--warn-s);border:1px solid rgba(245,158,11,.42);padding:.28rem .68rem;border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.04em}
+    .net-link{color:#DCEAFF;text-decoration:none;font-size:.76rem;font-weight:700;padding:.28rem .65rem;border-radius:8px;border:1px solid var(--line);background:var(--bg-2)}
+    .net-link:hover{background:var(--bg-3)}
+    .badges-grp{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+
+    /* Shift / View Bar */
+    .ctrl-bar{padding:1rem 0 .7rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem}
+    .tabs{display:flex;flex-wrap:wrap;gap:.42rem}
+    .tab-btn{background:var(--bg-1);color:var(--ink-1);border:1px solid var(--line);padding:.46rem .82rem;border-radius:9px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;transition:background .18s var(--ease),transform .18s var(--ease)}
+    .tab-btn:hover{background:var(--bg-2);transform:translateY(-1px)}
+    .tab-btn[aria-pressed="true"]{background:linear-gradient(135deg,#003482 0%,#1E54B5 68%,#7A1624 100%);color:#FFF;border-color:rgba(123,176,255,.55)}
+    .unit-meta{font-size:.79rem;color:var(--ink-2)}
+    .unit-meta strong{color:#FFF}
+
+    /* 8 KPIs */
+    .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.82rem;margin-bottom:1rem}
+    .kpi{background:var(--bg-1);border:1px solid var(--line);border-radius:13px;padding:.9rem 1rem;position:relative;overflow:hidden;min-width:0}
+    .kpi::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--blue)}
+    .kpi.ok::before{background:var(--ok)}.kpi.warn::before{background:var(--warn)}.kpi.alert::before{background:var(--burg)}
+    .kpi-lbl{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+    .kpi-val{font-size:clamp(1.35rem,1.1rem + .75vw,1.78rem);font-weight:800;color:#FFF;margin:.18rem 0;line-height:1.12}
+    .kpi-sub{font-size:.76rem;color:var(--ink-1);display:flex;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+    .d-ok{color:var(--ok-s);font-weight:700}.d-warn{color:var(--warn-s);font-weight:700}.d-bad{color:var(--burg-s);font-weight:700}
+
+    /* Panels */
+    .grid-2{display:grid;grid-template-columns:1.15fr .85fr;gap:1rem;margin-bottom:1rem}
+    .grid-2-eq{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+    .grid-2 > *,.grid-2-eq > *{min-width:0}
+    .panel{min-width:0;background:var(--bg-1);border:1px solid var(--line);border-radius:14px;padding:1.05rem 1.15rem}
+    .p-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:.8rem;padding-bottom:.55rem;border-bottom:1px solid var(--line)}
+    .p-head h2{font-size:.94rem;font-weight:800;color:#FFF;letter-spacing:-.01em}
+    .p-tag{font-size:.71rem;color:var(--ink-2);background:var(--bg-2);padding:.18rem .52rem;border-radius:6px;border:1px solid var(--line)}
+
+    /* Filter chips */
+    .flt-row{display:flex;flex-wrap:wrap;gap:.36rem;margin-bottom:.75rem}
+    .flt-btn{background:var(--bg-2);color:var(--ink-1);border:1px solid var(--line);padding:.3rem .62rem;border-radius:7px;font:inherit;font-size:.74rem;font-weight:700;cursor:pointer}
+    .flt-btn[aria-pressed="true"]{background:var(--blue);color:#FFF;border-color:var(--blue-s)}
+
+    /* Tables */
+    .t-wrap{overflow-x:auto}
+    table.ops{width:100%;border-collapse:collapse;font-size:.8rem;min-width:540px}
+    table.ops th{text-align:left;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2);padding:.46rem .5rem;border-bottom:1px solid var(--line)}
+    table.ops td{padding:.52rem .5rem;border-bottom:1px solid rgba(154,184,232,.09);color:var(--ink-1);vertical-align:middle}
+    table.ops tr:hover td{background:rgba(46,107,214,.09)}
+    .b{display:inline-block;padding:.15rem .48rem;border-radius:999px;font-size:.7rem;font-weight:700;white-space:nowrap}
+    .b-ok{background:rgba(16,185,129,.16);color:var(--ok-s)}
+    .b-warn{background:rgba(245,158,11,.18);color:var(--warn-s)}
+    .b-bad{background:rgba(142,27,43,.42);color:var(--burg-s)}
+    .b-info{background:rgba(46,107,214,.24);color:#CFE2FF}
+
+    /* Dock Board */
+    .dock-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem;margin-bottom:.85rem}
+    .dock{background:var(--bg-2);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:10px;padding:.58rem .65rem;font-size:.75rem}
+    .dock.in{border-top-color:var(--ok)}.dock.out{border-top-color:var(--warn)}.dock.crit{border-top-color:#E14D60}
+    .dock strong{display:block;color:#FFF;font-size:.78rem;margin-bottom:.15rem}
+    .dock .d-op{color:var(--ink-1);font-weight:600}
+    .dock .d-sub{color:var(--ink-2);font-size:.7rem;margin-top:.15rem}
+
+    /* Funnel bars */
+    .funnel{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem}
+    .f-step{background:var(--bg-2);border:1px solid var(--line);border-radius:9px;padding:.55rem .65rem}
+    .f-step .fl{font-size:.7rem;color:var(--ink-2);text-transform:uppercase;font-weight:700}
+    .f-step .fv{font-size:1.05rem;font-weight:800;color:#FFF;margin:.12rem 0}
+    .bar-bg{height:6px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden}
+    .bar-fg{height:100%;background:linear-gradient(90deg,var(--blue),var(--ok));border-radius:99px}
+
+    /* Porta-Palete Interactive Map */
+    .rack-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.45rem;margin-bottom:.75rem}
+    .street-btn{background:var(--bg-2);border:1px solid var(--line);border-radius:9px;padding:.55rem .45rem;text-align:center;cursor:pointer;color:var(--ink-0);font:inherit;transition:transform .16s var(--ease),border-color .16s var(--ease)}
+    .street-btn:hover{transform:translateY(-2px);border-color:var(--blue-s)}
+    .street-btn[aria-pressed="true"]{background:var(--bg-3);border-color:var(--blue-s);box-shadow:0 0 0 1px var(--blue-s)}
+    .street-btn .st-id{font-size:.75rem;font-weight:800;display:block}
+    .street-btn .st-pct{font-size:.95rem;font-weight:800;display:block;margin:.15rem 0}
+    .lvls{display:grid;gap:2px;margin-top:.25rem}
+    .lv{height:5px;border-radius:2px;background:rgba(255,255,255,.12)}
+    .lv.hi{background:#E14D60}.lv.md{background:var(--warn)}.lv.ok{background:var(--ok)}
+    .rack-detail{background:var(--bg-2);border:1px solid var(--line);border-radius:10px;padding:.7rem .85rem;font-size:.8rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;margin-bottom:.65rem}
+    .blocado-box{background:rgba(0,65,158,.16);border:1px solid rgba(123,176,255,.26);border-radius:10px;padding:.65rem .85rem;font-size:.79rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+
+    /* Safety & Team */
+    .safety-banner{background:linear-gradient(135deg,rgba(16,185,129,.18),rgba(0,52,130,.28));border:1px solid rgba(16,185,129,.38);border-radius:11px;padding:.75rem .9rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem;margin-bottom:.8rem}
+    .safety-num{font-size:1.45rem;font-weight:800;color:var(--ok-s);line-height:1}
+    .mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem}
+    .mini-card{background:var(--bg-2);border:1px solid var(--line);border-radius:9px;padding:.6rem .7rem;font-size:.76rem}
+    .mini-card strong{display:block;color:#FFF;font-size:.96rem;margin:.12rem 0}
+
+    /* Alerts & Action Plan */
+    .alert-list{list-style:none;display:grid;gap:.55rem}
+    .a-item{background:var(--bg-2);border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:10px;padding:.7rem .82rem;display:flex;justify-content:space-between;align-items:center;gap:.7rem;flex-wrap:wrap}
+    .a-item.crit{border-left-color:#E14D60}.a-item.done{opacity:.56;border-left-color:var(--ok)}
+    .a-item strong{display:block;color:#FFF;font-size:.84rem}
+    .a-item span{font-size:.76rem;color:var(--ink-2)}
+    .act-btn{background:rgba(46,107,214,.22);color:#DCE9FF;border:1px solid rgba(123,176,255,.42);padding:.36rem .7rem;border-radius:7px;font:inherit;font-size:.74rem;font-weight:700;cursor:pointer;white-space:nowrap}
+    .act-btn:hover{background:var(--blue);color:#FFF}
+
+    /* Footer & Modal */
+    footer.ft{margin-top:1.3rem;padding:1.1rem 0 1.5rem;border-top:1px solid var(--line);font-size:.76rem;color:var(--ink-2);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem 1rem}
+    .terms-btn{background:transparent;border:1px solid var(--line);color:var(--ink-1);padding:.28rem .65rem;border-radius:6px;font:inherit;font-size:.74rem;cursor:pointer}
+    dialog.terms-modal{margin:auto;max-width:540px;width:calc(100% - 2rem);border:1px solid var(--line);border-radius:14px;padding:1.35rem;background:var(--bg-1);color:var(--ink-0)}
+    dialog.terms-modal::backdrop{background:rgba(0,8,20,.74)}
+    dialog.terms-modal p{font-size:.85rem;color:var(--ink-1);margin:.55rem 0}
+
+    @media(max-width:1080px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.grid-2,.grid-2-eq{grid-template-columns:1fr}.dock-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.kpi-grid{grid-template-columns:1fr}.rack-grid{grid-template-columns:repeat(3,1fr)}.funnel,.mini-grid{grid-template-columns:1fr}.logo-pill img{height:20px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.001ms!important;animation-duration:.001ms!important}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap top-row">
+      <div class="brand-grp">
+        <div class="logo-pill"><img src="logo-freitas.svg" alt="Logo oficial Freitas" width="247" height="62"></div>
+        <div class="title-grp">
+          <h1>Cockpit Gerencial · CD Araquari/SC (Importação &amp; Distribuição)</h1>
+          <p>Rod. BR-280, 1605 · Galpão 2, Anexo A · Itinga, Araquari/SC · Corredor Portos SC ↔ Nordeste</p>
+        </div>
+      </div>
+      <div class="badges-grp">
+        <span class="mgr-pill">Responsável · Gerência de Logística: Saulo</span>
+        <span class="demo-pill">DADOS DEMO ILUSTRATIVOS</span>
+        <a class="net-link" href="../cockpit-freitas/" data-track-event="nav_click" data-track-channel="cockpit" data-track-label="voltar_cockpit_rede">← Cockpit Rede (5 CDs)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Shift selector -->
+    <section class="ctrl-bar" aria-label="Filtro de turno operacional">
+      <div class="tabs" role="group" aria-label="Turnos do CD Araquari">
+        <button type="button" class="tab-btn" data-shift="ALL" aria-pressed="true">Dia Consolidado (24h)</button>
+        <button type="button" class="tab-btn" data-shift="T1" aria-pressed="false">Turno 1 · 06h–14h</button>
+        <button type="button" class="tab-btn" data-shift="T2" aria-pressed="false">Turno 2 · 14h–22h</button>
+        <button type="button" class="tab-btn" data-shift="T3" aria-pressed="false">Turno 3 · 22h–06h</button>
+      </div>
+      <div class="unit-meta" id="shift-meta">
+        <strong>CD Araquari/SC:</strong> Desova de importação (Portos SFS / Itapoá / Navegantes) + Transferências NE (Maracanaú/CE · Camaçari/BA) + Atacado Sul/SE
+      </div>
+    </section>
+
+    <!-- 8 Managerial KPIs -->
+    <section class="kpi-grid nums" id="kpi-grid" aria-label="Indicadores gerenciais do CD Araquari"></section>
+
+    <!-- Row 1: Container Pipeline + Dock Scheduling & Receiving Funnel -->
+    <section class="grid-2">
+      <div class="panel">
+        <div class="p-head">
+          <h2>Pipeline de Contêineres · Portos SC → Desova Araquari</h2>
+          <span class="p-tag mono">SFS · Itapoá · Navegantes</span>
+        </div>
+        <div class="flt-row" role="group" aria-label="Filtrar contêineres">
+          <button type="button" class="flt-btn" data-cflt="ALL" aria-pressed="true">Todos (6)</button>
+          <button type="button" class="flt-btn" data-cflt="ALERTA" aria-pressed="false">Risco Demurrage</button>
+          <button type="button" class="flt-btn" data-cflt="DESOVA" aria-pressed="false">Em Desova / Pátio</button>
+          <button type="button" class="flt-btn" data-cflt="PORTO" aria-pressed="false">No Porto / ETA</button>
+        </div>
+        <div class="t-wrap">
+          <table class="ops nums">
+            <thead>
+              <tr><th>Contêiner (40 pés HC)</th><th>Porto SC</th><th>ETA / Pátio</th><th>Free Time</th><th>Mix / Marca</th><th>Doca</th><th>Status</th></tr>
+            </thead>
+            <tbody id="cnt-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="p-head">
+          <h2>Agenda de Docas (01–08) &amp; Fluxo Inbound</h2>
+          <span class="p-tag mono">Recebimento → Conferência → Putaway</span>
+        </div>
+        <div class="dock-grid" id="dock-grid"></div>
+        <div class="funnel nums">
+          <div class="f-step">
+            <div class="fl">Recebimento / Desova</div>
+            <div class="fv">142 paletes</div>
+            <div class="bar-bg"><div class="bar-fg" style="width:92%"></div></div>
+          </div>
+          <div class="f-step">
+            <div class="fl">Conferência Cega WMS</div>
+            <div class="fv">128 paletes</div>
+            <div class="bar-bg"><div class="bar-fg" style="width:84%"></div></div>
+          </div>
+          <div class="f-step">
+            <div class="fl">Putaway Endereçado</div>
+            <div class="fv">116 paletes</div>
+            <div class="bar-bg"><div class="bar-fg" style="width:76%"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 2: Porta-Palete Map + Blocado | Outbound Transfers NE & Fleet -->
+    <section class="grid-2-eq">
+      <div class="panel">
+        <div class="p-head">
+          <h2>Mapa Porta-Paletes (Ruas A–F · Níveis 1–5) &amp; Blocado</h2>
+          <span class="p-tag mono">Clique na rua para auditar</span>
+        </div>
+        <div class="rack-grid nums" id="rack-grid"></div>
+        <div class="rack-detail nums" id="rack-detail"></div>
+        <div class="blocado-box nums">
+          <div>
+            <strong style="color:#FFF;">Área Blocado (Piso · Lotes Volumosos)</strong>
+            <div style="color:var(--ink-2);font-size:.75rem;">Móveis plásticos, cadeiras, ventiladores e caixas master sazonais</div>
+          </div>
+          <div class="mono" style="text-align:right;">
+            <span style="color:var(--warn-s);font-weight:800;font-size:.98rem;">79,4%</span>
+            <div style="color:var(--ink-2);font-size:.72rem;">1.190 / 1.500 pos. eq.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="p-head">
+          <h2>Expedição, Transferências Nordeste &amp; Frota/Carretas</h2>
+          <span class="p-tag mono">Corredor ~2.400–3.300 km</span>
+        </div>
+        <div class="t-wrap">
+          <table class="ops nums">
+            <thead>
+              <tr><th>Destino / Canal</th><th>Carreta / Frota</th><th>Ocup. Carga</th><th>Lead Time</th><th>OTIF</th><th>Status</th></tr>
+            </thead>
+            <tbody id="out-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 3: Productivity & Safety NR-11 | Alerts & Action Plan -->
+    <section class="grid-2-eq">
+      <div class="panel">
+        <div class="p-head">
+          <h2>Produtividade de Equipe &amp; Segurança (NR-11 / Empilhadeiras)</h2>
+          <span class="p-tag mono">Auditoria diária</span>
+        </div>
+        <div class="safety-banner nums">
+          <div>
+            <div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ok-s);font-weight:800;">Segurança Operacional · Meta Zero Acidente</div>
+            <div style="font-size:.82rem;color:var(--ink-1);margin-top:.15rem;">Checklist pré-turno empilhadeiras: <strong>100% (12/12)</strong> · NR-11 válida: <strong>100% operadores</strong></div>
+          </div>
+          <div style="text-align:right;">
+            <div class="safety-num mono">184 dias</div>
+            <div style="font-size:.72rem;color:var(--ink-2);">sem acidentes c/ afast.</div>
+          </div>
+        </div>
+        <div class="mini-grid nums" id="team-grid"></div>
+      </div>
+
+      <div class="panel">
+        <div class="p-head">
+          <h2>Alertas Críticos &amp; Plano de Ação · Gerência (Saulo)</h2>
+          <span class="p-tag mono" id="a-count">0 pendentes</span>
+        </div>
+        <div class="flt-row" role="group" aria-label="Filtrar alertas gerenciais">
+          <button type="button" class="flt-btn" data-aflt="ALL" aria-pressed="true">Todos</button>
+          <button type="button" class="flt-btn" data-aflt="DEMURRAGE" aria-pressed="false">Demurrage</button>
+          <button type="button" class="flt-btn" data-aflt="DOCA" aria-pressed="false">Doca / Desova</button>
+          <button type="button" class="flt-btn" data-aflt="NE" aria-pressed="false">Transf. NE</button>
+          <button type="button" class="flt-btn" data-aflt="INV" aria-pressed="false">Inventário</button>
+          <button type="button" class="flt-btn" data-aflt="NR11" aria-pressed="false">NR-11</button>
+        </div>
+        <ul class="alert-list" id="a-list"></ul>
+      </div>
+    </section>
+
+    <footer class="ft">
+      <span>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida · Prévia DEMO com dados ilustrativos</span>
+      <button type="button" class="terms-btn" id="open-terms">Termos da prévia</button>
+    </footer>
+  </main>
+
+  <dialog class="terms-modal" id="terms-dialog" aria-labelledby="terms-title">
+    <h3 id="terms-title">Termos da prévia · Cockpit Gerencial CD Araquari/SC</h3>
+    <p>Painel demonstrativo exclusivo preparado pela Propus (Ricardo Rückert · propus.ia.br) para apresentação à Gerência de Logística da Freitas (Araquari/SC), protegido pela Lei nº 9.610/98.</p>
+    <p><strong>Separação de dados:</strong> localização (BR-280, 1605, Itinga), vínculo com o Grupo Freitas e corredor portuário SC são fatos verificados. Todos os números operacionais (contêineres, free time, ocupação de ruas, produtividade, OTIF, frota e dias sem acidente) são <strong>DADOS DEMO ILUSTRATIVOS</strong> para demonstração visual. Na implantação real, o painel integra-se ao WMS/ERP e planilhas oficiais da unidade.</p>
+    <button type="button" class="act-btn" id="close-terms" style="width:100%;padding:.55rem;">Fechar</button>
+  </dialog>
+
+  <script>
+    (function(){
+      window.dataLayer=window.dataLayer||[];window.__PROPUS_TRACK_LOG=[];
+      window.propusTrack=function(ev,ch,lb){var p={event:ev,channel:ch,label:lb,ts:new Date().toISOString(),tracking_mode:'ready_awaiting_client_id'};window.dataLayer.push(p);window.__PROPUS_TRACK_LOG.push(p);};
+      document.addEventListener('click',function(e){var el=e.target.closest('[data-track-event]');if(!el)return;window.propusTrack(el.getAttribute('data-track-event'),el.getAttribute('data-track-channel')||'cockpit',el.getAttribute('data-track-label')||'click');});
+
+      var SHIFTS={
+        ALL:{
+          meta:'<strong>Dia Consolidado (24h):</strong> 6 contêineres no pipeline · 8 docas ativas · Transferências NE + Atacado Sul/SE',
+          kpis:[
+            {lbl:'Contêineres Pátio / Desova',val:'4 / 6',sub:'2 em desova · 2 pátio · 2 porto',d:'40 pés HC',c:'ok',dc:'d-ok'},
+            {lbl:'Risco Demurrage (Free Time)',val:'1 crítico',sub:'CNTR MSKU-4821 · vence em 36h',d:'Prioridade',c:'alert',dc:'d-bad'},
+            {lbl:'Ocupação Porta-Paletes',val:'83,4%',sub:'4.587 / 5.500 posições (Ruas A–F)',d:'+1,8% sem.',c:'ok',dc:'d-ok'},
+            {lbl:'Ocupação Blocado (Piso)',val:'79,4%',sub:'1.190 / 1.500 pos. equivalentes',d:'Folga 20%',c:'ok',dc:'d-ok'},
+            {lbl:'Picking & Separação',val:'152 it/h',sub:'Meta: 140 it/h · 2.480 cx/dia',d:'+8,6%',c:'ok',dc:'d-ok'},
+            {lbl:'Acuracidade Inventário',val:'98,3%',sub:'Contagem cíclica: Rua C hoje',d:'Meta 99%',c:'warn',dc:'d-warn'},
+            {lbl:'OTIF Transferências NE',val:'92,8%',sub:'Carretas Maracanaú / Camaçari',d:'Meta ≥ 95%',c:'warn',dc:'d-warn'},
+            {lbl:'Segurança NR-11',val:'184 dias',sub:'Zero acidente · 12/12 empilhadeiras',d:'100% ok',c:'ok',dc:'d-ok'}
+          ],
+          team:[
+            {t:'Equipe Recebimento / Desova',v:'18 colab.',s:'2,4h média/contêiner 40 pés HC'},
+            {t:'Operadores Empilhadeira (NR-11)',v:'12 oper.',s:'38 paletes/h · 100% checklist'},
+            {t:'Picking, Conferência & Expedição',v:'24 colab.',s:'152 it/h · erro separação 0,18%'}
+          ]
+        },
+        T1:{
+          meta:'<strong>Turno 1 (06h–14h):</strong> Foco em desova de contêineres agendados e liberação das carretas Sul/Sudeste',
+          kpis:[
+            {lbl:'Contêineres em Desova (T1)',val:'2 ativos',sub:'Docas 01 e 02 · 86% concluído',d:'No prazo',c:'ok',dc:'d-ok'},
+            {lbl:'Risco Demurrage',val:'1 crítico',sub:'Priorizar MSKU-4821 na Doca 01',d:'36h rest.',c:'alert',dc:'d-bad'},
+            {lbl:'Ocupação Porta-Paletes',val:'83,4%',sub:'68 paletes recebidos no turno',d:'Rua B/C',c:'ok',dc:'d-ok'},
+            {lbl:'Ocupação Blocado',val:'79,4%',sub:'Entrada lote Útil Bazar/Plásticos',d:'Estável',c:'ok',dc:'d-ok'},
+            {lbl:'Picking Turno 1',val:'158 it/h',sub:'Maior produtividade do dia',d:'+12,8%',c:'ok',dc:'d-ok'},
+            {lbl:'Conferência Cega WMS',val:'99,1%',sub:'2 divergências de caixa master',d:'Auditoria',c:'ok',dc:'d-ok'},
+            {lbl:'Carregamento Outbound T1',val:'3 carretas',sub:'1 Maracanaú · 2 Atacado SC/PR',d:'100% doca',c:'ok',dc:'d-ok'},
+            {lbl:'Checklist NR-11 (06h)',val:'12 / 12',sub:'Empilhadeiras liberadas sem falha',d:'Zero risco',c:'ok',dc:'d-ok'}
+          ],
+          team:[
+            {t:'Desova & Conferência (T1)',v:'8 colab.',s:'2 contêineres · 104 paletes'},
+            {t:'Empilhadeiras Retráteis (T1)',v:'5 oper.',s:'41 paletes/h · putaway'},
+            {t:'Separação & Expedição (T1)',v:'10 colab.',s:'158 it/h · 3 docas outbound'}
+          ]
+        },
+        T2:{
+          meta:'<strong>Turno 2 (14h–22h):</strong> Putaway verticalizado, contagem cíclica e fechamento das carretas para o Nordeste',
+          kpis:[
+            {lbl:'Contêineres no Pátio (T2)',val:'2 fila',sub:'Entrada programada 15h e 17h30',d:'SFS/Itapoá',c:'warn',dc:'d-warn'},
+            {lbl:'Risco Demurrage',val:'1 alerta',sub:'Devolver vazio até amanhã 18h',d:'Monitorar',c:'warn',dc:'d-warn'},
+            {lbl:'Putaway Turno 2',val:'54 paletes',sub:'Endereçamento Ruas A, D e E',d:'88% meta',c:'ok',dc:'d-ok'},
+            {lbl:'Ocupação Blocado',val:'78,9%',sub:'Baixa para carreta Camaçari/BA',d:'Liberando',c:'ok',dc:'d-ok'},
+            {lbl:'Picking Turno 2',val:'149 it/h',sub:'Foco transferência NE + e-comm',d:'+6,4%',c:'ok',dc:'d-ok'},
+            {lbl:'Contagem Cíclica Rua C',val:'97,9%',sub:'140 endereços conferidos',d:'Ajuste 3 SKUs',c:'warn',dc:'d-warn'},
+            {lbl:'Carretas NE Expedidas',val:'2 carretas',sub:'Maracanaú/CE + Camaçari/BA',d:'Janela 21h',c:'warn',dc:'d-warn'},
+            {lbl:'Segurança NR-11 (T2)',val:'100%',sub:'Troca de bateria + inspeção',d:'Zero desvio',c:'ok',dc:'d-ok'}
+          ],
+          team:[
+            {t:'Recebimento & Pátio (T2)',v:'6 colab.',s:'Pátio + conferência fiscal'},
+            {t:'Empilhadeiras (T2)',v:'4 oper.',s:'36 paletes/h · reabastecimento'},
+            {t:'Expedição NE & Inventário (T2)',v:'9 colab.',s:'149 it/h · 2 carretas baú'}
+          ]
+        },
+        T3:{
+          meta:'<strong>Turno 3 (22h–06h):</strong> Reabastecimento de picking, organização de docas e preparo da onda da manhã',
+          kpis:[
+            {lbl:'Contêineres Pátio (T3)',val:'2 prontos',sub:'Lacres conferidos p/ desova 06h',d:'Pronto',c:'ok',dc:'d-ok'},
+            {lbl:'Risco Demurrage',val:'Zero novo',sub:'Agendamento retorno vazio ok',d:'Controlado',c:'ok',dc:'d-ok'},
+            {lbl:'Reabastecimento Picking',val:'42 paletes',sub:'Nível 1 abastecido p/ Turno 1',d:'96% meta',c:'ok',dc:'d-ok'},
+            {lbl:'Ocupação Blocado',val:'79,4%',sub:'Ruas livres e sinalizadas',d:'5S ok',c:'ok',dc:'d-ok'},
+            {lbl:'Separação Antecipada',val:'144 it/h',sub:'Onda Atacado SP/PR separada',d:'+2,8%',c:'ok',dc:'d-ok'},
+            {lbl:'Acuracidade Noturna',val:'98,6%',sub:'Baixa de divergências WMS',d:'+0,3 p.p.',c:'ok',dc:'d-ok'},
+            {lbl:'Docas Liberadas 06h',val:'8 / 8',sub:'Pátio limpo para entrada 1º turno',d:'100%',c:'ok',dc:'d-ok'},
+            {lbl:'Segurança NR-11 (T3)',val:'100%',sub:'Recarga elétrica supervisionada',d:'Zero desvio',c:'ok',dc:'d-ok'}
+          ],
+          team:[
+            {t:'Apoio Pátio / 5S (T3)',v:'4 colab.',s:'Organização de docas e pallets'},
+            {t:'Empilhadeiras Noturno (T3)',v:'3 oper.',s:'34 paletes/h · ressuprimento'},
+            {t:'Separação Onda Manhã (T3)',v:'5 colab.',s:'144 it/h · pré-carregamento'}
+          ]
+        }
+      };
+
+      var CONTAINERS=[
+        {id:'MSKU-482190-4',porto:'São Francisco do Sul',eta:'No pátio (há 2d)',ft:'36h restantes',mix:'Útil Eletro (Air Fryer/Vent.)',doca:'Doca 01',cat:'ALERTA',st:'b-bad',stL:'Urgente · Demurrage'},
+        {id:'CMAU-771204-8',porto:'Itapoá',eta:'Em desova (68%)',ft:'4 dias',mix:'Útil Bazar (Vidros/Potes)',doca:'Doca 02',cat:'DESOVA',st:'b-info',stL:'Em desova'},
+        {id:'HLXU-903412-1',porto:'São Francisco do Sul',eta:'No pátio (aguard.)',ft:'5 dias',mix:'World Brinquedos / Rabiscar',doca:'Doca 03 (14h)',cat:'DESOVA',st:'b-warn',stL:'Fila de desova'},
+        {id:'MSCU-551829-0',porto:'Navegantes (Portonave)',eta:'Nacionalizando',ft:'6 dias',mix:'Útil Bags (Malas/Mochilas)',doca:'Agendar 25/12',cat:'PORTO',st:'b-ok',stL:'Canal verde'},
+        {id:'OOLU-318940-7',porto:'Itapoá',eta:'ETA Porto 26/12',ft:'7 dias',mix:'Útil Pro / Ferramentas',doca:'Pré-agend.',cat:'PORTO',st:'b-ok',stL:'Em trânsito mar.'},
+        {id:'TEMU-640219-2',porto:'São Francisco do Sul',eta:'Em desova (92%)',ft:'3 dias',mix:'Florinda / Organização',doca:'Doca 04',cat:'DESOVA',st:'b-ok',stL:'Finalizando'}
+      ];
+
+      var DOCKS=[
+        {n:'Doca 01',t:'in crit',op:'Desova MSKU-4821',s:'Prioridade Free Time · 42%'},
+        {n:'Doca 02',t:'in',op:'Desova CMAU-7712',s:'Útil Bazar · 68% concluído'},
+        {n:'Doca 03',t:'in',op:'Fila HLXU-9034',s:'Entrada prevista 14h00'},
+        {n:'Doca 04',t:'in',op:'Desova TEMU-6402',s:'92% · conferência cega'},
+        {n:'Doca 05',t:'out',op:'Carreta → Maracanaú/CE',s:'94% carga · saída 18h'},
+        {n:'Doca 06',t:'out',op:'Carreta → Camaçari/BA',s:'78% carga · saída 20h30'},
+        {n:'Doca 07',t:'out',op:'Atacado Sul/SP',s:'Frota dedicada · 60%'},
+        {n:'Doca 08',t:'out',op:'Cross-Docking / E-comm',s:'Livre p/ encaixe 16h'}
+      ];
+
+      var STREETS=[
+        {id:'Rua A',pct:91,pos:'865 / 950',mix:'Útil Eletro · Alto giro (Curva A)',aging:'4,2% > 90d',inv:'99,1% · Conferida',lv:['hi','hi','hi','md','ok']},
+        {id:'Rua B',pct:86,pos:'817 / 950',mix:'Útil Bazar · Cozinha e Vidros',aging:'5,8% > 90d',inv:'98,4% · OK',lv:['hi','md','md','ok','ok']},
+        {id:'Rua C',pct:88,pos:'792 / 900',mix:'Miudezas & Organização (Fracionado)',aging:'7,1% > 90d',inv:'97,4% · Cíclica hoje',lv:['hi','hi','md','md','ok']},
+        {id:'Rua D',pct:78,pos:'702 / 900',mix:'World Brinquedos & Rabiscar',aging:'6,0% > 90d',inv:'98,7% · OK',lv:['md','md','ok','ok','ok']},
+        {id:'Rua E',pct:82,pos:'738 / 900',mix:'Útil Bags & Útil Pro',aging:'8,4% > 90d',inv:'98,2% · OK',lv:['md','md','md','ok','ok']},
+        {id:'Rua F',pct:75,pos:'673 / 900',mix:'Florinda / Limpeza & Pulmão Import.',aging:'5,1% > 90d',inv:'98,9% · OK',lv:['md','ok','ok','ok','ok']}
+      ];
+
+      var OUTBOUND=[
+        {dest:'CD 01 · Maracanaú/CE (Matriz)',fr:'Carreta Baú #14 (~3.300 km)',occ:'96%',lt:'5–7 dias',otif:'93,5%',st:'b-ok',stL:'Carregando D05'},
+        {dest:'CD 02 · Camaçari/BA (Regional)',fr:'Carreta Baú #09 (~2.400 km)',occ:'89%',lt:'4–5 dias',otif:'90,2%',st:'b-warn',stL:'Janela 20h30'},
+        {dest:'Hub Nordeste (PE/PB/AL)',fr:'Carreta Transferência #21',occ:'92%',lt:'5–6 dias',otif:'91,8%',st:'b-info',stL:'Em trânsito (BR-116)'},
+        {dest:'Atacado Sul (SC / PR / RS)',fr:'4 caminhões frota/agreg.',occ:'84%',lt:'24–48h',otif:'96,1%',st:'b-ok',stL:'No padrão'},
+        {dest:'Atacado Sudeste (SP / MG)',fr:'2 carretas consolidadas',occ:'88%',lt:'48–72h',otif:'94,0%',st:'b-ok',stL:'Saída 19h'}
+      ];
+
+      var ALERTS=[
+        {id:1,cat:'DEMURRAGE',crit:true,t:'Contêiner MSKU-482190-4 (SFS) com 36h de Free Time',d:'Manter equipe reforçada na Doca 01 e agendar devolução do vazio no terminal hoje.',done:false},
+        {id:2,cat:'NE',crit:true,t:'Carreta Camaçari/BA com 14 paletes Útil Eletro pendentes',d:'Acelerar conferência cega da Doca 04 para embarcar antes do corte das 20h30.',done:false},
+        {id:3,cat:'DOCA',crit:false,t:'Chegada simultânea de 2 contêineres de Itapoá amanhã',d:'Reservar Docas 02 e 03 no Turno 1 e pré-alocar 2 empilhadeiras extras.',done:false},
+        {id:4,cat:'INV',crit:false,t:'Divergência de 1,6% em 3 SKUs de miudezas na Rua C',d:'Concluir contagem cíclica do corredor C até 18h antes do faturamento.',done:false},
+        {id:5,cat:'NR11',crit:false,t:'Reciclagem NR-11 vence em 18 dias para 2 operadores',d:'Agendar turma de renovação sem impactar escala de desova do Turno 1.',done:false}
+      ];
+
+      var shift='ALL', cflt='ALL', aflt='ALL', selSt=0;
+
+      function renderShift(){
+        var d=SHIFTS[shift];
+        document.getElementById('shift-meta').innerHTML=d.meta;
+        document.getElementById('kpi-grid').innerHTML=d.kpis.map(function(k){
+          return '<article class="kpi '+k.c+'"><div class="kpi-lbl">'+k.lbl+'</div><div class="kpi-val">'+k.val+'</div><div class="kpi-sub"><span>'+k.sub+'</span><span class="'+k.dc+'">'+k.d+'</span></div></article>';
+        }).join('');
+        document.getElementById('team-grid').innerHTML=d.team.map(function(x){
+          return '<div class="mini-card"><div style="color:var(--ink-2);font-size:.71rem;font-weight:700;">'+x.t+'</div><strong class="mono">'+x.v+'</strong><div style="color:var(--ink-1);font-size:.74rem;">'+x.s+'</div></div>';
+        }).join('');
+      }
+
+      function renderCnt(){
+        var rows=CONTAINERS.filter(function(x){return cflt==='ALL'||x.cat===cflt;});
+        document.getElementById('cnt-tbody').innerHTML=rows.map(function(x){
+          return '<tr><td class="mono" style="color:#FFF;font-weight:700;">'+x.id+'</td><td>'+x.porto+'</td><td>'+x.eta+'</td><td class="mono">'+x.ft+'</td><td>'+x.mix+'</td><td>'+x.doca+'</td><td><span class="b '+x.st+'">'+x.stL+'</span></td></tr>';
+        }).join('');
+      }
+
+      function renderDocks(){
+        document.getElementById('dock-grid').innerHTML=DOCKS.map(function(d){
+          return '<div class="dock '+d.t+'"><strong>'+d.n+'</strong><div class="d-op">'+d.op+'</div><div class="d-sub">'+d.s+'</div></div>';
+        }).join('');
+      }
+
+      function renderRacks(){
+        document.getElementById('rack-grid').innerHTML=STREETS.map(function(s,i){
+          var bars=s.lv.map(function(c){return '<span class="lv '+c+'"></span>';}).join('');
+          return '<button type="button" class="street-btn" data-st="'+i+'" aria-pressed="'+(i===selSt)+'"><span class="st-id">'+s.id+'</span><span class="st-pct mono">'+s.pct+'%</span><div class="lvls">'+bars+'</div></button>';
+        }).join('');
+        var st=STREETS[selSt];
+        document.getElementById('rack-detail').innerHTML='<div><strong style="color:#FFF;">'+st.id+' · '+st.mix+'</strong><div style="color:var(--ink-2);font-size:.75rem;">Posições: '+st.pos+' · Aging: '+st.aging+'</div></div><div class="mono" style="color:var(--ok-s);font-weight:700;">Acuracidade: '+st.inv+'</div>';
+      }
+
+      function renderOut(){
+        document.getElementById('out-tbody').innerHTML=OUTBOUND.map(function(o){
+          return '<tr><td style="color:#FFF;font-weight:700;">'+o.dest+'</td><td>'+o.fr+'</td><td class="mono">'+o.occ+'</td><td class="mono">'+o.lt+'</td><td class="mono">'+o.otif+'</td><td><span class="b '+o.st+'">'+o.stL+'</span></td></tr>';
+        }).join('');
+      }
+
+      function renderAlerts(){
+        var list=ALERTS.filter(function(a){return aflt==='ALL'||a.cat===aflt;});
+        var pend=list.filter(function(a){return !a.done;}).length;
+        document.getElementById('a-count').textContent=pend+' pendente'+(pend===1?'':'s');
+        document.getElementById('a-list').innerHTML=list.map(function(a){
+          return '<li class="a-item '+(a.crit?'crit':'')+(a.done?' done':'')+'"><div><strong>'+a.t+'</strong><span>'+a.d+'</span></div><button type="button" class="act-btn" data-aid="'+a.id+'">'+(a.done?'Encaminhado ✓':'Encaminhar ação')+'</button></li>';
+        }).join('');
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(function(b){b.addEventListener('click',function(){shift=b.getAttribute('data-shift');document.querySelectorAll('.tab-btn').forEach(function(x){x.setAttribute('aria-pressed',x===b);});renderShift();window.propusTrack('shift_change','cockpit_araquari',shift);});});
+      document.querySelectorAll('[data-cflt]').forEach(function(b){b.addEventListener('click',function(){cflt=b.getAttribute('data-cflt');document.querySelectorAll('[data-cflt]').forEach(function(x){x.setAttribute('aria-pressed',x===b);});renderCnt();});});
+      document.querySelectorAll('[data-aflt]').forEach(function(b){b.addEventListener('click',function(){aflt=b.getAttribute('data-aflt');document.querySelectorAll('[data-aflt]').forEach(function(x){x.setAttribute('aria-pressed',x===b);});renderAlerts();});});
+      document.getElementById('rack-grid').addEventListener('click',function(e){var b=e.target.closest('.street-btn');if(!b)return;selSt=Number(b.getAttribute('data-st'));renderRacks();window.propusTrack('rack_inspect','cockpit_araquari',STREETS[selSt].id);});
+      document.getElementById('a-list').addEventListener('click',function(e){var b=e.target.closest('.act-btn');if(!b)return;var id=Number(b.getAttribute('data-aid'));var it=ALERTS.find(function(x){return x.id===id;});if(it){it.done=!it.done;renderAlerts();window.propusTrack('alert_action','cockpit_araquari','alert_'+id);}});
+
+      var dlg=document.getElementById('terms-dialog');
+      document.getElementById('open-terms').addEventListener('click',function(){dlg.showModal();});
+      document.getElementById('close-terms').addEventListener('click',function(){dlg.close();});
+
+      renderShift();renderCnt();renderDocks();renderRacks();renderOut();renderAlerts();
+    })();
+  </script>
+</body>
+</html>
