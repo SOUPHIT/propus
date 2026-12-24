@@ -1,1058 +1,488 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Freitas · Utilidades para o Lar, Atacado Nacional e 38 Lojas no Nordeste</title>
-  <meta name="description" content="Freitas: desde 1988, a maior rede de utilidades para o lar do Nordeste. 38 lojas em 7 estados, 4 centros de distribuição, +20 mil itens e atacado nacional.">
-  <meta name="robots" content="noindex,nofollow">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23002155'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-size='18' font-weight='800'%3EF%3C/text%3E%3C/svg%3E">
-  <meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
-  <meta property="og:title" content="Freitas · Utilidades para o Lar e Distribuição no Nordeste">
-  <meta property="og:description" content="38 lojas em 7 estados, 4 centros de distribuição, indústria New Plastic e 8 marcas próprias. Novidade todo dia.">
-  <meta property="og:type" content="website">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --canvas: #F2F4F8;
-      --surface-1: #FFFFFF;
-      --surface-2: #E8EEF7;
-      --navy-950: #00183D;
-      --navy-900: #002155;
-      --navy-800: #002C71;
-      --navy-600: #00419E;
-      --burgundy-700: #7A1624;
-      --burgundy-600: #911D2D;
-      --amber-500: #C88A1E;
-      --ink-900: #0E1B33;
-      --ink-600: #3E4F6B;
-      --ink-500: #556682;
-      --line: rgba(0, 33, 85, 0.12);
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-      --text-hero: clamp(2.15rem, 1.35rem + 3.2vw, 3.85rem);
-      --text-h2: clamp(1.6rem, 1.15rem + 1.8vw, 2.55rem);
-      --text-body: clamp(0.96rem, 0.94rem + 0.12vw, 1.04rem);
-      --section-py: clamp(3.5rem, 6vw, 6.2rem);
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      font-size: var(--text-body);
-      line-height: 1.62;
-      color: var(--ink-900);
-      background-color: var(--canvas);
-      background-image: radial-gradient(rgba(0, 33, 85, 0.055) 1px, transparent 1px);
-      background-size: 22px 22px;
-      overflow-x: clip;
-    }
-    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
-    .nums { font-variant-numeric: tabular-nums; }
-    .wrap { width: min(1180px, 100% - 2rem); margin-inline: auto; }
-    a { color: inherit; }
-    :focus-visible { outline: 3px solid var(--navy-600); outline-offset: 2px; border-radius: 4px; }
-
-    /* Preview top ribbon */
-    .preview-bar {
-      background: var(--navy-950);
-      color: #DCE7FA;
-      font-size: 0.78rem;
-      padding: 0.48rem 0;
-      border-bottom: 1px solid rgba(255,255,255,0.12);
-    }
-    .preview-bar .wrap {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem 1rem;
-    }
-    .preview-bar strong { color: #FDE68A; }
-
-    /* Sticky Header */
-    header.site-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
-    }
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      min-height: 70px;
-    }
-    .brand-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      text-decoration: none;
-      flex-shrink: 0;
-    }
-    .brand-link img {
-      height: 32px;
-      width: auto;
-      display: block;
-    }
-    nav.main-nav {
-      display: flex;
-      align-items: center;
-      gap: 1.4rem;
-    }
-    nav.main-nav a {
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.92rem;
-      color: var(--ink-600);
-      transition: color 0.2s var(--ease-out);
-    }
-    nav.main-nav a:hover { color: var(--navy-900); }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      padding: 0.72rem 1.25rem;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      text-decoration: none;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: transform 0.2s var(--ease-out), opacity 0.2s var(--ease-out), background 0.2s var(--ease-out);
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-600) 68%, var(--burgundy-700) 100%);
-      color: #FFFFFF;
-    }
-    .btn-secondary {
-      background: var(--surface-1);
-      color: var(--navy-900);
-      border-color: rgba(0, 33, 85, 0.25);
-    }
-    .btn-secondary:hover { background: var(--surface-2); }
-    .header-cta { padding: 0.58rem 1rem; font-size: 0.86rem; white-space: nowrap; }
-
-    /* Hero Split Editorial 7/5 */
-    .hero {
-      padding: clamp(2.4rem, 4.5vw, 4.2rem) 0 clamp(2.8rem, 5vw, 4.6rem);
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: clamp(1.8rem, 3.5vw, 3.2rem);
-      align-items: center;
-    }
-    .kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--navy-800);
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      padding: 0.34rem 0.75rem;
-      border-radius: 999px;
-      margin-bottom: 1rem;
-    }
-    .kicker-dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: var(--burgundy-600);
-    }
-    h1 {
-      font-size: var(--text-hero);
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      text-wrap: balance;
-      color: var(--navy-950);
-      margin-bottom: 1.05rem;
-    }
-    .hero-sub {
-      max-width: 58ch;
-      color: var(--ink-600);
-      font-size: clamp(1rem, 0.96rem + 0.25vw, 1.12rem);
-      margin-bottom: 1.5rem;
-      text-wrap: pretty;
-    }
-    .cta-pair {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1.65rem;
-    }
-    .trust-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem 1.4rem;
-      padding-top: 1.1rem;
-      border-top: 1px solid var(--line);
-      font-size: 0.85rem;
-      color: var(--ink-600);
-    }
-    .trust-strip strong { color: var(--navy-900); }
-
-    .hero-media {
-      position: relative;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: var(--navy-950);
-      box-shadow: 0 20px 44px -26px rgba(0, 24, 61, 0.45);
-    }
-    .hero-media img {
-      width: 100%;
-      height: auto;
-      display: block;
-      aspect-ratio: 16/10;
-      object-fit: cover;
-    }
-    .hero-media-scrim {
-      position: absolute;
-      inset: auto 0 0 0;
-      padding: 1.1rem 1.2rem;
-      background: linear-gradient(180deg, rgba(0,24,61,0) 0%, rgba(0,24,61,0.88) 45%, rgba(0,24,61,0.96) 100%);
-      color: #FFFFFF;
-    }
-    .hero-media-scrim .tag {
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #FDE68A;
-      font-weight: 700;
-    }
-    .hero-media-scrim p { font-size: 0.88rem; color: #E7EEF9; margin-top: 0.2rem; }
-
-    /* Fast metrics ribbon */
-    .metrics-band {
-      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 74%, #5E1420 100%);
-      color: #FFFFFF;
-      padding: 1.7rem 0;
-    }
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.2rem;
-    }
-    .metric-item {
-      border-left: 2px solid rgba(255,255,255,0.22);
-      padding-left: 1rem;
-    }
-    .metric-val {
-      font-size: clamp(1.55rem, 1.2rem + 1.2vw, 2.15rem);
-      font-weight: 800;
-      line-height: 1.1;
-      color: #FFFFFF;
-    }
-    .metric-lbl { font-size: 0.82rem; color: #C9D8F2; margin-top: 0.22rem; }
-
-    /* Sections */
-    section.block { padding: var(--section-py) 0; }
-    .section-head { max-width: 64ch; margin-bottom: 2rem; }
-    .section-head h2 {
-      font-size: var(--text-h2);
-      line-height: 1.1;
-      letter-spacing: -0.025em;
-      color: var(--navy-950);
-      margin-bottom: 0.6rem;
-      text-wrap: balance;
-    }
-    .section-head p { color: var(--ink-600); }
-
-    /* Interactive Niche Module: Coverage, CD & Order Simulator */
-    .sim-shell {
-      background: var(--surface-1);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: clamp(1.25rem, 2.5vw, 2rem);
-      box-shadow: 0 14px 36px -28px rgba(0, 24, 61, 0.35);
-    }
-    .sim-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.1fr;
-      gap: 1.6rem;
-      align-items: start;
-    }
-    .state-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin: 0.55rem 0 1.2rem;
-    }
-    .pill-btn {
-      padding: 0.5rem 0.85rem;
-      border-radius: 9px;
-      border: 1px solid rgba(0, 33, 85, 0.2);
-      background: var(--canvas);
-      color: var(--navy-900);
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-      transition: background 0.18s var(--ease-out), color 0.18s var(--ease-out), transform 0.18s var(--ease-out);
-    }
-    .pill-btn:hover { background: var(--surface-2); transform: translateY(-1px); }
-    .pill-btn[aria-pressed="true"] {
-      background: var(--navy-900);
-      color: #FFFFFF;
-      border-color: var(--navy-900);
-    }
-    .field-label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink-500);
-      margin-bottom: 0.4rem;
-    }
-    .sim-select, .sim-input {
-      width: 100%;
-      padding: 0.68rem 0.85rem;
-      border-radius: 9px;
-      border: 1px solid rgba(0, 33, 85, 0.22);
-      background: #FFFFFF;
-      color: var(--ink-900);
-      font: inherit;
-      font-size: 0.94rem;
-      margin-bottom: 1rem;
-    }
-    .sim-result {
-      background: var(--canvas);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 1.2rem;
-    }
-    .sim-res-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 0.85rem;
-    }
-    .sim-cd-badge {
-      background: var(--navy-900);
-      color: #FFFFFF;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 0.26rem 0.65rem;
-      border-radius: 999px;
-    }
-    .store-list {
-      list-style: none;
-      display: grid;
-      gap: 0.55rem;
-      margin: 0.75rem 0 1rem;
-    }
-    .store-list li {
-      background: #FFFFFF;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      padding: 0.65rem 0.8rem;
-      font-size: 0.86rem;
-    }
-    .store-list li strong { color: var(--navy-900); display: block; }
-    .store-hours { color: var(--ink-600); font-size: 0.81rem; margin-top: 0.15rem; }
-    .est-note {
-      font-size: 0.78rem;
-      color: var(--ink-500);
-      background: #FFFFFF;
-      border-left: 3px solid var(--burgundy-600);
-      padding: 0.55rem 0.75rem;
-      border-radius: 0 7px 7px 0;
-      margin-bottom: 0.9rem;
-    }
-
-    /* Bento Asymmetric Grid (Brands + Operations) */
-    .bento {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 1.25rem;
-    }
-    .bento-card {
-      background: var(--surface-1);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .bento-card img {
-      width: 100%;
-      height: auto;
-      aspect-ratio: 4/3;
-      object-fit: cover;
-      display: block;
-    }
-    .bento-body { padding: 1.3rem 1.4rem; }
-    .bento-body h3 { font-size: 1.2rem; color: var(--navy-950); margin-bottom: 0.45rem; }
-    .bento-body p { color: var(--ink-600); font-size: 0.94rem; }
-    .brand-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: 0.95rem;
-    }
-    .chip {
-      background: var(--surface-2);
-      color: var(--navy-900);
-      font-weight: 700;
-      font-size: 0.8rem;
-      padding: 0.3rem 0.68rem;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-    }
-
-    /* Channels & SEO Improvements Showcase */
-    .channels-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.15rem;
-    }
-    .ch-card {
-      background: var(--surface-1);
-      border: 1px solid var(--line);
-      border-top: 3px solid var(--navy-800);
-      border-radius: 14px;
-      padding: 1.25rem;
-    }
-    .ch-card.accent { border-top-color: var(--burgundy-600); }
-    .ch-card h3 { font-size: 1.05rem; color: var(--navy-950); margin-bottom: 0.45rem; }
-    .ch-card p { font-size: 0.9rem; color: var(--ink-600); }
-
-    /* Lead / Atacado Contact Form */
-    .contact-shell {
-      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 72%, #5E1420 100%);
-      color: #FFFFFF;
-      border-radius: 20px;
-      padding: clamp(1.6rem, 3.5vw, 2.8rem);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem;
-      align-items: center;
-    }
-    .contact-shell h2 { font-size: var(--text-h2); color: #FFFFFF; line-height: 1.1; margin-bottom: 0.7rem; }
-    .contact-shell p { color: #D4E1F7; font-size: 0.96rem; margin-bottom: 1rem; }
-    .contact-form {
-      background: rgba(255, 255, 255, 0.97);
-      color: var(--ink-900);
-      border-radius: 14px;
-      padding: 1.3rem;
-    }
-    .form-feedback {
-      display: none;
-      margin-top: 0.75rem;
-      padding: 0.7rem 0.85rem;
-      border-radius: 8px;
-      background: #E8F7EE;
-      color: #0D542E;
-      font-weight: 600;
-      font-size: 0.86rem;
-    }
-
-    /* FAQ */
-    .faq-list { display: grid; gap: 0.7rem; max-width: 78ch; }
-    details.faq-item {
-      background: var(--surface-1);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 0.95rem 1.15rem;
-    }
-    details.faq-item summary {
-      font-weight: 700;
-      color: var(--navy-950);
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-    }
-    details.faq-item summary::after { content: "+"; font-size: 1.2rem; color: var(--navy-600); }
-    details.faq-item[open] summary::after { content: "−"; }
-    details.faq-item p { margin-top: 0.65rem; color: var(--ink-600); font-size: 0.93rem; }
-
-    /* Footer */
-    footer.site-footer {
-      background: var(--navy-950);
-      color: #CBD8EE;
-      padding: 2.5rem 0 1.8rem;
-      margin-top: 2rem;
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr 1fr;
-      gap: 1.8rem;
-      padding-bottom: 1.6rem;
-      border-bottom: 1px solid rgba(255,255,255,0.14);
-    }
-    .footer-logo-pill {
-      display: inline-flex;
-      background: #F8FAFD;
-      padding: 0.45rem 0.75rem;
-      border-radius: 8px;
-      margin-bottom: 0.8rem;
-    }
-    .footer-logo-pill img { height: 26px; width: auto; display: block; }
-    .footer-col h4 { color: #FFFFFF; font-size: 0.9rem; margin-bottom: 0.6rem; }
-    .footer-col ul { list-style: none; display: grid; gap: 0.4rem; font-size: 0.86rem; }
-    .footer-col a { text-decoration: none; color: #C5D4EE; }
-    .footer-col a:hover { color: #FFFFFF; text-decoration: underline; }
-    .footer-bottom {
-      padding-top: 1.15rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.6rem 1rem;
-      font-size: 0.78rem;
-      color: #A7BBD9;
-    }
-    .terms-btn {
-      background: transparent;
-      border: 1px solid rgba(255,255,255,0.28);
-      color: #E2ECFB;
-      padding: 0.28rem 0.65rem;
-      border-radius: 6px;
-      font: inherit;
-      font-size: 0.76rem;
-      cursor: pointer;
-    }
-    .terms-btn:hover { background: rgba(255,255,255,0.1); }
-
-    /* Modal */
-    dialog.terms-modal {
-      margin: auto;
-      max-width: 520px;
-      width: calc(100% - 2rem);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 1.4rem;
-      background: #FFFFFF;
-      color: var(--ink-900);
-      box-shadow: 0 24px 60px rgba(0, 24, 61, 0.35);
-    }
-    dialog.terms-modal::backdrop { background: rgba(0, 24, 61, 0.62); }
-    dialog.terms-modal h3 { color: var(--navy-950); margin-bottom: 0.65rem; }
-    dialog.terms-modal p { font-size: 0.88rem; color: var(--ink-600); margin-bottom: 0.75rem; }
-
-    /* Reveal animation */
-    .reveal { opacity: 1; transform: translateY(0); transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out); }
-
-    @media (max-width: 960px) {
-      .hero-grid, .sim-grid, .bento, .contact-shell, .footer-grid { grid-template-columns: 1fr; }
-      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
-      .channels-grid { grid-template-columns: 1fr; }
-      nav.main-nav { display: none; }
-    }
-    @media (max-width: 480px) {
-      .header-inner { gap: 0.6rem; }
-      .brand-link img { height: 26px; }
-      .header-cta { padding: 0.52rem 0.78rem; font-size: 0.8rem; }
-      .metrics-grid { grid-template-columns: 1fr 1fr; gap: 0.9rem; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freitas · Utilidades para o Lar, Atacado Nacional e 38 Lojas no Nordeste</title>
+<meta name="description" content="Freitas: desde 1988, a maior rede de utilidades para o lar do Nordeste. 38 lojas em 7 estados, 5 centros de distribuição, +20 mil itens e atacado nacional.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23002155'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-size='18' font-weight='800'%3EF%3C/text%3E%3C/svg%3E">
+<meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
+<meta property="og:title" content="Freitas · Utilidades para o Lar e Distribuição no Nordeste">
+<meta property="og:description" content="38 lojas em 7 estados, 5 centros de distribuição, indústria New Plastic e 8 marcas próprias. Novidade todo dia.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>:root{--canvas:#F2F4F8;--surface-1:#FFFFFF;--surface-2:#E8EEF7;--navy-950:#00183D;--navy-900:#002155;--navy-800:#002C71;--navy-600:#00419E;--burgundy-700:#7A1624;--burgundy-600:#911D2D;--amber-500:#C88A1E;--ink-900:#0E1B33;--ink-600:#3E4F6B;--ink-500:#556682;--line:rgba(0,33,85,0.12);--ease-out:cubic-bezier(0.16,1,0.3,1);--text-hero:clamp(2.15rem,1.35rem + 3.2vw,3.85rem);--text-h2:clamp(1.6rem,1.15rem + 1.8vw,2.55rem);--text-body:clamp(0.96rem,0.94rem + 0.12vw,1.04rem);--section-py:clamp(3.5rem,6vw,6.2rem)}*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:var(--text-body);line-height:1.62;color:var(--ink-900);background-color:var(--canvas);background-image:radial-gradient(rgba(0,33,85,0.055) 1px,transparent 1px);background-size:22px 22px;overflow-x:clip}.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}.nums{font-variant-numeric:tabular-nums}.wrap{width:min(1180px,100% - 2rem);margin-inline:auto}a{color:inherit}:focus-visible{outline:3px solid var(--navy-600);outline-offset:2px;border-radius:4px}.preview-bar{background:var(--navy-950);color:#DCE7FA;font-size:0.78rem;padding:0.48rem 0;border-bottom:1px solid rgba(255,255,255,0.12)}.preview-bar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem 1rem}.preview-bar strong{color:#FDE68A}header.site-header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,0.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:70px}.brand-link{display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;flex-shrink:0}.brand-link img{height:32px;width:auto;display:block}nav.main-nav{display:flex;align-items:center;gap:1.4rem}nav.main-nav a{text-decoration:none;font-weight:600;font-size:0.92rem;color:var(--ink-600);transition:color 0.2s var(--ease-out)}nav.main-nav a:hover{color:var(--navy-900)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:0.45rem;padding:0.72rem 1.25rem;border-radius:10px;font-weight:700;font-size:0.92rem;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform 0.2s var(--ease-out),opacity 0.2s var(--ease-out),background 0.2s var(--ease-out)}.btn:hover{transform:translateY(-1px)}.btn-primary{background:linear-gradient(135deg,var(--navy-900) 0%,var(--navy-600) 68%,var(--burgundy-700) 100%);color:#FFFFFF}.btn-secondary{background:var(--surface-1);color:var(--navy-900);border-color:rgba(0,33,85,0.25)}.btn-secondary:hover{background:var(--surface-2)}.header-cta{padding:0.58rem 1rem;font-size:0.86rem;white-space:nowrap}.hero{padding:clamp(2.4rem,4.5vw,4.2rem) 0 clamp(2.8rem,5vw,4.6rem)}.hero-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:clamp(1.8rem,3.5vw,3.2rem);align-items:center}.kicker{display:inline-flex;align-items:center;gap:0.45rem;font-size:0.76rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--navy-800);background:var(--surface-2);border:1px solid var(--line);padding:0.34rem 0.75rem;border-radius:999px;margin-bottom:1rem}.kicker-dot{width:7px;height:7px;border-radius:50%;background:var(--burgundy-600)}h1{font-size:var(--text-hero);line-height:1.05;letter-spacing:-0.03em;text-wrap:balance;color:var(--navy-950);margin-bottom:1.05rem}.hero-sub{max-width:58ch;color:var(--ink-600);font-size:clamp(1rem,0.96rem + 0.25vw,1.12rem);margin-bottom:1.5rem;text-wrap:pretty}.cta-pair{display:flex;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.65rem}.trust-strip{display:flex;flex-wrap:wrap;gap:0.75rem 1.4rem;padding-top:1.1rem;border-top:1px solid var(--line);font-size:0.85rem;color:var(--ink-600)}.trust-strip strong{color:var(--navy-900)}.hero-media{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--navy-950);box-shadow:0 20px 44px -26px rgba(0,24,61,0.45)}.hero-media img{width:100%;height:auto;display:block;aspect-ratio:16/10;object-fit:cover}.hero-media-scrim{position:absolute;inset:auto 0 0 0;padding:1.1rem 1.2rem;background:linear-gradient(180deg,rgba(0,24,61,0) 0%,rgba(0,24,61,0.88) 45%,rgba(0,24,61,0.96) 100%);color:#FFFFFF}.hero-media-scrim .tag{font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:#FDE68A;font-weight:700}.hero-media-scrim p{font-size:0.88rem;color:#E7EEF9;margin-top:0.2rem}.metrics-band{background:linear-gradient(135deg,var(--navy-950) 0%,var(--navy-900) 74%,#5E1420 100%);color:#FFFFFF;padding:1.7rem 0}.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}.metric-item{border-left:2px solid rgba(255,255,255,0.22);padding-left:1rem}.metric-val{font-size:clamp(1.55rem,1.2rem + 1.2vw,2.15rem);font-weight:800;line-height:1.1;color:#FFFFFF}.metric-lbl{font-size:0.82rem;color:#C9D8F2;margin-top:0.22rem}section.block{padding:var(--section-py) 0}.section-head{max-width:64ch;margin-bottom:2rem}.section-head h2{font-size:var(--text-h2);line-height:1.1;letter-spacing:-0.025em;color:var(--navy-950);margin-bottom:0.6rem;text-wrap:balance}.section-head p{color:var(--ink-600)}.sim-shell{background:var(--surface-1);border:1px solid var(--line);border-radius:18px;padding:clamp(1.25rem,2.5vw,2rem);box-shadow:0 14px 36px -28px rgba(0,24,61,0.35)}.sim-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:1.6rem;align-items:start}.state-pills{display:flex;flex-wrap:wrap;gap:0.45rem;margin:0.55rem 0 1.2rem}.pill-btn{padding:0.5rem 0.85rem;border-radius:9px;border:1px solid rgba(0,33,85,0.2);background:var(--canvas);color:var(--navy-900);font-weight:700;font-size:0.86rem;cursor:pointer;transition:background 0.18s var(--ease-out),color 0.18s var(--ease-out),transform 0.18s var(--ease-out)}.pill-btn:hover{background:var(--surface-2);transform:translateY(-1px)}.pill-btn[aria-pressed="true"]{background:var(--navy-900);color:#FFFFFF;border-color:var(--navy-900)}.field-label{display:block;font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-500);margin-bottom:0.4rem}.sim-select,.sim-input{width:100%;padding:0.68rem 0.85rem;border-radius:9px;border:1px solid rgba(0,33,85,0.22);background:#FFFFFF;color:var(--ink-900);font:inherit;font-size:0.94rem;margin-bottom:1rem}.sim-result{background:var(--canvas);border:1px solid var(--line);border-radius:14px;padding:1.2rem}.sim-res-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;padding-bottom:0.75rem;border-bottom:1px solid var(--line);margin-bottom:0.85rem}.sim-cd-badge{background:var(--navy-900);color:#FFFFFF;font-size:0.75rem;font-weight:700;padding:0.26rem 0.65rem;border-radius:999px}.store-list{list-style:none;display:grid;gap:0.55rem;margin:0.75rem 0 1rem}.store-list li{background:#FFFFFF;border:1px solid var(--line);border-radius:9px;padding:0.65rem 0.8rem;font-size:0.86rem}.store-list li strong{color:var(--navy-900);display:block}.store-hours{color:var(--ink-600);font-size:0.81rem;margin-top:0.15rem}.est-note{font-size:0.78rem;color:var(--ink-500);background:#FFFFFF;border-left:3px solid var(--burgundy-600);padding:0.55rem 0.75rem;border-radius:0 7px 7px 0;margin-bottom:0.9rem}.bento{display:grid;grid-template-columns:1.2fr 0.8fr;gap:1.25rem}.bento-card{background:var(--surface-1);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}.bento-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}.bento-body{padding:1.3rem 1.4rem}.bento-body h3{font-size:1.2rem;color:var(--navy-950);margin-bottom:0.45rem}.bento-body p{color:var(--ink-600);font-size:0.94rem}.brand-chips{display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.95rem}.chip{background:var(--surface-2);color:var(--navy-900);font-weight:700;font-size:0.8rem;padding:0.3rem 0.68rem;border-radius:999px;border:1px solid var(--line)}.channels-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.15rem}.ch-card{background:var(--surface-1);border:1px solid var(--line);border-top:3px solid var(--navy-800);border-radius:14px;padding:1.25rem}.ch-card.accent{border-top-color:var(--burgundy-600)}.ch-card h3{font-size:1.05rem;color:var(--navy-950);margin-bottom:0.45rem}.ch-card p{font-size:0.9rem;color:var(--ink-600)}.contact-shell{background:linear-gradient(135deg,var(--navy-950) 0%,var(--navy-900) 72%,#5E1420 100%);color:#FFFFFF;border-radius:20px;padding:clamp(1.6rem,3.5vw,2.8rem);display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}.contact-shell h2{font-size:var(--text-h2);color:#FFFFFF;line-height:1.1;margin-bottom:0.7rem}.contact-shell p{color:#D4E1F7;font-size:0.96rem;margin-bottom:1rem}.contact-form{background:rgba(255,255,255,0.97);color:var(--ink-900);border-radius:14px;padding:1.3rem}.form-feedback{display:none;margin-top:0.75rem;padding:0.7rem 0.85rem;border-radius:8px;background:#E8F7EE;color:#0D542E;font-weight:600;font-size:0.86rem}.faq-list{display:grid;gap:0.7rem;max-width:78ch}details.faq-item{background:var(--surface-1);border:1px solid var(--line);border-radius:12px;padding:0.95rem 1.15rem}details.faq-item summary{font-weight:700;color:var(--navy-950);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}details.faq-item summary::after{content:"+";font-size:1.2rem;color:var(--navy-600)}details.faq-item[open] summary::after{content:"−"}details.faq-item p{margin-top:0.65rem;color:var(--ink-600);font-size:0.93rem}footer.site-footer{background:var(--navy-950);color:#CBD8EE;padding:2.5rem 0 1.8rem;margin-top:2rem}.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1.8rem;padding-bottom:1.6rem;border-bottom:1px solid rgba(255,255,255,0.14)}.footer-logo-pill{display:inline-flex;background:#F8FAFD;padding:0.45rem 0.75rem;border-radius:8px;margin-bottom:0.8rem}.footer-logo-pill img{height:26px;width:auto;display:block}.footer-col h4{color:#FFFFFF;font-size:0.9rem;margin-bottom:0.6rem}.footer-col ul{list-style:none;display:grid;gap:0.4rem;font-size:0.86rem}.footer-col a{text-decoration:none;color:#C5D4EE}.footer-col a:hover{color:#FFFFFF;text-decoration:underline}.footer-bottom{padding-top:1.15rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem 1rem;font-size:0.78rem;color:#A7BBD9}.terms-btn{background:transparent;border:1px solid rgba(255,255,255,0.28);color:#E2ECFB;padding:0.28rem 0.65rem;border-radius:6px;font:inherit;font-size:0.76rem;cursor:pointer}.terms-btn:hover{background:rgba(255,255,255,0.1)}dialog.terms-modal{margin:auto;max-width:520px;width:calc(100% - 2rem);border:1px solid var(--line);border-radius:14px;padding:1.4rem;background:#FFFFFF;color:var(--ink-900);box-shadow:0 24px 60px rgba(0,24,61,0.35)}dialog.terms-modal::backdrop{background:rgba(0,24,61,0.62)}dialog.terms-modal h3{color:var(--navy-950);margin-bottom:0.65rem}dialog.terms-modal p{font-size:0.88rem;color:var(--ink-600);margin-bottom:0.75rem}.reveal{opacity:1;transform:translateY(0);transition:opacity 0.55s var(--ease-out),transform 0.55s var(--ease-out)}@media (max-width:960px){.hero-grid,.sim-grid,.bento,.contact-shell,.footer-grid{grid-template-columns:1fr}.metrics-grid{grid-template-columns:repeat(2,1fr)}.channels-grid{grid-template-columns:1fr}nav.main-nav{display:none}}@media (max-width:480px){.header-inner{gap:0.6rem}.brand-link img{height:26px}.header-cta{padding:0.52rem 0.78rem;font-size:0.8rem}.metrics-grid{grid-template-columns:1fr 1fr;gap:0.9rem}}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.001ms !important;transition-duration:0.001ms !important;scroll-behavior:auto !important}}/* ===== v2 cores da marca + movimento (23/12/2026) ===== */body{background-color:#E3EBF8;background-image:radial-gradient(rgba(0,33,85,.09) 1px,transparent 1px);background-size:22px 22px}header.site-header{background:rgba(240,245,253,.94);border-bottom:1px solid rgba(0,33,85,.16)}.hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#D3E1F7 0%,#E6EDF9 46%,#F1E3E6 100%);background-size:180% 180%;animation:gradMove 18s ease-in-out infinite alternate}.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 85% 20%,rgba(0,65,158,.16),transparent 42%),radial-gradient(circle at 8% 90%,rgba(122,22,36,.10),transparent 38%)}.hero .wrap{position:relative}@keyframes gradMove{from{background-position:0% 50%}to{background-position:100% 50%}}#simulador{background:linear-gradient(160deg,#CFDDF4 0%,#E2EAF8 60%,#D8E3F5 100%);border-block:1px solid rgba(0,33,85,.10)}#marcas{background:linear-gradient(180deg,#F3E7E9 0%,#E9EEF8 55%,#DCE6F6 100%)}#canais{background:linear-gradient(135deg,#002155 0%,#003580 70%,#5E1420 100%);color:#E7EEF9}#canais .section-head h2{color:#FFFFFF}#canais .section-head p{color:#D4E1F7}#canais .ch-card{background:rgba(255,255,255,.97);box-shadow:0 18px 40px -28px rgba(0,0,0,.55)}#contato{background:linear-gradient(160deg,#D6E2F6 0%,#E7EDF9 100%)}#faq{background:linear-gradient(180deg,#E4ECF9 0%,#D3E0F4 100%)}#faq details.faq-item{background:rgba(255,255,255,.92)}.sim-shell{box-shadow:0 22px 48px -28px rgba(0,33,85,.45)}.sim-result{background:#EEF3FB}.field-label{color:#3B4C6A}.est-note{color:#3B4C6A}.hero-sub,.section-head p,.bento-body p{color:#2F4060}.btn-primary{box-shadow:0 10px 22px -12px rgba(0,33,85,.7)}.bento-card,.ch-card,.metric-item,.store-list li,.chip,.pill-btn,.faq-item,details.faq-item summary{transition:transform .28s cubic-bezier(.16,1,.3,1),box-shadow .28s ease,background .2s ease,color .2s ease}.bento-card:hover,.ch-card:hover{transform:translateY(-5px);box-shadow:0 24px 44px -26px rgba(0,33,85,.5)}.bento-card img{transition:transform .8s cubic-bezier(.16,1,.3,1)}.bento-card:hover img{transform:scale(1.04)}.chip:hover{background:#D6E3F7;transform:translateY(-2px)}.store-list li:hover{transform:translateX(3px);border-color:rgba(0,65,158,.35)}.btn:active{transform:translateY(0) scale(.98)}nav.main-nav a{position:relative}nav.main-nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:linear-gradient(90deg,#00419E,#7A1624);transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.16,1,.3,1)}nav.main-nav a:hover::after{transform:scaleX(1)}.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}.rv.in{opacity:1;transform:none}.hero h1{animation:rise .8s cubic-bezier(.16,1,.3,1) both}.hero-sub,.hero .cta-pair,.hero .trust-strip,.hero .kicker{animation:rise .8s cubic-bezier(.16,1,.3,1) .12s both}.hero-media{animation:rise .9s cubic-bezier(.16,1,.3,1) .22s both}@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}/* ===== NATAL (sazonal: remover este bloco e os elementos class="xmas") ===== */.xmas{pointer-events:none}.xmas-lights{position:absolute;left:0;right:0;bottom:-7px;height:14px;display:flex;justify-content:space-around;align-items:flex-start;z-index:41}.xmas-lights i{width:6px;height:8px;border-radius:45% 45% 50% 50%;background:#F2C14E;box-shadow:0 0 7px 1px rgba(242,193,78,.75);animation:tw 2.4s ease-in-out infinite}.xmas-lights i:nth-child(3n){background:#E88A96;box-shadow:0 0 7px 1px rgba(232,138,150,.7);animation-delay:.8s}.xmas-lights i:nth-child(3n+1){background:#8FB4F5;box-shadow:0 0 7px 1px rgba(143,180,245,.75);animation-delay:1.5s}.xmas-lights::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(0,33,85,.25)}@keyframes tw{0%,100%{opacity:.55}50%{opacity:1}}header.site-header{position:sticky}.xmas-boas{display:inline-flex;align-items:center;gap:.35rem;margin-left:.5rem;font-size:.74rem;font-weight:700;color:#7A1624;background:rgba(255,255,255,.7);border:1px solid rgba(122,22,36,.22);padding:.2rem .55rem;border-radius:999px}.xmas-snow{position:absolute;inset:0;overflow:hidden}.xmas-snow i{position:absolute;top:-8px;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 0 4px rgba(0,65,158,.25);animation:snow 11s linear infinite;opacity:.8}@keyframes snow{from{transform:translateY(-10px)}to{transform:translateY(620px)}}.xmas-fest{display:inline-block;margin-left:.4rem;color:#F6D58A;font-weight:700}@media (max-width:480px){.xmas-boas{display:none}}@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.hero,.xmas-lights i,.xmas-snow i,.hero h1,.hero-sub,.hero .cta-pair,.hero .trust-strip,.hero .kicker,.hero-media{animation:none!important}.xmas-snow{display:none}}body{background-color:#D6E2F5}.hero{background:linear-gradient(125deg,#B9CEF0 0%,#D3E0F5 45%,#EBCFD6 100%);background-size:180% 180%}#simulador{background:linear-gradient(160deg,#B6CBED 0%,#CFDDF3 60%,#C3D4EF 100%)}#marcas{background:linear-gradient(180deg,#EBCFD6 0%,#DCE5F5 50%,#C9D8F0 100%)}#contato{background:linear-gradient(160deg,#C2D4F0 0%,#D9E3F5 100%)}#faq{background:linear-gradient(180deg,#D2DFF3 0%,#B9CCEC 100%)}section[id],main[id]{scroll-margin-top:92px}.xmas-lights i{width:7px;height:9px}/* contraste de marca: hero e contato em azul-marinho Freitas */.hero{background:linear-gradient(125deg,#00183D 0%,#002C71 48%,#003E8F 74%,#5E1420 100%);background-size:180% 180%;color:#EAF0FB}.hero::before{background:radial-gradient(circle at 82% 18%,rgba(111,160,240,.28),transparent 42%),radial-gradient(circle at 6% 92%,rgba(145,29,45,.28),transparent 40%),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:auto,auto,22px 22px}.hero h1{color:#FFFFFF}.hero .hero-sub{color:#D9E4F7}.hero .kicker{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.24);color:#FFFFFF}.hero .btn-primary{background:linear-gradient(135deg,#FFFFFF 0%,#E6EEFB 100%);color:#002155;box-shadow:0 12px 26px -12px rgba(0,0,0,.6)}.hero .btn-secondary{background:rgba(255,255,255,.08);color:#FFFFFF;border-color:rgba(255,255,255,.55)}.hero .btn-secondary:hover{background:rgba(255,255,255,.18)}.hero .trust-strip{border-top-color:rgba(255,255,255,.22);color:#D3DFF3}.hero .trust-strip strong{color:#FFFFFF}.hero .xmas-boas{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#FFE3A3}.hero-media{border-color:rgba(255,255,255,.22);box-shadow:0 26px 50px -24px rgba(0,0,0,.7)}#contato{background:linear-gradient(135deg,#00183D 0%,#002155 60%,#4A1320 100%)}.contact-shell{background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16)}#simulador{background:linear-gradient(160deg,#A9C2EA 0%,#C3D4F0 55%,#B4C9EC 100%)}#faq{background:linear-gradient(180deg,#C9D8F1 0%,#AFC5E8 100%)}section[id]{scroll-margin-top:110px}</style>
 </head>
 <body>
-  <div class="preview-bar">
-    <div class="wrap">
-      <span><strong>Prévia Exclusiva v2.1</strong> · Conceito institucional e comercial para a Freitas (com rastreamento GA4/Ads pronto para ativação)</span>
-      <span class="mono">propus.ia.br</span>
-    </div>
-  </div>
-
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand-link" href="#topo" aria-label="Freitas — Página inicial">
-        <img src="logo-freitas.svg" alt="Logo oficial Freitas" width="247" height="62">
-      </a>
-      <nav class="main-nav" aria-label="Navegação principal">
-        <a href="#simulador">Lojas &amp; CDs</a>
-        <a href="#marcas">Marcas Próprias</a>
-        <a href="#canais">Atacado &amp; Canais</a>
-        <a href="#faq">Dúvidas</a>
-      </nav>
-      <a class="btn btn-primary header-cta"
-         href="https://api.whatsapp.com/send/?phone=558594108567&text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Freitas%20e%20quero%20atendimento."
-         target="_blank" rel="noopener"
-         data-track-event="cta_click" data-track-channel="whatsapp" data-track-label="header_whatsapp">
-        WhatsApp Oficial
-      </a>
-    </div>
-  </header>
-
-  <main id="topo">
-    <!-- Hero Split Editorial -->
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <span class="kicker"><span class="kicker-dot" aria-hidden="true"></span> Desde 1988 · Novidade Todo Dia</span>
-          <h1>A maior rede de utilidades para o lar do Nordeste, agora mais rápida no Google e na entrega.</h1>
-          <p class="hero-sub">
-            38 lojas próprias em 7 estados, 4 centros de distribuição, indústria própria e mais de 20 mil itens para varejo, retirada em loja e atacado com frota própria em todo o Brasil.
-          </p>
-          <div class="cta-pair">
-            <a class="btn btn-primary" href="#simulador"
-               data-track-event="cta_click" data-track-channel="simulator" data-track-label="hero_simulador_cobertura">
-              Simular Loja, CD ou Pedido Atacado
-            </a>
-            <a class="btn btn-secondary"
-               href="https://api.whatsapp.com/send/?phone=558594108567&text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20o%20atendimento%20da%20Freitas."
-               target="_blank" rel="noopener"
-               data-track-event="cta_click" data-track-channel="whatsapp" data-track-label="hero_whatsapp_direto">
-              Falar no WhatsApp (85) 9410-8567
-            </a>
-          </div>
-          <div class="trust-strip">
-            <span><strong>CE · RN · PB · PE · AL · SE · BA</strong></span>
-            <span><strong>Indústria New Plastic</strong> + 8 marcas</span>
-            <span><strong>12x sem juros*</strong> · Frete grátis acima de R$ 199,99*</span>
-          </div>
-        </div>
-        <div class="hero-media">
-          <img src="foto-cd.svg" alt="Centro de distribuição e armazenagem logística Freitas" width="960" height="540" fetchpriority="high">
-          <div class="hero-media-scrim">
-            <div class="tag">Malha Logística Multi-CD</div>
-            <p>Operação preparada para abastecer 38 lojas próprias, rede Freitas Express e pedidos de atacado nacional.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Metrics Band -->
-    <section class="metrics-band" aria-label="Números confirmados da Freitas">
-      <div class="wrap metrics-grid nums">
-        <div class="metric-item">
-          <div class="metric-val">38 lojas</div>
-          <div class="metric-lbl">Unidades próprias em 7 estados do Nordeste (+19 Freitas Express)</div>
-        </div>
-        <div class="metric-item">
-          <div class="metric-val">4 CDs</div>
-          <div class="metric-lbl">Centros de distribuição (incl. Maracanaú/CE e Camaçari/BA)</div>
-        </div>
-        <div class="metric-item">
-          <div class="metric-val">+20.000</div>
-          <div class="metric-lbl">Itens no catálogo geral de utilidades, casa, eletro e papelaria</div>
-        </div>
-        <div class="metric-item">
-          <div class="metric-val">50%</div>
-          <div class="metric-lbl">Participação de marcas próprias com desenvolvimento internacional</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Niche Interactive Module v1: Coverage, Official Store Hours & Order Simulator -->
-    <section class="block" id="simulador">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Simulador de Cobertura, Lojas e Pedido por Estado</h2>
-          <p>Escolha seu estado e modalidade para consultar o centro de distribuição de apoio, lojas oficiais com horários verificados no site da Freitas e montar seu atendimento pronto no WhatsApp.</p>
-        </div>
-
-        <div class="sim-shell">
-          <div class="sim-grid">
-            <div>
-              <span class="field-label">1. Selecione o Estado (7 estados atendidos)</span>
-              <div class="state-pills" role="group" aria-label="Estados atendidos pela Freitas">
-                <button type="button" class="pill-btn" data-uf="CE" aria-pressed="true">CE · Ceará</button>
-                <button type="button" class="pill-btn" data-uf="PE" aria-pressed="false">PE · Pernambuco</button>
-                <button type="button" class="pill-btn" data-uf="BA" aria-pressed="false">BA · Bahia</button>
-                <button type="button" class="pill-btn" data-uf="PB" aria-pressed="false">PB · Paraíba</button>
-                <button type="button" class="pill-btn" data-uf="AL" aria-pressed="false">AL · Alagoas</button>
-                <button type="button" class="pill-btn" data-uf="RN" aria-pressed="false">RN · Rio G. do Norte</button>
-                <button type="button" class="pill-btn" data-uf="SE" aria-pressed="false">SE · Sergipe</button>
-              </div>
-
-              <label class="field-label" for="sim-canal">2. Modalidade de atendimento</label>
-              <select id="sim-canal" class="sim-select">
-                <option value="varejo">Varejo / Retirada em Loja</option>
-                <option value="atacado">Atacado B2B / Revenda (Frota Própria)</option>
-                <option value="express">Interesse em Franquia Freitas Express</option>
-              </select>
-
-              <label class="field-label" for="sim-cat">3. Linha de interesse principal</label>
-              <select id="sim-cat" class="sim-select">
-                <option value="Utilidades Domésticas e Cozinha">Utilidades Domésticas e Cozinha</option>
-                <option value="Eletroportáteis e Lar (Útil Eletro)">Eletroportáteis e Lar (Útil Eletro)</option>
-                <option value="Móveis e Plásticos (New Plastic)">Móveis e Plásticos (New Plastic)</option>
-                <option value="Papelaria e Volta às Aulas (Rabiscar)">Papelaria e Volta às Aulas (Rabiscar)</option>
-                <option value="Malas, Brinquedos e Limpeza">Malas, Brinquedos e Limpeza</option>
-              </select>
-            </div>
-
-            <div class="sim-result" aria-live="polite">
-              <div class="sim-res-top">
-                <strong id="res-title" style="color:var(--navy-950);font-size:1.02rem;">Ceará · 24 lojas no localizador + 38ª unidade (Antônio Bezerra)</strong>
-                <span class="sim-cd-badge" id="res-cd">CD Matriz · Maracanaú/CE</span>
-              </div>
-              <div id="res-sla" class="mono" style="font-size:0.84rem;color:var(--navy-800);font-weight:700;">
-                Estimativa ilustrativa de expedição: 24h a 48h úteis (confirmar no atendimento)
-              </div>
-              <ul class="store-list" id="res-stores"></ul>
-              <div class="est-note">
-                <strong>Horários oficiais:</strong> extraídos de <code>freitas.com.br/Institucional/nossas-lojas</code> em 23/12/2026 (confirmar sincronização com Google Business Profile em feriados). Prazos exibidos são estimativas ilustrativas.
-              </div>
-              <a id="sim-wpp-cta" class="btn btn-primary" style="width:100%;"
-                 href="https://api.whatsapp.com/send/?phone=558594108567&text=Ol%C3%A1!"
-                 target="_blank" rel="noopener"
-                 data-track-event="simulator_whatsapp" data-track-channel="whatsapp" data-track-label="simulador_enviar_whatsapp">
-                Enviar resumo no WhatsApp Oficial
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Brands & Industry Bento -->
-    <section class="block" id="marcas" style="padding-top:0;">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Indústria própria e 8 marcas que sustentam variedade e margem</h2>
-          <p>Diferente de varejistas dependentes apenas de terceiros, o Grupo Freitas combina produção industrial própria com desenvolvimento internacional de produtos.</p>
-        </div>
-        <div class="bento">
-          <article class="bento-card">
-            <img src="foto-loja.svg" alt="Interior moderno de loja de utilidades domésticas Freitas" width="800" height="600" loading="lazy">
-            <div class="bento-body">
-              <h3>Experiência de loja ampla com giro diário de novidades</h3>
-              <p>Lojas de rua, avenidas e shoppings preparadas para atender famílias, listas de casa nova e pequenos comerciantes com curadoria de cozinha, organização, eletroportáteis, decoração e papelaria.</p>
-              <div class="brand-chips" aria-label="Marcas próprias do Grupo Freitas">
-                <span class="chip">New Plastic (Indústria)</span>
-                <span class="chip">Útil Bazar</span>
-                <span class="chip">Útil Eletro</span>
-                <span class="chip">Útil Bags</span>
-                <span class="chip">Útil Pro</span>
-                <span class="chip">World Brinquedos</span>
-                <span class="chip">Florinda</span>
-                <span class="chip">Rabiscar</span>
-              </div>
-            </div>
-          </article>
-          <article class="bento-card">
-            <img src="foto-lar.svg" alt="Mesa posta e organização doméstica com utilidades para o lar" width="800" height="600" loading="lazy">
-            <div class="bento-body">
-              <h3>Do lar ao atacado nacional com entrega na porta</h3>
-              <p>Representantes em todos os estados do Brasil e frota própria para abastecer lojistas com condições competitivas, reforçando o posicionamento da marca em 7 estados do Nordeste e vendas nacionais.</p>
-              <p style="margin-top:0.8rem;">
-                <a class="btn btn-secondary" href="#contato"
-                   data-track-event="cta_click" data-track-channel="internal" data-track-label="bento_atacado_form">
-                  Solicitar atendimento Atacado B2B
-                </a>
-              </p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Channels & Google Visibility Upgrades -->
-    <section class="block" id="canais" style="padding-top:0;">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Canais integrados e correções imediatas de presença no Google</h2>
-          <p>Estrutura desenhada para eliminar vazamentos de tráfego identificados na auditoria ao vivo de 23/12/2026.</p>
-        </div>
-        <div class="channels-grid">
-          <div class="ch-card">
-            <h3>1. SEO Local por Cidade e Loja</h3>
-            <p>Um único <code>&lt;h1&gt;</code> claro, títulos sem boilerplate <code>FastStore PDP</code>, <code>robots.txt</code> ativo e canonicals unificados em <code>freitas.com.br</code> para capturar buscas locais nos 7 estados.</p>
-          </div>
-          <div class="ch-card accent">
-            <h3>2. WhatsApp &amp; Conversão Rastreada</h3>
-            <p>Link oficial <code>(85) 9410-8567</code> corrigido (sem erro 404 de barra inicial) e todos os botões instrumentados com eventos prontos para GA4 e Google Ads.</p>
-          </div>
-          <div class="ch-card">
-            <h3>3. Integração com Cockpit Multi-CD</h3>
-            <p>Visibilidade diária de ocupação, ruptura e SLA de entrega/retirada nos 4 CDs para elevar a satisfação pós-venda e reduzir atrasos.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact / B2B Form -->
-    <section class="block" id="contato" style="padding-top:0;">
-      <div class="wrap">
-        <div class="contact-shell">
-          <div>
-            <h2>Fale com a equipe comercial ou solicite catálogo de atacado</h2>
-            <p>Atendimento direto para pedidos de revenda, compras corporativas ou dúvidas sobre estoque e retirada nas 38 lojas.</p>
-            <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
-              <a class="btn btn-secondary" href="tel:+558534889944"
-                 data-track-event="phone_click" data-track-channel="phone" data-track-label="contato_telefone_matriz">
-                Ligar Matriz (85) 3488-9944
-              </a>
-              <a class="btn btn-secondary" href="https://www.instagram.com/freitasonline/" target="_blank" rel="noopener"
-                 data-track-event="social_click" data-track-channel="instagram" data-track-label="contato_instagram">
-                @freitasonline
-              </a>
-            </div>
-          </div>
-          <form class="contact-form" id="lead-form" novalidate>
-            <label class="field-label" for="f-nome">Nome ou Empresa</label>
-            <input id="f-nome" class="sim-input" type="text" required placeholder="Ex.: Maria Silva / Bazar Central">
-            <label class="field-label" for="f-cidade">Cidade / Estado</label>
-            <input id="f-cidade" class="sim-input" type="text" required placeholder="Ex.: Fortaleza - CE">
-            <label class="field-label" for="f-msg">O que você procura?</label>
-            <input id="f-msg" class="sim-input" type="text" required placeholder="Ex.: Catálogo atacado Útil Bazar ou retirada em loja">
-            <button type="submit" class="btn btn-primary" style="width:100%;"
-                    data-track-event="form_submit" data-track-channel="form" data-track-label="formulario_comercial_freitas">
-              Preparar contato no WhatsApp
-            </button>
-            <div id="form-feedback" class="form-feedback" role="status"></div>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="block" id="faq" style="padding-top:0;">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Perguntas frequentes</h2>
-        </div>
-        <div class="faq-list">
-          <details class="faq-item">
-            <summary>Em quais estados a Freitas possui lojas físicas?</summary>
-            <p>A Freitas atua com lojas físicas em 7 estados do Nordeste: Ceará (CE), Rio Grande do Norte (RN), Paraíba (PB), Pernambuco (PE), Alagoas (AL), Sergipe (SE) e Bahia (BA), totalizando 38 lojas próprias (38ª inaugurada em dezembro de 2026 no bairro Antônio Bezerra, Fortaleza/CE) além da rede de franquias Freitas Express.</p>
-          </details>
-          <details class="faq-item">
-            <summary>A Freitas vende no atacado para outros estados do Brasil?</summary>
-            <p>Sim. Conforme a página institucional oficial da marca, a Freitas opera no atacado em todo o Brasil com representantes comerciais nos estados e frota própria para entrega dos pedidos na loja do cliente.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Como funciona o rastreamento de conversões nesta prévia?</summary>
-            <p>Todos os cliques em WhatsApp, telefone, simulador e formulário disparam eventos estruturados via <code>data-track-event</code> e gancho <code>window.propusTrack</code> pronto para envio ao GA4 e Google Ads assim que o ID oficial da Freitas for informado.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-grid">
-        <div>
-          <div class="footer-logo-pill">
-            <img src="logo-freitas.svg" alt="Freitas" width="247" height="62">
-          </div>
-          <p style="font-size:0.86rem;max-width:42ch;">
-            Freitas · Comercial de Miudezas Freitas Ltda. Desde 1988 levando utilidades para o lar, marcas próprias e distribuição para o Nordeste e atacado nacional.
-          </p>
-        </div>
-        <div class="footer-col">
-          <h4>Navegação</h4>
-          <ul>
-            <li><a href="#simulador">Simulador de Lojas &amp; CDs</a></li>
-            <li><a href="#marcas">Indústria &amp; Marcas Próprias</a></li>
-            <li><a href="#canais">Atacado &amp; Presença Digital</a></li>
-            <li><a href="#contato">Atendimento Comercial</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Canais Oficiais</h4>
-          <ul>
-            <li><a href="https://api.whatsapp.com/send/?phone=558594108567" target="_blank" rel="noopener"
-                   data-track-event="cta_click" data-track-channel="whatsapp" data-track-label="footer_whatsapp">WhatsApp (85) 9410-8567</a></li>
-            <li><a href="tel:+558534889944"
-                   data-track-event="phone_click" data-track-channel="phone" data-track-label="footer_telefone">Matriz (85) 3488-9944</a></li>
-            <li><a href="https://www.instagram.com/freitasonline/" target="_blank" rel="noopener"
-                   data-track-event="social_click" data-track-channel="instagram" data-track-label="footer_instagram">Instagram @freitasonline</a></li>
-            <li><a href="https://www.freitas.com.br/" target="_blank" rel="noopener">Loja oficial freitas.com.br</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida</span>
-        <button type="button" class="terms-btn" id="open-terms">Termos da prévia</button>
-      </div>
-    </div>
-  </footer>
-
-  <dialog class="terms-modal" id="terms-dialog" aria-labelledby="terms-title">
-    <h3 id="terms-title">Termos da prévia exclusiva</h3>
-    <p>Esta página é uma demonstração técnica e editorial produzida exclusivamente pela Propus (Ricardo Rückert · propus.ia.br) para apresentação comercial à Freitas, protegida pela Lei nº 9.610/98. Reprodução ou publicação sem autorização é proibida.</p>
-    <p><strong>Dados e horários:</strong> lojas e horários foram extraídos da página oficial <code>freitas.com.br/Institucional/nossas-lojas</code> em 23/12/2026; estimativas de prazo no simulador são ilustrativas. Rastreamento GA4/Google Ads está instrumentado e pronto para ativação com o ID do cliente.</p>
-    <button type="button" class="btn btn-primary" id="close-terms" style="width:100%;">Fechar</button>
-  </dialog>
-
-  <script>
-    (function () {
-      // Conversion tracking hook (GA4 / Google Ads ready — activates automatically when gtag/dataLayer ID is attached)
-      window.dataLayer = window.dataLayer || [];
-      window.__PROPUS_TRACK_LOG = [];
-      window.propusTrack = function (eventName, channel, label, extra) {
-        var payload = Object.assign({
-          event: eventName,
-          channel: channel,
-          label: label,
-          ts: new Date().toISOString(),
-          tracking_mode: 'ready_awaiting_client_id'
-        }, extra || {});
-        window.dataLayer.push(payload);
-        window.__PROPUS_TRACK_LOG.push(payload);
-        if (typeof window.gtag === 'function') {
-          window.gtag('event', eventName, { event_category: channel, event_label: label });
-        }
-      };
-
-      document.addEventListener('click', function (e) {
-        var el = e.target.closest('[data-track-event]');
-        if (!el) return;
-        window.propusTrack(
-          el.getAttribute('data-track-event'),
-          el.getAttribute('data-track-channel') || 'web',
-          el.getAttribute('data-track-label') || 'cta'
-        );
-      });
-
-      // Official store dataset from freitas.com.br/Institucional/nossas-lojas (23/12/2026)
-      var DATA = {
-        CE: {
-          title: 'Ceará · 24 lojas no localizador + 38ª unidade (Antônio Bezerra)',
-          cd: 'CD Matriz · Maracanaú/CE',
-          sla: { varejo: 'Retirada/entrega local: 24h a 48h úteis (estimativa ilustrativa)', atacado: 'Expedição frota própria CE/RMF: 24h a 72h úteis (estimativa ilustrativa)', express: 'Expansão Freitas Express ativa na RMF e interior do CE' },
-          stores: [
-            { name: 'Fortaleza — Castro e Silva (Centro)', addr: 'R. Castro e Silva, 425 · Tel.: (85) 3212-3377', hours: 'Seg–Sex 08h às 18h · Sáb 08h às 17h · Dom Fechado' },
-            { name: 'Fortaleza — Antônio Bezerra (38ª loja · dez/2026)', addr: 'Buena Vista Big Mall · Av. Sargento Hermínio Sampaio, 4760', hours: 'Abertura 09h (confirmar grade completa no Google Business Profile)' },
-            { name: 'Maracanaú — Alto Alegre II', addr: 'R. Cônego de Castro, 11109 · Tel.: (85) 3488-9960', hours: 'Seg–Sex 08h às 18h · Sáb 08h às 13h · Dom Fechado' },
-            { name: 'Juazeiro do Norte II / Sobral / Caucaia / Iguatu / Pacajus', addr: '7 cidades atendidas no CE (24 unidades listadas no site)', hours: 'Ex. Juazeiro II: Seg–Sáb 08h às 20h · Dom 09h às 14h' }
-          ]
-        },
-        PE: {
-          title: 'Pernambuco · 4 lojas oficiais (Recife, Jaboatão e Petrolina)',
-          cd: 'Malha Nordeste · Apoio CD Matriz CE / Hub Regional',
-          sla: { varejo: 'Retirada/entrega regional: 2 a 4 dias úteis (estimativa ilustrativa)', atacado: 'Rota atacado PE: 3 a 5 dias úteis (estimativa ilustrativa)', express: 'Praça prioritária de expansão Freitas Express (Recife e RM)' },
-          stores: [
-            { name: 'Recife — Shopping Tacaruna', addr: 'Av. Gov. Agamenon Magalhães, 153, Ljs 244–246', hours: 'Seg–Sáb 09h às 20h · Dom 09h às 16h' },
-            { name: 'Jaboatão dos Guararapes — Shopping Guararapes', addr: 'Av. Barreto de Menezes, 800, Lj 172 · Piedade', hours: 'Seg–Sáb 09h às 20h · Dom 09h às 16h' },
-            { name: 'Petrolina — Atrás da Banca', addr: 'Av. Clementino Coelho, 1062', hours: 'Seg–Sáb 09h às 21h · Dom 09h às 17h' }
-          ]
-        },
-        BA: {
-          title: 'Bahia · 3 lojas oficiais + Centro de Distribuição próprio',
-          cd: 'CD Camaçari/BA (confirmado)',
-          sla: { varejo: 'Retirada/entrega via CD Camaçari: 24h a 48h úteis (estimativa ilustrativa)', atacado: 'Distribuição BA/SE via CD Camaçari: 2 a 4 dias úteis (estimativa ilustrativa)', express: 'Freitas Express em expansão em Salvador (Itapoã e São Marcos)' },
-          stores: [
-            { name: 'Salvador — Mares', addr: 'Av. Fernandes da Cunha, 200 · Tel.: (71) 3312-3342', hours: 'Seg–Sex 09h às 18h · Sáb 09h às 16h · Dom 09h às 14h' },
-            { name: 'Lauro de Freitas — Recreio Ipitanga', addr: 'Av. Santos Dumont, 3570 · Tel.: (71) 3288-9069', hours: 'Seg–Sáb 08h às 18h30 · Dom 09h às 14h' },
-            { name: 'Feira de Santana — Centro', addr: 'R. José Joaquim Seabra, 339 · Tel.: (75) 3221-0791', hours: 'Seg–Sex 08h às 18h · Sáb 08h às 13h · Dom Fechado' }
-          ]
-        },
-        PB: {
-          title: 'Paraíba · 2 lojas oficiais (Cabedelo/João Pessoa e Campina Grande)',
-          cd: 'Malha Nordeste · Apoio CD Matriz CE',
-          sla: { varejo: 'Retirada/entrega PB: 2 a 4 dias úteis (estimativa ilustrativa)', atacado: 'Rota atacado PB: 3 a 5 dias úteis (estimativa ilustrativa)', express: 'João Pessoa no radar de expansão Freitas Express' },
-          stores: [
-            { name: 'Cabedelo / João Pessoa — BR-230', addr: 'Rod. BR-230, 13905 · Lot. Parque Verde', hours: 'Seg–Sáb 09h às 19h · Dom 09h às 17h' },
-            { name: 'Campina Grande — Centro', addr: 'Av. Marechal Floriano Peixoto, 887 · Tel.: (83) 2153-5336', hours: 'Seg–Sex 08h às 18h · Sáb 08h às 17h · Dom Fechado' }
-          ]
-        },
-        AL: {
-          title: 'Alagoas · 1 loja oficial em Maceió (Farol)',
-          cd: 'Malha Nordeste · Apoio CD Camaçari / CE',
-          sla: { varejo: 'Retirada/entrega Maceió: 2 a 4 dias úteis (estimativa ilustrativa)', atacado: 'Rota atacado AL: 3 a 5 dias úteis (estimativa ilustrativa)', express: 'Consultar disponibilidade de franquia Freitas Express em AL' },
-          stores: [
-            { name: 'Maceió — Farol', addr: 'Av. Fernandes Lima, 2491 · Farol', hours: 'Seg–Sáb 09h às 21h · Dom 09h às 17h' }
-          ]
-        },
-        RN: {
-          title: 'Rio Grande do Norte · 1 loja oficial em Mossoró',
-          cd: 'CD Matriz · Maracanaú/CE',
-          sla: { varejo: 'Retirada/entrega Mossoró/RN: 24h a 72h úteis (estimativa ilustrativa)', atacado: 'Rota atacado RN via CE: 2 a 4 dias úteis (estimativa ilustrativa)', express: 'Consultar disponibilidade de franquia Freitas Express no RN' },
-          stores: [
-            { name: 'Mossoró — Centro', addr: 'R. Felipe Camarão, 203 · Tel.: (84) 3316-9846', hours: 'Seg–Sex 08h às 17h · Sáb 08h às 13h · Dom Fechado' }
-          ]
-        },
-        SE: {
-          title: 'Sergipe · 1 loja oficial em Aracaju (RioMar Shopping)',
-          cd: 'CD Camaçari/BA (apoio regional)',
-          sla: { varejo: 'Retirada/entrega Aracaju: 2 a 4 dias úteis (estimativa ilustrativa)', atacado: 'Rota atacado SE via CD Camaçari: 2 a 4 dias úteis (estimativa ilustrativa)', express: 'Consultar disponibilidade de franquia Freitas Express em SE' },
-          stores: [
-            { name: 'Aracaju — RioMar Shopping', addr: 'Av. Delmiro Gouveia, 400, Loja B1 · Coroa do Meio', hours: 'Seg–Sáb 09h às 20h · Dom 09h às 16h' }
-          ]
-        }
-      };
-
-      var currentUF = 'CE';
-      var pills = document.querySelectorAll('.pill-btn');
-      var selCanal = document.getElementById('sim-canal');
-      var selCat = document.getElementById('sim-cat');
-      var resTitle = document.getElementById('res-title');
-      var resCd = document.getElementById('res-cd');
-      var resSla = document.getElementById('res-sla');
-      var resStores = document.getElementById('res-stores');
-      var simCta = document.getElementById('sim-wpp-cta');
-
-      function renderSim() {
-        var d = DATA[currentUF];
-        var canal = selCanal.value;
-        var cat = selCat.value;
-        resTitle.textContent = d.title;
-        resCd.textContent = d.cd;
-        resSla.textContent = d.sla[canal];
-        resStores.innerHTML = d.stores.map(function (s) {
-          return '<li><strong>' + s.name + '</strong><div>' + s.addr + '</div><div class="store-hours">Atendimento: ' + s.hours + '</div></li>';
-        }).join('');
-        var canalTxt = selCanal.options[selCanal.selectedIndex].text;
-        var msg = 'Olá, equipe Freitas! Simulei atendimento para ' + currentUF + ' (' + canalTxt + ') na linha "' + cat + '". Pode me orientar?';
-        simCta.href = 'https://api.whatsapp.com/send/?phone=558594108567&text=' + encodeURIComponent(msg);
-      }
-
-      pills.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          currentUF = btn.getAttribute('data-uf');
-          pills.forEach(function (p) { p.setAttribute('aria-pressed', p === btn ? 'true' : 'false'); });
-          renderSim();
-          window.propusTrack('simulator_state_change', 'simulator', currentUF);
-        });
-      });
-      selCanal.addEventListener('change', renderSim);
-      selCat.addEventListener('change', renderSim);
-      renderSim();
-
-      // Form handler -> builds WhatsApp link + tracks conversion
-      var form = document.getElementById('lead-form');
-      var fb = document.getElementById('form-feedback');
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var nome = document.getElementById('f-nome').value.trim();
-        var cidade = document.getElementById('f-cidade').value.trim();
-        var msg = document.getElementById('f-msg').value.trim();
-        if (!nome || !cidade || !msg) {
-          fb.style.display = 'block';
-          fb.style.background = '#FDECEC';
-          fb.style.color = '#7A1624';
-          fb.textContent = 'Preencha nome, cidade/estado e o que você procura para montar o resumo.';
-          return;
-        }
-        window.propusTrack('form_submit_valid', 'form', 'contato_comercial_freitas', { cidade: cidade });
-        var fullMsg = 'Olá, Freitas! Sou ' + nome + ' (' + cidade + '). Interesse: ' + msg;
-        var url = 'https://api.whatsapp.com/send/?phone=558594108567&text=' + encodeURIComponent(fullMsg);
-        fb.style.display = 'block';
-        fb.style.background = '#E8F7EE';
-        fb.style.color = '#0D542E';
-        fb.innerHTML = 'Resumo pronto! <a href="' + url + '" target="_blank" rel="noopener" style="color:#002155;font-weight:800;text-decoration:underline;">Abrir no WhatsApp Oficial agora</a>';
-      });
-
-      // Terms modal
-      var dlg = document.getElementById('terms-dialog');
-      document.getElementById('open-terms').addEventListener('click', function () { dlg.showModal(); });
-      document.getElementById('close-terms').addEventListener('click', function () { dlg.close(); });
-    })();
-  </script>
+<div class="preview-bar">
+<div class="wrap">
+<span><strong>Prévia Exclusiva v2.1</strong> · Conceito institucional e comercial para a Freitas (com rastreamento GA4/Ads pronto para ativação)</span>
+<span class="mono">propus.ia.br</span>
+</div>
+</div>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand-link" href="#topo" aria-label="Freitas — Página inicial">
+<img src="logo-freitas.svg?v=20261223b" alt="Logo oficial Freitas" width="247" height="62">
+</a>
+<nav class="main-nav" aria-label="Navegação principal">
+<a href="#simulador">Lojas &amp; CDs</a>
+<a href="#marcas">Marcas Próprias</a>
+<a href="#canais">Atacado &amp; Canais</a>
+<a href="#faq">Dúvidas</a>
+</nav>
+<a class="btn btn-primary header-cta"
+href="https://api.whatsapp.com/send/?phone=558594108567&text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Freitas%20e%20quero%20atendimento."
+target="_blank" rel="noopener"
+data-track-event="cta_click" data-track-channel="whatsapp" data-track-label="header_whatsapp">
+WhatsApp Oficial
+</a>
+</div>
+<div class="xmas xmas-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</header>
+<main id="topo">
+<!-- Hero Split Editorial -->
+<section class="hero">
+<div class="xmas xmas-snow" aria-hidden="true"><i style="left:6%;animation-delay:-0s"></i><i style="left:18%;animation-delay:-3s"></i><i style="left:31%;animation-delay:-6s"></i><i style="left:44%;animation-delay:-1.5s"></i><i style="left:57%;animation-delay:-4.5s"></i><i style="left:69%;animation-delay:-2s"></i><i style="left:82%;animation-delay:-5s"></i><i style="left:93%;animation-delay:-3.5s"></i><i style="left:12%;animation-delay:-7s"></i><i style="left:76%;animation-delay:-8s"></i></div>
+<div class="wrap hero-grid">
+<div>
+<span class="kicker"><span class="kicker-dot" aria-hidden="true"></span> Desde 1988 · Novidade Todo Dia</span><span class="xmas xmas-boas" aria-hidden="true">✦ Boas festas</span>
+<h1>A maior rede de utilidades para o lar do Nordeste, agora mais rápida no Google e na entrega.</h1>
+<p class="hero-sub">
+38 lojas próprias em 7 estados, 5 centros de distribuição, indústria própria e mais de 20 mil itens para varejo, retirada em loja e atacado com frota própria em todo o Brasil.
+</p>
+<div class="cta-pair">
+<a class="btn btn-primary" href="#simulador"
+data-track-event="cta_click" data-track-channel="simulator" data-track-label="hero_simulador_cobertura">
+Simular Loja, CD ou Pedido Atacado
+</a>
+<a class="btn btn-secondary"
+href="https://api.whatsapp.com/send/?phone=558594108567&text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20o%20atendimento%20da%20Freitas."
+target="_blank" rel="noopener"
+data-track-event="cta_click" data-track-channel="whatsapp" data-track-label="hero_whatsapp_direto">
+Falar no WhatsApp (85) 9410-8567
+</a>
+</div>
+<div class="trust-strip">
+<span><strong>CE · RN · PB · PE · AL · SE · BA</strong></span>
+<span><strong>Indústria New Plastic</strong> + 8 marcas</span>
+<span><strong>12x sem juros*</strong> · Frete grátis acima de R$ 199,99*</span>
+</div>
+</div>
+<div class="hero-media">
+<img src="foto-cd.svg?v=20261223b" alt="Centro de distribuição e armazenagem logística Freitas" width="960" height="540" fetchpriority="high">
+<div class="hero-media-scrim">
+<div class="tag">Malha Logística Multi-CD</div>
+<p>Operação preparada para abastecer 38 lojas próprias, rede Freitas Express e pedidos de atacado nacional.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Metrics Band -->
+<section class="metrics-band" aria-label="Números confirmados da Freitas">
+<div class="wrap metrics-grid nums">
+<div class="metric-item">
+<div class="metric-val">38 lojas</div>
+<div class="metric-lbl">Unidades próprias em 7 estados do Nordeste (+19 Freitas Express)</div>
+</div>
+<div class="metric-item">
+<div class="metric-val">5 CDs</div>
+<div class="metric-lbl">Centros de distribuição: Maracanaú/CE, Camaçari/BA, Araquari/SC + 2 hubs</div>
+</div>
+<div class="metric-item">
+<div class="metric-val">+20.000</div>
+<div class="metric-lbl">Itens no catálogo geral de utilidades, casa, eletro e papelaria</div>
+</div>
+<div class="metric-item">
+<div class="metric-val">50%</div>
+<div class="metric-lbl">Participação de marcas próprias com desenvolvimento internacional</div>
+</div>
+</div>
+</section>
+<!-- Niche Interactive Module v1: Coverage, Official Store Hours & Order Simulator -->
+<section class="block" id="simulador">
+<div class="wrap">
+<div class="section-head">
+<h2>Simulador de Cobertura, Lojas e Pedido por Estado</h2>
+<p>Escolha seu estado e modalidade para consultar o centro de distribuição de apoio, lojas oficiais com horários verificados no site da Freitas e montar seu atendimento pronto no WhatsApp.</p>
+</div>
+<div class="sim-shell">
+<div class="sim-grid">
+<div>
+<span class="field-label">1. Selecione o Estado (7 estados atendidos)</span>
+<div class="state-pills" role="group" aria-label="Estados atendidos pela Freitas">
+<button type="button" class="pill-btn" data-uf="CE" aria-pressed="true">CE · Ceará</button>
+<button type="button" class="pill-btn" data-uf="PE" aria-pressed="false">PE · Pernambuco</button>
+<button type="button" class="pill-btn" data-uf="BA" aria-pressed="false">BA · Bahia</button>
+<button type="button" class="pill-btn" data-uf="PB" aria-pressed="false">PB · Paraíba</button>
+<button type="button" class="pill-btn" data-uf="AL" aria-pressed="false">AL · Alagoas</button>
+<button type="button" class="pill-btn" data-uf="RN" aria-pressed="false">RN · Rio G. do Norte</button>
+<button type="button" class="pill-btn" data-uf="SE" aria-pressed="false">SE · Sergipe</button>
+</div>
+<label class="field-label" for="sim-canal">2. Modalidade de atendimento</label>
+<select id="sim-canal" class="sim-select">
+<option value="varejo">Varejo / Retirada em Loja</option>
+<option value="atacado">Atacado B2B / Revenda (Frota Própria)</option>
+<option value="express">Interesse em Franquia Freitas Express</option>
+</select>
+<label class="field-label" for="sim-cat">3. Linha de interesse principal</label>
+<select id="sim-cat" class="sim-select">
+<option value="Utilidades Domésticas e Cozinha">Utilidades Domésticas e Cozinha</option>
+<option value="Eletroportáteis e Lar (Útil Eletro)">Eletroportáteis e Lar (Útil Eletro)</option>
+<option value="Móveis e Plásticos (New Plastic)">Móveis e Plásticos (New Plastic)</option>
+<option value="Papelaria e Volta às Aulas (Rabiscar)">Papelaria e Volta às Aulas (Rabiscar)</option>
+<option value="Malas, Brinquedos e Limpeza">Malas, Brinquedos e Limpeza</option>
+</select>
+</div>
+<div class="sim-result" aria-live="polite">
+<div class="sim-res-top">
+<strong id="res-title" style="color:var(--navy-950);font-size:1.02rem;">Ceará · 24 lojas no localizador + 38ª unidade (Antônio Bezerra)</strong>
+<span class="sim-cd-badge" id="res-cd">CD Matriz · Maracanaú/CE</span>
+</div>
+<div id="res-sla" class="mono" style="font-size:0.84rem;color:var(--navy-800);font-weight:700;">
+Estimativa ilustrativa de expedição: 24h a 48h úteis (confirmar no atendimento)
+</div>
+<ul class="store-list" id="res-stores"></ul>
+<div class="est-note">
+<strong>Horários oficiais:</strong> extraídos de <code>freitas.com.br/Institucional/nossas-lojas</code> em 23/12/2026 (confirmar sincronização com Google Business Profile em feriados). Prazos exibidos são estimativas ilustrativas.
+</div>
+<a id="sim-wpp-cta" class="btn btn-primary" style="width:100%;"
+href="https://api.whatsapp.com/send/?phone=558594108567&text=Ol%C3%A1!"
+target="_blank" rel="noopener"
+data-track-event="simulator_whatsapp" data-track-channel="whatsapp" data-track-label="simulador_enviar_whatsapp">
+Enviar resumo no WhatsApp Oficial
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Brands & Industry Bento -->
+<section class="block" id="marcas" style="padding-top:0;">
+<div class="wrap">
+<div class="section-head">
+<h2>Indústria própria e 8 marcas que sustentam variedade e margem</h2>
+<p>Diferente de varejistas dependentes apenas de terceiros, o Grupo Freitas combina produção industrial própria com desenvolvimento internacional de produtos.</p>
+</div>
+<div class="bento">
+<article class="bento-card">
+<img src="foto-loja.svg?v=20261223b" alt="Interior moderno de loja de utilidades domésticas Freitas" width="800" height="600" loading="lazy">
+<div class="bento-body">
+<h3>Experiência de loja ampla com giro diário de novidades</h3>
+<p>Lojas de rua, avenidas e shoppings preparadas para atender famílias, listas de casa nova e pequenos comerciantes com curadoria de cozinha, organização, eletroportáteis, decoração e papelaria.</p>
+<div class="brand-chips" aria-label="Marcas próprias do Grupo Freitas">
+<span class="chip">New Plastic (Indústria)</span>
+<span class="chip">Útil Bazar</span>
+<span class="chip">Útil Eletro</span>
+<span class="chip">Útil Bags</span>
+<span class="chip">Útil Pro</span>
+<span class="chip">World Brinquedos</span>
+<span class="chip">Florinda</span>
+<span class="chip">Rabiscar</span>
+</div>
+</div>
+</article>
+<article class="bento-card">
+<img src="foto-lar.svg?v=20261223b" alt="Mesa posta e organização doméstica com utilidades para o lar" width="800" height="600" loading="lazy">
+<div class="bento-body">
+<h3>Do lar ao atacado nacional com entrega na porta</h3>
+<p>Representantes em todos os estados do Brasil e frota própria para abastecer lojistas com condições competitivas, reforçando o posicionamento da marca em 7 estados do Nordeste e vendas nacionais.</p>
+<p style="margin-top:0.8rem;">
+<a class="btn btn-secondary" href="#contato"
+data-track-event="cta_click" data-track-channel="internal" data-track-label="bento_atacado_form">
+Solicitar atendimento Atacado B2B
+</a>
+</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- Channels & Google Visibility Upgrades -->
+<section class="block" id="canais" style="padding-top:0;">
+<div class="wrap">
+<div class="section-head">
+<h2>Canais integrados e correções imediatas de presença no Google</h2>
+<p>Estrutura desenhada para eliminar vazamentos de tráfego identificados na auditoria ao vivo de 23/12/2026.</p>
+</div>
+<div class="channels-grid">
+<div class="ch-card">
+<h3>1. SEO Local por Cidade e Loja</h3>
+<p>Um único <code>&lt;h1&gt;</code> claro, títulos sem boilerplate <code>FastStore PDP</code>, <code>robots.txt</code> ativo e canonicals unificados em <code>freitas.com.br</code> para capturar buscas locais nos 7 estados.</p>
+</div>
+<div class="ch-card accent">
+<h3>2. WhatsApp &amp; Conversão Rastreada</h3>
+<p>Link oficial <code>(85) 9410-8567</code> corrigido (sem erro 404 de barra inicial) e todos os botões instrumentados com eventos prontos para GA4 e Google Ads.</p>
+</div>
+<div class="ch-card">
+<h3>3. Integração com Cockpit Multi-CD</h3>
+<p>Visibilidade diária de ocupação, ruptura e SLA de entrega/retirada nos 5 CDs para elevar a satisfação pós-venda e reduzir atrasos.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact / B2B Form -->
+<section class="block" id="contato" style="padding-top:0;">
+<div class="wrap">
+<div class="contact-shell">
+<div>
+<h2>Fale com a equipe comercial ou solicite catálogo de atacado</h2>
+<p>Atendimento direto para pedidos de revenda, compras corporativas ou dúvidas sobre estoque e retirada nas 38 lojas.</p>
+<div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+<a class="btn btn-secondary" href="tel:+558534889944"
+data-track-event="phone_click" data-track-channel="phone" data-track-label="contato_telefone_matriz">
+Ligar Matriz (85) 3488-9944
+</a>
+<a class="btn btn-secondary" href="https://www.instagram.com/freitasonline/" target="_blank" rel="noopener"
+data-track-event="social_click" data-track-channel="instagram" data-track-label="contato_instagram">
+@freitasonline
+</a>
+</div>
+</div>
+<form class="contact-form" id="lead-form" novalidate>
+<label class="field-label" for="f-nome">Nome ou Empresa</label>
+<input id="f-nome" class="sim-input" type="text" required placeholder="Ex.: Maria Silva / Bazar Central">
+<label class="field-label" for="f-cidade">Cidade / Estado</label>
+<input id="f-cidade" class="sim-input" type="text" required placeholder="Ex.: Fortaleza - CE">
+<label class="field-label" for="f-msg">O que você procura?</label>
+<input id="f-msg" class="sim-input" type="text" required placeholder="Ex.: Catálogo atacado Útil Bazar ou retirada em loja">
+<button type="submit" class="btn btn-primary" style="width:100%;"
+data-track-event="form_submit" data-track-channel="form" data-track-label="formulario_comercial_freitas">
+Preparar contato no WhatsApp
+</button>
+<div id="form-feedback" class="form-feedback" role="status"></div>
+</form>
+</div>
+</div>
+</section>
+<!-- FAQ -->
+<section class="block" id="faq" style="padding-top:0;">
+<div class="wrap">
+<div class="section-head">
+<h2>Perguntas frequentes</h2>
+</div>
+<div class="faq-list">
+<details class="faq-item">
+<summary>Em quais estados a Freitas possui lojas físicas?</summary>
+<p>A Freitas atua com lojas físicas em 7 estados do Nordeste: Ceará (CE), Rio Grande do Norte (RN), Paraíba (PB), Pernambuco (PE), Alagoas (AL), Sergipe (SE) e Bahia (BA), totalizando 38 lojas próprias (38ª inaugurada em dezembro de 2026 no bairro Antônio Bezerra, Fortaleza/CE) além da rede de franquias Freitas Express.</p>
+</details>
+<details class="faq-item">
+<summary>A Freitas vende no atacado para outros estados do Brasil?</summary>
+<p>Sim. Conforme a página institucional oficial da marca, a Freitas opera no atacado em todo o Brasil com representantes comerciais nos estados e frota própria para entrega dos pedidos na loja do cliente.</p>
+</details>
+<details class="faq-item">
+<summary>Como funciona o rastreamento de conversões nesta prévia?</summary>
+<p>Todos os cliques em WhatsApp, telefone, simulador e formulário disparam eventos estruturados via <code>data-track-event</code> e gancho <code>window.propusTrack</code> pronto para envio ao GA4 e Google Ads assim que o ID oficial da Freitas for informado.</p>
+</details>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-grid">
+<div>
+<div class="footer-logo-pill">
+<img src="logo-freitas.svg?v=20261223b" alt="Freitas" width="247" height="62">
+</div>
+<p style="font-size:0.86rem;max-width:42ch;">
+Freitas · Comercial de Miudezas Freitas Ltda. Desde 1988 levando utilidades para o lar, marcas próprias e distribuição para o Nordeste e atacado nacional.
+</p>
+</div>
+<div class="footer-col">
+<h4>Navegação</h4>
+<ul>
+<li><a href="#simulador">Simulador de Lojas &amp; CDs</a></li>
+<li><a href="#marcas">Indústria &amp; Marcas Próprias</a></li>
+<li><a href="#canais">Atacado &amp; Presença Digital</a></li>
+<li><a href="#contato">Atendimento Comercial</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Canais Oficiais</h4>
+<ul>
+<li><a href="https://api.whatsapp.com/send/?phone=558594108567" target="_blank" rel="noopener"
+data-track-event="cta_click" data-track-channel="whatsapp" data-track-label="footer_whatsapp">WhatsApp (85) 9410-8567</a></li>
+<li><a href="tel:+558534889944"
+data-track-event="phone_click" data-track-channel="phone" data-track-label="footer_telefone">Matriz (85) 3488-9944</a></li>
+<li><a href="https://www.instagram.com/freitasonline/" target="_blank" rel="noopener"
+data-track-event="social_click" data-track-channel="instagram" data-track-label="footer_instagram">Instagram @freitasonline</a></li>
+<li><a href="https://www.freitas.com.br/" target="_blank" rel="noopener">Loja oficial freitas.com.br</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida<span class="xmas xmas-fest"> · Boas festas ✦</span></span>
+<button type="button" class="terms-btn" id="open-terms">Termos da prévia</button>
+</div>
+</div>
+</footer>
+<dialog class="terms-modal" id="terms-dialog" aria-labelledby="terms-title">
+<h3 id="terms-title">Termos da prévia exclusiva</h3>
+<p>Esta página é uma demonstração técnica e editorial produzida exclusivamente pela Propus (Ricardo Rückert · propus.ia.br) para apresentação comercial à Freitas, protegida pela Lei nº 9.610/98. Reprodução ou publicação sem autorização é proibida.</p>
+<p><strong>Dados e horários:</strong> lojas e horários foram extraídos da página oficial <code>freitas.com.br/Institucional/nossas-lojas</code> em 23/12/2026; estimativas de prazo no simulador são ilustrativas. Rastreamento GA4/Google Ads está instrumentado e pronto para ativação com o ID do cliente.</p>
+<button type="button" class="btn btn-primary" id="close-terms" style="width:100%;">Fechar</button>
+</dialog>
+<script>(function () {
+// Conversion tracking hook (GA4 / Google Ads ready — activates automatically when gtag/dataLayer ID is attached)
+window.dataLayer = window.dataLayer || [];
+window.__PROPUS_TRACK_LOG = [];
+window.propusTrack = function (eventName, channel, label, extra) {
+var payload = Object.assign({
+event: eventName,
+channel: channel,
+label: label,
+ts: new Date().toISOString(),
+tracking_mode: 'ready_awaiting_client_id'
+}, extra || {});
+window.dataLayer.push(payload);
+window.__PROPUS_TRACK_LOG.push(payload);
+if (typeof window.gtag === 'function') {
+window.gtag('event', eventName, { event_category: channel, event_label: label });
+}
+};
+document.addEventListener('click', function (e) {
+var el = e.target.closest('[data-track-event]');
+if (!el) return;
+window.propusTrack(
+el.getAttribute('data-track-event'),
+el.getAttribute('data-track-channel') || 'web',
+el.getAttribute('data-track-label') || 'cta'
+);
+});
+// Official store dataset from freitas.com.br/Institucional/nossas-lojas (23/12/2026)
+var DATA = {
+CE: {
+title: 'Ceará · 24 lojas no localizador + 38ª unidade (Antônio Bezerra)',
+cd: 'CD Matriz · Maracanaú/CE',
+sla: { varejo: 'Retirada/entrega local: 24h a 48h úteis (estimativa ilustrativa)', atacado: 'Expedição frota própria CE/RMF: 24h a 72h úteis (estimativa ilustrativa)', express: 'Expansão Freitas Express ativa na RMF e interior do CE' },
+stores: [
+{ name: 'Fortaleza — Castro e Silva (Centro)', addr: 'R. Castro e Silva, 425 · Tel.: (85) 3212-3377', hours: 'Seg–Sex 08h às 18h · Sáb 08h às 17h · Dom Fechado' },
+{ name: 'Fortaleza — Antônio Bezerra (38ª loja · dez/2026)', addr: 'Buena Vista Big Mall · Av. Sargento Hermínio Sampaio, 4760', hours: 'Abertura 09h (confirmar grade completa no Google Business Profile)' },
+{ name: 'Maracanaú — Alto Alegre II', addr: 'R. Cônego de Castro, 11109 · Tel.: (85) 3488-9960', hours: 'Seg–Sex 08h às 18h · Sáb 08h às 13h · Dom Fechado' },
+{ name: 'Juazeiro do Norte II / Sobral / Caucaia / Iguatu / Pacajus', addr: '7 cidades atendidas no CE (24 unidades listadas no site)', hours: 'Ex. Juazeiro II: Seg–Sáb 08h às 20h · Dom 09h às 14h' }
+]
+},
+PE: {
+title: 'Pernambuco · 4 lojas oficiais (Recife, Jaboatão e Petrolina)',
+cd: 'Malha Nordeste · Apoio CD Matriz CE / Hub Regional',
+sla: { varejo: 'Retirada/entrega regional: 2 a 4 dias úteis (estimativa ilustrativa)', atacado: 'Rota atacado PE: 3 a 5 dias úteis (estimativa ilustrativa)', express: 'Praça prioritária de expansão Freitas Express (Recife e RM)' },
+stores: [
+{ name: 'Recife — Shopping Tacaruna', addr: 'Av. Gov. Agamenon Magalhães, 153, Ljs 244–246', hours: 'Seg–Sáb 09h às 20h · Dom 09h às 16h' },
+{ name: 'Jaboatão dos Guararapes — Shopping Guararapes', addr: 'Av. Barreto de Menezes, 800, Lj 172 · Piedade', hours: 'Seg–Sáb 09h às 20h · Dom 09h às 16h' },
+{ name: 'Petrolina — Atrás da Banca', addr: 'Av. Clementino Coelho, 1062', hours: 'Seg–Sáb 09h às 21h · Dom 09h às 17h' }
+]
+},
+BA: {
+title: 'Bahia · 3 lojas oficiais + Centro de Distribuição próprio',
+cd: 'CD Camaçari/BA (confirmado)',
+sla: { varejo: 'Retirada/entrega via CD Camaçari: 24h a 48h úteis (estimativa ilustrativa)', atacado: 'Distribuição BA/SE via CD Camaçari: 2 a 4 dias úteis (estimativa ilustrativa)', express: 'Freitas Express em expansão em Salvador (Itapoã e São Marcos)' },
+stores: [
+{ name: 'Salvador — Mares', addr: 'Av. Fernandes da Cunha, 200 · Tel.: (71) 3312-3342', hours: 'Seg–Sex 09h às 18h · Sáb 09h às 16h · Dom 09h às 14h' },
+{ name: 'Lauro de Freitas — Recreio Ipitanga', addr: 'Av. Santos Dumont, 3570 · Tel.: (71) 3288-9069', hours: 'Seg–Sáb 08h às 18h30 · Dom 09h às 14h' },
+{ name: 'Feira de Santana — Centro', addr: 'R. José Joaquim Seabra, 339 · Tel.: (75) 3221-0791', hours: 'Seg–Sex 08h às 18h · Sáb 08h às 13h · Dom Fechado' }
+]
+},
+PB: {
+title: 'Paraíba · 2 lojas oficiais (Cabedelo/João Pessoa e Campina Grande)',
+cd: 'Malha Nordeste · Apoio CD Matriz CE',
+sla: { varejo: 'Retirada/entrega PB: 2 a 4 dias úteis (estimativa ilustrativa)', atacado: 'Rota atacado PB: 3 a 5 dias úteis (estimativa ilustrativa)', express: 'João Pessoa no radar de expansão Freitas Express' },
+stores: [
+{ name: 'Cabedelo / João Pessoa — BR-230', addr: 'Rod. BR-230, 13905 · Lot. Parque Verde', hours: 'Seg–Sáb 09h às 19h · Dom 09h às 17h' },
+{ name: 'Campina Grande — Centro', addr: 'Av. Marechal Floriano Peixoto, 887 · Tel.: (83) 2153-5336', hours: 'Seg–Sex 08h às 18h · Sáb 08h às 17h · Dom Fechado' }
+]
+},
+AL: {
+title: 'Alagoas · 1 loja oficial em Maceió (Farol)',
+cd: 'Malha Nordeste · Apoio CD Camaçari / CE',
+sla: { varejo: 'Retirada/entrega Maceió: 2 a 4 dias úteis (estimativa ilustrativa)', atacado: 'Rota atacado AL: 3 a 5 dias úteis (estimativa ilustrativa)', express: 'Consultar disponibilidade de franquia Freitas Express em AL' },
+stores: [
+{ name: 'Maceió — Farol', addr: 'Av. Fernandes Lima, 2491 · Farol', hours: 'Seg–Sáb 09h às 21h · Dom 09h às 17h' }
+]
+},
+RN: {
+title: 'Rio Grande do Norte · 1 loja oficial em Mossoró',
+cd: 'CD Matriz · Maracanaú/CE',
+sla: { varejo: 'Retirada/entrega Mossoró/RN: 24h a 72h úteis (estimativa ilustrativa)', atacado: 'Rota atacado RN via CE: 2 a 4 dias úteis (estimativa ilustrativa)', express: 'Consultar disponibilidade de franquia Freitas Express no RN' },
+stores: [
+{ name: 'Mossoró — Centro', addr: 'R. Felipe Camarão, 203 · Tel.: (84) 3316-9846', hours: 'Seg–Sex 08h às 17h · Sáb 08h às 13h · Dom Fechado' }
+]
+},
+SE: {
+title: 'Sergipe · 1 loja oficial em Aracaju (RioMar Shopping)',
+cd: 'CD Camaçari/BA (apoio regional)',
+sla: { varejo: 'Retirada/entrega Aracaju: 2 a 4 dias úteis (estimativa ilustrativa)', atacado: 'Rota atacado SE via CD Camaçari: 2 a 4 dias úteis (estimativa ilustrativa)', express: 'Consultar disponibilidade de franquia Freitas Express em SE' },
+stores: [
+{ name: 'Aracaju — RioMar Shopping', addr: 'Av. Delmiro Gouveia, 400, Loja B1 · Coroa do Meio', hours: 'Seg–Sáb 09h às 20h · Dom 09h às 16h' }
+]
+}
+};
+var currentUF = 'CE';
+var pills = document.querySelectorAll('.pill-btn');
+var selCanal = document.getElementById('sim-canal');
+var selCat = document.getElementById('sim-cat');
+var resTitle = document.getElementById('res-title');
+var resCd = document.getElementById('res-cd');
+var resSla = document.getElementById('res-sla');
+var resStores = document.getElementById('res-stores');
+var simCta = document.getElementById('sim-wpp-cta');
+function renderSim() {
+var d = DATA[currentUF];
+var canal = selCanal.value;
+var cat = selCat.value;
+resTitle.textContent = d.title;
+resCd.textContent = d.cd;
+resSla.textContent = d.sla[canal];
+resStores.innerHTML = d.stores.map(function (s) {
+return '<li><strong>' + s.name + '</strong><div>' + s.addr + '</div><div class="store-hours">Atendimento: ' + s.hours + '</div></li>';
+}).join('');
+var canalTxt = selCanal.options[selCanal.selectedIndex].text;
+var msg = 'Olá, equipe Freitas! Simulei atendimento para ' + currentUF + ' (' + canalTxt + ') na linha "' + cat + '". Pode me orientar?';
+simCta.href = 'https://api.whatsapp.com/send/?phone=558594108567&text=' + encodeURIComponent(msg);
+}
+pills.forEach(function (btn) {
+btn.addEventListener('click', function () {
+currentUF = btn.getAttribute('data-uf');
+pills.forEach(function (p) { p.setAttribute('aria-pressed', p === btn ? 'true' : 'false'); });
+renderSim();
+window.propusTrack('simulator_state_change', 'simulator', currentUF);
+});
+});
+selCanal.addEventListener('change', renderSim);
+selCat.addEventListener('change', renderSim);
+renderSim();
+// Form handler -> builds WhatsApp link + tracks conversion
+var form = document.getElementById('lead-form');
+var fb = document.getElementById('form-feedback');
+form.addEventListener('submit', function (e) {
+e.preventDefault();
+var nome = document.getElementById('f-nome').value.trim();
+var cidade = document.getElementById('f-cidade').value.trim();
+var msg = document.getElementById('f-msg').value.trim();
+if (!nome || !cidade || !msg) {
+fb.style.display = 'block';
+fb.style.background = '#FDECEC';
+fb.style.color = '#7A1624';
+fb.textContent = 'Preencha nome, cidade/estado e o que você procura para montar o resumo.';
+return;
+}
+window.propusTrack('form_submit_valid', 'form', 'contato_comercial_freitas', { cidade: cidade });
+var fullMsg = 'Olá, Freitas! Sou ' + nome + ' (' + cidade + '). Interesse: ' + msg;
+var url = 'https://api.whatsapp.com/send/?phone=558594108567&text=' + encodeURIComponent(fullMsg);
+fb.style.display = 'block';
+fb.style.background = '#E8F7EE';
+fb.style.color = '#0D542E';
+fb.innerHTML = 'Resumo pronto! <a href="' + url + '" target="_blank" rel="noopener" style="color:#002155;font-weight:800;text-decoration:underline;">Abrir no WhatsApp Oficial agora</a>';
+});
+// Terms modal
+var dlg = document.getElementById('terms-dialog');
+document.getElementById('open-terms').addEventListener('click', function () { dlg.showModal(); });
+document.getElementById('close-terms').addEventListener('click', function () { dlg.close(); });
+})();
+</script>
+<script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver'in window))return;var els=[].slice.call(document.querySelectorAll('.section-head,.sim-shell,.bento-card,.ch-card,.contact-shell,.faq-item,.metric-item'));var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});els.forEach(function(el,i){el.classList.add('rv');el.style.setProperty('--d',((i%4)*0.08)+'s');io.observe(el);});setTimeout(function(){els.forEach(function(el){el.classList.add('in');});},4000);})();</script>
 </body>
 </html>

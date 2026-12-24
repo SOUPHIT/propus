@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cockpit Multi-CD · Armazenagem &amp; Distribuição — Freitas (DEMO)</title>
-  <meta name="description" content="Prévia demonstrativa de Cockpit Operacional Multi-CD de armazenagem e distribuição desenhado para o porte da Freitas (4 CDs, 38 lojas, 7 estados).">
+  <meta name="description" content="Prévia demonstrativa de Cockpit Operacional Multi-CD de armazenagem e distribuição desenhado para o porte da Freitas (5 CDs, 38 lojas, 7 estados no Nordeste + base no Sul).">
   <meta name="robots" content="noindex,nofollow">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23002155'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-size='18' font-weight='800'%3EF%3C/text%3E%3C/svg%3E">
   <meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
@@ -367,7 +367,7 @@
         </div>
         <div class="brand-title">
           <h1>Cockpit Operacional Multi-CD · Armazenagem &amp; Distribuição</h1>
-          <p>Rede 4 CDs · 38 Lojas Próprias · 19+ Freitas Express · Atacado Nacional (+20.000 SKUs)</p>
+          <p>Rede 5 CDs · 38 Lojas Próprias · 19+ Freitas Express · Atacado Nacional (+20.000 SKUs)</p>
         </div>
       </div>
       <div class="status-group">
@@ -381,14 +381,15 @@
     <!-- CD Selector -->
     <section class="selector-bar" aria-label="Filtro por Centro de Distribuição">
       <div class="cd-tabs" role="group" aria-label="Centros de Distribuição">
-        <button type="button" class="cd-tab" data-cd="REDE" aria-pressed="true">Rede Consolidada (4 CDs)</button>
+        <button type="button" class="cd-tab" data-cd="REDE" aria-pressed="true">Rede Consolidada (5 CDs)</button>
         <button type="button" class="cd-tab" data-cd="CD1" aria-pressed="false">CD 01 · Maracanaú/CE</button>
         <button type="button" class="cd-tab" data-cd="CD2" aria-pressed="false">CD 02 · Camaçari/BA</button>
         <button type="button" class="cd-tab" data-cd="CD3" aria-pressed="false">CD 03 · Hub PE/NE*</button>
         <button type="button" class="cd-tab" data-cd="CD4" aria-pressed="false">CD 04 · Hub RMF/B2B*</button>
+        <button type="button" class="cd-tab" data-cd="CD5" aria-pressed="false">CD 05 · Araquari/SC ✓</button>
       </div>
       <div class="cd-meta" id="cd-meta-desc">
-        <strong>Visão Consolidada:</strong> 4 CDs (Maracanaú/CE e Camaçari/BA confirmados; *CD 03 e CD 04 ilustrativos)
+        <strong>Visão Consolidada:</strong> 5 CDs (Maracanaú/CE, Camaçari/BA e Araquari/SC; *CD 03 e CD 04 ilustrativos)
       </div>
     </section>
 
@@ -399,18 +400,18 @@
     <section class="panel-grid-2">
       <div class="panel">
         <div class="panel-head">
-          <h2>Mapa Esquemático da Malha Nordeste (4 CDs → 7 Estados)</h2>
+          <h2>Mapa Esquemático da Malha (5 CDs · Nordeste + Sul)</h2>
           <span class="panel-tag mono">Clique num CD para filtrar</span>
         </div>
         <div class="chart-box">
-          <svg viewBox="0 0 640 330" role="img" aria-label="Mapa esquemático dos 4 CDs e 7 estados atendidos pela Freitas">
+          <svg viewBox="0 0 640 418" role="img" aria-label="Mapa esquemático dos 5 CDs da Freitas: 7 estados do Nordeste e Araquari/SC no Sul">
             <defs>
               <linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#6BA3FF" stop-opacity="0.9"/>
                 <stop offset="100%" stop-color="#E14D60" stop-opacity="0.85"/>
               </linearGradient>
             </defs>
-            <rect x="0" y="0" width="640" height="330" rx="10" fill="#08142B" stroke="rgba(154,184,232,0.16)"/>
+            <rect x="0" y="0" width="640" height="418" rx="10" fill="#08142B" stroke="rgba(154,184,232,0.16)"/>
             <!-- Routes -->
             <g stroke="url(#routeGrad)" stroke-width="2.2" fill="none" stroke-dasharray="5 4">
               <path d="M 195 78 Q 275 68 355 82"/>
@@ -420,6 +421,7 @@
               <path d="M 475 182 L 365 234"/>
               <path d="M 365 234 L 515 218"/>
               <path d="M 195 78 L 130 142"/>
+              <path d="M 365 234 Q 330 300 300 352"/>
             </g>
             <!-- State Nodes -->
             <g font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">
@@ -466,9 +468,17 @@
                 <text x="365" y="266" text-anchor="middle" fill="#FDE68A" font-size="10">CD 02 · Camaçari/BA (Confirmado)</text>
                 <text x="365" y="279" text-anchor="middle" fill="#C2D1E8" font-size="9.5">Salvador / Lauro / Feira (3) + SE</text>
               </g>
+              <!-- SC / CD5 Araquari -->
+              <g class="map-node" data-cd-pick="CD5" style="cursor:pointer;">
+                <text x="300" y="330" text-anchor="middle" fill="#8FA4C7" font-size="9">Sul · região de Ricardo</text>
+                <circle cx="300" cy="352" r="17" fill="#0F6B52" stroke="#6EE7B7" stroke-width="2.5"/>
+                <text x="300" y="356" text-anchor="middle" fill="#FFFFFF">SC</text>
+                <text x="300" y="386" text-anchor="middle" fill="#FDE68A" font-size="10">CD 05 · Araquari/SC</text>
+                <text x="300" y="399" text-anchor="middle" fill="#C2D1E8" font-size="9">Informado por Ricardo + filial Freitas Varejo</text>
+              </g>
             </g>
             <!-- Legend -->
-            <text x="16" y="316" fill="#8FA4C7" font-family="JetBrains Mono, monospace" font-size="9">* CD 03 e CD 04: localizações ilustrativas para demo dos 4 CDs</text>
+            <text x="16" y="316" fill="#8FA4C7" font-family="JetBrains Mono, monospace" font-size="9">* CD 03 e CD 04: localizações ilustrativas · total 5 CDs (LinkedIn cita 4; Araquari/SC informado por Ricardo)</text>
           </svg>
         </div>
       </div>
@@ -537,7 +547,7 @@
   <dialog class="terms-modal" id="terms-dialog" aria-labelledby="terms-title">
     <h3 id="terms-title">Termos da prévia do Cockpit Multi-CD</h3>
     <p>Este painel é uma demonstração interativa criada exclusivamente pela Propus (Ricardo Rückert · propus.ia.br) para apresentação à Freitas, protegida pela Lei nº 9.610/98.</p>
-    <p><strong>Aviso de dados:</strong> todos os indicadores numéricos (ocupação, OTIF, picking, ruptura, aging e frota) são <strong>DADOS DEMO ILUSTRATIVOS</strong> desenhados para refletir o porte real de uma operação de 4 CDs e 38 lojas. Na implantação real, o cockpit conecta-se ao WMS/ERP e relatórios oficiais da empresa.</p>
+    <p><strong>Aviso de dados:</strong> todos os indicadores numéricos (ocupação, OTIF, picking, ruptura, aging e frota) são <strong>DADOS DEMO ILUSTRATIVOS</strong> desenhados para refletir o porte real de uma operação de 5 CDs e 38 lojas. Na implantação real, o cockpit conecta-se ao WMS/ERP e relatórios oficiais da empresa.</p>
     <button type="button" class="act-btn" id="close-terms" style="width:100%;padding:0.55rem;">Fechar</button>
   </dialog>
 
@@ -545,10 +555,10 @@
     (function () {
       var CDS = {
         REDE: {
-          meta: '<strong>Visão Consolidada:</strong> 4 CDs · 38 Lojas Próprias · 19+ Freitas Express · Frota Própria Atacado',
+          meta: '<strong>Visão Consolidada:</strong> 5 CDs · 38 Lojas Próprias · 19+ Freitas Express · Frota Própria Atacado',
           kpis: [
-            { lbl: 'Ocupação Armazenagem', val: '84,6%', sub: '33.840 / 40.000 posições', delta: '+2,1% sem.', cls: 'ok', dcls: 'delta-ok' },
-            { lbl: 'Inbound / Outbound', val: '612 / 684', sub: 'Paletes movimentados hoje', delta: 'Docas 91%', cls: 'ok', dcls: 'delta-ok' },
+            { lbl: 'Ocupação Armazenagem', val: '84,6%', sub: '39.510 / 47.000 posições', delta: '+2,1% sem.', cls: 'ok', dcls: 'delta-ok' },
+            { lbl: 'Inbound / Outbound', val: '708 / 792', sub: 'Paletes movimentados hoje', delta: 'Docas 91%', cls: 'ok', dcls: 'delta-ok' },
             { lbl: 'Produtividade Picking', val: '148 it/h', sub: 'Meta turno: 140 itens/h', delta: '+5,7%', cls: 'ok', dcls: 'delta-ok' },
             { lbl: 'OTIF Rede (On-Time)', val: '91,4%', sub: 'Meta: ≥ 95,0% (foco pós-venda)', delta: '-3,6 p.p.', cls: 'warn', dcls: 'delta-warn' },
             { lbl: 'Acuracidade Inventário', val: '97,8%', sub: '+20.000 SKUs ativos', delta: 'Meta 99%', cls: 'warn', dcls: 'delta-warn' },
@@ -608,6 +618,19 @@
             { lbl: 'Aging Estoque > 90d', val: '7,5%', sub: 'Ponta de estoque bazar', delta: 'Campanha', cls: 'warn', dcls: 'delta-warn' },
             { lbl: 'SLA Expedição 24h', val: '85,1%', sub: 'Devoluções: 2,3%', delta: 'Prioridade', cls: 'alert', dcls: 'delta-bad' }
           ]
+        },
+        CD5: {
+          meta: '<strong>CD 05 · Araquari/SC (informado por Ricardo; filial Freitas Varejo em Araquari/SC no cadastro público):</strong> Base Sul para atacado e abastecimento regional · função exata a confirmar',
+          kpis: [
+            { lbl: 'Ocupação Armazenagem', val: '81,0%', sub: '5.670 / 7.000 posições', delta: 'Estável', cls: 'ok', dcls: 'delta-ok' },
+            { lbl: 'Inbound / Outbound', val: '96 / 108', sub: 'Paletes/dia · 5 docas', delta: '90% docas', cls: 'ok', dcls: 'delta-ok' },
+            { lbl: 'Produtividade Picking', val: '146 it/h', sub: 'Meta turno: 140 itens/h', delta: '+4,3%', cls: 'ok', dcls: 'delta-ok' },
+            { lbl: 'OTIF Atacado Sul/Sudeste', val: '92,3%', sub: 'Meta: ≥ 95,0%', delta: '-2,7 p.p.', cls: 'warn', dcls: 'delta-warn' },
+            { lbl: 'Acuracidade Inventário', val: '98,1%', sub: 'Contagem cíclica ativa', delta: '+0,2 p.p.', cls: 'ok', dcls: 'delta-ok' },
+            { lbl: 'Ruptura SKUs Curva A', val: '3,2%', sub: '9 SKUs abaixo do mínimo', delta: 'Controlado', cls: 'ok', dcls: 'delta-ok' },
+            { lbl: 'Aging Estoque > 90d', val: '6,8%', sub: 'Dentro do limite', delta: '-0,4 p.p.', cls: 'ok', dcls: 'delta-ok' },
+            { lbl: 'Transferências p/ Nordeste', val: '18 cargas', sub: 'Semana · rota SC → CE/BA', delta: 'Demo', cls: 'ok', dcls: 'delta-ok' }
+          ]
         }
       };
 
@@ -615,7 +638,8 @@
         { id: 'CD1', name: 'CD 01 Maracanaú', occ: 89, inb: 248, out: 275 },
         { id: 'CD2', name: 'CD 02 Camaçari', occ: 79, inb: 142, out: 158 },
         { id: 'CD3', name: 'CD 03 Hub PE*', occ: 83, inb: 118, out: 136 },
-        { id: 'CD4', name: 'CD 04 RMF/B2B*', occ: 85, inb: 104, out: 115 }
+        { id: 'CD4', name: 'CD 04 RMF/B2B*', occ: 85, inb: 104, out: 115 },
+        { id: 'CD5', name: 'CD 05 Araquari/SC', occ: 81, inb: 96, out: 108 }
       ];
 
       var SLA_ROWS = [
@@ -626,6 +650,7 @@
         { uf: 'AL · Maceió Farol (1)', cd: 'CD3', cdLbl: 'CD 03 Hub PE*', fleet: '3 veículos · em rota', otif: '91,0%', ret: '87,5%', rup: '3,7%', st: 'b-warn', stLbl: 'Monitorar' },
         { uf: 'RN · Mossoró Centro (1)', cd: 'CD1', cdLbl: 'CD 01 Maracanaú', fleet: '2 veículos · entregue', otif: '95,4%', ret: '93,0%', rup: '2,1%', st: 'b-ok', stLbl: 'Excelente' },
         { uf: 'SE · Aracaju RioMar (1)', cd: 'CD2', cdLbl: 'CD 02 Camaçari', fleet: '2 veículos · janela apertada', otif: '87,9%', ret: '84,0%', rup: '4,9%', st: 'b-bad', stLbl: 'Ação imediata' },
+        { uf: 'Sul · SC (Araquari) · atacado', cd: 'CD5', cdLbl: 'CD 05 Araquari/SC', fleet: '5 veículos · 1 em doca', otif: '92,3%', ret: '—', rup: '3,2%', st: 'b-ok', stLbl: 'No padrão' },
         { uf: 'Atacado Nacional B2B', cd: 'CD4', cdLbl: 'CD 04 RMF/B2B*', fleet: '12 carretas frota própria', otif: '89,4%', ret: '—', rup: '4,2%', st: 'b-warn', stLbl: 'Priorizar' }
       ];
 
@@ -635,6 +660,7 @@
         { id: 3, cd: 'CD2', cat: 'RUPTURA', crit: true, title: 'Ruptura curva A em Útil Eletro (24 SKUs)', desc: 'Air fryers e ventiladores abaixo do estoque mínimo na Bahia antes do pico de verão.', done: false },
         { id: 4, cd: 'CD1', cat: 'DOCA', crit: false, title: 'Ocupação de 89,2% no CD Maracanaú', desc: 'Redirecionar 2 carretas de reposição New Plastic para cross-docking imediato.', done: false },
         { id: 5, cd: 'CD3', cat: 'RUPTURA', crit: false, title: 'Reforço Volta às Aulas · linha Rabiscar (PE/AL)', desc: '17 SKUs de papelaria com giro 38% acima da média nas lojas de shopping.', done: false },
+        { id: 7, cd: 'CD5', cat: 'DOCA', crit: false, title: 'Janela de transferência Araquari/SC → Maracanaú/CE', desc: 'Conferir carga consolidada de marcas próprias antes da saída para o Nordeste (demo).', done: false },
         { id: 6, cd: 'CD1', cat: 'INV', crit: false, title: 'Contagem cíclica semanal · corredor miudezas B4', desc: 'Ajustar divergência de 1,6% em potes herméticos e utilidades plásticas.', done: false }
       ];
 
@@ -655,9 +681,9 @@
 
       function renderBars() {
         var maxP = 300;
-        var svg = '<svg viewBox="0 0 500 220" role="img" aria-label="Comparativo de ocupação, inbound e outbound por CD">';
+        var svg = '<svg viewBox="0 0 500 268" style="max-width:100%" role="img" aria-label="Comparativo de ocupação, inbound e outbound por CD">';
         BAR_DATA.forEach(function (b, idx) {
-          var y = 18 + idx * 50;
+          var y = 14 + idx * 50;
           var hi = (activeCD === 'REDE' || activeCD === b.id) ? 1 : 0.35;
           var wOcc = Math.round((b.occ / 100) * 260);
           var wIn = Math.round((b.inb / maxP) * 260);
