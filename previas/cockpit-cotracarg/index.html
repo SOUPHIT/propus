@@ -7,6 +7,8 @@
 <meta name="description" content="Apresentação conceitual de cockpit operacional para a Cotracarg, cooperativa de transporte de cargas a granel em São Francisco do Sul/SC: descarga de navios, ciclo porto–armazém, balança, transbordo e cooperados em uma visão só. Simulação com dados ilustrativos.">
 <meta name="theme-color" content="#000338">
 <meta name="robots" content="noindex">
+<meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
+<meta name="copyright" content="© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98">
 <link rel="canonical" href="https://propus.ia.br/previas/cockpit-cotracarg/">
 <meta property="og:title" content="Cockpit Operacional · Cotracarg · Porto e Retroárea de SFS">
 <meta property="og:description" content="Descarga de navios, ciclo porto–armazém, giro da frota e alertas da Cotracarg em simulação interativa com dados ilustrativos.">
@@ -122,6 +124,16 @@ svg.chart{width:100%;height:auto;display:block}
 .summary{margin-top:14px;color:var(--mut);font-size:.92rem;border-left:2px solid var(--gold);padding-left:12px}
 footer{border-top:1px solid var(--line);margin-top:20px}
 footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-size:.84rem;color:var(--dim)}
+.foot-legal{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding-top:10px;border-top:1px solid var(--line);font-size:.76rem;color:var(--dim);opacity:.85}
+.terms-link{background:none;border:0;padding:2px 0;font-size:.76rem;color:var(--dim);text-decoration:underline;text-underline-offset:3px}
+.terms-link:hover{color:var(--txt)}
+.tmodal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px}
+.tmodal[hidden]{display:none}
+.tmodal-bg{position:absolute;inset:0;background:rgba(0,2,30,.76)}
+.tmodal-card{position:relative;z-index:1;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--s1);border:1px solid var(--line2);border-radius:var(--r);padding:22px 22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.tmodal-card h2{font-size:1.15rem;margin:0 0 10px}
+.tmodal-card p{font-size:.9rem;color:var(--mut);margin:0 0 12px}
+.tmodal-close{background:transparent;border:1px solid var(--gold);color:var(--gold-s);border-radius:10px;padding:8px 16px;font-size:.9rem}
 @media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.grid-units{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.mats{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.top-in{flex-direction:column}.brand{gap:12px}.brand{flex-direction:column;align-items:flex-start}.logo-box{padding:10px 14px}.logo{width:184px}.live{width:100%}.kpis{grid-template-columns:repeat(2,1fr)}.grid-units{grid-template-columns:1fr}.pause{margin-left:0;width:100%;justify-content:center}.tab{font-size:.8rem;padding:7px 11px}.mix-row{grid-template-columns:64px 1fr auto}.alerts li{grid-template-columns:1fr;gap:4px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -206,7 +218,18 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;justify-content:spac
 </section>
 </main>
 
-<footer><div class="wrap"><span>Propus · Ricardo Rückert — Engenharia de Prompt e Inteligência Artificial Especializada · propus.ia.br · WhatsApp (47) 99172-2080</span><span>Simulação conceitual · dados ilustrativos</span></div></footer>
+<footer><div class="wrap"><span>Propus · Ricardo Rückert — Engenharia de Prompt e Inteligência Artificial Especializada · propus.ia.br · WhatsApp (47) 99172-2080</span><span>Simulação conceitual · dados ilustrativos</span><div class="foot-legal"><span>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida</span><button type="button" class="terms-link" id="openTerms" aria-haspopup="dialog">Termos da prévia</button></div></div></footer>
+
+<div class="tmodal" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsTitle" hidden>
+<div class="tmodal-bg" id="termsBg"></div>
+<div class="tmodal-card">
+<h2 id="termsTitle">Termos da prévia privada</h2>
+<p>Esta demonstração executiva foi preparada de forma privada e exclusiva para a diretoria da Cotracarg por Ricardo Rückert (Engenharia de Prompt e Inteligência Artificial Especializada · propus.ia.br).</p>
+<p>Trata-se de uma prévia conceitual. Todos os volumes, viagens, filas, tempos e alertas exibidos são simulados para demonstração e não representam números reais da Cotracarg.</p>
+<p>Material protegido pela Lei nº 9.610/98 (Direitos Autorais) — © 2026 Propus · Ricardo Rückert · propus.ia.br. Reprodução ou distribuição a terceiros não autorizada.</p>
+<button type="button" class="tmodal-close" id="closeTerms">Fechar</button>
+</div>
+</div>
 
 <script>
 (function(){
@@ -313,6 +336,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-u]')
 function setPaused(v){paused=v;$('pauseBtn').setAttribute('aria-pressed',v);$('pauseTxt').textContent=v?'Retomar telemetria simulada':'Pausar telemetria simulada';$('pauseIco').textContent=v?'▶':'❚❚';$('liveState').textContent=v?'❚❚ Telemetria simulada pausada':'● Telemetria simulada ativa';document.body.classList.toggle('paused',v)}
 $('pauseBtn').addEventListener('click',function(){setPaused(!paused)});
 if(reduce)setPaused(true);
+(function(){var mo=$('termsModal'),op=$('openTerms'),cl=$('closeTerms');function openM(){mo.hidden=false;cl.focus()}function closeM(){mo.hidden=true;op.focus()}op.addEventListener('click',openM);cl.addEventListener('click',closeM);$('termsBg').addEventListener('click',closeM);document.addEventListener('keydown',function(e){if(mo.hidden)return;if(e.key==='Escape'){closeM()}else if(e.key==='Tab'){e.preventDefault();cl.focus()}})})();
 seed();render();
 setInterval(function(){if(paused)return;tick++;pushSpark();render()},2200);
 })();
