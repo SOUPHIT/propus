@@ -198,6 +198,18 @@
     if (isNaN(dt)) return "";
     return new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" }).format(dt);
   }
+  function contactSiteUrl(c) {
+    if (c.site_contato && /^https?:\/\//i.test(c.site_contato)) return c.site_contato;
+    if (c.site_oficial && /^https?:\/\//i.test(c.site_oficial)) return c.site_oficial;
+    return null;
+  }
+  function shortSiteLabel(u) {
+    try {
+      const p = new URL(u);
+      const path = p.pathname && p.pathname !== "/" ? p.pathname.replace(/\/+$/, "") : "";
+      return p.hostname.replace(/^www\./i, "") + (path.length > 26 ? path.slice(0, 26) + "…" : path);
+    } catch { return u; }
+  }
   function contactBlock(c) {
     const wa = c.whatsapp_link
       ? "<a class=\"wa-link\" href=\"" + esc(c.whatsapp_link) + "\" target=\"_blank\" rel=\"noopener\" data-track=\"whatsapp_empresa\">" + esc(c.whatsapp) + "</a>"
@@ -209,12 +221,17 @@
       : "<button class=\"btn btn-sm btn-lancado\" type=\"button\" data-lancado=\"" + esc(c.id) + "\">Marcar como lançado</button>");
     const when = mark && mark.lancado_em ? "<span class=\"src\">Lançado neste aparelho em " + esc(fmtDate(mark.lancado_em)) + "</span>" : "";
     const msg = c.mensagem_abordagem || "pendente";
+    const cSite = contactSiteUrl(c);
+    const cSiteSrc = cSite ? (c.site_contato && c.site_contato !== c.site_oficial ? "página de contato do site oficial" : "site oficial da empresa") : "—";
+    const cSiteHtml = cSite ? "<a class=\"wa-link\" href=\"" + esc(cSite) + "\" target=\"_blank\" rel=\"noopener\" data-track=\"site_contato_empresa\">" + esc(shortSiteLabel(cSite)) + "</a>" : "pendente";
+    const cSiteBtn = cSite ? "<a class=\"btn btn-sm\" href=\"" + esc(cSite) + "\" target=\"_blank\" rel=\"noopener\" data-track=\"site_contato_empresa\">Site para contato</a>" : "";
     const copy = (msg !== "pendente" && c.stage !== "evitada") ? "<button class=\"btn btn-sm\" type=\"button\" data-copy-msg=\"" + esc(c.id) + "\">Copiar</button>" : "";
     return "<div class=\"contact-box\">" +
       "<div><span class=\"pl\">Proprietário provável</span> <span>" + esc(c.proprietario_provavel || "não verificado") + "</span><span class=\"src\">Fonte: " + esc(c.proprietario_fonte || "—") + "</span></div>" +
       "<div><span class=\"pl\">WhatsApp</span> " + wa + "<span class=\"src\">Fonte: " + esc(c.whatsapp_fonte || "—") + "</span></div>" +
+      "<div><span class=\"pl\">Site para contato</span> " + cSiteHtml + "<span class=\"src\">Fonte: " + esc(cSiteSrc) + "</span></div>" +
       "<div><span class=\"pl\">Mensagem de abordagem</span><p class=\"msg-text\">" + esc(msg) + "</p></div>" +
-      "<div class=\"contact-actions\">" + copy + btn + "</div>" + when + "</div>";
+      "<div class=\"contact-actions\">" + cSiteBtn + copy + btn + "</div>" + when + "</div>";
   }
   function monthlyCockpit(c) {
     if (c.recomendacao === "site" || c.stage === "evitada" || c.fechamento_obs) return null;
@@ -669,13 +686,14 @@
     ).join("") : "<div class=\"card\" style=\"color:var(--mut)\">Nenhuma empresa pronta para envio.</div>";
     $("filaPendTitle").textContent = "Pendente de dados (" + pend.length + ")";
     $("filaPend").innerHTML = pend.map(({ c, faltas }) =>
-      "<div class=\"fila-row\"><div class=\"fila-pos\">·</div><div><button class=\"fila-name\" type=\"button\" data-goto=\"" + esc(c.id) + "\">" + esc(c.name) + "</button><div class=\"fila-why\">" + esc(faltas.join(" · ")) + "</div></div><div></div><div class=\"fila-actions\">" + (c.whatsapp_link ? "<a class=\"btn btn-sm\" href=\"" + esc(c.whatsapp_link) + "\" target=\"_blank\" rel=\"noopener\">WhatsApp</a>" : "") + "</div></div>"
+      "<div class=\"fila-row\"><div class=\"fila-pos\">·</div><div><button class=\"fila-name\" type=\"button\" data-goto=\"" + esc(c.id) + "\">" + esc(c.name) + "</button><div class=\"fila-why\">" + esc(faltas.join(" · ")) + "</div></div><div></div><div class=\"fila-actions\">" + (c.whatsapp_link ? "<a class=\"btn btn-sm\" href=\"" + esc(c.whatsapp_link) + "\" target=\"_blank\" rel=\"noopener\">WhatsApp</a>" : "") + (contactSiteUrl(c) ? "<a class=\"btn btn-sm\" href=\"" + esc(contactSiteUrl(c)) + "\" target=\"_blank\" rel=\"noopener\" data-track=\"site_contato_empresa\">Site para contato</a>" : "") + "</div></div>"
     ).join("");
     window.__filaDebug = rank.map((r) => [r.pos, r.c.name, r.score, r.slot ? r.slot.iso + " " + r.slot.hora + " " + r.slot.shift : null, r.why]);
   }
   function filaActions(c) {
     const launched = MARKS[c.id] && statusOf(c) === "enviada";
     return (c.whatsapp_link ? "<a class=\"btn btn-sm\" href=\"" + esc(c.whatsapp_link) + "\" target=\"_blank\" rel=\"noopener\" data-track=\"whatsapp_empresa\">WhatsApp</a>" : "") +
+      (contactSiteUrl(c) ? "<a class=\"btn btn-sm\" href=\"" + esc(contactSiteUrl(c)) + "\" target=\"_blank\" rel=\"noopener\" data-track=\"site_contato_empresa\">Site para contato</a>" : "") +
       (c.mensagem_abordagem && c.mensagem_abordagem !== "pendente" ? "<button class=\"btn btn-sm\" type=\"button\" data-copy-msg=\"" + esc(c.id) + "\">Copiar mensagem</button>" : "") +
       (launched ? "" : "<button class=\"btn btn-sm btn-lancado\" type=\"button\" data-lancado=\"" + esc(c.id) + "\">Marcar como lançado</button>");
   }
