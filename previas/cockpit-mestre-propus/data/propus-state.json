@@ -321,7 +321,7 @@
     "enviado": 0,
     "negociando": 0,
     "fechado": 0,
-    "evitada": 7
+    "evitada": 8
   },
   "companies": [
     {
@@ -7932,6 +7932,48 @@
       "proposta_fonte": "empresa evitada · sem abordagem",
       "veredito": "nao_conforme",
       "veredito_motivo": "CNPJ inapto desde 15/05/2026, conforme BrasilAPI com dados públicos da Receita Federal, CNPJ 03.562.157/0001-07, razão social Alcetech Servicos de Fresa Ltda.",
+      "bloco": "bloco 3"
+    },
+    {
+      "id": "parktools-usinagem",
+      "name": "Parktools Usinagem de Precisão",
+      "city": "Araquari/SC",
+      "sector": "Usinagem de precisão",
+      "stage": "evitada",
+      "note": "Bloco 3 · metalmecânica, construção e oficinas · Não conforme no pré-filtro público de risco. CNPJ 24.780.197/0001-97 · porte Microempresa (não MEI) · situação Inapta.",
+      "priority": "baixa",
+      "source": "bloco 3 · pesquisa pública 25/12/2026 (BrasilAPI/Receita Federal, diretórios, site da empresa quando confirmado)",
+      "siteUrl": null,
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "site_oficial": null,
+      "cnpj": "24.780.197/0001-97",
+      "falhas_digitais": [
+        "CNPJ com situação cadastral Inapta desde 08/11/2023 na BrasilAPI, com dados públicos da Receita Federal."
+      ],
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "Não ofertar (empresa evitada)",
+      "concluido": false,
+      "atualizado_em": "2026-12-25T00:51:54-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome completo de proprietário em fonte pública consultada",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "empresa evitada",
+      "mensagem_abordagem": "Não preparar abordagem (empresa evitada).",
+      "mensagem_origem": "pré-filtro de risco",
+      "entregas": [],
+      "data_entrega": null,
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "ainda não entregue · ordem de entrega em aberto",
+      "ordem_entrega": null,
+      "analise_feita": false,
+      "proposta_preparada": false,
+      "proposta_fonte": "empresa evitada · sem abordagem",
+      "veredito": "nao_conforme",
+      "veredito_motivo": "CNPJ inapto desde 08/11/2023, conforme BrasilAPI com dados públicos da Receita Federal, CNPJ 24.780.197/0001-97, razão social Parktools Usinagem de Precisao Ltda.",
       "bloco": "bloco 3"
     }
   ],
