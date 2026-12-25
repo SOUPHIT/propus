@@ -217,7 +217,7 @@
       "<div class=\"contact-actions\">" + copy + btn + "</div>" + when + "</div>";
   }
   function monthlyCockpit(c) {
-    if (c.recomendacao === "site" || c.stage === "evitada") return null;
+    if (c.recomendacao === "site" || c.stage === "evitada" || c.fechamento_obs) return null;
     const m = String(c.preco_sugerido || "").match(/Cockpit R\$ ?([\d.]+)/);
     return m ? Number(m[1].replace(/\./g, "")) : null;
   }
@@ -252,7 +252,7 @@
       return "<button class=\"chip" + (activeStatus === s ? " active" : "") + "\" type=\"button\" data-status=\"" + s + "\" aria-pressed=\"" + (activeStatus === s) + "\">" + STATUS_LABELS[s] + " (" + count + ")</button>";
     }).join("");
     $("stageChips").innerHTML = order.map((st) => {
-      const count = st === "all" ? STATE.companies.length : (STATE.stageCounts[st] || 0);
+      const count = st === "all" ? STATE.companies.length : STATE.companies.filter((c) => c.stage === st).length;
       return "<button class=\"chip" + (activeStage === st ? " active" : "") + "\" type=\"button\" data-stage=\"" + st + "\">" + STAGE_LABELS[st] + " (" + count + ")</button>";
     }).join("");
     const q = $("pipeSearch").value.trim().toLowerCase();
@@ -274,7 +274,7 @@
         (c.cockpitUrl ? "<a class=\"btn btn-pri btn-sm\" href=\"" + esc(c.cockpitUrl) + "\" target=\"_blank\" rel=\"noopener\">Cockpit</a>" : "") +
         (c.analiseUrl ? "<a class=\"btn btn-sm\" href=\"" + esc(c.analiseUrl) + "\" target=\"_blank\" rel=\"noopener\">Análise</a>" : "") +
         (!c.siteUrl && !c.cockpitUrl ? "<span style=\"font-size:.76rem;color:var(--dim)\">Fonte: " + esc(c.source) + "</span>" : "");
-      return "<article class=\"co-card\"><div>" +
+      return "<article class=\"co-card\" id=\"co-" + esc(c.id) + "\"><div>" +
         "<div class=\"row-top\" style=\"margin-bottom:6px\"><span class=\"badge " + (STAGE_BADGE[c.stage] || "b-mut") + "\">" + (STAGE_LABELS[c.stage] || c.stage) + "</span>" +
         "<span style=\"font-size:.74rem;color:var(--dim)\">" + esc(c.sector) + "</span></div>" +
         "<h3 style=\"font-size:.96rem\">" + esc(c.name) + "</h3>" +
@@ -368,7 +368,7 @@
       $("errBanner").style.display = "none";
       $("syncDot").classList.remove("err");
       countdown = (STATE.meta && STATE.meta.refreshIntervalSeconds) || 60;
-      renderDecisions(); renderFocus(); renderAgenda(); renderSimulator(); renderCreditAndFunnel(); renderProposalFunnel(); renderPipeline(); renderTimeline();
+      renderDecisions(); renderFocus(); renderAgenda(); renderSimulator(); renderCreditAndFunnel(); renderProposalFunnel(); renderPipeline(); renderTimeline(); renderClients(); renderFila();
       const nowStr = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "medium" }).format(new Date());
       $("lastSyncFt").textContent = "Última leitura JSON: " + nowStr + " BRT";
       if (manual) showToast("Dados atualizados em tempo real!");
@@ -421,13 +421,13 @@
     const lb = e.target.closest("[data-lancado]");
     if (lb) {
       MARKS[lb.dataset.lancado] = { status_proposta: "enviada", lancado_em: new Date().toISOString() };
-      saveMarks(); renderProposalFunnel(); renderPipeline(); showToast("Marcado como lançado neste aparelho.");
+      saveMarks(); renderProposalFunnel(); renderPipeline(); renderClients(); renderFila(); showToast("Marcado como lançado neste aparelho.");
       return;
     }
     const ub = e.target.closest("[data-desfazer]");
     if (ub) {
       delete MARKS[ub.dataset.desfazer];
-      saveMarks(); renderProposalFunnel(); renderPipeline(); showToast("Marcação desfeita neste aparelho.");
+      saveMarks(); renderProposalFunnel(); renderPipeline(); renderClients(); renderFila(); showToast("Marcação desfeita neste aparelho.");
     }
   });
   $("btnExportMarks").addEventListener("click", () => {
@@ -451,7 +451,7 @@
         const v = m[id];
         if (ids.has(id) && v && ["enviada", "fechada", "nao_enviada"].includes(v.status_proposta)) { MARKS[id] = { status_proposta: v.status_proposta, lancado_em: v.lancado_em || null }; n++; }
       });
-      saveMarks(); renderProposalFunnel(); renderPipeline(); showToast(n + " marcação(ões) importada(s) neste aparelho.");
+      saveMarks(); renderProposalFunnel(); renderPipeline(); renderClients(); renderFila(); showToast(n + " marcação(ões) importada(s) neste aparelho.");
     } catch (err) { showToast("Arquivo de marcações inválido."); }
     e.target.value = "";
   });
@@ -483,4 +483,184 @@
     $("refreshLabel").textContent = "JSON · " + countdown + "s";
   }, 1000);
   loadState(false);
+
+  // ===== v1.4: ordem de entrega, Todos os clientes e Fila de prioridade =====
+  let clientsStatus = "all";
+  function ensureOrder() {
+    const cs = STATE.companies;
+    let max = cs.reduce((m, c) => Math.max(m, Number(c.ordem_entrega) || 0), 0);
+    cs.forEach((c) => { if (!c.ordem_entrega) { max += 1; c.ordem_entrega = max; c._ordemAuto = true; } });
+  }
+  function orderedCompanies() {
+    return STATE.companies.slice().sort((a, b) => (Number(a.ordem_entrega) || 9999) - (Number(b.ordem_entrega) || 9999));
+  }
+  function fmtEntrega(c) {
+    if (!c.data_entrega) return c._ordemAuto ? "Nova · data a registrar" : "Ainda não entregue";
+    const s = String(c.data_entrega);
+    const m = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/);
+    if (!m) return esc(s);
+    return m[3] + "/" + m[2] + "/" + m[1] + (m[4] ? " " + m[4] + "h" + m[5] : "") + (c.data_entrega_aproximada ? "<span class=\"approx\">data aproximada</span>" : "");
+  }
+  function entregasHtml(c) {
+    const list = Array.isArray(c.entregas) ? c.entregas : [];
+    if (!list.length) return "<span style=\"color:var(--dim)\">" + (c.stage === "evitada" ? "Evitada · sem entrega" : "Sem prévia publicada") + "</span>";
+    return "<div class=\"cl-links\">" + list.map((e) => "<a class=\"btn btn-sm\" href=\"" + esc(e.url) + "\" target=\"_blank\" rel=\"noopener\">" + esc(e.tipo) + "</a>").join("") + "</div>";
+  }
+  function renderClients() {
+    ensureOrder();
+    const all = orderedCompanies();
+    $("clientsCount").textContent = all.length + " empresas";
+    const stOrder = ["all", "nao_enviada", "enviada", "fechada"];
+    $("clientsStatus").innerHTML = stOrder.map((s) => {
+      const count = s === "all" ? all.length : all.filter((c) => statusOf(c) === s).length;
+      return "<button class=\"chip" + (clientsStatus === s ? " active" : "") + "\" type=\"button\" data-clstatus=\"" + s + "\" aria-pressed=\"" + (clientsStatus === s) + "\">" + STATUS_LABELS[s] + " (" + count + ")</button>";
+    }).join("");
+    const q = $("clientsSearch").value.trim().toLowerCase();
+    const rows = all.filter((c) => {
+      if (clientsStatus !== "all" && statusOf(c) !== clientsStatus) return false;
+      if (q && !(String(c.ordem_entrega) === q || (c.name + " " + c.city + " " + c.sector).toLowerCase().includes(q))) return false;
+      return true;
+    });
+    $("clientsBody").innerHTML = rows.length ? rows.map((c) =>
+      "<tr><td class=\"cl-num\" data-l=\"Nº\">" + esc(c.ordem_entrega) + "</td>" +
+      "<td><button class=\"cl-name\" type=\"button\" data-goto=\"" + esc(c.id) + "\">" + esc(c.name) + "</button><span class=\"cl-city\">" + esc(c.city) + "</span></td>" +
+      "<td data-l=\"Entrega\">" + fmtEntrega(c) + "</td>" +
+      "<td data-l=\"Entregue\">" + entregasHtml(c) + "</td>" +
+      "<td data-l=\"Proposta\"><span class=\"badge st-" + statusOf(c) + "\">" + esc(STATUS_LABELS[statusOf(c)]) + "</span></td></tr>"
+    ).join("") : "<tr><td colspan=\"5\" style=\"text-align:center;color:var(--mut)\">Nenhuma empresa encontrada com esse filtro.</td></tr>";
+  }
+  function gotoCompany(id) {
+    const dlg = $("clientsDlg");
+    if (dlg.open) dlg.close();
+    activeStage = "all"; activeStatus = "all"; $("pipeSearch").value = ""; $("onlyCockpit").checked = false;
+    renderPipeline();
+    const card = document.getElementById("co-" + id);
+    if (!card) return;
+    document.querySelectorAll(".co-card.hl").forEach((el) => el.classList.remove("hl"));
+    card.classList.add("hl");
+    card.scrollIntoView({ behavior: "smooth", block: "center" });
+    card.setAttribute("tabindex", "-1");
+    card.focus({ preventScroll: true });
+  }
+
+  // Fila de prioridade
+  const ENVIO_INICIO = "2027-01-05";
+  const ESCALA_ANCORA = "2027-01-03"; // primeiro D da turma A
+  const FERIADOS_ENVIO = new Set(["2026-12-25", "2027-01-01"]);
+  const HORARIOS_N = ["09h00", "09h30", "10h30", "11h00"];
+  const HORARIOS_F = ["09h00", "10h30", "14h30", "16h00"];
+  function shiftOf(iso) {
+    const d = new Date(iso + "T12:00:00-03:00");
+    const a = new Date(ESCALA_ANCORA + "T12:00:00-03:00");
+    const diff = Math.round((d - a) / 86400000);
+    const mod = ((diff % 8) + 8) % 8;
+    return mod < 2 ? "D" : mod < 4 ? "N" : "F";
+  }
+  function sendDays(maxDays) {
+    const out = [];
+    let d = new Date(ENVIO_INICIO + "T12:00:00-03:00");
+    for (let i = 0; i < 180 && out.length < maxDays; i++) {
+      const iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      const wd = d.getDay();
+      const shift = shiftOf(iso);
+      if (wd !== 0 && wd !== 6 && !FERIADOS_ENVIO.has(iso) && shift !== "D") {
+        const horarios = shift === "N" ? HORARIOS_N : HORARIOS_F;
+        const label = new Intl.DateTimeFormat("pt-BR", { weekday: "short", timeZone: "America/Sao_Paulo" }).format(d) + " " + String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear();
+        out.push({ iso, label, shift, horarios });
+      }
+      d = new Date(d.getTime() + 86400000);
+    }
+    return out;
+  }
+  function needScore(c) {
+    const m = String(c.mensagem_abordagem || "").toLowerCase();
+    if (/fora do ar|não encontrado|erro de dns|erro 530|não abre|página de erro|em breve novo site|não tem site|não tinha site|não possui site/.test(m)) return [40, "site fora do ar ou inexistente"];
+    if (/404|lorem|texto-modelo|adicione o texto|mysite|zerados|\+ 0 anos|código|-->|cuboguia/.test(m)) return [30, "falhas graves visíveis no site"];
+    return [20, "falha verificada no site"];
+  }
+  function potentialScore(c) {
+    const f = String(c.faixa_faturamento || "").toLowerCase();
+    let p = 5, label = "faturamento não verificado";
+    if (f && f !== "não verificado") {
+      if (/acima de r\$ 71|420–580|18–28/.test(f)) { p = 25; label = "faturamento acima de R$ 10 mi"; }
+      else if (/1,2–3,0|1,44|1,2–2,8|~r\$ 2,3|0,96–1,8/.test(f)) { p = 15; label = "faturamento estimado entre R$ 1 mi e R$ 10 mi"; }
+      else { p = 10; label = "faturamento estimado até R$ 1 mi"; }
+    }
+    const ck = c.recomendacao === "cockpit" || c.recomendacao === "site+cockpit";
+    return [p + (ck ? 10 : 0), label + (ck ? " · recomendação com cockpit" : "")];
+  }
+  function priorityScore(c) {
+    const [n, nl] = needScore(c);
+    const [p, pl] = potentialScore(c);
+    const ready = 15;
+    return { score: n + p + ready, why: "Nota " + (n + p + ready) + ": " + nl + " (" + n + ") + " + pl + " (" + p + ") + pronta para envio (" + ready + ")" };
+  }
+  function hasPreview(c) {
+    return !!(c.siteUrl || c.cockpitUrl || (Array.isArray(c.entregas) && c.entregas.length));
+  }
+  function renderFila() {
+    ensureOrder();
+    const rank = [], pend = [];
+    STATE.companies.forEach((c) => {
+      if (c.stage === "evitada") return;
+      const st = statusOf(c);
+      if (st === "enviada" || st === "fechada") return;
+      const waOk = !!c.whatsapp_link;
+      const msgOk = !!c.mensagem_abordagem && c.mensagem_abordagem !== "pendente";
+      if (!waOk || !msgOk || !hasPreview(c)) {
+        const faltas = [];
+        if (!waOk) faltas.push("WhatsApp não verificado");
+        if (!msgOk) faltas.push("mensagem pendente");
+        if (!hasPreview(c)) faltas.push("prévia não publicada");
+        pend.push({ c, faltas });
+        return;
+      }
+      rank.push({ c, ...priorityScore(c) });
+    });
+    rank.sort((a, b) => b.score - a.score || (a.c.ordem_entrega - b.c.ordem_entrega));
+    const days = sendDays(Math.ceil(rank.length / 3) + 10);
+    const slots = [];
+    days.forEach((dd) => dd.horarios.forEach((h) => slots.push({ ...dd, hora: h })));
+    rank.forEach((r, i) => { r.slot = slots[i] || null; r.pos = i + 1; });
+    const last = rank.length ? rank[rank.length - 1].slot : null;
+    const agendados = rank.filter((r) => r.slot).length;
+    $("filaIndicador").textContent = rank.length + " clientes prontos para envio · " + agendados + " horários agendados · último envio previsto em " + (last ? last.label.slice(-10) : "—");
+    const first = rank[0];
+    $("enviePrimeiro").innerHTML = first
+      ? "<span class=\"kicker\">Envie primeiro</span><button class=\"fila-name\" type=\"button\" data-goto=\"" + esc(first.c.id) + "\" style=\"font-size:1.35rem\">" + esc(first.c.name) + "</button>" +
+        "<div class=\"fila-when\">" + (first.slot ? esc(first.slot.label) + " · " + esc(first.slot.hora) + " (turno " + first.slot.shift + ")" : "sem horário") + "</div>" +
+        "<div class=\"fila-why\">" + esc(first.why) + "</div>" +
+        "<div class=\"fila-actions\" style=\"justify-content:flex-start;margin-top:8px\">" + filaActions(first.c) + "</div>"
+      : "<span class=\"kicker\">Envie primeiro</span><p>Nenhuma empresa pronta para envio agora.</p>";
+    $("filaList").innerHTML = rank.length ? rank.map((r) =>
+      "<div class=\"fila-row\"><div class=\"fila-pos\">" + r.pos + "</div><div><button class=\"fila-name\" type=\"button\" data-goto=\"" + esc(r.c.id) + "\">" + esc(r.c.name) + "</button><div class=\"fila-why\">" + esc(r.why) + "</div></div>" +
+      "<div class=\"fila-when\">" + (r.slot ? esc(r.slot.label) + "<br>" + esc(r.slot.hora) + " · turno " + r.slot.shift : "—") + "</div>" +
+      "<div class=\"fila-actions\">" + filaActions(r.c) + "</div></div>"
+    ).join("") : "<div class=\"card\" style=\"color:var(--mut)\">Nenhuma empresa pronta para envio.</div>";
+    $("filaPendTitle").textContent = "Pendente de dados (" + pend.length + ")";
+    $("filaPend").innerHTML = pend.map(({ c, faltas }) =>
+      "<div class=\"fila-row\"><div class=\"fila-pos\">·</div><div><button class=\"fila-name\" type=\"button\" data-goto=\"" + esc(c.id) + "\">" + esc(c.name) + "</button><div class=\"fila-why\">" + esc(faltas.join(" · ")) + "</div></div><div></div><div class=\"fila-actions\">" + (c.whatsapp_link ? "<a class=\"btn btn-sm\" href=\"" + esc(c.whatsapp_link) + "\" target=\"_blank\" rel=\"noopener\">WhatsApp</a>" : "") + "</div></div>"
+    ).join("");
+    window.__filaDebug = rank.map((r) => [r.pos, r.c.name, r.score, r.slot ? r.slot.iso + " " + r.slot.hora + " " + r.slot.shift : null, r.why]);
+  }
+  function filaActions(c) {
+    const launched = MARKS[c.id] && statusOf(c) === "enviada";
+    return (c.whatsapp_link ? "<a class=\"btn btn-sm\" href=\"" + esc(c.whatsapp_link) + "\" target=\"_blank\" rel=\"noopener\" data-track=\"whatsapp_empresa\">WhatsApp</a>" : "") +
+      (c.mensagem_abordagem && c.mensagem_abordagem !== "pendente" ? "<button class=\"btn btn-sm\" type=\"button\" data-copy-msg=\"" + esc(c.id) + "\">Copiar mensagem</button>" : "") +
+      (launched ? "" : "<button class=\"btn btn-sm btn-lancado\" type=\"button\" data-lancado=\"" + esc(c.id) + "\">Marcar como lançado</button>");
+  }
+
+  $("btnClients").addEventListener("click", () => { renderClients(); $("clientsDlg").showModal(); });
+  $("btnClients2").addEventListener("click", () => { renderClients(); $("clientsDlg").showModal(); });
+  $("btnCloseClients").addEventListener("click", () => $("clientsDlg").close());
+  $("clientsSearch").addEventListener("input", renderClients);
+  $("clientsStatus").addEventListener("click", (e) => { const b = e.target.closest("[data-clstatus]"); if (!b) return; clientsStatus = b.dataset.clstatus; renderClients(); });
+  $("clientsBody").addEventListener("click", (e) => { const b = e.target.closest("[data-goto]"); if (b) gotoCompany(b.dataset.goto); });
+  $("fila").addEventListener("click", (e) => {
+    const g = e.target.closest("[data-goto]"); if (g) { gotoCompany(g.dataset.goto); return; }
+    const cp = e.target.closest("[data-copy-msg]");
+    if (cp) { const c = STATE.companies.find((x) => x.id === cp.dataset.copyMsg); if (c) copyText(c.mensagem_abordagem, "Mensagem copiada!"); return; }
+    const lb = e.target.closest("[data-lancado]");
+    if (lb) { MARKS[lb.dataset.lancado] = { status_proposta: "enviada", lancado_em: new Date().toISOString() }; saveMarks(); renderProposalFunnel(); renderPipeline(); renderClients(); renderFila(); showToast("Marcado como lançado neste aparelho."); }
+  });
 })();

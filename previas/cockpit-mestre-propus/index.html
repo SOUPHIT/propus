@@ -200,6 +200,45 @@
     .contact-actions{display:flex;gap:6px;flex-wrap:wrap}
     .device-note{font-size:.8rem;color:var(--mut);margin:0 0 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
     .btn-lancado{border-color:rgba(16,185,129,.45);color:var(--ok-soft)}
+  
+    .btn-clients{font-size:1rem;padding:12px 20px;font-weight:800}
+    .fila-list{display:grid;gap:8px}
+    .fila-row{display:grid;grid-template-columns:44px minmax(0,1.3fr) minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+    .fila-pos{font-weight:800;font-size:1.25rem;color:var(--gold-soft);font-variant-numeric:tabular-nums}
+    .fila-name{font-weight:800;font-size:1.02rem;color:var(--txt);background:none;border:0;padding:0;text-align:left;cursor:pointer;font-family:inherit}
+    .fila-name:hover{color:var(--accent)}
+    .fila-when{font-weight:700;color:var(--ok-soft);font-variant-numeric:tabular-nums}
+    .fila-why{font-size:.8rem;color:var(--mut);margin-top:2px}
+    .fila-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+    .fila-sub{margin:16px 0 8px;font-size:.95rem;color:var(--gold-soft)}
+    .clients-dlg{width:min(1180px,96vw);max-width:min(1180px,96vw);max-height:92vh;border:1px solid var(--line2);border-radius:16px;background:var(--bg);color:var(--txt);padding:0}
+    .clients-dlg .dlg-head{position:sticky;top:0;background:var(--s1);padding:14px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;z-index:2}
+    .clients-dlg .dlg-body{padding:12px 16px 18px}
+    .cl-table{width:100%;border-collapse:collapse}
+    .cl-table th{position:sticky;top:0;background:var(--s2);text-align:left;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);padding:8px}
+    .cl-table td{border-top:1px solid var(--line);padding:10px 8px;vertical-align:top;font-size:.86rem}
+    .cl-num{font-weight:800;color:var(--gold-soft);font-variant-numeric:tabular-nums;font-size:1.05rem}
+    .cl-name{font-weight:800;font-size:1.12rem;line-height:1.25;color:var(--txt);background:none;border:0;padding:0;text-align:left;cursor:pointer;font-family:inherit}
+    .cl-name:hover,.cl-name:focus-visible{color:var(--accent);text-decoration:underline}
+    .cl-city{display:block;color:var(--dim);font-size:.8rem;margin-top:2px}
+    .cl-links{display:flex;gap:6px;flex-wrap:wrap}
+    .approx{color:var(--warn-soft);font-size:.76rem;display:block}
+    .co-card.hl{outline:3px solid var(--gold);outline-offset:2px}
+    @media(max-width:760px){
+      .fila-row{grid-template-columns:36px minmax(0,1fr);gap:6px 10px}
+      .fila-row .fila-when,.fila-row .fila-actions{grid-column:2}
+      .fila-actions{justify-content:flex-start}
+      .cl-table thead{display:none}
+      .cl-table,.cl-table tbody,.cl-table tr,.cl-table td{display:block;width:100%}
+      .cl-table tr{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:6px 8px;background:var(--s1)}
+      .cl-table td{border-top:0;padding:4px 4px}
+      .cl-table td[data-l]::before{content:attr(data-l) ": ";color:var(--dim);font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;margin-right:4px}
+    }
+  
+    .fila-indicador{font-weight:800;font-size:clamp(1rem,0.9rem + 0.5vw,1.25rem);color:var(--gold-soft);background:rgba(232,186,85,.1);border:1px solid rgba(232,186,85,.35);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-variant-numeric:tabular-nums}
+    .envie-primeiro{border:1px solid rgba(56,189,248,.45);background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(13,20,36,.9));border-radius:14px;padding:14px 16px;margin-bottom:14px;display:grid;gap:4px}
+      .envie-primeiro .fila-actions{display:flex;gap:6px;flex-wrap:wrap}
+    @media(max-width:760px){.envie-primeiro{grid-template-columns:minmax(0,1fr)}.envie-primeiro .fila-name{font-size:1.2rem!important}}
   </style>
 </head>
 <body>
@@ -215,6 +254,7 @@
         <a href="#decisoes">Decisões</a>
         <a href="#agenda">Agenda</a>
         <a href="#simulador">Simulador</a>
+        <a href="#fila">Fila</a>
         <a href="#pipeline">Pipeline</a>
         <a href="#credito">Crédito</a>
       </nav>
@@ -229,6 +269,23 @@
   <main class="wrap">
     <div class="banner-err" id="errBanner" role="alert"></div>
 
+    
+    <section id="fila" aria-labelledby="h-fila">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Quem recebe a mensagem primeiro</span>
+          <h2 id="h-fila">Fila de prioridade</h2>
+        </div>
+        <button class="btn btn-gold btn-clients" id="btnClients2" type="button" data-track="todos_clientes">Todos os clientes</button>
+      </div>
+      <p style="color:var(--mut);font-size:.86rem;margin:-6px 0 12px" id="filaNote">Envios por WhatsApp a partir de terça, 05/01/2027, só em dias úteis. Sem envio em dia de turno de dia (D); no turno de noite (N), entre 09h00 e 11h00; nas folgas (F), entre 09h00–11h30 e 14h00–17h00, longe das reuniões. Máximo de 4 por dia. Horário de Brasília. Datas sugeridas, nada é enviado automaticamente.</p>
+      <div class="fila-indicador" id="filaIndicador" aria-live="polite">--</div>
+      <div class="envie-primeiro" id="enviePrimeiro"></div>
+      <div class="fila-list" id="filaList"></div>
+      <h3 class="fila-sub" id="filaPendTitle">Pendente de dados</h3>
+      <div class="fila-list" id="filaPend"></div>
+    </section>
+
     <section id="decisoes" aria-labelledby="h-hero">
       <div class="hero-top">
         <div>
@@ -238,6 +295,7 @@
           <div class="hero-cta">
             <a class="btn btn-gold" href="#decList" data-track="hero_decisoes">Ver Decisão #1</a>
             <a class="btn" href="#simulador" data-track="hero_simulador">Simular próximo lote</a>
+            <button class="btn btn-gold btn-clients" id="btnClients" type="button" data-track="todos_clientes">Todos os clientes</button>
           </div>
         </div>
         <div class="card card-hl" style="padding:16px">
@@ -478,6 +536,24 @@
     </section>
   </main>
 
+  <dialog class="clients-dlg" id="clientsDlg" aria-labelledby="clientsTitle">
+    <div class="dlg-head">
+      <h2 id="clientsTitle" style="font-size:1.2rem">Todos os clientes <span class="badge b-live" id="clientsCount"></span></h2>
+      <button class="btn btn-sm" id="btnCloseClients" type="button">Fechar</button>
+    </div>
+    <div class="dlg-body">
+      <div class="controls">
+        <input class="search" id="clientsSearch" type="search" placeholder="Buscar por nome, cidade ou número..." aria-label="Buscar cliente">
+      </div>
+      <div class="chips" id="clientsStatus" role="group" aria-label="Filtrar clientes por status da proposta"></div>
+      <table class="cl-table">
+        <thead><tr><th>Nº</th><th>Empresa</th><th>Data da entrega</th><th>O que foi entregue</th><th>Status da proposta</th></tr></thead>
+        <tbody id="clientsBody"></tbody>
+      </table>
+    </div>
+  </dialog>
+
+
   <footer>
     <div class="wrap ft">
       <div>© 2026 Propus · Ricardo Rückert · <a href="https://propus.ia.br">propus.ia.br</a> — Lei 9.610/98 · Reprodução proibida</div>
@@ -497,6 +573,6 @@
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=20261224c" defer></script>
+  <script src="app.js?v=20261224d" defer></script>
 </body>
 </html>

@@ -1,13 +1,14 @@
 {
   "meta": {
-    "version": "1.3.0",
+    "version": "1.4.0",
     "generatedAt": "2026-12-24T21:52:00-03:00",
     "timezone": "America/Sao_Paulo",
     "refreshIntervalSeconds": 60,
     "dataMode": "Snapshot real consolidado (status.json + previas/ + operação 24/12)",
     "liveSyncNote": "Atualização contínua automática via rotina no repositório requer aprovação explícita do Ricardo.",
     "proposalFieldsNote": "Campos por empresa: status_proposta (nao_enviada|enviada|fechada), faixa_faturamento, recomendacao (site|cockpit|site+cockpit), preco_sugerido, concluido, atualizado_em. A rotina pode escrever neles.",
-    "contactFieldsNote": "Campos por empresa: proprietario_provavel, proprietario_fonte, whatsapp, whatsapp_link, whatsapp_fonte, mensagem_abordagem, mensagem_origem. Marcação 'lançado' fica no aparelho do Ricardo (localStorage) e prevalece sobre status_proposta do JSON."
+    "contactFieldsNote": "Campos por empresa: proprietario_provavel, proprietario_fonte, whatsapp, whatsapp_link, whatsapp_fonte, mensagem_abordagem, mensagem_origem. Marcação 'lançado' fica no aparelho do Ricardo (localStorage) e prevalece sobre status_proposta do JSON.",
+    "deliveryOrderNote": "ordem_entrega: número sequencial por ordem de entrega (1 = primeira). data_entrega: ISO ou AAAA-MM-DD; data_entrega_aproximada indica data incerta. Empresa ainda não entregue fica no fim. A rotina acrescenta empresa nova com ordem_entrega = maior ordem_entrega + 1. entregas: lista de {tipo, url} publicados."
   },
   "weeklyFocus": {
     "mainPriority": {
@@ -322,212 +323,1084 @@
   },
   "companies": [
     {
-      "id": "cotracarg",
-      "name": "Cotracarg · Transportes e Logística Portuária",
+      "id": "hotel-enseada",
+      "name": "Hotel Enseada",
       "city": "São Francisco do Sul/SC",
-      "sector": "Logística Portuária",
-      "stage": "rascunho_pronto",
-      "source": "previas/ + rascunho WhatsApp",
-      "siteUrl": "https://propus.ia.br/previas/site-cotracarg/",
-      "cockpitUrl": "https://propus.ia.br/previas/cockpit-cotracarg/",
-      "analiseUrl": "https://propus.ia.br/previas/analise-cotracarg/",
-      "note": "Site v2.2 + cockpit + análise no ar. Rascunho para Valdecir pronto (sugestão de envio: 26–27/12). Ressalva: cortar 2 trechos de vídeo com pessoas; horários de fim de semana a confirmar.",
-      "priority": "alta",
-      "status_proposta": "nao_enviada",
-      "faixa_faturamento": "acima de R$ 71 mi em 2025 (dado da análise Propus, auditoria externa)",
-      "recomendacao": "site+cockpit",
-      "preco_sugerido": "Cockpit R$ 2.400/mês · site de brinde no pacote cockpit",
-      "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00",
-      "proprietario_provavel": "Valdecir de Mira (presidente)",
-      "proprietario_fonte": "Site oficial da Cotracarg e Balanço Social 2025",
-      "whatsapp": "(47) 99265-6826",
-      "whatsapp_link": "https://wa.me/5547992656826",
-      "whatsapp_fonte": "Site oficial da Cotracarg, página de contato (WhatsApp: (47) 9 9265-6826)",
-      "mensagem_abordagem": "Olá, equipe da Cotracarg! Sou Ricardo Rückert, da Propus, e notei que a página inicial do site cotracarg.com.br está sem título principal (H1), pesa cerca de 231 KB e ainda exibe textos de exemplo \"Lorem ipsum\". Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-cotracarg/",
-      "mensagem_origem": "falha verificada no estudo local"
-    },
-    {
-      "id": "peixaria-aroldo",
-      "name": "Peixaria do Aroldo",
-      "city": "São Francisco do Sul/SC (Acaraí)",
-      "sector": "Comércio & Pescados",
-      "stage": "cockpit_pronto",
-      "source": "previas/ (24/12)",
-      "siteUrl": "https://propus.ia.br/previas/site-peixaria-aroldo/",
-      "cockpitUrl": "https://propus.ia.br/previas/cockpit-peixaria-aroldo/",
-      "analiseUrl": "https://propus.ia.br/previas/analise-peixaria-aroldo/",
-      "note": "Site com loja virtual (6 produtos reais) + análise + cockpit publicados em 24/12. Ressalva: divergência de horário Google × Instagram (confirmar antes de abordar pós-Natal).",
-      "priority": "alta",
-      "status_proposta": "nao_enviada",
-      "faixa_faturamento": "não verificado",
-      "recomendacao": "site+cockpit",
-      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
-      "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00",
-      "proprietario_provavel": "não verificado",
-      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
-      "whatsapp": "(47) 99959-2237",
-      "whatsapp_link": "https://wa.me/5547999592237",
-      "whatsapp_fonte": "Google Maps e placa da fachada (análise da Peixaria do Aroldo)",
-      "mensagem_abordagem": "Olá, equipe da Peixaria do Aroldo! Sou Ricardo Rückert, da Propus, e notei que a Peixaria tem nota 4,9 no Google, mas ainda não tinha site nem vitrine de pedidos online, e a bio do Instagram não tem link clicável para o WhatsApp. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-peixaria-aroldo/",
-      "mensagem_origem": "falha verificada no estudo local"
-    },
-    {
-      "id": "siloti",
-      "name": "Grupo Siloti",
-      "city": "São Francisco do Sul/SC",
-      "sector": "Agronegócio & Logística",
-      "stage": "cockpit_pronto",
-      "source": "previas/",
-      "siteUrl": "https://propus.ia.br/previas/site-siloti/",
-      "cockpitUrl": "https://propus.ia.br/previas/cockpit-siloti/",
-      "analiseUrl": null,
-      "note": "Site refinado e cockpit operacional no ar. Pronto para etapa de rascunho/abordagem.",
-      "priority": "alta",
-      "status_proposta": "nao_enviada",
-      "faixa_faturamento": "não verificado",
-      "recomendacao": "site+cockpit",
-      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
-      "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00",
-      "proprietario_provavel": "Jocelio Luiz Siloti e José Augusto Siloti (assinam comunicado do grupo)",
-      "proprietario_fonte": "Imprensa: Gazeta de Toledo, comunicado sobre a venda à Copacol (2023)",
-      "whatsapp": "(47) 99248-5741",
-      "whatsapp_link": "https://wa.me/5547992485741",
-      "whatsapp_fonte": "Site oficial da Siloti (central de atendimento)",
-      "mensagem_abordagem": "pendente",
-      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
-    },
-    {
-      "id": "academia-garcia",
-      "name": "Academia Garcia",
-      "city": "São Francisco do Sul/SC",
-      "sector": "Saúde & Fitness",
-      "stage": "rascunho_pronto",
-      "source": "previas/ + rascunho",
-      "siteUrl": "https://propus.ia.br/previas/site-academia-garcia/",
-      "cockpitUrl": "https://propus.ia.br/previas/cockpit-academia-garcia/",
-      "analiseUrl": null,
-      "note": "Site + cockpit no ar. Rascunho de abordagem e proposta de contrato aguardando decisão do Ricardo.",
-      "priority": "alta",
-      "status_proposta": "nao_enviada",
-      "faixa_faturamento": "estimativa ~R$ 38,5 mil/mês no cenário provável (~R$ 462 mil/ano); hipótese de expansão ~R$ 57,6 mil/mês (~R$ 691 mil/ano)",
-      "recomendacao": "site+cockpit",
-      "preco_sugerido": "Cockpit R$ 1.200/mês · site de brinde no pacote cockpit",
-      "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00",
-      "proprietario_provavel": "não verificado",
-      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
-      "whatsapp": "pendente",
-      "whatsapp_link": null,
-      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
-      "mensagem_abordagem": "Olá, equipe da Academia Garcia! Sou Ricardo Rückert, da Propus, e notei que quem procura \"Academia Garcia\" no Google encontra primeiro uma academia de Minas Gerais com o mesmo nome. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-academia-garcia/",
-      "mensagem_origem": "rascunho existente reaproveitado"
-    },
-    {
-      "id": "freitas",
-      "name": "Freitas Distribuidora",
-      "city": "Araquari/SC",
-      "sector": "Distribuição & Logística",
-      "stage": "rascunho_pronto",
-      "source": "previas/ + rascunho",
-      "siteUrl": "https://propus.ia.br/previas/site-freitas/",
-      "cockpitUrl": "https://propus.ia.br/previas/cockpit-freitas/",
-      "analiseUrl": null,
-      "note": "Site + cockpits multi-CD e Araquari no ar. Rascunho não enviado aguardando autorização.",
-      "priority": "alta",
-      "status_proposta": "nao_enviada",
-      "faixa_faturamento": "estimativa R$ 420–580 mi/ano no cenário provável (não divulgado publicamente)",
-      "recomendacao": "site+cockpit",
-      "preco_sugerido": "Cockpit R$ 2.400/mês (acima de R$ 10 mi; a faixa de R$ 3.000–3.600 é só para indústria acima de R$ 100 mi) · site de brinde no pacote cockpit",
-      "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00",
-      "proprietario_provavel": "não verificado",
-      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
-      "whatsapp": "(85) 9410-8567",
-      "whatsapp_link": "https://wa.me/558594108567",
-      "whatsapp_fonte": "Site oficial da Freitas (link 'Falar no WhatsApp'; o link do rodapé estava quebrado)",
-      "mensagem_abordagem": "Olá, equipe da Freitas Distribuidora! Sou Ricardo Rückert, da Propus, e notei que o link de WhatsApp do rodapé do site da Freitas está quebrado e retorna erro 404, e a página inicial não tem título principal (H1). Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-freitas/",
-      "mensagem_origem": "falha verificada no estudo local"
-    },
-    {
-      "id": "logimodal",
-      "name": "Logimodal",
-      "city": "São Francisco do Sul/SC",
-      "sector": "Logística Portuária",
-      "stage": "rascunho_pronto",
-      "source": "previas/ + rascunho",
-      "siteUrl": "https://propus.ia.br/previas/site-logimodal/",
+      "sector": "Hospedagem",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://previa-hotel-enseada-sfs.netlify.app/",
       "cockpitUrl": null,
       "analiseUrl": null,
-      "note": "Prévia de site no ar e rascunho pronto aguardando autorização de envio.",
-      "priority": "media",
+      "note": "Mensagem enviada, conforme relatório geral de 29/11/2026. Hotel recusou (agora é do Grupo Mar & Paz).",
+      "priority": "baixa",
+      "status_proposta": "enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "não levantado nesta varredura",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "não levantado nesta varredura",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://previa-hotel-enseada-sfs.netlify.app/"
+        }
+      ],
+      "data_entrega": "2026-11-29",
+      "data_entrega_aproximada": true,
+      "data_entrega_fonte": "data aproximada: prévia já no ar no relatório geral de 29/11/2026; data exata de publicação não registrada",
+      "ordem_entrega": 1
+    },
+    {
+      "id": "restaurante-container",
+      "name": "Restaurante Container",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Restaurante",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://previa-restaurante-container-sfs.netlify.app/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Mensagem enviada, conforme relatório geral de 29/11/2026. Aguardando resposta naquele registro.",
+      "priority": "baixa",
+      "status_proposta": "enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "não levantado nesta varredura",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "não levantado nesta varredura",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://previa-restaurante-container-sfs.netlify.app/"
+        }
+      ],
+      "data_entrega": "2026-11-29",
+      "data_entrega_aproximada": true,
+      "data_entrega_fonte": "data aproximada: prévia já no ar no relatório geral de 29/11/2026; data exata de publicação não registrada",
+      "ordem_entrega": 2
+    },
+    {
+      "id": "pousada-tia-sandra",
+      "name": "Pousada Cantinho da Tia Sandra",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Hospedagem",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://previa-pousada-tia-sandra-sfs.netlify.app/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Mensagem enviada, conforme relatório geral de 29/11/2026. Aguardando resposta naquele registro.",
+      "priority": "baixa",
+      "status_proposta": "enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "não levantado nesta varredura",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "não levantado nesta varredura",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://previa-pousada-tia-sandra-sfs.netlify.app/"
+        }
+      ],
+      "data_entrega": "2026-11-29",
+      "data_entrega_aproximada": true,
+      "data_entrega_fonte": "data aproximada: prévia já no ar no relatório geral de 29/11/2026; data exata de publicação não registrada",
+      "ordem_entrega": 3
+    },
+    {
+      "id": "pousada-felicio",
+      "name": "Pousada Felício",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Hospedagem",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://previa-pousada-felicio-sfs.netlify.app/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Mensagem enviada, conforme relatório geral de 29/11/2026. Aguardando resposta naquele registro.",
+      "priority": "baixa",
+      "status_proposta": "enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "não levantado nesta varredura",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "não levantado nesta varredura",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://previa-pousada-felicio-sfs.netlify.app/"
+        }
+      ],
+      "data_entrega": "2026-11-29",
+      "data_entrega_aproximada": true,
+      "data_entrega_fonte": "data aproximada: prévia já no ar no relatório geral de 29/11/2026; data exata de publicação não registrada",
+      "ordem_entrega": 4
+    },
+    {
+      "id": "restaurante-vo-rui",
+      "name": "Restaurante Vô Rui",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Restaurante",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://previa-restaurante-vo-rui-sfs.netlify.app/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Mensagem enviada, conforme relatório geral de 29/11/2026. Aguardando resposta naquele registro.",
+      "priority": "baixa",
+      "status_proposta": "enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "não levantado nesta varredura",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "não levantado nesta varredura",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://previa-restaurante-vo-rui-sfs.netlify.app/"
+        }
+      ],
+      "data_entrega": "2026-11-29",
+      "data_entrega_aproximada": true,
+      "data_entrega_fonte": "data aproximada: prévia já no ar no relatório geral de 29/11/2026; data exata de publicação não registrada",
+      "ordem_entrega": 5
+    },
+    {
+      "id": "porto-mediterraneo",
+      "name": "Porto Mediterrâneo",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Restaurante e adega",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://previa-porto-mediterraneo-sfs.netlify.app/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Mensagem enviada, conforme relatório geral de 29/11/2026. Aguardando resposta naquele registro.",
+      "priority": "baixa",
+      "status_proposta": "enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "não levantado nesta varredura",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "não levantado nesta varredura",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://previa-porto-mediterraneo-sfs.netlify.app/"
+        }
+      ],
+      "data_entrega": "2026-11-29",
+      "data_entrega_aproximada": true,
+      "data_entrega_fonte": "data aproximada: prévia já no ar no relatório geral de 29/11/2026; data exata de publicação não registrada",
+      "ordem_entrega": 6
+    },
+    {
+      "id": "locomotiva-barbearia",
+      "name": "Locomotiva Barbearia",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Barbearia",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://previa-locomotiva-barbearia-sfs.netlify.app/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Entrega anterior ao Cockpit Mestre, incluída na varredura de 24/12.",
+      "priority": "baixa",
       "status_proposta": "nao_enviada",
       "faixa_faturamento": "não verificado",
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
       "proprietario_provavel": "não verificado",
-      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "proprietario_fonte": "não levantado nesta varredura",
       "whatsapp": "pendente",
       "whatsapp_link": null,
-      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
-      "mensagem_abordagem": "Olá, equipe da Logimodal! Sou Ricardo Rückert, da Propus, e notei que a home do site logimodal.com.br não tem título principal (H1), mostra a descrição no Google cortada em \"Previous slide Next\" e não tem link de WhatsApp. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-logimodal/",
-      "mensagem_origem": "rascunho existente reaproveitado"
+      "whatsapp_fonte": "não levantado nesta varredura",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://previa-locomotiva-barbearia-sfs.netlify.app/"
+        }
+      ],
+      "data_entrega": "2026-11-29",
+      "data_entrega_aproximada": true,
+      "data_entrega_fonte": "data aproximada: prévia já no ar no relatório geral de 29/11/2026; data exata de publicação não registrada",
+      "ordem_entrega": 7
     },
     {
-      "id": "lla-armazens",
-      "name": "L.L.A. Armazéns Gerais",
+      "id": "escuna-maraike",
+      "name": "Escuna Maraike",
       "city": "São Francisco do Sul/SC",
-      "sector": "Armazenagem Portuária",
-      "stage": "rascunho_pronto",
-      "source": "previas/ + rascunho",
-      "siteUrl": "https://propus.ia.br/previas/site-lla-armazens/",
+      "sector": "Passeios de escuna",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://previa-escuna-maraike-sfs.netlify.app/",
       "cockpitUrl": null,
       "analiseUrl": null,
-      "note": "Prévia de site no ar e rascunho pronto aguardando autorização de envio.",
-      "priority": "media",
+      "note": "Entrega anterior ao Cockpit Mestre, incluída na varredura de 24/12.",
+      "priority": "baixa",
       "status_proposta": "nao_enviada",
       "faixa_faturamento": "não verificado",
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
       "proprietario_provavel": "não verificado",
-      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "proprietario_fonte": "não levantado nesta varredura",
       "whatsapp": "pendente",
       "whatsapp_link": null,
-      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
-      "mensagem_abordagem": "Olá, equipe da L.L.A. Armazéns Gerais! Sou Ricardo Rückert, da Propus, e notei que a L.L.A. ainda não tem site próprio em São Francisco do Sul. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-lla-armazens/",
-      "mensagem_origem": "rascunho existente reaproveitado"
+      "whatsapp_fonte": "não levantado nesta varredura",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://previa-escuna-maraike-sfs.netlify.app/"
+        }
+      ],
+      "data_entrega": "2026-11-29",
+      "data_entrega_aproximada": true,
+      "data_entrega_fonte": "data aproximada: prévia já no ar no relatório geral de 29/11/2026; data exata de publicação não registrada",
+      "ordem_entrega": 8
     },
     {
-      "id": "ourofertil",
-      "name": "Ourofértil",
+      "id": "pousada-vida-simples",
+      "name": "Pousada Vida Simples",
       "city": "São Francisco do Sul/SC",
-      "sector": "Fertilizantes & Agro",
-      "stage": "cockpit_pronto",
-      "source": "previas/",
-      "siteUrl": null,
-      "cockpitUrl": "https://propus.ia.br/previas/cockpit-ourofertil/",
+      "sector": "Hospedagem",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://previa-pousada-vida-simples-sfs.netlify.app/",
+      "cockpitUrl": null,
       "analiseUrl": null,
-      "note": "Cockpit executivo multi-unidades no ar (referência visual de marca).",
-      "priority": "media",
+      "note": "Entrega anterior ao Cockpit Mestre, incluída na varredura de 24/12.",
+      "priority": "baixa",
       "status_proposta": "nao_enviada",
       "faixa_faturamento": "não verificado",
-      "recomendacao": "cockpit",
+      "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
       "proprietario_provavel": "não verificado",
-      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "proprietario_fonte": "não levantado nesta varredura",
       "whatsapp": "pendente",
       "whatsapp_link": null,
-      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "whatsapp_fonte": "não levantado nesta varredura",
       "mensagem_abordagem": "pendente",
-      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://previa-pousada-vida-simples-sfs.netlify.app/"
+        }
+      ],
+      "data_entrega": "2026-11-29",
+      "data_entrega_aproximada": true,
+      "data_entrega_fonte": "data aproximada: prévia já no ar no relatório geral de 29/11/2026; data exata de publicação não registrada",
+      "ordem_entrega": 9
+    },
+    {
+      "id": "burger-house",
+      "name": "Burger House",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Hamburgueria",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://previa-burger-house-sfs.netlify.app/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Entrega anterior ao Cockpit Mestre, incluída na varredura de 24/12.",
+      "priority": "baixa",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "não levantado nesta varredura",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "não levantado nesta varredura",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://previa-burger-house-sfs.netlify.app/"
+        }
+      ],
+      "data_entrega": "2026-11-29",
+      "data_entrega_aproximada": true,
+      "data_entrega_fonte": "data aproximada: prévia já no ar no relatório geral de 29/11/2026; data exata de publicação não registrada",
+      "ordem_entrega": 10
+    },
+    {
+      "id": "dogueria-da-fabi",
+      "name": "Dogueria da Fábi",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Alimentação",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://previa-dogueria-da-fabi-sfs.netlify.app/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Entrega anterior ao Cockpit Mestre, incluída na varredura de 24/12.",
+      "priority": "baixa",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "não levantado nesta varredura",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "não levantado nesta varredura",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://previa-dogueria-da-fabi-sfs.netlify.app/"
+        }
+      ],
+      "data_entrega": "2026-11-29",
+      "data_entrega_aproximada": true,
+      "data_entrega_fonte": "data aproximada: prévia já no ar no relatório geral de 29/11/2026; data exata de publicação não registrada",
+      "ordem_entrega": 11
+    },
+    {
+      "id": "stocco-sorvetes",
+      "name": "Stocco Sorvetes",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Sorveteria",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://previa-stocco-sorvetes-sfs.netlify.app/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Entrega anterior ao Cockpit Mestre, incluída na varredura de 24/12.",
+      "priority": "baixa",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "não levantado nesta varredura",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "não levantado nesta varredura",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://previa-stocco-sorvetes-sfs.netlify.app/"
+        }
+      ],
+      "data_entrega": "2026-11-29",
+      "data_entrega_aproximada": true,
+      "data_entrega_fonte": "data aproximada: prévia já no ar no relatório geral de 29/11/2026; data exata de publicação não registrada",
+      "ordem_entrega": 12
+    },
+    {
+      "id": "studio-emanuelle",
+      "name": "Studio Emanuelle Barbosa",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Beleza e estética",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://previa-studio-emanuelle-sfs.netlify.app/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Entrega anterior ao Cockpit Mestre, incluída na varredura de 24/12.",
+      "priority": "baixa",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "não levantado nesta varredura",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "não levantado nesta varredura",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://previa-studio-emanuelle-sfs.netlify.app/"
+        }
+      ],
+      "data_entrega": "2026-11-29",
+      "data_entrega_aproximada": true,
+      "data_entrega_fonte": "data aproximada: prévia já no ar no relatório geral de 29/11/2026; data exata de publicação não registrada",
+      "ordem_entrega": 13
+    },
+    {
+      "id": "company-calcados",
+      "name": "Company Calçados",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Loja de calçados",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://previa-company-calcados-sfs.netlify.app/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Entrega anterior ao Cockpit Mestre, incluída na varredura de 24/12.",
+      "priority": "baixa",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "não levantado nesta varredura",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "não levantado nesta varredura",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://previa-company-calcados-sfs.netlify.app/"
+        }
+      ],
+      "data_entrega": "2026-11-29",
+      "data_entrega_aproximada": true,
+      "data_entrega_fonte": "data aproximada: prévia já no ar no relatório geral de 29/11/2026; data exata de publicação não registrada",
+      "ordem_entrega": 14
+    },
+    {
+      "id": "agropet-barao",
+      "name": "AgroPet Barão",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Pet shop",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://previa-agropet-barao-sfs.netlify.app/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Entrega anterior ao Cockpit Mestre, incluída na varredura de 24/12.",
+      "priority": "baixa",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "não levantado nesta varredura",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "não levantado nesta varredura",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://previa-agropet-barao-sfs.netlify.app/"
+        }
+      ],
+      "data_entrega": "2026-11-29",
+      "data_entrega_aproximada": true,
+      "data_entrega_fonte": "data aproximada: prévia já no ar no relatório geral de 29/11/2026; data exata de publicação não registrada",
+      "ordem_entrega": 15
+    },
+    {
+      "id": "weiss-clinica",
+      "name": "Weiss Clínica Odontológica",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Clínica odontológica",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://previa-weiss-clinica-sfs.netlify.app/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Entrega anterior ao Cockpit Mestre, incluída na varredura de 24/12.",
+      "priority": "baixa",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "não levantado nesta varredura",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "não levantado nesta varredura",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://previa-weiss-clinica-sfs.netlify.app/"
+        }
+      ],
+      "data_entrega": "2026-11-29",
+      "data_entrega_aproximada": true,
+      "data_entrega_fonte": "data aproximada: prévia já no ar no relatório geral de 29/11/2026; data exata de publicação não registrada",
+      "ordem_entrega": 16
+    },
+    {
+      "id": "mamma-carmela",
+      "name": "Mamma Carmela",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Restaurante",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://souphit.github.io/mamma-carmela/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Entrega anterior ao Cockpit Mestre, incluída na varredura de 24/12.",
+      "priority": "baixa",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "não levantado nesta varredura",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "não levantado nesta varredura",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://souphit.github.io/mamma-carmela/"
+        }
+      ],
+      "data_entrega": "2026-11-30T11:07-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (mamma-carmela)",
+      "ordem_entrega": 17
+    },
+    {
+      "id": "odonto-barao",
+      "name": "Odonto Barão SFS",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Clínica odontológica",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://souphit.github.io/odonto-barao/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Entrega anterior ao Cockpit Mestre, incluída na varredura de 24/12.",
+      "priority": "baixa",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "não levantado nesta varredura",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "não levantado nesta varredura",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://souphit.github.io/odonto-barao/"
+        }
+      ],
+      "data_entrega": "2026-11-30T11:07-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (odonto-barao)",
+      "ordem_entrega": 18
+    },
+    {
+      "id": "porks-pizzaria",
+      "name": "Pork's Pizzaria",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Pizzaria",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://souphit.github.io/porks-pizzaria/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Entrega anterior ao Cockpit Mestre, incluída na varredura de 24/12.",
+      "priority": "baixa",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "não levantado nesta varredura",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "não levantado nesta varredura",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://souphit.github.io/porks-pizzaria/"
+        }
+      ],
+      "data_entrega": "2026-11-30T11:07-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (porks-pizzaria)",
+      "ordem_entrega": 19
+    },
+    {
+      "id": "barbearia-eferson",
+      "name": "Barbearia do Eferson",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Barbearia",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://souphit.github.io/barbearia-do-eferson/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Entregue (permuta, sem cobrança em dinheiro), conforme painel de clientes.",
+      "priority": "baixa",
+      "status_proposta": "fechada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "não levantado nesta varredura",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "não levantado nesta varredura",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://souphit.github.io/barbearia-do-eferson/"
+        }
+      ],
+      "data_entrega": "2026-11-30T15:40-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (barbearia-do-eferson)",
+      "ordem_entrega": 20
+    },
+    {
+      "id": "danny-games",
+      "name": "Danny Games",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Assistência técnica",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://souphit.github.io/danny-games/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Entrega anterior ao Cockpit Mestre, incluída na varredura de 24/12.",
+      "priority": "baixa",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "não levantado nesta varredura",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "não levantado nesta varredura",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://souphit.github.io/danny-games/"
+        }
+      ],
+      "data_entrega": "2026-12-02T20:51-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (danny-games)",
+      "ordem_entrega": 21
+    },
+    {
+      "id": "noticego",
+      "name": "Noticego",
+      "city": "não informado",
+      "sector": "Jornalismo digital",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://souphit.github.io/noticego/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Entrega anterior ao Cockpit Mestre, incluída na varredura de 24/12.",
+      "priority": "baixa",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "não levantado nesta varredura",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "não levantado nesta varredura",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://souphit.github.io/noticego/"
+        }
+      ],
+      "data_entrega": "2026-12-02T23:29-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (noticego)",
+      "ordem_entrega": 22
+    },
+    {
+      "id": "multiseg",
+      "name": "Multiseg Equipamentos de Segurança",
+      "city": "Joinville/SC",
+      "sector": "EPIs e combate a incêndio",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://souphit.github.io/multiseg/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Entrega anterior ao Cockpit Mestre, incluída na varredura de 24/12.",
+      "priority": "baixa",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "não levantado nesta varredura",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "não levantado nesta varredura",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://souphit.github.io/multiseg/"
+        }
+      ],
+      "data_entrega": "2026-12-02T23:46-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (multiseg)",
+      "ordem_entrega": 23
+    },
+    {
+      "id": "extinflex",
+      "name": "Grupo Extinflex",
+      "city": "Curitiba/PR",
+      "sector": "Extintores e treinamentos",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://souphit.github.io/extinflex/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Entrega anterior ao Cockpit Mestre, incluída na varredura de 24/12.",
+      "priority": "baixa",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "não levantado nesta varredura",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "não levantado nesta varredura",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://souphit.github.io/extinflex/"
+        }
+      ],
+      "data_entrega": "2026-12-03T00:47-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (extinflex)",
+      "ordem_entrega": 24
+    },
+    {
+      "id": "fancar",
+      "name": "Grupo Fancar",
+      "city": "Paraná e Mato Grosso",
+      "sector": "Concessionárias",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://souphit.github.io/fancar/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Entrega anterior ao Cockpit Mestre, incluída na varredura de 24/12.",
+      "priority": "baixa",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "não levantado nesta varredura",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "não levantado nesta varredura",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://souphit.github.io/fancar/"
+        }
+      ],
+      "data_entrega": "2026-12-03T00:49-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (fancar)",
+      "ordem_entrega": 25
+    },
+    {
+      "id": "carlessi",
+      "name": "Grupo Carlessi",
+      "city": "Santa Catarina",
+      "sector": "Comercial, construtora e consórcio",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://souphit.github.io/carlessi/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Entrega anterior ao Cockpit Mestre, incluída na varredura de 24/12.",
+      "priority": "baixa",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "não levantado nesta varredura",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "não levantado nesta varredura",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://souphit.github.io/carlessi/"
+        }
+      ],
+      "data_entrega": "2026-12-03T00:53-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (carlessi)",
+      "ordem_entrega": 26
+    },
+    {
+      "id": "fill-barbearia",
+      "name": "Fill Barbearia",
+      "city": "São Francisco do Sul/SC (Rocio Pequeno)",
+      "sector": "Barbearia",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://souphit.github.io/fill-barbearia/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Entrega anterior ao Cockpit Mestre, incluída na varredura de 24/12.",
+      "priority": "baixa",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "não levantado nesta varredura",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "não levantado nesta varredura",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://souphit.github.io/fill-barbearia/"
+        }
+      ],
+      "data_entrega": "2026-12-15T18:59-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (fill-barbearia)",
+      "ordem_entrega": 27
+    },
+    {
+      "id": "nobre-projetos",
+      "name": "Nobre Projetos",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Engenharia e arquitetura",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://souphit.github.io/nobre-projetos/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Entrega anterior ao Cockpit Mestre, incluída na varredura de 24/12.",
+      "priority": "baixa",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "não levantado nesta varredura",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "não levantado nesta varredura",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://souphit.github.io/nobre-projetos/"
+        }
+      ],
+      "data_entrega": "2026-12-15T20:06-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (nobre-projetos)",
+      "ordem_entrega": 28
+    },
+    {
+      "id": "instaltech-energia-solar",
+      "name": "Instaltech Energia Solar",
+      "city": "Joinville/SC",
+      "sector": "Energia solar",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://souphit.github.io/instaltech-energia-solar/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Entrega anterior ao Cockpit Mestre, incluída na varredura de 24/12.",
+      "priority": "baixa",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "não levantado nesta varredura",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "não levantado nesta varredura",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://souphit.github.io/instaltech-energia-solar/"
+        }
+      ],
+      "data_entrega": "2026-12-15T22:57-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (instaltech-energia-solar)",
+      "ordem_entrega": 29
+    },
+    {
+      "id": "global-intermodal",
+      "name": "Global Intermodal",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Terminal retroportuário",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://souphit.github.io/global-intermodal/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Entrega anterior ao Cockpit Mestre, incluída na varredura de 24/12.",
+      "priority": "baixa",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "não levantado nesta varredura",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "não levantado nesta varredura",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://souphit.github.io/global-intermodal/"
+        }
+      ],
+      "data_entrega": "2026-12-16T01:07-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (global-intermodal)",
+      "ordem_entrega": 30
     },
     {
       "id": "primeway-logistica",
@@ -541,7 +1414,7 @@
       "analiseUrl": null,
       "note": "Site e cockpit mini-TMS no ar.",
       "priority": "media",
-      "status_proposta": "nao_enviada",
+      "status_proposta": "fechada",
       "faixa_faturamento": "até R$ 1 mi (referência do próprio Ricardo: \"tipo Primeway\"; faturamento não público)",
       "recomendacao": "site+cockpit",
       "preco_sugerido": "Cockpit R$ 1.800/mês · site de brinde no pacote cockpit",
@@ -553,111 +1426,206 @@
       "whatsapp_link": "https://wa.me/5547997934464",
       "whatsapp_fonte": "Instagram e site da Primeway (wa.me/5547997934464)",
       "mensagem_abordagem": "Olá, equipe da Primeway Logística! Sou Ricardo Rückert, da Propus, e notei que o domínio que a Primeway já paga mostrava uma página de erro em vez de um site. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-primeway-logistica/",
-      "mensagem_origem": "falha verificada no estudo local"
+      "mensagem_origem": "falha verificada no estudo local",
+      "entregas": [
+        {
+          "tipo": "Site (1ª prévia)",
+          "url": "https://souphit.github.io/primeway-logistica/"
+        },
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-primeway-logistica/"
+        },
+        {
+          "tipo": "Cockpit",
+          "url": "https://propus.ia.br/previas/cockpit-primeway-logistica/"
+        }
+      ],
+      "data_entrega": "2026-12-16T19:05-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (primeway-logistica, previas/cockpit-primeway-logistica)",
+      "fechamento_obs": "Site institucional fechado (confirmado pelo Ricardo em 22/12/2026, painel de clientes). Cockpit não fechado.",
+      "ordem_entrega": 31
     },
     {
-      "id": "iss",
-      "name": "ISS · Operações & Segurança Portuária",
-      "city": "São Francisco do Sul/SC",
-      "sector": "Portos & Segurança",
-      "stage": "cockpit_pronto",
-      "source": "previas/",
-      "siteUrl": "https://propus.ia.br/previas/site-iss-9m4p2v/",
-      "cockpitUrl": "https://propus.ia.br/previas/cockpit-iss-v2-3r9k5m/",
-      "analiseUrl": "https://propus.ia.br/previas/analise-iss/",
-      "note": "Site, análise e cockpit v2 no ar. Domínio/Sidney pendente de decisão.",
-      "priority": "media",
-      "status_proposta": "nao_enviada",
-      "faixa_faturamento": "não verificado",
-      "recomendacao": "site+cockpit",
-      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
-      "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00",
-      "proprietario_provavel": "não verificado",
-      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
-      "whatsapp": "pendente",
-      "whatsapp_link": null,
-      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
-      "mensagem_abordagem": "Olá, equipe da ISS! Sou Ricardo Rückert, da Propus, e notei que o site latam.issivs.com pesa cerca de 337 KB, quase 7 vezes o limite recomendado de 50 KB, com 57 scripts. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-iss-9m4p2v/",
-      "mensagem_origem": "falha verificada no estudo local"
-    },
-    {
-      "id": "paula-huller",
-      "name": "Paula Huller Confeitaria",
-      "city": "Joinville/SC",
-      "sector": "Alimentos & Confeitaria",
-      "stage": "cockpit_pronto",
-      "source": "previas/",
-      "siteUrl": "https://propus.ia.br/previas/site-paula-huller/",
-      "cockpitUrl": "https://propus.ia.br/previas/cockpit-paula-huller-tmdmy3/",
+      "id": "partnership-logistica",
+      "name": "Partnership Serviços Logísticos",
+      "city": "Araquari/SC",
+      "sector": "Armazenagem e logística",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://souphit.github.io/partnership-logistica/",
+      "cockpitUrl": null,
       "analiseUrl": null,
-      "note": "Site com montador interativo de bolo + cockpit no ar.",
-      "priority": "media",
-      "status_proposta": "nao_enviada",
-      "faixa_faturamento": "não verificado",
-      "recomendacao": "site+cockpit",
-      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
-      "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00",
-      "proprietario_provavel": "não verificado",
-      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
-      "whatsapp": "(47) 99929-7347",
-      "whatsapp_link": "https://wa.me/5547999297347",
-      "whatsapp_fonte": "Instagram oficial @paula_huller",
-      "mensagem_abordagem": "pendente",
-      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
-    },
-    {
-      "id": "ig-td",
-      "name": "I&G Transmissão e Distribuição de Energia",
-      "city": "Joinville/SC",
-      "sector": "Energia & Engenharia",
-      "stage": "cockpit_pronto",
-      "source": "previas/",
-      "siteUrl": "https://propus.ia.br/previas/site-ig-td/",
-      "cockpitUrl": "https://propus.ia.br/previas/cockpit-ig-td/",
-      "analiseUrl": null,
-      "note": "Site e cockpit no ar.",
+      "note": "Entrega anterior ao Cockpit Mestre, incluída na varredura de 24/12.",
       "priority": "baixa",
       "status_proposta": "nao_enviada",
-      "faixa_faturamento": "receita acumulada de 2026 de R$ 1,9 mi em 10 meses (RMA público); anualização estimada ~R$ 2,3 mi",
-      "recomendacao": "site+cockpit",
-      "preco_sugerido": "Cockpit R$ 1.800–2.400/mês (faixa a confirmar · hipótese) · site de brinde no pacote cockpit",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
       "proprietario_provavel": "não verificado",
-      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "proprietario_fonte": "não levantado nesta varredura",
       "whatsapp": "pendente",
       "whatsapp_link": null,
-      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "whatsapp_fonte": "não levantado nesta varredura",
       "mensagem_abordagem": "pendente",
-      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://souphit.github.io/partnership-logistica/"
+        }
+      ],
+      "data_entrega": "2026-12-16T20:47-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (partnership-logistica)",
+      "ordem_entrega": 32
     },
     {
-      "id": "master-operacoes",
-      "name": "Master Operações Portuárias",
+      "id": "eleanor",
+      "name": "Banda Eleanor",
       "city": "São Francisco do Sul/SC",
-      "sector": "Operações Portuárias",
-      "stage": "cockpit_pronto",
-      "source": "previas/",
-      "siteUrl": null,
-      "cockpitUrl": "https://propus.ia.br/previas/cockpit-master/",
+      "sector": "Banda para eventos",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://propus.ia.br/previas/eleanor/",
+      "cockpitUrl": null,
       "analiseUrl": null,
-      "note": "Cockpit multi-portos no ar.",
+      "note": "Entrega anterior ao Cockpit Mestre, incluída na varredura de 24/12.",
+      "priority": "baixa",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "não levantado nesta varredura",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "não levantado nesta varredura",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/eleanor/"
+        }
+      ],
+      "data_entrega": "2026-12-17T22:07-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/eleanor)",
+      "ordem_entrega": 33
+    },
+    {
+      "id": "racional-contabilidade",
+      "name": "Racional Contabilidade",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Contabilidade",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": "https://propus.ia.br/previas/racional-contabilidade/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Entrega anterior ao Cockpit Mestre, incluída na varredura de 24/12.",
+      "priority": "baixa",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "não levantado nesta varredura",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "não levantado nesta varredura",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/racional-contabilidade/"
+        }
+      ],
+      "data_entrega": "2026-12-18T19:37-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/racional-contabilidade)",
+      "ordem_entrega": 34
+    },
+    {
+      "id": "bunge-alimentos",
+      "name": "Bunge Alimentos · Cockpit Terminal Graneleiro",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Terminal graneleiro",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": null,
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-graneleiro-sfs/",
+      "analiseUrl": null,
+      "note": "Entrega anterior ao Cockpit Mestre, incluída na varredura de 24/12.",
       "priority": "baixa",
       "status_proposta": "nao_enviada",
       "faixa_faturamento": "não verificado",
       "recomendacao": "cockpit",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
       "proprietario_provavel": "não verificado",
-      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "proprietario_fonte": "não levantado nesta varredura",
       "whatsapp": "pendente",
       "whatsapp_link": null,
-      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "whatsapp_fonte": "não levantado nesta varredura",
       "mensagem_abordagem": "pendente",
-      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Cockpit",
+          "url": "https://propus.ia.br/previas/cockpit-graneleiro-sfs/"
+        }
+      ],
+      "data_entrega": "2026-12-18T20:39-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/cockpit-graneleiro-sfs)",
+      "ordem_entrega": 35
+    },
+    {
+      "id": "extra-cargo",
+      "name": "Extra Cargo · Cockpit Armazém de Fertilizantes",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Armazém de fertilizantes",
+      "stage": "previa_pronta",
+      "source": "varredura de entregas 24/12",
+      "siteUrl": null,
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-fertilizantes-sfs/",
+      "analiseUrl": null,
+      "note": "Entrega anterior ao Cockpit Mestre, incluída na varredura de 24/12.",
+      "priority": "baixa",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "cockpit",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:38:44-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "não levantado nesta varredura",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "não levantado nesta varredura",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "não levantado nesta varredura",
+      "entregas": [
+        {
+          "tipo": "Cockpit",
+          "url": "https://propus.ia.br/previas/cockpit-fertilizantes-sfs/"
+        }
+      ],
+      "data_entrega": "2026-12-18T20:55-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/cockpit-fertilizantes-sfs)",
+      "ordem_entrega": 36
     },
     {
       "id": "terlogs-sfs",
@@ -683,7 +1651,89 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "pendente",
-      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais",
+      "entregas": [
+        {
+          "tipo": "Cockpit",
+          "url": "https://propus.ia.br/previas/cockpit-terlogs-sfs/"
+        }
+      ],
+      "data_entrega": "2026-12-18T21:23-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/cockpit-terlogs-sfs)",
+      "ordem_entrega": 37
+    },
+    {
+      "id": "ourofertil",
+      "name": "Ourofértil",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Fertilizantes & Agro",
+      "stage": "cockpit_pronto",
+      "source": "previas/",
+      "siteUrl": null,
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-ourofertil/",
+      "analiseUrl": null,
+      "note": "Cockpit executivo multi-unidades no ar (referência visual de marca).",
+      "priority": "media",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "cockpit",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais",
+      "entregas": [
+        {
+          "tipo": "Cockpit",
+          "url": "https://propus.ia.br/previas/cockpit-ourofertil/"
+        }
+      ],
+      "data_entrega": "2026-12-18T21:41-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/cockpit-ourofertil)",
+      "ordem_entrega": 38
+    },
+    {
+      "id": "master-operacoes",
+      "name": "Master Operações Portuárias",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Operações Portuárias",
+      "stage": "cockpit_pronto",
+      "source": "previas/",
+      "siteUrl": null,
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-master/",
+      "analiseUrl": null,
+      "note": "Cockpit multi-portos no ar.",
+      "priority": "baixa",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "cockpit",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais",
+      "entregas": [
+        {
+          "tipo": "Cockpit",
+          "url": "https://propus.ia.br/previas/cockpit-master/"
+        }
+      ],
+      "data_entrega": "2026-12-18T22:41-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/cockpit-master)",
+      "ordem_entrega": 39
     },
     {
       "id": "eleva-quimica",
@@ -709,7 +1759,101 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "pendente",
-      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais",
+      "entregas": [
+        {
+          "tipo": "Cockpit",
+          "url": "https://propus.ia.br/previas/cockpit-eleva-quimica/"
+        }
+      ],
+      "data_entrega": "2026-12-18T22:52-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/cockpit-eleva-quimica)",
+      "ordem_entrega": 40
+    },
+    {
+      "id": "cotracarg",
+      "name": "Cotracarg · Transportes e Logística Portuária",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Logística Portuária",
+      "stage": "rascunho_pronto",
+      "source": "previas/ + rascunho WhatsApp",
+      "siteUrl": "https://propus.ia.br/previas/site-cotracarg/",
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-cotracarg/",
+      "analiseUrl": "https://propus.ia.br/previas/analise-cotracarg/",
+      "note": "Site v2.2 + cockpit + análise no ar. Rascunho para Valdecir pronto (sugestão de envio: 26–27/12). Ressalva: cortar 2 trechos de vídeo com pessoas; horários de fim de semana a confirmar.",
+      "priority": "alta",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "acima de R$ 71 mi em 2025 (dado da análise Propus, auditoria externa)",
+      "recomendacao": "site+cockpit",
+      "preco_sugerido": "Cockpit R$ 2.400/mês · site de brinde no pacote cockpit",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "Valdecir de Mira (presidente)",
+      "proprietario_fonte": "Site oficial da Cotracarg e Balanço Social 2025",
+      "whatsapp": "(47) 99265-6826",
+      "whatsapp_link": "https://wa.me/5547992656826",
+      "whatsapp_fonte": "Site oficial da Cotracarg, página de contato (WhatsApp: (47) 9 9265-6826)",
+      "mensagem_abordagem": "Olá, equipe da Cotracarg! Sou Ricardo Rückert, da Propus, e notei que a página inicial do site cotracarg.com.br está sem título principal (H1), pesa cerca de 231 KB e ainda exibe textos de exemplo \"Lorem ipsum\". Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-cotracarg/",
+      "mensagem_origem": "falha verificada no estudo local",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-cotracarg/"
+        },
+        {
+          "tipo": "Cockpit",
+          "url": "https://propus.ia.br/previas/cockpit-cotracarg/"
+        },
+        {
+          "tipo": "Análise",
+          "url": "https://propus.ia.br/previas/analise-cotracarg/"
+        }
+      ],
+      "data_entrega": "2026-12-21T16:39-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/cockpit-cotracarg, previas/site-cotracarg, previas/analise-cotracarg)",
+      "ordem_entrega": 41
+    },
+    {
+      "id": "ig-td",
+      "name": "I&G Transmissão e Distribuição de Energia",
+      "city": "Joinville/SC",
+      "sector": "Energia & Engenharia",
+      "stage": "cockpit_pronto",
+      "source": "previas/",
+      "siteUrl": "https://propus.ia.br/previas/site-ig-td/",
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-ig-td/",
+      "analiseUrl": null,
+      "note": "Site e cockpit no ar.",
+      "priority": "baixa",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "receita acumulada de 2026 de R$ 1,9 mi em 10 meses (RMA público); anualização estimada ~R$ 2,3 mi",
+      "recomendacao": "site+cockpit",
+      "preco_sugerido": "Cockpit R$ 1.800–2.400/mês (faixa a confirmar · hipótese) · site de brinde no pacote cockpit",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-ig-td/"
+        },
+        {
+          "tipo": "Cockpit",
+          "url": "https://propus.ia.br/previas/cockpit-ig-td/"
+        }
+      ],
+      "data_entrega": "2026-12-22T23:41-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/cockpit-ig-td)",
+      "ordem_entrega": 42
     },
     {
       "id": "sflog",
@@ -735,7 +1879,17 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "Olá, equipe da SFLOG! Sou Ricardo Rückert, da Propus, e notei que o site oficial da SFLOG (sflog.com.br) está fora do ar, e quem clica no link das duas unidades no Google Maps chega a uma página que não abre. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-sflog/",
-      "mensagem_origem": "rascunho existente reaproveitado"
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-sflog/"
+        }
+      ],
+      "data_entrega": "2026-12-23T01:50-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-sflog)",
+      "ordem_entrega": 43
     },
     {
       "id": "sulmare",
@@ -761,7 +1915,17 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "Olá, equipe da Sulmare Serviços Marítimos S/A! Sou Ricardo Rückert, da Propus, e notei que o domínio oficial da Sulmare (sulmare.com.br) exibe \"Domínio não encontrado\" e erro de certificado SSL, inclusive para quem clica pelo Google Maps. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-sulmare/",
-      "mensagem_origem": "rascunho existente reaproveitado"
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-sulmare/"
+        }
+      ],
+      "data_entrega": "2026-12-23T02:20-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-sulmare)",
+      "ordem_entrega": 44
     },
     {
       "id": "tecnogran",
@@ -787,33 +1951,17 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "Olá, equipe da Tecnogran Agronutrientes Ltda! Sou Ricardo Rückert, da Propus, e notei que a página inicial da Tecnogran está com uma trava \"noindex\" que pede ao Google para esconder o site, e o botão \"Conheça nossos produtos\" leva a uma página de erro 404. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-tecnogran/",
-      "mensagem_origem": "rascunho existente reaproveitado"
-    },
-    {
-      "id": "glinfertil",
-      "name": "Glinfértil Fertilizantes",
-      "city": "São Francisco do Sul/SC",
-      "sector": "Agronegócio",
-      "stage": "evitada",
-      "source": "fila-5-empresas/status.json (#4)",
-      "siteUrl": null,
-      "cockpitUrl": null,
-      "analiseUrl": null,
-      "note": "Fila #4 · Evitada no pré-filtro público de risco (restrição relevante).",
-      "priority": "baixa",
-      "status_proposta": "nao_enviada",
-      "faixa_faturamento": "não verificado",
-      "recomendacao": "site",
-      "preco_sugerido": "Não ofertar (empresa evitada)",
-      "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00",
-      "proprietario_provavel": "não verificado",
-      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
-      "whatsapp": "pendente",
-      "whatsapp_link": null,
-      "whatsapp_fonte": "empresa evitada",
-      "mensagem_abordagem": "Não preparar abordagem (empresa evitada).",
-      "mensagem_origem": "pré-filtro de risco ou decisão do Ricardo"
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-tecnogran/"
+        }
+      ],
+      "data_entrega": "2026-12-23T02:52-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-tecnogran)",
+      "ordem_entrega": 45
     },
     {
       "id": "clinica-ceipe",
@@ -839,7 +1987,61 @@
       "whatsapp_link": "https://wa.me/5547991759457",
       "whatsapp_fonte": "Site da Clínica CEIPE (WhatsApp listado, não clicável)",
       "mensagem_abordagem": "Olá, equipe da Clínica CEIPE! Sou Ricardo Rückert, da Propus, e notei que o site da Clínica CEIPE mostra marcas de código \"-->\" na tela inicial e o WhatsApp não está clicável. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-clinica-ceipe/",
-      "mensagem_origem": "rascunho existente reaproveitado"
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-clinica-ceipe/"
+        }
+      ],
+      "data_entrega": "2026-12-23T03:26-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-clinica-ceipe)",
+      "ordem_entrega": 46
+    },
+    {
+      "id": "paula-huller",
+      "name": "Paula Huller Confeitaria",
+      "city": "Joinville/SC",
+      "sector": "Alimentos & Confeitaria",
+      "stage": "cockpit_pronto",
+      "source": "previas/",
+      "siteUrl": "https://propus.ia.br/previas/site-paula-huller/",
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-paula-huller-tmdmy3/",
+      "analiseUrl": null,
+      "note": "Site com montador interativo de bolo + cockpit no ar.",
+      "priority": "media",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site+cockpit",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "(47) 99929-7347",
+      "whatsapp_link": "https://wa.me/5547999297347",
+      "whatsapp_fonte": "Instagram oficial @paula_huller",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-paula-huller/"
+        },
+        {
+          "tipo": "Cockpit",
+          "url": "https://propus.ia.br/previas/cockpit-paula-huller-tmdmy3/"
+        },
+        {
+          "tipo": "E-book (PDF)",
+          "url": "https://propus.ia.br/previas/ebook-paula-huller/"
+        }
+      ],
+      "data_entrega": "2026-12-23T03:43-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-paula-huller)",
+      "ordem_entrega": 47
     },
     {
       "id": "alberton-usinagem",
@@ -865,7 +2067,17 @@
       "whatsapp_link": "https://wa.me/5547984079859",
       "whatsapp_fonte": "Site oficial da Alberton (link de WhatsApp)",
       "mensagem_abordagem": "Olá, equipe da Alberton Usinagem! Sou Ricardo Rückert, da Propus, e notei que o título do site da Alberton ainda aparece vinculado ao \"| CuboGuia\" e o parque de Centros CNC Romi Discovery fica fora da primeira dobra. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-alberton-usinagem/",
-      "mensagem_origem": "rascunho existente reaproveitado"
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-alberton-usinagem/"
+        }
+      ],
+      "data_entrega": "2026-12-23T03:50-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-alberton-usinagem)",
+      "ordem_entrega": 48
     },
     {
       "id": "rf-log",
@@ -891,7 +2103,17 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "Olá, equipe da R & F Log! Sou Ricardo Rückert, da Propus, e notei que o site rflogistic.com.br não abre em HTTPS, só em HTTP, e não tem botão direto de WhatsApp. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-rf-log/",
-      "mensagem_origem": "falha verificada no estudo local"
+      "mensagem_origem": "falha verificada no estudo local",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-rf-log/"
+        }
+      ],
+      "data_entrega": "2026-12-23T04:57-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-rf-log)",
+      "ordem_entrega": 49
     },
     {
       "id": "cacer-despachante",
@@ -917,7 +2139,17 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "Olá, equipe da Cacer Comissária! Sou Ricardo Rückert, da Propus, e notei que o site da Cacer aparece no Google com o título grafado errado (\"São Franscisco\") e a última notícia está parada desde 2022. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-cacer-despachante/",
-      "mensagem_origem": "rascunho existente reaproveitado"
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-cacer-despachante/"
+        }
+      ],
+      "data_entrega": "2026-12-23T05:27-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-cacer-despachante)",
+      "ordem_entrega": 50
     },
     {
       "id": "gtf-ferramentaria",
@@ -943,7 +2175,17 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "Olá, equipe da GTF Ferramentaria (GTF Industrial)! Sou Ricardo Rückert, da Propus, e notei que a home da GTF leva mais de 4 segundos para abrir e a página de contato mostra o endereço com um dígito faltando (\"661\" em vez de \"6.616\"). Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-gtf-ferramentaria/",
-      "mensagem_origem": "rascunho existente reaproveitado"
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-gtf-ferramentaria/"
+        }
+      ],
+      "data_entrega": "2026-12-23T05:57-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-gtf-ferramentaria)",
+      "ordem_entrega": 51
     },
     {
       "id": "fb-moldes",
@@ -969,7 +2211,17 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "Olá, equipe da FB Moldes! Sou Ricardo Rückert, da Propus, e notei que o site da FB Moldes exibe \"Termoplásticoe\" no menu, \"orçamente\" no contato e datas de 2021 nos serviços. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-fb-moldes/",
-      "mensagem_origem": "rascunho existente reaproveitado"
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-fb-moldes/"
+        }
+      ],
+      "data_entrega": "2026-12-23T06:27-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-fb-moldes)",
+      "ordem_entrega": 52
     },
     {
       "id": "perfecton-usinagem",
@@ -995,7 +2247,17 @@
       "whatsapp_link": "https://wa.me/5547999289621",
       "whatsapp_fonte": "Site oficial da Perfecton (WhatsApp em texto)",
       "mensagem_abordagem": "Olá, equipe da Perfecton Usinagem e Caldeiraria! Sou Ricardo Rückert, da Propus, e notei que o título do site da Perfecton não cita caldeiraria, moldes nem Joinville, a aba Blog está vazia e o WhatsApp não é clicável. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-perfecton-usinagem/",
-      "mensagem_origem": "rascunho existente reaproveitado"
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-perfecton-usinagem/"
+        }
+      ],
+      "data_entrega": "2026-12-23T06:53-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-perfecton-usinagem)",
+      "ordem_entrega": 53
     },
     {
       "id": "automacao-joinville",
@@ -1021,7 +2283,17 @@
       "whatsapp_link": "https://wa.me/554738047519",
       "whatsapp_fonte": "Site oficial da Automação Joinville (telefone/WhatsApp comercial)",
       "mensagem_abordagem": "Olá, equipe da Automação Joinville! Sou Ricardo Rückert, da Propus, e notei que a seção Cases do site da Automação Joinville ainda exibe um texto de rascunho (\"fotos reais de antes e depois, a enviar\") e não há botão direto de WhatsApp na página inicial. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-automacao-joinville/",
-      "mensagem_origem": "rascunho existente reaproveitado"
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-automacao-joinville/"
+        }
+      ],
+      "data_entrega": "2026-12-23T07:24-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-automacao-joinville)",
+      "ordem_entrega": 54
     },
     {
       "id": "forte-logistica",
@@ -1047,7 +2319,17 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "Olá, equipe da Forte Logística! Sou Ricardo Rückert, da Propus, e notei que o site da Forte Logística ainda exibe rodapé de 2018 e endereços técnicos como \"?page_id=25\". Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-forte-logistica/",
-      "mensagem_origem": "rascunho existente reaproveitado"
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-forte-logistica/"
+        }
+      ],
+      "data_entrega": "2026-12-23T08:25-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-forte-logistica)",
+      "ordem_entrega": 55
     },
     {
       "id": "acel-equipamentos",
@@ -1073,7 +2355,17 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "Olá, equipe da ACEL Equipamentos Pneumáticos e Hidráulicos! Sou Ricardo Rückert, da Propus, e notei que o site da ACEL ainda mostra posts de exemplo \"Lorem ipsum\" e \"Hello world!\" no blog da home, e a página de Desenhos 3D aparece como \"Em Desenvolvimento\". Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-acel-equipamentos/",
-      "mensagem_origem": "rascunho existente reaproveitado"
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-acel-equipamentos/"
+        }
+      ],
+      "data_entrega": "2026-12-23T08:50-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-acel-equipamentos)",
+      "ordem_entrega": 56
     },
     {
       "id": "macsul-servicos",
@@ -1099,7 +2391,17 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "Olá, equipe da Macsul Serviços! Sou Ricardo Rückert, da Propus, e notei que o domínio macsulservicos.com.br está fora do ar por falha de DNS. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-macsul-servicos/",
-      "mensagem_origem": "rascunho existente reaproveitado"
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-macsul-servicos/"
+        }
+      ],
+      "data_entrega": "2026-12-23T09:28-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-macsul-servicos)",
+      "ordem_entrega": 57
     },
     {
       "id": "dcp-estruturas",
@@ -1125,7 +2427,17 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "Olá, equipe da DCP Estruturas Metálicas! Sou Ricardo Rückert, da Propus, e notei que o site da DCP mostra contadores zerados (\"0+ Anos / 0+ Projetos\") e o texto-modelo \"Adicione o texto do seu título aqui\". Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-dcp-estruturas/",
-      "mensagem_origem": "rascunho existente reaproveitado"
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-dcp-estruturas/"
+        }
+      ],
+      "data_entrega": "2026-12-23T09:51-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-dcp-estruturas)",
+      "ordem_entrega": 58
     },
     {
       "id": "nf-caldeiraria",
@@ -1151,7 +2463,17 @@
       "whatsapp_link": "https://wa.me/554720207777",
       "whatsapp_fonte": "Site oficial da NF (telefone/WhatsApp do rodapé; outro link aponta para 5547996375276)",
       "mensagem_abordagem": "Olá, equipe da NF Caldeiraria e Montagens Industriais! Sou Ricardo Rückert, da Propus, e notei que o Google está servindo uma cópia inteira do site da NF no subdomínio mail.nfmontagemindustrial.com.br, com título todo em minúsculas. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-nf-caldeiraria/",
-      "mensagem_origem": "rascunho existente reaproveitado"
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-nf-caldeiraria/"
+        }
+      ],
+      "data_entrega": "2026-12-23T10:24-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-nf-caldeiraria)",
+      "ordem_entrega": 59
     },
     {
       "id": "hj-metalurgica",
@@ -1177,7 +2499,17 @@
       "whatsapp_link": "https://wa.me/5541997165089",
       "whatsapp_fonte": "Site oficial da HJ (WhatsApp; há outros números no rodapé)",
       "mensagem_abordagem": "Olá, equipe da HJ Serralheria e Metalúrgica! Sou Ricardo Rückert, da Propus, e notei que o site da HJ leva mais de 4 segundos só para abrir no celular e exibe \"+ 0 Anos\" nos contadores. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-hj-metalurgica/",
-      "mensagem_origem": "rascunho existente reaproveitado"
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-hj-metalurgica/"
+        }
+      ],
+      "data_entrega": "2026-12-23T10:50-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-hj-metalurgica)",
+      "ordem_entrega": 60
     },
     {
       "id": "atriumetal",
@@ -1203,7 +2535,17 @@
       "whatsapp_link": "https://wa.me/554734474900",
       "whatsapp_fonte": "Site oficial da Atriumetal (WhatsApp informado)",
       "mensagem_abordagem": "Olá, equipe da Atriumetal Caldeiraria Industrial! Sou Ricardo Rückert, da Propus, e notei que o site oficial da Atriumetal (atriumetal.com.br) ficou fora do ar por tempo limite durante a verificação. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-atriumetal/",
-      "mensagem_origem": "rascunho existente reaproveitado"
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-atriumetal/"
+        }
+      ],
+      "data_entrega": "2026-12-23T11:58-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-atriumetal)",
+      "ordem_entrega": 61
     },
     {
       "id": "sds-automacao",
@@ -1229,33 +2571,17 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "Olá, equipe da SDS Automação Industrial! Sou Ricardo Rückert, da Propus, e notei que o link do e-mail comercial no rodapé do site da SDS aponta para \"info@mysite.com\". Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-sds-automacao/",
-      "mensagem_origem": "rascunho existente reaproveitado"
-    },
-    {
-      "id": "h7-ferramentaria",
-      "name": "H7 Usinagem e Ferramentaria",
-      "city": "Jaraguá do Sul/SC",
-      "sector": "Metalurgia & Usinagem",
-      "stage": "evitada",
-      "source": "fila-5-empresas/status.json (#21)",
-      "siteUrl": null,
-      "cockpitUrl": null,
-      "analiseUrl": null,
-      "note": "Fila #21 · Pulada por decisão do Ricardo.",
-      "priority": "baixa",
-      "status_proposta": "nao_enviada",
-      "faixa_faturamento": "não verificado",
-      "recomendacao": "site",
-      "preco_sugerido": "Não ofertar (empresa evitada)",
-      "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00",
-      "proprietario_provavel": "não verificado",
-      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
-      "whatsapp": "pendente",
-      "whatsapp_link": null,
-      "whatsapp_fonte": "empresa evitada",
-      "mensagem_abordagem": "Não preparar abordagem (empresa evitada).",
-      "mensagem_origem": "pré-filtro de risco ou decisão do Ricardo"
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-sds-automacao/"
+        }
+      ],
+      "data_entrega": "2026-12-23T12:23-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-sds-automacao)",
+      "ordem_entrega": 62
     },
     {
       "id": "navetec-maritima",
@@ -1281,7 +2607,17 @@
       "whatsapp_link": "https://wa.me/5541996852343",
       "whatsapp_fonte": "Site oficial da Navetec (WhatsApp/plantão 24h)",
       "mensagem_abordagem": "Olá, equipe da Navetec Marítima! Sou Ricardo Rückert, da Propus, e notei que o site da Navetec ainda está com rodapé de 2021 e cita \"mais de 35 anos\" quando a empresa já completou 41 anos. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-navetec-maritima/",
-      "mensagem_origem": "rascunho existente reaproveitado"
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-navetec-maritima/"
+        }
+      ],
+      "data_entrega": "2026-12-23T13:16-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-navetec-maritima)",
+      "ordem_entrega": 63
     },
     {
       "id": "canal-sueste",
@@ -1307,7 +2643,17 @@
       "whatsapp_link": "https://wa.me/5541984038710",
       "whatsapp_fonte": "Site oficial da Canal Sueste (WhatsApp)",
       "mensagem_abordagem": "Olá, equipe da Canal Sueste! Sou Ricardo Rückert, da Propus, e notei que a página inicial da Canal Sueste não tem título principal (H1) e tem um link de WhatsApp sem o código 55 do Brasil. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-canal-sueste/",
-      "mensagem_origem": "rascunho existente reaproveitado"
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-canal-sueste/"
+        }
+      ],
+      "data_entrega": "2026-12-23T13:31-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-canal-sueste)",
+      "ordem_entrega": 64
     },
     {
       "id": "logiscal",
@@ -1333,7 +2679,17 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "Olá, equipe da Logiscal! Sou Ricardo Rückert, da Propus, e notei que a página inicial da Logiscal aparece no Google apenas com o título \"Home\", e os links de telefone estão quebrados no celular. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-logiscal/",
-      "mensagem_origem": "rascunho existente reaproveitado"
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-logiscal/"
+        }
+      ],
+      "data_entrega": "2026-12-23T13:54-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-logiscal)",
+      "ordem_entrega": 65
     },
     {
       "id": "impa-moldes",
@@ -1359,7 +2715,17 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "Olá, equipe da IMPA! Sou Ricardo Rückert, da Propus, e notei que o site impafer.com.br mostra apenas o aviso \"EM BREVE NOVO SITE\", sem serviços listados e sem telefone ou WhatsApp clicável. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-impa-moldes/",
-      "mensagem_origem": "rascunho existente reaproveitado"
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-impa-moldes/"
+        }
+      ],
+      "data_entrega": "2026-12-23T14:37-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-impa-moldes)",
+      "ordem_entrega": 66
     },
     {
       "id": "unimatriz-ferramentaria",
@@ -1385,7 +2751,69 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "Olá, equipe da Unimatriz Ferramentaria e Usinagem! Sou Ricardo Rückert, da Propus, e notei que o site da Unimatriz está congelado desde 2017, com serviços em reticências e sem botão de WhatsApp. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-unimatriz-ferramentaria/",
-      "mensagem_origem": "rascunho existente reaproveitado"
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-unimatriz-ferramentaria/"
+        }
+      ],
+      "data_entrega": "2026-12-23T14:56-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-unimatriz-ferramentaria)",
+      "ordem_entrega": 67
+    },
+    {
+      "id": "iss",
+      "name": "ISS · Operações & Segurança Portuária",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Portos & Segurança",
+      "stage": "cockpit_pronto",
+      "source": "previas/",
+      "siteUrl": "https://propus.ia.br/previas/site-iss-9m4p2v/",
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-iss-v2-3r9k5m/",
+      "analiseUrl": "https://propus.ia.br/previas/analise-iss/",
+      "note": "Site, análise e cockpit v2 no ar. Domínio/Sidney pendente de decisão.",
+      "priority": "media",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site+cockpit",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "Olá, equipe da ISS! Sou Ricardo Rückert, da Propus, e notei que o site latam.issivs.com pesa cerca de 337 KB, quase 7 vezes o limite recomendado de 50 KB, com 57 scripts. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-iss-9m4p2v/",
+      "mensagem_origem": "falha verificada no estudo local",
+      "entregas": [
+        {
+          "tipo": "Análise",
+          "url": "https://propus.ia.br/previas/analise-iss/"
+        },
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-iss-9m4p2v/"
+        },
+        {
+          "tipo": "Site global",
+          "url": "https://propus.ia.br/previas/site-iss-global-6h3t8w/"
+        },
+        {
+          "tipo": "Cockpit",
+          "url": "https://propus.ia.br/previas/cockpit-iss-v2-3r9k5m/"
+        },
+        {
+          "tipo": "Comercial",
+          "url": "https://propus.ia.br/previas/comercial-iss-4x8n3q/"
+        }
+      ],
+      "data_entrega": "2026-12-23T15:08-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/analise-iss)",
+      "ordem_entrega": 68
     },
     {
       "id": "lopes-adao-aduaneira",
@@ -1411,7 +2839,17 @@
       "whatsapp_link": "https://wa.me/5547984526212",
       "whatsapp_fonte": "Site oficial da Lopes Adão (WhatsApp)",
       "mensagem_abordagem": "Olá, equipe da Lopes Adão! Sou Ricardo Rückert, da Propus, e notei que a página inicial da Lopes Adão carrega 912 KB de código, com 55 scripts e 8 títulos H1 concorrentes. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-lopes-adao-aduaneira/",
-      "mensagem_origem": "rascunho existente reaproveitado"
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-lopes-adao-aduaneira/"
+        }
+      ],
+      "data_entrega": "2026-12-23T15:12-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-lopes-adao-aduaneira)",
+      "ordem_entrega": 69
     },
     {
       "id": "union-moldes",
@@ -1437,7 +2875,17 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "Olá, equipe da Union Indústria de Moldes! Sou Ricardo Rückert, da Propus, e notei que o site da Union Moldes carrega um script externo que dá erro 404 e não tem canal direto de WhatsApp na página inicial. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-union-moldes/",
-      "mensagem_origem": "rascunho existente reaproveitado"
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-union-moldes/"
+        }
+      ],
+      "data_entrega": "2026-12-23T15:29-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-union-moldes)",
+      "ordem_entrega": 70
     },
     {
       "id": "venus-comissaria",
@@ -1463,7 +2911,17 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "Olá, equipe da Vênus Comissária de Despachos Aduaneiros! Sou Ricardo Rückert, da Propus, e notei que o site da Vênus não tem botão direto de WhatsApp e ainda usa estrutura de 2017, com link do antigo Google+. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-venus-comissaria/",
-      "mensagem_origem": "rascunho existente reaproveitado"
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-venus-comissaria/"
+        }
+      ],
+      "data_entrega": "2026-12-23T15:41-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-venus-comissaria)",
+      "ordem_entrega": 71
     },
     {
       "id": "fortunato-estruturas",
@@ -1489,7 +2947,17 @@
       "whatsapp_link": "https://wa.me/5541999025079",
       "whatsapp_fonte": "Site oficial da Fortunato (WhatsApp)",
       "mensagem_abordagem": "Olá, equipe da Fortunato Estruturas Metálicas! Sou Ricardo Rückert, da Propus, e notei que o link principal do WhatsApp da Fortunato está sem o código 55 do Brasil, e o endereço com www chegou a levar 7,6 segundos para responder. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-fortunato-estruturas/",
-      "mensagem_origem": "rascunho existente reaproveitado"
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-fortunato-estruturas/"
+        }
+      ],
+      "data_entrega": "2026-12-23T16:16-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-fortunato-estruturas)",
+      "ordem_entrega": 72
     },
     {
       "id": "metal-martins",
@@ -1515,7 +2983,17 @@
       "whatsapp_link": "https://wa.me/5547997137923",
       "whatsapp_fonte": "Site oficial (cache) e Instagram @metalmartins_",
       "mensagem_abordagem": "Olá, equipe da Metal Martins! Sou Ricardo Rückert, da Propus, e notei que o domínio metalmartinsgalpoes.com.br está fora do ar com erro 530, e a versão com www não abre por falha de DNS. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-metal-martins/",
-      "mensagem_origem": "rascunho existente reaproveitado"
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-metal-martins/"
+        }
+      ],
+      "data_entrega": "2026-12-23T16:39-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-metal-martins)",
+      "ordem_entrega": 73
     },
     {
       "id": "fertools-usinagem",
@@ -1541,7 +3019,17 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "Olá, equipe da Fertools! Sou Ricardo Rückert, da Propus, e notei que o domínio fertoolsferramentaria.com.br está fora do ar por erro de DNS. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-fertools-usinagem/",
-      "mensagem_origem": "rascunho existente reaproveitado"
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-fertools-usinagem/"
+        }
+      ],
+      "data_entrega": "2026-12-23T16:51-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-fertools-usinagem)",
+      "ordem_entrega": 74
     },
     {
       "id": "vrm-ferramentaria",
@@ -1567,7 +3055,323 @@
       "whatsapp_link": "https://wa.me/5547999788676",
       "whatsapp_fonte": "Site oficial da VRM (plugin de WhatsApp)",
       "mensagem_abordagem": "Olá, equipe da VRM Ferramentaria! Sou Ricardo Rückert, da Propus, e notei que o site da VRM está sem título principal (H1), sem descrição no Google e ainda diz \"11 anos\" quando a empresa já completa 14 anos. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-vrm-ferramentaria/",
-      "mensagem_origem": "rascunho existente reaproveitado"
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-vrm-ferramentaria/"
+        }
+      ],
+      "data_entrega": "2026-12-23T17:00-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-vrm-ferramentaria)",
+      "ordem_entrega": 75
+    },
+    {
+      "id": "lla-armazens",
+      "name": "L.L.A. Armazéns Gerais",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Armazenagem Portuária",
+      "stage": "rascunho_pronto",
+      "source": "previas/ + rascunho",
+      "siteUrl": "https://propus.ia.br/previas/site-lla-armazens/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Prévia de site no ar e rascunho pronto aguardando autorização de envio.",
+      "priority": "media",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "Olá, equipe da L.L.A. Armazéns Gerais! Sou Ricardo Rückert, da Propus, e notei que a L.L.A. ainda não tem site próprio em São Francisco do Sul. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-lla-armazens/",
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-lla-armazens/"
+        }
+      ],
+      "data_entrega": "2026-12-23T17:27-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-lla-armazens)",
+      "ordem_entrega": 76
+    },
+    {
+      "id": "logimodal",
+      "name": "Logimodal",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Logística Portuária",
+      "stage": "rascunho_pronto",
+      "source": "previas/ + rascunho",
+      "siteUrl": "https://propus.ia.br/previas/site-logimodal/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Prévia de site no ar e rascunho pronto aguardando autorização de envio.",
+      "priority": "media",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "Olá, equipe da Logimodal! Sou Ricardo Rückert, da Propus, e notei que a home do site logimodal.com.br não tem título principal (H1), mostra a descrição no Google cortada em \"Previous slide Next\" e não tem link de WhatsApp. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-logimodal/",
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-logimodal/"
+        }
+      ],
+      "data_entrega": "2026-12-23T17:27-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-logimodal)",
+      "ordem_entrega": 77
+    },
+    {
+      "id": "academia-garcia",
+      "name": "Academia Garcia",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Saúde & Fitness",
+      "stage": "rascunho_pronto",
+      "source": "previas/ + rascunho",
+      "siteUrl": "https://propus.ia.br/previas/site-academia-garcia/",
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-academia-garcia/",
+      "analiseUrl": null,
+      "note": "Site + cockpit no ar. Rascunho de abordagem e proposta de contrato aguardando decisão do Ricardo.",
+      "priority": "alta",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "estimativa ~R$ 38,5 mil/mês no cenário provável (~R$ 462 mil/ano); hipótese de expansão ~R$ 57,6 mil/mês (~R$ 691 mil/ano)",
+      "recomendacao": "site+cockpit",
+      "preco_sugerido": "Cockpit R$ 1.200/mês · site de brinde no pacote cockpit",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "Olá, equipe da Academia Garcia! Sou Ricardo Rückert, da Propus, e notei que quem procura \"Academia Garcia\" no Google encontra primeiro uma academia de Minas Gerais com o mesmo nome. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-academia-garcia/",
+      "mensagem_origem": "rascunho existente reaproveitado",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-academia-garcia/"
+        },
+        {
+          "tipo": "Cockpit",
+          "url": "https://propus.ia.br/previas/cockpit-academia-garcia/"
+        },
+        {
+          "tipo": "Prévia antiga",
+          "url": "https://previa-academia-garcia-sfs.netlify.app/"
+        }
+      ],
+      "data_entrega": "2026-12-23T18:53-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-academia-garcia)",
+      "ordem_entrega": 78
+    },
+    {
+      "id": "freitas",
+      "name": "Freitas Distribuidora",
+      "city": "Araquari/SC",
+      "sector": "Distribuição & Logística",
+      "stage": "rascunho_pronto",
+      "source": "previas/ + rascunho",
+      "siteUrl": "https://propus.ia.br/previas/site-freitas/",
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-freitas/",
+      "analiseUrl": null,
+      "note": "Site + cockpits multi-CD e Araquari no ar. Rascunho não enviado aguardando autorização.",
+      "priority": "alta",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "estimativa R$ 420–580 mi/ano no cenário provável (não divulgado publicamente)",
+      "recomendacao": "site+cockpit",
+      "preco_sugerido": "Cockpit R$ 2.400/mês (acima de R$ 10 mi; a faixa de R$ 3.000–3.600 é só para indústria acima de R$ 100 mi) · site de brinde no pacote cockpit",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "(85) 9410-8567",
+      "whatsapp_link": "https://wa.me/558594108567",
+      "whatsapp_fonte": "Site oficial da Freitas (link 'Falar no WhatsApp'; o link do rodapé estava quebrado)",
+      "mensagem_abordagem": "Olá, equipe da Freitas Distribuidora! Sou Ricardo Rückert, da Propus, e notei que o link de WhatsApp do rodapé do site da Freitas está quebrado e retorna erro 404, e a página inicial não tem título principal (H1). Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-freitas/",
+      "mensagem_origem": "falha verificada no estudo local",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-freitas/"
+        },
+        {
+          "tipo": "Cockpit",
+          "url": "https://propus.ia.br/previas/cockpit-freitas/"
+        },
+        {
+          "tipo": "Cockpit Araquari",
+          "url": "https://propus.ia.br/previas/cockpit-freitas-araquari/"
+        }
+      ],
+      "data_entrega": "2026-12-23T23:48-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-freitas)",
+      "ordem_entrega": 79
+    },
+    {
+      "id": "siloti",
+      "name": "Grupo Siloti",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Agronegócio & Logística",
+      "stage": "cockpit_pronto",
+      "source": "previas/",
+      "siteUrl": "https://propus.ia.br/previas/site-siloti/",
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-siloti/",
+      "analiseUrl": null,
+      "note": "Site refinado e cockpit operacional no ar. Pronto para etapa de rascunho/abordagem.",
+      "priority": "alta",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site+cockpit",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "Jocelio Luiz Siloti e José Augusto Siloti (assinam comunicado do grupo)",
+      "proprietario_fonte": "Imprensa: Gazeta de Toledo, comunicado sobre a venda à Copacol (2023)",
+      "whatsapp": "(47) 99248-5741",
+      "whatsapp_link": "https://wa.me/5547992485741",
+      "whatsapp_fonte": "Site oficial da Siloti (central de atendimento)",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-siloti/"
+        },
+        {
+          "tipo": "Cockpit",
+          "url": "https://propus.ia.br/previas/cockpit-siloti/"
+        }
+      ],
+      "data_entrega": "2026-12-24T02:09-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-siloti)",
+      "ordem_entrega": 80
+    },
+    {
+      "id": "peixaria-aroldo",
+      "name": "Peixaria do Aroldo",
+      "city": "São Francisco do Sul/SC (Acaraí)",
+      "sector": "Comércio & Pescados",
+      "stage": "cockpit_pronto",
+      "source": "previas/ (24/12)",
+      "siteUrl": "https://propus.ia.br/previas/site-peixaria-aroldo/",
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-peixaria-aroldo/",
+      "analiseUrl": "https://propus.ia.br/previas/analise-peixaria-aroldo/",
+      "note": "Site com loja virtual (6 produtos reais) + análise + cockpit publicados em 24/12. Ressalva: divergência de horário Google × Instagram (confirmar antes de abordar pós-Natal).",
+      "priority": "alta",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site+cockpit",
+      "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "(47) 99959-2237",
+      "whatsapp_link": "https://wa.me/5547999592237",
+      "whatsapp_fonte": "Google Maps e placa da fachada (análise da Peixaria do Aroldo)",
+      "mensagem_abordagem": "Olá, equipe da Peixaria do Aroldo! Sou Ricardo Rückert, da Propus, e notei que a Peixaria tem nota 4,9 no Google, mas ainda não tinha site nem vitrine de pedidos online, e a bio do Instagram não tem link clicável para o WhatsApp. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-peixaria-aroldo/",
+      "mensagem_origem": "falha verificada no estudo local",
+      "entregas": [
+        {
+          "tipo": "Site",
+          "url": "https://propus.ia.br/previas/site-peixaria-aroldo/"
+        },
+        {
+          "tipo": "Cockpit",
+          "url": "https://propus.ia.br/previas/cockpit-peixaria-aroldo/"
+        },
+        {
+          "tipo": "Análise",
+          "url": "https://propus.ia.br/previas/analise-peixaria-aroldo/"
+        }
+      ],
+      "data_entrega": "2026-12-24T21:08-03:00",
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-peixaria-aroldo)",
+      "ordem_entrega": 81
+    },
+    {
+      "id": "glinfertil",
+      "name": "Glinfértil Fertilizantes",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Agronegócio",
+      "stage": "evitada",
+      "source": "fila-5-empresas/status.json (#4)",
+      "siteUrl": null,
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #4 · Evitada no pré-filtro público de risco (restrição relevante).",
+      "priority": "baixa",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "Não ofertar (empresa evitada)",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "empresa evitada",
+      "mensagem_abordagem": "Não preparar abordagem (empresa evitada).",
+      "mensagem_origem": "pré-filtro de risco ou decisão do Ricardo",
+      "entregas": [],
+      "data_entrega": null,
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
+      "ordem_entrega": 82
+    },
+    {
+      "id": "h7-ferramentaria",
+      "name": "H7 Usinagem e Ferramentaria",
+      "city": "Jaraguá do Sul/SC",
+      "sector": "Metalurgia & Usinagem",
+      "stage": "evitada",
+      "source": "fila-5-empresas/status.json (#21)",
+      "siteUrl": null,
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #21 · Pulada por decisão do Ricardo.",
+      "priority": "baixa",
+      "status_proposta": "nao_enviada",
+      "faixa_faturamento": "não verificado",
+      "recomendacao": "site",
+      "preco_sugerido": "Não ofertar (empresa evitada)",
+      "concluido": true,
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "empresa evitada",
+      "mensagem_abordagem": "Não preparar abordagem (empresa evitada).",
+      "mensagem_origem": "pré-filtro de risco ou decisão do Ricardo",
+      "entregas": [],
+      "data_entrega": null,
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
+      "ordem_entrega": 83
     },
     {
       "id": "galvano-sul",
@@ -1593,7 +3397,12 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "pendente",
-      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais",
+      "entregas": [],
+      "data_entrega": null,
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
+      "ordem_entrega": 84
     },
     {
       "id": "itracon-transportes",
@@ -1619,7 +3428,12 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "pendente",
-      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais",
+      "entregas": [],
+      "data_entrega": null,
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
+      "ordem_entrega": 85
     },
     {
       "id": "stj-ferramentaria",
@@ -1645,7 +3459,12 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "pendente",
-      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais",
+      "entregas": [],
+      "data_entrega": null,
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
+      "ordem_entrega": 86
     },
     {
       "id": "lasala",
@@ -1671,7 +3490,12 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "Olá, equipe da Lasala Assessoria Aduaneira e Logística! Sou Ricardo Rückert, da Propus, e notei que o site da Lasala ainda usa estrutura de 2017 em tabelas, com WhatsApp sem clique e sem formulário. Se fizer sentido, posso mostrar em uma conversa rápida como resolver isso.",
-      "mensagem_origem": "falha verificada no estudo local"
+      "mensagem_origem": "falha verificada no estudo local",
+      "entregas": [],
+      "data_entrega": null,
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
+      "ordem_entrega": 87
     },
     {
       "id": "metalgalvano",
@@ -1697,7 +3521,12 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "Olá, equipe da Metalgalvano Estruturas Metálicas! Sou Ricardo Rückert, da Propus, e notei que o site da Metalgalvano não tem botão de WhatsApp nem formulário e tem seções vazias. Se fizer sentido, posso mostrar em uma conversa rápida como resolver isso.",
-      "mensagem_origem": "falha verificada no estudo local"
+      "mensagem_origem": "falha verificada no estudo local",
+      "entregas": [],
+      "data_entrega": null,
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
+      "ordem_entrega": 88
     },
     {
       "id": "usiprol",
@@ -1723,7 +3552,12 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "Olá, equipe da Usiprol Usinagem Industrial! Sou Ricardo Rückert, da Propus, e notei que o site da Usiprol usa links inseguros HTTP, mostra código vazado no topo e tem rodapé parado em 2020. Se fizer sentido, posso mostrar em uma conversa rápida como resolver isso.",
-      "mensagem_origem": "falha verificada no estudo local"
+      "mensagem_origem": "falha verificada no estudo local",
+      "entregas": [],
+      "data_entrega": null,
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
+      "ordem_entrega": 89
     },
     {
       "id": "irmac",
@@ -1749,7 +3583,12 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "pendente",
-      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais",
+      "entregas": [],
+      "data_entrega": null,
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
+      "ordem_entrega": 90
     },
     {
       "id": "fisioform",
@@ -1775,7 +3614,12 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "pendente",
-      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais",
+      "entregas": [],
+      "data_entrega": null,
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
+      "ordem_entrega": 91
     },
     {
       "id": "cot-joinville",
@@ -1801,7 +3645,12 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "pendente",
-      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais",
+      "entregas": [],
+      "data_entrega": null,
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
+      "ordem_entrega": 92
     },
     {
       "id": "cavins",
@@ -1827,7 +3676,12 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "pendente",
-      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais",
+      "entregas": [],
+      "data_entrega": null,
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
+      "ordem_entrega": 93
     },
     {
       "id": "prosul",
@@ -1853,7 +3707,12 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "pendente",
-      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais",
+      "entregas": [],
+      "data_entrega": null,
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
+      "ordem_entrega": 94
     },
     {
       "id": "colzani",
@@ -1879,7 +3738,12 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "pendente",
-      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais",
+      "entregas": [],
+      "data_entrega": null,
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
+      "ordem_entrega": 95
     },
     {
       "id": "steel-tech",
@@ -1905,7 +3769,12 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "pendente",
-      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais",
+      "entregas": [],
+      "data_entrega": null,
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
+      "ordem_entrega": 96
     },
     {
       "id": "grampel",
@@ -1931,7 +3800,12 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "pendente",
-      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais",
+      "entregas": [],
+      "data_entrega": null,
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
+      "ordem_entrega": 97
     },
     {
       "id": "eisenhaus",
@@ -1957,7 +3831,12 @@
       "whatsapp_link": null,
       "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
       "mensagem_abordagem": "pendente",
-      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais",
+      "entregas": [],
+      "data_entrega": null,
+      "data_entrega_aproximada": false,
+      "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
+      "ordem_entrega": 98
     }
   ],
   "availabilitySchedule": {
