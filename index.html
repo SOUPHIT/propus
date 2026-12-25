@@ -81,6 +81,35 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 .ck-scope dd{margin:0;color:#D6E0F0}
 .ck-card .ck-go{text-decoration:none}
 .ck-note a{color:var(--gold2);font-weight:600}
+
+/* RECUPERAÇÃO DE CONTAS E BLINDAGEM DIGITAL */
+.rb-chips{list-style:none;margin:-12px 0 30px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.rb-chips li{font-size:.82rem;font-weight:600;color:#D6E0F0;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:5px 12px}
+.rb-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:22px 16px;align-items:stretch}
+.rb-card{grid-column:span 2;position:relative;overflow:visible;display:flex;flex-direction:column;gap:12px;padding:26px 22px 22px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(165deg,rgba(19,44,85,.85),rgba(15,36,71,.85));transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .25s}
+.rb-card:nth-child(4){grid-column:2/span 2}
+.rb-card:nth-child(5){grid-column:4/span 2}
+.rb-card:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.5)}
+.rb-num{font-family:"Space Grotesk",Inter,sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.12em;color:var(--cyan);font-variant-numeric:tabular-nums}
+.rb-card h3{margin:0;font-size:1.15rem;text-wrap:balance}
+.rb-desc{margin:0;color:var(--muted);font-size:.94rem}
+.rb-price{margin:2px 0 0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.rb-price strong{font-family:"Space Grotesk",Inter,sans-serif;font-size:2rem;line-height:1;color:var(--gold2);font-variant-numeric:tabular-nums}
+.rb-price span{font-size:.86rem;color:var(--muted)}
+.rb-list{list-style:none;margin:0;padding:12px 0 4px;border-top:1px solid var(--line);display:grid;gap:8px;font-size:.92rem;color:#D6E0F0}
+.rb-list li{display:flex;gap:9px;align-items:flex-start}
+.rb-list li::before{content:"";flex:none;width:7px;height:7px;margin-top:.5em;border-radius:50%;background:var(--cyan)}
+.rb-card .btn{margin-top:auto;width:100%;padding:12px 16px;font-size:.95rem;text-align:center}
+.rb-top{border-color:rgba(226,176,74,.6);box-shadow:inset 0 1px 0 rgba(226,176,74,.3),0 18px 50px rgba(226,176,74,.08)}
+.rb-top:hover{border-color:var(--gold2)}
+.rb-badge{position:absolute;top:-13px;left:22px;z-index:2;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#1a1405;background:linear-gradient(135deg,var(--gold2),var(--gold));border-radius:999px;padding:4px 12px}
+.rb-safe{margin-top:26px;display:flex;gap:14px;align-items:flex-start;padding:16px 20px;border-radius:16px;border:1px solid rgba(52,211,153,.28);background:rgba(52,211,153,.06)}
+.rb-safe svg{flex:none;width:24px;height:24px;margin-top:2px}
+.rb-safe p{margin:0;color:#D6E0F0;font-size:.95rem}
+.rb-safe strong{color:#fff}
+@media(max-width:960px){.rb-grid{grid-template-columns:repeat(2,1fr)}.rb-card,.rb-card:nth-child(4),.rb-card:nth-child(5){grid-column:auto}.rb-card:nth-child(5){grid-column:1/-1;max-width:calc(50% - 8px);justify-self:center;width:100%}}
+@media(max-width:600px){.rb-grid{grid-template-columns:1fr}.rb-card:nth-child(5){grid-column:auto;max-width:none}.rb-card{padding:24px 18px 20px}.rb-price strong{font-size:1.8rem}}
+@media(prefers-reduced-motion:reduce){.rb-card{transition:none}.rb-card:hover{transform:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Propus","slogan":"Propus: inteligência que impulsiona.","url":"https://propus.ia.br/","logo":"https://propus.ia.br/assets/logo-propus.svg","founder":{"@type":"Person","name":"Ricardo Rückert","jobTitle":"Engenharia de prompt e inteligência artificial especializada"}}
@@ -101,6 +130,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     <a class="brand" href="#topo" aria-label="Propus — início"><img src="assets/logo-propus.svg" alt="Propus" width="160" height="50"></a>
     <nav class="nav" id="nav" aria-label="Principal">
       <a href="#servicos">Serviços</a>
+      <a href="#recuperacao-e-blindagem">Recuperação</a>
       <a href="#cockpits">Cockpits</a>
       <a href="#diferenciais">Diferenciais</a>
       <a href="#metodologia">Como funciona</a>
@@ -232,6 +262,95 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div class="sv glow-card reveal"><h3>Automação com IA</h3><p>Atendimento, respostas e rotinas repetitivas automatizadas com inteligência artificial aplicada ao seu processo. <a href="#simulador">Simule seu tempo</a>.</p><a href="https://wa.me/5547991722080?text=Ol%C3%A1%2C%20Ricardo%21%20Quero%20saber%20sobre%20automa%C3%A7%C3%A3o%20com%20IA." target="_blank" rel="noopener">Falar sobre automação →</a></div>
       <div class="sv glow-card reveal"><h3>Consultoria em IA para Empresas</h3><p>Orientação prática para descobrir onde a inteligência artificial gera resultado no seu negócio, com prioridades claras e um plano de aplicação.</p><a href="https://wa.me/5547991722080?text=Ol%C3%A1%2C%20Ricardo%21%20Quero%20saber%20sobre%20consultoria%20em%20IA%20para%20empresas." target="_blank" rel="noopener">Falar sobre consultoria →</a></div>
       <div class="sv glow-card reveal"><h3>Cockpit Executivo</h3><p>Sua operação em um só painel, com indicadores, alertas e visão por setor para decidir com clareza, complementando o sistema que você já usa. <a href="#cockpits">Veja os cockpits por setor</a>.</p><a href="https://wa.me/5547991722080?text=Ol%C3%A1%2C%20Ricardo%21%20Quero%20saber%20sobre%20cockpit%20executivo." target="_blank" rel="noopener">Falar sobre cockpit →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- RECUPERAÇÃO DE CONTAS E BLINDAGEM DIGITAL -->
+<section class="sec sec-alt" id="recuperacao-e-blindagem" aria-labelledby="rb-titulo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Novo serviço · Recuperação assistida e blindagem</p>
+      <h2 id="rb-titulo">Recuperação de Contas e <span class="hl">Blindagem Digital</span></h2>
+      <p>Atendimento rápido, ético e pelos canais oficiais para contas invadidas, bloqueadas ou derrubadas em cascata no Instagram, Facebook, WhatsApp, TikTok, YouTube/Google, LinkedIn, Gmail, Outlook/Hotmail e iCloud — e blindagem preventiva para quem ainda não foi invadido. Para pessoas físicas, autônomos e empresas.</p>
+    </div>
+    <ul class="rb-chips reveal" aria-label="Plataformas atendidas">
+      <li>WhatsApp</li>
+      <li>Instagram</li>
+      <li>Facebook</li>
+      <li>TikTok</li>
+      <li>YouTube / Conta Google</li>
+      <li>LinkedIn</li>
+      <li>Gmail</li>
+      <li>Outlook / Hotmail</li>
+      <li>iCloud</li>
+    </ul>
+    <div class="rb-grid">
+      <article class="rb-card glow-card reveal">
+        <span class="rb-num">01</span>
+        <h3>Análise de Mensagem, Link ou Golpe (Avulso)</h3>
+        <p class="rb-desc">Diagnóstico rápido de print, mensagem ou link suspeito, com classificação de risco e ações imediatas para evitar prejuízo.</p>
+        <p class="rb-price"><strong>R$ 79</strong><span>por análise</span></p>
+        <ul class="rb-list">
+          <li>Análise do print, mensagem ou link suspeito</li>
+          <li>Classificação do nível de risco</li>
+          <li>Ações imediatas para evitar prejuízo</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://wa.me/5547991722080?text=Ol%C3%A1%2C%20Ricardo!%20Quero%20saber%20sobre%20o%20servi%C3%A7o%3A%20An%C3%A1lise%20de%20Mensagem%2C%20Link%20ou%20Golpe%20(Avulso)%20%E2%80%94%20R%24%2079." target="_blank" rel="noopener" aria-label="Quero este atendimento: Análise de Mensagem, Link ou Golpe (Avulso), R$ 79">Quero este atendimento</a>
+      </article>
+      <article class="rb-card glow-card reveal">
+        <span class="rb-num">02</span>
+        <h3>Recuperação Guiada — 1 Conta Pessoal</h3>
+        <p class="rb-desc">Para WhatsApp, e-mail (Gmail/Outlook) ou 1 rede social.</p>
+        <p class="rb-price"><strong>R$ 197</strong><span>por conta</span></p>
+        <ul class="rb-list">
+          <li>Protocolo de contenção imediata</li>
+          <li>Guia personalizado ilustrado com links oficiais</li>
+          <li>Textos prontos para o suporte da plataforma</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://wa.me/5547991722080?text=Ol%C3%A1%2C%20Ricardo!%20Quero%20saber%20sobre%20o%20servi%C3%A7o%3A%20Recupera%C3%A7%C3%A3o%20Guiada%20%E2%80%94%201%20Conta%20Pessoal%20%E2%80%94%20R%24%20197." target="_blank" rel="noopener" aria-label="Quero este atendimento: Recuperação Guiada — 1 Conta Pessoal, R$ 197">Quero este atendimento</a>
+      </article>
+      <article class="rb-card glow-card reveal rb-top">
+        <span class="rb-badge">Mais procurado</span>
+        <span class="rb-num">03</span>
+        <h3>Recuperação Comercial / Profissional</h3>
+        <p class="rb-desc">Para Instagram, Facebook ou Conta Google empresarial: tudo do plano anterior, com dossiê e escalonamento formal.</p>
+        <p class="rb-price"><strong>R$ 397</strong><span>por conta comercial</span></p>
+        <ul class="rb-list">
+          <li>Tudo da Recuperação Guiada</li>
+          <li>Dossiê estruturado de evidências e modelos para Boletim de Ocorrência Digital e Consumidor.gov.br</li>
+          <li>Acompanhamento dos retornos administrativos</li>
+        </ul>
+        <a class="btn btn-gold" href="https://wa.me/5547991722080?text=Ol%C3%A1%2C%20Ricardo!%20Quero%20saber%20sobre%20o%20servi%C3%A7o%3A%20Recupera%C3%A7%C3%A3o%20Comercial%20%2F%20Profissional%20%E2%80%94%20R%24%20397." target="_blank" rel="noopener" aria-label="Quero este atendimento: Recuperação Comercial / Profissional, R$ 397">Quero este atendimento</a>
+      </article>
+      <article class="rb-card glow-card reveal">
+        <span class="rb-num">04</span>
+        <h3>Pacote Emergência Multi-Contas</h3>
+        <p class="rb-desc">Contenção em cadeia para contas do mesmo titular ou empresa.</p>
+        <p class="rb-price"><strong>R$ 597</strong><span>até 4 contas</span></p>
+        <ul class="rb-list">
+          <li>Contenção em cadeia de até 4 contas (e-mail + WhatsApp + até 2 redes sociais)</li>
+          <li>Dossiê unificado de evidências</li>
+          <li>Blindagem completa após a recuperação</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://wa.me/5547991722080?text=Ol%C3%A1%2C%20Ricardo!%20Quero%20saber%20sobre%20o%20servi%C3%A7o%3A%20Pacote%20Emerg%C3%AAncia%20Multi-Contas%20%E2%80%94%20R%24%20597." target="_blank" rel="noopener" aria-label="Quero este atendimento: Pacote Emergência Multi-Contas, R$ 597">Quero este atendimento</a>
+      </article>
+      <article class="rb-card glow-card reveal">
+        <span class="rb-num">05</span>
+        <h3>Blindagem Preventiva (Antes de Ser Invadido)</h3>
+        <p class="rb-desc">Proteção guiada para quem quer evitar a invasão antes que ela aconteça.</p>
+        <p class="rb-price"><strong>R$ 147</strong><span>por titular</span></p>
+        <ul class="rb-list">
+          <li>Auditoria guiada de segurança</li>
+          <li>Checklist personalizado de proteção total</li>
+          <li>E-mail, celular, WhatsApp e redes sociais</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://wa.me/5547991722080?text=Ol%C3%A1%2C%20Ricardo!%20Quero%20saber%20sobre%20o%20servi%C3%A7o%3A%20Blindagem%20Preventiva%20(Antes%20de%20Ser%20Invadido)%20%E2%80%94%20R%24%20147." target="_blank" rel="noopener" aria-label="Quero este atendimento: Blindagem Preventiva (Antes de Ser Invadido), R$ 147">Quero este atendimento</a>
+      </article>
+    </div>
+    <div class="rb-safe reveal" role="note">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 4.6 3.1 8.6 7.5 10 4.4-1.4 7.5-5.4 7.5-10v-6L12 2.5z" stroke="#34D399" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.5 12 2.4 2.4 4.6-4.8" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p><strong>Atendimento 100% ético:</strong> nunca pedimos sua senha nem códigos de 6 dígitos. A decisão final de reativação é sempre da plataforma oficial (Meta, Google, WhatsApp, Microsoft, TikTok e demais). Não prometemos recuperação garantida: o serviço é de assessoria guiada, organização de provas e blindagem.</p>
     </div>
   </div>
 </section>
