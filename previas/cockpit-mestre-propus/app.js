@@ -198,6 +198,25 @@
     if (isNaN(dt)) return "";
     return new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" }).format(dt);
   }
+  function emailOf(c) {
+    const e = String(c.email || "").trim();
+    if (!e || e.toLowerCase() === "pendente") return null;
+    return /^[a-z0-9._%+\-]+@[a-z0-9\-]+(\.[a-z0-9\-]+)*\.[a-z]{2,}$/i.test(e) ? e : null;
+  }
+  function emailHref(c) {
+    const e = emailOf(c);
+    if (!e) return null;
+    const subject = "Propus · Melhoria digital para " + (c.name || "sua empresa");
+    let body = c.mensagem_abordagem && c.mensagem_abordagem !== "pendente" ? String(c.mensagem_abordagem) : "";
+    const build = () => "mailto:" + e + "?subject=" + encodeURIComponent(subject) + (body ? "&body=" + encodeURIComponent(body) : "");
+    let href = build();
+    while (href.length > 1800 && body.length > 40) { body = body.slice(0, Math.floor(body.length * 0.85)).replace(/\s+\S*$/, "") + "…"; href = build(); }
+    return href;
+  }
+  function emailBtn(c) {
+    const href = emailHref(c);
+    return href ? "<a class=\"btn btn-sm\" href=\"" + esc(href) + "\" data-track=\"email_empresa\" aria-label=\"Enviar e-mail para " + esc(c.name || "a empresa") + "\">E-mail</a>" : "";
+  }
   function contactSiteUrl(c) {
     if (c.site_contato && /^https?:\/\//i.test(c.site_contato)) return c.site_contato;
     if (c.site_oficial && /^https?:\/\//i.test(c.site_oficial)) return c.site_oficial;
@@ -230,8 +249,9 @@
       "<div><span class=\"pl\">Proprietário provável</span> <span>" + esc(c.proprietario_provavel || "não verificado") + "</span><span class=\"src\">Fonte: " + esc(c.proprietario_fonte || "—") + "</span></div>" +
       "<div><span class=\"pl\">WhatsApp</span> " + wa + "<span class=\"src\">Fonte: " + esc(c.whatsapp_fonte || "—") + "</span></div>" +
       "<div><span class=\"pl\">Site para contato</span> " + cSiteHtml + "<span class=\"src\">Fonte: " + esc(cSiteSrc) + "</span></div>" +
+      "<div><span class=\"pl\">E-mail</span> " + (emailOf(c) ? "<a class=\"wa-link\" style=\"overflow-wrap:anywhere;word-break:break-word\" href=\"" + esc(emailHref(c)) + "\" data-track=\"email_empresa\">" + esc(emailOf(c)) + "</a>" : "Pendente") + "<span class=\"src\">Fonte: " + esc(emailOf(c) ? (c.email_fonte || "fonte pública já coletada") : "nenhum e-mail público real já coletado para esta empresa") + "</span></div>" +
       "<div><span class=\"pl\">Mensagem de abordagem</span><p class=\"msg-text\">" + esc(msg) + "</p></div>" +
-      "<div class=\"contact-actions\">" + cSiteBtn + copy + btn + "</div>" + when + "</div>";
+      "<div class=\"contact-actions\">" + (c.whatsapp_link && c.stage !== "evitada" ? "<a class=\"btn btn-sm\" href=\"" + esc(c.whatsapp_link) + "\" target=\"_blank\" rel=\"noopener\" data-track=\"whatsapp_empresa\">WhatsApp</a>" : "") + cSiteBtn + (c.stage !== "evitada" ? emailBtn(c) : "") + copy + btn + "</div>" + when + "</div>";
   }
   function monthlyCockpit(c) {
     if (c.recomendacao === "site" || c.stage === "evitada" || c.fechamento_obs) return null;
@@ -686,7 +706,7 @@
     ).join("") : "<div class=\"card\" style=\"color:var(--mut)\">Nenhuma empresa pronta para envio.</div>";
     $("filaPendTitle").textContent = "Pendente de dados (" + pend.length + ")";
     $("filaPend").innerHTML = pend.map(({ c, faltas }) =>
-      "<div class=\"fila-row\"><div class=\"fila-pos\">·</div><div><button class=\"fila-name\" type=\"button\" data-goto=\"" + esc(c.id) + "\">" + esc(c.name) + "</button><div class=\"fila-why\">" + esc(faltas.join(" · ")) + "</div></div><div></div><div class=\"fila-actions\">" + (c.whatsapp_link ? "<a class=\"btn btn-sm\" href=\"" + esc(c.whatsapp_link) + "\" target=\"_blank\" rel=\"noopener\">WhatsApp</a>" : "") + (contactSiteUrl(c) ? "<a class=\"btn btn-sm\" href=\"" + esc(contactSiteUrl(c)) + "\" target=\"_blank\" rel=\"noopener\" data-track=\"site_contato_empresa\">Site para contato</a>" : "") + "</div></div>"
+      "<div class=\"fila-row\"><div class=\"fila-pos\">·</div><div><button class=\"fila-name\" type=\"button\" data-goto=\"" + esc(c.id) + "\">" + esc(c.name) + "</button><div class=\"fila-why\">" + esc(faltas.join(" · ")) + "</div></div><div></div><div class=\"fila-actions\">" + (c.whatsapp_link ? "<a class=\"btn btn-sm\" href=\"" + esc(c.whatsapp_link) + "\" target=\"_blank\" rel=\"noopener\">WhatsApp</a>" : "") + (contactSiteUrl(c) ? "<a class=\"btn btn-sm\" href=\"" + esc(contactSiteUrl(c)) + "\" target=\"_blank\" rel=\"noopener\" data-track=\"site_contato_empresa\">Site para contato</a>" : "") + emailBtn(c) + "</div></div>"
     ).join("");
     window.__filaDebug = rank.map((r) => [r.pos, r.c.name, r.score, r.slot ? r.slot.iso + " " + r.slot.hora + " " + r.slot.shift : null, r.why]);
   }
@@ -694,6 +714,7 @@
     const launched = MARKS[c.id] && statusOf(c) === "enviada";
     return (c.whatsapp_link ? "<a class=\"btn btn-sm\" href=\"" + esc(c.whatsapp_link) + "\" target=\"_blank\" rel=\"noopener\" data-track=\"whatsapp_empresa\">WhatsApp</a>" : "") +
       (contactSiteUrl(c) ? "<a class=\"btn btn-sm\" href=\"" + esc(contactSiteUrl(c)) + "\" target=\"_blank\" rel=\"noopener\" data-track=\"site_contato_empresa\">Site para contato</a>" : "") +
+      emailBtn(c) +
       (c.mensagem_abordagem && c.mensagem_abordagem !== "pendente" ? "<button class=\"btn btn-sm\" type=\"button\" data-copy-msg=\"" + esc(c.id) + "\">Copiar mensagem</button>" : "") +
       (launched ? "" : "<button class=\"btn btn-sm btn-lancado\" type=\"button\" data-lancado=\"" + esc(c.id) + "\">Marcar como lançado</button>");
   }
