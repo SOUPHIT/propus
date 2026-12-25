@@ -1,12 +1,13 @@
 {
   "meta": {
-    "version": "1.2.0",
+    "version": "1.3.0",
     "generatedAt": "2026-12-24T21:52:00-03:00",
     "timezone": "America/Sao_Paulo",
     "refreshIntervalSeconds": 60,
     "dataMode": "Snapshot real consolidado (status.json + previas/ + operação 24/12)",
     "liveSyncNote": "Atualização contínua automática via rotina no repositório requer aprovação explícita do Ricardo.",
-    "proposalFieldsNote": "Campos por empresa: status_proposta (nao_enviada|enviada|fechada), faixa_faturamento, recomendacao (site|cockpit|site+cockpit), preco_sugerido, concluido, atualizado_em. A rotina pode escrever neles."
+    "proposalFieldsNote": "Campos por empresa: status_proposta (nao_enviada|enviada|fechada), faixa_faturamento, recomendacao (site|cockpit|site+cockpit), preco_sugerido, concluido, atualizado_em. A rotina pode escrever neles.",
+    "contactFieldsNote": "Campos por empresa: proprietario_provavel, proprietario_fonte, whatsapp, whatsapp_link, whatsapp_fonte, mensagem_abordagem, mensagem_origem. Marcação 'lançado' fica no aparelho do Ricardo (localStorage) e prevalece sobre status_proposta do JSON."
   },
   "weeklyFocus": {
     "mainPriority": {
@@ -337,7 +338,14 @@
       "recomendacao": "site+cockpit",
       "preco_sugerido": "Cockpit R$ 2.400/mês · site de brinde no pacote cockpit",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "Valdecir de Mira (presidente)",
+      "proprietario_fonte": "Site oficial da Cotracarg e Balanço Social 2025",
+      "whatsapp": "(47) 99265-6826",
+      "whatsapp_link": "https://wa.me/5547992656826",
+      "whatsapp_fonte": "Site oficial da Cotracarg, página de contato (WhatsApp: (47) 9 9265-6826)",
+      "mensagem_abordagem": "Olá, equipe da Cotracarg! Sou Ricardo Rückert, da Propus, e notei que a página inicial do site cotracarg.com.br está sem título principal (H1), pesa cerca de 231 KB e ainda exibe textos de exemplo \"Lorem ipsum\". Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-cotracarg/",
+      "mensagem_origem": "falha verificada no estudo local"
     },
     {
       "id": "peixaria-aroldo",
@@ -356,7 +364,14 @@
       "recomendacao": "site+cockpit",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "(47) 99959-2237",
+      "whatsapp_link": "https://wa.me/5547999592237",
+      "whatsapp_fonte": "Google Maps e placa da fachada (análise da Peixaria do Aroldo)",
+      "mensagem_abordagem": "Olá, equipe da Peixaria do Aroldo! Sou Ricardo Rückert, da Propus, e notei que a Peixaria tem nota 4,9 no Google, mas ainda não tinha site nem vitrine de pedidos online, e a bio do Instagram não tem link clicável para o WhatsApp. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-peixaria-aroldo/",
+      "mensagem_origem": "falha verificada no estudo local"
     },
     {
       "id": "siloti",
@@ -375,7 +390,14 @@
       "recomendacao": "site+cockpit",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "Jocelio Luiz Siloti e José Augusto Siloti (assinam comunicado do grupo)",
+      "proprietario_fonte": "Imprensa: Gazeta de Toledo, comunicado sobre a venda à Copacol (2023)",
+      "whatsapp": "(47) 99248-5741",
+      "whatsapp_link": "https://wa.me/5547992485741",
+      "whatsapp_fonte": "Site oficial da Siloti (central de atendimento)",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
     },
     {
       "id": "academia-garcia",
@@ -394,7 +416,14 @@
       "recomendacao": "site+cockpit",
       "preco_sugerido": "Cockpit R$ 1.200/mês · site de brinde no pacote cockpit",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "Olá, equipe da Academia Garcia! Sou Ricardo Rückert, da Propus, e notei que quem procura \"Academia Garcia\" no Google encontra primeiro uma academia de Minas Gerais com o mesmo nome. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-academia-garcia/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "freitas",
@@ -413,7 +442,14 @@
       "recomendacao": "site+cockpit",
       "preco_sugerido": "Cockpit R$ 2.400/mês (acima de R$ 10 mi; a faixa de R$ 3.000–3.600 é só para indústria acima de R$ 100 mi) · site de brinde no pacote cockpit",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "(85) 9410-8567",
+      "whatsapp_link": "https://wa.me/558594108567",
+      "whatsapp_fonte": "Site oficial da Freitas (link 'Falar no WhatsApp'; o link do rodapé estava quebrado)",
+      "mensagem_abordagem": "Olá, equipe da Freitas Distribuidora! Sou Ricardo Rückert, da Propus, e notei que o link de WhatsApp do rodapé do site da Freitas está quebrado e retorna erro 404, e a página inicial não tem título principal (H1). Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-freitas/",
+      "mensagem_origem": "falha verificada no estudo local"
     },
     {
       "id": "logimodal",
@@ -432,7 +468,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "Olá, equipe da Logimodal! Sou Ricardo Rückert, da Propus, e notei que a home do site logimodal.com.br não tem título principal (H1), mostra a descrição no Google cortada em \"Previous slide Next\" e não tem link de WhatsApp. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-logimodal/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "lla-armazens",
@@ -451,7 +494,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "Olá, equipe da L.L.A. Armazéns Gerais! Sou Ricardo Rückert, da Propus, e notei que a L.L.A. ainda não tem site próprio em São Francisco do Sul. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-lla-armazens/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "ourofertil",
@@ -470,7 +520,14 @@
       "recomendacao": "cockpit",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
     },
     {
       "id": "primeway-logistica",
@@ -489,7 +546,14 @@
       "recomendacao": "site+cockpit",
       "preco_sugerido": "Cockpit R$ 1.800/mês · site de brinde no pacote cockpit",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "(47) 99793-4464",
+      "whatsapp_link": "https://wa.me/5547997934464",
+      "whatsapp_fonte": "Instagram e site da Primeway (wa.me/5547997934464)",
+      "mensagem_abordagem": "Olá, equipe da Primeway Logística! Sou Ricardo Rückert, da Propus, e notei que o domínio que a Primeway já paga mostrava uma página de erro em vez de um site. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-primeway-logistica/",
+      "mensagem_origem": "falha verificada no estudo local"
     },
     {
       "id": "iss",
@@ -508,7 +572,14 @@
       "recomendacao": "site+cockpit",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "Olá, equipe da ISS! Sou Ricardo Rückert, da Propus, e notei que o site latam.issivs.com pesa cerca de 337 KB, quase 7 vezes o limite recomendado de 50 KB, com 57 scripts. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-iss-9m4p2v/",
+      "mensagem_origem": "falha verificada no estudo local"
     },
     {
       "id": "paula-huller",
@@ -527,7 +598,14 @@
       "recomendacao": "site+cockpit",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "(47) 99929-7347",
+      "whatsapp_link": "https://wa.me/5547999297347",
+      "whatsapp_fonte": "Instagram oficial @paula_huller",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
     },
     {
       "id": "ig-td",
@@ -546,7 +624,14 @@
       "recomendacao": "site+cockpit",
       "preco_sugerido": "Cockpit R$ 1.800–2.400/mês (faixa a confirmar · hipótese) · site de brinde no pacote cockpit",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
     },
     {
       "id": "master-operacoes",
@@ -565,7 +650,14 @@
       "recomendacao": "cockpit",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
     },
     {
       "id": "terlogs-sfs",
@@ -584,7 +676,14 @@
       "recomendacao": "cockpit",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
     },
     {
       "id": "eleva-quimica",
@@ -603,7 +702,14 @@
       "recomendacao": "cockpit",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
     },
     {
       "id": "sflog",
@@ -622,7 +728,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "Olá, equipe da SFLOG! Sou Ricardo Rückert, da Propus, e notei que o site oficial da SFLOG (sflog.com.br) está fora do ar, e quem clica no link das duas unidades no Google Maps chega a uma página que não abre. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-sflog/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "sulmare",
@@ -641,7 +754,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "Olá, equipe da Sulmare Serviços Marítimos S/A! Sou Ricardo Rückert, da Propus, e notei que o domínio oficial da Sulmare (sulmare.com.br) exibe \"Domínio não encontrado\" e erro de certificado SSL, inclusive para quem clica pelo Google Maps. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-sulmare/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "tecnogran",
@@ -660,7 +780,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "Olá, equipe da Tecnogran Agronutrientes Ltda! Sou Ricardo Rückert, da Propus, e notei que a página inicial da Tecnogran está com uma trava \"noindex\" que pede ao Google para esconder o site, e o botão \"Conheça nossos produtos\" leva a uma página de erro 404. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-tecnogran/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "glinfertil",
@@ -679,7 +806,14 @@
       "recomendacao": "site",
       "preco_sugerido": "Não ofertar (empresa evitada)",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "empresa evitada",
+      "mensagem_abordagem": "Não preparar abordagem (empresa evitada).",
+      "mensagem_origem": "pré-filtro de risco ou decisão do Ricardo"
     },
     {
       "id": "clinica-ceipe",
@@ -698,7 +832,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "(47) 99175-9457",
+      "whatsapp_link": "https://wa.me/5547991759457",
+      "whatsapp_fonte": "Site da Clínica CEIPE (WhatsApp listado, não clicável)",
+      "mensagem_abordagem": "Olá, equipe da Clínica CEIPE! Sou Ricardo Rückert, da Propus, e notei que o site da Clínica CEIPE mostra marcas de código \"-->\" na tela inicial e o WhatsApp não está clicável. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-clinica-ceipe/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "alberton-usinagem",
@@ -717,7 +858,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · se fechar pacote cockpit: a definir (a estimativa cruza as faixas de até R$ 1 mi e de R$ 1–10 mi) · site de brinde no pacote",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "(47) 98407-9859",
+      "whatsapp_link": "https://wa.me/5547984079859",
+      "whatsapp_fonte": "Site oficial da Alberton (link de WhatsApp)",
+      "mensagem_abordagem": "Olá, equipe da Alberton Usinagem! Sou Ricardo Rückert, da Propus, e notei que o título do site da Alberton ainda aparece vinculado ao \"| CuboGuia\" e o parque de Centros CNC Romi Discovery fica fora da primeira dobra. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-alberton-usinagem/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "rf-log",
@@ -736,7 +884,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "Olá, equipe da R & F Log! Sou Ricardo Rückert, da Propus, e notei que o site rflogistic.com.br não abre em HTTPS, só em HTTP, e não tem botão direto de WhatsApp. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-rf-log/",
+      "mensagem_origem": "falha verificada no estudo local"
     },
     {
       "id": "cacer-despachante",
@@ -755,7 +910,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "Olá, equipe da Cacer Comissária! Sou Ricardo Rückert, da Propus, e notei que o site da Cacer aparece no Google com o título grafado errado (\"São Franscisco\") e a última notícia está parada desde 2022. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-cacer-despachante/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "gtf-ferramentaria",
@@ -774,7 +936,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "Olá, equipe da GTF Ferramentaria (GTF Industrial)! Sou Ricardo Rückert, da Propus, e notei que a home da GTF leva mais de 4 segundos para abrir e a página de contato mostra o endereço com um dígito faltando (\"661\" em vez de \"6.616\"). Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-gtf-ferramentaria/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "fb-moldes",
@@ -793,7 +962,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "Olá, equipe da FB Moldes! Sou Ricardo Rückert, da Propus, e notei que o site da FB Moldes exibe \"Termoplásticoe\" no menu, \"orçamente\" no contato e datas de 2021 nos serviços. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-fb-moldes/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "perfecton-usinagem",
@@ -812,7 +988,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "(47) 99928-9621",
+      "whatsapp_link": "https://wa.me/5547999289621",
+      "whatsapp_fonte": "Site oficial da Perfecton (WhatsApp em texto)",
+      "mensagem_abordagem": "Olá, equipe da Perfecton Usinagem e Caldeiraria! Sou Ricardo Rückert, da Propus, e notei que o título do site da Perfecton não cita caldeiraria, moldes nem Joinville, a aba Blog está vazia e o WhatsApp não é clicável. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-perfecton-usinagem/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "automacao-joinville",
@@ -831,7 +1014,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · se fechar pacote cockpit: R$ 1.800–2.400/mês (faixa a confirmar · hipótese) · site de brinde no pacote",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "(47) 3804-7519",
+      "whatsapp_link": "https://wa.me/554738047519",
+      "whatsapp_fonte": "Site oficial da Automação Joinville (telefone/WhatsApp comercial)",
+      "mensagem_abordagem": "Olá, equipe da Automação Joinville! Sou Ricardo Rückert, da Propus, e notei que a seção Cases do site da Automação Joinville ainda exibe um texto de rascunho (\"fotos reais de antes e depois, a enviar\") e não há botão direto de WhatsApp na página inicial. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-automacao-joinville/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "forte-logistica",
@@ -850,7 +1040,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "Olá, equipe da Forte Logística! Sou Ricardo Rückert, da Propus, e notei que o site da Forte Logística ainda exibe rodapé de 2018 e endereços técnicos como \"?page_id=25\". Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-forte-logistica/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "acel-equipamentos",
@@ -869,7 +1066,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "Olá, equipe da ACEL Equipamentos Pneumáticos e Hidráulicos! Sou Ricardo Rückert, da Propus, e notei que o site da ACEL ainda mostra posts de exemplo \"Lorem ipsum\" e \"Hello world!\" no blog da home, e a página de Desenhos 3D aparece como \"Em Desenvolvimento\". Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-acel-equipamentos/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "macsul-servicos",
@@ -888,7 +1092,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · se fechar pacote cockpit: R$ 1.800–2.400/mês (faixa a confirmar · hipótese) · site de brinde no pacote",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "Olá, equipe da Macsul Serviços! Sou Ricardo Rückert, da Propus, e notei que o domínio macsulservicos.com.br está fora do ar por falha de DNS. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-macsul-servicos/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "dcp-estruturas",
@@ -907,7 +1118,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "Olá, equipe da DCP Estruturas Metálicas! Sou Ricardo Rückert, da Propus, e notei que o site da DCP mostra contadores zerados (\"0+ Anos / 0+ Projetos\") e o texto-modelo \"Adicione o texto do seu título aqui\". Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-dcp-estruturas/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "nf-caldeiraria",
@@ -926,7 +1144,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "(47) 2020-7777",
+      "whatsapp_link": "https://wa.me/554720207777",
+      "whatsapp_fonte": "Site oficial da NF (telefone/WhatsApp do rodapé; outro link aponta para 5547996375276)",
+      "mensagem_abordagem": "Olá, equipe da NF Caldeiraria e Montagens Industriais! Sou Ricardo Rückert, da Propus, e notei que o Google está servindo uma cópia inteira do site da NF no subdomínio mail.nfmontagemindustrial.com.br, com título todo em minúsculas. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-nf-caldeiraria/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "hj-metalurgica",
@@ -945,7 +1170,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "(41) 99716-5089",
+      "whatsapp_link": "https://wa.me/5541997165089",
+      "whatsapp_fonte": "Site oficial da HJ (WhatsApp; há outros números no rodapé)",
+      "mensagem_abordagem": "Olá, equipe da HJ Serralheria e Metalúrgica! Sou Ricardo Rückert, da Propus, e notei que o site da HJ leva mais de 4 segundos só para abrir no celular e exibe \"+ 0 Anos\" nos contadores. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-hj-metalurgica/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "atriumetal",
@@ -964,7 +1196,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "(47) 3447-4900",
+      "whatsapp_link": "https://wa.me/554734474900",
+      "whatsapp_fonte": "Site oficial da Atriumetal (WhatsApp informado)",
+      "mensagem_abordagem": "Olá, equipe da Atriumetal Caldeiraria Industrial! Sou Ricardo Rückert, da Propus, e notei que o site oficial da Atriumetal (atriumetal.com.br) ficou fora do ar por tempo limite durante a verificação. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-atriumetal/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "sds-automacao",
@@ -983,7 +1222,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · se fechar pacote cockpit: R$ 2.400/mês · site de brinde no pacote",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "Olá, equipe da SDS Automação Industrial! Sou Ricardo Rückert, da Propus, e notei que o link do e-mail comercial no rodapé do site da SDS aponta para \"info@mysite.com\". Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-sds-automacao/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "h7-ferramentaria",
@@ -1002,7 +1248,14 @@
       "recomendacao": "site",
       "preco_sugerido": "Não ofertar (empresa evitada)",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "empresa evitada",
+      "mensagem_abordagem": "Não preparar abordagem (empresa evitada).",
+      "mensagem_origem": "pré-filtro de risco ou decisão do Ricardo"
     },
     {
       "id": "navetec-maritima",
@@ -1021,7 +1274,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "(41) 99685-2343",
+      "whatsapp_link": "https://wa.me/5541996852343",
+      "whatsapp_fonte": "Site oficial da Navetec (WhatsApp/plantão 24h)",
+      "mensagem_abordagem": "Olá, equipe da Navetec Marítima! Sou Ricardo Rückert, da Propus, e notei que o site da Navetec ainda está com rodapé de 2021 e cita \"mais de 35 anos\" quando a empresa já completou 41 anos. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-navetec-maritima/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "canal-sueste",
@@ -1040,7 +1300,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · se fechar pacote cockpit: R$ 1.800–2.400/mês (faixa a confirmar · hipótese) · site de brinde no pacote",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "(41) 98403-8710",
+      "whatsapp_link": "https://wa.me/5541984038710",
+      "whatsapp_fonte": "Site oficial da Canal Sueste (WhatsApp)",
+      "mensagem_abordagem": "Olá, equipe da Canal Sueste! Sou Ricardo Rückert, da Propus, e notei que a página inicial da Canal Sueste não tem título principal (H1) e tem um link de WhatsApp sem o código 55 do Brasil. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-canal-sueste/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "logiscal",
@@ -1059,7 +1326,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "Olá, equipe da Logiscal! Sou Ricardo Rückert, da Propus, e notei que a página inicial da Logiscal aparece no Google apenas com o título \"Home\", e os links de telefone estão quebrados no celular. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-logiscal/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "impa-moldes",
@@ -1078,7 +1352,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "Olá, equipe da IMPA! Sou Ricardo Rückert, da Propus, e notei que o site impafer.com.br mostra apenas o aviso \"EM BREVE NOVO SITE\", sem serviços listados e sem telefone ou WhatsApp clicável. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-impa-moldes/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "unimatriz-ferramentaria",
@@ -1097,7 +1378,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "Olá, equipe da Unimatriz Ferramentaria e Usinagem! Sou Ricardo Rückert, da Propus, e notei que o site da Unimatriz está congelado desde 2017, com serviços em reticências e sem botão de WhatsApp. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-unimatriz-ferramentaria/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "lopes-adao-aduaneira",
@@ -1116,7 +1404,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "(47) 98452-6212",
+      "whatsapp_link": "https://wa.me/5547984526212",
+      "whatsapp_fonte": "Site oficial da Lopes Adão (WhatsApp)",
+      "mensagem_abordagem": "Olá, equipe da Lopes Adão! Sou Ricardo Rückert, da Propus, e notei que a página inicial da Lopes Adão carrega 912 KB de código, com 55 scripts e 8 títulos H1 concorrentes. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-lopes-adao-aduaneira/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "union-moldes",
@@ -1135,7 +1430,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "Olá, equipe da Union Indústria de Moldes! Sou Ricardo Rückert, da Propus, e notei que o site da Union Moldes carrega um script externo que dá erro 404 e não tem canal direto de WhatsApp na página inicial. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-union-moldes/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "venus-comissaria",
@@ -1154,7 +1456,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · se fechar pacote cockpit: R$ 1.800–2.400/mês (faixa a confirmar · hipótese) · site de brinde no pacote",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "Olá, equipe da Vênus Comissária de Despachos Aduaneiros! Sou Ricardo Rückert, da Propus, e notei que o site da Vênus não tem botão direto de WhatsApp e ainda usa estrutura de 2017, com link do antigo Google+. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-venus-comissaria/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "fortunato-estruturas",
@@ -1173,7 +1482,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "Jaime Fortunato (fundador citado no site)",
+      "proprietario_fonte": "Site oficial da Fortunato",
+      "whatsapp": "(41) 99902-5079",
+      "whatsapp_link": "https://wa.me/5541999025079",
+      "whatsapp_fonte": "Site oficial da Fortunato (WhatsApp)",
+      "mensagem_abordagem": "Olá, equipe da Fortunato Estruturas Metálicas! Sou Ricardo Rückert, da Propus, e notei que o link principal do WhatsApp da Fortunato está sem o código 55 do Brasil, e o endereço com www chegou a levar 7,6 segundos para responder. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-fortunato-estruturas/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "metal-martins",
@@ -1192,7 +1508,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "(47) 99713-7923",
+      "whatsapp_link": "https://wa.me/5547997137923",
+      "whatsapp_fonte": "Site oficial (cache) e Instagram @metalmartins_",
+      "mensagem_abordagem": "Olá, equipe da Metal Martins! Sou Ricardo Rückert, da Propus, e notei que o domínio metalmartinsgalpoes.com.br está fora do ar com erro 530, e a versão com www não abre por falha de DNS. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-metal-martins/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "fertools-usinagem",
@@ -1211,7 +1534,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "Olá, equipe da Fertools! Sou Ricardo Rückert, da Propus, e notei que o domínio fertoolsferramentaria.com.br está fora do ar por erro de DNS. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-fertools-usinagem/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "vrm-ferramentaria",
@@ -1230,7 +1560,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": true,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "(47) 99978-8676",
+      "whatsapp_link": "https://wa.me/5547999788676",
+      "whatsapp_fonte": "Site oficial da VRM (plugin de WhatsApp)",
+      "mensagem_abordagem": "Olá, equipe da VRM Ferramentaria! Sou Ricardo Rückert, da Propus, e notei que o site da VRM está sem título principal (H1), sem descrição no Google e ainda diz \"11 anos\" quando a empresa já completa 14 anos. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-vrm-ferramentaria/",
+      "mensagem_origem": "rascunho existente reaproveitado"
     },
     {
       "id": "galvano-sul",
@@ -1249,7 +1586,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": false,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
     },
     {
       "id": "itracon-transportes",
@@ -1268,7 +1612,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": false,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
     },
     {
       "id": "stj-ferramentaria",
@@ -1287,7 +1638,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": false,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
     },
     {
       "id": "lasala",
@@ -1306,7 +1664,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": false,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "Olá, equipe da Lasala Assessoria Aduaneira e Logística! Sou Ricardo Rückert, da Propus, e notei que o site da Lasala ainda usa estrutura de 2017 em tabelas, com WhatsApp sem clique e sem formulário. Se fizer sentido, posso mostrar em uma conversa rápida como resolver isso.",
+      "mensagem_origem": "falha verificada no estudo local"
     },
     {
       "id": "metalgalvano",
@@ -1325,7 +1690,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": false,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "Olá, equipe da Metalgalvano Estruturas Metálicas! Sou Ricardo Rückert, da Propus, e notei que o site da Metalgalvano não tem botão de WhatsApp nem formulário e tem seções vazias. Se fizer sentido, posso mostrar em uma conversa rápida como resolver isso.",
+      "mensagem_origem": "falha verificada no estudo local"
     },
     {
       "id": "usiprol",
@@ -1344,7 +1716,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": false,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "Olá, equipe da Usiprol Usinagem Industrial! Sou Ricardo Rückert, da Propus, e notei que o site da Usiprol usa links inseguros HTTP, mostra código vazado no topo e tem rodapé parado em 2020. Se fizer sentido, posso mostrar em uma conversa rápida como resolver isso.",
+      "mensagem_origem": "falha verificada no estudo local"
     },
     {
       "id": "irmac",
@@ -1363,7 +1742,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": false,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
     },
     {
       "id": "fisioform",
@@ -1382,7 +1768,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": false,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
     },
     {
       "id": "cot-joinville",
@@ -1401,7 +1794,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": false,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
     },
     {
       "id": "cavins",
@@ -1420,7 +1820,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": false,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
     },
     {
       "id": "prosul",
@@ -1439,7 +1846,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": false,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
     },
     {
       "id": "colzani",
@@ -1458,7 +1872,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": false,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
     },
     {
       "id": "steel-tech",
@@ -1477,7 +1898,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": false,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
     },
     {
       "id": "grampel",
@@ -1496,7 +1924,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": false,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
     },
     {
       "id": "eisenhaus",
@@ -1515,7 +1950,14 @@
       "recomendacao": "site",
       "preco_sugerido": "R$ 390–420 (site avulso) · cockpit a definir",
       "concluido": false,
-      "atualizado_em": "2026-12-24T22:05:59-03:00"
+      "atualizado_em": "2026-12-24T22:05:59-03:00",
+      "proprietario_provavel": "não verificado",
+      "proprietario_fonte": "sem nome em site, LinkedIn, Instagram ou imprensa nos arquivos locais",
+      "whatsapp": "pendente",
+      "whatsapp_link": null,
+      "whatsapp_fonte": "sem WhatsApp confirmado em Google, site ou Instagram nos arquivos locais",
+      "mensagem_abordagem": "pendente",
+      "mensagem_origem": "sem falha verificada registrada nos arquivos locais"
     }
   ],
   "availabilitySchedule": {

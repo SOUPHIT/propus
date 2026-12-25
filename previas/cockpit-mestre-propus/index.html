@@ -191,6 +191,15 @@
     .price-details th,.price-details td{text-align:left;padding:7px 8px;border-top:1px solid var(--line);vertical-align:top}
     .price-details th{color:var(--dim);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
     @media (max-width:680px){.prop-funnel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  
+    .contact-box{margin-top:8px;padding:9px 10px;border-radius:10px;background:rgba(19,29,51,.7);border:1px solid var(--line);font-size:.8rem;display:grid;gap:6px}
+    .contact-box .pl{color:var(--dim);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+    .contact-box .src{display:block;color:var(--dim);font-size:.72rem;margin-top:1px}
+    .wa-link{color:var(--ok-soft);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+    .msg-text{white-space:pre-wrap;color:var(--mut);font-size:.8rem;line-height:1.5;margin:2px 0 0}
+    .contact-actions{display:flex;gap:6px;flex-wrap:wrap}
+    .device-note{font-size:.8rem;color:var(--mut);margin:0 0 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .btn-lancado{border-color:rgba(16,185,129,.45);color:var(--ok-soft)}
   </style>
 </head>
 <body>
@@ -426,6 +435,7 @@
       </details>
       <div class="chips" id="stageChips" role="group" aria-label="Filtrar por etapa do pipeline"></div>
       <div class="chips" id="statusChips" role="group" aria-label="Filtrar por status da proposta"></div>
+      <p class="device-note" id="deviceNote"><span>As marcações "Marcar como lançado" ficam salvas só neste aparelho e valem mais que o status do arquivo de dados.</span> <button class="btn btn-sm" id="btnExportMarks" type="button">Exportar marcações</button> <button class="btn btn-sm" id="btnImportMarks" type="button">Importar marcações</button> <input type="file" id="importMarksFile" accept="application/json,.json" hidden></p>
       <div class="pipe-grid" id="pipeGrid"></div>
     </section>
 
@@ -487,6 +497,6 @@
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=20261224b" defer></script>
+  <script src="app.js?v=20261224c" defer></script>
 </body>
 </html>

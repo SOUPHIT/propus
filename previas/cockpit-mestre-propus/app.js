@@ -184,8 +184,37 @@
   }
 
 
+  const MARKS_KEY = "propus_cockpit_lancados_v1";
+  let MARKS = {};
+  try { MARKS = JSON.parse(localStorage.getItem(MARKS_KEY) || "{}") || {}; } catch (e) { MARKS = {}; }
+  function saveMarks() { try { localStorage.setItem(MARKS_KEY, JSON.stringify(MARKS)); } catch (e) { showToast("Não foi possível salvar neste aparelho."); } }
   function statusOf(c) {
+    const m = MARKS[c.id];
+    if (m && (m.status_proposta === "enviada" || m.status_proposta === "fechada" || m.status_proposta === "nao_enviada")) return m.status_proposta;
     return (c.status_proposta === "enviada" || c.status_proposta === "fechada") ? c.status_proposta : "nao_enviada";
+  }
+  function fmtDate(iso) {
+    const dt = new Date(iso);
+    if (isNaN(dt)) return "";
+    return new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" }).format(dt);
+  }
+  function contactBlock(c) {
+    const wa = c.whatsapp_link
+      ? "<a class=\"wa-link\" href=\"" + esc(c.whatsapp_link) + "\" target=\"_blank\" rel=\"noopener\" data-track=\"whatsapp_empresa\">" + esc(c.whatsapp) + "</a>"
+      : esc(c.whatsapp || "pendente");
+    const mark = MARKS[c.id];
+    const launched = statusOf(c) === "enviada" && mark;
+    const btn = c.stage === "evitada" ? "" : (launched
+      ? "<button class=\"btn btn-sm\" type=\"button\" data-desfazer=\"" + esc(c.id) + "\">Desfazer lançamento</button>"
+      : "<button class=\"btn btn-sm btn-lancado\" type=\"button\" data-lancado=\"" + esc(c.id) + "\">Marcar como lançado</button>");
+    const when = mark && mark.lancado_em ? "<span class=\"src\">Lançado neste aparelho em " + esc(fmtDate(mark.lancado_em)) + "</span>" : "";
+    const msg = c.mensagem_abordagem || "pendente";
+    const copy = (msg !== "pendente" && c.stage !== "evitada") ? "<button class=\"btn btn-sm\" type=\"button\" data-copy-msg=\"" + esc(c.id) + "\">Copiar</button>" : "";
+    return "<div class=\"contact-box\">" +
+      "<div><span class=\"pl\">Proprietário provável</span> <span>" + esc(c.proprietario_provavel || "não verificado") + "</span><span class=\"src\">Fonte: " + esc(c.proprietario_fonte || "—") + "</span></div>" +
+      "<div><span class=\"pl\">WhatsApp</span> " + wa + "<span class=\"src\">Fonte: " + esc(c.whatsapp_fonte || "—") + "</span></div>" +
+      "<div><span class=\"pl\">Mensagem de abordagem</span><p class=\"msg-text\">" + esc(msg) + "</p></div>" +
+      "<div class=\"contact-actions\">" + copy + btn + "</div>" + when + "</div>";
   }
   function monthlyCockpit(c) {
     if (c.recomendacao === "site" || c.stage === "evitada") return null;
@@ -253,7 +282,7 @@
         "<p style=\"font-size:.82rem;color:var(--mut);margin-top:7px\">" + esc(c.note) + "</p>" +
         "<div class=\"prop-box\"><div><span class=\"badge st-" + statusOf(c) + "\">Proposta: " + esc(STATUS_LABELS[statusOf(c)]) + "</span> <span class=\"badge b-mut\">" + esc(REC_LABELS[c.recomendacao] || c.recomendacao || "—") + "</span>" + (c.concluido === true ? " <span class=\"badge b-live\">Concluído</span>" : "") + "</div>" +
         "<div><span class=\"pl\">Faturamento</span> <span class=\"pv\">" + esc(c.faixa_faturamento || "não verificado") + "</span></div>" +
-        "<div><span class=\"pl\">Preço sugerido</span> <span class=\"pv\">" + esc(c.preco_sugerido || "—") + "</span></div></div></div>" +
+        "<div><span class=\"pl\">Preço sugerido</span> <span class=\"pv\">" + esc(c.preco_sugerido || "—") + "</span></div></div>" + contactBlock(c) + "</div>" +
         "<div class=\"co-links\">" + links + "</div></article>";
     }).join("");
   }
@@ -380,6 +409,51 @@
     const chip = e.target.closest("[data-status]");
     if (!chip) return;
     activeStatus = chip.dataset.status; renderPipeline();
+  });
+
+  $("pipeGrid").addEventListener("click", (e) => {
+    const cp = e.target.closest("[data-copy-msg]");
+    if (cp) {
+      const c = STATE.companies.find((x) => x.id === cp.dataset.copyMsg);
+      if (c) copyText(c.mensagem_abordagem, "Mensagem de " + c.name.split(" · ")[0] + " copiada!");
+      return;
+    }
+    const lb = e.target.closest("[data-lancado]");
+    if (lb) {
+      MARKS[lb.dataset.lancado] = { status_proposta: "enviada", lancado_em: new Date().toISOString() };
+      saveMarks(); renderProposalFunnel(); renderPipeline(); showToast("Marcado como lançado neste aparelho.");
+      return;
+    }
+    const ub = e.target.closest("[data-desfazer]");
+    if (ub) {
+      delete MARKS[ub.dataset.desfazer];
+      saveMarks(); renderProposalFunnel(); renderPipeline(); showToast("Marcação desfeita neste aparelho.");
+    }
+  });
+  $("btnExportMarks").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify({ tipo: "propus_cockpit_lancados", versao: 1, exportado_em: new Date().toISOString(), marcacoes: MARKS }, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "propus-marcacoes-lancado.json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  });
+  $("btnImportMarks").addEventListener("click", () => $("importMarksFile").click());
+  $("importMarksFile").addEventListener("change", async (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    try {
+      const data = JSON.parse(await f.text());
+      const m = data && data.marcacoes && typeof data.marcacoes === "object" ? data.marcacoes : null;
+      if (!m) throw new Error("formato");
+      const ids = new Set(STATE.companies.map((c) => c.id));
+      let n = 0;
+      Object.keys(m).forEach((id) => {
+        const v = m[id];
+        if (ids.has(id) && v && ["enviada", "fechada", "nao_enviada"].includes(v.status_proposta)) { MARKS[id] = { status_proposta: v.status_proposta, lancado_em: v.lancado_em || null }; n++; }
+      });
+      saveMarks(); renderProposalFunnel(); renderPipeline(); showToast(n + " marcação(ões) importada(s) neste aparelho.");
+    } catch (err) { showToast("Arquivo de marcações inválido."); }
+    e.target.value = "";
   });
   $("pipeSearch").addEventListener("input", renderPipeline);
   $("onlyCockpit").addEventListener("change", renderPipeline);
