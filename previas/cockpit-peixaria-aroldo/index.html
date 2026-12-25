@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cockpit Operacional · Peixaria do Aroldo · Propus</title>
+<meta name="description" content="Protótipo de Cockpit Operacional mobile-first para gestão de pedidos WhatsApp, estoque por espécie em kg, validade e caixa da Peixaria do Aroldo.">
+<meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
+<link rel="icon" id="favLink" href="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#071324;--s1:#0D203B;--s2:#142E54;--teal:#1EA896;--amber:#E5A93B;--warn:#D97736;--ink:#F4F8FD;--muted:#B4C7DF;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden;line-height:1.5}
+.wrap{width:min(1160px,94vw);margin-inline:auto}
+header{position:sticky;top:0;z-index:50;background:rgba(7,19,36,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:40px;height:40px;border-radius:9px;border:1px solid var(--line)}
+.brand strong{font-family:'Fraunces',serif;font-size:1.05rem;display:block}
+.brand span{font-size:.75rem;color:var(--muted)}
+.clock-pill{display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:var(--s1);border:1px solid var(--line);font-size:.8rem;font-variant-numeric:tabular-nums}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.proto-banner{background:rgba(229,169,59,.13);border-bottom:1px solid rgba(229,169,59,.35);padding:7px 0;font-size:.78rem;color:#FBE0A3;text-align:center}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px}
+.tab{padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:var(--s1);color:var(--muted);font-weight:600;font-size:.84rem;white-space:nowrap;cursor:pointer}
+.tab.active{background:var(--teal);color:#041A18;border-color:var(--teal)}
+.panel{display:none;padding:16px 0 32px}
+.panel.active{display:block}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi span{font-size:.76rem;color:var(--muted);display:block}
+.kpi strong{font-family:'Fraunces',serif;font-size:1.55rem;color:#fff;font-variant-numeric:tabular-nums}
+.kpi small{display:block;font-size:.74rem;color:var(--teal);margin-top:3px}
+.grid-2{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.card h2{font-family:'Fraunces',serif;font-size:1.15rem;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.alert-item{padding:12px 14px;border-radius:12px;background:rgba(217,119,54,.12);border:1px solid rgba(217,119,54,.4);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.alert-item strong{font-size:.88rem;color:#FFD0A8;display:block}
+.alert-item span{font-size:.78rem;color:var(--muted)}
+.btn{padding:8px 13px;border-radius:9px;font-weight:700;font-size:.8rem;border:0;cursor:pointer}
+.btn-t{background:var(--teal);color:#041A18}
+.btn-s{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--line)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:.74rem;text-transform:uppercase;color:var(--amber);letter-spacing:.04em}
+.pill{padding:3px 9px;border-radius:999px;font-size:.73rem;font-weight:700;display:inline-block}
+.ok{background:rgba(30,168,150,.2);color:#7CEEE0}
+.low{background:rgba(229,169,59,.22);color:#FBD27B}
+.crit{background:rgba(217,119,54,.25);color:#FFB98A}
+.order-card{padding:14px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:24px 0 36px;font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+dialog{margin:auto;width:min(500px,92vw);border:1px solid var(--line);border-radius:16px;background:var(--s1);color:var(--ink);padding:22px}
+dialog::backdrop{background:rgba(4,10,20,.75)}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}.grid-2{grid-template-columns:1fr}}
+@media(max-width:480px){.kpis{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="proto-banner">Protótipo demonstrativo (dados simulados) · Pronto para conectar ao caixa/planilha real da Peixaria do Aroldo</div>
+<header>
+  <div class="wrap topbar">
+    <div class="brand">
+      <img id="brandLogo" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Logo Peixaria do Aroldo" width="40" height="40">
+      <div><strong>Cockpit · Peixaria do Aroldo</strong><span>Controle pelo celular · Acaraí, SFS - SC</span></div>
+    </div>
+    <div class="clock-pill"><span class="dot"></span><span id="brtClock">--:--:-- BRT</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="tabs" role="tablist" aria-label="Telas do Cockpit">
+    <button type="button" class="tab active" data-tab="resumo">1. Resumo &amp; Alertas</button>
+    <button type="button" class="tab" data-tab="estoque">2. Estoque &amp; Validade (kg)</button>
+    <button type="button" class="tab" data-tab="pedidos">3. Pedidos WhatsApp</button>
+    <button type="button" class="tab" data-tab="caixa">4. Caixa &amp; Implantação</button>
+  </nav>
+
+  <section class="panel active" id="tab-resumo">
+    <div class="kpis">
+      <div class="kpi"><span>Pedidos hoje (simulado)</span><strong id="kpiOrders">14</strong><small>9 WhatsApp · 5 Balcão</small></div>
+      <div class="kpi"><span>Estoque ativo (6 linhas)</span><strong id="kpiKg">118,5 kg</strong><small>Freezers -18°C / 0°C OK</small></div>
+      <div class="kpi"><span>Alertas de reposição</span><strong id="kpiAlerts">2</strong><small>Ação rápida recomendada</small></div>
+      <div class="kpi"><span>Caixa do dia (simulado)</span><strong>R$ 1.840</strong><small>Pix 62% · Cartão 28% · Din. 10%</small></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>Alertas Inteligentes</h2>
+        <div class="alert-item">
+          <div><strong>Camarão 7 Barbas Empanado abaixo do mínimo (4,5 kg)</strong><span>Item de maior giro antes do fim de semana · Reposição sugerida: +15 kg</span></div>
+          <button type="button" class="btn btn-t" onclick="quickRestock('camarao-empanado',10)">+ Repor 10 kg</button>
+        </div>
+        <div class="alert-item">
+          <div><strong>Lote Carne Pura de Siri vence em 5 dias (lote #24-12)</strong><span>Sugestão: destacar na Lista VIP do WhatsApp de sexta-feira</span></div>
+          <a class="btn btn-s" href="https://wa.me/5547999592237?text=Lembrete%20interno%20Cockpit%3A%20destacar%20Carne%20Pura%20de%20Siri%20na%20oferta%20da%20semana." target="_blank" rel="noopener">Criar aviso</a>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Ações Rápidas (1 toque)</h2>
+        <div style="display:grid;gap:10px">
+          <button type="button" class="btn btn-t" onclick="switchTab('pedidos')">Ver fila de pedidos WhatsApp</button>
+          <button type="button" class="btn btn-s" onclick="switchTab('estoque')">Atualizar pesagem / estoque de freezers</button>
+          <a class="btn btn-s" style="text-align:center;text-decoration:none" href="../site-peixaria-aroldo/">Abrir Loja Virtual do Cliente</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-estoque">
+    <div class="card">
+      <h2>Estoque por Espécie, Temperatura &amp; Validade <span style="font-size:.76rem;color:var(--muted)">Simulação interativa</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Produto real</th><th>Saldo</th><th>Freezer</th><th>Validade lote</th><th>Status</th><th>Ajuste rápido</th></tr></thead>
+          <tbody id="stockBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-pedidos">
+    <div class="card">
+      <h2>Fila de Pedidos (WhatsApp &amp; Retirada no Balcão)</h2>
+      <div id="ordersList"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-caixa">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Resumo de Giro por Categoria (Simulado)</h2>
+        <table>
+          <thead><tr><th>Linha</th><th>Participação</th><th>Giro</th></tr></thead>
+          <tbody>
+            <tr><td>Camarão 7 Barbas Empanado</td><td>34%</td><td><span class="pill ok">Alto</span></td></tr>
+            <tr><td>Filé de Salmão com Pele</td><td>26%</td><td><span class="pill ok">Alto</span></td></tr>
+            <tr><td>Camarão 7 Barbas Limpo</td><td>18%</td><td><span class="pill ok">Estável</span></td></tr>
+            <tr><td>Isca de Peixe + Carne de Siri</td><td>14%</td><td><span class="pill low">Fim de semana</span></td></tr>
+            <tr><td>Adega &amp; Conservas</td><td>8%</td><td><span class="pill low">Cross-sell</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>Plano de Implantação Real (Sem complexidade)</h2>
+        <ul style="padding-left:18px;display:grid;gap:8px;font-size:.86rem;color:var(--muted)">
+          <li><strong style="color:#fff">Fase 1 (Semana 1):</strong> conectar planilha Google Sheets simples para entrada de lotes, validade e baixa de estoque pelo celular.</li>
+          <li><strong style="color:#fff">Fase 2 (Semana 2):</strong> integrar pedidos vindos do carrinho do site direto na fila do Cockpit com status em 1 toque.</li>
+          <li><strong style="color:#fff">Fase 3 (Opcional):</strong> integração via API/CSV caso a peixaria adote PDV/ERP fiscal.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida</div>
+  <button type="button" id="openTerms" style="background:none;border:0;color:var(--teal);text-decoration:underline;cursor:pointer;font-weight:600">Termos da prévia</button>
+</footer>
+<dialog id="termsModal">
+  <h3 style="font-family:'Fraunces',serif;margin-bottom:8px">Termos da Prévia · Cockpit</h3>
+  <p style="font-size:.86rem;color:var(--muted);margin-bottom:14px">Protótipo interativo de demonstração preparado pela Propus (Ricardo Rückert · propus.ia.br) para a Peixaria do Aroldo. Os números operacionais são ilustrativos até a conexão autorizada com os dados reais da empresa. Lei 9.610/98.</p>
+  <button type="button" id="closeTerms" class="btn btn-t">Entendi</button>
+</dialog>
+
+<script>
+// Brasília live clock
+function tickClock(){
+  var now=new Date();
+  var fmt=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(now);
+  document.getElementById('brtClock').textContent=fmt+' BRT';
+}
+tickClock();setInterval(tickClock,1000);
+
+// Tabs
+function switchTab(id){
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('active',t.getAttribute('data-tab')===id);});
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('active',p.id==='tab-'+id);});
+}
+document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){switchTab(t.getAttribute('data-tab'));});});
+
+// Stock state (simulated prototype)
+var stock=[
+  {id:'salmao',name:'Filé de Salmão com Pele',kg:28.0,min:10,temp:'-18°C',val:'30 dias'},
+  {id:'camarao-7',name:'Camarão 7 Barbas Limpo',kg:24.5,min:12,temp:'-18°C',val:'25 dias'},
+  {id:'camarao-empanado',name:'Camarão 7 Barbas Empanado',kg:4.5,min:10,temp:'-18°C',val:'22 dias'},
+  {id:'isca',name:'Isca de Peixe Empanada',kg:19.0,min:8,temp:'-18°C',val:'28 dias'},
+  {id:'siri',name:'Carne Pura de Siri',kg:8.5,min:5,temp:'-18°C',val:'5 dias'},
+  {id:'adega',name:'Conservas, Palmitos & Molhos (unid.)',kg:34.0,min:10,temp:'Ambiente',val:'120 dias'}
+];
+function renderStock(){
+  var tb=document.getElementById('stockBody');
+  var total=0,alerts=0;
+  tb.innerHTML=stock.map(function(s,idx){
+    total+=s.kg;
+    var isLow=s.kg<s.min,isCrit=s.val==='5 dias';
+    if(isLow||isCrit) alerts++;
+    var st=isLow?'<span class="pill crit">Repor</span>':(isCrit?'<span class="pill low">Giro rápido</span>':'<span class="pill ok">OK</span>');
+    return '<tr><td><strong>'+s.name+'</strong></td><td style="font-variant-numeric:tabular-nums">'+s.kg.toFixed(1).replace('.',',')+(s.id==='adega'?' un.':' kg')+'</td><td>'+s.temp+'</td><td>'+s.val+'</td><td>'+st+'</td><td><button class="btn btn-s" onclick="adjStock('+idx+',-1)">−1</button> <button class="btn btn-t" onclick="adjStock('+idx+',2)">+2</button></td></tr>';
+  }).join('');
+  document.getElementById('kpiKg').textContent=total.toFixed(1).replace('.',',')+' kg/un';
+  document.getElementById('kpiAlerts').textContent=String(alerts);
+}
+window.adjStock=function(i,d){stock[i].kg=Math.max(0,stock[i].kg+d);renderStock();};
+window.quickRestock=function(id,d){var it=stock.find(function(x){return x.id===id;});if(it){it.kg+=d;renderStock();switchTab('estoque');}};
+renderStock();
+
+// Orders state (simulated prototype)
+var orders=[
+  {id:'#104',client:'Cliente Acaraí (WhatsApp)',items:'2x Camarão Empanado 500g + 1x Filé de Salmão 1kg',mode:'Retirada 17h30',status:'Novo'},
+  {id:'#103',client:'Pousada Enseada (Food Service)',items:'4x Camarão 7 Barbas Empanado 500g + 2x Isca de Peixe',mode:'Consultar entrega',status:'Separando'},
+  {id:'#102',client:'Cliente Centro (Balcão)',items:'1x Carne Pura de Siri 500g + 1x Palmito Adega',mode:'Balcão',status:'Pronto'}
+];
+var nextStatus={'Novo':'Separando','Separando':'Pronto','Pronto':'Entregue','Entregue':'Entregue'};
+function renderOrders(){
+  document.getElementById('ordersList').innerHTML=orders.map(function(o,i){
+    var cls=o.status==='Entregue'?'ok':(o.status==='Pronto'?'low':'crit');
+    return '<div class="order-card"><div><strong>'+o.id+' · '+o.client+'</strong><div style="font-size:.82rem;color:var(--muted)">'+o.items+' · '+o.mode+'</div></div><div style="display:flex;align-items:center;gap:8px"><span class="pill '+cls+'">'+o.status+'</span>'+(o.status!=='Entregue'?'<button class="btn btn-t" onclick="advOrder('+i+')">Avançar → '+nextStatus[o.status]+'</button>':'')+'</div></div>';
+  }).join('');
+}
+window.advOrder=function(i){orders[i].status=nextStatus[orders[i].status];renderOrders();};
+renderOrders();
+
+var m=document.getElementById('termsModal');
+document.getElementById('openTerms').onclick=function(){m.showModal();};
+document.getElementById('closeTerms').onclick=function(){m.close();};
+</script>
+<script src="logo.js?v=20261224a"></script><script>if(window.AROLDO_LOGO){document.getElementById("brandLogo").src=window.AROLDO_LOGO;document.getElementById("favLink").href=window.AROLDO_LOGO;}</script></body>
+</html>
