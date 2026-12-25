@@ -15,137 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://propus.ia.br/previas/cockpit-cotracarg/">
 <link rel="icon" type="image/svg+xml" href="logo-cotracarg.svg">
-<style>
-:root{--bg:#000338;--s1:#070B4A;--s2:#0C1158;--s3:#161C6B;--line:rgba(214,220,255,.10);--line2:rgba(214,220,255,.20);--txt:#F3F5FF;--mut:#B9C0E6;--dim:#9AA3D6;--gold:#00BD50;--gold-s:#3DDC84;--em:#00BE45;--em-s:#4BE38A;--amber:#E3A23C;--amber-s:#F2C57A;--red:#E5534B;--red-s:#F7A6A1;--r:14px;--ease:cubic-bezier(.16,1,.3,1);color-scheme:dark}
-*{box-sizing:border-box;margin:0}
-html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--txt);font:400 clamp(.975rem,.95rem + .15vw,1.0625rem)/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;overflow-x:hidden;background-image:radial-gradient(1100px 480px at 88% -8%,rgba(0,189,80,.16),transparent 60%),radial-gradient(900px 420px at 0% 30%,rgba(0,190,69,.10),transparent 60%),linear-gradient(rgba(214,220,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(214,220,255,.028) 1px,transparent 1px);background-size:auto,auto,44px 44px,44px 44px}
-.wrap{width:min(1360px,100% - clamp(24px,4vw,64px));margin-inline:auto}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:#000338;padding:8px 14px;border-radius:8px;z-index:9}
-.skip:focus{left:12px}
-:focus-visible{outline:2px solid var(--gold-s);outline-offset:3px}
-button{font:inherit;color:inherit;cursor:pointer}
-a{color:var(--gold-s)}
-.simbar{background:#00022A;border-bottom:1px solid rgba(0,189,80,.38);font-size:.86rem}
-.simbar .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding-block:9px}
-.simbar-badge{display:inline-flex;align-items:center;gap:8px;font-weight:750;letter-spacing:.08em;color:#000338;background:var(--gold);padding:4px 11px;border-radius:999px;font-size:.74rem}
-.simbar-badge i{width:7px;height:7px;border-radius:50%;background:#000338;animation:pulse 1.8s infinite}
-.simbar p{color:var(--mut)}
-@keyframes pulse{50%{opacity:.35}}
-.top{border-bottom:1px solid var(--line)}
-.top-in{display:flex;justify-content:space-between;gap:28px;align-items:flex-start;padding-block:clamp(20px,3vw,36px)}
-.brand{display:flex;gap:18px;align-items:flex-start}
-.logo-box{flex:none;display:flex;align-items:center;background:linear-gradient(160deg,#050A4A,#00022C);border:1px solid rgba(0,189,80,.45);border-radius:14px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06)}
-.logo{display:block;width:clamp(168px,15vw,214px);height:auto}
-.kicker{font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);font-weight:650;max-width:92ch}
-.kicker b{color:var(--gold-s);font-weight:700}
-h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(1.7rem,1.15rem + 2.1vw,2.9rem);line-height:1.06;letter-spacing:-.02em;text-wrap:balance;margin-top:8px}
-h1 em{font-style:italic;color:var(--gold-s)}
-.sub{color:var(--mut);margin-top:10px;max-width:68ch;text-wrap:pretty}
-.units-note{margin-top:12px;font-size:.84rem;color:var(--dim);max-width:90ch}
-.units-note b{color:var(--mut)}
-.live{flex:none;background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;min-width:210px}
-.live span{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
-.live strong{display:block;font-size:1.7rem;font-weight:600;letter-spacing:.02em;margin-top:2px}
-.live small{color:var(--em-s);font-size:.8rem}
-.paused .live small{color:var(--amber-s)}
-.selector{position:sticky;top:0;z-index:5;background:rgba(0,3,56,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.selector .wrap{padding-block:10px}
-.sel-label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
-.tabs{display:flex;flex-wrap:wrap;gap:6px}
-.tab{background:var(--s1);border:1px solid var(--line2);border-radius:999px;padding:7px 13px;font-size:.84rem;color:var(--mut);transition:background .2s,color .2s,border-color .2s}
-.tab:hover{border-color:var(--gold);color:var(--txt)}
-.tab[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#000338;font-weight:700}
-.tab small{opacity:.8;font-size:.72rem}
-.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:18px 4px}
-.scn{background:var(--s2);border:1px solid var(--line2);border-radius:10px;padding:8px 13px;font-size:.86rem;color:var(--mut)}
-.scn[aria-pressed=true]{border-color:var(--em);color:var(--txt);box-shadow:inset 0 0 0 1px var(--em)}
-.pause{margin-left:auto;background:transparent;border:1px solid var(--gold);color:var(--gold-s);border-radius:10px;padding:8px 14px;font-size:.86rem;display:inline-flex;gap:8px;align-items:center}
-section{padding-block:clamp(22px,3vw,36px)}
-.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 18px;margin-bottom:16px}
-h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(1.3rem,1.1rem + .8vw,1.75rem);letter-spacing:-.015em}
-.sec-head p{color:var(--dim);font-size:.86rem}
-.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.kpi{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px;position:relative;overflow:hidden}
-.kpi::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--gold)}
-.kpi.em::before{background:var(--em)}
-.kpi.warn::before{background:var(--amber)}
-.kpi span{font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);display:block}
-.kpi strong{display:block;font-size:clamp(1.45rem,1.1rem + .9vw,2rem);font-weight:650;margin-top:4px;line-height:1.15}
-.kpi strong small{font-size:.8rem;color:var(--mut);font-weight:500;margin-left:3px}
-.kpi p{font-size:.8rem;color:var(--mut);margin-top:2px}
-.grid-units{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.ucard{text-align:left;background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px;transition:transform .25s var(--ease),border-color .2s;display:block;width:100%}
-.ucard:hover{transform:translateY(-2px);border-color:var(--line2)}
-.ucard[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
-.ucard header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.ucard h3{font-size:1rem;font-weight:650}
-.ucard .role{font-size:.78rem;color:var(--dim)}
-.st{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:650;padding:3px 9px;border-radius:999px;white-space:nowrap}
-.st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.st.ok{color:var(--em-s);background:rgba(0,190,69,.14)}
-.st.warn{color:var(--amber-s);background:rgba(227,162,60,.13)}
-.st.crit{color:var(--red-s);background:rgba(229,83,75,.14)}
-.st.info{color:#9FC7EA;background:rgba(80,140,200,.14)}
-.ucard dl{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:12px}
-.ucard dt{font-size:.72rem;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
-.ucard dd{font-size:1.02rem;font-weight:600}
-.bar{height:6px;background:var(--s3);border-radius:99px;overflow:hidden;margin-top:10px}
-.bar b{display:block;height:100%;background:linear-gradient(90deg,var(--em),var(--gold));border-radius:99px;transition:width .6s var(--ease)}
-.two{display:grid;grid-template-columns:1.45fr 1fr;gap:14px}
-.panel{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:18px}
-.panel h3{font-size:1rem;font-weight:650;margin-bottom:4px}
-.panel .hint{font-size:.8rem;color:var(--dim);margin-bottom:12px}
-svg.chart{width:100%;height:auto;display:block}
-.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.8rem;color:var(--mut);margin-top:10px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgba(214,220,255,.25)}
-.mix{display:grid;gap:10px;margin-top:6px}
-.mix-row{display:grid;grid-template-columns:76px 1fr auto;gap:10px;align-items:center;font-size:.86rem}
-.mix-row .bar{margin:0}
-.mix-row b.v{text-align:right;font-weight:650;white-space:nowrap}
-.mats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.mat{text-align:left;background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:13px;transition:border-color .2s}
-.mat[aria-pressed=true]{border-color:var(--em)}
-.mat b{display:block;font-size:.92rem}
-.mat .lvl{font-size:1.35rem;font-weight:650;margin-top:2px}
-.mat small{color:var(--dim);font-size:.76rem}
-.mat-detail{margin-top:12px;background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:.9rem;color:var(--mut)}
-.mat-detail strong{color:var(--txt)}
-.alerts{list-style:none;padding:0;display:grid;gap:8px}
-.alerts li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;background:var(--s2);border:1px solid var(--line);border-left:3px solid var(--em);border-radius:10px;padding:10px 12px;font-size:.88rem}
-.alerts li[data-l=warn]{border-left-color:var(--amber)}
-.alerts li[data-l=crit]{border-left-color:var(--red)}
-.alerts time{color:var(--dim);font-size:.76rem;white-space:nowrap}
-.owner{display:grid;gap:10px}
-.owner div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line2);padding-bottom:8px;font-size:.9rem}
-.owner span{color:var(--mut)}
-.owner b{text-align:right}
-.summary{margin-top:14px;color:var(--mut);font-size:.92rem;border-left:2px solid var(--gold);padding-left:12px}
-footer{border-top:1px solid var(--line);margin-top:20px}
-footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-size:.84rem;color:var(--dim)}
-.foot-legal{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding-top:10px;border-top:1px solid var(--line);font-size:.76rem;color:var(--dim);opacity:.85}
-.terms-link{background:none;border:0;padding:2px 0;font-size:.76rem;color:var(--dim);text-decoration:underline;text-underline-offset:3px}
-.terms-link:hover{color:var(--txt)}
-.tmodal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px}
-.tmodal[hidden]{display:none}
-.tmodal-bg{position:absolute;inset:0;background:rgba(0,2,30,.76)}
-.tmodal-card{position:relative;z-index:1;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--s1);border:1px solid var(--line2);border-radius:var(--r);padding:22px 22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
-.tmodal-card h2{font-size:1.15rem;margin:0 0 10px}
-.tmodal-card p{font-size:.9rem;color:var(--mut);margin:0 0 12px}
-.tmodal-close{background:transparent;border:1px solid var(--gold);color:var(--gold-s);border-radius:10px;padding:8px 16px;font-size:.9rem}
-@media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.grid-units{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.mats{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:640px){.top-in{flex-direction:column}.brand{gap:12px}.brand{flex-direction:column;align-items:flex-start}.logo-box{padding:10px 14px}.logo{width:184px}.live{width:100%}.kpis{grid-template-columns:repeat(2,1fr)}.grid-units{grid-template-columns:1fr}.pause{margin-left:0;width:100%;justify-content:center}.tab{font-size:.8rem;padding:7px 11px}.mix-row{grid-template-columns:64px 1fr auto}.alerts li{grid-template-columns:1fr;gap:4px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:6px}
-.flow div{background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:12px;position:relative}
-.flow div:not(:last-child)::after{content:"›";position:absolute;right:-9px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:1.2rem;z-index:1}
-.flow b{display:block;font-size:.86rem}
-.flow span{display:block;font-size:1.25rem;font-weight:650;margin-top:2px}
-.flow small{color:var(--dim);font-size:.74rem}
-@media (max-width:1100px){.flow{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:640px){.flow{grid-template-columns:repeat(2,1fr)}.flow div:not(:last-child)::after{display:none}}
-</style>
+<link rel="stylesheet" href="cockpit.css?v=20261224v2">
 </head>
 <body>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -159,9 +29,17 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;justify-content:spac
 <h1>Do navio ao armazém, <em>cada viagem à vista</em>.</h1>
 <p class="sub">Descarga de navios, ciclo porto → armazém, balança, transbordo e cooperados da Cotracarg, com o consolidado da operação de granel para a Diretoria.</p>
 <p class="units-note"><b>Frentes ilustrativas da operação:</b> Descarga de Navios · Ciclo Porto → Armazém · Armazéns da Retroárea · Balança e Pesagem · Transbordo · Cooperados e Frota · base na Rod. Olívio Nóbrega, São Francisco do Sul/SC.</p>
+
 </div></div>
 <div class="live" aria-live="off"><span>Horário de Brasília</span><strong id="clock">--:--:--</strong><small id="liveState">● Telemetria simulada ativa</small></div>
 </div></header>
+<div class="wrap facts-wrap"><div class="facts" aria-label="Números públicos da Cotracarg em 2025">
+<div><b>3.637.682 t</b><span>movimentadas em 2025</span></div>
+<div><b>Mais de R$ 71 mi</b><span>de faturamento em 2025</span></div>
+<div><b>Cerca de 150</b><span>caminhões na frota</span></div>
+<div><b>78</b><span>cooperados</span></div>
+</div>
+<p class="facts-note">Números públicos da cooperativa referentes a 2025. Os indicadores operacionais abaixo são simulados.</p></div>
 
 <nav class="selector" aria-label="Seletor de frentes"><div class="wrap">
 <p class="sel-label">Selecione a frente da operação</p>
@@ -176,6 +54,195 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;justify-content:spac
 <button class="scn" data-scn="chuva" aria-pressed="false">Chuva no Cais · Granel Parado</button>
 <button class="pause" id="pauseBtn" aria-pressed="false"><span id="pauseIco" aria-hidden="true">❚❚</span><span id="pauseTxt">Pausar telemetria simulada</span></button>
 </div>
+
+<section aria-labelledby="h-cena" id="central">
+<div class="cena" id="cena" data-scn="normal">
+<div class="cena-top">
+<div>
+<span class="pill"><i aria-hidden="true"></i>PAINEL ANIMADO · ILUSTRATIVO</span>
+<h2 id="h-cena">Central animada · Porto, via, balança e armazém</h2>
+<p class="lead">Desenho em movimento do ciclo da Cotracarg: o navio descarrega granel no cais, os caminhões seguem pela via porto → armazém, passam pela balança e chegam ao armazém da retroárea, com granel e bobinas. Acompanha o cenário escolhido acima e o botão de pausa.</p>
+</div>
+</div>
+<p class="cena-state" id="cenaState" aria-live="polite"></p>
+<div class="stage" id="stage" tabindex="0" role="region" aria-label="Ilustração animada da operação; no celular, deslize para o lado para ver o armazém">
+<svg class="cena-svg" viewBox="0 0 1200 470" role="img" aria-labelledby="cenaT cenaD">
+<title id="cenaT">Ilustração animada da operação da Cotracarg</title>
+<desc id="cenaD">Navio graneleiro atracado no cais com guindaste descarregando granel na moega, caminhão recebendo a carga, caminhões graneleiros e de bobinas na via porto–armazém, balança rodoviária e armazém da retroárea com pilhas de granel e bobinas de aço. Desenho ilustrativo.</desc>
+<defs>
+<linearGradient id="cSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#02063F"/><stop offset=".6" stop-color="#07105A"/><stop offset="1" stop-color="#0B1A66"/></linearGradient>
+<radialGradient id="cGlow" cx="80%" cy="16%" r="40%"><stop offset="0" stop-color="#3DDC84" stop-opacity=".28"/><stop offset="1" stop-color="#3DDC84" stop-opacity="0"/></radialGradient>
+<linearGradient id="cSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A3A78"/><stop offset="1" stop-color="#041C48"/></linearGradient>
+<linearGradient id="cGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A2468"/><stop offset="1" stop-color="#0A0F45"/></linearGradient>
+<linearGradient id="cHull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E4E86"/><stop offset="1" stop-color="#0B254E"/></linearGradient>
+<linearGradient id="cSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D5DDF2"/><stop offset="1" stop-color="#7C89B8"/></linearGradient>
+<linearGradient id="cGranel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8C98A"/><stop offset="1" stop-color="#B08A45"/></linearGradient>
+<linearGradient id="cCab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1DBF63"/><stop offset="1" stop-color="#0B7A3C"/></linearGradient>
+<linearGradient id="cBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1F4FF"/><stop offset="1" stop-color="#B9C3E6"/></linearGradient>
+<linearGradient id="cWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26327F"/><stop offset="1" stop-color="#141C5C"/></linearGradient>
+<linearGradient id="cRoof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4799"/><stop offset="1" stop-color="#222C78"/></linearGradient>
+<pattern id="cGrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#D6DCFF" stroke-opacity=".05"/></pattern>
+<clipPath id="cRoadClip"><rect x="236" y="366" width="964" height="52"/></clipPath>
+</defs>
+<rect width="1200" height="326" fill="url(#cSky)"/>
+<rect width="1200" height="326" fill="url(#cGlow)"/>
+<rect width="1200" height="326" fill="url(#cGrid)"/>
+<circle cx="1040" cy="58" r="22" fill="#E9EEFF" opacity=".55"/>
+<circle cx="1031" cy="52" r="20" fill="#07105A" opacity=".55"/>
+<g fill="#E9EEFF" opacity=".5"><circle cx="470" cy="44" r="1.6"/><circle cx="560" cy="26" r="1.3"/><circle cx="650" cy="60" r="1.5"/><circle cx="760" cy="34" r="1.2"/><circle cx="905" cy="70" r="1.4"/><circle cx="520" cy="80" r="1.2"/></g>
+<path d="M236 296 Q330 284 430 294 T640 290 T860 296 T1200 288 L1200 326 L236 326Z" fill="#0E1A5E" opacity=".8"/>
+<!-- mar -->
+<rect x="0" y="312" width="236" height="158" fill="url(#cSea)"/>
+<g class="waves" stroke="#7FB2DE" stroke-opacity=".45" stroke-width="2" fill="none"><path d="M0 330 q15 -6 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M0 350 q15 -6 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" opacity=".6"/></g>
+<!-- cais -->
+<rect x="236" y="312" width="964" height="158" fill="url(#cGround)"/>
+<rect x="236" y="312" width="14" height="158" fill="#2B367F"/>
+<line x1="236" y1="312" x2="1200" y2="312" stroke="#3DDC84" stroke-opacity=".45" stroke-width="2"/>
+<g fill="#0A0F45" stroke="#6C78A8" stroke-width="1.5"><rect x="240" y="322" width="7" height="12" rx="2"/><rect x="240" y="344" width="7" height="12" rx="2"/></g>
+<!-- navio graneleiro -->
+<g class="ship">
+<path d="M12 262 H214 L204 306 Q198 316 184 316 H40 Q22 316 16 300Z" fill="url(#cHull)" stroke="#6E86C8" stroke-width="1.5"/>
+<rect x="12" y="262" width="202" height="7" fill="#B5463F" opacity=".7"/>
+<path d="M214 262 L226 270 L214 284Z" fill="#1E4E86" stroke="#6E86C8" stroke-width="1.2"/>
+<rect x="22" y="214" width="46" height="48" rx="3" fill="#E8ECFA" stroke="#8C99C9"/>
+<rect x="28" y="222" width="34" height="10" rx="2" fill="#7FB2DE"/>
+<rect x="28" y="238" width="34" height="8" rx="2" fill="#7FB2DE" opacity=".7"/>
+<rect x="40" y="196" width="8" height="18" fill="#B5463F" opacity=".8"/>
+<g fill="#050A33" stroke="#8C99C9" stroke-width="1.2"><rect x="78" y="272" width="38" height="16" rx="2"/><rect x="122" y="272" width="38" height="16" rx="2"/><rect x="166" y="272" width="38" height="16" rx="2"/></g>
+<g fill="url(#cGranel)"><path d="M80 286 q17 -12 34 0z"/><path d="M124 286 q17 -12 34 0z"/><path d="M168 286 q17 -12 34 0z"/></g>
+</g>
+<!-- guindaste portuário -->
+<g id="crane">
+<rect x="262" y="104" width="10" height="208" fill="url(#cSteel)"/>
+<rect x="318" y="104" width="10" height="208" fill="url(#cSteel)"/>
+<path d="M267 130 L323 112 M267 172 L323 154 M267 214 L323 196 M267 256 L323 238 M267 298 L323 280" stroke="#9AA8D6" stroke-width="2" opacity=".7"/>
+<path d="M272 130 L318 172 M318 130 L272 172 M272 214 L318 256 M318 214 L272 256" stroke="#9AA8D6" stroke-width="1.4" opacity=".45"/>
+<rect x="84" y="88" width="330" height="13" rx="3" fill="url(#cSteel)"/>
+<rect x="372" y="82" width="46" height="24" rx="3" fill="#1B266E" stroke="#9AA8D6"/>
+<rect x="372" y="88" width="14" height="12" rx="1" fill="#7FB2DE" opacity=".8"/>
+<path d="M296 70 L300 88 M296 70 L120 88" stroke="#9AA8D6" stroke-width="2" opacity=".8"/>
+<rect x="290" y="64" width="12" height="24" fill="url(#cSteel)"/>
+<g class="trolley">
+<rect x="150" y="99" width="28" height="10" rx="2" fill="#E3A23C"/>
+<line x1="157" y1="109" x2="157" y2="222" stroke="#D6DCFF" stroke-width="1.5"/>
+<line x1="171" y1="109" x2="171" y2="222" stroke="#D6DCFF" stroke-width="1.5"/>
+<g class="grab"><path d="M146 222 H182 L177 246 Q164 256 151 246Z" fill="#E3A23C" stroke="#8A5E17" stroke-width="1.2"/><path d="M151 246 L146 258 M177 246 L182 258" stroke="#E3A23C" stroke-width="3" stroke-linecap="round"/></g>
+</g>
+</g>
+<!-- moega do cais -->
+<g id="moega">
+<path d="M344 236 H424 L410 272 H358Z" fill="#1B266E" stroke="#9AA8D6" stroke-width="1.5"/>
+<path d="M352 241 H416 L406 266 H362Z" fill="url(#cGranel)" opacity=".9"/>
+<rect x="356" y="272" width="5" height="40" fill="#9AA8D6"/><rect x="407" y="272" width="5" height="40" fill="#9AA8D6"/>
+<rect x="378" y="272" width="12" height="18" fill="#6C78A8"/>
+<path class="pour" d="M384 290 V318" stroke="url(#cGranel)" stroke-width="7" stroke-dasharray="5 6" stroke-linecap="round"/>
+</g>
+<!-- caminhão recebendo carga na moega -->
+<g transform="translate(330 0)">
+<rect x="4" y="286" width="86" height="22" rx="3" fill="url(#cBody)" stroke="#6C78A8"/>
+<path d="M8 286 Q47 278 86 286Z" fill="url(#cGranel)"/>
+<path d="M92 288 H112 L120 298 V308 H92Z" fill="url(#cCab)" stroke="#064D26"/>
+<rect x="104" y="291" width="11" height="7" rx="1.5" fill="#BFE3F5"/>
+<rect x="4" y="308" width="116" height="4" fill="#0A0F45"/>
+<g fill="#0B1020" stroke="#9AA8D6" stroke-width="2"><circle cx="18" cy="313" r="6"/><circle cx="72" cy="313" r="6"/><circle cx="104" cy="313" r="6"/></g>
+</g>
+<!-- postes -->
+<g class="lamps"><rect x="520" y="206" width="4" height="106" fill="#6C78A8"/><path d="M512 206 H532 L528 212 H516Z" fill="#B9C3E6"/><ellipse cx="522" cy="216" rx="22" ry="8" fill="#F2C57A" opacity=".22"/>
+<rect x="812" y="206" width="4" height="106" fill="#6C78A8"/><path d="M804 206 H824 L820 212 H808Z" fill="#B9C3E6"/><ellipse cx="814" cy="216" rx="22" ry="8" fill="#F2C57A" opacity=".22"/></g>
+<!-- balança -->
+<g id="balanca">
+<rect x="606" y="306" width="150" height="8" rx="2" fill="#3A4799" stroke="#9AA8D6"/>
+<path d="M606 306 L598 312 H606Z M756 306 L764 312 H756Z" fill="#E3A23C" opacity=".8"/>
+<rect x="766" y="258" width="36" height="54" fill="url(#cWall)" stroke="#9AA8D6"/>
+<rect x="772" y="266" width="24" height="14" rx="2" fill="#7FB2DE" opacity=".8"/>
+<rect x="760" y="250" width="48" height="9" rx="2" fill="url(#cRoof)"/>
+<rect x="574" y="258" width="5" height="54" fill="#6C78A8"/><circle class="sinal" cx="576" cy="254" r="6" fill="#3DDC84"/>
+</g>
+<!-- armazém -->
+<g id="armazem">
+<polygon points="846,190 1012,132 1178,190" fill="url(#cRoof)" stroke="#3DDC84" stroke-opacity=".55" stroke-width="1.6"/>
+<rect x="856" y="190" width="312" height="122" fill="url(#cWall)" stroke="#6C78A8" stroke-width="1.5"/>
+<g stroke="#6C78A8" stroke-opacity=".35" stroke-width="1"><path d="M856 208 H1168 M856 226 H1168"/></g>
+<rect x="872" y="198" width="124" height="22" rx="4" fill="#050A33" stroke="#3DDC84" stroke-opacity=".6"/>
+<text x="934" y="213" text-anchor="middle" class="lbl lbl-b">ARMAZÉM · RETROÁREA</text>
+<rect x="878" y="234" width="120" height="78" fill="#050A33" stroke="#9AA8D6"/>
+<rect x="1026" y="234" width="122" height="78" fill="#050A33" stroke="#9AA8D6"/>
+<path d="M884 312 Q912 264 940 312Z" fill="url(#cGranel)"/>
+<path d="M934 312 Q962 276 990 312Z" fill="url(#cGranel)" opacity=".85"/>
+<text x="938" y="306" text-anchor="middle" class="lbl lbl-s">GRANEL</text>
+<g transform="translate(1048 290)"><circle r="20" fill="url(#cSteel)" stroke="#4A5688" stroke-width="1.5"/><circle r="7" fill="#050A33" stroke="#4A5688"/><path d="M-14 -14 A20 20 0 0 1 6 -19" stroke="#F1F4FF" stroke-width="2" fill="none" opacity=".6"/></g>
+<g transform="translate(1092 290)"><circle r="20" fill="url(#cSteel)" stroke="#4A5688" stroke-width="1.5"/><circle r="7" fill="#050A33" stroke="#4A5688"/><path d="M-14 -14 A20 20 0 0 1 6 -19" stroke="#F1F4FF" stroke-width="2" fill="none" opacity=".6"/></g>
+<g transform="translate(1070 256)"><circle r="20" fill="url(#cSteel)" stroke="#4A5688" stroke-width="1.5"/><circle r="7" fill="#050A33" stroke="#4A5688"/></g>
+<g transform="translate(1124 290)"><circle r="18" fill="url(#cSteel)" stroke="#4A5688" stroke-width="1.5"/><circle r="6" fill="#050A33" stroke="#4A5688"/></g>
+<text x="1086" y="228" text-anchor="middle" class="lbl lbl-s">BOBINAS</text>
+</g>
+<!-- via -->
+<rect x="236" y="366" width="964" height="52" fill="#0B1147"/>
+<line x1="236" y1="366" x2="1200" y2="366" stroke="#6C78A8" stroke-opacity=".6"/>
+<line x1="236" y1="418" x2="1200" y2="418" stroke="#6C78A8" stroke-opacity=".6"/>
+<line class="road-dash" x1="236" y1="392" x2="1200" y2="392" stroke="#F2C57A" stroke-opacity=".7" stroke-width="3" stroke-dasharray="26 22"/>
+<g clip-path="url(#cRoadClip)">
+<g class="mv mv-granel">
+<rect x="0" y="362" width="78" height="26" rx="3" fill="url(#cBody)" stroke="#6C78A8"/>
+<path d="M4 362 Q39 352 74 362Z" fill="url(#cGranel)"/>
+<path d="M80 365 H100 L108 376 V388 H80Z" fill="url(#cCab)" stroke="#064D26"/>
+<rect x="92" y="368" width="11" height="8" rx="1.5" fill="#BFE3F5"/>
+<g fill="#0B1020" stroke="#9AA8D6" stroke-width="2"><circle cx="14" cy="390" r="6.5"/><circle cx="62" cy="390" r="6.5"/><circle cx="94" cy="390" r="6.5"/></g>
+</g>
+<g class="mv mv-bobina">
+<rect x="0" y="378" width="84" height="8" rx="2" fill="#3A4799" stroke="#6C78A8"/>
+<g transform="translate(22 364)"><circle r="15" fill="url(#cSteel)" stroke="#4A5688" stroke-width="1.5"/><circle r="5" fill="#050A33"/></g>
+<g transform="translate(58 364)"><circle r="15" fill="url(#cSteel)" stroke="#4A5688" stroke-width="1.5"/><circle r="5" fill="#050A33"/></g>
+<path d="M86 366 H106 L114 378 V388 H86Z" fill="#1F6FB2" stroke="#0B3560"/>
+<rect x="98" y="369" width="11" height="8" rx="1.5" fill="#BFE3F5"/>
+<g fill="#0B1020" stroke="#9AA8D6" stroke-width="2"><circle cx="14" cy="390" r="6.5"/><circle cx="66" cy="390" r="6.5"/><circle cx="100" cy="390" r="6.5"/></g>
+</g>
+<g class="mv mv-volta">
+<g transform="translate(104 14) scale(-1 1)">
+<rect x="0" y="362" width="70" height="24" rx="3" fill="#C9D2F0" stroke="#6C78A8"/>
+<path d="M4 362 Q35 354 66 362Z" fill="url(#cGranel)" opacity=".7"/>
+<path d="M72 365 H90 L98 376 V388 H72Z" fill="url(#cCab)" stroke="#064D26"/>
+<rect x="82" y="368" width="10" height="7" rx="1.5" fill="#BFE3F5"/>
+<g fill="#0B1020" stroke="#9AA8D6" stroke-width="2"><circle cx="14" cy="390" r="6"/><circle cx="56" cy="390" r="6"/><circle cx="84" cy="390" r="6"/></g>
+</g>
+</g>
+</g>
+<!-- fila extra cenário balança -->
+<g class="fila-extra" transform="translate(470 0)" opacity="0">
+<rect x="0" y="326" width="62" height="24" rx="3" fill="url(#cBody)" stroke="#6C78A8"/>
+<path d="M4 326 Q31 318 58 326Z" fill="url(#cGranel)"/>
+<path d="M64 330 H80 L87 340 V350 H64Z" fill="url(#cCab)"/>
+<g fill="#0B1020" stroke="#9AA8D6" stroke-width="2"><circle cx="12" cy="352" r="6"/><circle cx="50" cy="352" r="6"/><circle cx="78" cy="352" r="6"/></g>
+</g>
+<!-- chuva -->
+<g class="chuva" opacity="0" stroke="#9FC7EA" stroke-width="1.6" stroke-linecap="round">
+<path class="rain" d="M40 20 l-8 26 M120 60 l-8 26 M200 10 l-8 26 M280 70 l-8 26 M360 30 l-8 26 M440 80 l-8 26 M520 16 l-8 26 M600 64 l-8 26 M680 26 l-8 26 M760 76 l-8 26 M840 12 l-8 26 M920 58 l-8 26 M1000 30 l-8 26 M1080 72 l-8 26 M1160 18 l-8 26 M80 150 l-8 26 M240 140 l-8 26 M470 160 l-8 26 M560 146 l-8 26 M720 156 l-8 26 M880 142 l-8 26"/>
+</g>
+<!-- etiquetas -->
+<g class="tags">
+<rect x="14" y="372" width="208" height="24" rx="5" fill="#050A33" fill-opacity=".85" stroke="#3DDC84" stroke-opacity=".5"/><text x="118" y="389" text-anchor="middle" class="lbl">NAVIO · DESCARGA NO CAIS</text>
+<rect x="344" y="168" width="190" height="24" rx="5" fill="#050A33" fill-opacity=".85" stroke="#3DDC84" stroke-opacity=".5"/><text x="439" y="185" text-anchor="middle" class="lbl">MOEGA · CARGA NO CAMINHÃO</text>
+<rect x="604" y="214" width="150" height="24" rx="5" fill="#050A33" fill-opacity=".85" stroke="#3DDC84" stroke-opacity=".5"/><text x="679" y="231" text-anchor="middle" class="lbl">BALANÇA RODOVIÁRIA</text>
+<rect x="400" y="432" width="640" height="26" rx="5" fill="#050A33" fill-opacity=".8" stroke="#3DDC84" stroke-opacity=".4"/><text x="720" y="450" text-anchor="middle" class="lbl">VIA PORTO → ARMAZÉM · GRANELEIROS E CAMINHÕES DE BOBINAS (ILUSTRATIVO)</text>
+</g>
+</svg>
+</div>
+<div class="legenda">
+<div><b>Cais · descarga do navio</b>Guindaste e moega carregando o caminhão graneleiro.<span class="st ok" id="lgCais">Descarregando</span></div>
+<div><b>Via porto → armazém</b>Graneleiros e caminhões de bobinas em ciclo.<span class="st ok" id="lgVia">Em movimento</span></div>
+<div><b>Balança rodoviária</b>Pesagem de entrada e saída, tíquete e conferência.<span class="st ok" id="lgBal">Fluxo normal</span></div>
+<div><b>Armazém da retroárea</b>Pilhas de granel e bobinas de aço estocadas.<span class="st ok" id="lgArm">Recebendo</span></div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="h-dec" id="decisao">
+<div class="sec-head"><h2 id="h-dec">Decisão recomendada agora</h2><p>Camada de decisão · regras aplicadas ao cenário simulado</p></div>
+<div class="dec-grid">
+<div class="dec-main" id="decMain" aria-live="polite"></div>
+<ol class="dec-list" id="decList"></ol>
+</div>
+</section>
 
 <section aria-labelledby="h-kpi">
 <div class="sec-head"><h2 id="h-kpi">Visão executiva · <span id="scopeName">Operação Consolidada</span></h2><p id="scopeRole">Panorama simulado da operação</p></div>
@@ -209,6 +276,39 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;justify-content:spac
 <div class="mat-detail" id="matDetail" aria-live="polite"></div>
 </section>
 
+<section aria-labelledby="h-sim" id="simulador">
+<div class="sec-head"><h2 id="h-sim">Simulador do ciclo porto → armazém</h2><p>Interação por nicho · monte o ciclo e veja o resultado ilustrativo</p></div>
+<div class="sim">
+<div class="panel">
+<h3>Monte a viagem</h3>
+<p class="hint">Escolha a carga, os caminhões no ciclo e o tempo médio de uma viagem. O cenário selecionado acima altera o resultado.</p>
+<span class="sel-label" id="lblCarga">Tipo de carga</span>
+<div class="seg" role="group" aria-labelledby="lblCarga">
+<button type="button" data-carga="granel" aria-pressed="true" data-track="sim_carga_granel">Granel</button>
+<button type="button" data-carga="bobina" aria-pressed="false" data-track="sim_carga_bobina">Bobinas de aço</button>
+</div>
+<label for="simCam">Caminhões no ciclo: <b id="simCamV">8</b></label>
+<input type="range" id="simCam" min="1" max="30" step="1" value="8" data-track="sim_caminhoes">
+<label for="simTempo">Tempo médio de ciclo: <b id="simTempoV">60 min</b></label>
+<input type="range" id="simTempo" min="20" max="180" step="5" value="60" data-track="sim_tempo">
+<label for="simCargaT">Carga média por viagem: <b id="simCargaTV">27 t</b></label>
+<input type="range" id="simCargaT" min="10" max="45" step="1" value="27" data-track="sim_carga_t">
+</div>
+<div class="panel">
+<h3>Resultado ilustrativo do turno</h3>
+<p class="hint" id="simHint">Turno de 8 h · cenário Operação Normal</p>
+<div class="sim-out">
+<div><span>Viagens no turno</span><b id="simViagens">–</b></div>
+<div><span>Toneladas no turno</span><b id="simTon">–</b></div>
+<div><span>Ciclo ajustado ao cenário</span><b id="simCiclo">–</b></div>
+<div><span>Ritmo médio</span><b id="simRitmo">–</b></div>
+</div>
+<p class="sim-note">Cálculo ilustrativo para demonstração: viagens = caminhões × (480 min ÷ ciclo ajustado). Não representa capacidade real da Cotracarg.</p>
+<a class="cta-wa" id="ctaWa" href="https://wa.me/5547991722080" target="_blank" rel="noopener" data-track="sim_whatsapp">Levar este cenário para conversa no WhatsApp</a>
+</div>
+</div>
+</section>
+
 <section aria-labelledby="h-al">
 <div class="sec-head"><h2 id="h-al">Central de alertas por exceção e visão da Diretoria</h2><p>Só o que foge do padrão chega à Diretoria</p></div>
 <div class="two">
@@ -231,115 +331,6 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;justify-content:spac
 </div>
 </div>
 
-<script>
-(function(){
-var $=function(id){return document.getElementById(id)};
-var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var U=[
-{id:'nav',tab:'Descarga de Navios',name:'Descarga de Navios · Cais',city:'Descarga de Navios',role:'Carregamento dos caminhões na descarga do navio',prod:520,exp:9800,occ:74,fila:9,giro:46,m:[.82,.08,.10]},
-{id:'ciclo',tab:'Ciclo Porto → Armazém',name:'Ciclo Porto → Armazém',city:'Ciclo Porto → Armazém',role:'Viagens entre o cais e os armazéns da retroárea',prod:470,exp:9100,occ:68,fila:6,giro:52,m:[.70,.20,.10]},
-{id:'arm',tab:'Armazéns da Retroárea',name:'Armazéns da Retroárea',city:'Armazéns da Retroárea',role:'Recepção, descarga e estocagem do granel',prod:440,exp:8600,occ:77,fila:5,giro:38,m:[.62,.30,.08]},
-{id:'bal',tab:'Balança e Pesagem',name:'Balança e Pesagem',city:'Balança e Pesagem',role:'Pesagem de entrada e saída, tíquete e conferência',prod:410,exp:8200,occ:60,fila:7,giro:12,m:[.66,.24,.10]},
-{id:'tra',tab:'Transbordo',name:'Transbordo',city:'Transbordo',role:'Transferências entre armazéns e clientes da retroárea',prod:260,exp:4900,occ:55,fila:3,giro:44,m:[.10,.85,.05]},
-{id:'coo',tab:'Cooperados e Frota',name:'Cooperados e Frota',city:'Cooperados e Frota',role:'Escala de cooperados, caminhões rastreados 24h e produtividade',prod:300,exp:5400,occ:81,fila:4,giro:50,m:[.64,.22,.14]}
-];
-var S={
-normal:{lbl:'Operação Normal',f:{prod:1,exp:1,occ:1,fila:1,giro:1},flags:{}},
-navio:{lbl:'Navio Atracado · Descarga em Ritmo Alto',f:{prod:1.24,exp:1.32,occ:1.06,fila:1.7,giro:1.1},flags:{nav:'info',ciclo:'info',coo:'warn'}},
-balanca:{lbl:'Fila na Balança · Giro Lento',f:{prod:.86,exp:.82,occ:1.02,fila:2.1,giro:1.38},flags:{bal:'crit',ciclo:'warn'}},
-chuva:{lbl:'Chuva no Cais · Granel Parado',f:{prod:.62,exp:.58,occ:1.0,fila:2.4,giro:1.55},flags:{nav:'crit',arm:'warn'}}
-};
-var MATS=[['Armazém A','Fertilizantes a granel'],['Armazém B','Grãos'],['Armazém C','Farelo e insumos'],['Armazém D','Granel geral'],['Descarga direta','Cliente final'],['Transbordo','Entre armazéns'],['Produtos perigosos','Granel controlado'],['Pátio de espera','Caminhões aguardando']];
-var cur='normal',unit='all',selMat=0,paused=false,tick=0,spark=[];
-function fmt(n,d){return n.toLocaleString('pt-BR',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
-function wob(i,a){return paused?0:Math.sin(tick*.7+i*1.3)*a+Math.cos(tick*.31+i)*a*.5}
-function data(u,i){var f=S[cur].f;
-return {prod:Math.max(0,u.prod*f.prod+wob(i,.04)*u.prod),exp:Math.max(0,u.exp*f.exp+wob(i+3,.03)*u.exp),occ:Math.min(98,u.occ*f.occ+wob(i+5,1.2)),fila:Math.max(0,Math.round(u.fila*f.fila+wob(i+7,.6))),giro:Math.max(1,u.giro*f.giro+wob(i+9,1.1))}}
-function status(u,i){var fl=S[cur].flags[u.id];if(fl==='crit')return['crit',u.id==='nav'?'Descarga parada no cais':'Fila acima do limite'];if(fl==='warn')return['warn',u.id==='coo'?'Escala no limite':'Giro mais lento'];if(fl==='info')return['info','Ritmo reforçado'];var d=data(u,i);return d.fila>=10?['warn','Fila elevada']:['ok','Operando']}
-function idx(id){for(var i=0;i<U.length;i++)if(U[i].id===id)return i;return -1}
-function totals(){var t={prod:0,exp:0,occ:0,fila:0,giro:0,n:0,al:0};U.forEach(function(u,i){var d=data(u,i);t.prod+=d.prod;if(u.id==='nav'||u.id==='tra')t.exp+=d.exp;t.occ+=d.occ;t.giro+=d.giro;t.fila+=d.fila;t.n++;var s=status(u,i)[0];if(s==='warn'||s==='crit')t.al++});t.occ/=t.n;return t}
-function kpi(label,val,unit,note,cls){return '<div class="kpi '+(cls||'')+'"><span>'+label+'</span><strong>'+val+(unit?'<small>'+unit+'</small>':'')+'</strong><p>'+note+'</p></div>'}
-function renderTabs(){
-var h='<button class="tab" data-u="all" aria-pressed="'+(unit==='all')+'">Operação Consolidada</button>';
-U.forEach(function(u){h+='<button class="tab" data-u="'+u.id+'" aria-pressed="'+(unit===u.id)+'">'+u.tab+'</button>'});
-$('tabs').innerHTML=h}
-function renderKpis(){
-var h='',t=totals(),dn=data(U[0],0);
-if(unit==='all'){
-$('scopeName').textContent='Operação Consolidada';$('scopeRole').textContent=S[cur].lbl+' · 6 frentes da operação (ilustrativo)';
-var ciclo=data(U[1],1).giro+data(U[3],3).giro+data(U[2],2).giro;
-h=kpi('Movimentado hoje',fmt(t.exp),'t','Descarga de navios + transbordo, sem duplicar etapas','em')+kpi('Descarga de navios',fmt(dn.exp),'t','Granel retirado do cais no dia')+kpi('Viagens porto → armazém',fmt(Math.round(data(U[1],1).exp/27)),'','Ciclos concluídos (ilustrativo)')+kpi('Tempo médio de ciclo',fmt(ciclo,0),'min','Cais, viagem, balança e descarga',ciclo>150?'warn':'')+kpi('Caminhões em fila',fmt(t.fila),'','Cais, balança e armazéns',t.fila>45?'warn':'')+kpi('Frentes em atenção',t.al+'<small> de 6</small>','','Com alerta de fila, giro ou parada',t.al?'warn':'em');
-$('summary').textContent='Resumo simulado: a operação está no cenário "'+S[cur].lbl+'". '+t.al+' frente(s) pedem atenção da Diretoria; as demais seguem dentro da faixa normal.';
-}else{var i=idx(unit),u=U[i],st=status(u,i),d=data(u,i);
-$('scopeName').textContent=u.name;$('scopeRole').textContent=u.role+' · '+S[cur].lbl;
-h=kpi('Movimentado hoje',fmt(d.exp),'t',u.role,'em')+kpi('Ritmo da frente',fmt(d.prod,0),'t/h','Produtividade simulada')+kpi(u.id==='coo'?'Frota em operação':'Ocupação',fmt(d.occ,0),'%',u.id==='coo'?'Caminhões escalados em viagem':'Uso da capacidade da frente')+kpi('Caminhões em fila',fmt(d.fila),'','Aguardando nesta frente',d.fila>=10?'warn':'')+kpi(u.id==='bal'?'Tempo de pesagem':'Tempo médio na etapa',fmt(d.giro,0),'min','Permanência simulada',d.giro>60?'warn':'')+kpi('Status',st[1],'','Cenário atual',st[0]==='crit'||st[0]==='warn'?'warn':'em');
-$('summary').textContent='Resumo simulado: '+u.name+', atuação ilustrativa: '+u.role+'. Status no cenário "'+S[cur].lbl+'": '+st[1]+'.';}
-$('kpis').innerHTML=h}
-function renderUnits(){
-$('units').innerHTML=U.map(function(u,i){var st=status(u,i),d=data(u,i);
-var body='<dl><div><dt>Movimentado hoje</dt><dd>'+fmt(d.exp)+' t</dd></div><div><dt>'+(u.id==='coo'?'Frota em operação':'Ocupação')+'</dt><dd>'+fmt(d.occ,0)+'%</dd></div><div><dt>Fila</dt><dd>'+d.fila+' cam.</dd></div><div><dt>Tempo</dt><dd>'+fmt(d.giro,0)+' min</dd></div></dl><div class="bar" aria-hidden="true"><b style="width:'+d.occ+'%"></b></div>';
-return '<button class="ucard" data-u="'+u.id+'" aria-pressed="'+(unit===u.id)+'"><header><div><h3>'+u.name+'</h3><div class="role">'+u.role+'</div></div><span class="st '+st[0]+'">'+st[1]+'</span></header>'+body+'</button>'}).join('')}
-function renderFlow(){
-var E=[['Fila no cais',0,'espera'],['Descarga do navio',0,'descarga'],['Balança',3,'pesagem'],['Viagem ao armazém',1,'ciclo'],['Descarga no armazém',2,'retroárea']];
-$('flow').innerHTML=E.map(function(e){var d=data(U[e[1]],e[1]),v=e[2]==='espera'?d.fila+' cam.':fmt(d.giro*(e[2]==='ciclo'?1:.6),0)+' min';
-return '<div><b>'+e[0]+'</b><span>'+v+'</span><small>'+(e[2]==='espera'?'caminhões aguardando':'tempo médio simulado')+'</small></div>'}).join('')}
-var COL=['#00BD50','#FFFFFF','#7FB2DE'];
-function bars(rows){
-var W=720,H=300,padL=46,padB=64,padT=14,max=0;rows.forEach(function(r){r.vals.forEach(function(v){if(v>max)max=v})});max=max*1.15||1;
-var gw=(W-padL-10)/rows.length,bw=Math.min(26,gw/4.2),s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Gráfico comparativo de movimentação por tipo de operação (dados ilustrativos)">';
-for(var g=0;g<=4;g++){var y=padT+(H-padT-padB)*g/4;s+='<line x1="'+padL+'" x2="'+(W-10)+'" y1="'+y+'" y2="'+y+'" stroke="rgba(214,220,255,.09)"/><text x="'+(padL-8)+'" y="'+(y+4)+'" fill="#9AA3D6" font-size="11" text-anchor="end">'+fmt(max*(1-g/4))+'</text>'}
-rows.forEach(function(r,i){var cx=padL+gw*i+gw/2;r.vals.forEach(function(v,k){var h=(H-padT-padB)*v/max,x=cx+(k-1)*(bw+3)-bw/2;s+='<rect x="'+x+'" y="'+(H-padB-h)+'" width="'+bw+'" height="'+h+'" rx="3" fill="'+COL[k]+'"/>'});
-s+='<text x="'+cx+'" y="'+(H-padB+18)+'" fill="#B9C0E6" font-size="11.5" text-anchor="end" transform="rotate(-32 '+cx+' '+(H-padB+18)+')">'+r.name+'</text>'});
-return s+'</svg>'}
-function renderChart(){
-var rows=[],i0=idx(unit);
-if(unit==='all'){U.forEach(function(u,i){var d=data(u,i);rows.push({name:u.tab,vals:[d.exp*u.m[0],d.exp*u.m[1],d.exp*u.m[2]]})});$('chartTitle').textContent='Movimentação do dia por frente';$('chartHint').textContent='Toneladas movimentadas por tipo de operação, lado a lado (ilustrativo)'}
-else{var u=U[i0],d=data(u,i0),tf=[.16,.22,.26,.21,.15],tn=['06–08h','08–10h','10–12h','12–14h','14–16h'];tn.forEach(function(n,k){var e=d.exp*tf[k]*(1+wob(k+i0,.05));rows.push({name:n,vals:[e*u.m[0],e*u.m[1],e*u.m[2]]})});$('chartTitle').textContent='Movimentação por faixa de turno · '+u.tab;$('chartHint').textContent='Distribuição ilustrativa do movimentado do dia por tipo de operação'}
-$('chart').innerHTML=bars(rows);
-var tot=[0,0,0];rows.forEach(function(r){r.vals.forEach(function(v,k){tot[k]+=v})});var sum=tot[0]+tot[1]+tot[2]||1;
-$('mix').innerHTML=['Descarga de navio','Transbordo retroárea','Entrega direta'].map(function(n,k){return '<div class="mix-row"><span>'+n+'</span><div class="bar"><b style="width:'+(tot[k]/sum*100)+'%;background:'+COL[k]+'"></b></div><b class="v">'+fmt(tot[k]/sum*100,0)+'% · '+fmt(tot[k])+' t</b></div>'}).join('');
-var W=320,H=90,mx=Math.max.apply(null,spark)*1.1||1,mn=Math.min.apply(null,spark)*.85;
-var pts=spark.map(function(v,i){return (i/(spark.length-1)*W).toFixed(1)+','+(H-6-(v-mn)/(mx-mn||1)*(H-14)).toFixed(1)}).join(' ');
-$('spark').innerHTML='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Ritmo de movimentação simulado"><polyline points="'+pts+'" fill="none" stroke="#3DDC84" stroke-width="2.2"/></svg><p class="hint" style="margin:4px 0 0">Atual: '+fmt(spark[spark.length-1],1)+' t/h</p>'}
-function matLevel(k){var base=[78,66,59,71,54,48,36,41][k],s=cur==='navio'?8:cur==='chuva'?-6:cur==='balanca'?3:0,off=0;
-if(unit!=='all'){off=(idx(unit)-3)*2}
-if(k===7&&(cur==='balanca'||cur==='chuva'))s+=30;
-return Math.max(8,Math.min(98,base+s+off+wob(k+2,1.5)))}
-function renderMats(){
-$('mats').innerHTML=MATS.map(function(m,k){var l=matLevel(k),q=(cur==='chuva'&&(k===0||k===1||k===4)),hot=k===7&&l>65;
-return '<button class="mat" data-m="'+k+'" aria-pressed="'+(selMat===k)+'"><b>'+m[0]+'</b><small>'+m[1]+'</small><div class="lvl">'+fmt(l,0)+'%</div><div class="bar"><b style="width:'+l+'%"></b></div><span class="st '+(q?'crit':hot?'warn':'ok')+'" style="margin-top:8px">'+(q?'Recebimento parado':hot?'Pátio cheio':'Normal')+'</span></button>'}).join('');
-var m=MATS[selMat],l=matLevel(selMat),scope=unit==='all'?'operação consolidada':U[idx(unit)].tab;
-var q=(cur==='chuva'&&(selMat===0||selMat===1||selMat===4));
-$('matDetail').innerHTML='<strong>'+m[0]+'</strong> · '+m[1]+' · visão: '+scope+'. Ocupação ilustrativa de '+fmt(l,0)+'% (simulada). Fluxo: '+(q?'granel aguardando liberação por chuva no cais (ilustrativo).':'dentro do ritmo previsto (ilustrativo).')+' Situação: '+(cur==='navio'?'descarga de navio em ritmo alto, armazéns recebendo mais viagens.':cur==='balanca'?'pesagem mais lenta segurando o giro dos caminhões.':'sem gargalo imediato.')}
-function renderAlerts(){
-var A=[],lab={normal:[],
-navio:[['info','Descarga de Navios','Navio atracado: descarga em ritmo alto'],['info','Ciclo Porto → Armazém','Viagens extras no ciclo porto → armazém'],['warn','Cooperados e Frota','Escala de cooperados próxima do limite do turno']],
-balanca:[['crit','Balança e Pesagem','Fila na balança acima do normal — giro dos caminhões mais lento'],['warn','Ciclo Porto → Armazém','Tempo de ciclo acima da média do turno'],['warn','Operação','Programação de viagens sendo reajustada']],
-chuva:[['crit','Descarga de Navios','Chuva no cais: descarga de granel parada'],['warn','Armazéns da Retroárea','Caminhões aguardando no pátio de espera'],['info','Operação','Retomada prevista após liberação do cais (ilustrativo)']]};
-(lab[cur]||[]).forEach(function(a){A.push(a)});
-if(cur==='normal')A.push(['ok','Operação','Todas as frentes dentro das faixas normais'],['ok','Balança e Pesagem','Pesagens do turno sem divergência de tíquete']);
-var list=unit==='all'?A:A.filter(function(a){var u=U[idx(unit)];return a[1]===u.city||a[1]==='Operação'});
-if(!list.length)list=[['ok',unit==='all'?'Operação':U[idx(unit)].city,'Sem exceções neste cenário']];
-$('alerts').innerHTML=list.map(function(a,k){return '<li data-l="'+a[0]+'"><span class="st '+a[0]+'">'+a[1]+'</span><span>'+a[2]+'</span><time>'+(9+k)+':'+String((12+k*7)%60).padStart(2,'0')+'</time></li>'}).join('');
-$('alHint').textContent=(unit==='all'?'Operação inteira':U[idx(unit)].name)+' · '+S[cur].lbl;
-var t=totals(),c=data(U[1],1);
-$('owner').innerHTML='<div><span>Movimentado hoje</span><b>'+fmt(t.exp)+' t</b></div><div><span>Viagens porto → armazém</span><b>'+fmt(Math.round(c.exp/27))+'</b></div><div><span>Caminhões em fila</span><b>'+fmt(t.fila)+'</b></div><div><span>Frentes em atenção</span><b>'+t.al+' de 6</b></div><div><span>Divergência de pesagem</span><b>'+(cur==='balanca'?'1 tíquete em conferência':'Sem divergência')+'</b></div><div><span>Produção por cooperado</span><b>Por cooperado (conceitual)</b></div>'}
-function render(){renderTabs();renderKpis();renderUnits();renderFlow();renderChart();renderMats();renderAlerts();document.querySelectorAll('.scn').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.scn===cur)});
-updateClock()}
-var fmtClockT=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
-function updateClock(){var n=new Date();$('clock').textContent=fmtClockT.format(n).replace(/^24:/,'00:');}
-setInterval(updateClock,1000);
-function pushSpark(){var v=unit==='all'?totals().prod:data(U[idx(unit)],idx(unit)).prod;spark.push(v);if(spark.length>24)spark.shift()}
-function seed(){spark=[];for(var i=0;i<24;i++){tick++;pushSpark()}tick=0}
-function setUnit(id){unit=id;seed();render()}
-document.addEventListener('click',function(e){var b=e.target.closest('[data-u]');if(b){setUnit(b.dataset.u);return}var m=e.target.closest('[data-m]');if(m){selMat=+m.dataset.m;renderMats();var nb=document.querySelector('[data-m="'+selMat+'"]');if(nb)nb.focus({preventScroll:true})}var s=e.target.closest('.scn');if(s){cur=s.dataset.scn;seed();render()}});
-function setPaused(v){paused=v;$('pauseBtn').setAttribute('aria-pressed',v);$('pauseTxt').textContent=v?'Retomar telemetria simulada':'Pausar telemetria simulada';$('pauseIco').textContent=v?'▶':'❚❚';$('liveState').textContent=v?'❚❚ Telemetria simulada pausada':'● Telemetria simulada ativa';document.body.classList.toggle('paused',v)}
-$('pauseBtn').addEventListener('click',function(){setPaused(!paused)});
-if(reduce)setPaused(true);
-(function(){var mo=$('termsModal'),op=$('openTerms'),cl=$('closeTerms');function openM(){mo.hidden=false;cl.focus()}function closeM(){mo.hidden=true;op.focus()}op.addEventListener('click',openM);cl.addEventListener('click',closeM);$('termsBg').addEventListener('click',closeM);document.addEventListener('keydown',function(e){if(mo.hidden)return;if(e.key==='Escape'){closeM()}else if(e.key==='Tab'){e.preventDefault();cl.focus()}})})();
-seed();render();
-setInterval(function(){if(paused)return;tick++;pushSpark();render()},2200);
-})();
-</script>
+<script src="cockpit.js?v=20261224v2" defer></script>
 </body>
 </html>
