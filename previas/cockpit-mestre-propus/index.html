@@ -175,6 +175,22 @@
     @media (prefers-reduced-motion:reduce){
       *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
     }
+  
+    .st-nao_enviada{background:rgba(245,158,11,.13);color:var(--warn-soft);border-color:rgba(245,158,11,.36)}
+    .st-enviada{background:rgba(56,189,248,.14);color:#9FDCFb;border-color:rgba(56,189,248,.4)}
+    .st-fechada{background:rgba(16,185,129,.14);color:var(--ok-soft);border-color:rgba(16,185,129,.4)}
+    .prop-box{margin-top:9px;padding:9px 10px;border-radius:10px;background:var(--s2);border:1px solid var(--line);font-size:.8rem;display:grid;gap:4px}
+    .prop-box .pl{color:var(--dim);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+    .prop-box .pv{color:var(--txt);font-variant-numeric:tabular-nums}
+    .prop-funnel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
+    .price-details{margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--s1)}
+    .price-details summary{cursor:pointer;padding:11px 14px;font-weight:700;font-size:.9rem;color:var(--gold-soft)}
+    .price-details summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    .price-details .tbl-wrap{padding:0 10px 10px;overflow-x:auto}
+    .price-details table{width:100%;border-collapse:collapse;font-size:.82rem}
+    .price-details th,.price-details td{text-align:left;padding:7px 8px;border-top:1px solid var(--line);vertical-align:top}
+    .price-details th{color:var(--dim);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
+    @media (max-width:680px){.prop-funnel{grid-template-columns:repeat(2,minmax(0,1fr))}}
   </style>
 </head>
 <body>
@@ -400,7 +416,16 @@
         <input class="search" id="pipeSearch" type="search" placeholder="Buscar por empresa, cidade ou setor..." aria-label="Buscar empresa no pipeline">
         <label class="pill" style="cursor:pointer"><input type="checkbox" id="onlyCockpit" style="accent-color:var(--accent)"> Só com Cockpit</label>
       </div>
+      <div class="prop-funnel" id="propFunnel" aria-live="polite"></div>
+      <details class="price-details" id="priceTable">
+        <summary>Tabela de preços sugeridos (definida pelo Ricardo)</summary>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Item</th><th>Faixa de faturamento</th><th>Preço</th></tr></thead>
+          <tbody id="priceRows"></tbody>
+        </table></div>
+      </details>
       <div class="chips" id="stageChips" role="group" aria-label="Filtrar por etapa do pipeline"></div>
+      <div class="chips" id="statusChips" role="group" aria-label="Filtrar por status da proposta"></div>
       <div class="pipe-grid" id="pipeGrid"></div>
     </section>
 
@@ -462,6 +487,6 @@
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=20261224a" defer></script>
+  <script src="app.js?v=20261224b" defer></script>
 </body>
 </html>

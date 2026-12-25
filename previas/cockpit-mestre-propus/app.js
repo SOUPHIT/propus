@@ -18,6 +18,9 @@
   };
   let STATE = null;
   let activeStage = "all";
+  let activeStatus = "all";
+  const STATUS_LABELS = { all: "Todos os status", nao_enviada: "Não enviada", enviada: "Enviada", fechada: "Fechada" };
+  const REC_LABELS = { site: "Site", cockpit: "Cockpit", "site+cockpit": "Site + cockpit" };
   let tlMode = "days7";
   let countdown = 60;
   const decidedKey = "propus_cockpit_decided_v1";
@@ -180,8 +183,45 @@
     ).join("");
   }
 
+
+  function statusOf(c) {
+    return (c.status_proposta === "enviada" || c.status_proposta === "fechada") ? c.status_proposta : "nao_enviada";
+  }
+  function monthlyCockpit(c) {
+    if (c.recomendacao === "site" || c.stage === "evitada") return null;
+    const m = String(c.preco_sugerido || "").match(/Cockpit R\$ ?([\d.]+)/);
+    return m ? Number(m[1].replace(/\./g, "")) : null;
+  }
+  function renderProposalFunnel() {
+    const cs = STATE.companies;
+    const n = (s) => cs.filter((c) => statusOf(c) === s).length;
+    const closed = cs.filter((c) => statusOf(c) === "fechada");
+    const vals = closed.map(monthlyCockpit);
+    const sum = vals.reduce((a, v) => a + (v || 0), 0);
+    const undef = vals.filter((v) => v === null).length;
+    const brl = (v) => "R$ " + v.toLocaleString("pt-BR");
+    const boxes = [
+      ["Não enviadas", String(n("nao_enviada")), "st-nao_enviada"],
+      ["Enviadas", String(n("enviada")), "st-enviada"],
+      ["Fechadas", String(n("fechada")), "st-fechada"],
+      ["Cockpits fechados / mês", brl(sum) + (undef ? " + " + undef + " a definir" : ""), ""],
+    ];
+    $("propFunnel").innerHTML = boxes.map(([l, v, cls]) =>
+      "<div class=\"kpi\" style=\"padding:10px 12px\"><div class=\"kpi-label\">" + (cls ? "<span class=\"badge " + cls + "\" style=\"padding:1px 7px\">" + esc(l) + "</span>" : esc(l)) + "</div><div class=\"kpi-val\" style=\"font-size:1.15rem\">" + esc(v) + "</div></div>"
+    ).join("");
+    const rows = STATE.pricingTable || [];
+    $("priceRows").innerHTML = rows.map((r) =>
+      "<tr><td>" + esc(r.item) + "</td><td>" + esc(r.faixa) + "</td><td><strong>" + esc(r.preco) + "</strong></td></tr>"
+    ).join("");
+  }
+
   function renderPipeline() {
     const order = ["all","rascunho_pronto","cockpit_pronto","previa_pronta","pre_filtro","aguardando_executa","enviado","negociando","fechado","evitada"];
+    const stOrder = ["all", "nao_enviada", "enviada", "fechada"];
+    $("statusChips").innerHTML = stOrder.map((s) => {
+      const count = s === "all" ? STATE.companies.length : STATE.companies.filter((c) => statusOf(c) === s).length;
+      return "<button class=\"chip" + (activeStatus === s ? " active" : "") + "\" type=\"button\" data-status=\"" + s + "\" aria-pressed=\"" + (activeStatus === s) + "\">" + STATUS_LABELS[s] + " (" + count + ")</button>";
+    }).join("");
     $("stageChips").innerHTML = order.map((st) => {
       const count = st === "all" ? STATE.companies.length : (STATE.stageCounts[st] || 0);
       return "<button class=\"chip" + (activeStage === st ? " active" : "") + "\" type=\"button\" data-stage=\"" + st + "\">" + STAGE_LABELS[st] + " (" + count + ")</button>";
@@ -190,6 +230,7 @@
     const onlyCk = $("onlyCockpit").checked;
     const filtered = STATE.companies.filter((c) => {
       if (activeStage !== "all" && c.stage !== activeStage) return false;
+      if (activeStatus !== "all" && statusOf(c) !== activeStatus) return false;
       if (onlyCk && !c.cockpitUrl) return false;
       if (q && !(c.name + " " + c.city + " " + c.sector + " " + c.note).toLowerCase().includes(q)) return false;
       return true;
@@ -209,7 +250,10 @@
         "<span style=\"font-size:.74rem;color:var(--dim)\">" + esc(c.sector) + "</span></div>" +
         "<h3 style=\"font-size:.96rem\">" + esc(c.name) + "</h3>" +
         "<div style=\"font-size:.8rem;color:var(--dim);margin-top:2px\">" + esc(c.city) + "</div>" +
-        "<p style=\"font-size:.82rem;color:var(--mut);margin-top:7px\">" + esc(c.note) + "</p></div>" +
+        "<p style=\"font-size:.82rem;color:var(--mut);margin-top:7px\">" + esc(c.note) + "</p>" +
+        "<div class=\"prop-box\"><div><span class=\"badge st-" + statusOf(c) + "\">Proposta: " + esc(STATUS_LABELS[statusOf(c)]) + "</span> <span class=\"badge b-mut\">" + esc(REC_LABELS[c.recomendacao] || c.recomendacao || "—") + "</span>" + (c.concluido === true ? " <span class=\"badge b-live\">Concluído</span>" : "") + "</div>" +
+        "<div><span class=\"pl\">Faturamento</span> <span class=\"pv\">" + esc(c.faixa_faturamento || "não verificado") + "</span></div>" +
+        "<div><span class=\"pl\">Preço sugerido</span> <span class=\"pv\">" + esc(c.preco_sugerido || "—") + "</span></div></div></div>" +
         "<div class=\"co-links\">" + links + "</div></article>";
     }).join("");
   }
@@ -295,7 +339,7 @@
       $("errBanner").style.display = "none";
       $("syncDot").classList.remove("err");
       countdown = (STATE.meta && STATE.meta.refreshIntervalSeconds) || 60;
-      renderDecisions(); renderFocus(); renderAgenda(); renderSimulator(); renderCreditAndFunnel(); renderPipeline(); renderTimeline();
+      renderDecisions(); renderFocus(); renderAgenda(); renderSimulator(); renderCreditAndFunnel(); renderProposalFunnel(); renderPipeline(); renderTimeline();
       const nowStr = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "medium" }).format(new Date());
       $("lastSyncFt").textContent = "Última leitura JSON: " + nowStr + " BRT";
       if (manual) showToast("Dados atualizados em tempo real!");
@@ -331,6 +375,11 @@
     const chip = e.target.closest("[data-stage]");
     if (!chip) return;
     activeStage = chip.dataset.stage; renderPipeline();
+  });
+  $("statusChips").addEventListener("click", (e) => {
+    const chip = e.target.closest("[data-status]");
+    if (!chip) return;
+    activeStatus = chip.dataset.status; renderPipeline();
   });
   $("pipeSearch").addEventListener("input", renderPipeline);
   $("onlyCockpit").addEventListener("change", renderPipeline);
