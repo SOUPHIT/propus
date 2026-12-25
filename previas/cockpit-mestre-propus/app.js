@@ -697,14 +697,16 @@
 
   // ===== v1.5: painel executivo =====
   let clientsKind = "all";
-  const KIND_LABELS = { all: "Todas as empresas", sites: "Sites feitos", cockpits: "Cockpits feitos", analises: "Análises feitas", preparadas: "Propostas preparadas", evitadas: "Evitadas no pré-filtro", nao_conformes: "Não conformes" };
+  const KIND_LABELS = { ponta: "Concluídas ponta a ponta", all: "Todas as empresas", sites: "Sites feitos", cockpits: "Cockpits feitos", analises: "Análises feitas", preparadas: "Propostas preparadas", evitadas: "Evitadas no pré-filtro", nao_conformes: "Não conformes" };
   function entTipos(c) { return (Array.isArray(c.entregas) ? c.entregas : []).map((e) => String(e.tipo || "").toLowerCase()); }
   function hasSite(c) { return !!c.siteUrl || entTipos(c).some((t) => t.startsWith("site") || t.startsWith("prévia antiga")); }
   function hasCockpit(c) { return !!c.cockpitUrl || entTipos(c).some((t) => t.includes("cockpit")); }
   function hasAnalise(c) { return c.analise_feita === true || !!c.analiseUrl || entTipos(c).some((t) => t.startsWith("análise") || t.startsWith("analise")); }
   function msgReady(c) { const m = c.mensagem_abordagem || ""; return !!m && m !== "pendente" && !m.startsWith("Não"); }
   function propostaPreparada(c) { if (c.stage === "evitada") return false; return c.proposta_preparada === true || msgReady(c); }
+  function pontaAPonta(c) { return statusOf(c) === "fechada" && hasAnalise(c) && hasSite(c) && hasCockpit(c); }
   function kindMatch(c, k) {
+    if (k === "ponta") return pontaAPonta(c);
     if (k === "sites") return hasSite(c);
     if (k === "cockpits") return hasCockpit(c);
     if (k === "analises") return hasAnalise(c);
@@ -719,7 +721,9 @@
     const evit = n("evitadas");
     const sent = cs.filter((c) => statusOf(c) === "enviada").length;
     const closed = cs.filter((c) => statusOf(c) === "fechada").length;
+    const ponta = n("ponta");
     const cards = [
+      ["ponta", "Concluídas ponta a ponta", ponta, "pesquisa, análise, site, cockpit e negócio fechado"],
       ["all", "Empresas pesquisadas", cs.length, cs.length + " na base · " + evit + " evitadas no pré-filtro"],
       ["sites", "Sites feitos", n("sites"), "prévia de site ou site publicado"],
       ["cockpits", "Cockpits feitos", n("cockpits"), "cockpit publicado"],
@@ -728,10 +732,10 @@
       ["nao_conformes", "Não conformes", n("nao_conformes"), "restrição encontrada · ver motivo na lista"],
     ];
     $("execGrid").innerHTML = cards.map(([k, l, v, s]) =>
-      "<button class=\"exec-card" + (k === "nao_conformes" ? " nc" : "") + (clientsKind === k && k !== "all" ? " active" : "") + "\" type=\"button\" data-kind=\"" + k + "\" data-track=\"painel_" + k + "\" aria-label=\"" + esc(l + ": " + v + ". " + s + ". Abrir a tabela Todos os clientes filtrada.") + "\">" +
+      "<button class=\"exec-card" + (k === "nao_conformes" ? " nc" : "") + (k === "ponta" ? " ponta" : "") + (clientsKind === k && k !== "all" ? " active" : "") + "\" type=\"button\" data-kind=\"" + k + "\" data-track=\"painel_" + k + "\" aria-label=\"" + esc(l + ": " + v + ". " + s + ". Abrir a tabela Todos os clientes filtrada.") + "\">" +
       "<span class=\"exec-label\">" + esc(l) + "</span><span class=\"exec-val\">" + v + "</span><span class=\"exec-sub\">" + esc(s) + "</span><span class=\"exec-hint\">Ver na tabela</span></button>"
     ).join("");
-    window.__execDebug = { pesquisadas: cs.length, evitadas: evit, sites: n("sites"), cockpits: n("cockpits"), analises: n("analises"), preparadas: n("preparadas"), nao_conformes: n("nao_conformes"), enviadas: sent, fechadas: closed };
+    window.__execDebug = { ponta: ponta, pesquisadas: cs.length, evitadas: evit, sites: n("sites"), cockpits: n("cockpits"), analises: n("analises"), preparadas: n("preparadas"), nao_conformes: n("nao_conformes"), enviadas: sent, fechadas: closed };
   }
   $("execGrid").addEventListener("click", (e) => {
     const b = e.target.closest("[data-kind]"); if (!b) return;
