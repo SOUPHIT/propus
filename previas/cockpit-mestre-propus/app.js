@@ -368,7 +368,7 @@
       $("errBanner").style.display = "none";
       $("syncDot").classList.remove("err");
       countdown = (STATE.meta && STATE.meta.refreshIntervalSeconds) || 60;
-      renderDecisions(); renderFocus(); renderAgenda(); renderSimulator(); renderCreditAndFunnel(); renderProposalFunnel(); renderPipeline(); renderTimeline(); renderClients(); renderFila();
+      renderDecisions(); renderFocus(); renderAgenda(); renderSimulator(); renderCreditAndFunnel(); renderProposalFunnel(); renderPipeline(); renderTimeline(); renderClients(); renderFila(); renderExecPanel();
       const nowStr = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "medium" }).format(new Date());
       $("lastSyncFt").textContent = "Última leitura JSON: " + nowStr + " BRT";
       if (manual) showToast("Dados atualizados em tempo real!");
@@ -421,13 +421,13 @@
     const lb = e.target.closest("[data-lancado]");
     if (lb) {
       MARKS[lb.dataset.lancado] = { status_proposta: "enviada", lancado_em: new Date().toISOString() };
-      saveMarks(); renderProposalFunnel(); renderPipeline(); renderClients(); renderFila(); showToast("Marcado como lançado neste aparelho.");
+      saveMarks(); renderProposalFunnel(); renderPipeline(); renderClients(); renderFila(); renderExecPanel(); showToast("Marcado como lançado neste aparelho.");
       return;
     }
     const ub = e.target.closest("[data-desfazer]");
     if (ub) {
       delete MARKS[ub.dataset.desfazer];
-      saveMarks(); renderProposalFunnel(); renderPipeline(); renderClients(); renderFila(); showToast("Marcação desfeita neste aparelho.");
+      saveMarks(); renderProposalFunnel(); renderPipeline(); renderClients(); renderFila(); renderExecPanel(); showToast("Marcação desfeita neste aparelho.");
     }
   });
   $("btnExportMarks").addEventListener("click", () => {
@@ -451,7 +451,7 @@
         const v = m[id];
         if (ids.has(id) && v && ["enviada", "fechada", "nao_enviada"].includes(v.status_proposta)) { MARKS[id] = { status_proposta: v.status_proposta, lancado_em: v.lancado_em || null }; n++; }
       });
-      saveMarks(); renderProposalFunnel(); renderPipeline(); renderClients(); renderFila(); showToast(n + " marcação(ões) importada(s) neste aparelho.");
+      saveMarks(); renderProposalFunnel(); renderPipeline(); renderClients(); renderFila(); renderExecPanel(); showToast(n + " marcação(ões) importada(s) neste aparelho.");
     } catch (err) { showToast("Arquivo de marcações inválido."); }
     e.target.value = "";
   });
@@ -518,9 +518,11 @@
     const q = $("clientsSearch").value.trim().toLowerCase();
     const rows = all.filter((c) => {
       if (clientsStatus !== "all" && statusOf(c) !== clientsStatus) return false;
+      if (!kindMatch(c, clientsKind)) return false;
       if (q && !(String(c.ordem_entrega) === q || (c.name + " " + c.city + " " + c.sector).toLowerCase().includes(q))) return false;
       return true;
     });
+    if (clientsKind !== "all") $("clientsStatus").insertAdjacentHTML("beforeend", "<button class=\"chip active\" type=\"button\" data-kind-clear aria-pressed=\"true\" title=\"Remover este filtro\">" + esc(KIND_LABELS[clientsKind]) + " (" + rows.length + ") ×</button>");
     $("clientsBody").innerHTML = rows.length ? rows.map((c) =>
       "<tr><td class=\"cl-num\" data-l=\"Nº\">" + esc(c.ordem_entrega) + "</td>" +
       "<td><button class=\"cl-name\" type=\"button\" data-goto=\"" + esc(c.id) + "\">" + esc(c.name) + "</button><span class=\"cl-city\">" + esc(c.city) + "</span></td>" +
@@ -654,13 +656,56 @@
   $("btnClients2").addEventListener("click", () => { renderClients(); $("clientsDlg").showModal(); });
   $("btnCloseClients").addEventListener("click", () => $("clientsDlg").close());
   $("clientsSearch").addEventListener("input", renderClients);
-  $("clientsStatus").addEventListener("click", (e) => { const b = e.target.closest("[data-clstatus]"); if (!b) return; clientsStatus = b.dataset.clstatus; renderClients(); });
+  $("clientsStatus").addEventListener("click", (e) => { if (e.target.closest("[data-kind-clear]")) { clientsKind = "all"; renderClients(); renderExecPanel(); return; } const b = e.target.closest("[data-clstatus]"); if (!b) return; clientsStatus = b.dataset.clstatus; renderClients(); });
+  $("clientsDlg").addEventListener("close", () => { if (clientsKind !== "all") { clientsKind = "all"; renderExecPanel(); } });
   $("clientsBody").addEventListener("click", (e) => { const b = e.target.closest("[data-goto]"); if (b) gotoCompany(b.dataset.goto); });
   $("fila").addEventListener("click", (e) => {
     const g = e.target.closest("[data-goto]"); if (g) { gotoCompany(g.dataset.goto); return; }
     const cp = e.target.closest("[data-copy-msg]");
     if (cp) { const c = STATE.companies.find((x) => x.id === cp.dataset.copyMsg); if (c) copyText(c.mensagem_abordagem, "Mensagem copiada!"); return; }
     const lb = e.target.closest("[data-lancado]");
-    if (lb) { MARKS[lb.dataset.lancado] = { status_proposta: "enviada", lancado_em: new Date().toISOString() }; saveMarks(); renderProposalFunnel(); renderPipeline(); renderClients(); renderFila(); showToast("Marcado como lançado neste aparelho."); }
+    if (lb) { MARKS[lb.dataset.lancado] = { status_proposta: "enviada", lancado_em: new Date().toISOString() }; saveMarks(); renderProposalFunnel(); renderPipeline(); renderClients(); renderFila(); renderExecPanel(); showToast("Marcado como lançado neste aparelho."); }
+  });
+
+  // ===== v1.5: painel executivo =====
+  let clientsKind = "all";
+  const KIND_LABELS = { all: "Todas as empresas", sites: "Sites feitos", cockpits: "Cockpits feitos", analises: "Análises feitas", preparadas: "Propostas preparadas", evitadas: "Evitadas no pré-filtro" };
+  function entTipos(c) { return (Array.isArray(c.entregas) ? c.entregas : []).map((e) => String(e.tipo || "").toLowerCase()); }
+  function hasSite(c) { return !!c.siteUrl || entTipos(c).some((t) => t.startsWith("site") || t.startsWith("prévia antiga")); }
+  function hasCockpit(c) { return !!c.cockpitUrl || entTipos(c).some((t) => t.includes("cockpit")); }
+  function hasAnalise(c) { return c.analise_feita === true || !!c.analiseUrl || entTipos(c).some((t) => t.startsWith("análise") || t.startsWith("analise")); }
+  function msgReady(c) { const m = c.mensagem_abordagem || ""; return !!m && m !== "pendente" && !m.startsWith("Não"); }
+  function propostaPreparada(c) { if (c.stage === "evitada") return false; return c.proposta_preparada === true || msgReady(c); }
+  function kindMatch(c, k) {
+    if (k === "sites") return hasSite(c);
+    if (k === "cockpits") return hasCockpit(c);
+    if (k === "analises") return hasAnalise(c);
+    if (k === "preparadas") return propostaPreparada(c);
+    if (k === "evitadas") return c.stage === "evitada";
+    return true;
+  }
+  function renderExecPanel() {
+    const cs = STATE.companies;
+    const n = (k) => cs.filter((c) => kindMatch(c, k)).length;
+    const evit = n("evitadas");
+    const sent = cs.filter((c) => statusOf(c) === "enviada").length;
+    const closed = cs.filter((c) => statusOf(c) === "fechada").length;
+    const cards = [
+      ["all", "Empresas pesquisadas", cs.length, cs.length + " na base · " + evit + " evitadas no pré-filtro"],
+      ["sites", "Sites feitos", n("sites"), "prévia de site ou site publicado"],
+      ["cockpits", "Cockpits feitos", n("cockpits"), "cockpit publicado"],
+      ["analises", "Análises feitas", n("analises"), "página de análise ou PDF executivo"],
+      ["preparadas", "Propostas preparadas", n("preparadas"), sent + " enviadas · " + closed + " fechadas"],
+    ];
+    $("execGrid").innerHTML = cards.map(([k, l, v, s]) =>
+      "<button class=\"exec-card" + (clientsKind === k && k !== "all" ? " active" : "") + "\" type=\"button\" data-kind=\"" + k + "\" data-track=\"painel_" + k + "\" aria-label=\"" + esc(l + ": " + v + ". " + s + ". Abrir a tabela Todos os clientes filtrada.") + "\">" +
+      "<span class=\"exec-label\">" + esc(l) + "</span><span class=\"exec-val\">" + v + "</span><span class=\"exec-sub\">" + esc(s) + "</span><span class=\"exec-hint\">Ver na tabela</span></button>"
+    ).join("");
+    window.__execDebug = { pesquisadas: cs.length, evitadas: evit, sites: n("sites"), cockpits: n("cockpits"), analises: n("analises"), preparadas: n("preparadas"), enviadas: sent, fechadas: closed };
+  }
+  $("execGrid").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-kind]"); if (!b) return;
+    clientsKind = b.dataset.kind; clientsStatus = "all"; $("clientsSearch").value = "";
+    renderExecPanel(); renderClients(); $("clientsDlg").showModal();
   });
 })();

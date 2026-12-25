@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "1.4.0",
+    "version": "1.5.0",
     "generatedAt": "2026-12-24T21:52:00-03:00",
     "timezone": "America/Sao_Paulo",
     "refreshIntervalSeconds": 60,
@@ -8,7 +8,8 @@
     "liveSyncNote": "Atualização contínua automática via rotina no repositório requer aprovação explícita do Ricardo.",
     "proposalFieldsNote": "Campos por empresa: status_proposta (nao_enviada|enviada|fechada), faixa_faturamento, recomendacao (site|cockpit|site+cockpit), preco_sugerido, concluido, atualizado_em. A rotina pode escrever neles.",
     "contactFieldsNote": "Campos por empresa: proprietario_provavel, proprietario_fonte, whatsapp, whatsapp_link, whatsapp_fonte, mensagem_abordagem, mensagem_origem. Marcação 'lançado' fica no aparelho do Ricardo (localStorage) e prevalece sobre status_proposta do JSON.",
-    "deliveryOrderNote": "ordem_entrega: número sequencial por ordem de entrega (1 = primeira). data_entrega: ISO ou AAAA-MM-DD; data_entrega_aproximada indica data incerta. Empresa ainda não entregue fica no fim. A rotina acrescenta empresa nova com ordem_entrega = maior ordem_entrega + 1. entregas: lista de {tipo, url} publicados."
+    "deliveryOrderNote": "ordem_entrega: número sequencial por ordem de entrega (1 = primeira). data_entrega: ISO ou AAAA-MM-DD; data_entrega_aproximada indica data incerta. Empresa ainda não entregue fica no fim. A rotina acrescenta empresa nova com ordem_entrega = maior ordem_entrega + 1. entregas: lista de {tipo, url} publicados.",
+    "executivePanelNote": "Painel executivo (v1.5) calculado no JS. analise_feita: página de análise publicada ou PDF de análise/executivo encontrado. proposta_preparada: mensagem de abordagem pronta no cockpit, rascunho antigo ou PDF de proposta. A rotina deve preencher os dois campos ao acrescentar empresa; se faltarem, o JS deduz por analiseUrl/entregas e por mensagem_abordagem."
   },
   "weeklyFocus": {
     "mainPriority": {
@@ -356,7 +357,10 @@
       "data_entrega": "2026-11-29",
       "data_entrega_aproximada": true,
       "data_entrega_fonte": "data aproximada: prévia já no ar no relatório geral de 29/11/2026; data exata de publicação não registrada",
-      "ordem_entrega": 1
+      "ordem_entrega": 1,
+      "analise_feita": false,
+      "proposta_preparada": true,
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
     },
     {
       "id": "restaurante-container",
@@ -392,7 +396,10 @@
       "data_entrega": "2026-11-29",
       "data_entrega_aproximada": true,
       "data_entrega_fonte": "data aproximada: prévia já no ar no relatório geral de 29/11/2026; data exata de publicação não registrada",
-      "ordem_entrega": 2
+      "ordem_entrega": 2,
+      "analise_feita": false,
+      "proposta_preparada": true,
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
     },
     {
       "id": "pousada-tia-sandra",
@@ -428,7 +435,10 @@
       "data_entrega": "2026-11-29",
       "data_entrega_aproximada": true,
       "data_entrega_fonte": "data aproximada: prévia já no ar no relatório geral de 29/11/2026; data exata de publicação não registrada",
-      "ordem_entrega": 3
+      "ordem_entrega": 3,
+      "analise_feita": false,
+      "proposta_preparada": true,
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
     },
     {
       "id": "pousada-felicio",
@@ -464,7 +474,10 @@
       "data_entrega": "2026-11-29",
       "data_entrega_aproximada": true,
       "data_entrega_fonte": "data aproximada: prévia já no ar no relatório geral de 29/11/2026; data exata de publicação não registrada",
-      "ordem_entrega": 4
+      "ordem_entrega": 4,
+      "analise_feita": false,
+      "proposta_preparada": true,
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
     },
     {
       "id": "restaurante-vo-rui",
@@ -500,7 +513,10 @@
       "data_entrega": "2026-11-29",
       "data_entrega_aproximada": true,
       "data_entrega_fonte": "data aproximada: prévia já no ar no relatório geral de 29/11/2026; data exata de publicação não registrada",
-      "ordem_entrega": 5
+      "ordem_entrega": 5,
+      "analise_feita": false,
+      "proposta_preparada": true,
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
     },
     {
       "id": "porto-mediterraneo",
@@ -536,7 +552,10 @@
       "data_entrega": "2026-11-29",
       "data_entrega_aproximada": true,
       "data_entrega_fonte": "data aproximada: prévia já no ar no relatório geral de 29/11/2026; data exata de publicação não registrada",
-      "ordem_entrega": 6
+      "ordem_entrega": 6,
+      "analise_feita": false,
+      "proposta_preparada": true,
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
     },
     {
       "id": "locomotiva-barbearia",
@@ -572,7 +591,10 @@
       "data_entrega": "2026-11-29",
       "data_entrega_aproximada": true,
       "data_entrega_fonte": "data aproximada: prévia já no ar no relatório geral de 29/11/2026; data exata de publicação não registrada",
-      "ordem_entrega": 7
+      "ordem_entrega": 7,
+      "analise_feita": false,
+      "proposta_preparada": true,
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
     },
     {
       "id": "escuna-maraike",
@@ -608,7 +630,10 @@
       "data_entrega": "2026-11-29",
       "data_entrega_aproximada": true,
       "data_entrega_fonte": "data aproximada: prévia já no ar no relatório geral de 29/11/2026; data exata de publicação não registrada",
-      "ordem_entrega": 8
+      "ordem_entrega": 8,
+      "analise_feita": false,
+      "proposta_preparada": true,
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
     },
     {
       "id": "pousada-vida-simples",
@@ -644,7 +669,10 @@
       "data_entrega": "2026-11-29",
       "data_entrega_aproximada": true,
       "data_entrega_fonte": "data aproximada: prévia já no ar no relatório geral de 29/11/2026; data exata de publicação não registrada",
-      "ordem_entrega": 9
+      "ordem_entrega": 9,
+      "analise_feita": false,
+      "proposta_preparada": true,
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
     },
     {
       "id": "burger-house",
@@ -680,7 +708,10 @@
       "data_entrega": "2026-11-29",
       "data_entrega_aproximada": true,
       "data_entrega_fonte": "data aproximada: prévia já no ar no relatório geral de 29/11/2026; data exata de publicação não registrada",
-      "ordem_entrega": 10
+      "ordem_entrega": 10,
+      "analise_feita": false,
+      "proposta_preparada": true,
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
     },
     {
       "id": "dogueria-da-fabi",
@@ -716,7 +747,10 @@
       "data_entrega": "2026-11-29",
       "data_entrega_aproximada": true,
       "data_entrega_fonte": "data aproximada: prévia já no ar no relatório geral de 29/11/2026; data exata de publicação não registrada",
-      "ordem_entrega": 11
+      "ordem_entrega": 11,
+      "analise_feita": false,
+      "proposta_preparada": true,
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
     },
     {
       "id": "stocco-sorvetes",
@@ -752,7 +786,10 @@
       "data_entrega": "2026-11-29",
       "data_entrega_aproximada": true,
       "data_entrega_fonte": "data aproximada: prévia já no ar no relatório geral de 29/11/2026; data exata de publicação não registrada",
-      "ordem_entrega": 12
+      "ordem_entrega": 12,
+      "analise_feita": false,
+      "proposta_preparada": true,
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
     },
     {
       "id": "studio-emanuelle",
@@ -788,7 +825,10 @@
       "data_entrega": "2026-11-29",
       "data_entrega_aproximada": true,
       "data_entrega_fonte": "data aproximada: prévia já no ar no relatório geral de 29/11/2026; data exata de publicação não registrada",
-      "ordem_entrega": 13
+      "ordem_entrega": 13,
+      "analise_feita": false,
+      "proposta_preparada": true,
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
     },
     {
       "id": "company-calcados",
@@ -824,7 +864,11 @@
       "data_entrega": "2026-11-29",
       "data_entrega_aproximada": true,
       "data_entrega_fonte": "data aproximada: prévia já no ar no relatório geral de 29/11/2026; data exata de publicação não registrada",
-      "ordem_entrega": 14
+      "ordem_entrega": 14,
+      "analise_feita": true,
+      "analise_fonte": "PDF Análise e Proposta Company Calçados (30/11/2026)",
+      "proposta_preparada": true,
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
     },
     {
       "id": "agropet-barao",
@@ -860,7 +904,10 @@
       "data_entrega": "2026-11-29",
       "data_entrega_aproximada": true,
       "data_entrega_fonte": "data aproximada: prévia já no ar no relatório geral de 29/11/2026; data exata de publicação não registrada",
-      "ordem_entrega": 15
+      "ordem_entrega": 15,
+      "analise_feita": false,
+      "proposta_preparada": true,
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
     },
     {
       "id": "weiss-clinica",
@@ -896,7 +943,10 @@
       "data_entrega": "2026-11-29",
       "data_entrega_aproximada": true,
       "data_entrega_fonte": "data aproximada: prévia já no ar no relatório geral de 29/11/2026; data exata de publicação não registrada",
-      "ordem_entrega": 16
+      "ordem_entrega": 16,
+      "analise_feita": false,
+      "proposta_preparada": true,
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
     },
     {
       "id": "mamma-carmela",
@@ -932,7 +982,10 @@
       "data_entrega": "2026-11-30T11:07-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (mamma-carmela)",
-      "ordem_entrega": 17
+      "ordem_entrega": 17,
+      "analise_feita": false,
+      "proposta_preparada": true,
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
     },
     {
       "id": "odonto-barao",
@@ -968,7 +1021,10 @@
       "data_entrega": "2026-11-30T11:07-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (odonto-barao)",
-      "ordem_entrega": 18
+      "ordem_entrega": 18,
+      "analise_feita": false,
+      "proposta_preparada": true,
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
     },
     {
       "id": "porks-pizzaria",
@@ -1004,7 +1060,10 @@
       "data_entrega": "2026-11-30T11:07-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (porks-pizzaria)",
-      "ordem_entrega": 19
+      "ordem_entrega": 19,
+      "analise_feita": false,
+      "proposta_preparada": true,
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
     },
     {
       "id": "barbearia-eferson",
@@ -1040,7 +1099,10 @@
       "data_entrega": "2026-11-30T15:40-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (barbearia-do-eferson)",
-      "ordem_entrega": 20
+      "ordem_entrega": 20,
+      "analise_feita": false,
+      "proposta_preparada": false,
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
     },
     {
       "id": "danny-games",
@@ -1076,7 +1138,10 @@
       "data_entrega": "2026-12-02T20:51-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (danny-games)",
-      "ordem_entrega": 21
+      "ordem_entrega": 21,
+      "analise_feita": false,
+      "proposta_preparada": false,
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
     },
     {
       "id": "noticego",
@@ -1112,7 +1177,10 @@
       "data_entrega": "2026-12-02T23:29-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (noticego)",
-      "ordem_entrega": 22
+      "ordem_entrega": 22,
+      "analise_feita": false,
+      "proposta_preparada": true,
+      "proposta_fonte": "proposta/abordagem em /workspace/consultoria/noticego/"
     },
     {
       "id": "multiseg",
@@ -1148,7 +1216,11 @@
       "data_entrega": "2026-12-02T23:46-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (multiseg)",
-      "ordem_entrega": 23
+      "ordem_entrega": 23,
+      "analise_feita": true,
+      "analise_fonte": "PDF Laudo de Presença Digital · Multiseg",
+      "proposta_preparada": true,
+      "proposta_fonte": "proposta/abordagem em /workspace/consultoria/multiseg/"
     },
     {
       "id": "extinflex",
@@ -1184,7 +1256,10 @@
       "data_entrega": "2026-12-03T00:47-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (extinflex)",
-      "ordem_entrega": 24
+      "ordem_entrega": 24,
+      "analise_feita": false,
+      "proposta_preparada": true,
+      "proposta_fonte": "proposta/abordagem em /workspace/consultoria/extinflex/"
     },
     {
       "id": "fancar",
@@ -1220,7 +1295,10 @@
       "data_entrega": "2026-12-03T00:49-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (fancar)",
-      "ordem_entrega": 25
+      "ordem_entrega": 25,
+      "analise_feita": false,
+      "proposta_preparada": true,
+      "proposta_fonte": "proposta/abordagem em /workspace/consultoria/fancar/"
     },
     {
       "id": "carlessi",
@@ -1256,7 +1334,10 @@
       "data_entrega": "2026-12-03T00:53-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (carlessi)",
-      "ordem_entrega": 26
+      "ordem_entrega": 26,
+      "analise_feita": false,
+      "proposta_preparada": true,
+      "proposta_fonte": "proposta/abordagem em /workspace/consultoria/carlessi/"
     },
     {
       "id": "fill-barbearia",
@@ -1292,7 +1373,11 @@
       "data_entrega": "2026-12-15T18:59-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (fill-barbearia)",
-      "ordem_entrega": 27
+      "ordem_entrega": 27,
+      "analise_feita": true,
+      "analise_fonte": "PDF Análise do Perfil no Google · Fill Barbearia",
+      "proposta_preparada": false,
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
     },
     {
       "id": "nobre-projetos",
@@ -1328,7 +1413,11 @@
       "data_entrega": "2026-12-15T20:06-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (nobre-projetos)",
-      "ordem_entrega": 28
+      "ordem_entrega": 28,
+      "analise_feita": true,
+      "analise_fonte": "PDF Análise de Presença Digital · Nobre Projetos",
+      "proposta_preparada": false,
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
     },
     {
       "id": "instaltech-energia-solar",
@@ -1364,7 +1453,11 @@
       "data_entrega": "2026-12-15T22:57-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (instaltech-energia-solar)",
-      "ordem_entrega": 29
+      "ordem_entrega": 29,
+      "analise_feita": true,
+      "analise_fonte": "PDF Análise de Presença Digital · Instaltech",
+      "proposta_preparada": false,
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
     },
     {
       "id": "global-intermodal",
@@ -1400,7 +1493,11 @@
       "data_entrega": "2026-12-16T01:07-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (global-intermodal)",
-      "ordem_entrega": 30
+      "ordem_entrega": 30,
+      "analise_feita": true,
+      "analise_fonte": "PDF Análise de Presença Digital · Global Intermodal",
+      "proposta_preparada": false,
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
     },
     {
       "id": "primeway-logistica",
@@ -1445,7 +1542,11 @@
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (primeway-logistica, previas/cockpit-primeway-logistica)",
       "fechamento_obs": "Site institucional fechado (confirmado pelo Ricardo em 22/12/2026, painel de clientes). Cockpit não fechado.",
-      "ordem_entrega": 31
+      "ordem_entrega": 31,
+      "analise_feita": true,
+      "analise_fonte": "PDF Análise de Presença Digital · Primeway Logística",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "partnership-logistica",
@@ -1481,7 +1582,11 @@
       "data_entrega": "2026-12-16T20:47-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (partnership-logistica)",
-      "ordem_entrega": 32
+      "ordem_entrega": 32,
+      "analise_feita": true,
+      "analise_fonte": "PDF Análise de Presença Digital · Partnership",
+      "proposta_preparada": false,
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
     },
     {
       "id": "eleanor",
@@ -1517,7 +1622,11 @@
       "data_entrega": "2026-12-17T22:07-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/eleanor)",
-      "ordem_entrega": 33
+      "ordem_entrega": 33,
+      "analise_feita": true,
+      "analise_fonte": "PDF Análise Estratégica · Banda Eleanor",
+      "proposta_preparada": false,
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
     },
     {
       "id": "racional-contabilidade",
@@ -1553,7 +1662,11 @@
       "data_entrega": "2026-12-18T19:37-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/racional-contabilidade)",
-      "ordem_entrega": 34
+      "ordem_entrega": 34,
+      "analise_feita": true,
+      "analise_fonte": "PDF Estudo Executivo · Racional Contabilidade",
+      "proposta_preparada": false,
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
     },
     {
       "id": "bunge-alimentos",
@@ -1589,7 +1702,10 @@
       "data_entrega": "2026-12-18T20:39-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/cockpit-graneleiro-sfs)",
-      "ordem_entrega": 35
+      "ordem_entrega": 35,
+      "analise_feita": false,
+      "proposta_preparada": false,
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
     },
     {
       "id": "extra-cargo",
@@ -1625,7 +1741,10 @@
       "data_entrega": "2026-12-18T20:55-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/cockpit-fertilizantes-sfs)",
-      "ordem_entrega": 36
+      "ordem_entrega": 36,
+      "analise_feita": false,
+      "proposta_preparada": false,
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
     },
     {
       "id": "terlogs-sfs",
@@ -1661,7 +1780,10 @@
       "data_entrega": "2026-12-18T21:23-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/cockpit-terlogs-sfs)",
-      "ordem_entrega": 37
+      "ordem_entrega": 37,
+      "analise_feita": false,
+      "proposta_preparada": false,
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
     },
     {
       "id": "ourofertil",
@@ -1697,7 +1819,10 @@
       "data_entrega": "2026-12-18T21:41-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/cockpit-ourofertil)",
-      "ordem_entrega": 38
+      "ordem_entrega": 38,
+      "analise_feita": false,
+      "proposta_preparada": true,
+      "proposta_fonte": "PDF de proposta · /workspace/proposta-ourofertil/"
     },
     {
       "id": "master-operacoes",
@@ -1733,7 +1858,10 @@
       "data_entrega": "2026-12-18T22:41-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/cockpit-master)",
-      "ordem_entrega": 39
+      "ordem_entrega": 39,
+      "analise_feita": false,
+      "proposta_preparada": false,
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
     },
     {
       "id": "eleva-quimica",
@@ -1769,7 +1897,10 @@
       "data_entrega": "2026-12-18T22:52-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/cockpit-eleva-quimica)",
-      "ordem_entrega": 40
+      "ordem_entrega": 40,
+      "analise_feita": false,
+      "proposta_preparada": false,
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
     },
     {
       "id": "cotracarg",
@@ -1813,7 +1944,11 @@
       "data_entrega": "2026-12-21T16:39-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/cockpit-cotracarg, previas/site-cotracarg, previas/analise-cotracarg)",
-      "ordem_entrega": 41
+      "ordem_entrega": 41,
+      "analise_feita": true,
+      "analise_fonte": "Página de análise publicada + PDF executivo",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "ig-td",
@@ -1853,7 +1988,11 @@
       "data_entrega": "2026-12-22T23:41-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/cockpit-ig-td)",
-      "ordem_entrega": 42
+      "ordem_entrega": 42,
+      "analise_feita": true,
+      "analise_fonte": "PDF Diagnóstico Executivo e Relatório Executivo de 1 página · IG T&D",
+      "proposta_preparada": false,
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
     },
     {
       "id": "sflog",
@@ -1889,7 +2028,11 @@
       "data_entrega": "2026-12-23T01:50-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-sflog)",
-      "ordem_entrega": 43
+      "ordem_entrega": 43,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/sflog/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "sulmare",
@@ -1925,7 +2068,11 @@
       "data_entrega": "2026-12-23T02:20-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-sulmare)",
-      "ordem_entrega": 44
+      "ordem_entrega": 44,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/sulmare/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "tecnogran",
@@ -1961,7 +2108,11 @@
       "data_entrega": "2026-12-23T02:52-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-tecnogran)",
-      "ordem_entrega": 45
+      "ordem_entrega": 45,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/tecnogran/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "clinica-ceipe",
@@ -1997,7 +2148,11 @@
       "data_entrega": "2026-12-23T03:26-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-clinica-ceipe)",
-      "ordem_entrega": 46
+      "ordem_entrega": 46,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/clinica-ceipe/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "paula-huller",
@@ -2041,7 +2196,10 @@
       "data_entrega": "2026-12-23T03:43-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-paula-huller)",
-      "ordem_entrega": 47
+      "ordem_entrega": 47,
+      "analise_feita": false,
+      "proposta_preparada": false,
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
     },
     {
       "id": "alberton-usinagem",
@@ -2077,7 +2235,11 @@
       "data_entrega": "2026-12-23T03:50-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-alberton-usinagem)",
-      "ordem_entrega": 48
+      "ordem_entrega": 48,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/alberton-usinagem/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "rf-log",
@@ -2113,7 +2275,11 @@
       "data_entrega": "2026-12-23T04:57-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-rf-log)",
-      "ordem_entrega": 49
+      "ordem_entrega": 49,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/rf-log/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "cacer-despachante",
@@ -2149,7 +2315,11 @@
       "data_entrega": "2026-12-23T05:27-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-cacer-despachante)",
-      "ordem_entrega": 50
+      "ordem_entrega": 50,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/cacer-despachante/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "gtf-ferramentaria",
@@ -2185,7 +2355,11 @@
       "data_entrega": "2026-12-23T05:57-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-gtf-ferramentaria)",
-      "ordem_entrega": 51
+      "ordem_entrega": 51,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/gtf-ferramentaria/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "fb-moldes",
@@ -2221,7 +2395,11 @@
       "data_entrega": "2026-12-23T06:27-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-fb-moldes)",
-      "ordem_entrega": 52
+      "ordem_entrega": 52,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/fb-moldes/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "perfecton-usinagem",
@@ -2257,7 +2435,11 @@
       "data_entrega": "2026-12-23T06:53-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-perfecton-usinagem)",
-      "ordem_entrega": 53
+      "ordem_entrega": 53,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/perfecton-usinagem/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "automacao-joinville",
@@ -2293,7 +2475,11 @@
       "data_entrega": "2026-12-23T07:24-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-automacao-joinville)",
-      "ordem_entrega": 54
+      "ordem_entrega": 54,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/automacao-joinville/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "forte-logistica",
@@ -2329,7 +2515,11 @@
       "data_entrega": "2026-12-23T08:25-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-forte-logistica)",
-      "ordem_entrega": 55
+      "ordem_entrega": 55,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/forte-logistica/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "acel-equipamentos",
@@ -2365,7 +2555,11 @@
       "data_entrega": "2026-12-23T08:50-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-acel-equipamentos)",
-      "ordem_entrega": 56
+      "ordem_entrega": 56,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/acel-equipamentos/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "macsul-servicos",
@@ -2401,7 +2595,11 @@
       "data_entrega": "2026-12-23T09:28-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-macsul-servicos)",
-      "ordem_entrega": 57
+      "ordem_entrega": 57,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/macsul-servicos/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "dcp-estruturas",
@@ -2437,7 +2635,11 @@
       "data_entrega": "2026-12-23T09:51-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-dcp-estruturas)",
-      "ordem_entrega": 58
+      "ordem_entrega": 58,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/dcp-estruturas/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "nf-caldeiraria",
@@ -2473,7 +2675,11 @@
       "data_entrega": "2026-12-23T10:24-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-nf-caldeiraria)",
-      "ordem_entrega": 59
+      "ordem_entrega": 59,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/nf-caldeiraria/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "hj-metalurgica",
@@ -2509,7 +2715,11 @@
       "data_entrega": "2026-12-23T10:50-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-hj-metalurgica)",
-      "ordem_entrega": 60
+      "ordem_entrega": 60,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/hj-metalurgica/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "atriumetal",
@@ -2545,7 +2755,11 @@
       "data_entrega": "2026-12-23T11:58-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-atriumetal)",
-      "ordem_entrega": 61
+      "ordem_entrega": 61,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/atriumetal/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "sds-automacao",
@@ -2581,7 +2795,11 @@
       "data_entrega": "2026-12-23T12:23-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-sds-automacao)",
-      "ordem_entrega": 62
+      "ordem_entrega": 62,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/sds-automacao/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "navetec-maritima",
@@ -2617,7 +2835,11 @@
       "data_entrega": "2026-12-23T13:16-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-navetec-maritima)",
-      "ordem_entrega": 63
+      "ordem_entrega": 63,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/navetec-maritima/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "canal-sueste",
@@ -2653,7 +2875,11 @@
       "data_entrega": "2026-12-23T13:31-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-canal-sueste)",
-      "ordem_entrega": 64
+      "ordem_entrega": 64,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/canal-sueste/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "logiscal",
@@ -2689,7 +2915,11 @@
       "data_entrega": "2026-12-23T13:54-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-logiscal)",
-      "ordem_entrega": 65
+      "ordem_entrega": 65,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/logiscal/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "impa-moldes",
@@ -2725,7 +2955,11 @@
       "data_entrega": "2026-12-23T14:37-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-impa-moldes)",
-      "ordem_entrega": 66
+      "ordem_entrega": 66,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/impa-moldes/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "unimatriz-ferramentaria",
@@ -2761,7 +2995,11 @@
       "data_entrega": "2026-12-23T14:56-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-unimatriz-ferramentaria)",
-      "ordem_entrega": 67
+      "ordem_entrega": 67,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/unimatriz-ferramentaria/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "iss",
@@ -2813,7 +3051,11 @@
       "data_entrega": "2026-12-23T15:08-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/analise-iss)",
-      "ordem_entrega": 68
+      "ordem_entrega": 68,
+      "analise_feita": true,
+      "analise_fonte": "Página de análise publicada + resumo executivo",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "lopes-adao-aduaneira",
@@ -2849,7 +3091,11 @@
       "data_entrega": "2026-12-23T15:12-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-lopes-adao-aduaneira)",
-      "ordem_entrega": 69
+      "ordem_entrega": 69,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/lopes-adao-aduaneira/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "union-moldes",
@@ -2885,7 +3131,11 @@
       "data_entrega": "2026-12-23T15:29-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-union-moldes)",
-      "ordem_entrega": 70
+      "ordem_entrega": 70,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/union-moldes/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "venus-comissaria",
@@ -2921,7 +3171,11 @@
       "data_entrega": "2026-12-23T15:41-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-venus-comissaria)",
-      "ordem_entrega": 71
+      "ordem_entrega": 71,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/venus-comissaria/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "fortunato-estruturas",
@@ -2957,7 +3211,11 @@
       "data_entrega": "2026-12-23T16:16-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-fortunato-estruturas)",
-      "ordem_entrega": 72
+      "ordem_entrega": 72,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/fortunato-estruturas/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "metal-martins",
@@ -2993,7 +3251,11 @@
       "data_entrega": "2026-12-23T16:39-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-metal-martins)",
-      "ordem_entrega": 73
+      "ordem_entrega": 73,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/metal-martins/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "fertools-usinagem",
@@ -3029,7 +3291,11 @@
       "data_entrega": "2026-12-23T16:51-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-fertools-usinagem)",
-      "ordem_entrega": 74
+      "ordem_entrega": 74,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/fertools-usinagem/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "vrm-ferramentaria",
@@ -3065,7 +3331,11 @@
       "data_entrega": "2026-12-23T17:00-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-vrm-ferramentaria)",
-      "ordem_entrega": 75
+      "ordem_entrega": 75,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/vrm-ferramentaria/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "lla-armazens",
@@ -3101,7 +3371,11 @@
       "data_entrega": "2026-12-23T17:27-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-lla-armazens)",
-      "ordem_entrega": 76
+      "ordem_entrega": 76,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/lla-armazens/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "logimodal",
@@ -3137,7 +3411,11 @@
       "data_entrega": "2026-12-23T17:27-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-logimodal)",
-      "ordem_entrega": 77
+      "ordem_entrega": 77,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/logimodal/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "academia-garcia",
@@ -3181,7 +3459,11 @@
       "data_entrega": "2026-12-23T18:53-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-academia-garcia)",
-      "ordem_entrega": 78
+      "ordem_entrega": 78,
+      "analise_feita": true,
+      "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/academia-garcia/)",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "freitas",
@@ -3225,7 +3507,11 @@
       "data_entrega": "2026-12-23T23:48-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-freitas)",
-      "ordem_entrega": 79
+      "ordem_entrega": 79,
+      "analise_feita": true,
+      "analise_fonte": "PDF Relatório executivo · Freitas Distribuidora",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "siloti",
@@ -3265,7 +3551,11 @@
       "data_entrega": "2026-12-24T02:09-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-siloti)",
-      "ordem_entrega": 80
+      "ordem_entrega": 80,
+      "analise_feita": true,
+      "analise_fonte": "PDF Resumo executivo · Siloti",
+      "proposta_preparada": false,
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
     },
     {
       "id": "peixaria-aroldo",
@@ -3309,7 +3599,11 @@
       "data_entrega": "2026-12-24T21:08-03:00",
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "primeiro commit da pasta publicada (previas/site-peixaria-aroldo)",
-      "ordem_entrega": 81
+      "ordem_entrega": 81,
+      "analise_feita": true,
+      "analise_fonte": "Página de análise publicada + PDF executivo",
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "glinfertil",
@@ -3340,7 +3634,10 @@
       "data_entrega": null,
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
-      "ordem_entrega": 82
+      "ordem_entrega": 82,
+      "analise_feita": false,
+      "proposta_preparada": false,
+      "proposta_fonte": "empresa evitada · sem abordagem"
     },
     {
       "id": "h7-ferramentaria",
@@ -3371,7 +3668,10 @@
       "data_entrega": null,
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
-      "ordem_entrega": 83
+      "ordem_entrega": 83,
+      "analise_feita": false,
+      "proposta_preparada": false,
+      "proposta_fonte": "empresa evitada · sem abordagem"
     },
     {
       "id": "galvano-sul",
@@ -3402,7 +3702,10 @@
       "data_entrega": null,
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
-      "ordem_entrega": 84
+      "ordem_entrega": 84,
+      "analise_feita": false,
+      "proposta_preparada": false,
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
     },
     {
       "id": "itracon-transportes",
@@ -3433,7 +3736,10 @@
       "data_entrega": null,
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
-      "ordem_entrega": 85
+      "ordem_entrega": 85,
+      "analise_feita": false,
+      "proposta_preparada": false,
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
     },
     {
       "id": "stj-ferramentaria",
@@ -3464,7 +3770,10 @@
       "data_entrega": null,
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
-      "ordem_entrega": 86
+      "ordem_entrega": 86,
+      "analise_feita": false,
+      "proposta_preparada": false,
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
     },
     {
       "id": "lasala",
@@ -3495,7 +3804,10 @@
       "data_entrega": null,
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
-      "ordem_entrega": 87
+      "ordem_entrega": 87,
+      "analise_feita": false,
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "metalgalvano",
@@ -3526,7 +3838,10 @@
       "data_entrega": null,
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
-      "ordem_entrega": 88
+      "ordem_entrega": 88,
+      "analise_feita": false,
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "usiprol",
@@ -3557,7 +3872,10 @@
       "data_entrega": null,
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
-      "ordem_entrega": 89
+      "ordem_entrega": 89,
+      "analise_feita": false,
+      "proposta_preparada": true,
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
     },
     {
       "id": "irmac",
@@ -3588,7 +3906,10 @@
       "data_entrega": null,
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
-      "ordem_entrega": 90
+      "ordem_entrega": 90,
+      "analise_feita": false,
+      "proposta_preparada": false,
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
     },
     {
       "id": "fisioform",
@@ -3619,7 +3940,10 @@
       "data_entrega": null,
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
-      "ordem_entrega": 91
+      "ordem_entrega": 91,
+      "analise_feita": false,
+      "proposta_preparada": false,
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
     },
     {
       "id": "cot-joinville",
@@ -3650,7 +3974,10 @@
       "data_entrega": null,
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
-      "ordem_entrega": 92
+      "ordem_entrega": 92,
+      "analise_feita": false,
+      "proposta_preparada": false,
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
     },
     {
       "id": "cavins",
@@ -3681,7 +4008,10 @@
       "data_entrega": null,
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
-      "ordem_entrega": 93
+      "ordem_entrega": 93,
+      "analise_feita": false,
+      "proposta_preparada": false,
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
     },
     {
       "id": "prosul",
@@ -3712,7 +4042,10 @@
       "data_entrega": null,
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
-      "ordem_entrega": 94
+      "ordem_entrega": 94,
+      "analise_feita": false,
+      "proposta_preparada": false,
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
     },
     {
       "id": "colzani",
@@ -3743,7 +4076,10 @@
       "data_entrega": null,
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
-      "ordem_entrega": 95
+      "ordem_entrega": 95,
+      "analise_feita": false,
+      "proposta_preparada": false,
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
     },
     {
       "id": "steel-tech",
@@ -3774,7 +4110,10 @@
       "data_entrega": null,
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
-      "ordem_entrega": 96
+      "ordem_entrega": 96,
+      "analise_feita": false,
+      "proposta_preparada": false,
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
     },
     {
       "id": "grampel",
@@ -3805,7 +4144,10 @@
       "data_entrega": null,
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
-      "ordem_entrega": 97
+      "ordem_entrega": 97,
+      "analise_feita": false,
+      "proposta_preparada": false,
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
     },
     {
       "id": "eisenhaus",
@@ -3836,7 +4178,10 @@
       "data_entrega": null,
       "data_entrega_aproximada": false,
       "data_entrega_fonte": "ainda não entregue · entra no fim da sequência",
-      "ordem_entrega": 98
+      "ordem_entrega": 98,
+      "analise_feita": false,
+      "proposta_preparada": false,
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
     }
   ],
   "availabilitySchedule": {

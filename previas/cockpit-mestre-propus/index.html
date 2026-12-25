@@ -239,6 +239,18 @@
     .envie-primeiro{border:1px solid rgba(56,189,248,.45);background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(13,20,36,.9));border-radius:14px;padding:14px 16px;margin-bottom:14px;display:grid;gap:4px}
       .envie-primeiro .fila-actions{display:flex;gap:6px;flex-wrap:wrap}
     @media(max-width:760px){.envie-primeiro{grid-template-columns:minmax(0,1fr)}.envie-primeiro .fila-name{font-size:1.2rem!important}}
+  
+    .exec-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+    .exec-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;font-family:inherit;color:var(--txt);cursor:pointer;background:linear-gradient(160deg,rgba(19,29,51,.95),rgba(13,20,36,.98));border:1px solid var(--line2);border-radius:16px;padding:16px 16px 14px;transition:transform .2s var(--ease),border-color .2s var(--ease)}
+    .exec-card:hover,.exec-card:focus-visible{border-color:var(--gold);transform:translateY(-2px)}
+    .exec-card.active{border-color:var(--gold);box-shadow:0 0 0 2px rgba(232,186,85,.35)}
+    .exec-label{font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+    .exec-val{font-size:clamp(2.1rem,1.6rem + 1.6vw,3rem);font-weight:800;line-height:1.05;color:var(--gold-soft);font-variant-numeric:tabular-nums}
+    .exec-sub{font-size:.82rem;color:var(--mut);line-height:1.35}
+    .exec-hint{font-size:.72rem;color:var(--dim);margin-top:4px}
+    @media(max-width:1024px){.exec-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:600px){.exec-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.exec-card{padding:12px}.exec-card:last-child{grid-column:1 / -1}}
+    @media(prefers-reduced-motion:reduce){.exec-card{transition:none}.exec-card:hover{transform:none}}
   </style>
 </head>
 <body>
@@ -254,6 +266,7 @@
         <a href="#decisoes">Decisões</a>
         <a href="#agenda">Agenda</a>
         <a href="#simulador">Simulador</a>
+        <a href="#painel">Painel</a>
         <a href="#fila">Fila</a>
         <a href="#pipeline">Pipeline</a>
         <a href="#credito">Crédito</a>
@@ -270,6 +283,16 @@
     <div class="banner-err" id="errBanner" role="alert"></div>
 
     
+    <section id="painel" aria-labelledby="h-painel">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Leitura de 3 segundos</span>
+          <h2 id="h-painel">Painel executivo</h2>
+        </div>
+      </div>
+      <div class="exec-grid" id="execGrid"></div>
+    </section>
+
     <section id="fila" aria-labelledby="h-fila">
       <div class="sec-head">
         <div>
@@ -573,6 +596,6 @@
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=20261224d" defer></script>
+  <script src="app.js?v=20261224e" defer></script>
 </body>
 </html>
