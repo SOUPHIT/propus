@@ -297,7 +297,25 @@
     .exec-card.ponta .exec-label{color:var(--gold-soft)}
     @media(min-width:1025px){.exec-grid{grid-template-columns:repeat(7,minmax(0,1fr))}}
 
-  </style>
+
+    .presencial-box{margin:12px 0;padding:12px 14px;border-radius:12px;border:1px solid rgba(16,185,129,.45);background:linear-gradient(135deg,rgba(16,185,129,.12),rgba(7,11,20,.7))}
+    .presencial-box p{margin:6px 0 8px;font-size:.9rem;color:var(--txt);max-width:80ch}
+    .ag-dia{margin:0 0 16px;padding:12px;border:1px solid var(--line);border-radius:14px;background:rgba(7,11,20,.35)}
+    .ag-dia-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+    .ag-dia-head h3{margin:0;font-size:1.05rem}
+    .ag-periodo{margin-top:10px}
+    .ag-periodo-head{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
+    .ag-periodo-head h4{margin:0;font-size:.95rem;color:var(--gold-soft)}
+    .ag-periodo .fila-row{margin-bottom:8px}
+    .canal-line{margin-top:5px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+    .canal-line .src,.ag-envio .src{overflow-wrap:anywhere}
+    .ag-aviso{font-size:.82rem;color:var(--mut);margin:0 0 8px;padding:8px 10px;border-left:3px solid rgba(232,186,85,.6);background:rgba(232,186,85,.07);border-radius:8px}
+    #filaList{grid-template-columns:minmax(0,1fr)}
+    .ag-dia,.ag-periodo,.ag-envio{min-width:0;max-width:100%}
+    .ag-envio .fila-actions,.ag-envio .canal-line{min-width:0}
+    .canal-line .badge,.ag-reuniao{white-space:normal;max-width:100%;text-align:left}
+    .fila-pend-det summary{cursor:pointer;font-weight:700;color:var(--gold-soft);padding:8px 0}
+    </style>
 </head>
 <body>
   <a class="skip" href="#decisoes">Ir para as decisões</a>
@@ -451,6 +469,7 @@
           </div>
         </div>
         <p style="color:var(--mut);font-size:.87rem;max-width:74ch" id="agNote">Calculado pelo ciclo fixo de 8 dias (1º D em 03/01/2027; 1ª folga de descanso; atendimento na 2ª, 3ª e 4ª folgas às 08h30, 10h00, 15h00 e 17h00 BRT; 01/01 livre; vigência 02/01 a 30/06/2027). Leitura ao vivo do Google Calendar prevista na Fase 2.</p>
+        <div id="regraPresencialAgenda"></div>
         <div class="cyc-bar" aria-label="Ritmo do ciclo de 8 dias">
           <span class="badge b-mut">D1 · D2 (Escala)</span>
           <span class="badge b-mut">N1 · N2 (Escala)</span>
@@ -690,6 +709,6 @@
 })();
 </script>
 
-  <script src="app.js?v=20261225a" defer></script>
+  <script src="app.js?v=20261225b" defer></script>
 </body>
 </html>

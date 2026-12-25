@@ -355,6 +355,7 @@
   function renderAgenda() {
     const cfg = STATE.availabilitySchedule;
     if (!cfg) return;
+    if ($("regraPresencialAgenda")) $("regraPresencialAgenda").outerHTML = presencialBox().replace("id=\"regraPresencial\"", "id=\"regraPresencialAgenda\"");
     const days14 = computeAgendaDays(cfg, 14);
     const days30 = computeAgendaDays(cfg, 30);
     const daysSem = computeAgendaDays(cfg, 185);
@@ -665,51 +666,172 @@
   function hasPreview(c) {
     return !!(c.siteUrl || c.cockpitUrl || (Array.isArray(c.entregas) && c.entregas.length));
   }
-  function renderFila() {
-    ensureOrder();
-    const rank = [], pend = [];
-    STATE.companies.forEach((c) => {
-      if (c.stage === "evitada") return;
-      const st = statusOf(c);
-      if (st === "enviada" || st === "fechada") return;
-      const waOk = !!c.whatsapp_link;
-      const msgOk = !!c.mensagem_abordagem && c.mensagem_abordagem !== "pendente";
-      if (!waOk || !msgOk || !hasPreview(c)) {
-        const faltas = [];
-        if (!waOk) faltas.push("WhatsApp não verificado");
-        if (!msgOk) faltas.push("mensagem pendente");
-        if (!hasPreview(c)) faltas.push("prévia não publicada");
-        pend.push({ c, faltas });
-        return;
-      }
-      rank.push({ c, ...priorityScore(c) });
-    });
-    rank.sort((a, b) => b.score - a.score || (a.c.ordem_entrega - b.c.ordem_entrega));
-    const days = sendDays(Math.ceil(rank.length / 3) + 10);
-    const slots = [];
-    days.forEach((dd) => dd.horarios.forEach((h) => slots.push({ ...dd, hora: h })));
-    rank.forEach((r, i) => { r.slot = slots[i] || null; r.pos = i + 1; });
-    const last = rank.length ? rank[rank.length - 1].slot : null;
-    const agendados = rank.filter((r) => r.slot).length;
-    $("filaIndicador").textContent = rank.length + " clientes prontos para envio · " + agendados + " horários agendados · último envio previsto em " + (last ? last.label.slice(-10) : "—");
-    const first = rank[0];
-    $("enviePrimeiro").innerHTML = first
-      ? "<span class=\"kicker\">Envie primeiro</span><button class=\"fila-name\" type=\"button\" data-goto=\"" + esc(first.c.id) + "\" style=\"font-size:1.35rem\">" + esc(first.c.name) + "</button>" +
-        "<div class=\"fila-when\">" + (first.slot ? esc(first.slot.label) + " · " + esc(first.slot.hora) + " (turno " + first.slot.shift + ")" : "sem horário") + "</div>" +
-        "<div class=\"fila-why\">" + esc(first.why) + "</div>" +
-        "<div class=\"fila-actions\" style=\"justify-content:flex-start;margin-top:8px\">" + filaActions(first.c) + "</div>"
-      : "<span class=\"kicker\">Envie primeiro</span><p>Nenhuma empresa pronta para envio agora.</p>";
-    $("filaList").innerHTML = rank.length ? rank.map((r) =>
-      "<div class=\"fila-row\"><div class=\"fila-pos\">" + r.pos + "</div><div><button class=\"fila-name\" type=\"button\" data-goto=\"" + esc(r.c.id) + "\">" + esc(r.c.name) + "</button><div class=\"fila-why\">" + esc(r.why) + "</div></div>" +
-      "<div class=\"fila-when\">" + (r.slot ? esc(r.slot.label) + "<br>" + esc(r.slot.hora) + " · turno " + r.slot.shift : "—") + "</div>" +
-      "<div class=\"fila-actions\">" + filaActions(r.c) + "</div></div>"
-    ).join("") : "<div class=\"card\" style=\"color:var(--mut)\">Nenhuma empresa pronta para envio.</div>";
-    $("filaPendTitle").textContent = "Pendente de dados (" + pend.length + ")";
-    $("filaPend").innerHTML = pend.map(({ c, faltas }) =>
-      "<div class=\"fila-row\"><div class=\"fila-pos\">·</div><div><button class=\"fila-name\" type=\"button\" data-goto=\"" + esc(c.id) + "\">" + esc(c.name) + "</button><div class=\"fila-why\">" + esc(faltas.join(" · ")) + "</div></div><div></div><div class=\"fila-actions\">" + (c.whatsapp_link ? "<a class=\"btn btn-sm\" href=\"" + esc(c.whatsapp_link) + "\" target=\"_blank\" rel=\"noopener\">WhatsApp</a>" : "") + (contactSiteUrl(c) ? "<a class=\"btn btn-sm\" href=\"" + esc(contactSiteUrl(c)) + "\" target=\"_blank\" rel=\"noopener\" data-track=\"site_contato_empresa\">Site para contato</a>" : "") + emailBtn(c) + "</div></div>"
-    ).join("");
-    window.__filaDebug = rank.map((r) => [r.pos, r.c.name, r.score, r.slot ? r.slot.iso + " " + r.slot.hora + " " + r.slot.shift : null, r.why]);
+// ===== v1.7: agenda de envios 12 manhã + 12 tarde (24/dia) e atendimento presencial 2 + 2 =====
+  const FILA16_PREPARADA = ["cotracarg", "freitas", "peixaria-aroldo", "alberton-usinagem", "atriumetal", "canal-sueste", "metal-martins", "clinica-ceipe", "automacao-joinville", "hj-metalurgica", "lopes-adao-aduaneira", "fortunato-estruturas", "perfecton-usinagem", "nf-caldeiraria", "navetec-maritima", "vrm-ferramentaria"];
+  const TURNO_NOME = ["D1", "D2", "N1", "N2", "F1", "F2", "F3", "F4"];
+  const MANHA_PADRAO = ["09h00", "09h10", "09h20", "09h30", "09h40", "09h50", "10h00", "10h10", "10h20", "10h30", "10h40", "10h50"];
+  const MANHA_REUNIAO = ["09h00", "09h10", "09h20", "09h30", "09h40", "09h50", "10h10", "10h20", "10h30", "10h40", "10h50", "11h00"];
+  const TARDE_PADRAO = ["13h30", "13h50", "14h10", "14h30", "14h50", "15h10", "15h30", "15h50", "16h10", "16h30", "16h50", "17h10"];
+  function turnoIdx(iso) {
+    const d = new Date(iso + "T12:00:00-03:00");
+    const a = new Date(ESCALA_ANCORA + "T12:00:00-03:00");
+    const diff = Math.round((d - a) / 86400000);
+    return ((diff % 8) + 8) % 8;
   }
+  function waOk(c) { return !!(c.whatsapp_link && /^https?:\/\/(wa\.me\/|api\.whatsapp\.com\/send\/?\?phone=)\d{10,}/.test(c.whatsapp_link)); }
+  function canalDe(c) { const w = waOk(c), e = !!emailOf(c); return w && e ? "ambos" : w ? "wa" : e ? "em" : null; }
+  function sendDays24(maxDays) {
+    const out = [];
+    let d = new Date(ENVIO_INICIO + "T12:00:00-03:00");
+    for (let i = 0; i < 400 && out.length < maxDays; i++) {
+      const iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      const wd = d.getDay();
+      const ti = turnoIdx(iso);
+      if (wd !== 0 && wd !== 6 && !FERIADOS_ENVIO.has(iso) && ti >= 2) {
+        const reuniao = ti >= 5;
+        const label = new Intl.DateTimeFormat("pt-BR", { weekday: "short", timeZone: "America/Sao_Paulo" }).format(d) + " " + String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear();
+        out.push({ iso, label, turno: TURNO_NOME[ti], shift: ti < 4 ? "N" : "F", reuniao, manha: reuniao ? MANHA_REUNIAO : MANHA_PADRAO, tarde: TARDE_PADRAO });
+      }
+      d = new Date(d.getTime() + 86400000);
+    }
+    return out;
+  }
+  function potencialTier(c) {
+    const ck = c.veredito === "site_e_cockpit" || c.veredito === "cockpit_vale" || c.recomendacao === "site+cockpit" || c.recomendacao === "cockpit";
+    const pr = c.priority === "alta" ? 0 : c.priority === "media" ? 1 : 2;
+    return (ck ? 0 : 3) + pr;
+  }
+  function agendaCandidates() {
+    ensureOrder();
+    const ok = (c) => c.stage !== "evitada" && c.veredito !== "nao_conforme" && !["enviada", "fechada"].includes(c.status_proposta) && !!canalDe(c);
+    const byId = new Map(STATE.companies.map((c) => [c.id, c]));
+    const used = new Set();
+    const g1 = [];
+    FILA16_PREPARADA.forEach((id) => { const c = byId.get(id); if (c && ok(c)) { g1.push(c); used.add(id); } });
+    const prepStages = ["previa_pronta", "cockpit_pronto", "rascunho_pronto"];
+    const ord = (a, b) => (Number(a.ordem_entrega) || 9999) - (Number(b.ordem_entrega) || 9999) || String(a.name).localeCompare(String(b.name), "pt-BR");
+    const g2 = STATE.companies.filter((c) => ok(c) && !used.has(c.id) && prepStages.includes(c.stage))
+      .sort((a, b) => potencialTier(a) - potencialTier(b) || ord(a, b));
+    g2.forEach((c) => used.add(c.id));
+    const g3 = STATE.companies.filter((c) => ok(c) && !used.has(c.id))
+      .sort((a, b) => potencialTier(a) - potencialTier(b) || ord(a, b));
+    return g1.map((c) => ({ c, grupo: 1 })).concat(g2.map((c) => ({ c, grupo: 2 })), g3.map((c) => ({ c, grupo: 3 })));
+  }
+  // Anti-spam sem mudar a ordem de prioridade: dentro de cada bloco de 12, quem tem os dois canais
+  // recebe como sugestão o canal oposto ao do envio anterior, intercalando e-mail e WhatsApp.
+  function arrangeBlock(block) {
+    let prev = null;
+    block.forEach((x) => {
+      const k = canalDe(x.c);
+      if (k === "em") x.sugerido = "E-mail";
+      else if (k === "wa") x.sugerido = "WhatsApp";
+      else x.sugerido = prev === null ? "WhatsApp" : prev === "E-mail" ? "WhatsApp" : "E-mail";
+      prev = x.sugerido;
+    });
+    return block;
+  }
+  function buildAgendaEnvios() {
+    const list = agendaCandidates();
+    const blocks = [];
+    for (let i = 0; i < list.length; i += 12) blocks.push(list.slice(i, i + 12));
+    const days = sendDays24(Math.ceil(blocks.length / 2) + 2);
+    const arranged = blocks.map((b) => arrangeBlock(b));
+    let pos = 0;
+    const plan = [];
+    arranged.forEach((blk, bi) => {
+      const day = days[Math.floor(bi / 2)];
+      const periodo = bi % 2 === 0 ? "manha" : "tarde";
+      const horas = periodo === "manha" ? day.manha : day.tarde;
+      const items = blk.map((x, k) => { pos += 1; return { ...x, pos, hora: horas[k], day, periodo }; });
+      plan.push({ day, periodo, items });
+    });
+    return { list, plan, days };
+  }
+  function canalLabel(x) {
+    const k = canalDe(x.c);
+    if (k === "ambos") return "WhatsApp ou E-mail";
+    return k === "wa" ? "WhatsApp" : "E-mail";
+  }
+  function agendaActions(c) {
+    const launched = statusOf(c) === "enviada";
+    const localMark = MARKS[c.id] && launched;
+    const msgOk = c.mensagem_abordagem && c.mensagem_abordagem !== "pendente";
+    return (waOk(c) ? "<a class=\"btn btn-sm\" href=\"" + esc(c.whatsapp_link) + "\" target=\"_blank\" rel=\"noopener\" data-track=\"whatsapp_empresa\">WhatsApp</a>" : "") +
+      emailBtn(c) +
+      (contactSiteUrl(c) ? "<a class=\"btn btn-sm\" href=\"" + esc(contactSiteUrl(c)) + "\" target=\"_blank\" rel=\"noopener\" data-track=\"site_contato_empresa\">Site para contato</a>" : "") +
+      (msgOk ? "<button class=\"btn btn-sm\" type=\"button\" data-copy-msg=\"" + esc(c.id) + "\">Copiar</button>" : "<button class=\"btn btn-sm\" type=\"button\" data-copy-contato=\"" + esc(c.id) + "\">Copiar</button>") +
+      (launched
+        ? "<span class=\"badge b-live\">Lançado</span>" + (localMark ? "<button class=\"btn btn-sm\" type=\"button\" data-desfazer=\"" + esc(c.id) + "\">Desfazer lançamento</button>" : "")
+        : "<button class=\"btn btn-sm btn-lancado\" type=\"button\" data-lancado=\"" + esc(c.id) + "\">Marcar como lançado</button>");
+  }
+  function agendaRow(x) {
+    const c = x.c;
+    const canal = canalDe(c);
+    const sug = canal === "ambos" ? "WhatsApp ou E-mail · sugerido agora: " + x.sugerido : canalLabel(x);
+    const contato = [waOk(c) ? "WhatsApp " + (c.whatsapp || "") : "", emailOf(c) ? emailOf(c) : ""].filter(Boolean).join(" · ");
+    return "<div class=\"fila-row ag-envio\"><div class=\"fila-pos\">" + x.pos + "</div><div><button class=\"fila-name\" type=\"button\" data-goto=\"" + esc(c.id) + "\">" + esc(c.name) + "</button>" +
+      "<div class=\"fila-why\">" + esc(c.city || "") + (c.sector ? " · " + esc(c.sector) : "") + "</div>" +
+      "<div class=\"canal-line\"><span class=\"badge " + (x.sugerido === "E-mail" ? "b-info" : "b-live") + "\">Canal: " + esc(sug) + "</span> <span class=\"src\">" + esc(contato) + "</span></div></div>" +
+      "<div class=\"fila-when\">" + esc(x.hora) + "<br><span class=\"src\">" + (x.periodo === "manha" ? "Manhã" : "Tarde") + "</span></div>" +
+      "<div class=\"fila-actions\">" + agendaActions(c) + "</div></div>";
+  }
+  const PRESENCIAL_TXT = "Atendimento presencial (quando o cliente quiser conversar pessoalmente): até 2 clientes pela manhã (08h30 e 10h00) e até 2 clientes à tarde (15h00 e 17h00), nas folgas 2, 3 e 4 da turma A. Horário de Brasília. Mesmos horários já reservados no Google Calendar até 30/06/2027.";
+  function presencialBox() {
+    return "<div class=\"presencial-box\" id=\"regraPresencial\"><span class=\"kicker\">Atendimento presencial · 2 pela manhã + 2 à tarde</span>" +
+      "<p>" + esc(PRESENCIAL_TXT) + "</p>" +
+      "<div class=\"ag-slots\"><span class=\"slot-pill\">Manhã · 08h30 BRT</span><span class=\"slot-pill\">Manhã · 10h00 BRT</span><span class=\"slot-pill\">Tarde · 15h00 BRT</span><span class=\"slot-pill\">Tarde · 17h00 BRT</span></div></div>";
+  }
+  function renderFila() {
+    const { list, plan } = buildAgendaEnvios();
+    const total = list.length;
+    const nWa = list.filter((x) => canalDe(x.c) === "wa").length;
+    const nEm = list.filter((x) => canalDe(x.c) === "em").length;
+    const nBoth = list.filter((x) => canalDe(x.c) === "ambos").length;
+    const dayIsos = [...new Set(plan.map((p) => p.day.iso))];
+    const lastDay = plan.length ? plan[plan.length - 1].day : null;
+    const firstDay = plan.length ? plan[0].day : null;
+    $("filaNote").textContent = "Envios de proposta por WhatsApp ou e-mail comercial confirmado: 12 empresas pela manhã e 12 à tarde (24 por dia), a partir de terça, 05/01/2027. Só dias úteis (segunda a sexta), sem envio em turno de dia (D1 e D2); envios nos turnos de noite (N1 e N2) e nas folgas (F1 a F4), como o painel já fazia. Manhã a partir das 09h00 (1 a cada 10 min); tarde das 13h30 às 17h10 (1 a cada 20 min). Nas folgas F2, F3 e F4 os horários de envio desviam das reuniões presenciais (08h30, 10h00, 15h00 e 17h00). Horário de Brasília. Datas sugeridas; nada é enviado automaticamente.";
+    $("filaIndicador").textContent = total + " empresas na agenda de envios · " + (nWa + nBoth) + " com WhatsApp verificado · " + (nEm + nBoth) + " com e-mail confirmado (" + nBoth + " com os dois) · " + dayIsos.length + " dias de envio, de " + (firstDay ? firstDay.label.slice(-10) : "—") + " a " + (lastDay ? lastDay.label.slice(-10) : "—");
+    const first = plan.length ? plan[0].items[0] : null;
+    $("enviePrimeiro").innerHTML = (first
+      ? "<span class=\"kicker\">Envie primeiro</span><button class=\"fila-name\" type=\"button\" data-goto=\"" + esc(first.c.id) + "\" style=\"font-size:1.35rem\">" + esc(first.c.name) + "</button>" +
+        "<div class=\"fila-when\">" + esc(first.day.label) + " · " + esc(first.hora) + " (turno " + esc(first.day.turno) + ") · Manhã</div>" +
+        "<div class=\"fila-why\">Canal: " + esc(canalDe(first.c) === "ambos" ? "WhatsApp ou E-mail" : canalLabel(first)) + (first.c.proprietario_provavel && first.c.proprietario_provavel !== "não verificado" ? " · " + esc(first.c.proprietario_provavel) : "") + "</div>" +
+        "<div class=\"fila-actions\" style=\"justify-content:flex-start;margin-top:8px\">" + agendaActions(first.c) + "</div>"
+      : "<span class=\"kicker\">Envie primeiro</span><p>Nenhuma empresa pronta para envio agora.</p>") + presencialBox();
+    let html = "";
+    let curDay = null;
+    let emailAcabouAvisado = false;
+    plan.forEach((p) => {
+      if (p.day.iso !== curDay) {
+        if (curDay) html += "</section>";
+        curDay = p.day.iso;
+        const dayItems = plan.filter((q) => q.day.iso === curDay).flatMap((q) => q.items);
+        html += "<section class=\"ag-dia\" aria-label=\"Envios de " + esc(p.day.label) + "\"><header class=\"ag-dia-head\"><h3>" + esc(p.day.label) + " · turno " + esc(p.day.turno) + "</h3><span class=\"badge b-gold\">" + dayItems.length + " envios no dia</span>" +
+          (p.day.reuniao ? "<span class=\"badge b-info ag-reuniao\">Folga com reuniões presenciais reservadas: 08h30, 10h00, 15h00 e 17h00 (até 2 de manhã + 2 à tarde)</span>" : (p.day.turno === "F1" ? "<span class=\"badge b-warn\">F1 · folga de descanso</span>" : "")) + "</header>";
+      }
+      const w = p.items.filter((x) => x.sugerido === "WhatsApp").length;
+      const e = p.items.filter((x) => x.sugerido === "E-mail").length;
+      const ambos = p.items.filter((x) => canalDe(x.c) === "ambos").length;
+      html += "<div class=\"ag-periodo\"><div class=\"ag-periodo-head\"><h4>" + (p.periodo === "manha" ? "Manhã" : "Tarde") + " · " + p.items.length + " empresa" + (p.items.length === 1 ? "" : "s") + "</h4>" +
+        "<span class=\"badge b-live\">" + w + " por WhatsApp</span><span class=\"badge b-info\">" + e + " por e-mail</span>" + (ambos ? "<span class=\"badge b-mut\">" + ambos + " com os dois canais</span>" : "") + "</div>";
+      if (!emailAcabouAvisado && e === 0 && p.items.length) {
+        emailAcabouAvisado = true;
+        html += "<p class=\"ag-aviso\">A partir daqui os envios seguem pelo WhatsApp verificado. Mantenha um intervalo seguro entre envios (cerca de 10 minutos ou mais) e evite mensagens idênticas em sequência, para reduzir o risco de bloqueio por spam.</p>";
+      }
+      html += p.items.map(agendaRow).join("") + "</div>";
+    });
+    if (curDay) html += "</section>";
+    $("filaList").innerHTML = html || "<div class=\"card\" style=\"color:var(--mut)\">Nenhuma empresa pronta para envio.</div>";
+    const pend = STATE.companies.filter((c) => c.stage !== "evitada" && c.veredito !== "nao_conforme" && !["enviada", "fechada"].includes(c.status_proposta) && !canalDe(c));
+    $("filaPendTitle").textContent = "Sem WhatsApp verificado nem e-mail confirmado (" + pend.length + ") · fora da agenda de envios";
+    $("filaPend").innerHTML = "<details class=\"fila-pend-det\"><summary>Ver as " + pend.length + " empresas sem canal confirmado</summary><div class=\"fila-list\" style=\"margin-top:8px\">" + pend.map((c) =>
+      "<div class=\"fila-row\"><div class=\"fila-pos\">·</div><div><button class=\"fila-name\" type=\"button\" data-goto=\"" + esc(c.id) + "\">" + esc(c.name) + "</button><div class=\"fila-why\">" + esc(c.city || "") + " · WhatsApp pendente · e-mail pendente</div></div><div></div><div class=\"fila-actions\">" + (contactSiteUrl(c) ? "<a class=\"btn btn-sm\" href=\"" + esc(contactSiteUrl(c)) + "\" target=\"_blank\" rel=\"noopener\" data-track=\"site_contato_empresa\">Site para contato</a>" : "") + "</div></div>"
+    ).join("") + "</div></details>";
+    window.__filaDebug = plan.flatMap((p) => p.items.map((x) => [x.pos, x.c.id, x.c.name, x.day.iso, x.day.turno, x.periodo, x.hora, canalDe(x.c), x.sugerido, x.grupo]));
+    window.__agendaResumo = { total, nWa, nEm, nBoth, dias: dayIsos, periodos: plan.map((p) => [p.day.iso, p.periodo, p.items.length, p.items.filter((x) => x.sugerido === "WhatsApp").length, p.items.filter((x) => x.sugerido === "E-mail").length]) };
+  }
+
   function filaActions(c) {
     const launched = MARKS[c.id] && statusOf(c) === "enviada";
     return (c.whatsapp_link ? "<a class=\"btn btn-sm\" href=\"" + esc(c.whatsapp_link) + "\" target=\"_blank\" rel=\"noopener\" data-track=\"whatsapp_empresa\">WhatsApp</a>" : "") +
@@ -730,6 +852,10 @@
     const g = e.target.closest("[data-goto]"); if (g) { gotoCompany(g.dataset.goto); return; }
     const cp = e.target.closest("[data-copy-msg]");
     if (cp) { const c = STATE.companies.find((x) => x.id === cp.dataset.copyMsg); if (c) copyText(c.mensagem_abordagem, "Mensagem copiada!"); return; }
+    const cc = e.target.closest("[data-copy-contato]");
+    if (cc) { const c = STATE.companies.find((x) => x.id === cc.dataset.copyContato); if (c) copyText([c.name, waOk(c) ? "WhatsApp: " + (c.whatsapp || c.whatsapp_link) : "", emailOf(c) ? "E-mail: " + emailOf(c) : "", contactSiteUrl(c) ? "Site: " + contactSiteUrl(c) : ""].filter(Boolean).join("\n"), "Contato copiado!"); return; }
+    const ub = e.target.closest("[data-desfazer]");
+    if (ub) { delete MARKS[ub.dataset.desfazer]; saveMarks(); renderProposalFunnel(); renderPipeline(); renderClients(); renderFila(); renderExecPanel(); showToast("Marcação desfeita neste aparelho."); return; }
     const lb = e.target.closest("[data-lancado]");
     if (lb) { MARKS[lb.dataset.lancado] = { status_proposta: "enviada", lancado_em: new Date().toISOString() }; saveMarks(); renderProposalFunnel(); renderPipeline(); renderClients(); renderFila(); renderExecPanel(); showToast("Marcado como lançado neste aparelho."); }
   });
@@ -743,7 +869,12 @@
   function hasAnalise(c) { return c.analise_feita === true || !!c.analiseUrl || entTipos(c).some((t) => t.startsWith("análise") || t.startsWith("analise")); }
   function msgReady(c) { const m = c.mensagem_abordagem || ""; return !!m && m !== "pendente" && !m.startsWith("Não"); }
   function propostaPreparada(c) { if (c.stage === "evitada") return false; return c.proposta_preparada === true || msgReady(c); }
-  function pontaAPonta(c) { return statusOf(c) === "fechada" && hasAnalise(c) && hasSite(c) && hasCockpit(c); }
+  function pontaAPonta(c) {
+    if (statusOf(c) !== "fechada" || !hasSite(c)) return false;
+    // Escopo completo (análise + site + cockpit) ou escopo só de site entregue e fechado (ex.: Barbearia do Eferson).
+    if (hasAnalise(c) && hasCockpit(c)) return true;
+    return c.recomendacao === "site" && !hasCockpit(c);
+  }
   function kindMatch(c, k) {
     if (k === "ponta") return pontaAPonta(c);
     if (k === "sites") return hasSite(c);
