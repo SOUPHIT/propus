@@ -5079,7 +5079,7 @@
       "proposta_preparada": true,
       "proposta_fonte": "mensagem de abordagem preparada no bloco 1 · não enviada",
       "veredito": "site_e_cockpit",
-      "veredito_motivo": "Operação retroportuária com site que exibe carrinho \"Pedido 0\" e identificação cadastral divergente; cockpit pode organizar a operação. Faturamento não verificado.",
+      "veredito_motivo": "Operação logística em Itapoá com site que exibe carrinho \"Pedido 0\" e vitrine de produtos; cockpit pode apoiar a operação. Faturamento não verificado.",
       "bloco": "bloco 1"
     },
     {
@@ -5605,7 +5605,7 @@
       "proposta_preparada": true,
       "proposta_fonte": "mensagem de abordagem preparada no bloco 1 · não enviada",
       "veredito": "site_e_cockpit",
-      "veredito_motivo": "Armazém em Joinville com site que exibe restos de código e imagens sem texto alternativo; cockpit pode apoiar a armazenagem. Faturamento não verificado.",
+      "veredito_motivo": "Armazém em Joinville com site de meta description vazia, sem H1 e com 16 das 18 imagens sem texto alternativo; cockpit pode apoiar a armazenagem. Faturamento não verificado.",
       "bloco": "bloco 1"
     },
     {
