@@ -164,6 +164,14 @@
       .brand img{height:32px}
       .live-bar{width:100%;justify-content:space-between}
     }
+    .ag-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+    .ag-day{background:rgba(7,11,20,.58);border:1px solid var(--line);border-radius:12px;padding:13px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+    .ag-day.next{border-color:rgba(16,185,129,.5);background:linear-gradient(180deg,rgba(16,185,129,.10),rgba(7,11,20,.65))}
+    .ag-slots{display:flex;gap:6px;flex-wrap:wrap}
+    .slot-pill{padding:4px 8px;border-radius:7px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.28);font-size:.77rem;font-weight:700;color:#BAE6FD}
+    .cyc-bar{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+    @media(max-width:1024px){.ag-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:680px){.ag-grid{grid-template-columns:1fr}}
     @media (prefers-reduced-motion:reduce){
       *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
     }
@@ -180,10 +188,10 @@
       </div>
       <nav aria-label="Navegação principal">
         <a href="#decisoes">Decisões</a>
-        <a href="#foco">Foco &amp; Bloqueios</a>
+        <a href="#agenda">Agenda</a>
         <a href="#simulador">Simulador</a>
         <a href="#pipeline">Pipeline</a>
-        <a href="#credito">Crédito &amp; Funil</a>
+        <a href="#credito">Crédito</a>
       </nav>
       <div class="live-bar">
         <span class="pill" title="Horário oficial de Brasília"><span class="dot" id="syncDot"></span><span id="clockBrt">--:--:-- BRT</span></span>
@@ -270,6 +278,35 @@
           </div>
           <div class="stack" id="blockerList"></div>
         </div>
+      </div>
+    </section>
+
+
+    <section id="agenda" aria-labelledby="h-ag">
+      <div class="card">
+        <div class="sec-head" style="margin-bottom:10px">
+          <div>
+            <span class="kicker">Agenda Comercial 2027 · Ciclo Fixo DDNNFFFF (Turma A)</span>
+            <h2 id="h-ag">Agenda de Atendimento ao Cliente (Propus)</h2>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <span class="badge b-warn">CÁLCULO LOCAL · SEM LEITURA AO VIVO DO CALENDAR</span>
+            <div class="tablist" role="tablist" aria-label="Horizonte da agenda">
+              <button class="tab" role="tab" id="agTab14" aria-selected="true" type="button">Próx. 14 dias</button>
+              <button class="tab" role="tab" id="agTab30" aria-selected="false" type="button">Próx. 30 dias</button>
+              <button class="tab" role="tab" id="agTabSem" aria-selected="false" type="button">Jan–Jun 2027</button>
+            </div>
+          </div>
+        </div>
+        <p style="color:var(--mut);font-size:.87rem;max-width:74ch" id="agNote">Calculado pelo ciclo fixo de 8 dias (1º D em 03/01/2027; 1ª folga de descanso; atendimento na 2ª, 3ª e 4ª folgas às 08h30, 10h00, 15h00 e 17h00 BRT; 01/01 livre; vigência 02/01 a 30/06/2027). Leitura ao vivo do Google Calendar prevista na Fase 2.</p>
+        <div class="cyc-bar" aria-label="Ritmo do ciclo de 8 dias">
+          <span class="badge b-mut">D1 · D2 (Escala)</span>
+          <span class="badge b-mut">N1 · N2 (Escala)</span>
+          <span class="badge b-warn">F1 (Descanso)</span>
+          <span class="badge b-live">F2 · F3 · F4 (Atendimento · 4 horários de 1h)</span>
+        </div>
+        <div class="grid-kpi" style="margin-top:12px" id="agKpis"></div>
+        <div class="ag-grid" id="agGrid"></div>
       </div>
     </section>
 
@@ -386,7 +423,7 @@
         <div class="card" style="border-style:dashed;border-color:rgba(56,189,248,.32)">
           <span class="badge b-mut" style="margin-bottom:10px">FASE 2 · NÃO ATIVO · REQUER AUTORIZAÇÃO</span>
           <h3>Expansão Planejada</h3>
-          <p style="color:var(--mut);font-size:.87rem;margin-top:8px">Dois módulos já previstos na arquitetura, mas desligados até aprovação explícita do Ricardo:</p>
+          <p style="color:var(--mut);font-size:.87rem;margin-top:8px">Três evoluções já previstas na arquitetura, desligadas até aprovação explícita do Ricardo:</p>
           <div class="stack" style="margin-top:12px">
             <div class="row-item">
               <strong style="font-size:.87rem;color:var(--accent)">1. Sincronização automática do JSON</strong>
@@ -395,6 +432,10 @@
             <div class="row-item">
               <strong style="font-size:.87rem;color:var(--accent)">2. Assistente interno no WhatsApp</strong>
               <p style="font-size:.82rem;color:var(--mut);margin-top:4px">Canal exclusivo do Ricardo para receber alertas de prioridade e aprovar ações. <strong>Nunca conversa com clientes automaticamente.</strong></p>
+            </div>
+            <div class="row-item">
+              <strong style="font-size:.87rem;color:var(--accent)">3. Leitura ao vivo do Google Calendar</strong>
+              <p style="font-size:.82rem;color:var(--mut);margin-top:4px">Sincronizar os eventos reais de atendimento e bloqueios do calendário, descontando reuniões já marcadas em tempo real.</p>
             </div>
           </div>
         </div>
@@ -421,294 +462,6 @@
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script>
-(() => {
-  const STAGE_LABELS = {
-    all: "Todas",
-    pre_filtro: "Pré-filtro",
-    previa_pronta: "Prévia pronta",
-    cockpit_pronto: "Cockpit pronto",
-    rascunho_pronto: "Rascunho pronto",
-    aguardando_executa: 'Aguardando "executa"',
-    enviado: "Enviado",
-    negociando: "Negociando",
-    fechado: "Fechado",
-    evitada: "Evitada",
-  };
-  const STAGE_BADGE = {
-    pre_filtro: "b-info", previa_pronta: "b-mut", cockpit_pronto: "b-live",
-    rascunho_pronto: "b-gold", aguardando_executa: "b-warn", enviado: "b-info",
-    negociando: "b-gold", fechado: "b-live", evitada: "b-risk",
-  };
-  let STATE = null;
-  let activeStage = "all";
-  let tlMode = "days7";
-  let countdown = 60;
-  const decidedKey = "propus_cockpit_decided_v1";
-  const decidedSet = new Set(JSON.parse(localStorage.getItem(decidedKey) || "[]"));
-  const simSelected = new Set(["sim-cotra-cut"]);
-  const $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-
-  window.propusTrack = (eventName, detail = {}) => {
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: eventName, ...detail, ts: Date.now() });
-  };
-  document.addEventListener("click", (e) => {
-    const el = e.target.closest("[data-track]");
-    if (el) window.propusTrack(el.getAttribute("data-track"), { label: el.textContent.trim().slice(0, 40) });
-  });
-
-  function showToast(msg) {
-    const t = $("toast");
-    t.textContent = msg;
-    t.classList.add("show");
-    clearTimeout(showToast._tm);
-    showToast._tm = setTimeout(() => t.classList.remove("show"), 2600);
-  }
-
-  async function copyText(text, label) {
-    try {
-      await navigator.clipboard.writeText(text);
-      showToast(label || "Copiado para a área de transferência!");
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      ta.remove();
-      showToast(label || "Copiado!");
-    }
-  }
-
-  function updateClock() {
-    const fmt = new Intl.DateTimeFormat("pt-BR", {
-      timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
-    }).format(new Date());
-    $("clockBrt").textContent = fmt + " BRT";
-  }
-
-  function renderDecisions() {
-    const pending = STATE.decisions.filter((d) => !decidedSet.has(d.id)).length;
-    $("decCount").textContent = pending + " decisões pendentes";
-    $("decList").innerHTML = STATE.decisions.map((d) => {
-      const done = decidedSet.has(d.id);
-      const cls = "dec-card" + (d.rank === 1 ? " top" : "") + (done ? " done" : "");
-      const bCls = d.rank === 1 ? "b-gold" : "b-info";
-      const btnCls = d.rank === 1 ? "btn-gold" : "btn-pri";
-      return "<article class=\"" + cls + "\"><div>" +
-        "<div class=\"dec-meta\"><span class=\"badge " + bCls + "\">#" + d.rank + " · " + esc(d.urgency) + "</span>" +
-        "<span class=\"badge b-mut\">" + esc(d.category) + "</span>" +
-        (done ? "<span class=\"badge b-live\">Decidido nesta sessão</span>" : "") + "</div>" +
-        "<h3>" + esc(d.title) + "</h3>" +
-        "<div class=\"dec-nums\">" +
-          "<div class=\"dec-box num\"><strong>Número justificador</strong>" + esc(d.justifyingNumber) + "</div>" +
-          "<div class=\"dec-box rsk\"><strong>Pior cenário / risco</strong>" + esc(d.worstCaseRisk) + "</div>" +
-        "</div></div>" +
-        "<div class=\"dec-actions\">" +
-          "<button class=\"btn " + btnCls + " btn-sm\" type=\"button\" data-copy-dec=\"" + esc(d.id) + "\" data-track=\"decision_copy\">Copiar decisão</button>" +
-          "<button class=\"btn btn-sm\" type=\"button\" data-toggle-dec=\"" + esc(d.id) + "\">" + (done ? "Reabrir" : "Marcar decidido") + "</button>" +
-        "</div></article>";
-    }).join("");
-  }
-
-  function renderFocus() {
-    const wf = STATE.weeklyFocus;
-    $("prioTitle").textContent = wf.mainPriority.title;
-    $("prioWhy").textContent = wf.mainPriority.why;
-    $("prioMetric").textContent = wf.mainPriority.metric;
-    $("prioDeadline").textContent = "Meta: " + wf.mainPriority.deadline;
-    $("prioNext").textContent = wf.mainPriority.nextAction;
-    $("activeTasks").innerHTML = wf.activeTasks.map((t) =>
-      "<div class=\"row-item\"><div class=\"row-top\"><strong style=\"font-size:.9rem\">" + esc(t.title) + "</strong><span class=\"badge b-info\">" + esc(t.status) + "</span></div>" +
-      "<div style=\"font-size:.82rem;color:var(--mut);margin-top:4px\">" + esc(t.metric) + "</div></div>"
-    ).join("");
-    $("blkCount").textContent = wf.blockers.length + " bloqueios";
-    $("blockerList").innerHTML = wf.blockers.map((b) => {
-      const cls = b.severity === "alta" ? "b-risk" : b.severity === "media" ? "b-warn" : "b-mut";
-      return "<div class=\"row-item\"><div class=\"row-top\"><strong style=\"font-size:.9rem\">" + esc(b.title) + "</strong><span class=\"badge " + cls + "\">" + esc(b.severity.toUpperCase()) + "</span></div>" +
-        "<p style=\"font-size:.83rem;color:var(--mut);margin-top:4px\">" + esc(b.detail) + "</p>" +
-        "<div style=\"font-size:.8rem;color:var(--gold-soft);margin-top:5px\">Próximo passo: " + esc(b.action) + "</div></div>";
-    }).join("");
-  }
-
-  function renderSimulator() {
-    $("simOptions").innerHTML = STATE.simulatorOptions.map((o) => {
-      const checked = simSelected.has(o.id);
-      return "<label class=\"sim-opt" + (checked ? " sel" : "") + "\">" +
-        "<input type=\"checkbox\" value=\"" + esc(o.id) + "\"" + (checked ? " checked" : "") + ">" +
-        "<div style=\"min-width:0;flex:1\"><div class=\"row-top\"><strong style=\"font-size:.9rem\">" + esc(o.label) + "</strong>" +
-        "<span class=\"badge b-info\">+" + o.estPct.toFixed(1).replace(".", ",") + "% est.</span></div>" +
-        "<div style=\"font-size:.8rem;color:var(--mut);margin-top:3px\">" + esc(o.group) + " · " + esc(o.eta) + " · " + esc(o.impact) + "</div></div></label>";
-    }).join("");
-    updateSimulatorStats();
-  }
-
-  function updateSimulatorStats() {
-    const chosen = STATE.simulatorOptions.filter((o) => simSelected.has(o.id));
-    const unlocked = chosen.reduce((a, o) => a + o.companiesUnlocked, 0);
-    const addPct = chosen.reduce((a, o) => a + o.estPct, 0);
-    const totalPct = STATE.credit.weeklyUsedPct + addPct;
-    $("simUnlocked").textContent = "+" + unlocked;
-    $("simCost").textContent = "+" + addPct.toFixed(1).replace(".", ",") + "%";
-    $("simTotalPct").textContent = totalPct.toFixed(1).replace(".", ",") + "%";
-    const bar = $("simBar");
-    bar.style.width = Math.min(100, totalPct) + "%";
-    bar.className = "meter-fill" + (totalPct > 30 ? " high" : totalPct > 22 ? " warn" : "");
-    if (chosen.length === 0) {
-      $("simStatus").textContent = "Nenhuma frente marcada — consumo adicional 0,0%.";
-      $("simSummary").textContent = "Recomendação: foque primeiro em enviar os 6 rascunhos prontos (custo 0%).";
-    } else if (addPct <= 1.5) {
-      $("simStatus").textContent = "Faixa econômica e segura para esta semana.";
-      $("simSummary").textContent = "Itens marcados: " + chosen.map((c) => c.label).join(" + ") + ".";
-    } else {
-      $("simStatus").textContent = "Atenção: volume alto antes de medir resposta dos rascunhos prontos.";
-      $("simSummary").textContent = "Avalie destravar em lotes menores para preservar cota semanal.";
-    }
-    const cmdText = chosen.length === 0
-      ? "Executa: manter foco nos rascunhos prontos sem abrir novas prévias hoje."
-      : "Executa este lote (teto estimado +" + addPct.toFixed(1).replace(".", ",") + "% semanal): " + chosen.map((c) => c.label).join("; ") + ".";
-    $("btnCopySim").dataset.cmd = cmdText;
-    $("btnWaSim").href = "https://wa.me/5547991722080?text=" + encodeURIComponent("Plano Propus simulado no Cockpit Mestre:\n" + cmdText);
-  }
-
-  function renderCreditAndFunnel() {
-    const cr = STATE.credit; const fn = STATE.funnel;
-    $("kSites").textContent = fn.sitesLive;
-    $("kCockpits").textContent = fn.cockpitsLive;
-    $("kDrafts").textContent = fn.draftsReadyUnsent;
-    $("kCredit").textContent = cr.weeklyUsedPct.toFixed(1).replace(".", ",") + "%";
-    $("kRenew").textContent = "Renova " + cr.renewalAt;
-    $("credMeasured").textContent = "Medido " + cr.measuredAt;
-    $("credPctText").textContent = cr.weeklyUsedPct.toFixed(1).replace(".", ",") + "%";
-    $("credBar").style.width = Math.min(100, cr.weeklyUsedPct) + "%";
-    $("credRenewNote").textContent = "Renovação automática da cota em " + cr.renewalAt + ". Teto autorizado desta entrega: " + cr.currentBuildCeilingPct.toFixed(1).replace(".", ",") + "%.";
-    $("credTable").innerHTML = cr.estimatesPerDeliverable.map((e) =>
-      "<tr><td>" + esc(e.item) + "</td><td><strong>" + esc(e.estPct) + "</strong></td><td><span class=\"badge b-mut\">" + esc(e.tag) + "</span></td></tr>"
-    ).join("");
-    const boxes = [
-      ["Fila", fn.filaProcessed + "/" + fn.filaTotal],
-      ["Análises", fn.analisesLive],
-      ["Enviados", fn.sentCount],
-      ["Negociando", fn.negotiatingCount],
-      ["Fechados", fn.closedCount],
-      ["Receita Propus", "R$ " + fn.propusRevenueBRL.toFixed(2).replace(".", ",")],
-    ];
-    $("funnelBoxes").innerHTML = boxes.map(([l, v]) =>
-      "<div class=\"kpi\" style=\"padding:10px 12px\"><div class=\"kpi-label\">" + esc(l) + "</div><div class=\"kpi-val\" style=\"font-size:1.15rem\">" + esc(v) + "</div></div>"
-    ).join("");
-    $("otherChannels").innerHTML = fn.otherChannels.map((ch) =>
-      "<div class=\"row-item\"><div class=\"row-top\"><strong>" + esc(ch.channel) + "</strong><span class=\"badge b-gold\">" + esc(ch.value) + "</span></div>" +
-      "<div style=\"font-size:.82rem;color:var(--mut);margin-top:3px\">" + esc(ch.detail) + " · " + esc(ch.status) + "</div></div>"
-    ).join("");
-  }
-
-  function renderPipeline() {
-    const order = ["all","rascunho_pronto","cockpit_pronto","previa_pronta","pre_filtro","aguardando_executa","enviado","negociando","fechado","evitada"];
-    $("stageChips").innerHTML = order.map((st) => {
-      const count = st === "all" ? STATE.companies.length : (STATE.stageCounts[st] || 0);
-      return "<button class=\"chip" + (activeStage === st ? " active" : "") + "\" type=\"button\" data-stage=\"" + st + "\">" + STAGE_LABELS[st] + " (" + count + ")</button>";
-    }).join("");
-    const q = $("pipeSearch").value.trim().toLowerCase();
-    const onlyCk = $("onlyCockpit").checked;
-    const filtered = STATE.companies.filter((c) => {
-      if (activeStage !== "all" && c.stage !== activeStage) return false;
-      if (onlyCk && !c.cockpitUrl) return false;
-      if (q && !(c.name + " " + c.city + " " + c.sector + " " + c.note).toLowerCase().includes(q)) return false;
-      return true;
-    });
-    $("pipeCount").textContent = filtered.length + " de " + STATE.companies.length + " empresas";
-    if (filtered.length === 0) {
-      $("pipeGrid").innerHTML = "<div class=\"card\" style=\"grid-column:1/-1;text-align:center;color:var(--mut)\">Nenhuma empresa encontrada com esse filtro.</div>";
-      return;
-    }
-    $("pipeGrid").innerHTML = filtered.map((c) => {
-      const links = (c.siteUrl ? "<a class=\"btn btn-sm\" href=\"" + esc(c.siteUrl) + "\" target=\"_blank\" rel=\"noopener\">Site</a>" : "") +
-        (c.cockpitUrl ? "<a class=\"btn btn-pri btn-sm\" href=\"" + esc(c.cockpitUrl) + "\" target=\"_blank\" rel=\"noopener\">Cockpit</a>" : "") +
-        (c.analiseUrl ? "<a class=\"btn btn-sm\" href=\"" + esc(c.analiseUrl) + "\" target=\"_blank\" rel=\"noopener\">Análise</a>" : "") +
-        (!c.siteUrl && !c.cockpitUrl ? "<span style=\"font-size:.76rem;color:var(--dim)\">Fonte: " + esc(c.source) + "</span>" : "");
-      return "<article class=\"co-card\"><div>" +
-        "<div class=\"row-top\" style=\"margin-bottom:6px\"><span class=\"badge " + (STAGE_BADGE[c.stage] || "b-mut") + "\">" + (STAGE_LABELS[c.stage] || c.stage) + "</span>" +
-        "<span style=\"font-size:.74rem;color:var(--dim)\">" + esc(c.sector) + "</span></div>" +
-        "<h3 style=\"font-size:.96rem\">" + esc(c.name) + "</h3>" +
-        "<div style=\"font-size:.8rem;color:var(--dim);margin-top:2px\">" + esc(c.city) + "</div>" +
-        "<p style=\"font-size:.82rem;color:var(--mut);margin-top:7px\">" + esc(c.note) + "</p></div>" +
-        "<div class=\"co-links\">" + links + "</div></article>";
-    }).join("");
-  }
-
-  function renderTimeline() {
-    const items = STATE.timeline[tlMode] || [];
-    $("tlList").innerHTML = items.map((it) => {
-      const cls = it.status === "done" ? "b-live" : it.status === "now" ? "b-gold" : "b-info";
-      const lbl = it.status === "done" ? "Concluído" : it.status === "now" ? "Em andamento" : "Previsto";
-      return "<div class=\"tl-item\"><div class=\"tl-date\">" + esc(it.date) + "</div><div>" +
-        "<div class=\"row-top\"><strong style=\"font-size:.92rem\">" + esc(it.title) + "</strong><span class=\"badge " + cls + "\">" + lbl + "</span></div>" +
-        "<p style=\"font-size:.83rem;color:var(--mut);margin-top:4px\">" + esc(it.detail) + "</p></div></div>";
-    }).join("");
-  }
-
-  async function loadState(manual = false) {
-    try {
-      const res = await fetch("data/propus-state.json?t=" + Date.now(), { cache: "no-store" });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      STATE = await res.json();
-      $("errBanner").style.display = "none";
-      $("syncDot").classList.remove("err");
-      countdown = (STATE.meta && STATE.meta.refreshIntervalSeconds) || 60;
-      renderDecisions(); renderFocus(); renderSimulator(); renderCreditAndFunnel(); renderPipeline(); renderTimeline();
-      const nowStr = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "medium" }).format(new Date());
-      $("lastSyncFt").textContent = "Última leitura JSON: " + nowStr + " BRT";
-      if (manual) showToast("Dados atualizados em tempo real!");
-    } catch (err) {
-      $("syncDot").classList.add("err");
-      $("errBanner").style.display = "block";
-      $("errBanner").textContent = "Não foi possível ler data/propus-state.json agora (" + err.message + "). Tentando novamente em 60s.";
-    }
-  }
-
-  $("decList").addEventListener("click", (e) => {
-    const copyBtn = e.target.closest("[data-copy-dec]");
-    if (copyBtn) {
-      const d = STATE.decisions.find((x) => x.id === copyBtn.dataset.copyDec);
-      if (d) copyText(d.copyCommand, "Decisão #" + d.rank + " copiada!");
-      return;
-    }
-    const togBtn = e.target.closest("[data-toggle-dec]");
-    if (togBtn) {
-      const id = togBtn.dataset.toggleDec;
-      if (decidedSet.has(id)) decidedSet.delete(id); else decidedSet.add(id);
-      localStorage.setItem(decidedKey, JSON.stringify([...decidedSet]));
-      renderDecisions();
-    }
-  });
-  $("simOptions").addEventListener("change", (e) => {
-    if (e.target.type !== "checkbox") return;
-    if (e.target.checked) simSelected.add(e.target.value); else simSelected.delete(e.target.value);
-    renderSimulator();
-  });
-  $("btnCopySim").addEventListener("click", () => copyText($("btnCopySim").dataset.cmd || "", "Plano de execução copiado!"));
-  $("stageChips").addEventListener("click", (e) => {
-    const chip = e.target.closest("[data-stage]");
-    if (!chip) return;
-    activeStage = chip.dataset.stage; renderPipeline();
-  });
-  $("pipeSearch").addEventListener("input", renderPipeline);
-  $("onlyCockpit").addEventListener("change", renderPipeline);
-  $("tab7").addEventListener("click", () => { tlMode = "days7"; $("tab7").setAttribute("aria-selected","true"); $("tab30").setAttribute("aria-selected","false"); renderTimeline(); });
-  $("tab30").addEventListener("click", () => { tlMode = "days30"; $("tab30").setAttribute("aria-selected","true"); $("tab7").setAttribute("aria-selected","false"); renderTimeline(); });
-  $("btnRefresh").addEventListener("click", () => loadState(true));
-  $("btnTerms").addEventListener("click", () => $("termsDlg").showModal());
-  $("btnCloseTerms").addEventListener("click", () => $("termsDlg").close());
-  updateClock();
-  setInterval(() => {
-    updateClock(); countdown--;
-    if (countdown <= 0) { countdown = 60; loadState(false); }
-    $("refreshLabel").textContent = "JSON · " + countdown + "s";
-  }, 1000);
-  loadState(false);
-})();
-  </script>
+  <script src="app.js?v=20261224a" defer></script>
 </body>
 </html>

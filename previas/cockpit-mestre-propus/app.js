@@ -1,0 +1,363 @@
+(() => {
+  const STAGE_LABELS = {
+    all: "Todas",
+    pre_filtro: "Pré-filtro",
+    previa_pronta: "Prévia pronta",
+    cockpit_pronto: "Cockpit pronto",
+    rascunho_pronto: "Rascunho pronto",
+    aguardando_executa: 'Aguardando "executa"',
+    enviado: "Enviado",
+    negociando: "Negociando",
+    fechado: "Fechado",
+    evitada: "Evitada",
+  };
+  const STAGE_BADGE = {
+    pre_filtro: "b-info", previa_pronta: "b-mut", cockpit_pronto: "b-live",
+    rascunho_pronto: "b-gold", aguardando_executa: "b-warn", enviado: "b-info",
+    negociando: "b-gold", fechado: "b-live", evitada: "b-risk",
+  };
+  let STATE = null;
+  let activeStage = "all";
+  let tlMode = "days7";
+  let countdown = 60;
+  const decidedKey = "propus_cockpit_decided_v1";
+  const decidedSet = new Set(JSON.parse(localStorage.getItem(decidedKey) || "[]"));
+  const simSelected = new Set(["sim-cotra-cut"]);
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+
+  window.propusTrack = (eventName, detail = {}) => {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: eventName, ...detail, ts: Date.now() });
+  };
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest("[data-track]");
+    if (el) window.propusTrack(el.getAttribute("data-track"), { label: el.textContent.trim().slice(0, 40) });
+  });
+
+  function showToast(msg) {
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(showToast._tm);
+    showToast._tm = setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  async function copyText(text, label) {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(label || "Copiado para a área de transferência!");
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      showToast(label || "Copiado!");
+    }
+  }
+
+  function updateClock() {
+    const fmt = new Intl.DateTimeFormat("pt-BR", {
+      timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
+    }).format(new Date());
+    $("clockBrt").textContent = fmt + " BRT";
+  }
+
+  function renderDecisions() {
+    const pending = STATE.decisions.filter((d) => !decidedSet.has(d.id)).length;
+    $("decCount").textContent = pending + " decisões pendentes";
+    $("decList").innerHTML = STATE.decisions.map((d) => {
+      const done = decidedSet.has(d.id);
+      const cls = "dec-card" + (d.rank === 1 ? " top" : "") + (done ? " done" : "");
+      const bCls = d.rank === 1 ? "b-gold" : "b-info";
+      const btnCls = d.rank === 1 ? "btn-gold" : "btn-pri";
+      return "<article class=\"" + cls + "\"><div>" +
+        "<div class=\"dec-meta\"><span class=\"badge " + bCls + "\">#" + d.rank + " · " + esc(d.urgency) + "</span>" +
+        "<span class=\"badge b-mut\">" + esc(d.category) + "</span>" +
+        (done ? "<span class=\"badge b-live\">Decidido nesta sessão</span>" : "") + "</div>" +
+        "<h3>" + esc(d.title) + "</h3>" +
+        "<div class=\"dec-nums\">" +
+          "<div class=\"dec-box num\"><strong>Número justificador</strong>" + esc(d.justifyingNumber) + "</div>" +
+          "<div class=\"dec-box rsk\"><strong>Pior cenário / risco</strong>" + esc(d.worstCaseRisk) + "</div>" +
+        "</div></div>" +
+        "<div class=\"dec-actions\">" +
+          "<button class=\"btn " + btnCls + " btn-sm\" type=\"button\" data-copy-dec=\"" + esc(d.id) + "\" data-track=\"decision_copy\">Copiar decisão</button>" +
+          "<button class=\"btn btn-sm\" type=\"button\" data-toggle-dec=\"" + esc(d.id) + "\">" + (done ? "Reabrir" : "Marcar decidido") + "</button>" +
+        "</div></article>";
+    }).join("");
+  }
+
+  function renderFocus() {
+    const wf = STATE.weeklyFocus;
+    $("prioTitle").textContent = wf.mainPriority.title;
+    $("prioWhy").textContent = wf.mainPriority.why;
+    $("prioMetric").textContent = wf.mainPriority.metric;
+    $("prioDeadline").textContent = "Meta: " + wf.mainPriority.deadline;
+    $("prioNext").textContent = wf.mainPriority.nextAction;
+    $("activeTasks").innerHTML = wf.activeTasks.map((t) =>
+      "<div class=\"row-item\"><div class=\"row-top\"><strong style=\"font-size:.9rem\">" + esc(t.title) + "</strong><span class=\"badge b-info\">" + esc(t.status) + "</span></div>" +
+      "<div style=\"font-size:.82rem;color:var(--mut);margin-top:4px\">" + esc(t.metric) + "</div></div>"
+    ).join("");
+    $("blkCount").textContent = wf.blockers.length + " bloqueios";
+    $("blockerList").innerHTML = wf.blockers.map((b) => {
+      const cls = b.severity === "alta" ? "b-risk" : b.severity === "media" ? "b-warn" : "b-mut";
+      return "<div class=\"row-item\"><div class=\"row-top\"><strong style=\"font-size:.9rem\">" + esc(b.title) + "</strong><span class=\"badge " + cls + "\">" + esc(b.severity.toUpperCase()) + "</span></div>" +
+        "<p style=\"font-size:.83rem;color:var(--mut);margin-top:4px\">" + esc(b.detail) + "</p>" +
+        "<div style=\"font-size:.8rem;color:var(--gold-soft);margin-top:5px\">Próximo passo: " + esc(b.action) + "</div></div>";
+    }).join("");
+  }
+
+  function renderSimulator() {
+    $("simOptions").innerHTML = STATE.simulatorOptions.map((o) => {
+      const checked = simSelected.has(o.id);
+      return "<label class=\"sim-opt" + (checked ? " sel" : "") + "\">" +
+        "<input type=\"checkbox\" value=\"" + esc(o.id) + "\"" + (checked ? " checked" : "") + ">" +
+        "<div style=\"min-width:0;flex:1\"><div class=\"row-top\"><strong style=\"font-size:.9rem\">" + esc(o.label) + "</strong>" +
+        "<span class=\"badge b-info\">+" + o.estPct.toFixed(1).replace(".", ",") + "% est.</span></div>" +
+        "<div style=\"font-size:.8rem;color:var(--mut);margin-top:3px\">" + esc(o.group) + " · " + esc(o.eta) + " · " + esc(o.impact) + "</div></div></label>";
+    }).join("");
+    updateSimulatorStats();
+  }
+
+  function updateSimulatorStats() {
+    const chosen = STATE.simulatorOptions.filter((o) => simSelected.has(o.id));
+    const unlocked = chosen.reduce((a, o) => a + o.companiesUnlocked, 0);
+    const addPct = chosen.reduce((a, o) => a + o.estPct, 0);
+    const totalPct = STATE.credit.weeklyUsedPct + addPct;
+    $("simUnlocked").textContent = "+" + unlocked;
+    $("simCost").textContent = "+" + addPct.toFixed(1).replace(".", ",") + "%";
+    $("simTotalPct").textContent = totalPct.toFixed(1).replace(".", ",") + "%";
+    const bar = $("simBar");
+    bar.style.width = Math.min(100, totalPct) + "%";
+    bar.className = "meter-fill" + (totalPct > 30 ? " high" : totalPct > 22 ? " warn" : "");
+    if (chosen.length === 0) {
+      $("simStatus").textContent = "Nenhuma frente marcada — consumo adicional 0,0%.";
+      $("simSummary").textContent = "Recomendação: foque primeiro em enviar os 6 rascunhos prontos (custo 0%).";
+    } else if (addPct <= 1.5) {
+      $("simStatus").textContent = "Faixa econômica e segura para esta semana.";
+      $("simSummary").textContent = "Itens marcados: " + chosen.map((c) => c.label).join(" + ") + ".";
+    } else {
+      $("simStatus").textContent = "Atenção: volume alto antes de medir resposta dos rascunhos prontos.";
+      $("simSummary").textContent = "Avalie destravar em lotes menores para preservar cota semanal.";
+    }
+    const cmdText = chosen.length === 0
+      ? "Executa: manter foco nos rascunhos prontos sem abrir novas prévias hoje."
+      : "Executa este lote (teto estimado +" + addPct.toFixed(1).replace(".", ",") + "% semanal): " + chosen.map((c) => c.label).join("; ") + ".";
+    $("btnCopySim").dataset.cmd = cmdText;
+    $("btnWaSim").href = "https://wa.me/5547991722080?text=" + encodeURIComponent("Plano Propus simulado no Cockpit Mestre:\n" + cmdText);
+  }
+
+  function renderCreditAndFunnel() {
+    const cr = STATE.credit; const fn = STATE.funnel;
+    $("kSites").textContent = fn.sitesLive;
+    $("kCockpits").textContent = fn.cockpitsLive;
+    $("kDrafts").textContent = fn.draftsReadyUnsent;
+    $("kCredit").textContent = cr.weeklyUsedPct.toFixed(1).replace(".", ",") + "%";
+    $("kRenew").textContent = "Renova " + cr.renewalAt;
+    $("credMeasured").textContent = "Medido " + cr.measuredAt;
+    $("credPctText").textContent = cr.weeklyUsedPct.toFixed(1).replace(".", ",") + "%";
+    $("credBar").style.width = Math.min(100, cr.weeklyUsedPct) + "%";
+    $("credRenewNote").textContent = "Renovação automática da cota em " + cr.renewalAt + ". Teto autorizado desta entrega: " + cr.currentBuildCeilingPct.toFixed(1).replace(".", ",") + "%.";
+    $("credTable").innerHTML = cr.estimatesPerDeliverable.map((e) =>
+      "<tr><td>" + esc(e.item) + "</td><td><strong>" + esc(e.estPct) + "</strong></td><td><span class=\"badge b-mut\">" + esc(e.tag) + "</span></td></tr>"
+    ).join("");
+    const boxes = [
+      ["Fila", fn.filaProcessed + "/" + fn.filaTotal],
+      ["Análises", fn.analisesLive],
+      ["Enviados", fn.sentCount],
+      ["Negociando", fn.negotiatingCount],
+      ["Fechados", fn.closedCount],
+      ["Receita Propus", "R$ " + fn.propusRevenueBRL.toFixed(2).replace(".", ",")],
+    ];
+    $("funnelBoxes").innerHTML = boxes.map(([l, v]) =>
+      "<div class=\"kpi\" style=\"padding:10px 12px\"><div class=\"kpi-label\">" + esc(l) + "</div><div class=\"kpi-val\" style=\"font-size:1.15rem\">" + esc(v) + "</div></div>"
+    ).join("");
+    $("otherChannels").innerHTML = fn.otherChannels.map((ch) =>
+      "<div class=\"row-item\"><div class=\"row-top\"><strong>" + esc(ch.channel) + "</strong><span class=\"badge b-gold\">" + esc(ch.value) + "</span></div>" +
+      "<div style=\"font-size:.82rem;color:var(--mut);margin-top:3px\">" + esc(ch.detail) + " · " + esc(ch.status) + "</div></div>"
+    ).join("");
+  }
+
+  function renderPipeline() {
+    const order = ["all","rascunho_pronto","cockpit_pronto","previa_pronta","pre_filtro","aguardando_executa","enviado","negociando","fechado","evitada"];
+    $("stageChips").innerHTML = order.map((st) => {
+      const count = st === "all" ? STATE.companies.length : (STATE.stageCounts[st] || 0);
+      return "<button class=\"chip" + (activeStage === st ? " active" : "") + "\" type=\"button\" data-stage=\"" + st + "\">" + STAGE_LABELS[st] + " (" + count + ")</button>";
+    }).join("");
+    const q = $("pipeSearch").value.trim().toLowerCase();
+    const onlyCk = $("onlyCockpit").checked;
+    const filtered = STATE.companies.filter((c) => {
+      if (activeStage !== "all" && c.stage !== activeStage) return false;
+      if (onlyCk && !c.cockpitUrl) return false;
+      if (q && !(c.name + " " + c.city + " " + c.sector + " " + c.note).toLowerCase().includes(q)) return false;
+      return true;
+    });
+    $("pipeCount").textContent = filtered.length + " de " + STATE.companies.length + " empresas";
+    if (filtered.length === 0) {
+      $("pipeGrid").innerHTML = "<div class=\"card\" style=\"grid-column:1/-1;text-align:center;color:var(--mut)\">Nenhuma empresa encontrada com esse filtro.</div>";
+      return;
+    }
+    $("pipeGrid").innerHTML = filtered.map((c) => {
+      const links = (c.siteUrl ? "<a class=\"btn btn-sm\" href=\"" + esc(c.siteUrl) + "\" target=\"_blank\" rel=\"noopener\">Site</a>" : "") +
+        (c.cockpitUrl ? "<a class=\"btn btn-pri btn-sm\" href=\"" + esc(c.cockpitUrl) + "\" target=\"_blank\" rel=\"noopener\">Cockpit</a>" : "") +
+        (c.analiseUrl ? "<a class=\"btn btn-sm\" href=\"" + esc(c.analiseUrl) + "\" target=\"_blank\" rel=\"noopener\">Análise</a>" : "") +
+        (!c.siteUrl && !c.cockpitUrl ? "<span style=\"font-size:.76rem;color:var(--dim)\">Fonte: " + esc(c.source) + "</span>" : "");
+      return "<article class=\"co-card\"><div>" +
+        "<div class=\"row-top\" style=\"margin-bottom:6px\"><span class=\"badge " + (STAGE_BADGE[c.stage] || "b-mut") + "\">" + (STAGE_LABELS[c.stage] || c.stage) + "</span>" +
+        "<span style=\"font-size:.74rem;color:var(--dim)\">" + esc(c.sector) + "</span></div>" +
+        "<h3 style=\"font-size:.96rem\">" + esc(c.name) + "</h3>" +
+        "<div style=\"font-size:.8rem;color:var(--dim);margin-top:2px\">" + esc(c.city) + "</div>" +
+        "<p style=\"font-size:.82rem;color:var(--mut);margin-top:7px\">" + esc(c.note) + "</p></div>" +
+        "<div class=\"co-links\">" + links + "</div></article>";
+    }).join("");
+  }
+
+
+  let agMode = "14";
+  function computeAgendaDays(cfg, daysAhead) {
+    const anchor = new Date(cfg.anchorFirstD + "T12:00:00-03:00");
+    const winStart = new Date(cfg.windowStart + "T00:00:00-03:00");
+    const winEnd = new Date(cfg.windowEnd + "T23:59:59-03:00");
+    const excl = new Set(cfg.excludedDates || []);
+    const active = new Set(cfg.activeDayIndices || [5, 6, 7]);
+    const todayBrt = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
+    const start = new Date(todayBrt.getFullYear(), todayBrt.getMonth(), todayBrt.getDate(), 12, 0, 0);
+    const scanStart = start < winStart ? new Date(cfg.windowStart + "T12:00:00-03:00") : start;
+    const out = [];
+    for (let i = 0; i < daysAhead; i++) {
+      const d = new Date(scanStart.getTime() + i * 86400000);
+      if (d > winEnd) break;
+      const iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      if (excl.has(iso)) continue;
+      const diff = Math.round((d.getTime() - anchor.getTime()) / 86400000);
+      const mod = ((diff % cfg.cycleLengthDays) + cfg.cycleLengthDays) % cfg.cycleLengthDays;
+      if (active.has(mod)) {
+        const wd = new Intl.DateTimeFormat("pt-BR", { weekday: "short", timeZone: "America/Sao_Paulo" }).format(d);
+        const br = String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear();
+        out.push({ iso, br, wd, fLabel: "F" + (mod - 3), monthKey: br.slice(3), slots: cfg.slotsBrt });
+      }
+    }
+    return out;
+  }
+
+  function renderAgenda() {
+    const cfg = STATE.availabilitySchedule;
+    if (!cfg) return;
+    const days14 = computeAgendaDays(cfg, 14);
+    const days30 = computeAgendaDays(cfg, 30);
+    const daysSem = computeAgendaDays(cfg, 185);
+    const nextDay = days30[0];
+    $("agKpis").innerHTML = [
+      ["Próximo dia livre", nextDay ? nextDay.br : "Sem datas", nextDay ? nextDay.wd + " · " + nextDay.fLabel + " · 4 horários" : "Fora da janela"],
+      ["Horários (14 dias)", String(days14.length * cfg.slotsBrt.length), days14.length + " dias úteis de atendimento"],
+      ["Horários (30 dias)", String(days30.length * cfg.slotsBrt.length), days30.length + " dias úteis de atendimento"],
+      ["Jan–Jun 2027", String(daysSem.length * cfg.slotsBrt.length), daysSem.length + " dias · eventos no Calendar"],
+    ].map(([l, v, s]) => '<div class="kpi" style="padding:11px 13px"><div class="kpi-label">' + esc(l) + '</div><div class="kpi-val" style="font-size:1.25rem">' + esc(v) + '</div><div class="kpi-sub">' + esc(s) + '</div></div>').join("");
+
+    if (agMode === "sem") {
+      const byMonth = {};
+      for (const d of daysSem) { byMonth[d.monthKey] = byMonth[d.monthKey] || []; byMonth[d.monthKey].push(d); }
+      $("agGrid").innerHTML = Object.entries(byMonth).map(([mk, arr]) =>
+        '<article class="ag-day"><div><div class="row-top"><strong>' + esc(mk) + '</strong><span class="badge b-live">' + (arr.length * cfg.slotsBrt.length) + ' horários</span></div>' +
+        '<div style="font-size:.82rem;color:var(--mut);margin-top:6px">' + arr.length + ' dias de atendimento (' + arr.map((x) => x.br.slice(0, 5)).join(", ") + ')</div></div></article>'
+      ).join("");
+      return;
+    }
+
+    const list = agMode === "14" ? days14 : days30;
+    $("agGrid").innerHTML = list.map((d, idx) => {
+      const msg = "Tenho disponibilidade em " + d.br + " (" + d.wd + ") nos horários de Brasília: " + d.slots.join(", ") + " (reunião de 1h). Qual horário fica melhor para conversarmos?";
+      return '<article class="ag-day' + (idx === 0 ? " next" : "") + '"><div>' +
+        '<div class="row-top"><strong>' + esc(d.br) + ' · ' + esc(d.wd) + '</strong><span class="badge ' + (idx === 0 ? "b-live" : "b-info") + '">' + (idx === 0 ? "PRÓXIMO · " : "") + esc(d.fLabel) + '</span></div>' +
+        '<div class="ag-slots" style="margin-top:8px">' + d.slots.map((s) => '<span class="slot-pill">' + esc(s) + ' BRT</span>').join("") + '</div></div>' +
+        '<button class="btn btn-sm" type="button" data-copy-slot="' + esc(msg) + '" data-track="agenda_copy">Copiar horários do dia</button></article>';
+    }).join("");
+  }
+
+  function renderTimeline() {
+    const items = STATE.timeline[tlMode] || [];
+    $("tlList").innerHTML = items.map((it) => {
+      const cls = it.status === "done" ? "b-live" : it.status === "now" ? "b-gold" : "b-info";
+      const lbl = it.status === "done" ? "Concluído" : it.status === "now" ? "Em andamento" : "Previsto";
+      return "<div class=\"tl-item\"><div class=\"tl-date\">" + esc(it.date) + "</div><div>" +
+        "<div class=\"row-top\"><strong style=\"font-size:.92rem\">" + esc(it.title) + "</strong><span class=\"badge " + cls + "\">" + lbl + "</span></div>" +
+        "<p style=\"font-size:.83rem;color:var(--mut);margin-top:4px\">" + esc(it.detail) + "</p></div></div>";
+    }).join("");
+  }
+
+  async function loadState(manual = false) {
+    try {
+      const res = await fetch("data/propus-state.json?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      STATE = await res.json();
+      $("errBanner").style.display = "none";
+      $("syncDot").classList.remove("err");
+      countdown = (STATE.meta && STATE.meta.refreshIntervalSeconds) || 60;
+      renderDecisions(); renderFocus(); renderAgenda(); renderSimulator(); renderCreditAndFunnel(); renderPipeline(); renderTimeline();
+      const nowStr = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "medium" }).format(new Date());
+      $("lastSyncFt").textContent = "Última leitura JSON: " + nowStr + " BRT";
+      if (manual) showToast("Dados atualizados em tempo real!");
+    } catch (err) {
+      $("syncDot").classList.add("err");
+      $("errBanner").style.display = "block";
+      $("errBanner").textContent = "Não foi possível ler data/propus-state.json agora (" + err.message + "). Tentando novamente em 60s.";
+    }
+  }
+
+  $("decList").addEventListener("click", (e) => {
+    const copyBtn = e.target.closest("[data-copy-dec]");
+    if (copyBtn) {
+      const d = STATE.decisions.find((x) => x.id === copyBtn.dataset.copyDec);
+      if (d) copyText(d.copyCommand, "Decisão #" + d.rank + " copiada!");
+      return;
+    }
+    const togBtn = e.target.closest("[data-toggle-dec]");
+    if (togBtn) {
+      const id = togBtn.dataset.toggleDec;
+      if (decidedSet.has(id)) decidedSet.delete(id); else decidedSet.add(id);
+      localStorage.setItem(decidedKey, JSON.stringify([...decidedSet]));
+      renderDecisions();
+    }
+  });
+  $("simOptions").addEventListener("change", (e) => {
+    if (e.target.type !== "checkbox") return;
+    if (e.target.checked) simSelected.add(e.target.value); else simSelected.delete(e.target.value);
+    renderSimulator();
+  });
+  $("btnCopySim").addEventListener("click", () => copyText($("btnCopySim").dataset.cmd || "", "Plano de execução copiado!"));
+  $("stageChips").addEventListener("click", (e) => {
+    const chip = e.target.closest("[data-stage]");
+    if (!chip) return;
+    activeStage = chip.dataset.stage; renderPipeline();
+  });
+  $("pipeSearch").addEventListener("input", renderPipeline);
+  $("onlyCockpit").addEventListener("change", renderPipeline);
+  $("tab7").addEventListener("click", () => { tlMode = "days7"; $("tab7").setAttribute("aria-selected","true"); $("tab30").setAttribute("aria-selected","false"); renderTimeline(); });
+  $("tab30").addEventListener("click", () => { tlMode = "days30"; $("tab30").setAttribute("aria-selected","true"); $("tab7").setAttribute("aria-selected","false"); renderTimeline(); });
+  
+  $("agGrid").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-copy-slot]");
+    if (b) copyText(b.getAttribute("data-copy-slot"), "Horários copiados para colar ao cliente!");
+  });
+  function setAgTab(mode, btnId) {
+    agMode = mode;
+    ["agTab14", "agTab30", "agTabSem"].forEach((id) => $(id).setAttribute("aria-selected", id === btnId ? "true" : "false"));
+    renderAgenda();
+  }
+  $("agTab14").addEventListener("click", () => setAgTab("14", "agTab14"));
+  $("agTab30").addEventListener("click", () => setAgTab("30", "agTab30"));
+  $("agTabSem").addEventListener("click", () => setAgTab("sem", "agTabSem"));
+
+  $("btnRefresh").addEventListener("click", () => loadState(true));
+  $("btnTerms").addEventListener("click", () => $("termsDlg").showModal());
+  $("btnCloseTerms").addEventListener("click", () => $("termsDlg").close());
+  updateClock();
+  setInterval(() => {
+    updateClock(); countdown--;
+    if (countdown <= 0) { countdown = 60; loadState(false); }
+    $("refreshLabel").textContent = "JSON · " + countdown + "s";
+  }, 1000);
+  loadState(false);
+})();

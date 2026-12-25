@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "1.0.0",
-    "generatedAt": "2026-12-24T21:42:00-03:00",
+    "version": "1.1.0",
+    "generatedAt": "2026-12-24T21:52:00-03:00",
     "timezone": "America/Sao_Paulo",
     "refreshIntervalSeconds": 60,
     "dataMode": "Snapshot real consolidado (status.json + previas/ + operação 24/12)",
@@ -1138,5 +1138,32 @@
       "cockpitUrl": null,
       "analiseUrl": null
     }
-  ]
+  ],
+  "availabilitySchedule": {
+    "label": "Disponível · Atendimento cliente (Propus)",
+    "cycleCode": "DDNNFFFF",
+    "cycleLengthDays": 8,
+    "anchorFirstD": "2027-01-03",
+    "windowStart": "2027-01-02",
+    "windowEnd": "2027-06-30",
+    "excludedDates": [
+      "2027-01-01"
+    ],
+    "restDayIndices": [
+      4
+    ],
+    "activeDayIndices": [
+      5,
+      6,
+      7
+    ],
+    "slotsBrt": [
+      "08h30",
+      "10h00",
+      "15h00",
+      "17h00"
+    ],
+    "slotDurationMinutes": 60,
+    "calendarSyncStatus": "Calculado localmente pelo ciclo fixo 2027 (ainda não lê o Google Calendar ao vivo · leitura ao vivo prevista na Fase 2)"
+  }
 }
