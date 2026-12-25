@@ -85,6 +85,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Propus","slogan":"Propus: inteligência que impulsiona.","url":"https://propus.ia.br/","logo":"https://propus.ia.br/assets/logo-propus.svg","founder":{"@type":"Person","name":"Ricardo Rückert","jobTitle":"Engenharia de prompt e inteligência artificial especializada"}}
 </script>
+<link rel="stylesheet" href="assets/cockpit-demos.css?v=20261225a">
 </head>
 <body>
 <div class="pcb-stage" id="pcbStage" aria-hidden="true">
@@ -243,6 +244,51 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <h2>A estrutura dos <span class="hl">cockpits operacionais</span>, setor por setor</h2>
       <p>Cada card mostra a estrutura de um cockpit: módulos, KPIs, alertas e telas. Os indicadores são ilustrativos e mostram o tipo de cockpit que a Propus desenha sob medida para cada operação. Para ver uma demonstração, peça direto ao Ricardo no WhatsApp.</p>
     </div>
+
+    <!-- DEMONSTRAÇÕES AO VIVO DE COCKPIT (dados simulados) -->
+    <div class="cd" id="cockpits-ao-vivo">
+      <div class="cd-head">
+        <div>
+          <p class="kicker">Demonstrações ao vivo · 3 setores</p>
+          <h3>Veja um cockpit funcionando <span class="hl">ao vivo</span>, segundo a segundo</h3>
+          <p>Três mini-cockpits mostram o fluxo da operação e os indicadores mudando a cada segundo, como em um painel operacional. Escolha o setor e acompanhe.</p>
+        </div>
+        <div class="cd-ctrl">
+          <span class="cd-state"><i class="cd-dot" aria-hidden="true"></i><span class="cd-state-txt">Ao vivo · atualiza a cada 1 s</span></span>
+          <button class="cd-play" type="button" aria-pressed="false">▶ Iniciar animação</button>
+        </div>
+      </div>
+      <div class="cd-tabs" role="tablist" aria-label="Escolher demonstração de cockpit">
+        <button class="cd-tab" role="tab" id="cd-tab-porto" aria-controls="cd-porto" aria-selected="true" type="button">Logística portuária</button>
+        <button class="cd-tab" role="tab" id="cd-tab-graos" aria-controls="cd-graos" aria-selected="false" tabindex="-1" type="button">Grãos</button>
+        <button class="cd-tab" role="tab" id="cd-tab-fert" aria-controls="cd-fert" aria-selected="false" tabindex="-1" type="button">Fertilizantes</button>
+      </div>
+      <div class="cd-grid">
+      <article class="cd-card is-active" data-demo="porto" id="cd-porto" role="tabpanel" aria-labelledby="cd-tab-porto">
+        <div class="cd-top"><div><span class="cd-kicker">Logística portuária</span><h4>Navio → caminhão → armazém</h4></div><span class="cd-clock" aria-hidden="true"></span></div>
+        <span class="cd-sim">Demonstração com dados simulados</span>
+        <div class="cd-flow" aria-hidden="true"></div>
+        <dl class="cd-kpis"><div class="cd-kpi" data-k="ton"><dt>Toneladas descarregadas</dt><dd><b>18.420</b><small>t</small><span class="d" aria-hidden="true"></span></dd><svg class="cd-spark" viewBox="0 0 96 34" aria-hidden="true" focusable="false"><polygon/><polyline/></svg></div><div class="cd-kpi" data-k="fila"><dt>Caminhões na fila</dt><dd><b>7</b><span class="d" aria-hidden="true"></span></dd></div><div class="cd-kpi" data-k="patio"><dt>Tempo médio no pátio</dt><dd><b>42</b><small>min</small><span class="d" aria-hidden="true"></span></dd></div><div class="cd-kpi" data-k="ocup"><dt>Ocupação do armazém</dt><dd><b>76</b><small>%</small><span class="d" aria-hidden="true"></span></dd></div><div class="cd-kpi" data-k="viag"><dt>Viagens por hora</dt><dd><b>18</b><small>viag./h</small><span class="d" aria-hidden="true"></span></dd></div></dl>
+        <p class="cd-alert"><i aria-hidden="true"></i><span>Acompanhando o fluxo da operação.</span></p>
+      </article>
+      <article class="cd-card" data-demo="graos" id="cd-graos" role="tabpanel" aria-labelledby="cd-tab-graos">
+        <div class="cd-top"><div><span class="cd-kicker">Grãos</span><h4>Grãos · colheita ao armazém</h4></div><span class="cd-clock" aria-hidden="true"></span></div>
+        <span class="cd-sim">Demonstração com dados simulados</span>
+        <div class="cd-flow" aria-hidden="true"></div>
+        <dl class="cd-kpis"><div class="cd-kpi" data-k="ha"><dt>Hectares colhidos</dt><dd><b>312,0</b><small>ha</small><span class="d" aria-hidden="true"></span></dd><svg class="cd-spark" viewBox="0 0 96 34" aria-hidden="true" focusable="false"><polygon/><polyline/></svg></div><div class="cd-kpi" data-k="th"><dt>Produtividade da colheita</dt><dd><b>28,4</b><small>t/h</small><span class="d" aria-hidden="true"></span></dd></div><div class="cd-kpi" data-k="trans"><dt>Caminhões em trânsito</dt><dd><b>5</b><span class="d" aria-hidden="true"></span></dd></div><div class="cd-kpi" data-k="umid"><dt>Umidade do silo</dt><dd><b>13,2</b><small>%</small><span class="d" aria-hidden="true"></span></dd></div><div class="cd-kpi" data-k="temp"><dt>Temperatura do silo</dt><dd><b>21,5</b><small>°C</small><span class="d" aria-hidden="true"></span></dd></div><div class="cd-kpi" data-k="cap"><dt>Capacidade ocupada do silo</dt><dd><b>68</b><small>%</small><span class="d" aria-hidden="true"></span></dd></div></dl>
+        <p class="cd-alert"><i aria-hidden="true"></i><span>Acompanhando o fluxo da operação.</span></p>
+      </article>
+      <article class="cd-card" data-demo="fert" id="cd-fert" role="tabpanel" aria-labelledby="cd-tab-fert">
+        <div class="cd-top"><div><span class="cd-kicker">Fertilizantes</span><h4>Navio → armazém → mistura → cliente final</h4></div><span class="cd-clock" aria-hidden="true"></span></div>
+        <span class="cd-sim">Demonstração com dados simulados</span>
+        <div class="cd-flow" aria-hidden="true"></div>
+        <dl class="cd-kpis"><div class="cd-kpi" data-k="rec"><dt>Toneladas recebidas</dt><dd><b>9.650</b><small>t</small><span class="d" aria-hidden="true"></span></dd><svg class="cd-spark" viewBox="0 0 96 34" aria-hidden="true" focusable="false"><polygon/><polyline/></svg></div><div class="cd-kpi" data-k="lotes"><dt>Lotes de mistura</dt><dd><b>6,5</b><small>lotes/h</small><span class="d" aria-hidden="true"></span></dd></div><div class="cd-kpi" data-k="npk"><dt>Fórmula em mistura</dt><dd><b>04-14-08</b><small>N-P-K</small><span class="d" aria-hidden="true"></span></dd></div><div class="cd-kpi" data-k="ped"><dt>Pedidos em entrega</dt><dd><b>12</b><span class="d" aria-hidden="true"></span></dd></div><div class="cd-kpi" data-k="prazo"><dt>Entregas no prazo</dt><dd><b>96,2</b><small>%</small><span class="d" aria-hidden="true"></span></dd></div></dl>
+        <p class="cd-alert"><i aria-hidden="true"></i><span>Acompanhando o fluxo da operação.</span></p>
+      </article>
+      </div>
+      <p class="cd-foot">Demonstração com dados simulados, gerados no próprio navegador. Não representa dados de clientes nem de empresas reais.</p>
+    </div>
+
     <div class="ck-grid">
     <article class="ck-card glow-card reveal">
       <span class="ck-tag">Multi-unidades</span>
@@ -658,5 +704,6 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 </div>
 
 <script src="assets/main.js?v=20261221a" defer></script>
+<script src="assets/cockpit-demos.js?v=20261225a" defer></script>
 </body>
 </html>
