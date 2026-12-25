@@ -211,3 +211,42 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;justify-content:spac
 
 .cena-svg .lbl-s{font-size:11px;fill:#DDE3FF;letter-spacing:.08em}
 @media (max-width:640px){.selector .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}.selector .tab{flex:none}}
+
+.stage-hint{display:none;font-size:.78rem;color:var(--dim);margin-top:6px}
+/* v3 · indicadores de movimentação com mini-desenhos */
+.mov{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mov-card{background:linear-gradient(165deg,#0C1158,#070B4A);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.mov-art{border-radius:10px;overflow:hidden;border:1px solid var(--line);margin-bottom:6px}
+.mov-art svg{display:block;width:100%;height:auto}
+.mov-k{font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+.mov-v{display:flex;align-items:baseline;gap:5px}
+.mov-v strong{font-size:clamp(1.5rem,1.2rem + .8vw,2rem);font-weight:650;line-height:1.1}
+.mov-v small{font-size:.82rem;color:var(--mut)}
+.mov-n{font-size:.8rem;color:var(--mut);flex:1}
+.mov-card .st{align-self:flex-start;margin-top:4px}
+.mv-wheel,.mv-wheel2{transform-box:fill-box;transform-origin:center}
+.mv-wheel{animation:mvSpin 1.1s linear infinite}
+.mv-wheel2{animation:mvSpin 1.6s linear infinite}
+.mv-road{animation:mvRoad 1s linear infinite}
+.mv-bob{animation:mvBob 1.4s ease-in-out infinite}
+.mv-speed{animation:mvSpeed 1.2s ease-in-out infinite}
+.mv-grab{animation:mvGrab 3.6s ease-in-out infinite}
+.mv-pour{animation:pour 1.1s linear infinite}
+.mv-enter{animation:mvEnter 7s ease-in-out infinite}
+@keyframes mvSpin{to{transform:rotate(360deg)}}
+@keyframes mvRoad{to{stroke-dashoffset:40}}
+@keyframes mvBob{50%{transform:translateY(-1.5px)}}
+@keyframes mvSpeed{50%{opacity:.2;transform:translateX(-6px)}}
+@keyframes mvGrab{0%,100%{transform:translateY(0)}35%,60%{transform:translateY(14px)}}
+@keyframes mvEnter{0%{transform:translateX(0);opacity:1}55%{transform:translateX(190px);opacity:1}70%{transform:translateX(215px);opacity:.15}71%{transform:translateX(0);opacity:0}85%{opacity:1}100%{transform:translateX(0);opacity:1}}
+#mov[data-scn=navio] .mv-road{animation-duration:.6s}
+#mov[data-scn=navio] .mv-wheel{animation-duration:.7s}
+#mov[data-scn=navio] .mv-grab{animation-duration:2.6s}
+#mov[data-scn=balanca] .mv-road{animation-duration:2.2s}
+#mov[data-scn=balanca] .mv-wheel{animation-duration:2.4s}
+#mov[data-scn=chuva] .mv-road,#mov[data-scn=chuva] .mv-wheel,#mov[data-scn=chuva] .mv-bob,#mov[data-scn=chuva] .mv-speed,#mov[data-scn=chuva] .mv-grab,#mov[data-scn=chuva] .mv-pour{animation-play-state:paused}
+#mov[data-scn=chuva] .mv-enter,#mov[data-scn=chuva] .mv-wheel2{animation-play-state:paused}
+.paused #mov *{animation-play-state:paused!important}
+@media (max-width:1100px){.mov{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.mov{grid-template-columns:1fr}.stage{overflow-x:auto;-webkit-overflow-scrolling:touch}.cena-svg{width:900px;max-width:none}.stage-hint{display:block}}
+@media (prefers-reduced-motion:reduce){#mov *,#mov *::before{animation:none!important;transition:none!important}}

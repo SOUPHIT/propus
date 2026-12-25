@@ -141,4 +141,29 @@ if(e.target.closest('.scn,[data-u],#pauseBtn')){setTimeout(function(){renderCena
 var _r=render;render=function(){_r();renderCena();renderDec();renderSim()};
 renderCena();renderDec();renderSim();
 
+
+/* v3 · indicadores de movimentação */
+var FROTA=150;
+function renderMov(){
+var co=data(U[5],5),nv=data(U[0],0),t=totals();
+var escopo=unit==='all'?null:U[idx(unit)];
+var fila=unit==='all'?t.fila:data(escopo,idx(unit)).fila;
+var traf=Math.round(FROTA*co.occ/100);
+var porto=Math.max(0,Math.round(nv.occ/100*traf-nv.fila));
+var occArm=(matLevel(0)+matLevel(1)+matLevel(2)+matLevel(3))/4;
+$('mov').dataset.scn=cur;
+$('mvTrafN').textContent=fmt(traf);$('mvFilaN').textContent=fmt(fila);$('mvPortoN').textContent=fmt(porto);$('mvArmN').textContent=fmt(occArm,0);
+$('mvTrafT').textContent='Cerca de 150 caminhões × '+fmt(co.occ,0)+'% da frota em operação (simulado)';
+$('mvFilaT').textContent=(unit==='all'?'Soma das filas das 6 frentes':'Fila em '+escopo.tab)+' · cais, balança e armazéns (simulado)';
+$('mvPortoT').textContent='Caminhões trabalhando na descarga do navio (simulado)';
+$('mvArmT').textContent='Ocupação média simulada dos armazéns A–D';
+var chuva=cur==='chuva';
+setLg('mvTrafS',chuva?['warn','Parados pela chuva']:cur==='balanca'?['warn','Giro lento']:cur==='navio'?['info','Ritmo alto']:['ok','Em movimento']);
+setLg('mvFilaS',fila>=45||cur==='balanca'||chuva?['warn','Fila elevada']:['ok','Fila normal']);
+setLg('mvPortoS',chuva?['crit','Descarga parada']:cur==='navio'?['info','Ritmo alto']:['ok','Descarregando']);
+setLg('mvArmS',chuva?['warn','Aguardando liberação']:cur==='navio'?['info','Recebendo mais viagens']:['ok','Recebendo']);
+}
+var _r3=render;render=function(){_r3();renderMov()};
+renderMov();
+
 })();

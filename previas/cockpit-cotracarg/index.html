@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://propus.ia.br/previas/cockpit-cotracarg/">
 <link rel="icon" type="image/svg+xml" href="logo-cotracarg.svg">
-<link rel="stylesheet" href="cockpit.css?v=20261224v2">
+<link rel="stylesheet" href="cockpit.css?v=20261224v3">
 </head>
 <body>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -227,6 +227,7 @@
 </g>
 </svg>
 </div>
+<p class="stage-hint">Deslize o desenho para o lado para ver a balança e o armazém com os rótulos maiores.</p>
 <div class="legenda">
 <div><b>Cais · descarga do navio</b>Guindaste e moega carregando o caminhão graneleiro.<span class="st ok" id="lgCais">Descarregando</span></div>
 <div><b>Via porto → armazém</b>Graneleiros e caminhões de bobinas em ciclo.<span class="st ok" id="lgVia">Em movimento</span></div>
@@ -234,6 +235,111 @@
 <div><b>Armazém da retroárea</b>Pilhas de granel e bobinas de aço estocadas.<span class="st ok" id="lgArm">Recebendo</span></div>
 </div>
 </div>
+</section>
+
+<section aria-labelledby="h-mov" id="movimentacao">
+<div class="sec-head"><h2 id="h-mov">Indicadores de movimentação</h2><p>Mini-desenhos animados · contagens simuladas, derivadas dos indicadores do cockpit</p></div>
+<div class="mov" id="mov">
+<article class="mov-card" data-mv="traf" id="mvTraf">
+<div class="mov-art"><svg viewBox="0 0 320 150" role="img" aria-label="Caminhão graneleiro em movimento, com rodas girando e estrada passando">
+<rect width="320" height="150" rx="10" fill="#07105A"/>
+<rect width="320" height="112" fill="url(#cGlow)"/>
+<rect y="112" width="320" height="38" fill="#0B1147"/>
+<line y1="112" x2="320" y2="112" stroke="#6C78A8" stroke-opacity=".6"/>
+<line class="mv-road" x1="0" y1="132" x2="320" y2="132" stroke="#F2C57A" stroke-opacity=".75" stroke-width="3" stroke-dasharray="22 18"/>
+<g class="mv-bob">
+<rect x="96" y="58" width="104" height="40" rx="4" fill="url(#cBody)" stroke="#6C78A8"/>
+<path d="M100 58 Q148 44 196 58Z" fill="url(#cGranel)"/>
+<g stroke="#8E9ACB" stroke-width="1.2" opacity=".7"><line x1="122" y1="60" x2="122" y2="96"/><line x1="148" y1="60" x2="148" y2="96"/><line x1="174" y1="60" x2="174" y2="96"/></g>
+<path d="M203 62 H228 L240 80 V100 H203Z" fill="url(#cCab)" stroke="#064D26"/>
+<rect x="216" y="67" width="16" height="12" rx="2" fill="#BFE3F5"/>
+<rect x="236" y="88" width="5" height="6" rx="1" fill="#FFF1B8"/>
+<rect x="96" y="98" width="144" height="5" fill="#0A0F45"/>
+<g fill="#0B1020" stroke="#9AA8D6" stroke-width="2.5"><circle cx="118" cy="104" r="9"/><circle cx="176" cy="104" r="9"/><circle cx="220" cy="104" r="9"/></g>
+<g class="mv-wheel" stroke="#D5DDF2" stroke-width="2" stroke-linecap="round"><path d="M118 98 V110 M112 104 H124"/><path d="M176 98 V110 M170 104 H182"/><path d="M220 98 V110 M214 104 H226"/></g>
+<g class="mv-speed" stroke="#9FC7EA" stroke-width="2.5" stroke-linecap="round" opacity=".7"><path d="M70 70 H88"/><path d="M60 82 H86"/><path d="M72 94 H88"/></g>
+</g>
+</svg></div>
+<p class="mov-k">Caminhões trafegando</p><p class="mov-v"><strong id="mvTrafN">–</strong><small>cam.</small></p><p class="mov-n" id="mvTrafT"></p><span class="st ok" id="mvTrafS">Em movimento</span>
+</article>
+<article class="mov-card" data-mv="fila" id="mvFila">
+<div class="mov-art"><svg viewBox="0 0 320 150" role="img" aria-label="Caminhões parados na fila, sem movimento">
+<rect width="320" height="150" rx="10" fill="#07105A"/>
+<rect y="112" width="320" height="38" fill="#0B1147"/>
+<line y1="112" x2="320" y2="112" stroke="#6C78A8" stroke-opacity=".6"/>
+<line x1="0" y1="132" x2="320" y2="132" stroke="#F2C57A" stroke-opacity=".35" stroke-width="3" stroke-dasharray="22 18"/>
+<g opacity=".55" transform="translate(-118 6) scale(.92)"><rect x="96" y="58" width="104" height="40" rx="4" fill="url(#cBody)" stroke="#6C78A8"/><path d="M100 58 Q148 44 196 58Z" fill="url(#cGranel)"/><path d="M203 62 H228 L240 80 V100 H203Z" fill="url(#cCab)" stroke="#064D26"/><g fill="#0B1020" stroke="#9AA8D6" stroke-width="2.5"><circle cx="118" cy="104" r="9"/><circle cx="176" cy="104" r="9"/><circle cx="220" cy="104" r="9"/></g></g>
+<g transform="translate(30 0)">
+<rect x="96" y="58" width="104" height="40" rx="4" fill="url(#cBody)" stroke="#6C78A8"/>
+<path d="M100 58 Q148 44 196 58Z" fill="url(#cGranel)"/>
+<path d="M203 62 H228 L240 80 V100 H203Z" fill="url(#cCab)" stroke="#064D26"/>
+<rect x="216" y="67" width="16" height="12" rx="2" fill="#BFE3F5"/>
+<rect class="mv-brake" x="96" y="86" width="5" height="7" rx="1" fill="#E5534B"/>
+<rect x="96" y="98" width="144" height="5" fill="#0A0F45"/>
+<g fill="#0B1020" stroke="#9AA8D6" stroke-width="2.5"><circle cx="118" cy="104" r="9"/><circle cx="176" cy="104" r="9"/><circle cx="220" cy="104" r="9"/></g>
+<g stroke="#D5DDF2" stroke-width="2" stroke-linecap="round"><path d="M118 98 V110"/><path d="M176 98 V110"/><path d="M220 98 V110"/></g>
+</g>
+<g transform="translate(262 22)"><rect x="-4" y="0" width="8" height="90" fill="#6C78A8"/><rect x="-11" y="-16" width="22" height="30" rx="5" fill="#050A33" stroke="#6C78A8"/><circle cx="0" cy="-8" r="4" fill="#E3A23C"/><circle cx="0" cy="4" r="4" fill="#F2C57A"/></g>
+</svg></div>
+<p class="mov-k">Caminhões parados / na fila</p><p class="mov-v"><strong id="mvFilaN">–</strong><small>cam.</small></p><p class="mov-n" id="mvFilaT"></p><span class="st warn" id="mvFilaS">Aguardando</span>
+</article>
+<article class="mov-card" data-mv="porto" id="mvPorto">
+<div class="mov-art"><svg viewBox="0 0 320 150" role="img" aria-label="Grab do guindaste descarregando granel sobre o caminhão no porto">
+<rect width="320" height="150" rx="10" fill="#07105A"/>
+<rect y="118" width="320" height="32" fill="#0A0F45"/>
+<line y1="118" x2="320" y2="118" stroke="#3DDC84" stroke-opacity=".45" stroke-width="2"/>
+<rect x="30" y="14" width="250" height="11" rx="3" fill="url(#cSteel)"/>
+<rect x="262" y="8" width="30" height="22" rx="3" fill="#1B266E" stroke="#9AA8D6"/>
+<g class="mv-grab">
+<rect x="136" y="25" width="26" height="8" rx="2" fill="#E3A23C"/>
+<line x1="143" y1="33" x2="143" y2="50" stroke="#D6DCFF" stroke-width="1.5"/>
+<line x1="155" y1="33" x2="155" y2="50" stroke="#D6DCFF" stroke-width="1.5"/>
+<path d="M132 50 H166 L161 70 Q149 79 137 70Z" fill="#E3A23C" stroke="#8A5E17" stroke-width="1.2"/>
+<path class="mv-pour" d="M149 78 V104" stroke="url(#cGranel)" stroke-width="7" stroke-dasharray="5 6" stroke-linecap="round"/>
+</g>
+<g>
+<rect x="84" y="86" width="112" height="26" rx="3" fill="url(#cBody)" stroke="#6C78A8"/>
+<path d="M88 86 Q140 76 192 86Z" fill="url(#cGranel)"/>
+<path d="M199 88 H222 L232 102 V114 H199Z" fill="url(#cCab)" stroke="#064D26"/>
+<rect x="211" y="92" width="14" height="9" rx="1.5" fill="#BFE3F5"/>
+<rect x="84" y="112" width="148" height="4" fill="#0A0F45"/>
+<g fill="#0B1020" stroke="#9AA8D6" stroke-width="2.5"><circle cx="104" cy="118" r="8"/><circle cx="170" cy="118" r="8"/><circle cx="214" cy="118" r="8"/></g>
+</g>
+<rect x="0" y="112" width="40" height="38" fill="url(#cSea)"/>
+</svg></div>
+<p class="mov-k">Operação no porto</p><p class="mov-v"><strong id="mvPortoN">–</strong><small>cam.</small></p><p class="mov-n" id="mvPortoT"></p><span class="st ok" id="mvPortoS">Descarregando</span>
+</article>
+<article class="mov-card" data-mv="arm" id="mvArm">
+<div class="mov-art"><svg viewBox="0 0 320 150" role="img" aria-label="Caminhão entrando pela porta grande da doca do galpão">
+<rect width="320" height="150" rx="10" fill="#07105A"/>
+<rect y="124" width="320" height="26" fill="#0B1147"/>
+<polygon points="118,44 222,8 326,44" fill="url(#cRoof)" stroke="#3DDC84" stroke-opacity=".55" stroke-width="1.5"/>
+<rect x="126" y="44" width="194" height="80" fill="url(#cWall)" stroke="#6C78A8" stroke-width="1.5"/>
+<rect x="146" y="52" width="154" height="72" fill="#050A33" stroke="#9AA8D6" stroke-width="2"/>
+<g opacity=".9"><path d="M160 124 Q182 92 204 124Z" fill="url(#cGranel)"/><g transform="translate(276 108)"><circle r="16" fill="url(#cSteel)" stroke="#4A5688" stroke-width="1.5"/><circle r="5.5" fill="#050A33" stroke="#4A5688"/></g><g transform="translate(276 78)"><circle r="14" fill="url(#cSteel)" stroke="#4A5688" stroke-width="1.5"/><circle r="5" fill="#050A33" stroke="#4A5688"/></g></g>
+<rect x="150" y="50" width="146" height="5" fill="#E3A23C" opacity=".8"/>
+<clipPath id="mvDockClip"><rect x="0" y="0" width="300" height="126"/></clipPath>
+<g clip-path="url(#mvDockClip)">
+<g class="mv-enter">
+<g transform="translate(0 0)">
+<rect x="-96" y="80" width="70" height="34" rx="3" fill="url(#cBody)" stroke="#6C78A8"/>
+<path d="M-92 80 Q-61 68 -30 80Z" fill="url(#cGranel)"/>
+<path d="M-24 84 H-4 L6 98 V114 H-24Z" fill="url(#cCab)" stroke="#064D26"/>
+<rect x="-14" y="88" width="12" height="9" rx="1.5" fill="#BFE3F5"/>
+<rect x="2" y="104" width="4" height="5" rx="1" fill="#FFF1B8"/>
+<g fill="#0B1020" stroke="#9AA8D6" stroke-width="2.5"><circle cx="-80" cy="118" r="8"/><circle cx="-44" cy="118" r="8"/><circle cx="-10" cy="118" r="8"/></g>
+<g class="mv-wheel2" stroke="#D5DDF2" stroke-width="2" stroke-linecap="round"><path d="M-80 112 V124"/><path d="M-44 112 V124"/><path d="M-10 112 V124"/></g>
+</g>
+</g>
+</g>
+<rect x="126" y="44" width="20" height="80" fill="url(#cWall)"/>
+<rect x="300" y="44" width="20" height="80" fill="url(#cWall)"/>
+<line x1="0" y1="124" x2="320" y2="124" stroke="#6C78A8" stroke-opacity=".6"/>
+</svg></div>
+<p class="mov-k">Armazéns</p><p class="mov-v"><strong id="mvArmN">–</strong><small>%</small></p><p class="mov-n" id="mvArmT"></p><span class="st ok" id="mvArmS">Recebendo</span>
+</article>
+</div>
+<p class="facts-note">Contagens simuladas para demonstração: trafegando = cerca de 150 caminhões (frota pública) × % da frota em operação simulada; parados = soma das filas simuladas; no porto = caminhões na frente Descarga de Navios (parcela simulada); armazéns = ocupação simulada média. Não representam a operação real da Cotracarg.</p>
 </section>
 
 <section aria-labelledby="h-dec" id="decisao">
@@ -331,6 +437,6 @@
 </div>
 </div>
 
-<script src="cockpit.js?v=20261224v2" defer></script>
+<script src="cockpit.js?v=20261224v3" defer></script>
 </body>
 </html>
