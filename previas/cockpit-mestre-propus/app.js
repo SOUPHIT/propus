@@ -491,8 +491,21 @@
     let max = cs.reduce((m, c) => Math.max(m, Number(c.ordem_entrega) || 0), 0);
     cs.forEach((c) => { if (!c.ordem_entrega) { max += 1; c.ordem_entrega = max; c._ordemAuto = true; } });
   }
+  let clientsFromCard = false;
+  function recencyMs(c) {
+    const vals = [c.atualizado_em, c.data_entrega].map((v) => {
+      if (!v) return NaN;
+      const t = Date.parse(String(v));
+      return Number.isNaN(t) ? NaN : t;
+    }).filter((t) => !Number.isNaN(t));
+    return vals.length ? Math.max.apply(null, vals) : 0;
+  }
   function orderedCompanies() {
-    return STATE.companies.slice().sort((a, b) => (Number(a.ordem_entrega) || 9999) - (Number(b.ordem_entrega) || 9999));
+    const rows = STATE.companies.slice();
+    if (clientsFromCard) {
+      return rows.sort((a, b) => (recencyMs(b) - recencyMs(a)) || ((Number(b.ordem_entrega) || 0) - (Number(a.ordem_entrega) || 0)));
+    }
+    return rows.sort((a, b) => (Number(a.ordem_entrega) || 9999) - (Number(b.ordem_entrega) || 9999));
   }
   function fmtEntrega(c) {
     if (!c.data_entrega) return c._ordemAuto ? "Nova · data a registrar" : "Ainda não entregue";
@@ -667,12 +680,12 @@
       (launched ? "" : "<button class=\"btn btn-sm btn-lancado\" type=\"button\" data-lancado=\"" + esc(c.id) + "\">Marcar como lançado</button>");
   }
 
-  $("btnClients").addEventListener("click", () => { renderClients(); $("clientsDlg").showModal(); });
-  $("btnClients2").addEventListener("click", () => { renderClients(); $("clientsDlg").showModal(); });
+  $("btnClients").addEventListener("click", () => { clientsFromCard = false; renderClients(); $("clientsDlg").showModal(); });
+  $("btnClients2").addEventListener("click", () => { clientsFromCard = false; renderClients(); $("clientsDlg").showModal(); });
   $("btnCloseClients").addEventListener("click", () => $("clientsDlg").close());
   $("clientsSearch").addEventListener("input", renderClients);
   $("clientsStatus").addEventListener("click", (e) => { if (e.target.closest("[data-kind-clear]")) { clientsKind = "all"; renderClients(); renderExecPanel(); return; } const b = e.target.closest("[data-clstatus]"); if (!b) return; clientsStatus = b.dataset.clstatus; renderClients(); });
-  $("clientsDlg").addEventListener("close", () => { if (clientsKind !== "all") { clientsKind = "all"; renderExecPanel(); } });
+  $("clientsDlg").addEventListener("close", () => { clientsFromCard = false; if (clientsKind !== "all") { clientsKind = "all"; renderExecPanel(); } });
   $("clientsBody").addEventListener("click", (e) => { const b = e.target.closest("[data-goto]"); if (b) gotoCompany(b.dataset.goto); });
   $("fila").addEventListener("click", (e) => {
     const g = e.target.closest("[data-goto]"); if (g) { gotoCompany(g.dataset.goto); return; }
@@ -722,7 +735,7 @@
   }
   $("execGrid").addEventListener("click", (e) => {
     const b = e.target.closest("[data-kind]"); if (!b) return;
-    clientsKind = b.dataset.kind; clientsStatus = "all"; $("clientsSearch").value = "";
+    clientsFromCard = true; clientsKind = b.dataset.kind; clientsStatus = "all"; $("clientsSearch").value = "";
     renderExecPanel(); renderClients(); $("clientsDlg").showModal();
   });
 })();
