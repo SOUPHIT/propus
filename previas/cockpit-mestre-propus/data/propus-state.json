@@ -1,0 +1,1142 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "generatedAt": "2026-12-24T21:42:00-03:00",
+    "timezone": "America/Sao_Paulo",
+    "refreshIntervalSeconds": 60,
+    "dataMode": "Snapshot real consolidado (status.json + previas/ + operação 24/12)",
+    "liveSyncNote": "Atualização contínua automática via rotina no repositório requer aprovação explícita do Ricardo."
+  },
+  "weeklyFocus": {
+    "mainPriority": {
+      "title": "Converter prévias quentes já prontas em reuniões reais pós-Natal (26–27/12)",
+      "why": "Já existem 43 prévias de site, 17 cockpits corporativos e 6+ rascunhos prontos no ar. O gargalo atual não é produção, é disparo autorizado e conversa comercial.",
+      "metric": "6+ rascunhos prontos · 0 enviados até agora",
+      "deadline": "26–27/12/2026",
+      "nextAction": "Aprovar o corte dos 2 trechos de vídeo da Cotracarg e liberar o primeiro lote de mensagens pós-Natal (Cotracarg, Peixaria do Aroldo, Academia Garcia, Freitas)."
+    },
+    "activeTasks": [
+      {
+        "title": "Preparar lote de abordagem pós-Natal (Cotracarg + Aroldo + Garcia + Freitas)",
+        "status": "Aguardando decisão",
+        "metric": "4 empresas com site + cockpit prontos"
+      },
+      {
+        "title": "Aprovar ou ajustar os 3 folders comerciais de IA (campanha Natal/Ano Novo)",
+        "status": "Aguardando revisão",
+        "metric": "3 artes prontas no workspace"
+      },
+      {
+        "title": "Separar e postar venda do Mercado Livre (Folhas de Nêspera)",
+        "status": "Prazo fixo",
+        "metric": "R$ 39,90 · envio até 05/01/2027"
+      }
+    ],
+    "blockers": [
+      {
+        "id": "blk-cotra-video",
+        "severity": "alta",
+        "title": "Cotracarg v2.2: 2 trechos de vídeo com pessoas identificáveis",
+        "detail": "1,5 s no topo ('NAVIOS ATRACADOS') e 2 s na operação ('RESPONSABILIDADE SOCIAL'). Cortar antes de enviar ao Valdecir.",
+        "action": "Autorizar corte rápido (~0,1–0,2% crédito)."
+      },
+      {
+        "id": "blk-aroldo-hora",
+        "severity": "media",
+        "title": "Peixaria do Aroldo: horário diverge entre Google e Instagram",
+        "detail": "Site usa horário oficial do Google; no Instagram a tarde começa 13h30, sábado vai até 16h e não abre domingo.",
+        "action": "Confirmar com a peixaria na primeira conversa."
+      },
+      {
+        "id": "blk-cotra-fds",
+        "severity": "baixa",
+        "title": "Cotracarg: horários de fim de semana e ID GA4/Ads pendentes",
+        "detail": "Rastreamento já estruturado com data-attributes; falta apenas o ID real do cliente quando fechar.",
+        "action": "Coletar na reunião de fechamento."
+      },
+      {
+        "id": "blk-workana",
+        "severity": "baixa",
+        "title": "Workana: perfil ainda em revisão",
+        "detail": "Enquanto não aprova, focar conexões no 99Freelas (3/10 até 19/01/2027).",
+        "action": "Decidir se mantém ou pausa rotina do Workana."
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "id": "dec-1",
+      "rank": 1,
+      "urgency": "PRIORIDADE #1",
+      "title": "Cortar os 2 trechos de vídeo da Cotracarg e liberar abordagem ao Valdecir (26/12)",
+      "justifyingNumber": "Pacote mais completo pronto (Site v2.2 + Cockpit + Análise) · ajuste ~0,1–0,2% crédito",
+      "worstCaseRisk": "Enviar vídeo com pessoas identificáveis de terceiros pode gerar desconforto jurídico/imagem na primeira impressão com o diretor.",
+      "copyCommand": "Executa: cortar os 2 trechos com pessoas nos vídeos do site da Cotracarg, republicar e preparar o envio ao Valdecir para 26/12.",
+      "category": "Conversão"
+    },
+    {
+      "id": "dec-2",
+      "rank": 2,
+      "urgency": "ALTO IMPACTO",
+      "title": "Escolher o lote de disparos pós-Natal (rascunhos já prontos)",
+      "justifyingNumber": "6 rascunhos prontos não enviados (Cotracarg, Garcia, Freitas, Logimodal, L.L.A., VRM/Fertools) · custo ~0% crédito (envio manual pelo Ricardo)",
+      "worstCaseRisk": "Continuar acumulando prévias no ar sem nenhuma conversa comercial aberta e fechar a semana com R$ 0,00 em negociação.",
+      "copyCommand": "Executa: me mostra agora os 4 rascunhos finais (Cotracarg, Peixaria do Aroldo, Academia Garcia e Freitas) prontos para eu copiar e enviar em 26/12.",
+      "category": "Vendas"
+    },
+    {
+      "id": "dec-3",
+      "rank": 3,
+      "urgency": "OPORTUNIDADE SFS",
+      "title": "Decidir se abre prévia para Lasala (SFS) ou conclui Fila #34–#36 primeiro",
+      "justifyingNumber": "Fila tem 3 pendentes (#34 Galvano Sul, #35 Itracon, #36 STJ · est. 0,9–1,5%) vs Lasala SFS (est. 0,3–0,5%)",
+      "worstCaseRisk": "Abrir novas frentes antes de fechar os 31+ sites já prontos pulveriza foco e queima cota semanal sem retorno financeiro imediato.",
+      "copyCommand": "Executa: pausar novas prévias por 48h e focar 100% em converter os rascunhos prontos; depois finalizar apenas a Lasala em SFS.",
+      "category": "Foco"
+    },
+    {
+      "id": "dec-4",
+      "rank": 4,
+      "urgency": "MATERIAL PRONTO",
+      "title": "Aprovar ou pedir ajustes nos 3 folders de IA (campanha fim de ano)",
+      "justifyingNumber": "3 folders prontos aguardando OK · 0% crédito se aprovar como estão",
+      "worstCaseRisk": "Perder a janela de distribuição de Natal/Ano Novo para contatos locais e WhatsApp.",
+      "copyCommand": "Executa: aprovo os 3 folders de IA, pode preparar o texto curto de legenda para eu postar.",
+      "category": "Marketing"
+    },
+    {
+      "id": "dec-5",
+      "rank": 5,
+      "urgency": "CAIXA / PRAZO",
+      "title": "Garantir postagem da venda Mercado Livre + decidir proposta 99Freelas 807008",
+      "justifyingNumber": "R$ 39,90 confirmados no ML (envio até 05/01/2027) · 3/10 conexões no 99Freelas até 19/01/2027",
+      "worstCaseRisk": "Atraso no ML derruba reputação da conta; deixar proposta 807008 esfriar perde chance de caixa rápido.",
+      "copyCommand": "Executa: revisar a proposta 807008 do 99Freelas e me passar pronta para eu enviar manualmente.",
+      "category": "Receita"
+    }
+  ],
+  "credit": {
+    "plan": "Plano Super 15x",
+    "measuredAt": "24/12/2026 21h21 BRT",
+    "weeklyUsedPct": 18.1,
+    "renewalAt": "30/12/2026 16h49 BRT",
+    "currentBuildCeilingPct": 3.9,
+    "safeWeeklyThresholdPct": 75,
+    "estimatesPerDeliverable": [
+      {
+        "item": "Ajuste cirúrgico em site ou vídeo",
+        "estPct": "0,1% – 0,3%",
+        "minPct": 0.1,
+        "maxPct": 0.3,
+        "tag": "ESTIMATIVA"
+      },
+      {
+        "item": "Prévia de site refinado v2.1 + PDF 1 pág.",
+        "estPct": "0,3% – 0,5%",
+        "minPct": 0.3,
+        "maxPct": 0.5,
+        "tag": "ESTIMATIVA"
+      },
+      {
+        "item": "Rodada 3 empresas da fila (#34–#36)",
+        "estPct": "0,9% – 1,5%",
+        "minPct": 0.9,
+        "maxPct": 1.5,
+        "tag": "ESTIMATIVA"
+      },
+      {
+        "item": "Pacote completo (Site + Análise + Cockpit)",
+        "estPct": "1,5% – 2,5%",
+        "minPct": 1.5,
+        "maxPct": 2.5,
+        "tag": "ESTIMATIVA"
+      }
+    ]
+  },
+  "funnel": {
+    "sitesLive": 43,
+    "cockpitsLive": 17,
+    "analisesLive": 3,
+    "filaProcessed": 33,
+    "filaTotal": 36,
+    "draftsReadyUnsent": 6,
+    "sentCount": 0,
+    "negotiatingCount": 0,
+    "closedCount": 0,
+    "propusRevenueBRL": 0,
+    "otherChannels": [
+      {
+        "channel": "Mercado Livre",
+        "detail": "Venda Folhas de Nêspera",
+        "value": "R$ 39,90",
+        "status": "Enviar até 05/01/2027"
+      },
+      {
+        "channel": "99Freelas",
+        "detail": "Proposta 807008 em rascunho",
+        "value": "3/10 conexões",
+        "status": "Renova 19/01/2027"
+      },
+      {
+        "channel": "Workana",
+        "detail": "Perfil profissional",
+        "value": "Em revisão",
+        "status": "A confirmar aprovação"
+      }
+    ]
+  },
+  "simulatorOptions": [
+    {
+      "id": "sim-cotra-cut",
+      "label": "Cortar 2 trechos de vídeo da Cotracarg",
+      "group": "Conversão imediata",
+      "estPct": 0.2,
+      "companiesUnlocked": 1,
+      "eta": "10 min",
+      "impact": "Libera envio ao Valdecir sem risco de imagem"
+    },
+    {
+      "id": "sim-lasala",
+      "label": "Criar prévia + PDF: Lasala Aduaneira (SFS)",
+      "group": "Prospect 24/12",
+      "estPct": 0.4,
+      "companiesUnlocked": 1,
+      "eta": "20 min",
+      "impact": "Alvo portuário em SFS com site de 2017"
+    },
+    {
+      "id": "sim-fila3",
+      "label": "Concluir Fila #34–#36 (Galvano Sul, Itracon, STJ)",
+      "group": "Fila oficial",
+      "estPct": 1.2,
+      "companiesUnlocked": 3,
+      "eta": "45 min",
+      "impact": "Fecha 36/36 (100%) da fila atual"
+    },
+    {
+      "id": "sim-metal-usi",
+      "label": "Criar prévias: Metalgalvano + Usiprol (24/12)",
+      "group": "Prospects 24/12",
+      "estPct": 0.8,
+      "companiesUnlocked": 2,
+      "eta": "30 min",
+      "impact": "Ataca Araquari e Joinville"
+    },
+    {
+      "id": "sim-backlog-3",
+      "label": "Destravar 3 do backlog (Irmac, FisioForm, COT)",
+      "group": "Backlog",
+      "estPct": 1.2,
+      "companiesUnlocked": 3,
+      "eta": "45 min",
+      "impact": "Amplia portfólio em saúde e indústria"
+    },
+    {
+      "id": "sim-backlog-6",
+      "label": "Destravar 6 do backlog (Cavins a Eisenhaus)",
+      "group": "Backlog",
+      "estPct": 2.2,
+      "companiesUnlocked": 6,
+      "eta": "90 min",
+      "impact": "Alto volume — só recomendado após enviar rascunhos prontos"
+    }
+  ],
+  "timeline": {
+    "days7": [
+      {
+        "date": "23/12",
+        "status": "done",
+        "title": "Checklist Mestre Propus 9/9 + 31 empresas da fila publicadas",
+        "detail": "Prévias v2.1 no ar, pré-filtro público ativo (Glinfértil evitada)."
+      },
+      {
+        "date": "24/12",
+        "status": "done",
+        "title": "Cotracarg v2.2 + Pacote Peixaria do Aroldo + 3 prospects novos",
+        "detail": "Loja virtual com 6 produtos reais, análise e cockpit no ar; Lasala, Metalgalvano e Usiprol auditadas."
+      },
+      {
+        "date": "24/12",
+        "status": "now",
+        "title": "Cockpit Mestre Propus v1 em produção de prévia",
+        "detail": "Central de decisão + leitura JSON ao vivo + simulador de crédito."
+      },
+      {
+        "date": "26/12",
+        "status": "next",
+        "title": "Janela recomendada para envio dos primeiros rascunhos",
+        "detail": "Cotracarg (após corte de vídeo), Peixaria do Aroldo, Academia Garcia e Freitas — mediante autorização."
+      },
+      {
+        "date": "30/12",
+        "status": "upcoming",
+        "title": "Renovação da cota semanal do Plano Super 15x (16h49 BRT)",
+        "detail": "Planejar próximas ondas após medir taxa de resposta do primeiro lote."
+      }
+    ],
+    "days30": [
+      {
+        "date": "26–30/12",
+        "status": "next",
+        "title": "Semana 1 · Disparo autorizado do lote quente + medição de respostas",
+        "detail": "Meta operacional: converter prévias prontas em reuniões antes de abrir 10+ novas prévias."
+      },
+      {
+        "date": "05/01/2027",
+        "status": "upcoming",
+        "title": "Prazo final de envio Mercado Livre (Folhas de Nêspera · R$ 39,90)",
+        "detail": "Postar com folga para preservar reputação da conta."
+      },
+      {
+        "date": "06–12/01",
+        "status": "upcoming",
+        "title": "Semana 2 · Cockpit dedicado apenas para empresas que responderam",
+        "detail": "Regra Propus: site como isca, cockpit apenas para quem demonstrar interesse real."
+      },
+      {
+        "date": "19/01/2027",
+        "status": "upcoming",
+        "title": "Renovação de conexões 99Freelas (hoje 3/10 usadas)",
+        "detail": "Avaliar retorno de propostas enviadas e revisar permanência no Workana."
+      },
+      {
+        "date": "23/01/2027",
+        "status": "upcoming",
+        "title": "Revisão 30 dias · Fase 2 (sincronização automática + WhatsApp interno)",
+        "detail": "Avaliar automação de escrita contínua do JSON e assistente interno mediante aprovação."
+      }
+    ]
+  },
+  "stageCounts": {
+    "pre_filtro": 3,
+    "previa_pronta": 29,
+    "cockpit_pronto": 10,
+    "rascunho_pronto": 7,
+    "aguardando_executa": 12,
+    "enviado": 0,
+    "negociando": 0,
+    "fechado": 0,
+    "evitada": 2
+  },
+  "companies": [
+    {
+      "id": "cotracarg",
+      "name": "Cotracarg · Transportes e Logística Portuária",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Logística Portuária",
+      "stage": "rascunho_pronto",
+      "source": "previas/ + rascunho WhatsApp",
+      "siteUrl": "https://propus.ia.br/previas/site-cotracarg/",
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-cotracarg/",
+      "analiseUrl": "https://propus.ia.br/previas/analise-cotracarg/",
+      "note": "Site v2.2 + cockpit + análise no ar. Rascunho para Valdecir pronto (sugestão de envio: 26–27/12). Ressalva: cortar 2 trechos de vídeo com pessoas; horários de fim de semana a confirmar.",
+      "priority": "alta"
+    },
+    {
+      "id": "peixaria-aroldo",
+      "name": "Peixaria do Aroldo",
+      "city": "São Francisco do Sul/SC (Acaraí)",
+      "sector": "Comércio & Pescados",
+      "stage": "cockpit_pronto",
+      "source": "previas/ (24/12)",
+      "siteUrl": "https://propus.ia.br/previas/site-peixaria-aroldo/",
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-peixaria-aroldo/",
+      "analiseUrl": "https://propus.ia.br/previas/analise-peixaria-aroldo/",
+      "note": "Site com loja virtual (6 produtos reais) + análise + cockpit publicados em 24/12. Ressalva: divergência de horário Google × Instagram (confirmar antes de abordar pós-Natal).",
+      "priority": "alta"
+    },
+    {
+      "id": "siloti",
+      "name": "Grupo Siloti",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Agronegócio & Logística",
+      "stage": "cockpit_pronto",
+      "source": "previas/",
+      "siteUrl": "https://propus.ia.br/previas/site-siloti/",
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-siloti/",
+      "analiseUrl": null,
+      "note": "Site refinado e cockpit operacional no ar. Pronto para etapa de rascunho/abordagem.",
+      "priority": "alta"
+    },
+    {
+      "id": "academia-garcia",
+      "name": "Academia Garcia",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Saúde & Fitness",
+      "stage": "rascunho_pronto",
+      "source": "previas/ + rascunho",
+      "siteUrl": "https://propus.ia.br/previas/site-academia-garcia/",
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-academia-garcia/",
+      "analiseUrl": null,
+      "note": "Site + cockpit no ar. Rascunho de abordagem e proposta de contrato aguardando decisão do Ricardo.",
+      "priority": "alta"
+    },
+    {
+      "id": "freitas",
+      "name": "Freitas Distribuidora",
+      "city": "Araquari/SC",
+      "sector": "Distribuição & Logística",
+      "stage": "rascunho_pronto",
+      "source": "previas/ + rascunho",
+      "siteUrl": "https://propus.ia.br/previas/site-freitas/",
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-freitas/",
+      "analiseUrl": null,
+      "note": "Site + cockpits multi-CD e Araquari no ar. Rascunho não enviado aguardando autorização.",
+      "priority": "alta"
+    },
+    {
+      "id": "logimodal",
+      "name": "Logimodal",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Logística Portuária",
+      "stage": "rascunho_pronto",
+      "source": "previas/ + rascunho",
+      "siteUrl": "https://propus.ia.br/previas/site-logimodal/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Prévia de site no ar e rascunho pronto aguardando autorização de envio.",
+      "priority": "media"
+    },
+    {
+      "id": "lla-armazens",
+      "name": "L.L.A. Armazéns Gerais",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Armazenagem Portuária",
+      "stage": "rascunho_pronto",
+      "source": "previas/ + rascunho",
+      "siteUrl": "https://propus.ia.br/previas/site-lla-armazens/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Prévia de site no ar e rascunho pronto aguardando autorização de envio.",
+      "priority": "media"
+    },
+    {
+      "id": "ourofertil",
+      "name": "Ourofértil",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Fertilizantes & Agro",
+      "stage": "cockpit_pronto",
+      "source": "previas/",
+      "siteUrl": null,
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-ourofertil/",
+      "analiseUrl": null,
+      "note": "Cockpit executivo multi-unidades no ar (referência visual de marca).",
+      "priority": "media"
+    },
+    {
+      "id": "primeway-logistica",
+      "name": "Primeway Logística",
+      "city": "Araquari/SC",
+      "sector": "Logística & Transporte",
+      "stage": "cockpit_pronto",
+      "source": "previas/",
+      "siteUrl": "https://propus.ia.br/previas/site-primeway-logistica/",
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-primeway-logistica/",
+      "analiseUrl": null,
+      "note": "Site e cockpit mini-TMS no ar.",
+      "priority": "media"
+    },
+    {
+      "id": "iss",
+      "name": "ISS · Operações & Segurança Portuária",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Portos & Segurança",
+      "stage": "cockpit_pronto",
+      "source": "previas/",
+      "siteUrl": "https://propus.ia.br/previas/site-iss-9m4p2v/",
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-iss-v2-3r9k5m/",
+      "analiseUrl": "https://propus.ia.br/previas/analise-iss/",
+      "note": "Site, análise e cockpit v2 no ar. Domínio/Sidney pendente de decisão.",
+      "priority": "media"
+    },
+    {
+      "id": "paula-huller",
+      "name": "Paula Huller Confeitaria",
+      "city": "Joinville/SC",
+      "sector": "Alimentos & Confeitaria",
+      "stage": "cockpit_pronto",
+      "source": "previas/",
+      "siteUrl": "https://propus.ia.br/previas/site-paula-huller/",
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-paula-huller-tmdmy3/",
+      "analiseUrl": null,
+      "note": "Site com montador interativo de bolo + cockpit no ar.",
+      "priority": "media"
+    },
+    {
+      "id": "ig-td",
+      "name": "I&G Transmissão e Distribuição de Energia",
+      "city": "Joinville/SC",
+      "sector": "Energia & Engenharia",
+      "stage": "cockpit_pronto",
+      "source": "previas/",
+      "siteUrl": "https://propus.ia.br/previas/site-ig-td/",
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-ig-td/",
+      "analiseUrl": null,
+      "note": "Site e cockpit no ar.",
+      "priority": "baixa"
+    },
+    {
+      "id": "master-operacoes",
+      "name": "Master Operações Portuárias",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Operações Portuárias",
+      "stage": "cockpit_pronto",
+      "source": "previas/",
+      "siteUrl": null,
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-master/",
+      "analiseUrl": null,
+      "note": "Cockpit multi-portos no ar.",
+      "priority": "baixa"
+    },
+    {
+      "id": "terlogs-sfs",
+      "name": "Terlogs Terminal Marítimo",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Terminal Portuário",
+      "stage": "cockpit_pronto",
+      "source": "previas/",
+      "siteUrl": null,
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-terlogs-sfs/",
+      "analiseUrl": null,
+      "note": "Cockpit portuário no ar.",
+      "priority": "baixa"
+    },
+    {
+      "id": "eleva-quimica",
+      "name": "Eleva Química",
+      "city": "Região Norte SC",
+      "sector": "Indústria Química",
+      "stage": "cockpit_pronto",
+      "source": "previas/",
+      "siteUrl": null,
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-eleva-quimica/",
+      "analiseUrl": null,
+      "note": "Cockpit industrial no ar.",
+      "priority": "baixa"
+    },
+    {
+      "id": "sflog",
+      "name": "SFLOG · São Francisco Logística e Armazéns Gerais",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Logística & Comércio Exterior",
+      "stage": "previa_pronta",
+      "source": "fila-5-empresas/status.json (#1)",
+      "siteUrl": "https://propus.ia.br/previas/site-sflog/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #1 · Prévia publicada e auditada.",
+      "priority": "baixa"
+    },
+    {
+      "id": "sulmare",
+      "name": "Sulmare Serviços Marítimos S/A",
+      "city": "Paranaguá/PR",
+      "sector": "Logística & Comércio Exterior",
+      "stage": "previa_pronta",
+      "source": "fila-5-empresas/status.json (#2)",
+      "siteUrl": "https://propus.ia.br/previas/site-sulmare/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #2 · Prévia publicada e auditada.",
+      "priority": "baixa"
+    },
+    {
+      "id": "tecnogran",
+      "name": "Tecnogran Agronutrientes Ltda",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Agronegócio",
+      "stage": "previa_pronta",
+      "source": "fila-5-empresas/status.json (#3)",
+      "siteUrl": "https://propus.ia.br/previas/site-tecnogran/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #3 · Prévia publicada e auditada.",
+      "priority": "baixa"
+    },
+    {
+      "id": "glinfertil",
+      "name": "Glinfértil Fertilizantes",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Agronegócio",
+      "stage": "evitada",
+      "source": "fila-5-empresas/status.json (#4)",
+      "siteUrl": null,
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #4 · Evitada no pré-filtro público de risco (restrição relevante).",
+      "priority": "baixa"
+    },
+    {
+      "id": "clinica-ceipe",
+      "name": "Clínica CEIPE",
+      "city": "Joinville/SC",
+      "sector": "Saúde",
+      "stage": "previa_pronta",
+      "source": "fila-5-empresas/status.json (#5)",
+      "siteUrl": "https://propus.ia.br/previas/site-clinica-ceipe/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #5 · Prévia publicada e auditada.",
+      "priority": "baixa"
+    },
+    {
+      "id": "alberton-usinagem",
+      "name": "Alberton Usinagem",
+      "city": "Araquari/SC (BR-280 · eixo Araquari–Joinville–SFS)",
+      "sector": "Metalurgia & Usinagem",
+      "stage": "previa_pronta",
+      "source": "fila-5-empresas/status.json (#6)",
+      "siteUrl": "https://propus.ia.br/previas/site-alberton-usinagem/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #6 · Prévia publicada e auditada.",
+      "priority": "baixa"
+    },
+    {
+      "id": "rf-log",
+      "name": "R & F Log · Transportadora de Cargas",
+      "city": "Itajaí / Navegantes/SC",
+      "sector": "Logística & Comércio Exterior",
+      "stage": "previa_pronta",
+      "source": "fila-5-empresas/status.json (#7)",
+      "siteUrl": "https://propus.ia.br/previas/site-rf-log/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #7 · Prévia publicada e auditada.",
+      "priority": "baixa"
+    },
+    {
+      "id": "cacer-despachante",
+      "name": "Cacer Comissária · Despachante Aduaneiro",
+      "city": "Itajaí e São Francisco do Sul/SC",
+      "sector": "Logística & Comércio Exterior",
+      "stage": "previa_pronta",
+      "source": "fila-5-empresas/status.json (#8)",
+      "siteUrl": "https://propus.ia.br/previas/site-cacer-despachante/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #8 · Prévia publicada e auditada.",
+      "priority": "baixa"
+    },
+    {
+      "id": "gtf-ferramentaria",
+      "name": "GTF Ferramentaria (GTF Industrial)",
+      "city": "Joinville/SC",
+      "sector": "Metalurgia & Usinagem",
+      "stage": "previa_pronta",
+      "source": "fila-5-empresas/status.json (#9)",
+      "siteUrl": "https://propus.ia.br/previas/site-gtf-ferramentaria/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #9 · Prévia publicada e auditada.",
+      "priority": "baixa"
+    },
+    {
+      "id": "fb-moldes",
+      "name": "FB Moldes · Fábrica Brasileira de Moldes",
+      "city": "Joinville/SC",
+      "sector": "Metalurgia & Usinagem",
+      "stage": "previa_pronta",
+      "source": "fila-5-empresas/status.json (#10)",
+      "siteUrl": "https://propus.ia.br/previas/site-fb-moldes/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #10 · Prévia publicada e auditada.",
+      "priority": "baixa"
+    },
+    {
+      "id": "perfecton-usinagem",
+      "name": "Perfecton Usinagem e Caldeiraria",
+      "city": "Joinville/SC",
+      "sector": "Metalurgia & Usinagem",
+      "stage": "previa_pronta",
+      "source": "fila-5-empresas/status.json (#11)",
+      "siteUrl": "https://propus.ia.br/previas/site-perfecton-usinagem/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #11 · Prévia publicada e auditada.",
+      "priority": "baixa"
+    },
+    {
+      "id": "automacao-joinville",
+      "name": "Automação Joinville",
+      "city": "Joinville/SC",
+      "sector": "Automação & Industrial",
+      "stage": "previa_pronta",
+      "source": "fila-5-empresas/status.json (#12)",
+      "siteUrl": "https://propus.ia.br/previas/site-automacao-joinville/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #12 · Prévia publicada e auditada.",
+      "priority": "baixa"
+    },
+    {
+      "id": "forte-logistica",
+      "name": "Forte Logística",
+      "city": "Itajaí/SC",
+      "sector": "Logística & Comércio Exterior",
+      "stage": "previa_pronta",
+      "source": "fila-5-empresas/status.json (#13)",
+      "siteUrl": "https://propus.ia.br/previas/site-forte-logistica/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #13 · Prévia publicada e auditada.",
+      "priority": "baixa"
+    },
+    {
+      "id": "acel-equipamentos",
+      "name": "ACEL Equipamentos Pneumáticos e Hidráulicos",
+      "city": "Joinville/SC",
+      "sector": "Automação & Industrial",
+      "stage": "previa_pronta",
+      "source": "fila-5-empresas/status.json (#14)",
+      "siteUrl": "https://propus.ia.br/previas/site-acel-equipamentos/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #14 · Prévia publicada e auditada.",
+      "priority": "baixa"
+    },
+    {
+      "id": "macsul-servicos",
+      "name": "Macsul Serviços · Construção e Reparo Naval e Industrial",
+      "city": "Navegantes/SC",
+      "sector": "Indústria & Serviços",
+      "stage": "previa_pronta",
+      "source": "fila-5-empresas/status.json (#15)",
+      "siteUrl": "https://propus.ia.br/previas/site-macsul-servicos/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #15 · Prévia publicada e auditada.",
+      "priority": "baixa"
+    },
+    {
+      "id": "dcp-estruturas",
+      "name": "DCP Estruturas Metálicas",
+      "city": "Pinhais/PR",
+      "sector": "Metalurgia & Usinagem",
+      "stage": "previa_pronta",
+      "source": "fila-5-empresas/status.json (#16)",
+      "siteUrl": "https://propus.ia.br/previas/site-dcp-estruturas/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #16 · Prévia publicada e auditada.",
+      "priority": "baixa"
+    },
+    {
+      "id": "nf-caldeiraria",
+      "name": "NF Caldeiraria e Montagens Industriais",
+      "city": "Jaraguá do Sul/SC",
+      "sector": "Metalurgia & Usinagem",
+      "stage": "previa_pronta",
+      "source": "fila-5-empresas/status.json (#17)",
+      "siteUrl": "https://propus.ia.br/previas/site-nf-caldeiraria/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #17 · Prévia publicada e auditada.",
+      "priority": "baixa"
+    },
+    {
+      "id": "hj-metalurgica",
+      "name": "HJ Serralheria e Metalúrgica",
+      "city": "São José dos Pinhais/PR",
+      "sector": "Metalurgia & Usinagem",
+      "stage": "previa_pronta",
+      "source": "fila-5-empresas/status.json (#18)",
+      "siteUrl": "https://propus.ia.br/previas/site-hj-metalurgica/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #18 · Prévia publicada e auditada.",
+      "priority": "baixa"
+    },
+    {
+      "id": "atriumetal",
+      "name": "Atriumetal Caldeiraria Industrial",
+      "city": "Araquari/SC",
+      "sector": "Metalurgia & Usinagem",
+      "stage": "previa_pronta",
+      "source": "fila-5-empresas/status.json (#19)",
+      "siteUrl": "https://propus.ia.br/previas/site-atriumetal/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #19 · Prévia publicada e auditada.",
+      "priority": "baixa"
+    },
+    {
+      "id": "sds-automacao",
+      "name": "SDS Automação Industrial",
+      "city": "Jaraguá do Sul/SC",
+      "sector": "Automação & Industrial",
+      "stage": "previa_pronta",
+      "source": "fila-5-empresas/status.json (#20)",
+      "siteUrl": "https://propus.ia.br/previas/site-sds-automacao/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #20 · Prévia publicada e auditada.",
+      "priority": "baixa"
+    },
+    {
+      "id": "h7-ferramentaria",
+      "name": "H7 Usinagem e Ferramentaria",
+      "city": "Jaraguá do Sul/SC",
+      "sector": "Metalurgia & Usinagem",
+      "stage": "evitada",
+      "source": "fila-5-empresas/status.json (#21)",
+      "siteUrl": null,
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #21 · Pulada por decisão do Ricardo.",
+      "priority": "baixa"
+    },
+    {
+      "id": "navetec-maritima",
+      "name": "Navetec Marítima · Comércio e Reparo Naval",
+      "city": "Paranaguá/PR (atuação em Paranaguá, São Francisco do Sul e Itajaí)",
+      "sector": "Logística & Comércio Exterior",
+      "stage": "previa_pronta",
+      "source": "fila-5-empresas/status.json (#22)",
+      "siteUrl": "https://propus.ia.br/previas/site-navetec-maritima/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #22 · Prévia publicada e auditada.",
+      "priority": "baixa"
+    },
+    {
+      "id": "canal-sueste",
+      "name": "Canal Sueste · Assessoria Aduaneira",
+      "city": "Paranaguá/PR",
+      "sector": "Logística & Comércio Exterior",
+      "stage": "previa_pronta",
+      "source": "fila-5-empresas/status.json (#23)",
+      "siteUrl": "https://propus.ia.br/previas/site-canal-sueste/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #23 · Prévia publicada e auditada.",
+      "priority": "baixa"
+    },
+    {
+      "id": "logiscal",
+      "name": "Logiscal · Pallets e Produtos Logísticos",
+      "city": "Curitiba/PR (CIC)",
+      "sector": "Logística & Comércio Exterior",
+      "stage": "previa_pronta",
+      "source": "fila-5-empresas/status.json (#24)",
+      "siteUrl": "https://propus.ia.br/previas/site-logiscal/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #24 · Prévia publicada e auditada.",
+      "priority": "baixa"
+    },
+    {
+      "id": "impa-moldes",
+      "name": "IMPA · Indústria de Moldes para Plástico e Alumínio",
+      "city": "Joinville/SC",
+      "sector": "Metalurgia & Usinagem",
+      "stage": "previa_pronta",
+      "source": "fila-5-empresas/status.json (#25)",
+      "siteUrl": "https://propus.ia.br/previas/site-impa-moldes/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #25 · Prévia publicada e auditada.",
+      "priority": "baixa"
+    },
+    {
+      "id": "unimatriz-ferramentaria",
+      "name": "Unimatriz Ferramentaria e Usinagem",
+      "city": "Joinville/SC",
+      "sector": "Metalurgia & Usinagem",
+      "stage": "previa_pronta",
+      "source": "fila-5-empresas/status.json (#26)",
+      "siteUrl": "https://propus.ia.br/previas/site-unimatriz-ferramentaria/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #26 · Prévia publicada e auditada.",
+      "priority": "baixa"
+    },
+    {
+      "id": "lopes-adao-aduaneira",
+      "name": "Lopes Adão · Assessoria Aduaneira",
+      "city": "Itajaí/SC",
+      "sector": "Logística & Comércio Exterior",
+      "stage": "previa_pronta",
+      "source": "fila-5-empresas/status.json (#27)",
+      "siteUrl": "https://propus.ia.br/previas/site-lopes-adao-aduaneira/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #27 · Prévia publicada e auditada.",
+      "priority": "baixa"
+    },
+    {
+      "id": "union-moldes",
+      "name": "Union Indústria de Moldes",
+      "city": "Joinville/SC",
+      "sector": "Metalurgia & Usinagem",
+      "stage": "previa_pronta",
+      "source": "fila-5-empresas/status.json (#28)",
+      "siteUrl": "https://propus.ia.br/previas/site-union-moldes/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #28 · Prévia publicada e auditada.",
+      "priority": "baixa"
+    },
+    {
+      "id": "venus-comissaria",
+      "name": "Vênus Comissária de Despachos Aduaneiros",
+      "city": "Itajaí/SC",
+      "sector": "Logística & Comércio Exterior",
+      "stage": "previa_pronta",
+      "source": "fila-5-empresas/status.json (#29)",
+      "siteUrl": "https://propus.ia.br/previas/site-venus-comissaria/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #29 · Prévia publicada e auditada.",
+      "priority": "baixa"
+    },
+    {
+      "id": "fortunato-estruturas",
+      "name": "Fortunato Estruturas Metálicas · Obras Industriais",
+      "city": "Curitiba/PR (CIC)",
+      "sector": "Metalurgia & Usinagem",
+      "stage": "previa_pronta",
+      "source": "fila-5-empresas/status.json (#30)",
+      "siteUrl": "https://propus.ia.br/previas/site-fortunato-estruturas/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #30 · Prévia publicada e auditada.",
+      "priority": "baixa"
+    },
+    {
+      "id": "metal-martins",
+      "name": "Metal Martins · Galpões e Estruturas Metálicas",
+      "city": "Araquari/SC (Porto Grande)",
+      "sector": "Metalurgia & Usinagem",
+      "stage": "previa_pronta",
+      "source": "fila-5-empresas/status.json (#31)",
+      "siteUrl": "https://propus.ia.br/previas/site-metal-martins/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #31 · Prévia publicada e auditada.",
+      "priority": "baixa"
+    },
+    {
+      "id": "fertools-usinagem",
+      "name": "Fertools · Usinagem e Ferramentaria",
+      "city": "Joinville/SC (Vila Nova)",
+      "sector": "Metalurgia & Usinagem",
+      "stage": "rascunho_pronto",
+      "source": "fila-5-empresas/status.json (#32)",
+      "siteUrl": "https://propus.ia.br/previas/site-fertools-usinagem/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #32 · Prévia no ar + rascunho pronto aguardando autorização.",
+      "priority": "media"
+    },
+    {
+      "id": "vrm-ferramentaria",
+      "name": "VRM Ferramentaria",
+      "city": "Joinville/SC (Anita Garibaldi)",
+      "sector": "Metalurgia & Usinagem",
+      "stage": "rascunho_pronto",
+      "source": "fila-5-empresas/status.json (#33)",
+      "siteUrl": "https://propus.ia.br/previas/site-vrm-ferramentaria/",
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #33 · Prévia no ar + rascunho pronto aguardando autorização.",
+      "priority": "media"
+    },
+    {
+      "id": "galvano-sul",
+      "name": "Galvano Sul · Estruturas Metálicas",
+      "city": "Jaraguá do Sul/SC (Três Rios do Sul)",
+      "sector": "Metalurgia & Usinagem",
+      "stage": "aguardando_executa",
+      "source": "fila-5-empresas/status.json (#34)",
+      "siteUrl": null,
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #34 · Aguardando comando \"executa\" para produzir prévia e PDF.",
+      "priority": "media"
+    },
+    {
+      "id": "itracon-transportes",
+      "name": "Itracon · Itajaí Transportes de Containers",
+      "city": "Itajaí/SC (Cordeiros)",
+      "sector": "Logística & Comércio Exterior",
+      "stage": "aguardando_executa",
+      "source": "fila-5-empresas/status.json (#35)",
+      "siteUrl": null,
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #35 · Aguardando comando \"executa\" para produzir prévia e PDF.",
+      "priority": "media"
+    },
+    {
+      "id": "stj-ferramentaria",
+      "name": "STJ Ferramentaria · Usinagem e Manutenção Industrial",
+      "city": "Joinville/SC (Itinga)",
+      "sector": "Metalurgia & Usinagem",
+      "stage": "aguardando_executa",
+      "source": "fila-5-empresas/status.json (#36)",
+      "siteUrl": null,
+      "cockpitUrl": null,
+      "analiseUrl": null,
+      "note": "Fila #36 · Aguardando comando \"executa\" para produzir prévia e PDF.",
+      "priority": "media"
+    },
+    {
+      "id": "lasala",
+      "name": "Lasala Assessoria Aduaneira e Logística",
+      "city": "São Francisco do Sul/SC",
+      "sector": "Comércio Exterior",
+      "stage": "pre_filtro",
+      "note": "Prospect 24/12 (prioritário SFS/porto). Site de 2017 em tabelas, WhatsApp sem clique, sem formulário.",
+      "priority": "alta",
+      "source": "ondas 24/12 + backlog",
+      "siteUrl": null,
+      "cockpitUrl": null,
+      "analiseUrl": null
+    },
+    {
+      "id": "metalgalvano",
+      "name": "Metalgalvano Estruturas Metálicas",
+      "city": "Araquari/SC",
+      "sector": "Estruturas Metálicas",
+      "stage": "pre_filtro",
+      "note": "Prospect 24/12. Sem botão WhatsApp/formulário, seções vazias e sem meta SEO.",
+      "priority": "media",
+      "source": "ondas 24/12 + backlog",
+      "siteUrl": null,
+      "cockpitUrl": null,
+      "analiseUrl": null
+    },
+    {
+      "id": "usiprol",
+      "name": "Usiprol Usinagem Industrial",
+      "city": "Joinville/SC",
+      "sector": "Usinagem Industrial",
+      "stage": "pre_filtro",
+      "note": "Prospect 24/12. Links inseguros HTTP, código vazado no topo, rodapé em 2020.",
+      "priority": "media",
+      "source": "ondas 24/12 + backlog",
+      "siteUrl": null,
+      "cockpitUrl": null,
+      "analiseUrl": null
+    },
+    {
+      "id": "irmac",
+      "name": "Irmac",
+      "city": "Norte SC (a confirmar)",
+      "sector": "Industrial",
+      "stage": "aguardando_executa",
+      "note": "Prévia na fila aguardando comando executa.",
+      "priority": "baixa",
+      "source": "ondas 24/12 + backlog",
+      "siteUrl": null,
+      "cockpitUrl": null,
+      "analiseUrl": null
+    },
+    {
+      "id": "fisioform",
+      "name": "FisioForm",
+      "city": "Norte SC (a confirmar)",
+      "sector": "Saúde & Fisioterapia",
+      "stage": "aguardando_executa",
+      "note": "Prévia na fila aguardando comando executa.",
+      "priority": "baixa",
+      "source": "ondas 24/12 + backlog",
+      "siteUrl": null,
+      "cockpitUrl": null,
+      "analiseUrl": null
+    },
+    {
+      "id": "cot-joinville",
+      "name": "COT Joinville",
+      "city": "Joinville/SC",
+      "sector": "Saúde & Ortopedia",
+      "stage": "aguardando_executa",
+      "note": "Prévia na fila aguardando comando executa.",
+      "priority": "baixa",
+      "source": "ondas 24/12 + backlog",
+      "siteUrl": null,
+      "cockpitUrl": null,
+      "analiseUrl": null
+    },
+    {
+      "id": "cavins",
+      "name": "Cavins",
+      "city": "Norte SC (a confirmar)",
+      "sector": "Comércio / Serviços",
+      "stage": "aguardando_executa",
+      "note": "Prévia na fila aguardando comando executa.",
+      "priority": "baixa",
+      "source": "ondas 24/12 + backlog",
+      "siteUrl": null,
+      "cockpitUrl": null,
+      "analiseUrl": null
+    },
+    {
+      "id": "prosul",
+      "name": "Prosul",
+      "city": "SC (a confirmar)",
+      "sector": "Engenharia & Serviços",
+      "stage": "aguardando_executa",
+      "note": "Prévia na fila aguardando comando executa.",
+      "priority": "baixa",
+      "source": "ondas 24/12 + backlog",
+      "siteUrl": null,
+      "cockpitUrl": null,
+      "analiseUrl": null
+    },
+    {
+      "id": "colzani",
+      "name": "Colzani",
+      "city": "Norte SC (a confirmar)",
+      "sector": "Industrial / Comercial",
+      "stage": "aguardando_executa",
+      "note": "Prévia na fila aguardando comando executa.",
+      "priority": "baixa",
+      "source": "ondas 24/12 + backlog",
+      "siteUrl": null,
+      "cockpitUrl": null,
+      "analiseUrl": null
+    },
+    {
+      "id": "steel-tech",
+      "name": "Steel Tech",
+      "city": "Norte SC (a confirmar)",
+      "sector": "Metalurgia",
+      "stage": "aguardando_executa",
+      "note": "Prévia na fila aguardando comando executa.",
+      "priority": "baixa",
+      "source": "ondas 24/12 + backlog",
+      "siteUrl": null,
+      "cockpitUrl": null,
+      "analiseUrl": null
+    },
+    {
+      "id": "grampel",
+      "name": "Grampel",
+      "city": "Norte SC (a confirmar)",
+      "sector": "Industrial",
+      "stage": "aguardando_executa",
+      "note": "Prévia na fila aguardando comando executa.",
+      "priority": "baixa",
+      "source": "ondas 24/12 + backlog",
+      "siteUrl": null,
+      "cockpitUrl": null,
+      "analiseUrl": null
+    },
+    {
+      "id": "eisenhaus",
+      "name": "Eisenhaus",
+      "city": "Norte SC (a confirmar)",
+      "sector": "Metalurgia / Estruturas",
+      "stage": "aguardando_executa",
+      "note": "Prévia na fila aguardando comando executa.",
+      "priority": "baixa",
+      "source": "ondas 24/12 + backlog",
+      "siteUrl": null,
+      "cockpitUrl": null,
+      "analiseUrl": null
+    }
+  ]
+}
