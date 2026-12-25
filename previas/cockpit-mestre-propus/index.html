@@ -251,6 +251,16 @@
     @media(max-width:1024px){.exec-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
     @media(max-width:600px){.exec-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.exec-card{padding:12px}.exec-card:last-child{grid-column:1 / -1}}
     @media(prefers-reduced-motion:reduce){.exec-card{transition:none}.exec-card:hover{transform:none}}
+  
+    .vd{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.74rem;font-weight:700;border:1px solid var(--line2);white-space:nowrap}
+    .vd-site_vale{color:#7dd3fc;border-color:rgba(56,189,248,.45);background:rgba(56,189,248,.1)}
+    .vd-cockpit_vale{color:var(--gold-soft);border-color:rgba(232,186,85,.45);background:rgba(232,186,85,.1)}
+    .vd-site_e_cockpit{color:#86efac;border-color:rgba(74,222,128,.4);background:rgba(74,222,128,.1)}
+    .vd-nao_conforme{color:#fca5a5;border-color:rgba(248,113,113,.45);background:rgba(127,29,29,.25)}
+    .vd-motivo{display:block;color:var(--mut);font-size:.76rem;margin-top:4px;max-width:320px;line-height:1.35}
+    .exec-card.nc .exec-val{color:#fca5a5}
+    @media(min-width:1025px){.exec-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+    @media(max-width:600px){.exec-card:last-child{grid-column:auto}}
   </style>
 </head>
 <body>
@@ -570,7 +580,7 @@
       </div>
       <div class="chips" id="clientsStatus" role="group" aria-label="Filtrar clientes por status da proposta"></div>
       <table class="cl-table">
-        <thead><tr><th>Nº</th><th>Empresa</th><th>Data da entrega</th><th>O que foi entregue</th><th>Status da proposta</th></tr></thead>
+        <thead><tr><th>Nº</th><th>Empresa</th><th>Data da entrega</th><th>O que foi entregue</th><th>Status da proposta</th><th>Veredito</th></tr></thead>
         <tbody id="clientsBody"></tbody>
       </table>
     </div>
@@ -596,6 +606,6 @@
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=20261224e" defer></script>
+  <script src="app.js?v=20261224f" defer></script>
 </body>
 </html>

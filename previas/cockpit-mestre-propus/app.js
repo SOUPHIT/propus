@@ -506,6 +506,20 @@
     if (!list.length) return "<span style=\"color:var(--dim)\">" + (c.stage === "evitada" ? "Evitada · sem entrega" : "Sem prévia publicada") + "</span>";
     return "<div class=\"cl-links\">" + list.map((e) => "<a class=\"btn btn-sm\" href=\"" + esc(e.url) + "\" target=\"_blank\" rel=\"noopener\">" + esc(e.tipo) + "</a>").join("") + "</div>";
   }
+
+  // ===== v1.6: veredito =====
+  const VERD_LABELS = { site_vale: "Site vale", cockpit_vale: "Cockpit vale", site_e_cockpit: "Site e cockpit", nao_conforme: "Não conforme" };
+  function verdictOf(c) {
+    if (c.veredito && VERD_LABELS[c.veredito]) return c.veredito;
+    if (c.stage === "evitada") return "nao_conforme";
+    return c.recomendacao === "cockpit" ? "cockpit_vale" : c.recomendacao === "site+cockpit" ? "site_e_cockpit" : "site_vale";
+  }
+  function verdictMotivo(c) { return c.veredito_motivo || (verdictOf(c) === "nao_conforme" ? "Motivo não registrado" : ""); }
+  function verdictHtml(c) {
+    const v = verdictOf(c);
+    const mot = v === "nao_conforme" ? "<span class=\"vd-motivo\">" + esc(verdictMotivo(c)) + "</span>" : "";
+    return "<span class=\"vd vd-" + v + "\">" + esc(VERD_LABELS[v]) + "</span>" + mot;
+  }
   function renderClients() {
     ensureOrder();
     const all = orderedCompanies();
@@ -528,8 +542,9 @@
       "<td><button class=\"cl-name\" type=\"button\" data-goto=\"" + esc(c.id) + "\">" + esc(c.name) + "</button><span class=\"cl-city\">" + esc(c.city) + "</span></td>" +
       "<td data-l=\"Entrega\">" + fmtEntrega(c) + "</td>" +
       "<td data-l=\"Entregue\">" + entregasHtml(c) + "</td>" +
-      "<td data-l=\"Proposta\"><span class=\"badge st-" + statusOf(c) + "\">" + esc(STATUS_LABELS[statusOf(c)]) + "</span></td></tr>"
-    ).join("") : "<tr><td colspan=\"5\" style=\"text-align:center;color:var(--mut)\">Nenhuma empresa encontrada com esse filtro.</td></tr>";
+      "<td data-l=\"Proposta\"><span class=\"badge st-" + statusOf(c) + "\">" + esc(STATUS_LABELS[statusOf(c)]) + "</span></td>" +
+      "<td data-l=\"Veredito\">" + verdictHtml(c) + "</td></tr>"
+    ).join("") : "<tr><td colspan=\"6\" style=\"text-align:center;color:var(--mut)\">Nenhuma empresa encontrada com esse filtro.</td></tr>";
   }
   function gotoCompany(id) {
     const dlg = $("clientsDlg");
@@ -669,7 +684,7 @@
 
   // ===== v1.5: painel executivo =====
   let clientsKind = "all";
-  const KIND_LABELS = { all: "Todas as empresas", sites: "Sites feitos", cockpits: "Cockpits feitos", analises: "Análises feitas", preparadas: "Propostas preparadas", evitadas: "Evitadas no pré-filtro" };
+  const KIND_LABELS = { all: "Todas as empresas", sites: "Sites feitos", cockpits: "Cockpits feitos", analises: "Análises feitas", preparadas: "Propostas preparadas", evitadas: "Evitadas no pré-filtro", nao_conformes: "Não conformes" };
   function entTipos(c) { return (Array.isArray(c.entregas) ? c.entregas : []).map((e) => String(e.tipo || "").toLowerCase()); }
   function hasSite(c) { return !!c.siteUrl || entTipos(c).some((t) => t.startsWith("site") || t.startsWith("prévia antiga")); }
   function hasCockpit(c) { return !!c.cockpitUrl || entTipos(c).some((t) => t.includes("cockpit")); }
@@ -682,6 +697,7 @@
     if (k === "analises") return hasAnalise(c);
     if (k === "preparadas") return propostaPreparada(c);
     if (k === "evitadas") return c.stage === "evitada";
+    if (k === "nao_conformes") return verdictOf(c) === "nao_conforme";
     return true;
   }
   function renderExecPanel() {
@@ -696,12 +712,13 @@
       ["cockpits", "Cockpits feitos", n("cockpits"), "cockpit publicado"],
       ["analises", "Análises feitas", n("analises"), "página de análise ou PDF executivo"],
       ["preparadas", "Propostas preparadas", n("preparadas"), sent + " enviadas · " + closed + " fechadas"],
+      ["nao_conformes", "Não conformes", n("nao_conformes"), "restrição encontrada · ver motivo na lista"],
     ];
     $("execGrid").innerHTML = cards.map(([k, l, v, s]) =>
-      "<button class=\"exec-card" + (clientsKind === k && k !== "all" ? " active" : "") + "\" type=\"button\" data-kind=\"" + k + "\" data-track=\"painel_" + k + "\" aria-label=\"" + esc(l + ": " + v + ". " + s + ". Abrir a tabela Todos os clientes filtrada.") + "\">" +
+      "<button class=\"exec-card" + (k === "nao_conformes" ? " nc" : "") + (clientsKind === k && k !== "all" ? " active" : "") + "\" type=\"button\" data-kind=\"" + k + "\" data-track=\"painel_" + k + "\" aria-label=\"" + esc(l + ": " + v + ". " + s + ". Abrir a tabela Todos os clientes filtrada.") + "\">" +
       "<span class=\"exec-label\">" + esc(l) + "</span><span class=\"exec-val\">" + v + "</span><span class=\"exec-sub\">" + esc(s) + "</span><span class=\"exec-hint\">Ver na tabela</span></button>"
     ).join("");
-    window.__execDebug = { pesquisadas: cs.length, evitadas: evit, sites: n("sites"), cockpits: n("cockpits"), analises: n("analises"), preparadas: n("preparadas"), enviadas: sent, fechadas: closed };
+    window.__execDebug = { pesquisadas: cs.length, evitadas: evit, sites: n("sites"), cockpits: n("cockpits"), analises: n("analises"), preparadas: n("preparadas"), nao_conformes: n("nao_conformes"), enviadas: sent, fechadas: closed };
   }
   $("execGrid").addEventListener("click", (e) => {
     const b = e.target.closest("[data-kind]"); if (!b) return;

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "1.5.0",
+    "version": "1.6.0",
     "generatedAt": "2026-12-24T21:52:00-03:00",
     "timezone": "America/Sao_Paulo",
     "refreshIntervalSeconds": 60,
@@ -9,7 +9,8 @@
     "proposalFieldsNote": "Campos por empresa: status_proposta (nao_enviada|enviada|fechada), faixa_faturamento, recomendacao (site|cockpit|site+cockpit), preco_sugerido, concluido, atualizado_em. A rotina pode escrever neles.",
     "contactFieldsNote": "Campos por empresa: proprietario_provavel, proprietario_fonte, whatsapp, whatsapp_link, whatsapp_fonte, mensagem_abordagem, mensagem_origem. Marcação 'lançado' fica no aparelho do Ricardo (localStorage) e prevalece sobre status_proposta do JSON.",
     "deliveryOrderNote": "ordem_entrega: número sequencial por ordem de entrega (1 = primeira). data_entrega: ISO ou AAAA-MM-DD; data_entrega_aproximada indica data incerta. Empresa ainda não entregue fica no fim. A rotina acrescenta empresa nova com ordem_entrega = maior ordem_entrega + 1. entregas: lista de {tipo, url} publicados.",
-    "executivePanelNote": "Painel executivo (v1.5) calculado no JS. analise_feita: página de análise publicada ou PDF de análise/executivo encontrado. proposta_preparada: mensagem de abordagem pronta no cockpit, rascunho antigo ou PDF de proposta. A rotina deve preencher os dois campos ao acrescentar empresa; se faltarem, o JS deduz por analiseUrl/entregas e por mensagem_abordagem."
+    "executivePanelNote": "Painel executivo (v1.5) calculado no JS. analise_feita: página de análise publicada ou PDF de análise/executivo encontrado. proposta_preparada: mensagem de abordagem pronta no cockpit, rascunho antigo ou PDF de proposta. A rotina deve preencher os dois campos ao acrescentar empresa; se faltarem, o JS deduz por analiseUrl/entregas e por mensagem_abordagem.",
+    "verdictNote": "veredito: site_vale | cockpit_vale | site_e_cockpit | nao_conforme, com veredito_motivo. Nas empresas atuais foi deduzido de recomendacao e stage (evitada = nao_conforme). Empresa nova da rotina deve trazer veredito; se faltar, o JS deduz da mesma forma."
   },
   "weeklyFocus": {
     "mainPriority": {
@@ -360,7 +361,9 @@
       "ordem_entrega": 1,
       "analise_feita": false,
       "proposta_preparada": true,
-      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "restaurante-container",
@@ -399,7 +402,9 @@
       "ordem_entrega": 2,
       "analise_feita": false,
       "proposta_preparada": true,
-      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "pousada-tia-sandra",
@@ -438,7 +443,9 @@
       "ordem_entrega": 3,
       "analise_feita": false,
       "proposta_preparada": true,
-      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "pousada-felicio",
@@ -477,7 +484,9 @@
       "ordem_entrega": 4,
       "analise_feita": false,
       "proposta_preparada": true,
-      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "restaurante-vo-rui",
@@ -516,7 +525,9 @@
       "ordem_entrega": 5,
       "analise_feita": false,
       "proposta_preparada": true,
-      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "porto-mediterraneo",
@@ -555,7 +566,9 @@
       "ordem_entrega": 6,
       "analise_feita": false,
       "proposta_preparada": true,
-      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "locomotiva-barbearia",
@@ -594,7 +607,9 @@
       "ordem_entrega": 7,
       "analise_feita": false,
       "proposta_preparada": true,
-      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "escuna-maraike",
@@ -633,7 +648,9 @@
       "ordem_entrega": 8,
       "analise_feita": false,
       "proposta_preparada": true,
-      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "pousada-vida-simples",
@@ -672,7 +689,9 @@
       "ordem_entrega": 9,
       "analise_feita": false,
       "proposta_preparada": true,
-      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "burger-house",
@@ -711,7 +730,9 @@
       "ordem_entrega": 10,
       "analise_feita": false,
       "proposta_preparada": true,
-      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "dogueria-da-fabi",
@@ -750,7 +771,9 @@
       "ordem_entrega": 11,
       "analise_feita": false,
       "proposta_preparada": true,
-      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "stocco-sorvetes",
@@ -789,7 +812,9 @@
       "ordem_entrega": 12,
       "analise_feita": false,
       "proposta_preparada": true,
-      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "studio-emanuelle",
@@ -828,7 +853,9 @@
       "ordem_entrega": 13,
       "analise_feita": false,
       "proposta_preparada": true,
-      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "company-calcados",
@@ -868,7 +895,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF Análise e Proposta Company Calçados (30/11/2026)",
       "proposta_preparada": true,
-      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "agropet-barao",
@@ -907,7 +936,9 @@
       "ordem_entrega": 15,
       "analise_feita": false,
       "proposta_preparada": true,
-      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "weiss-clinica",
@@ -946,7 +977,9 @@
       "ordem_entrega": 16,
       "analise_feita": false,
       "proposta_preparada": true,
-      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "mamma-carmela",
@@ -985,7 +1018,9 @@
       "ordem_entrega": 17,
       "analise_feita": false,
       "proposta_preparada": true,
-      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "odonto-barao",
@@ -1024,7 +1059,9 @@
       "ordem_entrega": 18,
       "analise_feita": false,
       "proposta_preparada": true,
-      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "porks-pizzaria",
@@ -1063,7 +1100,9 @@
       "ordem_entrega": 19,
       "analise_feita": false,
       "proposta_preparada": true,
-      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt"
+      "proposta_fonte": "rascunho em /workspace/previas-sites/mensagens-whatsapp.txt",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "barbearia-eferson",
@@ -1102,7 +1141,9 @@
       "ordem_entrega": 20,
       "analise_feita": false,
       "proposta_preparada": false,
-      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "danny-games",
@@ -1141,7 +1182,9 @@
       "ordem_entrega": 21,
       "analise_feita": false,
       "proposta_preparada": false,
-      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "noticego",
@@ -1180,7 +1223,9 @@
       "ordem_entrega": 22,
       "analise_feita": false,
       "proposta_preparada": true,
-      "proposta_fonte": "proposta/abordagem em /workspace/consultoria/noticego/"
+      "proposta_fonte": "proposta/abordagem em /workspace/consultoria/noticego/",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "multiseg",
@@ -1220,7 +1265,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF Laudo de Presença Digital · Multiseg",
       "proposta_preparada": true,
-      "proposta_fonte": "proposta/abordagem em /workspace/consultoria/multiseg/"
+      "proposta_fonte": "proposta/abordagem em /workspace/consultoria/multiseg/",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "extinflex",
@@ -1259,7 +1306,9 @@
       "ordem_entrega": 24,
       "analise_feita": false,
       "proposta_preparada": true,
-      "proposta_fonte": "proposta/abordagem em /workspace/consultoria/extinflex/"
+      "proposta_fonte": "proposta/abordagem em /workspace/consultoria/extinflex/",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "fancar",
@@ -1298,7 +1347,9 @@
       "ordem_entrega": 25,
       "analise_feita": false,
       "proposta_preparada": true,
-      "proposta_fonte": "proposta/abordagem em /workspace/consultoria/fancar/"
+      "proposta_fonte": "proposta/abordagem em /workspace/consultoria/fancar/",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "carlessi",
@@ -1337,7 +1388,9 @@
       "ordem_entrega": 26,
       "analise_feita": false,
       "proposta_preparada": true,
-      "proposta_fonte": "proposta/abordagem em /workspace/consultoria/carlessi/"
+      "proposta_fonte": "proposta/abordagem em /workspace/consultoria/carlessi/",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "fill-barbearia",
@@ -1377,7 +1430,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF Análise do Perfil no Google · Fill Barbearia",
       "proposta_preparada": false,
-      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "nobre-projetos",
@@ -1417,7 +1472,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF Análise de Presença Digital · Nobre Projetos",
       "proposta_preparada": false,
-      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "instaltech-energia-solar",
@@ -1457,7 +1514,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF Análise de Presença Digital · Instaltech",
       "proposta_preparada": false,
-      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "global-intermodal",
@@ -1497,7 +1556,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF Análise de Presença Digital · Global Intermodal",
       "proposta_preparada": false,
-      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "primeway-logistica",
@@ -1546,7 +1607,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF Análise de Presença Digital · Primeway Logística",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_e_cockpit",
+      "veredito_motivo": "Recomendação registrada: site + cockpit."
     },
     {
       "id": "partnership-logistica",
@@ -1586,7 +1649,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF Análise de Presença Digital · Partnership",
       "proposta_preparada": false,
-      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "eleanor",
@@ -1626,7 +1691,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF Análise Estratégica · Banda Eleanor",
       "proposta_preparada": false,
-      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "racional-contabilidade",
@@ -1666,7 +1733,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF Estudo Executivo · Racional Contabilidade",
       "proposta_preparada": false,
-      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "bunge-alimentos",
@@ -1705,7 +1774,9 @@
       "ordem_entrega": 35,
       "analise_feita": false,
       "proposta_preparada": false,
-      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada",
+      "veredito": "cockpit_vale",
+      "veredito_motivo": "Recomendação registrada: cockpit."
     },
     {
       "id": "extra-cargo",
@@ -1744,7 +1815,9 @@
       "ordem_entrega": 36,
       "analise_feita": false,
       "proposta_preparada": false,
-      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada",
+      "veredito": "cockpit_vale",
+      "veredito_motivo": "Recomendação registrada: cockpit."
     },
     {
       "id": "terlogs-sfs",
@@ -1783,7 +1856,9 @@
       "ordem_entrega": 37,
       "analise_feita": false,
       "proposta_preparada": false,
-      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada",
+      "veredito": "cockpit_vale",
+      "veredito_motivo": "Recomendação registrada: cockpit."
     },
     {
       "id": "ourofertil",
@@ -1822,7 +1897,9 @@
       "ordem_entrega": 38,
       "analise_feita": false,
       "proposta_preparada": true,
-      "proposta_fonte": "PDF de proposta · /workspace/proposta-ourofertil/"
+      "proposta_fonte": "PDF de proposta · /workspace/proposta-ourofertil/",
+      "veredito": "cockpit_vale",
+      "veredito_motivo": "Recomendação registrada: cockpit."
     },
     {
       "id": "master-operacoes",
@@ -1861,7 +1938,9 @@
       "ordem_entrega": 39,
       "analise_feita": false,
       "proposta_preparada": false,
-      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada",
+      "veredito": "cockpit_vale",
+      "veredito_motivo": "Recomendação registrada: cockpit."
     },
     {
       "id": "eleva-quimica",
@@ -1900,7 +1979,9 @@
       "ordem_entrega": 40,
       "analise_feita": false,
       "proposta_preparada": false,
-      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada",
+      "veredito": "cockpit_vale",
+      "veredito_motivo": "Recomendação registrada: cockpit."
     },
     {
       "id": "cotracarg",
@@ -1948,7 +2029,9 @@
       "analise_feita": true,
       "analise_fonte": "Página de análise publicada + PDF executivo",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_e_cockpit",
+      "veredito_motivo": "Recomendação registrada: site + cockpit."
     },
     {
       "id": "ig-td",
@@ -1992,7 +2075,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF Diagnóstico Executivo e Relatório Executivo de 1 página · IG T&D",
       "proposta_preparada": false,
-      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada",
+      "veredito": "site_e_cockpit",
+      "veredito_motivo": "Recomendação registrada: site + cockpit."
     },
     {
       "id": "sflog",
@@ -2032,7 +2117,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/sflog/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "sulmare",
@@ -2072,7 +2159,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/sulmare/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "tecnogran",
@@ -2112,7 +2201,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/tecnogran/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "clinica-ceipe",
@@ -2152,7 +2243,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/clinica-ceipe/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "paula-huller",
@@ -2199,7 +2292,9 @@
       "ordem_entrega": 47,
       "analise_feita": false,
       "proposta_preparada": false,
-      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada",
+      "veredito": "site_e_cockpit",
+      "veredito_motivo": "Recomendação registrada: site + cockpit."
     },
     {
       "id": "alberton-usinagem",
@@ -2239,7 +2334,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/alberton-usinagem/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "rf-log",
@@ -2279,7 +2376,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/rf-log/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "cacer-despachante",
@@ -2319,7 +2418,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/cacer-despachante/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "gtf-ferramentaria",
@@ -2359,7 +2460,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/gtf-ferramentaria/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "fb-moldes",
@@ -2399,7 +2502,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/fb-moldes/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "perfecton-usinagem",
@@ -2439,7 +2544,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/perfecton-usinagem/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "automacao-joinville",
@@ -2479,7 +2586,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/automacao-joinville/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "forte-logistica",
@@ -2519,7 +2628,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/forte-logistica/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "acel-equipamentos",
@@ -2559,7 +2670,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/acel-equipamentos/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "macsul-servicos",
@@ -2599,7 +2712,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/macsul-servicos/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "dcp-estruturas",
@@ -2639,7 +2754,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/dcp-estruturas/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "nf-caldeiraria",
@@ -2679,7 +2796,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/nf-caldeiraria/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "hj-metalurgica",
@@ -2719,7 +2838,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/hj-metalurgica/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "atriumetal",
@@ -2759,7 +2880,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/atriumetal/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "sds-automacao",
@@ -2799,7 +2922,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/sds-automacao/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "navetec-maritima",
@@ -2839,7 +2964,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/navetec-maritima/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "canal-sueste",
@@ -2879,7 +3006,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/canal-sueste/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "logiscal",
@@ -2919,7 +3048,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/logiscal/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "impa-moldes",
@@ -2959,7 +3090,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/impa-moldes/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "unimatriz-ferramentaria",
@@ -2999,7 +3132,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/unimatriz-ferramentaria/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "iss",
@@ -3055,7 +3190,9 @@
       "analise_feita": true,
       "analise_fonte": "Página de análise publicada + resumo executivo",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_e_cockpit",
+      "veredito_motivo": "Recomendação registrada: site + cockpit."
     },
     {
       "id": "lopes-adao-aduaneira",
@@ -3095,7 +3232,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/lopes-adao-aduaneira/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "union-moldes",
@@ -3135,7 +3274,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/union-moldes/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "venus-comissaria",
@@ -3175,7 +3316,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/venus-comissaria/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "fortunato-estruturas",
@@ -3215,7 +3358,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/fortunato-estruturas/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "metal-martins",
@@ -3255,7 +3400,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/metal-martins/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "fertools-usinagem",
@@ -3295,7 +3442,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/fertools-usinagem/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "vrm-ferramentaria",
@@ -3335,7 +3484,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/vrm-ferramentaria/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "lla-armazens",
@@ -3375,7 +3526,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/lla-armazens/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "logimodal",
@@ -3415,7 +3568,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/logimodal/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "academia-garcia",
@@ -3463,7 +3618,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF executivo de 1 página da fila (/workspace/fila-5-empresas/academia-garcia/)",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_e_cockpit",
+      "veredito_motivo": "Recomendação registrada: site + cockpit."
     },
     {
       "id": "freitas",
@@ -3511,7 +3668,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF Relatório executivo · Freitas Distribuidora",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_e_cockpit",
+      "veredito_motivo": "Recomendação registrada: site + cockpit."
     },
     {
       "id": "siloti",
@@ -3555,7 +3714,9 @@
       "analise_feita": true,
       "analise_fonte": "PDF Resumo executivo · Siloti",
       "proposta_preparada": false,
-      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada",
+      "veredito": "site_e_cockpit",
+      "veredito_motivo": "Recomendação registrada: site + cockpit."
     },
     {
       "id": "peixaria-aroldo",
@@ -3603,7 +3764,9 @@
       "analise_feita": true,
       "analise_fonte": "Página de análise publicada + PDF executivo",
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_e_cockpit",
+      "veredito_motivo": "Recomendação registrada: site + cockpit."
     },
     {
       "id": "glinfertil",
@@ -3637,7 +3800,9 @@
       "ordem_entrega": 82,
       "analise_feita": false,
       "proposta_preparada": false,
-      "proposta_fonte": "empresa evitada · sem abordagem"
+      "proposta_fonte": "empresa evitada · sem abordagem",
+      "veredito": "nao_conforme",
+      "veredito_motivo": "Recuperação judicial ativa, conforme a razão social no cadastro público da Receita Federal (\"GLINFERTIL FERTILIZANTES LTDA EM RECUPERACAO JUDICIAL\") e jurisprudência do TJSC (2026). Fontes: fila #4 em status.json; cnpja.com, casadosdados.com.br, econodata.com.br, jusbrasil.com.br (TJSC) e moorejudicial.com.br."
     },
     {
       "id": "h7-ferramentaria",
@@ -3671,7 +3836,9 @@
       "ordem_entrega": 83,
       "analise_feita": false,
       "proposta_preparada": false,
-      "proposta_fonte": "empresa evitada · sem abordagem"
+      "proposta_fonte": "empresa evitada · sem abordagem",
+      "veredito": "nao_conforme",
+      "veredito_motivo": "Pulada por decisão do Ricardo"
     },
     {
       "id": "galvano-sul",
@@ -3705,7 +3872,9 @@
       "ordem_entrega": 84,
       "analise_feita": false,
       "proposta_preparada": false,
-      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "itracon-transportes",
@@ -3739,7 +3908,9 @@
       "ordem_entrega": 85,
       "analise_feita": false,
       "proposta_preparada": false,
-      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "stj-ferramentaria",
@@ -3773,7 +3944,9 @@
       "ordem_entrega": 86,
       "analise_feita": false,
       "proposta_preparada": false,
-      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "lasala",
@@ -3807,7 +3980,9 @@
       "ordem_entrega": 87,
       "analise_feita": false,
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "metalgalvano",
@@ -3841,7 +4016,9 @@
       "ordem_entrega": 88,
       "analise_feita": false,
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "usiprol",
@@ -3875,7 +4052,9 @@
       "ordem_entrega": 89,
       "analise_feita": false,
       "proposta_preparada": true,
-      "proposta_fonte": "mensagem de abordagem pronta no cockpit"
+      "proposta_fonte": "mensagem de abordagem pronta no cockpit",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "irmac",
@@ -3909,7 +4088,9 @@
       "ordem_entrega": 90,
       "analise_feita": false,
       "proposta_preparada": false,
-      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "fisioform",
@@ -3943,7 +4124,9 @@
       "ordem_entrega": 91,
       "analise_feita": false,
       "proposta_preparada": false,
-      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "cot-joinville",
@@ -3977,7 +4160,9 @@
       "ordem_entrega": 92,
       "analise_feita": false,
       "proposta_preparada": false,
-      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "cavins",
@@ -4011,7 +4196,9 @@
       "ordem_entrega": 93,
       "analise_feita": false,
       "proposta_preparada": false,
-      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "prosul",
@@ -4045,7 +4232,9 @@
       "ordem_entrega": 94,
       "analise_feita": false,
       "proposta_preparada": false,
-      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "colzani",
@@ -4079,7 +4268,9 @@
       "ordem_entrega": 95,
       "analise_feita": false,
       "proposta_preparada": false,
-      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "steel-tech",
@@ -4113,7 +4304,9 @@
       "ordem_entrega": 96,
       "analise_feita": false,
       "proposta_preparada": false,
-      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "grampel",
@@ -4147,7 +4340,9 @@
       "ordem_entrega": 97,
       "analise_feita": false,
       "proposta_preparada": false,
-      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     },
     {
       "id": "eisenhaus",
@@ -4181,7 +4376,9 @@
       "ordem_entrega": 98,
       "analise_feita": false,
       "proposta_preparada": false,
-      "proposta_fonte": "sem mensagem ou proposta pronta encontrada"
+      "proposta_fonte": "sem mensagem ou proposta pronta encontrada",
+      "veredito": "site_vale",
+      "veredito_motivo": "Recomendação registrada: site."
     }
   ],
   "availabilitySchedule": {
