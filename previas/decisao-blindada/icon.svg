@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Decisão Blindada">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F3D2E"/>
+      <stop offset="1" stop-color="#08241B"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E2C27A"/>
+      <stop offset="1" stop-color="#B8862B"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <path d="M256 62 404 118v126c0 96-60 168-148 206-88-38-148-110-148-206V118Z" fill="none" stroke="url(#gold)" stroke-width="22" stroke-linejoin="round"/>
+  <path d="M256 96 376 141v99c0 76-47 134-120 166-73-32-120-90-120-166v-99Z" fill="#0B3326"/>
+  <g fill="url(#gold)">
+    <circle cx="196" cy="214" r="22"/>
+    <circle cx="256" cy="214" r="22"/>
+    <circle cx="316" cy="214" r="22"/>
+    <circle cx="196" cy="286" r="22"/>
+    <circle cx="256" cy="286" r="22"/>
+    <circle cx="316" cy="286" r="22"/>
+  </g>
+  <path d="M214 344h84" stroke="#E2C27A" stroke-width="10" stroke-linecap="round"/>
+</svg>
