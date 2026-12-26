@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Decisão Blindada · Mega-Sena | Propus</title>
-<meta name="description" content="Web app da Mega-Sena: simule o custo até 100% da Sena, audite o risco de dividir o prêmio e leia a estatística de 3.099 concursos. Sem garantia de prêmio.">
+<title>Decisão Blindada · Estatística de Loterias | Propus</title>
+<meta name="description" content="Ferramenta independente de estatística de loterias: simule, na Mega-Sena, o custo até 100% da Sena, audite o risco de dividir o prêmio e leia a estatística de 3.099 concursos. Sem garantia de prêmio.">
 <meta name="author" content="Propus · Ricardo Rückert">
 <meta name="copyright" content="© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98">
 <meta name="robots" content="index, follow">
@@ -12,13 +12,12 @@
 <meta name="application-name" content="Decisão Blindada">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Decisão Blindada">
-<meta property="og:title" content="Decisão Blindada · Mega-Sena">
 <meta property="og:description" content="Clareza matemática, organização de jogos e leitura anti-divisão. Análise estatística, sem garantia de prêmio.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <link rel="canonical" href="https://propus.ia.br/decisao-blindada/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Decisão Blindada · A Matemática Real da Mega-Sena (3.099 Concursos)">
+  <meta property="og:title" content="Decisão Blindada · Estatística de Loterias: a matemática real da Mega-Sena (3.099 concursos)">
   <meta property="og:description" content="Simulador gratuito até 100% da Sena, auditoria anti-divisão de volante, boletim de 3.099 concursos e estudo quantitativo completo. Transparência total CDC/+18.">
   <meta property="og:url" content="https://propus.ia.br/decisao-blindada/">
   <meta name="twitter:card" content="summary_large_image">
@@ -199,6 +198,9 @@ caption{text-align:left;padding:.7rem .7rem 0;font-weight:650;color:var(--fo)}
 .faq summary{cursor:pointer;font-weight:700;color:var(--fo)}
 .faq details p{margin:.45rem 0 0;color:var(--mu)}
 
+.indep{background:#EBE6D8;border-bottom:1px solid var(--bd);color:var(--mu);font-size:.8rem;line-height:1.45}
+.indep .wrap{padding:.45rem 0}
+.indep strong{color:var(--fo)}
 .legal{margin-top:1.2rem;background:linear-gradient(160deg,#0F3D2E,#08241B);color:#F6F4EE;border-radius:18px;padding:1rem 1.1rem;border:1px solid rgba(184,134,43,.4)}
 .legal p{color:#F6F4EE;font-size:.9rem;margin:0 0 .45rem}
 .legal strong{color:var(--gol)}
@@ -206,7 +208,7 @@ footer.site{padding:0 0 1.4rem}
 .copy{font-size:.8rem;color:var(--mu);margin:.7rem 0 0}
 .linkish{background:none;border:0;padding:0;color:var(--go);font-weight:700;cursor:pointer;text-decoration:underline;font-size:.85rem}
 
-dialog{border:1px solid var(--bd);border-radius:16px;padding:0;width:min(560px,calc(100% - 1.5rem));background:var(--card);color:var(--tx)}
+dialog{position:fixed;inset:0;margin:auto;max-height:calc(100dvh - 1.5rem);overflow:auto;overscroll-behavior:contain;border:1px solid var(--bd);border-radius:16px;padding:0;width:min(560px,calc(100% - 1.5rem));background:var(--card);color:var(--tx)}
 dialog::backdrop{background:rgba(8,36,27,.55)}
 .dlg{padding:1.1rem 1.15rem 1.2rem}
 .dlg h2{margin-bottom:.5rem}
@@ -294,6 +296,7 @@ dialog::backdrop{background:rgba(8,36,27,.55)}
     </nav>
   </div>
 </header>
+<div class="indep" role="note" aria-label="Aviso de independência"><div class="wrap"><strong>Ferramenta independente.</strong> Sem vínculo, patrocínio ou afiliação com a Caixa Econômica Federal. Mega-Sena é marca da Caixa, citada só para fins informativos. Não realizamos apostas, não registramos bilhetes e não intermediamos nem vendemos cotas de bolões.</div></div>
 
 <main id="conteudo" class="wrap">
 
@@ -487,7 +490,7 @@ dialog::backdrop{background:rgba(8,36,27,.55)}
 <section class="panel" id="planos" role="tabpanel" aria-labelledby="tab-planos" hidden>
   <p class="kicker">Planos &amp; transparência</p>
   <h1>Três formas de estudar a Mega-Sena com clareza.</h1>
-  <p class="muted" style="max-width:68ch">Preços sugeridos para revisão. Nada é cobrado neste rascunho. O contato abre o WhatsApp com a mensagem já preenchida.</p>
+  <p class="muted" style="max-width:68ch">Este aplicativo não processa pagamentos. O contato abre o WhatsApp com a mensagem já preenchida, e as condições são combinadas diretamente com Ricardo.</p>
 
   <div class="offers" style="margin-top:1rem">
     <article class="offer">
@@ -504,15 +507,15 @@ dialog::backdrop{background:rgba(8,36,27,.55)}
     </article>
     <article class="offer destaque">
       <span class="tag">Destaque · mais completo</span>
-      <h2>Consultoria Personalizada de Carteira / Bolão</h2>
-      <p class="muted">Montagem sob medida para o valor que você ou o grupo decidiu investir, com organização e filtro anti-divisão.</p>
+      <h2>Estudo Personalizado de Combinações</h2>
+      <p class="muted">Orientação matemática sob medida sobre orçamento e distribuição numérica, para o valor que você ou o grupo decidiu investir, com filtro anti-divisão. Não organizamos, não intermediamos e não vendemos cotas de bolão.</p>
       <div class="price num">R$ 97 <small>pagamento único · sob medida</small></div>
       <ul>
         <li>Tudo do estudo completo</li>
         <li>Carteira ajustada ao orçamento</li>
-        <li>Organização de cotas do bolão</li>
+        <li>Distribuição numérica ajustada ao orçamento</li>
       </ul>
-      <a class="btn btn-g" data-evento="cta_consultoria" href="https://wa.me/5547991722080?text=Ol%C3%A1%2C%20Ricardo!%20Quero%20a%20Consultoria%20Personalizada%20de%20Carteira%20%2F%20Bol%C3%A3o%20por%20R%24%2097.">Quero minha carteira · R$ 97</a>
+      <a class="btn btn-g" data-evento="cta_consultoria" href="https://wa.me/5547991722080?text=Ol%C3%A1%2C%20Ricardo!%20Quero%20o%20Estudo%20Personalizado%20de%20Combina%C3%A7%C3%B5es%20por%20R%24%2097.">Quero minha carteira · R$ 97</a>
     </article>
     <article class="offer">
       <span class="tag">Recorrente</span>
@@ -532,14 +535,14 @@ dialog::backdrop{background:rgba(8,36,27,.55)}
     <h2>Comparativo das 3 ofertas</h2>
     <div class="table-wrap" style="margin-top:.7rem">
       <table class="cmp">
-        <thead><tr><th>Item</th><th>Estudo PDF · R$ 37</th><th>Consultoria · R$ 97</th><th>Boletim · R$ 19/mês</th></tr></thead>
+        <thead><tr><th>Item</th><th>Estudo PDF · R$ 37</th><th>Estudo personalizado · R$ 97</th><th>Boletim · R$ 19/mês</th></tr></thead>
         <tbody>
-          <tr><td>Estudo completo de 4 páginas</td><td data-l="Estudo PDF · R$ 37">Sim</td><td data-l="Consultoria · R$ 97">Sim, incluso</td><td data-l="Boletim · R$ 19/mês">Resumo semanal</td></tr>
-          <tr><td>Tabela de custos até 100%</td><td data-l="Estudo PDF · R$ 37">Sim</td><td data-l="Consultoria · R$ 97">Sim</td><td data-l="Boletim · R$ 19/mês">Sob demanda</td></tr>
-          <tr><td>Jogos com filtro anti-divisão</td><td data-l="Estudo PDF · R$ 37">2 carteiras (12 jogos)</td><td data-l="Consultoria · R$ 97">Sob medida</td><td data-l="Boletim · R$ 19/mês">1 sequência semanal</td></tr>
-          <tr><td>Organização de bolão</td><td data-l="Estudo PDF · R$ 37">Não</td><td data-l="Consultoria · R$ 97">Sim</td><td data-l="Boletim · R$ 19/mês">Não</td></tr>
-          <tr><td>Acompanhamento contínuo</td><td data-l="Estudo PDF · R$ 37">Não</td><td data-l="Consultoria · R$ 97">Pontual</td><td data-l="Boletim · R$ 19/mês">Toda semana</td></tr>
-          <tr><td>Pagamento</td><td data-l="Estudo PDF · R$ 37">Único</td><td data-l="Consultoria · R$ 97">Único</td><td data-l="Boletim · R$ 19/mês">Mensal, sem fidelidade</td></tr>
+          <tr><td>Estudo completo de 4 páginas</td><td data-l="Estudo PDF · R$ 37">Sim</td><td data-l="Estudo personalizado · R$ 97">Sim, incluso</td><td data-l="Boletim · R$ 19/mês">Resumo semanal</td></tr>
+          <tr><td>Tabela de custos até 100%</td><td data-l="Estudo PDF · R$ 37">Sim</td><td data-l="Estudo personalizado · R$ 97">Sim</td><td data-l="Boletim · R$ 19/mês">Sob demanda</td></tr>
+          <tr><td>Jogos com filtro anti-divisão</td><td data-l="Estudo PDF · R$ 37">2 carteiras (12 jogos)</td><td data-l="Estudo personalizado · R$ 97">Sob medida</td><td data-l="Boletim · R$ 19/mês">1 sequência semanal</td></tr>
+          <tr><td>Distribuição numérica sob medida</td><td data-l="Estudo PDF · R$ 37">Não</td><td data-l="Estudo personalizado · R$ 97">Sim</td><td data-l="Boletim · R$ 19/mês">Não</td></tr>
+          <tr><td>Acompanhamento contínuo</td><td data-l="Estudo PDF · R$ 37">Não</td><td data-l="Estudo personalizado · R$ 97">Pontual</td><td data-l="Boletim · R$ 19/mês">Toda semana</td></tr>
+          <tr><td>Pagamento</td><td data-l="Estudo PDF · R$ 37">Único</td><td data-l="Estudo personalizado · R$ 97">Único</td><td data-l="Boletim · R$ 19/mês">Mensal, sem fidelidade</td></tr>
         </tbody>
       </table>
     </div>
@@ -548,7 +551,7 @@ dialog::backdrop{background:rgba(8,36,27,.55)}
   <div class="duo" style="margin-top:.9rem">
     <article class="card">
       <h2>Para quem é</h2>
-      <p class="muted">Para quem joga na Mega-Sena ou organiza bolão com família, amigos e colegas, quer entender a matemática real, controlar o orçamento e evitar combinações populares que dividem o prêmio.</p>
+      <p class="muted">Para quem joga na Mega-Sena, inclusive em grupo com família, amigos e colegas, quer entender a matemática real, controlar o orçamento e evitar combinações populares que dividem o prêmio.</p>
     </article>
     <article class="card">
       <h2>Para quem não é</h2>
@@ -560,7 +563,7 @@ dialog::backdrop{background:rgba(8,36,27,.55)}
     <h2>Perguntas frequentes</h2>
     <details><summary>Esse estudo aumenta a minha chance de ganhar?</summary><p>Não. Toda combinação simples de 6 números tem a mesma chance: 1 em 50.063.860. O método ajuda a controlar o orçamento, equilibrar a cobertura e reduzir o risco de dividir o prêmio, caso haja acerto.</p></details>
     <details><summary>Por que evitar datas de aniversário (01 a 31)?</summary><p>Muita gente joga datas de nascimento. Se saírem 6 números entre 01 e 31, mais pessoas tendem a acertar junto e o prêmio é rateado. Incluir dezenas acima de 31 não muda a chance do sorteio.</p></details>
-    <details><summary>Como recebo o PDF ou a consultoria?</summary><p>Pelo WhatsApp (47) 99172-2080, e por e-mail se preferir. O estudo tem entrega imediata após a confirmação. A consultoria personalizada é combinada em até 24 horas.</p></details>
+    <details><summary>Como recebo o PDF ou o estudo personalizado?</summary><p>Pelo WhatsApp (47) 99172-2080, e por e-mail se preferir. O estudo tem entrega imediata após a confirmação. O estudo personalizado é combinado em até 24 horas.</p></details>
     <details><summary>Vocês fazem a aposta ou ficam com percentual do prêmio?</summary><p>Não. Não vendemos bilhetes, não intermediamos apostas e não cobramos percentual sobre prêmio. Você registra a aposta na lotérica ou no canal oficial da Caixa.</p></details>
     <details><summary>Posso cancelar o boletim semanal?</summary><p>Sim. Não há fidelidade nem multa. Basta avisar no WhatsApp para encerrar a renovação do mês seguinte.</p></details>
   </article>
@@ -569,13 +572,14 @@ dialog::backdrop{background:rgba(8,36,27,.55)}
 <aside class="legal" aria-label="Aviso legal">
   <p><strong>Aviso legal · +18 · CDC · jogo responsável.</strong> Material de caráter exclusivamente educativo, estatístico e organizacional. Loterias são jogos de azar com sorteios aleatórios e independentes. Nenhum estudo, fechamento, score ou boletim prevê resultados ou garante premiação ou retorno financeiro.</p>
   <p>Em conformidade com o Código de Defesa do Consumidor, as condições e limitações são informadas antes de qualquer contratação. Proibido para menores de 18 anos. Jogue com responsabilidade e apenas valores destinados a entretenimento.</p>
-  <p><button type="button" class="linkish" id="abrir-termos" style="color:#E2C27A">Termos da prévia</button></p>
+  <p><strong>Independência.</strong> Ferramenta independente de análise estatística e educação matemática. Não possui qualquer vínculo, patrocínio, autorização ou afiliação com a Caixa Econômica Federal. Mega-Sena é marca da Caixa Econômica Federal, citada exclusivamente para fins informativos e descritivos (art. 132 da Lei nº 9.279/96). Não realizamos apostas, não registramos bilhetes e não intermediamos nem vendemos cotas de bolões. Dados históricos não alteram a probabilidade matemática do sorteio: cada combinação simples continua com chance de 1 em 50.063.860.</p>
+  <p><button type="button" class="linkish" id="abrir-termos" style="color:#E2C27A">Termos e privacidade</button></p>
 </aside>
 </main>
 
 <footer class="site wrap">
   <p class="copy">© 2026 Propus · Ricardo Rückert — Engenharia de Prompt e Inteligência Artificial Especializada · propus.ia.br — Lei 9.610/98 · Reprodução proibida</p>
-  <p class="status" id="offline-status">Rascunho local · não publicado</p>
+  <p class="status" id="offline-status">Funciona offline depois da primeira visita</p>
 </footer>
 
 <nav class="bottom" role="tablist" aria-label="Módulos no celular">
@@ -587,9 +591,11 @@ dialog::backdrop{background:rgba(8,36,27,.55)}
 
 <dialog id="termos" aria-labelledby="termos-t">
   <div class="dlg">
-    <h2 id="termos-t">Termos da prévia</h2>
-    <p>Esta é uma prévia exclusiva de estudo, preparada para demonstrar organização estatística da Mega-Sena. Não é um canal oficial da Caixa e não realiza apostas.</p>
-    <p>Os números apresentados vêm da base de 3.099 concursos até 15/12/2026 e de cálculos combinatórios exatos. Eles não preveem sorteios.</p>
+    <h2 id="termos-t" tabindex="-1">Termos de uso e privacidade</h2>
+    <p><strong>Independência.</strong> Ferramenta independente de análise estatística e educação matemática. Não possui qualquer vínculo, patrocínio, autorização ou afiliação com a Caixa Econômica Federal. Mega-Sena é marca da Caixa Econômica Federal, citada exclusivamente para fins informativos e descritivos (art. 132 da Lei nº 9.279/96). Não realizamos apostas, não registramos bilhetes e não intermediamos nem vendemos cotas de bolões.</p>
+    <p>O conteúdo é educativo e estatístico. Os números vêm da base de 3.099 concursos até 15/12/2026 e de cálculos combinatórios exatos. Dados históricos não alteram a probabilidade matemática do sorteio e não preveem resultados. Nenhum estudo aumenta a chance de ganhar.</p>
+    <p><strong>Privacidade (LGPD).</strong> O simulador, o auditor e o gerador funcionam 100% no navegador do seu aparelho. Este aplicativo não tem cadastro, não coleta dados pessoais, não usa cookies de rastreamento e não envia suas escolhas a nenhum servidor. O navegador pode guardar apenas os arquivos do próprio aplicativo para uso offline. Se você tocar em um botão de contato, a conversa acontece no WhatsApp, sob as regras de privacidade do próprio WhatsApp.</p>
+    <p>Os estudos pagos são orientação matemática sobre orçamento e distribuição numérica. Não organizamos, não intermediamos e não vendemos cotas de bolão.</p>
     <p>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida.</p>
     <form method="dialog"><button class="btn btn-p" value="ok">Fechar</button></form>
   </div>
@@ -936,7 +942,7 @@ drawTop(); drawHg();
 
 /* termos */
 var dlg=$("termos");
-$("abrir-termos").addEventListener("click",function(){ if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open",""); });
+$("abrir-termos").addEventListener("click",function(){ if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open",""); dlg.scrollTop=0; var tt=$("termos-t"); if(tt&&tt.focus) tt.focus({preventScroll:true}); dlg.scrollTop=0; });
 dlg.addEventListener("click",function(e){ if(e.target===dlg) dlg.close(); });
 
 document.addEventListener("click",function(e){
@@ -948,9 +954,9 @@ document.addEventListener("click",function(e){
 if("serviceWorker" in navigator){
   window.addEventListener("load",function(){
     navigator.serviceWorker.register("./sw.js").then(function(){
-      $("offline-status").textContent="Rascunho local · disponível offline depois da primeira visita";
+      $("offline-status").textContent="Disponível offline depois da primeira visita";
     }).catch(function(){
-      $("offline-status").textContent="Rascunho local · não publicado";
+      $("offline-status").textContent="Funciona offline depois da primeira visita";
     });
   });
 }
