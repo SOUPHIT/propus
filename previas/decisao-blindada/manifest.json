@@ -1,7 +1,7 @@
 {
-  "name": "Decisão Blindada · Mega-Sena",
+  "name": "Decisão Blindada · Estatística de Loterias",
   "short_name": "Decisão Blindada",
-  "description": "Cockpit quantitativo da Mega-Sena: simulador de custo até 100% da Sena, auditoria anti-divisão, boletim estatístico de 3.099 concursos e planos. Análise estatística, sem garantia de prêmio.",
+  "description": "Ferramenta independente de estatística de loterias: simulador de custo até 100% da Sena na Mega-Sena, auditoria anti-divisão, boletim estatístico de 3.099 concursos e planos. Sem vínculo com a Caixa. Análise estatística, sem garantia de prêmio.",
   "lang": "pt-BR",
   "dir": "ltr",
   "start_url": "./",
@@ -10,7 +10,10 @@
   "orientation": "any",
   "background_color": "#F6F4EE",
   "theme_color": "#08241B",
-  "categories": ["education", "utilities"],
+  "categories": [
+    "education",
+    "utilities"
+  ],
   "icons": [
     {
       "src": "./icon.svg",
