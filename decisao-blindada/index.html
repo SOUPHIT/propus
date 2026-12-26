@@ -1,0 +1,963 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Decisão Blindada · Mega-Sena | Propus</title>
+<meta name="description" content="Web app da Mega-Sena: simule o custo até 100% da Sena, audite o risco de dividir o prêmio e leia a estatística de 3.099 concursos. Sem garantia de prêmio.">
+<meta name="author" content="Propus · Ricardo Rückert">
+<meta name="copyright" content="© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#08241B">
+<meta name="application-name" content="Decisão Blindada">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Decisão Blindada">
+<meta property="og:title" content="Decisão Blindada · Mega-Sena">
+<meta property="og:description" content="Clareza matemática, organização de jogos e leitura anti-divisão. Análise estatística, sem garantia de prêmio.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<link rel="canonical" href="https://propus.ia.br/decisao-blindada/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Decisão Blindada · A Matemática Real da Mega-Sena (3.099 Concursos)">
+  <meta property="og:description" content="Simulador gratuito até 100% da Sena, auditoria anti-divisão de volante, boletim de 3.099 concursos e estudo quantitativo completo. Transparência total CDC/+18.">
+  <meta property="og:url" content="https://propus.ia.br/decisao-blindada/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<style>
+:root{
+  --em:#0F3D2E; --fo:#08241B; --cr:#F6F4EE; --cr2:#EBE6D8; --card:#FFFFFF;
+  --bd:#DCE3DF; --go:#8E6316; --goa:#B8862B; --gol:#E2C27A;
+  --tx:#18211D; --mu:#3E4A44; --line:rgba(15,61,46,.14);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --serif:"Fraunces","Newsreader",Georgia,serif;
+  --sans:"DM Sans","IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--cr);color:var(--tx);
+  font-family:var(--sans);font-size:clamp(.975rem,.95rem + .15vw,1.0625rem);
+  line-height:1.6;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
+  background-image:
+    radial-gradient(rgba(15,61,46,.055) 1px,transparent 1px),
+    linear-gradient(180deg,#F3F0E6 0%,#F6F4EE 42%,#EFEBE1 100%);
+  background-size:22px 22px,auto;
+}
+body>*{position:relative;z-index:1}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+button,input{font-family:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:560;margin:0;text-wrap:balance;letter-spacing:-.025em;color:var(--fo)}
+h1{font-size:clamp(1.85rem,1.2rem + 2.4vw,3.15rem);line-height:1.08}
+h2{font-size:clamp(1.45rem,1.15rem + 1.2vw,2.05rem);line-height:1.15}
+h3{font-size:1.15rem;line-height:1.25}
+p{margin:0 0 .85rem;text-wrap:pretty}
+.num{font-variant-numeric:tabular-nums}
+.wrap{width:min(1180px,100% - 2rem);margin-inline:auto}
+.kicker{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--go);margin:0 0 .55rem;font-weight:500}
+.muted{color:var(--mu)}
+.hint{font-size:.92rem;color:var(--mu);margin:.6rem 0 0}
+:focus-visible{outline:3px solid var(--goa);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:0;background:var(--gol);color:var(--fo);padding:.6rem 1rem;z-index:40}
+.skip:focus{left:.5rem;top:.5rem}
+
+/* header */
+.appbar{position:sticky;top:0;z-index:30;background:rgba(246,244,238,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+.bar{display:flex;align-items:center;gap:.8rem;min-height:68px;padding:.45rem 0}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;min-width:0}
+.brand img{width:42px;height:42px;border-radius:12px;flex:none}
+.brand strong{display:block;font-family:var(--serif);font-size:1.18rem;font-weight:560;color:var(--fo);letter-spacing:-.02em;line-height:1.1}
+.brand span{display:block;font-size:.74rem;color:var(--mu);letter-spacing:.01em}
+.badge{margin-left:auto;font-family:var(--mono);font-size:.7rem;letter-spacing:.04em;color:var(--em);background:#E7EFEA;border:1px solid #C9D8D0;border-radius:999px;padding:.32rem .7rem;white-space:nowrap}
+.tabs{display:flex;gap:.35rem;padding:0 0 .65rem}
+.tab{
+  appearance:none;border:1px solid transparent;background:transparent;color:var(--mu);
+  min-height:44px;padding:.45rem .85rem;border-radius:999px;cursor:pointer;font-weight:600;font-size:.92rem;
+  transition:background-color .25s,color .25s,transform .25s var(--ease);
+}
+.tab:hover{background:#E7EFEA;color:var(--em)}
+.tab[aria-selected="true"]{background:var(--em);color:#F6F4EE}
+.tab .short{display:none}
+
+main{padding:1.15rem 0 2.2rem}
+.panel[hidden]{display:none}
+.panel{scroll-margin-top:150px}
+.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:1.1rem;align-items:end;margin-bottom:1rem}
+.hero p{max-width:62ch;color:var(--mu);margin:.55rem 0 0}
+.hero-side{background:linear-gradient(160deg,var(--em),var(--fo));color:#F6F4EE;border-radius:18px;padding:1rem 1.1rem;border:1px solid rgba(184,134,43,.45)}
+.hero-side p{color:#F6F4EE;margin:0;font-size:.92rem}
+.hero-side b{color:var(--gol);font-weight:600}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin:0 0 1rem}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:.85rem .95rem;min-width:0}
+.kpi b{display:block;font-family:var(--serif);font-size:clamp(1.25rem,1rem + .8vw,1.7rem);color:var(--em);letter-spacing:-.03em;line-height:1.1}
+.kpi span{display:block;margin-top:.25rem;font-size:.82rem;color:var(--mu);line-height:1.35}
+
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:1.05rem 1.1rem 1.15rem;min-width:0}
+.grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:.9rem;align-items:start}
+.stack{display:grid;gap:.9rem}
+
+.seg{display:inline-flex;background:var(--cr2);border:1px solid var(--bd);border-radius:999px;padding:3px;gap:3px;max-width:100%}
+.seg button{appearance:none;border:0;background:transparent;color:var(--mu);min-height:40px;padding:.35rem .85rem;border-radius:999px;cursor:pointer;font-weight:650;font-size:.88rem}
+.seg button[aria-selected="true"],.seg button[aria-pressed="true"]{background:var(--em);color:#F6F4EE}
+
+label.lbl{display:flex;justify-content:space-between;gap:.6rem;font-weight:650;margin:1rem 0 .35rem}
+input[type=range]{width:100%;accent-color:var(--em);height:28px}
+.range-ends{display:flex;justify-content:space-between;font-size:.8rem;color:var(--mu)}
+
+.simgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:1.2rem;align-items:start}
+.simres .metrics{margin-top:.7rem}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin-top:.9rem}
+.scroll-hint{display:none}
+.metric{background:var(--cr);border:1px solid var(--bd);border-radius:12px;padding:.65rem .7rem;min-width:0}
+.metric span{display:block;font-size:.75rem;color:var(--mu);letter-spacing:.02em}
+.metric b{display:block;font-size:1.05rem;color:var(--fo);margin-top:.1rem;overflow-wrap:anywhere}
+.metric.wide{grid-column:1/-1}
+#tbl-vol table{min-width:640px}
+#tbl-pct table{min-width:420px}
+
+.track{height:12px;background:#E4E0D4;border-radius:999px;overflow:hidden;margin:.45rem 0 .2rem;border:1px solid var(--bd)}
+.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--em),#1C6A4E 70%,var(--goa));border-radius:inherit;transition:width .35s var(--ease)}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--bd);border-radius:14px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{padding:.55rem .6rem;text-align:right;border-bottom:1px solid var(--bd);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{background:#E7EFEA;color:var(--em);font-size:.75rem;letter-spacing:.03em;font-weight:700}
+tbody tr:last-child td{border-bottom:0}
+tbody tr.hl td{background:#F8F1DE;font-weight:700}
+caption{text-align:left;padding:.7rem .7rem 0;font-weight:650;color:var(--fo)}
+
+.note{background:#F8F1DE;border:1px solid #E4D3A8;border-radius:14px;padding:.8rem .9rem;color:var(--tx);font-size:.92rem}
+.note strong{color:var(--go)}
+
+.balls{display:flex;flex-wrap:wrap;gap:.4rem}
+.ball{width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--em);color:#F6F4EE;font-weight:700;font-variant-numeric:tabular-nums;border:2px solid var(--goa)}
+.ball.gold{background:#F8F1DE;color:var(--fo);border-color:var(--goa)}
+
+.grid60{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:.35rem;margin-top:.7rem}
+.grid60 button{
+  appearance:none;border:1px solid var(--bd);background:var(--cr);color:var(--tx);
+  min-height:40px;border-radius:10px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;padding:0;
+}
+.grid60 button.dz{background:#F3EFE4}
+.grid60 button[aria-pressed="true"]{background:var(--em);color:#F6F4EE;border-color:var(--em)}
+.grid60 button:disabled{opacity:.45;cursor:not-allowed}
+.legend{display:flex;flex-wrap:wrap;gap:.6rem 1rem;font-size:.82rem;color:var(--mu);margin-top:.55rem}
+.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;border:1px solid var(--bd);vertical-align:-1px;margin-right:.3rem}
+.sw.dz{background:#F3EFE4}
+.sw.on{background:var(--em)}
+
+.actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:46px;padding:.6rem 1rem;border-radius:999px;text-decoration:none;font-weight:700;font-size:.92rem;border:1.5px solid transparent;cursor:pointer;line-height:1.2;text-align:center}
+.btn-p{background:var(--em);color:#F6F4EE}
+.btn-p:hover{background:var(--fo)}
+.btn-g{background:var(--gol);color:var(--fo)}
+.btn-s{background:transparent;border-color:#C9D8D0;color:var(--em)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+
+.scorebox{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:center;margin-top:.8rem;background:var(--cr);border:1px solid var(--bd);border-radius:16px;padding:.8rem}
+.ring{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--em) calc(var(--p,0)*1%), #E4E0D4 0);position:relative}
+.ring::after{content:"";position:absolute;inset:9px;background:var(--card);border-radius:50%}
+.ring b{position:relative;z-index:1;font-family:var(--serif);font-size:1.45rem;color:var(--fo)}
+.scorebox ul{margin:.35rem 0 0;padding-left:1.1rem}
+.scorebox li{margin:.15rem 0}
+
+.games{display:grid;gap:.45rem;margin-top:.7rem}
+.game{display:flex;align-items:center;gap:.55rem;background:var(--cr);border:1px solid var(--bd);border-radius:12px;padding:.45rem .6rem;flex-wrap:wrap}
+.game b{font-family:var(--mono);font-size:.78rem;color:var(--go);min-width:1.6rem}
+.game span{font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:.02em}
+.freq{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.55rem}
+.freq i{font-style:normal;background:#E7EFEA;border:1px solid #C9D8D0;border-radius:999px;padding:.15rem .45rem;font-size:.78rem;font-variant-numeric:tabular-nums;color:var(--em);font-weight:700}
+
+.chart{width:100%;height:auto;background:linear-gradient(180deg,#FBF9F4,#F3F0E6);border:1px solid var(--bd);border-radius:14px}
+.split{display:flex;height:28px;border-radius:999px;overflow:hidden;border:1px solid var(--bd);margin:.6rem 0}
+.split span{display:flex;align-items:center;justify-content:center;color:#F6F4EE;font-size:.75rem;font-weight:700;min-width:0}
+.s1{background:var(--em);width:41.68%}
+.s2{background:#3E6B58;width:19.13%}
+.s3{background:#8E6316;width:39.19%}
+.leg3{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.leg3 div{background:var(--cr);border:1px solid var(--bd);border-radius:12px;padding:.55rem .65rem}
+.leg3 b{display:block;color:var(--em)}
+
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.offer{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:1rem;min-width:0}
+.offer.destaque{border-color:var(--goa);box-shadow:0 0 0 1px rgba(184,134,43,.35);background:linear-gradient(180deg,#FFFDF8,#FFFFFF)}
+.tag{align-self:flex-start;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--go);border:1px solid #E4D3A8;background:#F8F1DE;border-radius:999px;padding:.18rem .5rem;margin-bottom:.45rem}
+.price{font-family:var(--serif);font-size:2rem;color:var(--em);letter-spacing:-.03em;margin:.2rem 0}
+.price small{font-family:var(--sans);font-size:.85rem;color:var(--mu);letter-spacing:0}
+.offer ul{margin:.2rem 0 .8rem;padding-left:1.1rem;color:var(--mu);font-size:.92rem}
+.offer .btn{margin-top:auto}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.faq details{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:.7rem .85rem;margin:.45rem 0}
+.faq summary{cursor:pointer;font-weight:700;color:var(--fo)}
+.faq details p{margin:.45rem 0 0;color:var(--mu)}
+
+.legal{margin-top:1.2rem;background:linear-gradient(160deg,#0F3D2E,#08241B);color:#F6F4EE;border-radius:18px;padding:1rem 1.1rem;border:1px solid rgba(184,134,43,.4)}
+.legal p{color:#F6F4EE;font-size:.9rem;margin:0 0 .45rem}
+.legal strong{color:var(--gol)}
+footer.site{padding:0 0 1.4rem}
+.copy{font-size:.8rem;color:var(--mu);margin:.7rem 0 0}
+.linkish{background:none;border:0;padding:0;color:var(--go);font-weight:700;cursor:pointer;text-decoration:underline;font-size:.85rem}
+
+dialog{border:1px solid var(--bd);border-radius:16px;padding:0;width:min(560px,calc(100% - 1.5rem));background:var(--card);color:var(--tx)}
+dialog::backdrop{background:rgba(8,36,27,.55)}
+.dlg{padding:1.1rem 1.15rem 1.2rem}
+.dlg h2{margin-bottom:.5rem}
+.toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:var(--fo);color:#F6F4EE;padding:.65rem 1rem;border-radius:999px;z-index:50;font-size:.9rem;box-shadow:0 8px 24px rgba(8,36,27,.25)}
+.toast[hidden]{display:none}
+
+.bottom{display:none}
+.status{font-size:.78rem;color:var(--mu)}
+
+@media (max-width:980px){
+  .hero,.grid2,.offers,.duo,.leg3,.simgrid{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .tabs{display:none}
+  .badge{display:none}
+  .brand span{font-size:.7rem}
+  main{padding-bottom:6.2rem}
+  footer.site{padding-bottom:5.6rem}
+  .bottom{
+    display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:35;
+    background:rgba(246,244,238,.97);border-top:1px solid var(--bd);padding:.35rem .35rem calc(.35rem + env(safe-area-inset-bottom));
+    gap:.2rem;
+  }
+  .bottom .tab{border-radius:12px;padding:.35rem .15rem;font-size:.72rem;min-height:52px;line-height:1.15}
+  .bottom .tab .long{display:none}
+  .bottom .tab .short{display:inline}
+  .grid60{grid-template-columns:repeat(6,minmax(0,1fr));gap:.32rem}
+  .grid60 button{min-height:44px}
+  .metrics{grid-template-columns:1fr 1fr}
+  .scroll-hint{display:none}
+  .table-wrap{position:relative}
+  th,td{white-space:normal}
+  #tbl-vol th,#tbl-vol td,#tbl-pct th,#tbl-pct td{white-space:nowrap}
+  .scorebox{grid-template-columns:1fr;justify-items:start}
+  .toast{bottom:5.2rem}
+  th,td{padding:.48rem .45rem;font-size:.8rem}
+}
+
+/* tabelas em cartões no celular */
+.cards-m{display:none}
+[hidden]{display:none!important}
+@media (max-width:760px){
+  .cmp thead{display:none}
+  .cmp, .cmp tbody, .cmp tr, .cmp td{display:block;width:100%}
+  .cmp tr{border-bottom:1px solid var(--bd);padding:.55rem .7rem}
+  .cmp tr:last-child{border-bottom:0}
+  .cmp td{border:0;text-align:left;padding:.12rem 0;white-space:normal}
+  .cmp td:first-child{font-weight:700;color:var(--fo);padding-bottom:.25rem}
+  .cmp td[data-l]{display:flex;justify-content:space-between;gap:.8rem;color:var(--tx)}
+  .cmp td[data-l]::before{content:attr(data-l);color:var(--mu);font-weight:500}
+  .desk-only{display:none!important}
+  .cards-m{display:grid;gap:.45rem;margin-top:.5rem}
+  .lrow{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:.55rem .7rem}
+  .lrow.hl{background:#F8F1DE;border-color:#E4D3A8}
+  .lrow b.t{display:block;color:var(--em);margin-bottom:.2rem}
+  .lrow dl{display:grid;grid-template-columns:auto 1fr;gap:.1rem .7rem;margin:0;font-variant-numeric:tabular-nums;font-size:.9rem}
+  .lrow dt{color:var(--mu)}
+  .lrow dd{margin:0;text-align:right;font-weight:650}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="appbar">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="#simulador" data-go="simulador">
+        <img src="./icon.svg" width="42" height="42" alt="Ícone Decisão Blindada">
+        <span>
+          <strong>Decisão Blindada</strong>
+          <span>Propus · Inteligência Quantitativa</span>
+        </span>
+      </a>
+      <span class="badge">Base Oficial · 3.099 Concursos</span>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Módulos do aplicativo">
+      <button class="tab" role="tab" id="tab-simulador" aria-controls="simulador" aria-selected="true" data-tab="simulador"><span class="long">Simulador &amp; 100%</span><span class="short">Simulador</span></button>
+      <button class="tab" role="tab" id="tab-auditoria" aria-controls="auditoria" aria-selected="false" data-tab="auditoria"><span class="long">Auditoria &amp; Gerador</span><span class="short">Auditoria</span></button>
+      <button class="tab" role="tab" id="tab-boletim" aria-controls="boletim" aria-selected="false" data-tab="boletim"><span class="long">Boletim Semanal</span><span class="short">Boletim</span></button>
+      <button class="tab" role="tab" id="tab-planos" aria-controls="planos" aria-selected="false" data-tab="planos"><span class="long">Planos &amp; Transparência</span><span class="short">Planos</span></button>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo" class="wrap">
+
+<section class="panel" id="simulador" role="tabpanel" aria-labelledby="tab-simulador">
+  <div class="hero">
+    <div>
+      <p class="kicker">Visão geral · Mega da Virada nº 3100</p>
+      <h1>Entenda o custo real da Mega-Sena antes de decidir quanto jogar.</h1>
+      <p>Simule volantes e carteiras, veja a chance exata da Sena e descubra quanto falta para cobrir as 50.063.860 combinações. Método e clareza, sem promessa de prêmio.</p>
+    </div>
+    <aside class="hero-side">
+      <p><b>Último sorteio oficial</b><br>Concurso 3099 · 15/12/2026<br>28 · 30 · 33 · 43 · 51 · 57</p>
+      <p style="margin-top:.55rem"><b>Próximo</b><br>Mega da Virada nº 3100 · 01/01/2027</p>
+    </aside>
+  </div>
+
+  <div class="kpis" aria-label="Indicadores executivos">
+    <article class="kpi"><b class="num">3.099</b><span>Concursos oficiais, de 1996 até 15/12/2026</span></article>
+    <article class="kpi"><b class="num">50.063.860</b><span>Combinações possíveis de 6 dezenas</span></article>
+    <article class="kpi"><b class="num">R$ 300,38 mi</b><span>Custo para cobrir 100% da Sena</span></article>
+    <article class="kpi"><b class="num">24,51%</b><span>Zero acertos em 12 dezenas</span></article>
+  </div>
+
+  <div class="stack">
+    <article class="card">
+      <p class="kicker">Simulador ao vivo</p>
+      <h2>Quanto custa a sua escolha</h2>
+      <div class="seg" role="tablist" aria-label="Modo do simulador" style="margin-top:.7rem">
+        <button type="button" id="modo-volante" role="tab" aria-selected="true">Volante oficial</button>
+        <button type="button" id="modo-carteira" role="tab" aria-selected="false">Carteira de jogos simples</button>
+      </div>
+      <div class="simgrid"><div class="simctl">
+      <label class="lbl" for="rng"><span id="rng-lbl">Dezenas no volante</span><span class="num" id="rng-out">6</span></label>
+      <input id="rng" type="range" min="6" max="20" value="6" step="1">
+      <div class="range-ends"><span id="rng-min">6 dezenas</span><span id="rng-max">20 dezenas</span></div>
+      </div><div class="simres">
+      <div class="metrics">
+        <div class="metric"><span>Custo</span><b class="num" id="r-custo">R$ 6,00</b></div>
+        <div class="metric"><span>Combinações cobertas</span><b class="num" id="r-comb">1</b></div>
+        <div class="metric"><span>Chance da Sena</span><b class="num" id="r-prob">1 em 50.063.860</b></div>
+        <div class="metric"><span>Sena em %</span><b class="num" id="r-pct">0,000002%</b></div>
+        <div class="metric"><span id="q-lbl">Quina</span><b class="num" id="r-quina">1 em 154.518</b></div>
+        <div class="metric"><span id="d-lbl">Quadra</span><b class="num" id="r-quadra">1 em 2.332</b></div>
+        <div class="metric wide"><span>Quanto falta para R$ 300.383.160,00</span><b class="num" id="r-falta">R$ 300.383.154,00</b></div>
+      </div>
+      <div class="track" aria-hidden="true"><i id="r-bar"></i></div>
+      <p class="hint" id="r-cob">Cobertura atual em escala logarítmica do custo até 100%.</p>
+      <p class="hint" id="r-nota">Volante oficial da Caixa de 6 a 20 dezenas. O preço é o número de combinações multiplicado por R$ 6,00.</p>
+      </div></div>
+    </article>
+
+    <article class="card">
+      <p class="kicker">Escada até 100%</p>
+      <h2>Do jogo simples à cobertura total</h2>
+      <div class="seg" role="tablist" aria-label="Tipo de escada" style="margin-top:.7rem">
+        <button type="button" id="esc-vol" role="tab" aria-selected="true">Volantes 6–20</button>
+        <button type="button" id="esc-pct" role="tab" aria-selected="false">Escada percentual</button>
+      </div>
+      <p class="scroll-hint" id="scroll-hint">Deslize a tabela para o lado para ver Sena, Quina e Quadra.</p>
+      <div class="table-wrap desk-only" style="margin-top:.5rem" id="tbl-vol" tabindex="0" role="region" aria-label="Tabela de volantes oficiais">
+        <table>
+          <caption class="num">Volantes oficiais</caption>
+          <thead><tr><th>Dezenas</th><th>Combinações</th><th>Custo</th><th>Sena</th><th>Quina</th><th>Quadra</th></tr></thead>
+          <tbody id="body-vol"></tbody>
+        </table>
+      </div>
+      <div class="table-wrap desk-only" style="margin-top:.5rem" id="tbl-pct" tabindex="0" role="region" aria-label="Escada percentual até 100%" hidden>
+        <table>
+          <caption>Escada percentual até 100%</caption>
+          <thead><tr><th>Degrau</th><th>Jogos distintos</th><th>Custo</th><th>Chance</th></tr></thead>
+          <tbody id="body-pct"></tbody>
+        </table>
+      </div>
+      <div class="cards-m" id="cards-vol" aria-label="Volantes oficiais"></div>
+      <div class="cards-m" id="cards-pct" aria-label="Escada percentual até 100%" hidden></div>
+      <p class="hint">Nos degraus percentuais, o número de jogos é o menor inteiro que alcança a cobertura pedida. Por isso 1% exige 500.639 jogos.</p>
+    </article>
+  </div>
+
+  <div class="note" style="margin-top:.9rem">
+    <strong>Por que nem 100% garante lucro líquido.</strong>
+    Cobrir todas as combinações custa R$ 300.383.160,00. Só faria sentido financeiro se o prêmio líquido recebido superasse esse valor. A Sena ainda pode ser dividida entre ganhadores, e registrar 50.063.860 combinações distintas não é uma operação prática. Nenhum estudo muda a chance igual de cada combinação.
+  </div>
+</section>
+
+<section class="panel" id="auditoria" role="tabpanel" aria-labelledby="tab-auditoria" hidden>
+  <p class="kicker">Auditoria &amp; gerador</p>
+  <h1>Organize o jogo. A chance do globo continua igual.</h1>
+  <p class="muted" style="max-width:68ch">O auditor lê o risco de dividir o prêmio se a combinação for sorteada. Ele não prevê resultado e não aumenta a probabilidade de acerto.</p>
+
+  <div class="grid2" style="margin-top:1rem">
+    <article class="card">
+      <h2>Auditor de volante ao vivo</h2>
+      <p class="hint">Toque em 6 dezenas de 01 a 60. A faixa 01–31 aparece em tom mais claro porque concentra datas de aniversário.</p>
+      <div class="grid60" id="grid-aud" role="group" aria-label="Dezenas de 01 a 60"></div>
+      <div class="legend"><span><i class="sw dz"></i>Zona 01–31</span><span><i class="sw on"></i>Selecionada</span></div>
+      <p class="hint" id="pick-aud">Selecionadas: 0 de 6</p>
+      <div class="actions">
+        <button type="button" class="btn btn-s" id="ex-datas">Testar jogo de datas</button>
+        <button type="button" class="btn btn-s" id="ex-anti">Testar jogo anti-divisão</button>
+        <button type="button" class="btn btn-s" id="ex-limpar">Limpar</button>
+      </div>
+      <div class="scorebox" id="scorebox" aria-live="polite">
+        <div class="ring" id="ring" style="--p:0"><b id="score-n">—</b></div>
+        <div>
+          <strong id="score-t">Aguardando 6 dezenas</strong>
+          <div id="score-d"><p class="hint">Marque 6 dezenas para ver o Score Anti-Divisão de 0 a 100.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <h2>Gerador de fechamento equilibrado</h2>
+      <p class="hint">12 dezenas viram 6 jogos de 6 dezenas (R$ 36). Cada dezena aparece exatamente 3 vezes. Isso organiza a carteira; não é fechamento com garantia de prêmio.</p>
+      <div class="actions">
+        <button type="button" class="btn btn-p" id="load-a">Carteira A · Histórica</button>
+        <button type="button" class="btn btn-g" id="load-b">Carteira B · Anti-divisão</button>
+        <button type="button" class="btn btn-s" id="load-c">Escolher 12 dezenas</button>
+      </div>
+      <div id="custom-box" hidden>
+        <div class="grid60" id="grid-gen" role="group" aria-label="Escolha 12 dezenas"></div>
+        <p class="hint" id="pick-gen">Selecionadas: 0 de 12</p>
+        <div class="actions">
+          <button type="button" class="btn btn-p" id="gerar" disabled>Gerar 6 jogos</button>
+        </div>
+      </div>
+      <p class="hint" id="gen-status">Carteira B carregada como exemplo inicial.</p>
+      <div class="games" id="games"></div>
+      <div class="freq" id="freq" aria-label="Frequência de cada dezena"></div>
+      <div class="actions">
+        <button type="button" class="btn btn-p" id="copiar">Copiar jogos para WhatsApp</button>
+      </div>
+      <p class="hint" id="copy-status" role="status"></p>
+    </article>
+  </div>
+</section>
+
+<section class="panel" id="boletim" role="tabpanel" aria-labelledby="tab-boletim" hidden>
+  <p class="kicker">Boletim &amp; estatísticas</p>
+  <h1>O que os 3.099 concursos mostram, e o que eles não prometem.</h1>
+  <p class="muted" style="max-width:68ch">Frequência histórica não altera a chance do próximo sorteio. A média teórica por dezena é 309,9 aparições, com desvio-padrão binomial de 16,70.</p>
+
+  <div class="grid2" style="margin-top:1rem">
+    <article class="card">
+      <p class="kicker">Último sorteio oficial</p>
+      <h2>Concurso 3099 · 15/12/2026</h2>
+      <div class="balls" style="margin:.8rem 0" aria-label="Dezenas 28, 30, 33, 43, 51 e 57">
+        <span class="ball">28</span><span class="ball">30</span><span class="ball">33</span><span class="ball">43</span><span class="ball">51</span><span class="ball">57</span>
+      </div>
+      <p class="muted">Próximo concurso: <b>Mega da Virada nº 3100 · 01/01/2027</b>.</p>
+    </article>
+    <article class="card">
+      <p class="kicker">Leitura responsável</p>
+      <h2>Topo histórico não é número quente</h2>
+      <p class="muted">A dezena 10 lidera com 365 aparições, cerca de +3,30 desvios acima da média. Esse valor é alto, mas plausível quando se olha o máximo entre 60 dezenas. Não é evidência de que ela “precisa” continuar saindo.</p>
+    </article>
+  </div>
+
+  <article class="card" style="margin-top:.9rem">
+    <p class="kicker">Gráfico 1</p>
+    <h2>Top 12 histórico vs. média teórica (309,9×)</h2>
+    <svg class="chart" id="chart-top" viewBox="0 0 760 430" role="img" aria-label="Barras do Top 12 histórico comparadas com a média teórica de 309,9 aparições"></svg>
+    <p class="hint">O 32 ocupa a 12ª vaga por desempate: 32, 35, 42 e 44 têm 327 aparições. O eixo começa em 250 para leitura das diferenças. A faixa clara marca ±2σ (276,5 a 343,3).</p>
+  </article>
+
+  <div class="grid2" style="margin-top:.9rem">
+    <article class="card">
+      <p class="kicker">Gráfico 2</p>
+      <h2>Distribuição hipergeométrica · 12 dezenas</h2>
+      <svg class="chart" id="chart-hg" viewBox="0 0 640 320" role="img" aria-label="Probabilidade de 0, 1, 2, 3 e 4 ou mais acertos em 12 dezenas"></svg>
+      <p class="hint">Qualquer grupo de 12 dezenas tem a mesma lei de acertos. Zero acertos: 24,51%. Um: 41,04%. Dois: 25,65%. Três: 7,60%. Quatro ou mais: 1,19%.</p>
+    </article>
+    <article class="card">
+      <p class="kicker">Repartição legal · MP 1.407/2026</p>
+      <h2>Para onde vai cada R$ 100 apostado</h2>
+      <div class="split" role="img" aria-label="41,68% prêmio bruto mais IR, 19,13% custeio Caixa, 39,19% fundos públicos">
+        <span class="s1">41,68%</span>
+        <span class="s2">19,13%</span>
+        <span class="s3">39,19%</span>
+      </div>
+      <div class="leg3">
+        <div><b>41,68%</b><span class="muted">Prêmio bruto + IR</span></div>
+        <div><b>19,13%</b><span class="muted">Custeio Caixa</span></div>
+        <div><b>39,19%</b><span class="muted">Fundos públicos e sociais</span></div>
+      </div>
+      <p class="hint">O IR de 30% incide sobre prêmios acima de R$ 2.428,80. De cada R$ 100, só R$ 41,68 voltam como prêmio bruto, e essa parcela ainda inclui o imposto. No longo prazo, o retorno médio fica abaixo do valor apostado.</p>
+    </article>
+  </div>
+</section>
+
+<section class="panel" id="planos" role="tabpanel" aria-labelledby="tab-planos" hidden>
+  <p class="kicker">Planos &amp; transparência</p>
+  <h1>Três formas de estudar a Mega-Sena com clareza.</h1>
+  <p class="muted" style="max-width:68ch">Preços sugeridos para revisão. Nada é cobrado neste rascunho. O contato abre o WhatsApp com a mensagem já preenchida.</p>
+
+  <div class="offers" style="margin-top:1rem">
+    <article class="offer">
+      <span class="tag">Entrada</span>
+      <h2>Estudo Quantitativo Completo</h2>
+      <p class="muted">PDF de 4 páginas A4 com a auditoria dos 3.099 concursos, a simulação e as duas carteiras de estudo.</p>
+      <div class="price num">R$ 37 <small>pagamento único · entrega imediata</small></div>
+      <ul>
+        <li>Base oficial de 3.099 concursos</li>
+        <li>Tabela de custos até 100% da Sena</li>
+        <li>Carteira A e Carteira B para estudo</li>
+      </ul>
+      <a class="btn btn-p" data-evento="cta_estudo" href="https://wa.me/5547991722080?text=Ol%C3%A1%2C%20Ricardo!%20Quero%20o%20Estudo%20Quantitativo%20Completo%20da%20Mega-Sena%20(PDF%204%20p%C3%A1ginas)%20por%20R%24%2037.">Quero o estudo por R$ 37</a>
+    </article>
+    <article class="offer destaque">
+      <span class="tag">Destaque · mais completo</span>
+      <h2>Consultoria Personalizada de Carteira / Bolão</h2>
+      <p class="muted">Montagem sob medida para o valor que você ou o grupo decidiu investir, com organização e filtro anti-divisão.</p>
+      <div class="price num">R$ 97 <small>pagamento único · sob medida</small></div>
+      <ul>
+        <li>Tudo do estudo completo</li>
+        <li>Carteira ajustada ao orçamento</li>
+        <li>Organização de cotas do bolão</li>
+      </ul>
+      <a class="btn btn-g" data-evento="cta_consultoria" href="https://wa.me/5547991722080?text=Ol%C3%A1%2C%20Ricardo!%20Quero%20a%20Consultoria%20Personalizada%20de%20Carteira%20%2F%20Bol%C3%A3o%20por%20R%24%2097.">Quero minha carteira · R$ 97</a>
+    </article>
+    <article class="offer">
+      <span class="tag">Recorrente</span>
+      <h2>Boletim Estatístico Semanal</h2>
+      <p class="muted">Resumo após os sorteios, por WhatsApp ou e-mail, com a leitura estatística da semana. Sem fidelidade.</p>
+      <div class="price num">R$ 19<small>/mês</small></div>
+      <ul>
+        <li>Dados atualizados após os concursos</li>
+        <li>Explicação simples dos desvios</li>
+        <li>Cancelamento quando quiser</li>
+      </ul>
+      <a class="btn btn-p" data-evento="cta_boletim" href="https://wa.me/5547991722080?text=Ol%C3%A1%2C%20Ricardo!%20Quero%20o%20Boletim%20Estat%C3%ADstico%20Semanal%20por%20R%24%2019%2Fm%C3%AAs.">Assinar o boletim · R$ 19/mês</a>
+    </article>
+  </div>
+
+  <article class="card" style="margin-top:.9rem">
+    <h2>Comparativo das 3 ofertas</h2>
+    <div class="table-wrap" style="margin-top:.7rem">
+      <table class="cmp">
+        <thead><tr><th>Item</th><th>Estudo PDF · R$ 37</th><th>Consultoria · R$ 97</th><th>Boletim · R$ 19/mês</th></tr></thead>
+        <tbody>
+          <tr><td>Estudo completo de 4 páginas</td><td data-l="Estudo PDF · R$ 37">Sim</td><td data-l="Consultoria · R$ 97">Sim, incluso</td><td data-l="Boletim · R$ 19/mês">Resumo semanal</td></tr>
+          <tr><td>Tabela de custos até 100%</td><td data-l="Estudo PDF · R$ 37">Sim</td><td data-l="Consultoria · R$ 97">Sim</td><td data-l="Boletim · R$ 19/mês">Sob demanda</td></tr>
+          <tr><td>Jogos com filtro anti-divisão</td><td data-l="Estudo PDF · R$ 37">2 carteiras (12 jogos)</td><td data-l="Consultoria · R$ 97">Sob medida</td><td data-l="Boletim · R$ 19/mês">1 sequência semanal</td></tr>
+          <tr><td>Organização de bolão</td><td data-l="Estudo PDF · R$ 37">Não</td><td data-l="Consultoria · R$ 97">Sim</td><td data-l="Boletim · R$ 19/mês">Não</td></tr>
+          <tr><td>Acompanhamento contínuo</td><td data-l="Estudo PDF · R$ 37">Não</td><td data-l="Consultoria · R$ 97">Pontual</td><td data-l="Boletim · R$ 19/mês">Toda semana</td></tr>
+          <tr><td>Pagamento</td><td data-l="Estudo PDF · R$ 37">Único</td><td data-l="Consultoria · R$ 97">Único</td><td data-l="Boletim · R$ 19/mês">Mensal, sem fidelidade</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <div class="duo" style="margin-top:.9rem">
+    <article class="card">
+      <h2>Para quem é</h2>
+      <p class="muted">Para quem joga na Mega-Sena ou organiza bolão com família, amigos e colegas, quer entender a matemática real, controlar o orçamento e evitar combinações populares que dividem o prêmio.</p>
+    </article>
+    <article class="card">
+      <h2>Para quem não é</h2>
+      <p class="muted">Para quem procura fórmula secreta, números garantidos ou promessa de lucro fácil. Se alguém prometer isso, desconfie.</p>
+    </article>
+  </div>
+
+  <article class="card faq" style="margin-top:.9rem">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Esse estudo aumenta a minha chance de ganhar?</summary><p>Não. Toda combinação simples de 6 números tem a mesma chance: 1 em 50.063.860. O método ajuda a controlar o orçamento, equilibrar a cobertura e reduzir o risco de dividir o prêmio, caso haja acerto.</p></details>
+    <details><summary>Por que evitar datas de aniversário (01 a 31)?</summary><p>Muita gente joga datas de nascimento. Se saírem 6 números entre 01 e 31, mais pessoas tendem a acertar junto e o prêmio é rateado. Incluir dezenas acima de 31 não muda a chance do sorteio.</p></details>
+    <details><summary>Como recebo o PDF ou a consultoria?</summary><p>Pelo WhatsApp (47) 99172-2080, e por e-mail se preferir. O estudo tem entrega imediata após a confirmação. A consultoria personalizada é combinada em até 24 horas.</p></details>
+    <details><summary>Vocês fazem a aposta ou ficam com percentual do prêmio?</summary><p>Não. Não vendemos bilhetes, não intermediamos apostas e não cobramos percentual sobre prêmio. Você registra a aposta na lotérica ou no canal oficial da Caixa.</p></details>
+    <details><summary>Posso cancelar o boletim semanal?</summary><p>Sim. Não há fidelidade nem multa. Basta avisar no WhatsApp para encerrar a renovação do mês seguinte.</p></details>
+  </article>
+</section>
+
+<aside class="legal" aria-label="Aviso legal">
+  <p><strong>Aviso legal · +18 · CDC · jogo responsável.</strong> Material de caráter exclusivamente educativo, estatístico e organizacional. Loterias são jogos de azar com sorteios aleatórios e independentes. Nenhum estudo, fechamento, score ou boletim prevê resultados ou garante premiação ou retorno financeiro.</p>
+  <p>Em conformidade com o Código de Defesa do Consumidor, as condições e limitações são informadas antes de qualquer contratação. Proibido para menores de 18 anos. Jogue com responsabilidade e apenas valores destinados a entretenimento.</p>
+  <p><button type="button" class="linkish" id="abrir-termos" style="color:#E2C27A">Termos da prévia</button></p>
+</aside>
+</main>
+
+<footer class="site wrap">
+  <p class="copy">© 2026 Propus · Ricardo Rückert — Engenharia de Prompt e Inteligência Artificial Especializada · propus.ia.br — Lei 9.610/98 · Reprodução proibida</p>
+  <p class="status" id="offline-status">Rascunho local · não publicado</p>
+</footer>
+
+<nav class="bottom" role="tablist" aria-label="Módulos no celular">
+  <button class="tab" role="tab" aria-controls="simulador" aria-selected="true" data-tab="simulador"><span class="long">Simulador &amp; 100%</span><span class="short">Simulador</span></button>
+  <button class="tab" role="tab" aria-controls="auditoria" aria-selected="false" data-tab="auditoria"><span class="long">Auditoria &amp; Gerador</span><span class="short">Auditoria</span></button>
+  <button class="tab" role="tab" aria-controls="boletim" aria-selected="false" data-tab="boletim"><span class="long">Boletim Semanal</span><span class="short">Boletim</span></button>
+  <button class="tab" role="tab" aria-controls="planos" aria-selected="false" data-tab="planos"><span class="long">Planos &amp; Transparência</span><span class="short">Planos</span></button>
+</nav>
+
+<dialog id="termos" aria-labelledby="termos-t">
+  <div class="dlg">
+    <h2 id="termos-t">Termos da prévia</h2>
+    <p>Esta é uma prévia exclusiva de estudo, preparada para demonstrar organização estatística da Mega-Sena. Não é um canal oficial da Caixa e não realiza apostas.</p>
+    <p>Os números apresentados vêm da base de 3.099 concursos até 15/12/2026 e de cálculos combinatórios exatos. Eles não preveem sorteios.</p>
+    <p>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida.</p>
+    <form method="dialog"><button class="btn btn-p" value="ok">Fechar</button></form>
+  </div>
+</dialog>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+"use strict";
+var TOTAL=50063860, PRECO=6, CEM=300383160;
+var brl=new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
+var int=new Intl.NumberFormat("pt-BR",{maximumFractionDigits:0});
+function pctSena(x){return (x*100).toLocaleString("pt-BR",{minimumFractionDigits:6,maximumFractionDigits:6})+"%";}
+function comb(n,k){if(k<0||k>n)return 0;var r=1;for(var i=1;i<=k;i++){r=r*(n-k+i)/i;}return Math.round(r);}
+function odds(p){
+  if(!p) return "—";
+  var x=1/p;
+  if(x>=100) return "1 em "+int.format(Math.round(x));
+  return "1 em "+x.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function hg(k,m){return comb(k,m)*comb(60-k,6-m)/TOTAL;}
+var $=function(id){return document.getElementById(id);};
+function pad(n){return (n<10?"0":"")+n;}
+
+/* tabs */
+var names=["simulador","auditoria","boletim","planos"];
+function showTab(name, focus){
+  if(names.indexOf(name)<0) name="simulador";
+  names.forEach(function(n){
+    var on=n===name;
+    $ (n).hidden=!on;
+  });
+  document.querySelectorAll("[data-tab]").forEach(function(b){
+    b.setAttribute("aria-selected", b.dataset.tab===name ? "true":"false");
+  });
+  if(focus && location.hash!=="#"+name) history.replaceState(null,"",location.pathname+location.search+"#"+name);
+  if(focus) window.scrollTo({top:0,behavior:"instant"});
+}
+document.querySelectorAll("[data-tab]").forEach(function(b){
+  b.addEventListener("click",function(){showTab(b.dataset.tab,true);});
+});
+document.querySelectorAll("[data-go]").forEach(function(a){
+  a.addEventListener("click",function(e){e.preventDefault();showTab(a.dataset.go,true);});
+});
+window.addEventListener("hashchange",function(){showTab((location.hash||"#simulador").slice(1),false);});
+
+/* simulator */
+var modo="volante", rng=$("rng");
+function calc(){
+  var v=+rng.value, c, custo, pS, pQ, pD;
+  if(modo==="volante"){
+    c=comb(v,6); custo=c*PRECO;
+    pS=c/TOTAL; pQ=hg(v,5); pD=hg(v,4);
+    $("q-lbl").textContent="Quina (exatamente 5)";
+    $("d-lbl").textContent="Quadra (exatamente 4)";
+    $("r-quina").textContent=odds(pQ);
+    $("r-quadra").textContent=odds(pD);
+    $("r-nota").textContent="Volante oficial da Caixa de 6 a 20 dezenas. O preço é o número de combinações multiplicado por R$ 6,00. Quina e Quadra são a probabilidade de exatamente 5 ou exatamente 4 acertos.";
+  }else{
+    c=v; custo=v*PRECO; pS=c/TOTAL;
+    $("q-lbl").textContent="Quina esperada";
+    $("d-lbl").textContent="Quadra esperada";
+    var eq=v*hg(6,5), ed=v*hg(6,4);
+    $("r-quina").textContent=odds(hg(6,5))+" por jogo";
+    $("r-quadra").textContent=odds(hg(6,4))+" por jogo";
+    $("q-lbl").textContent="Quina · chance de cada jogo";
+    $("d-lbl").textContent="Quadra · chance de cada jogo";
+    void eq; void ed;
+    $("r-nota").textContent="Considera jogos simples distintos, de 1 a 100. A chance da Sena é exata: "+v+" em 50.063.860. Quina e Quadra aparecem como quantidade esperada de bilhetes premiados, porque o “pelo menos um” depende de quais jogos foram escolhidos.";
+  }
+  $("rng-out").textContent=v;
+  $("r-custo").textContent=brl.format(custo);
+  $("r-comb").textContent=int.format(c);
+  $("r-prob").textContent="1 em "+int.format(Math.round(TOTAL/c));
+  $("r-pct").textContent=pctSena(pS);
+  $("r-falta").textContent=brl.format(Math.max(0,CEM-custo));
+  var w=Math.log10(Math.max(custo,1))/Math.log10(CEM)*100;
+  $("r-bar").style.width=Math.max(1.2,Math.min(100,w)).toFixed(2)+"%";
+  $("r-cob").textContent="Cobertura: "+pctSena(pS)+" das combinações. A barra usa escala logarítmica do custo até R$ 300.383.160,00.";
+}
+function setModo(m){
+  modo=m;
+  var vol=m==="volante";
+  $("modo-volante").setAttribute("aria-selected",vol?"true":"false");
+  $("modo-carteira").setAttribute("aria-selected",vol?"false":"true");
+  rng.min=vol?6:1; rng.max=vol?20:100; rng.value=vol?6:6;
+  $("rng-lbl").textContent=vol?"Dezenas no volante":"Quantidade de jogos simples";
+  $("rng-min").textContent=vol?"6 dezenas":"1 jogo";
+  $("rng-max").textContent=vol?"20 dezenas":"100 jogos";
+  calc();
+}
+$("modo-volante").addEventListener("click",function(){setModo("volante");});
+$("modo-carteira").addEventListener("click",function(){setModo("carteira");});
+rng.addEventListener("input",calc);
+
+/* tables */
+var volRows=[];
+for(var k=6;k<=20;k++){
+  var cc=comb(k,6);
+  volRows.push("<tr"+(k===6?" class=\"hl\"":"")+"><td>"+k+"</td><td>"+int.format(cc)+"</td><td>"+brl.format(cc*6)+"</td><td>1 em "+int.format(Math.round(TOTAL/cc))+"</td><td>"+odds(hg(k,5))+"</td><td>"+odds(hg(k,4))+"</td></tr>");
+}
+$("body-vol").innerHTML=volRows.join("");
+var pctRows=[
+  ["1%","500.639","R$ 3.003.834,00","1 em 100,00"],
+  ["5%","2.503.193","R$ 15.019.158,00","1 em 20,00"],
+  ["10%","5.006.386","R$ 30.038.316,00","1 em 10,00"],
+  ["25%","12.515.965","R$ 75.095.790,00","1 em 4,00"],
+  ["50%","25.031.930","R$ 150.191.580,00","1 em 2,00"],
+  ["75%","37.547.895","R$ 225.287.370,00","1 em 1,33"],
+  ["90%","45.057.474","R$ 270.344.844,00","1 em 1,11"],
+  ["100%","50.063.860","R$ 300.383.160,00","1 em 1,00"]
+];
+$("body-pct").innerHTML=pctRows.map(function(r,i){
+  return "<tr"+(i===7?" class=\"hl\"":"")+"><td>"+r[0]+"</td><td>"+r[1]+"</td><td>"+r[2]+"</td><td>"+r[3]+"</td></tr>";
+}).join("");
+
+function cardsVol(){
+  var out=[];
+  for(var k=6;k<=20;k++){
+    var cc=comb(k,6);
+    out.push('<div class="lrow'+(k===6?' hl':'')+'"><b class="t">'+k+' dezenas</b><dl>'+
+      '<dt>Combinações</dt><dd>'+int.format(cc)+'</dd>'+
+      '<dt>Custo</dt><dd>'+brl.format(cc*6)+'</dd>'+
+      '<dt>Sena</dt><dd>1 em '+int.format(Math.round(TOTAL/cc))+'</dd>'+
+      '<dt>Quina</dt><dd>'+odds(hg(k,5))+'</dd>'+
+      '<dt>Quadra</dt><dd>'+odds(hg(k,4))+'</dd></dl></div>');
+  }
+  $("cards-vol").innerHTML=out.join("");
+  $("cards-pct").innerHTML=pctRows.map(function(r,i){
+    return '<div class="lrow'+(i===7?' hl':'')+'"><b class="t">'+r[0]+(r[0]==="100%"?" · garantia da Sena":" de garantia")+'</b><dl>'+
+      '<dt>Jogos distintos</dt><dd>'+r[1]+'</dd><dt>Custo</dt><dd>'+r[2]+'</dd><dt>Chance</dt><dd>'+r[3]+'</dd></dl></div>';
+  }).join("");
+}
+cardsVol();
+function setEsc(p){
+  $("esc-vol").setAttribute("aria-selected",p?"true":"false");
+  $("esc-pct").setAttribute("aria-selected",p?"false":"true");
+  $("tbl-vol").hidden=!p;
+  $("tbl-pct").hidden=p;
+  $("cards-vol").hidden=!p;
+  $("cards-pct").hidden=p;
+}
+$("esc-vol").addEventListener("click",function(){setEsc(true);});
+$("esc-pct").addEventListener("click",function(){setEsc(false);});
+
+/* auditor */
+var sel=[], grid=$("grid-aud");
+function buildGrid(el){
+  for(var n=1;n<=60;n++){
+    var b=document.createElement("button");
+    b.type="button"; b.textContent=pad(n); b.dataset.n=n; b.setAttribute("aria-pressed","false");
+    b.setAttribute("aria-label","Dezena "+pad(n));
+    if(n<=31) b.classList.add("dz");
+    el.appendChild(b);
+  }
+}
+buildGrid(grid);
+function pintaAud(){
+  Array.prototype.forEach.call(grid.children,function(b){b.setAttribute("aria-pressed",sel.indexOf(+b.dataset.n)>=0?"true":"false");});
+  $("pick-aud").textContent="Selecionadas: "+sel.length+" de 6"+(sel.length?" · "+sel.slice().sort(function(a,b){return a-b;}).map(pad).join(" · "):"");
+  diag();
+}
+grid.addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b) return;
+  var v=+b.dataset.n, i=sel.indexOf(v);
+  if(i>=0) sel.splice(i,1);
+  else if(sel.length<6) sel.push(v);
+  else { $("pick-aud").textContent="Você já marcou 6 dezenas. Desmarque uma para trocar."; return; }
+  pintaAud();
+});
+function exemplo(a){sel=a.slice();pintaAud();}
+$("ex-datas").addEventListener("click",function(){exemplo([3,7,12,18,24,30]);});
+$("ex-anti").addEventListener("click",function(){exemplo([33,37,41,46,53,59]);});
+$("ex-limpar").addEventListener("click",function(){exemplo([]);});
+
+function decade(n){return Math.ceil(n/10);}
+function diag(){
+  if(sel.length<6){
+    $("score-n").textContent="—";
+    $("ring").style.setProperty("--p","0");
+    $("score-t").textContent="Aguardando 6 dezenas";
+    $("score-d").innerHTML="<p class=\"hint\">Faltam "+(6-sel.length)+" para o Score Anti-Divisão.</p>";
+    return;
+  }
+  var s=sel.slice().sort(function(a,b){return a-b;});
+  var datas=s.filter(function(x){return x<=31;}).length;
+  var acima=6-datas;
+  var pares=s.filter(function(x){return x%2===0;}).length;
+  var seq=0, maior=1, atual=1;
+  for(var i=1;i<6;i++){ if(s[i]===s[i-1]+1){atual++; seq++;} else atual=1; if(atual>maior) maior=atual; }
+  var decs={}; s.forEach(function(x){decs[decade(x)]=1;});
+  var nd=Object.keys(decs).length;
+  var ptsDatas=Math.round(40*acima/6);
+  var imb=Math.abs(pares-3);
+  var ptsPar=imb===0?20:imb===1?14:imb===2?6:0;
+  var ptsSeq=Math.max(0,20-seq*7-(maior>=3?4:0));
+  var ptsDec=Math.round(20*nd/6);
+  var score=Math.max(0,Math.min(100,ptsDatas+ptsPar+ptsSeq+ptsDec));
+  var faixa=score>=75?"menor risco de rateio":score>=50?"risco intermediário de rateio":"maior risco de rateio";
+  $("score-n").textContent=String(score);
+  $("ring").style.setProperty("--p",String(score));
+  $("score-t").textContent="Score Anti-Divisão: "+score+" de 100 · "+faixa;
+  $("score-d").innerHTML="<ul>"+
+    "<li>Zona de aniversário (01–31): <b>"+datas+" de 6</b> · "+acima+" acima de 31</li>"+
+    "<li>Equilíbrio: <b>"+pares+(pares===1?" par":" pares")+" / "+(6-pares)+((6-pares)===1?" ímpar":" ímpares")+"</b></li>"+
+    "<li>Sequências consecutivas: <b>"+(seq?seq+" par"+(seq>1?"es":"")+" seguido"+(seq>1?"s":"")+" (maior sequência: "+maior+")":"nenhuma")+"</b></li>"+
+    "<li>Dispersão por décadas: <b>"+nd+" de 6 faixas</b> (01–10 até 51–60)</li>"+
+    "</ul><p class=\"hint\">O score soma zona de datas (até 40), paridade (até 20), sequências (até 20) e dispersão (até 20). A chance de ser sorteada continua 1 em 50.063.860. O que muda é o risco de dividir o prêmio com mais pessoas.</p>";
+}
+
+/* generator */
+var A=[[4,5,10,27,30,53],[4,17,32,33,38,43],[10,17,30,37,38,53],[4,5,27,32,37,43],[5,10,32,33,37,43],[17,27,30,33,38,53]];
+var B=[[8,14,23,33,41,53],[8,23,33,49,56,59],[8,29,37,46,49,59],[14,23,37,49,53,56],[14,29,37,41,46,53],[29,33,41,46,56,59]];
+var IDX=[[0,1,2,3,4,5],[0,1,2,6,7,8],[0,1,3,6,7,9],[6,7,8,9,10,11],[3,4,5,9,10,11],[2,4,5,8,10,11]];
+var atual={nome:"Carteira B · Anti-divisão",jogos:B};
+var gsel=[], gridG=$("grid-gen");
+buildGrid(gridG);
+function pintaGen(){
+  Array.prototype.forEach.call(gridG.children,function(b){b.setAttribute("aria-pressed",gsel.indexOf(+b.dataset.n)>=0?"true":"false");});
+  $("pick-gen").textContent="Selecionadas: "+gsel.length+" de 12"+(gsel.length?" · "+gsel.slice().sort(function(a,b){return a-b;}).map(pad).join(" · "):"");
+  $("gerar").disabled=gsel.length!==12;
+}
+gridG.addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b) return;
+  var v=+b.dataset.n, i=gsel.indexOf(v);
+  if(i>=0) gsel.splice(i,1);
+  else if(gsel.length<12) gsel.push(v);
+  else { $("pick-gen").textContent="Você já marcou 12 dezenas. Desmarque uma para trocar."; return; }
+  pintaGen();
+});
+function gerarDe(nums){
+  var s=nums.slice().sort(function(a,b){return a-b;});
+  return IDX.map(function(ix){return ix.map(function(i){return s[i];}).sort(function(a,b){return a-b;});});
+}
+function renderJogos(){
+  var jogos=atual.jogos;
+  $("games").innerHTML=jogos.map(function(g,i){
+    return "<div class=\"game\"><b>"+(i+1)+"</b><span>"+g.map(pad).join(" · ")+"</span></div>";
+  }).join("");
+  var freq={};
+  jogos.forEach(function(g){g.forEach(function(n){freq[n]=(freq[n]||0)+1;});});
+  var keys=Object.keys(freq).map(Number).sort(function(a,b){return a-b;});
+  var ok=keys.length===12 && keys.every(function(n){return freq[n]===3;});
+  $("freq").innerHTML=keys.map(function(n){return "<i>"+pad(n)+" × "+freq[n]+"</i>";}).join("");
+  $("gen-status").textContent=atual.nome+" · 6 jogos · R$ 36,00 · "+(ok?"cada uma das 12 dezenas aparece exatamente 3 vezes.":"atenção: a contagem não fechou em 3.");
+}
+$("load-a").addEventListener("click",function(){
+  $("custom-box").hidden=true;
+  atual={nome:"Carteira A · Histórica",jogos:A};
+  renderJogos();
+});
+$("load-b").addEventListener("click",function(){
+  $("custom-box").hidden=true;
+  atual={nome:"Carteira B · Anti-divisão",jogos:B};
+  renderJogos();
+});
+$("load-c").addEventListener("click",function(){
+  $("custom-box").hidden=false;
+  pintaGen();
+});
+$("gerar").addEventListener("click",function(){
+  if(gsel.length!==12) return;
+  atual={nome:"Fechamento equilibrado com as 12 dezenas escolhidas",jogos:gerarDe(gsel)};
+  renderJogos();
+});
+function textoJogos(){
+  var linhas=["Decisão Blindada · "+atual.nome,"6 jogos · R$ 36,00",""];
+  atual.jogos.forEach(function(g,i){linhas.push((i+1)+") "+g.map(pad).join(" - "));});
+  linhas.push("");
+  linhas.push("Organização estatística, sem garantia de prêmio.");
+  return linhas.join("\n");
+}
+function toast(msg){
+  var t=$("toast"); t.textContent=msg; t.hidden=false;
+  clearTimeout(toast._id); toast._id=setTimeout(function(){t.hidden=true;},2200);
+}
+$("copiar").addEventListener("click",function(){
+  var txt=textoJogos();
+  function ok(){ $("copy-status").textContent="Jogos copiados. Cole no WhatsApp."; toast("Jogos copiados"); }
+  function fail(){
+    var ta=document.createElement("textarea");
+    ta.value=txt; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.left="-9999px";
+    document.body.appendChild(ta); ta.select();
+    var done=false;
+    try{done=document.execCommand("copy");}catch(e){done=false;}
+    document.body.removeChild(ta);
+    if(done) ok(); else { $("copy-status").textContent="Não foi possível copiar automaticamente. Selecione os jogos acima."; }
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(ok).catch(fail);
+  }else fail();
+});
+
+/* charts */
+function drawTop(){
+  var data=[["10",365],["53",352],["05",337],["37",336],["27",334],["33",333],["30",332],["17",331],["38",331],["43",329],["04",328],["32",327]];
+  var W=760,H=430,l=54,r=18,t=28,b=58;
+  var min=250,max=390;
+  var iw=W-l-r, ih=H-t-b;
+  function y(v){return t+(max-v)/(max-min)*ih;}
+  var svg=$("chart-top");
+  var parts=[];
+  parts.push('<rect x="'+l+'" y="'+y(343.3)+'" width="'+iw+'" height="'+(y(276.5)-y(343.3))+'" fill="#0F3D2E" opacity=".08"/>');
+  [260,280,300,320,340,360,380].forEach(function(v){
+    parts.push('<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#DCE3DF"/>');
+    parts.push('<text x="'+(l-8)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="12" fill="#3E4A44" font-family="DM Sans, sans-serif">'+v+'</text>');
+  });
+  var bw=iw/data.length;
+  data.forEach(function(d,i){
+    var x=l+i*bw+bw*0.22, w=bw*0.56;
+    var yy=y(d[1]), h=y(min)-yy;
+    var dark=d[1]>343.3;
+    parts.push('<rect x="'+x+'" y="'+yy+'" width="'+w+'" height="'+h+'" rx="5" fill="'+(dark?"#08241B":"#0F3D2E")+'"/>');
+    parts.push('<text x="'+(x+w/2)+'" y="'+(yy-6)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#18211D" font-family="DM Sans, sans-serif">'+d[1]+'</text>');
+    parts.push('<text x="'+(x+w/2)+'" y="'+(H-32)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#0F3D2E" font-family="DM Sans, sans-serif">'+d[0]+'</text>');
+  });
+  var ym=y(309.9);
+  parts.push('<line x1="'+l+'" x2="'+(W-r)+'" y1="'+ym+'" y2="'+ym+'" stroke="#8E6316" stroke-width="2" stroke-dasharray="6 4"/>');
+  parts.push('<text x="'+(W-r)+'" y="'+(ym-6)+'" text-anchor="end" font-size="12" fill="#8E6316" font-family="DM Sans, sans-serif">média 309,9×</text>');
+  parts.push('<text x="'+(W/2)+'" y="'+(H-10)+'" text-anchor="middle" font-size="12" fill="#3E4A44" font-family="DM Sans, sans-serif">Dezenas do Top 12 · aparições em 3.099 concursos</text>');
+  svg.innerHTML=parts.join("");
+}
+function drawHg(){
+  var data=[["0 acertos",24.51],["1 acerto",41.04],["2 acertos",25.65],["3 acertos",7.60],["4 ou mais",1.19]];
+  var W=640,H=320,l=46,r=16,t=24,b=52;
+  var iw=W-l-r, ih=H-t-b, max=50;
+  function y(v){return t+(max-v)/max*ih;}
+  var parts=[];
+  [0,10,20,30,40,50].forEach(function(v){
+    parts.push('<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#DCE3DF"/>');
+    parts.push('<text x="'+(l-8)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="12" fill="#3E4A44" font-family="DM Sans, sans-serif">'+v+'%</text>');
+  });
+  var bw=iw/data.length;
+  data.forEach(function(d,i){
+    var x=l+i*bw+bw*0.22, w=bw*0.56;
+    var yy=y(d[1]), h=y(0)-yy;
+    parts.push('<rect x="'+x+'" y="'+yy+'" width="'+w+'" height="'+Math.max(h,2)+'" rx="5" fill="'+(i===0?"#8E6316":"#0F3D2E")+'"/>');
+    parts.push('<text x="'+(x+w/2)+'" y="'+(yy-6)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#18211D" font-family="DM Sans, sans-serif">'+d[1].toLocaleString("pt-BR",{minimumFractionDigits:2})+'%</text>');
+    parts.push('<text x="'+(x+w/2)+'" y="'+(H-22)+'" text-anchor="middle" font-size="12" fill="#0F3D2E" font-family="DM Sans, sans-serif">'+d[0]+'</text>');
+  });
+  $("chart-hg").innerHTML=parts.join("");
+}
+drawTop(); drawHg();
+
+/* termos */
+var dlg=$("termos");
+$("abrir-termos").addEventListener("click",function(){ if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open",""); });
+dlg.addEventListener("click",function(e){ if(e.target===dlg) dlg.close(); });
+
+document.addEventListener("click",function(e){
+  var a=e.target.closest("[data-evento]"); if(!a) return;
+  window.dataLayer=window.dataLayer||[];
+  window.dataLayer.push({event:a.dataset.evento,destino:a.getAttribute("href")});
+});
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load",function(){
+    navigator.serviceWorker.register("./sw.js").then(function(){
+      $("offline-status").textContent="Rascunho local · disponível offline depois da primeira visita";
+    }).catch(function(){
+      $("offline-status").textContent="Rascunho local · não publicado";
+    });
+  });
+}
+
+showTab((location.hash||"#simulador").slice(1),false);
+calc(); pintaAud(); pintaGen(); renderJogos();
+})();
+</script>
+</body>
+</html>
