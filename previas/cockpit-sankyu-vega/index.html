@@ -60,7 +60,7 @@
 <div class="brand-meta">
 <div class="top-status">
 <div class="pill" id="statusPill" data-level="ok"><span class="dot" aria-hidden="true"></span><span id="statusTxt">Expedição estável</span></div>
-<div class="clock"><span class="lbl">Turno ilustrativo</span><strong id="clock">14:32:08</strong><span>Turno B · 14h–22h</span></div>
+<div class="clock"><span class="lbl">Horário de Brasília · BRT</span><strong id="clock">--:--:--</strong><span id="shiftNow">Turno A · Turma A</span></div>
 </div>
 </div>
 </div>
@@ -221,7 +221,7 @@ al:[['warn','14:26','NP3 bloqueada para manutenção: área sinalizada e isolada
 audit:{st:'Auditoria CONTRAN 942 em curso',lv:'crit',desc:'Auditoria CONTRAN 942: um carregamento simulado na Doca 05 ficou retido por cinta passando sobre a guarda lateral e berço ausente em bobina acima de 20 t.',bob:79,ton:1420,perm:64,ocup:73,seg:96.4,conf:94.1,cam:8,car:9,est:1252,fila:41,etiq:386,retr:1.1,mov:31,int:0,emb:22,exp:18,
 al:[['crit','14:31','Doca 05 retida: cinta sobre a guarda lateral e bobina ≥ 20 t sem berço.'],['warn','14:20','Reinspeção dos dispositivos de amarração antes de liberar.'],['info','14:05','Auditoria acompanha 6 docas; 5 em conformidade.']]}
 };
-var cur='normal',paused=false,tick=0,clock=14*3600+32*60+8,selBay=10,selDock=0;
+var cur='normal',paused=false,tick=0,selBay=10,selDock=0;
 var jit=function(a,i){return paused?0:Math.sin(tick*0.7+a*1.3+i)*a};
 function setTxt(id,v){$(id).textContent=v}
 function setBar(id,p){$(id).style.width=Math.max(0,Math.min(100,p))+'%'}
@@ -353,8 +353,6 @@ function render(){var s=S[cur];
 setTxt('statusTxt',s.st);$('statusPill').dataset.level=s.lv;setTxt('scnDesc',s.desc);
 document.querySelectorAll('.scn').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.scn===cur)});
 renderK();renderEmb();renderYard();renderCranes();renderDocks();renderTunnels();
-var t=Math.floor(clock)%86400,p=function(v){return String(v).padStart(2,'0')};
-setTxt('clock',p(Math.floor(t/3600))+':'+p(Math.floor(t%3600/60))+':'+p(t%60));
 }
 var tabs=[].slice.call(document.querySelectorAll('.tab'));
 function showTab(i,focus){tabs.forEach(function(t,j){t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1;$('p'+(j+1)).hidden=j!==i});if(focus)tabs[i].focus()}
@@ -366,7 +364,9 @@ function setPaused(v){paused=v;$('pauseBtn').setAttribute('aria-pressed',v);setT
 $('pauseBtn').addEventListener('click',function(){setPaused(!paused)});
 if(reduce)setPaused(true);
 render();
-setInterval(function(){if(paused)return;tick++;clock+=2;render()},2200);
+setInterval(function(){if(paused)return;tick++;render()},2200);
+function tickBrasilia(){var parts=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date());var g=function(t){for(var i=0;i<parts.length;i++)if(parts[i].type===t)return parts[i].value;return '00'};setTxt('clock',g('hour')+':'+g('minute')+':'+g('second'))}
+tickBrasilia();setInterval(tickBrasilia,1000);
 })();
 </script>
 </body>
