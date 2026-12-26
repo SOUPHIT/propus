@@ -110,6 +110,24 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 @media(max-width:960px){.rb-grid{grid-template-columns:repeat(2,1fr)}.rb-card,.rb-card:nth-child(4),.rb-card:nth-child(5){grid-column:auto}.rb-card:nth-child(5){grid-column:1/-1;max-width:calc(50% - 8px);justify-self:center;width:100%}}
 @media(max-width:600px){.rb-grid{grid-template-columns:1fr}.rb-card:nth-child(5){grid-column:auto;max-width:none}.rb-card{padding:24px 18px 20px}.rb-price strong{font-size:1.8rem}}
 @media(prefers-reduced-motion:reduce){.rb-card{transition:none}.rb-card:hover{transform:none}}
+
+/* DECISÃO BLINDADA · MEGA-SENA — acesso ao Web App */
+.db-feature{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;align-items:center;gap:22px 32px;margin:0 0 34px;padding:26px 28px;border-radius:18px;border:1px solid rgba(226,176,74,.42);background:linear-gradient(135deg,rgba(19,44,85,.95),rgba(15,36,71,.92) 55%,rgba(10,26,51,.95));box-shadow:inset 0 1px 0 rgba(244,206,122,.22),0 18px 50px rgba(0,0,0,.28)}
+.db-feature::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(180deg,var(--cyan),var(--gold2))}
+.db-feature::after{content:"";position:absolute;right:-80px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.14),transparent 68%);pointer-events:none}
+.db-copy{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px}
+.db-kicker{margin:0;font-size:.74rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--cyan)}
+.db-feature h3{margin:0;font-size:1.35rem;text-wrap:balance}
+.db-feature h3 .hl{color:var(--gold2)}
+.db-desc{margin:0;color:var(--muted);font-size:.96rem;max-width:70ch}
+.db-chips{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.db-chips li{font-size:.78rem;font-weight:600;color:#D6E0F0;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:4px 11px}
+.db-feature .btn{position:relative;z-index:1;white-space:nowrap}
+.nav a.nav-db{color:var(--gold2)}
+@media(max-width:1180px){.nav a.nav-db{display:none}}
+@media(max-width:760px){.nav a.nav-db{display:block}}
+@media(max-width:860px){.db-feature{grid-template-columns:1fr;padding:24px 22px}.db-feature .btn{justify-self:start}}
+@media(max-width:600px){.db-feature{padding:22px 18px 20px}.db-feature h3{font-size:1.2rem}.db-feature .btn{width:100%;white-space:normal;text-align:center}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Propus","slogan":"Propus: inteligência que impulsiona.","url":"https://propus.ia.br/","logo":"https://propus.ia.br/assets/logo-propus.svg","founder":{"@type":"Person","name":"Ricardo Rückert","jobTitle":"Engenharia de prompt e inteligência artificial especializada"}}
@@ -132,6 +150,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <a href="#servicos">Serviços</a>
       <a href="#recuperacao-e-blindagem">Recuperação</a>
       <a href="#cockpits">Cockpits</a>
+      <a class="nav-db" href="https://propus.ia.br/decisao-blindada/" rel="noopener">Decisão Blindada</a>
       <a href="#diferenciais">Diferenciais</a>
       <a href="#metodologia">Como funciona</a>
       <a href="#faq">Dúvidas</a>
@@ -407,6 +426,17 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       </div>
       <p class="cd-foot">Demonstração com dados simulados, gerados no próprio navegador. Não representa dados de clientes nem de empresas reais.</p>
     </div>
+
+    <!-- FERRAMENTA AO VIVO · DECISÃO BLINDADA · MEGA-SENA -->
+    <aside class="db-feature reveal" id="decisao-blindada" aria-labelledby="db-titulo">
+      <div class="db-copy">
+        <p class="db-kicker">Ferramenta ao vivo · Web App instalável</p>
+        <h3 id="db-titulo">Decisão Blindada · Mega-Sena <span class="hl">(Web App PWA)</span></h3>
+        <p class="db-desc">Simulador quantitativo gratuito até 100% da Sena, auditoria anti-divisão de volante e base oficial de 3.099 concursos. Transparência total (CDC/+18).</p>
+        <ul class="db-chips" aria-label="Recursos do Web App"><li>Simulador até 100%</li><li>Auditoria anti-divisão</li><li>3.099 concursos</li><li>Funciona offline</li></ul>
+      </div>
+      <a class="btn btn-gold" href="https://propus.ia.br/decisao-blindada/" rel="noopener">Abrir Web App ao vivo →</a>
+    </aside>
 
     <div class="ck-grid">
     <article class="ck-card glow-card reveal">
@@ -773,6 +803,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     <nav class="foot-nav" aria-label="Links do rodapé">
       <a href="#servicos">Serviços</a>
       <a href="#cockpits">Cockpits por setor</a>
+      <a href="https://propus.ia.br/decisao-blindada/" rel="noopener">Decisão Blindada · Mega-Sena</a>
       <a href="#demo">Converse com o Propus</a>
       <a href="#simulador">Simulador de tempo</a>
       <a href="#sobre">Sobre</a>
