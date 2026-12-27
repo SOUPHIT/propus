@@ -39,6 +39,70 @@
 @media (max-width:900px){.csum{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:640px){.csum{grid-template-columns:repeat(2,minmax(0,1fr))}.cr-h{flex-wrap:wrap}.blk-t{flex-wrap:wrap}}
 @media (max-width:400px){.cranes .cg{grid-template-columns:1fr 1fr}.cr{padding:10px}.cr-h b{font-size:.84rem}}
+
+/* Planta operacional · portões, baias e estoque de bobinas (desenho de 27/12/2026) */
+.plant-card{gap:14px}
+.plant-layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(280px,.85fr);gap:16px;align-items:start}
+.plant-shell{background:radial-gradient(120% 90% at 0% 0%,#162033 0%,#0C1220 55%,#0A0F19 100%);border:1px solid var(--line2);border-radius:12px;padding:12px;min-width:0}
+.plant-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.plant-top b{color:var(--bl-s);font-weight:700}
+.plant{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(46px,.62fr) minmax(0,1.5fr) minmax(30px,.34fr);grid-template-rows:auto minmax(92px,auto) minmax(92px,auto) minmax(92px,auto) auto;grid-template-areas:"g28d g28c g28b g28a p27 p4 p4" "p9 p9 p9 p9 cor p4 p4" "p8 p8 p8 p8 cor p5 p5x" "p7 p7 p7 p7 cor p6 p6" "botL botL botL botL cor botR botR";gap:6px}
+.pl{overflow:hidden;position:relative;border:1px solid var(--line2);border-radius:9px;background:var(--s2);color:var(--txt);cursor:pointer;font:inherit;text-align:left;padding:8px 9px;display:flex;flex-direction:column;gap:4px;min-width:0;transition:border-color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
+.pl:hover{border-color:rgba(127,190,245,.6);transform:translateY(-1px)}
+.pl:focus-visible{outline:2px solid var(--bl-s);outline-offset:2px}
+.pl[aria-pressed="true"]{border-color:var(--or-s);box-shadow:0 0 0 2px rgba(255,138,92,.45),0 8px 22px rgba(0,0,0,.35)}
+.pl .pl-k{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.pl .pl-n{font-weight:750;font-size:1rem;line-height:1.15}
+.pl .pl-b{font-size:.8rem;color:var(--mut)}
+.pl .st{align-self:flex-start;font-size:.7rem;padding:2px 7px;border-radius:999px;font-weight:700;white-space:nowrap}
+.pl-gate{align-items:center;text-align:center;background:linear-gradient(180deg,#1C2A40,#141D2D);border-top:3px solid var(--bl2);padding:8px 4px}
+.pl-gate .pl-n{font-size:1.05rem}
+.pl-gate .pl-b{color:var(--bl-s);font-weight:650}
+.pl-p27{border-top-color:var(--or2)}
+.pl-yard{background:linear-gradient(160deg,#172235,#111A29);justify-content:space-between;padding:10px 12px}
+.pl-yard .yh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.pl-yard .pl-n{font-size:1.08rem}
+.pl-yard .occ{font-variant-numeric:tabular-nums;font-weight:750;font-size:.95rem;color:var(--txt)}
+.pl-yard .occ small{font-weight:600;color:var(--dim);font-size:.72rem;margin-left:3px}
+.coils{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.coils i{width:15px;height:15px;border-radius:50%;border:2px solid #8FA3BA;background:radial-gradient(circle at 50% 50%,#0C1220 0 26%,#C9D3DF 28% 40%,#0C1220 42% 100%);opacity:.95}
+.coils i.off{opacity:.28;border-style:dashed}
+.coils i.w{border-color:#FF8A5C}
+.obar{height:5px;border-radius:999px;background:rgba(214,226,238,.1);overflow:hidden}
+.obar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#2E8BE6,#7FBEF5)}
+.obar.hi i{background:linear-gradient(90deg,#E3A23C,#F2C57A)}
+.pl-yard[data-lv="warn"]{border-color:rgba(227,162,60,.55)}
+.pl-yard[data-lv="crit"]{border-color:rgba(229,83,75,.55)}
+.pl-side{grid-area:p5x;align-items:center;justify-content:center;text-align:center;padding:6px 2px;border-style:dashed;border-left:0;border-radius:0 9px 9px 0;background:#131C2C}
+.pl-side span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:.68rem;letter-spacing:.06em;color:var(--mut);font-weight:700;text-transform:uppercase}
+.pl-p5{border-radius:9px 0 0 9px}
+.cor{grid-area:cor;border:1px dashed rgba(214,226,238,.22);border-radius:8px;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(180deg,rgba(214,226,238,.04) 0 10px,transparent 10px 20px)}
+.cor span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.bot{display:grid;gap:5px;align-content:start}
+.bot .pl{flex-direction:row;align-items:center;justify-content:space-between;gap:6px;padding:7px 10px;background:#121A28}
+.bot .pl .pl-n{font-size:.92rem}
+.bot .pl .pl-b{font-size:.78rem}
+.plant-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.78rem;color:var(--mut);margin-top:10px}
+.plant-legend span{display:inline-flex;align-items:center;gap:6px}
+.plant-legend i{width:12px;height:12px;border-radius:50%;border:2px solid #8FA3BA;background:radial-gradient(circle at 50% 50%,#0C1220 0 26%,#C9D3DF 28% 40%,#0C1220 42% 100%)}
+.plant-legend i.sq{border-radius:3px;border:0;background:var(--bl2)}
+.plant-legend i.sqo{border-radius:3px;border:0;background:var(--or2)}
+.plant-detail{background:#0C1220;border:1px solid rgba(242,101,34,.3);border-radius:12px;padding:14px 16px;display:grid;gap:10px;position:sticky;top:12px}
+.plant-detail h3{font-size:1.15rem}
+.plant-detail .pd-role{color:var(--mut);font-size:.9rem}
+.plant-detail .pd-occ{display:flex;align-items:baseline;gap:8px}
+.plant-detail .pd-occ b{font-size:1.9rem;font-variant-numeric:tabular-nums;line-height:1}
+.plant-detail .pd-occ small{color:var(--dim)}
+.plant-detail .dl{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:0}
+.pd-actions{display:flex;flex-wrap:wrap;gap:6px}
+.pd-actions button{border:1px solid var(--line2);background:var(--s2);color:var(--txt);border-radius:999px;padding:6px 11px;font:inherit;font-size:.8rem;font-weight:650;cursor:pointer}
+.pd-actions button[aria-pressed="true"]{border-color:var(--or-s);color:var(--or-s)}
+.pd-actions button:focus-visible{outline:2px solid var(--bl-s);outline-offset:2px}
+.plant-detail .pd-note{font-size:.76rem;color:var(--dim)}
+.plant.hl-esq .pl:not([data-wing="esq"]),.plant.hl-dir .pl:not([data-wing="dir"]),.plant.hl-topo .pl:not([data-wing="topo"]),.plant.hl-base .pl:not([data-wing="base"]){opacity:.38}
+@media (max-width:1100px){.plant-layout{grid-template-columns:1fr}.plant-detail{position:static}}
+@media (max-width:640px){.plant-shell{padding:8px}.plant{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(26px,.5fr) minmax(0,1.35fr) minmax(22px,.3fr);grid-template-rows:auto minmax(84px,auto) minmax(84px,auto) minmax(84px,auto) auto;gap:4px}.pl{padding:6px 4px;border-radius:7px}.pl .pl-n{font-size:.86rem}.pl-gate .pl-n{font-size:.84rem}.pl .pl-k{font-size:.6rem}.pl .pl-b{font-size:.68rem}.pl .st{font-size:.62rem;padding:1px 5px}.pl-yard{padding:7px 7px}.pl-yard .pl-n{font-size:.92rem}.pl-yard .occ{font-size:.82rem}.coils{gap:3px}.coils i{width:11px;height:11px;border-width:1.5px}.pl-side span,.cor span{font-size:.58rem}.bot .pl{flex-direction:column;align-items:flex-start;padding:6px 6px;gap:2px}.bot .pl .pl-n{font-size:.8rem}.bot .pl .st{display:none}.plant-detail .dl{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.plant{grid-template-columns:repeat(4,minmax(0,.82fr)) minmax(30px,.62fr) minmax(0,1.9fr) minmax(20px,.3fr)}.pl-gate .st{display:none}.pl-gate .pl-k{display:none}.pl-gate{justify-content:center;padding:7px 2px}.pl-gate .pl-n{font-size:.95rem}.pl-yard .st{white-space:normal;max-width:100%;line-height:1.2;border-radius:8px}.pl-yard .yh{gap:2px 6px}.pl-p5 .pl-k{font-size:.56rem}.pl-gate .pl-b{white-space:nowrap;font-size:.66rem}}
 </style>
 </head>
 <body>
@@ -151,6 +215,18 @@
 </div>
 </section>
 <section class="panel" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden>
+<section class="card plant-card" aria-labelledby="pl1">
+<header class="card-h"><span class="tag">Planta real</span><h2 id="pl1">Planta Operacional · Portões, Baias e Estoque de Bobinas</h2><span class="cap">1º galpão · conforme o desenho da operação</span></header>
+<p class="hint">Portões 28D, 28C, 28B e 28A (Baias 1 a 4) e Portão 27 (Baia 5) no topo; Pátios 9, 8 e 7 à esquerda; Pátios 4, 5 e 6 à direita, separados pelo corredor central; acessos 02A, 02B e 02C e Baias 1, 2 e 3 na base. Toque em um portão, baia ou pátio para inspecionar. Ocupação e status são um modelo operacional simulado, sem conexão com ERP ou sensores.</p>
+<div class="plant-layout">
+<div class="plant-shell">
+<div class="plant-top"><span><b>▲ Topo</b> · Portões e baias de expedição</span><span>Estoque de bobinas · Pátios 4 a 9</span></div>
+<div class="plant" id="plant" role="group" aria-label="Planta operacional: portões, baias e pátios de estoque de bobinas"></div>
+<div class="plant-legend" aria-hidden="true"><span><i class="sq"></i>Portão com baia</span><span><i class="sqo"></i>Portão 27</span><span><i></i>Bobinas em estoque (proporção ilustrativa)</span></div>
+</div>
+<aside class="plant-detail" id="plantDetail" aria-live="polite"></aside>
+</div>
+</section>
 <div class="grid-2">
 <section class="card" aria-labelledby="y1">
 <header class="card-h"><span class="tag">Frente 03</span><h2 id="y1">Endereçamento do pátio</h2><span class="cap">Rua · coluna · baia</span></header>
@@ -349,10 +425,69 @@ else{conf=['ok','Sem pendências'];tm=['Livre há',mmss(60+ph*20+i*25),'Próxima
 var livre=k===2;
 return '<article class="tn" aria-label="Túnel '+L+'"><div class="tn-h"><b>Túnel '+L+'</b><span class="st '+TST[k][1]+'">'+TST[k][0]+'</span></div><p>'+(livre?'Fila de espera · próximo: ':k===3?'Túnel livre · ':'')+l[1]+' bobinas de '+l[0]+' · '+dec(l[1]*l[2],1)+' t · carreta '+l[3]+'</p><dl class="dl"><div><dt>Fila</dt><dd>'+fila+' '+(fila===1?'caminhão':'caminhões')+'</dd></div><div><dt>'+tm[0]+'</dt><dd>'+tm[1]+'</dd></div><div><dt>'+tm[2]+'</dt><dd>'+tm[3]+'</dd></div><div><dt>CONTRAN 942/2022</dt><dd><span class="st '+conf[0]+'">'+conf[1]+'</span></dd></div></dl></article>'}).join('');
 }
+
+/* ===== Planta operacional ===== */
+var PL=[
+{id:'g28d',k:'gate',n:'28D',b:'Baia 1',wing:'topo',area:'g28d',role:'Portão 28D · Baia de expedição 1 (topo, ala esquerda)',base:58},
+{id:'g28c',k:'gate',n:'28C',b:'Baia 2',wing:'topo',area:'g28c',role:'Portão 28C · Baia de expedição 2 (topo)',base:64},
+{id:'g28b',k:'gate',n:'28B',b:'Baia 3',wing:'topo',area:'g28b',role:'Portão 28B · Baia de expedição 3 (topo)',base:61},
+{id:'g28a',k:'gate',n:'28A',b:'Baia 4',wing:'topo',area:'g28a',role:'Portão 28A · Baia de expedição 4 (topo)',base:55},
+{id:'p27',k:'gate',n:'Portão 27',b:'Baia 5',wing:'topo',area:'p27',role:'Portão 27 · Baia de expedição 5 (topo, junto ao corredor central)',base:67},
+{id:'y9',k:'yard',n:'Pátio 9',wing:'esq',area:'p9',role:'Estoque de bobinas · ala esquerda, logo abaixo dos portões 28D a 28A',base:66,coils:14},
+{id:'y8',k:'yard',n:'Pátio 8',wing:'esq',area:'p8',role:'Estoque de bobinas · ala esquerda, entre o Pátio 9 e o Pátio 7',base:72,coils:14},
+{id:'y7',k:'yard',n:'Pátio 7',wing:'esq',area:'p7',role:'Estoque de bobinas · ala esquerda, acima dos acessos 02A, 02B e 02C',base:63,coils:14},
+{id:'y4',k:'yard',n:'Pátio 4',wing:'dir',area:'p4',role:'Estoque de bobinas · ala direita, ao lado do Portão 27',base:70,coils:12},
+{id:'y5',k:'yard',n:'Pátio 5',wing:'dir',area:'p5',role:'Estoque de bobinas · ala direita, entre o Pátio 4 e o Pátio 6, com acesso lateral à direita',base:59,coils:12},
+{id:'y6',k:'yard',n:'Pátio 6',wing:'dir',area:'p6',role:'Estoque de bobinas · ala direita, acima das Baias 1, 2 e 3 da base',base:74,coils:12},
+{id:'x5',k:'side',n:'Acesso lateral',wing:'dir',area:'p5x',role:'Pequena extensão lateral na borda direita do Pátio 5, conforme o desenho. Função ainda não confirmada.',base:0},
+{id:'o02a',k:'acc',n:'02A',b:'3',wing:'base',area:'',role:'Acesso 02A · posição 3 (base esquerda, abaixo do Pátio 7)',base:42},
+{id:'o02b',k:'acc',n:'02B',b:'4',wing:'base',area:'',role:'Acesso 02B · posição 4 (base esquerda, abaixo do Pátio 7)',base:47},
+{id:'o02c',k:'acc',n:'02C',b:'5',wing:'base',area:'',role:'Acesso 02C · posição 5 (base esquerda, abaixo do Pátio 7)',base:39},
+{id:'bb1',k:'bay',n:'Baia 1',wing:'base',area:'',role:'Baia 1 da base direita, abaixo do Pátio 6',base:51},
+{id:'bb2',k:'bay',n:'Baia 2',wing:'base',area:'',role:'Baia 2 da base direita, abaixo do Pátio 6',base:45},
+{id:'bb3',k:'bay',n:'Baia 3',wing:'base',area:'',role:'Baia 3 da base direita, abaixo do Pátio 6',base:49}
+];
+var selPL='y9',hlPL='';
+function plById(id){for(var i=0;i<PL.length;i++)if(PL[i].id===id)return PL[i];return PL[5]}
+function plOcc(p,i){if(p.k==='side')return null;var d={normal:0,pico:15,manut:4,audit:2}[cur];var v=p.base+d+(p.k==='yard'?[0,3,-2,4,-3,2][ ['y9','y8','y7','y4','y5','y6'].indexOf(p.id)]||0:0);if(cur==='manut'&&(p.id==='y9'||p.id==='y8'))v-=6;return Math.max(5,Math.min(97,Math.round(v+jit(1.1,i+3))))}
+function plStatus(p,o){
+if(p.k==='side')return ['idle','Sem função confirmada'];
+if(p.k==='yard'){
+if(cur==='manut'&&(p.id==='y9'||p.id==='y8'))return ['warn','Movimentação reduzida · NP3'];
+if(cur==='audit')return ['hi','Em conferência'];
+if(o>=85)return ['warn','Ocupação alta'];
+return ['ok','Estoque regular']}
+if(cur==='pico')return ['warn','Fluxo alto'];
+if(cur==='manut')return ['hi','Operando com restrição'];
+if(cur==='audit')return ['hi','Em conferência'];
+return ['ok',p.k==='gate'?'Liberado':'Disponível']}
+function coilsHtml(p,o){var n=p.coils,on=Math.round(n*o/100),h='';for(var i=0;i<n;i++)h+='<i class="'+(i<on?'':'off')+(i<on&&i%3===1?' w':'')+'"></i>';return '<div class="coils" aria-hidden="true">'+h+'</div>'}
+function plBtn(p,i){var o=plOcc(p,i),st=plStatus(p,o),sel=p.id===selPL,lv=st[0];
+var lab=p.n+(p.b?' · '+(p.k==='acc'?'posição ':'')+p.b:'')+(o===null?'':' · ocupação simulada '+o+'%')+' · '+st[1];
+var a=' type="button" class="pl pl-'+p.k+(p.id==='p27'?' pl-p27':'')+(p.id==='y5'?' pl-p5':'')+'" data-pl="'+p.id+'" data-wing="'+p.wing+'" data-lv="'+lv+'"'+(p.area?' style="grid-area:'+p.area+'"':'')+' aria-pressed="'+sel+'" aria-label="'+lab+'"';
+if(p.k==='gate')return '<button'+a+'><span class="pl-k">Portão</span><span class="pl-n">'+p.n.replace('Portão ','')+'</span><span class="pl-b">'+p.b+'</span><span class="st '+lv+'">'+st[1]+'</span></button>';
+if(p.k==='yard')return '<button'+a+'><span class="yh"><span><span class="pl-k">Estoque de bobinas</span><br><span class="pl-n">'+p.n+'</span></span><span class="occ">'+o+'%<small>ocup.</small></span></span>'+coilsHtml(p,o)+'<span class="obar'+(o>=85?' hi':'')+'" aria-hidden="true"><i style="width:'+o+'%"></i></span><span class="st '+lv+'">'+st[1]+'</span></button>';
+if(p.k==='side')return '<button'+a+'><span>'+p.n+'</span></button>';
+return '<button'+a+'><span class="pl-n">'+p.n+(p.b?' <span class="pl-b">· '+p.b+'</span>':'')+'</span><span class="st '+lv+'">'+o+'% · '+st[1]+'</span></button>'}
+function renderPlant(){if(!$('plant'))return;var h='',botL='',botR='';
+PL.forEach(function(p,i){var b=plBtn(p,i);if(p.k==='acc')botL+=b;else if(p.k==='bay')botR+=b;else h+=b});
+h+='<div class="cor" aria-hidden="true"><span>Corredor central</span></div><div class="bot" style="grid-area:botL">'+botL+'</div><div class="bot" style="grid-area:botR">'+botR+'</div>';
+var act=document.activeElement,fid=act&&act.dataset?act.dataset.pl:null;
+$('plant').innerHTML=h;$('plant').className='plant'+(hlPL?' hl-'+hlPL:'');
+if(fid){var f=document.querySelector('.pl[data-pl="'+fid+'"]');if(f)f.focus({preventScroll:true})}
+renderPlantDetail()}
+function renderPlantDetail(){var p=plById(selPL),i=PL.indexOf(p),o=plOcc(p,i),st=plStatus(p,o);
+var scn={normal:'Turno Normal',pico:'Pico de Expedição',manut:'Manutenção Ponte Rolante',audit:'Auditoria CONTRAN 942'}[cur];
+var tipo={gate:'Portão e baia de expedição',yard:'Pátio de estoque de bobinas',side:'Extensão lateral',acc:'Acesso da base',bay:'Baia da base'}[p.k];
+var wing={topo:'Topo · expedição',esq:'Ala esquerda',dir:'Ala direita',base:'Base'}[p.wing];
+var title=p.n+(p.b?' · '+(p.k==='acc'?'posição ':'')+p.b:'');
+var occHtml=o===null?'<p class="pd-role">Sem ocupação simulada: a função desta extensão ainda não foi confirmada.</p>':'<div class="pd-occ"><b>'+o+'%</b><small>ocupação simulada</small></div><div class="obar'+(o>=85?' hi':'')+'" aria-hidden="true"><i style="width:'+o+'%"></i></div>';
+var acts=[['esq','Ala esquerda · Pátios 9, 8, 7'],['dir','Ala direita · Pátios 4, 5, 6'],['topo','Portões do topo'],['base','Base']].map(function(a){return '<button type="button" data-hl="'+a[0]+'" aria-pressed="'+(hlPL===a[0])+'">'+a[1]+'</button>'}).join('');
+$('plantDetail').innerHTML='<span class="tag b" style="justify-self:start">'+tipo+'</span><h3>'+title+'</h3><p class="pd-role">'+p.role+'</p>'+occHtml+'<dl class="dl"><div><dt>Status simulado</dt><dd><span class="st '+st[0]+'">'+st[1]+'</span></dd></div><div><dt>Localização</dt><dd>'+wing+'</dd></div><div><dt>Cenário</dt><dd>'+scn+'</dd></div><div><dt>Pontes do 1º galpão</dt><dd>NP1–NP3 · MN1–MN3</dd></div></dl><div class="pd-actions" role="group" aria-label="Destacar área da planta">'+acts+'</div><p class="pd-note">Modelo operacional simulado, sem conexão com ERP ou sensores. A planta segue o desenho dos portões, baias e pátios de estoque.</p>'}
 function render(){var s=S[cur];
 setTxt('statusTxt',s.st);$('statusPill').dataset.level=s.lv;setTxt('scnDesc',s.desc);
 document.querySelectorAll('.scn').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.scn===cur)});
-renderK();renderEmb();renderYard();renderCranes();renderDocks();renderTunnels();
+renderK();renderEmb();renderYard();renderCranes();renderDocks();renderTunnels();renderPlant();
 }
 var tabs=[].slice.call(document.querySelectorAll('.tab'));
 function showTab(i,focus){tabs.forEach(function(t,j){t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1;$('p'+(j+1)).hidden=j!==i});if(focus)tabs[i].focus()}
@@ -362,6 +497,8 @@ $('yard').addEventListener('click',function(e){var b=e.target.closest('.bay');if
 $('docks').addEventListener('click',function(e){var b=e.target.closest('.dk');if(!b)return;selDock=+b.dataset.i;renderDocks();var nb=document.querySelector('.dk[data-i="'+selDock+'"]');if(nb)nb.focus({preventScroll:true})});
 function setPaused(v){paused=v;$('pauseBtn').setAttribute('aria-pressed',v);setTxt('pauseTxt',v?'Retomar simulação ao vivo':'Pausar simulação ao vivo');setTxt('pauseIco',v?'▶':'❚❚')}
 $('pauseBtn').addEventListener('click',function(){setPaused(!paused)});
+$('plant').addEventListener('click',function(e){var b=e.target.closest('.pl');if(!b)return;selPL=b.dataset.pl;renderPlant()});
+$('plantDetail').addEventListener('click',function(e){var b=e.target.closest('button[data-hl]');if(!b)return;hlPL=hlPL===b.dataset.hl?'':b.dataset.hl;renderPlant();var nb=document.querySelector('#plantDetail button[data-hl="'+b.dataset.hl+'"]');if(nb)nb.focus({preventScroll:true})});
 if(reduce)setPaused(true);
 render();
 setInterval(function(){if(paused)return;tick++;render()},2200);
