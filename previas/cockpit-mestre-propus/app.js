@@ -189,6 +189,7 @@
 
 
   const MARKS_KEY = "propus_cockpit_lancados_v1";
+  const SENT_KPI_KEY = "propus_cockpit_propostas_enviadas_v1";
   let MARKS = {};
   try { MARKS = JSON.parse(localStorage.getItem(MARKS_KEY) || "{}") || {}; } catch (e) { MARKS = {}; }
   function saveMarks() { try { localStorage.setItem(MARKS_KEY, JSON.stringify(MARKS)); } catch (e) { showToast("Não foi possível salvar neste aparelho."); } }
@@ -524,6 +525,11 @@
   $("agTab30").addEventListener("click", () => setAgTab("30", "agTab30"));
   $("agTabSem").addEventListener("click", () => setAgTab("sem", "agTabSem"));
 
+  window.addEventListener("storage", (e) => {
+    if (e.key !== MARKS_KEY || !STATE) return;
+    try { MARKS = JSON.parse(e.newValue || "{}") || {}; } catch (err) { MARKS = {}; }
+    renderProposalFunnel(); renderPipeline(); renderClients(); renderFila(); renderExecPanel();
+  });
   $("btnRefresh").addEventListener("click", () => loadState(true));
   $("btnTerms").addEventListener("click", () => $("termsDlg").showModal());
   $("btnCloseTerms").addEventListener("click", () => $("termsDlg").close());
@@ -873,7 +879,7 @@
 
   // ===== v1.5: painel executivo =====
   let clientsKind = "all";
-  const KIND_LABELS = { ponta: "Concluídas ponta a ponta", all: "Todas as empresas", sites: "Sites feitos", cockpits: "Cockpits feitos", analises: "Análises feitas", preparadas: "Propostas preparadas", evitadas: "Evitadas no pré-filtro", nao_conformes: "Não conformes" };
+  const KIND_LABELS = { ponta: "Concluídas ponta a ponta", all: "Todas as empresas", sites: "Sites feitos", cockpits: "Cockpits feitos", analises: "Análises feitas", preparadas: "Propostas preparadas", enviadas: "Propostas Enviadas", evitadas: "Evitadas no pré-filtro", nao_conformes: "Não conformes" };
   function entTipos(c) { return (Array.isArray(c.entregas) ? c.entregas : []).map((e) => String(e.tipo || "").toLowerCase()); }
   function hasSite(c) { return !!c.siteUrl || entTipos(c).some((t) => t.startsWith("site") || t.startsWith("prévia antiga")); }
   function hasCockpit(c) { return !!c.cockpitUrl || entTipos(c).some((t) => t.includes("cockpit")); }
@@ -892,6 +898,7 @@
     if (k === "cockpits") return hasCockpit(c);
     if (k === "analises") return hasAnalise(c);
     if (k === "preparadas") return propostaPreparada(c);
+    if (k === "enviadas") return statusOf(c) === "enviada";
     if (k === "evitadas") return c.stage === "evitada";
     if (k === "nao_conformes") return verdictOf(c) === "nao_conforme";
     return true;
@@ -910,12 +917,14 @@
       ["cockpits", "Cockpits feitos", n("cockpits"), "cockpit publicado"],
       ["analises", "Análises feitas", n("analises"), "página de análise ou PDF executivo"],
       ["preparadas", "Propostas preparadas", n("preparadas"), sent + " enviadas · " + closed + " fechadas"],
+      ["enviadas", "Propostas Enviadas", sent, closed + " fechadas · sobe ao marcar como lançado"],
       ["nao_conformes", "Não conformes", n("nao_conformes"), "restrição encontrada · ver motivo na lista"],
     ];
     $("execGrid").innerHTML = cards.map(([k, l, v, s]) =>
-      "<button class=\"exec-card" + (k === "nao_conformes" ? " nc" : "") + (k === "ponta" ? " ponta" : "") + (clientsKind === k && k !== "all" ? " active" : "") + "\" type=\"button\" data-kind=\"" + k + "\" data-track=\"painel_" + k + "\" aria-label=\"" + esc(l + ": " + v + ". " + s + ". Abrir a tabela Todos os clientes filtrada.") + "\">" +
+      "<button class=\"exec-card" + (k === "nao_conformes" ? " nc" : "") + (k === "ponta" ? " ponta" : "") + (k === "enviadas" ? " sent" : "") + (clientsKind === k && k !== "all" ? " active" : "") + "\" type=\"button\" data-kind=\"" + k + "\" data-track=\"painel_" + k + "\" aria-label=\"" + esc(l + ": " + v + ". " + s + ". Abrir a tabela Todos os clientes filtrada.") + "\">" +
       "<span class=\"exec-label\">" + esc(l) + "</span><span class=\"exec-val\">" + v + "</span><span class=\"exec-sub\">" + esc(s) + "</span><span class=\"exec-hint\">Ver na tabela</span></button>"
     ).join("");
+    try { localStorage.setItem(SENT_KPI_KEY, JSON.stringify({ valor: sent, fechadas: closed, atualizado_em: new Date().toISOString() })); } catch (e) {}
     window.__execDebug = { ponta: ponta, pesquisadas: cs.length, evitadas: evit, sites: n("sites"), cockpits: n("cockpits"), analises: n("analises"), preparadas: n("preparadas"), nao_conformes: n("nao_conformes"), enviadas: sent, fechadas: closed };
   }
   $("execGrid").addEventListener("click", (e) => {
