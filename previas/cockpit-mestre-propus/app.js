@@ -154,8 +154,12 @@
 
   function renderCreditAndFunnel() {
     const cr = STATE.credit; const fn = STATE.funnel;
-    $("kSites").textContent = fn.sitesLive;
-    $("kCockpits").textContent = fn.cockpitsLive;
+    const tiposDe = (c) => (Array.isArray(c.entregas) ? c.entregas : []).map((e) => String(e.tipo || "").toLowerCase());
+    const sitesReais = STATE.companies.filter((c) => !!c.siteUrl || tiposDe(c).some((t) => t.startsWith("site") || t.startsWith("prévia antiga"))).length;
+    const cockpitsReais = STATE.companies.filter((c) => !!c.cockpitUrl || tiposDe(c).some((t) => t.includes("cockpit"))).length;
+    const analisesReais = STATE.companies.filter((c) => c.analise_feita === true || !!c.analiseUrl || tiposDe(c).some((t) => t.startsWith("análise") || t.startsWith("analise"))).length;
+    $("kSites").textContent = sitesReais;
+    $("kCockpits").textContent = cockpitsReais;
     $("kDrafts").textContent = fn.draftsReadyUnsent;
     $("kCredit").textContent = cr.weeklyUsedPct.toFixed(1).replace(".", ",") + "%";
     $("kRenew").textContent = "Renova " + cr.renewalAt;
@@ -168,7 +172,7 @@
     ).join("");
     const boxes = [
       ["Fila", fn.filaProcessed + "/" + fn.filaTotal],
-      ["Análises", fn.analisesLive],
+      ["Análises", analisesReais],
       ["Enviados", fn.sentCount],
       ["Negociando", fn.negotiatingCount],
       ["Fechados", fn.closedCount],
@@ -301,6 +305,8 @@
       if (q && !(c.name + " " + c.city + " " + c.sector + " " + c.note).toLowerCase().includes(q)) return false;
       return true;
     });
+    ensureOrder();
+    filtered.sort((a, b) => (recencyMs(b) - recencyMs(a)) || ((Number(b.ordem_entrega) || 0) - (Number(a.ordem_entrega) || 0)));
     $("pipeCount").textContent = filtered.length + " de " + STATE.companies.length + " empresas";
     if (filtered.length === 0) {
       $("pipeGrid").innerHTML = "<div class=\"card\" style=\"grid-column:1/-1;text-align:center;color:var(--mut)\">Nenhuma empresa encontrada com esse filtro.</div>";
@@ -409,6 +415,13 @@
       renderDecisions(); renderFocus(); renderAgenda(); renderSimulator(); renderCreditAndFunnel(); renderProposalFunnel(); renderPipeline(); renderTimeline(); renderClients(); renderFila(); renderExecPanel();
       const nowStr = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "medium" }).format(new Date());
       $("lastSyncFt").textContent = "Última leitura JSON: " + nowStr + " BRT";
+      const fonte = $("fonteBadge");
+      if (fonte && STATE.companies) fonte.textContent = "FONTE REAL · " + STATE.companies.length.toLocaleString("pt-BR") + " EMPRESAS";
+      const gerado = $("dadosGerados");
+      if (gerado && STATE.meta && STATE.meta.generatedAt) {
+        const g = new Date(STATE.meta.generatedAt);
+        gerado.textContent = Number.isNaN(g.getTime()) ? "" : "Base atualizada em " + new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" }).format(g).replace(",", "") + " BRT";
+      }
       if (manual) showToast("Dados atualizados em tempo real!");
     } catch (err) {
       $("syncDot").classList.add("err");
@@ -540,10 +553,8 @@
   }
   function orderedCompanies() {
     const rows = STATE.companies.slice();
-    if (clientsFromCard) {
-      return rows.sort((a, b) => (recencyMs(b) - recencyMs(a)) || ((Number(b.ordem_entrega) || 0) - (Number(a.ordem_entrega) || 0)));
-    }
-    return rows.sort((a, b) => (Number(a.ordem_entrega) || 9999) - (Number(b.ordem_entrega) || 9999));
+    // Mais recentes primeiro em qualquer abertura da tabela, para as empresas novas não ficarem no fim de 1.811 linhas.
+    return rows.sort((a, b) => (recencyMs(b) - recencyMs(a)) || ((Number(b.ordem_entrega) || 0) - (Number(a.ordem_entrega) || 0)));
   }
   function fmtEntrega(c) {
     if (!c.data_entrega) return c._ordemAuto ? "Nova · data a registrar" : "Ainda não entregue";
