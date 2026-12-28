@@ -9,6 +9,7 @@
   <meta name="copyright" content="© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98" />
   <meta property="og:title" content="Cockpit v5 · Gestão de Terceirizadas — Complexo Vega (SFS)" />
   <meta property="og:description" content="Painel mobile-first dinâmico de terceirizadas: bobinas expedidas, embaladas, avariadas, perdidas, certas no local, custo/t, ranking 0-100 e simulador Manter vs. Internalizar com Automação & IA Especializada." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C84312'/%3E%3Cpath d='M7 22L16 9l9 13h-4.2L16 14.8 11.2 22z' fill='%23fff'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -1242,23 +1243,23 @@
     const fmtPct = n => Number(n).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
 
     function calcMetrics(p) {
-      const exp = Math.max(1, Number(p.expedidas) || 1);
+      const exp = Math.max(0, Number(p.expedidas) || 0);
       const emb = Math.max(0, Number(p.embaladas) || 0);
       const avar = Math.max(0, Number(p.avariadas) || 0);
       const perd = Math.max(0, Number(p.perdidas) || 0);
       const certas = Math.max(0, Math.min(exp, Number(p.certasLocal) || 0));
-      const peso = Math.max(1, Number(p.pesoMedio) || 20);
+      const peso = Math.max(0, Number(p.pesoMedio) || 0);
       const spend = Math.max(0, Number(p.gastoMensal) || 0);
-      const hc = Math.max(1, Number(p.headcount) || 1);
+      const hc = Math.max(0, Number(p.headcount) || 0);
 
       const ton = exp * peso;
-      const accPct = (certas / exp) * 100;
-      const avarPct = (avar / exp) * 100;
-      const perdPct = (perd / exp) * 100;
-      const lossPct = ((avar + perd) / exp) * 100;
-      const costPerTon = spend / ton;
-      const costPerCoil = spend / exp;
-      const prodPerHead = exp / hc;
+      const accPct = exp > 0 ? (certas / exp) * 100 : 0;
+      const avarPct = exp > 0 ? (avar / exp) * 100 : 0;
+      const perdPct = exp > 0 ? (perd / exp) * 100 : 0;
+      const lossPct = exp > 0 ? ((avar + perd) / exp) * 100 : 0;
+      const costPerTon = ton > 0 ? spend / ton : 0;
+      const costPerCoil = exp > 0 ? spend / exp : 0;
+      const prodPerHead = hc > 0 ? exp / hc : 0;
 
       // Score 0-100: Acuracidade (35) + Baixa Perda (30) + Custo/t (20) + Produtividade (15)
       const sAcc = Math.max(0, Math.min(35, ((accPct - 90) / 10) * 35));
@@ -1462,13 +1463,13 @@
 
       document.getElementById('kpiExp').textContent = fmtInt(totExp);
       document.getElementById('kpiEmbSub').textContent = 'Embaladas: ' + fmtInt(totEmb);
-      document.getElementById('kpiAcc').textContent = fmtPct((totCertas / totExp) * 100);
+      document.getElementById('kpiAcc').textContent = fmtPct(totExp > 0 ? (totCertas / totExp) * 100 : 0);
       document.getElementById('kpiCertasSub').textContent = fmtInt(totCertas) + ' bobinas certinhas';
-      document.getElementById('kpiLoss').textContent = fmtPct(((totAvar + totPerd) / totExp) * 100);
+      document.getElementById('kpiLoss').textContent = fmtPct(totExp > 0 ? ((totAvar + totPerd) / totExp) * 100 : 0);
       document.getElementById('kpiLossCount').textContent = fmtInt(totAvar) + ' avariadas · ' + fmtInt(totPerd) + ' perdidas';
       document.getElementById('kpiSpend').textContent = fmtBRL(totSpend);
       document.getElementById('kpiSpendYear').textContent = 'Anual: ' + fmtBRL(totSpend * 12);
-      document.getElementById('kpiCostT').textContent = fmtBRL2(totSpend / totTon);
+      document.getElementById('kpiCostT').textContent = fmtBRL2(totTon > 0 ? totSpend / totTon : 0);
       document.getElementById('kpiHeadSub').textContent = 'Headcount: ' + fmtInt(totHc) + ' pessoas';
       document.getElementById('kpiAvgScore').textContent = avgScore + '/100';
       document.getElementById('kpiAlertSub').textContent = alerts.length + ' em alerta ativo';
@@ -1699,10 +1700,10 @@
       const baseExp = (isAll ? enriched.reduce((s, x) => s + x.m.exp, 0) : sm.exp) / 30;
       const baseCertas = (isAll ? enriched.reduce((s, x) => s + x.m.certas, 0) : sm.certas) / 30;
       const baseLoss = isAll
-        ? (enriched.reduce((s, x) => s + x.m.avar + x.m.perd, 0) / enriched.reduce((s, x) => s + x.m.exp, 0)) * 100
+        ? (enriched.reduce((s, x) => s + x.m.exp, 0) > 0 ? (enriched.reduce((s, x) => s + x.m.avar + x.m.perd, 0) / enriched.reduce((s, x) => s + x.m.exp, 0)) * 100 : 0)
         : sm.lossPct;
       const baseCost = isAll
-        ? enriched.reduce((s, x) => s + x.m.spend, 0) / enriched.reduce((s, x) => s + x.m.ton, 0)
+        ? (enriched.reduce((s, x) => s + x.m.ton, 0) > 0 ? enriched.reduce((s, x) => s + x.m.spend, 0) / enriched.reduce((s, x) => s + x.m.ton, 0) : 0)
         : sm.costPerTon;
 
       const seed = isAll ? 3 : sel.id.length;

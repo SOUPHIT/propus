@@ -155,7 +155,7 @@
     .mill-coil-rotor { transform-box: fill-box; transform-origin: center; animation: millCoilSpin 22s linear infinite; }
     .mill-strip-line { stroke-dasharray: 24 10; animation: stripFlow 5s linear infinite; }
     /* v4: Aba 7 Mercado, Fornecedores & Venda B2B */
-    .mkt-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+    .mkt-table-wrap { min-width: 0; max-width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
     .mkt-table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 0.84rem; }
     .mkt-table th, .mkt-table td { padding: 0.72rem 0.85rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
     .mkt-table thead th { background: #141B25; color: #F4F6F9; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -257,6 +257,7 @@
     main { padding: 0.65rem 0 3rem; }
     .tab-panel { display: none; gap: 1.1rem; }
     .tab-panel.active { display: grid; }
+    .tab-panel > * { min-width: 0; max-width: 100%; }
     .card {
       background: var(--surface-1); border: 1px solid var(--border);
       border-radius: var(--radius); padding: clamp(1rem, 2vw, 1.4rem); display: grid; gap: 0.95rem;
@@ -1523,7 +1524,9 @@
       rows.forEach((tr, idx) => {
         const bEl = tr.querySelector('[data-field="bobinas"]');
         const sEl = tr.querySelector('[data-field="status"]');
-        const qty = Math.max(0, Number(bEl ? bEl.value : 0) || 0);
+        let qty = Math.max(0, Number(bEl ? bEl.value : 0) || 0);
+        qty = Math.min(600, Math.round(qty));
+        if (bEl && bEl.value !== '' && bEl.value !== String(qty)) bEl.value = String(qty);
         const st = sEl ? sEl.value : 'ok';
         totBob += qty;
         if (idx === 2) portoBob = qty;
