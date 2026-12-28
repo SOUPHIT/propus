@@ -951,11 +951,7 @@
     @media print { .cloud-tl { display: none !important; } }
     .spark-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; z-index: 3; }
     .hero-photo-scrim { z-index: 4; }
-    .motion-toggle { position: absolute; right: 10px; bottom: 10px; z-index: 5; display: inline-flex; align-items: center; gap: 0.45rem; min-height: 40px; padding: 0.45rem 0.85rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18); background: rgba(14, 19, 27, 0.9); color: #F4F1EA; font-size: 0.78rem; font-weight: 700; box-shadow: 0 10px 24px rgba(0,0,0,0.28); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-    .motion-toggle .mt-dot { width: 9px; height: 9px; border-radius: 50%; background: #3DDC84; box-shadow: 0 0 0 3px rgba(61,220,132,0.22); }
-    .motion-toggle[aria-pressed="false"] .mt-dot { background: #F2B33D; box-shadow: 0 0 0 3px rgba(242,179,61,0.22); }
-    .motion-toggle:focus-visible { outline: 2px solid #FFB27A; outline-offset: 3px; }
-    @media print { .motion-toggle, .spark-canvas { display: none !important; } }
+    @media print { .spark-canvas { display: none !important; } }
   
     /* ===== v9: FUNDO CINEMATOGRÁFICO · ESTOQUE DE BOBINAS EMBALADAS COM PARALLAX ===== */
     html { background-color: #EFEAE2; }
@@ -970,10 +966,8 @@
     .section-dark { background: rgba(12, 16, 22, 0.84); }
     #rota-norsul-galva { background: linear-gradient(180deg, rgba(245,243,238,0.52) 0%, rgba(236,233,225,0.48) 100%) !important; }
     footer { background: rgba(11, 14, 20, 0.90); }
-    .motion-toggle-float { position: static; flex: 0 0 auto; min-height: 38px; padding: 0.4rem 0.8rem; font-size: 0.76rem; box-shadow: none; }
-    @media (max-width: 560px) { .coil-parallax-img { inset: -16% -30%; } .motion-toggle-float { min-height: 42px; padding: 0.35rem 0.6rem; font-size: 0.68rem; gap: 0.35rem; white-space: nowrap; }
-    @media (max-width: 760px) { .header-inner { flex-wrap: wrap; row-gap: 0.45rem; padding-bottom: 0.55rem; } .motion-toggle-float { order: 5; flex: 1 1 100%; justify-content: center; min-height: 36px; } } }
-    @media print { .coil-parallax, .motion-toggle-float { display: none !important; } }
+    @media (max-width: 560px) { .coil-parallax-img { inset: -16% -30%; } }
+    @media print { .coil-parallax { display: none !important; } }
   </style>
 <!-- propus-shield-v1 -->
 <style id="propus-shield-v1-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable],[contenteditable] *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EPR%C3%89VIA EXCLUSIVA %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important;display:block!important}@media print{body>*{display:none!important}body::before{content:"PRÉVIA EXCLUSIVA PROTEGIDA · © 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida."!important;display:block!important;position:static!important;inset:auto!important;opacity:1!important;background:none!important;padding:48px;font:600 16px/1.6 system-ui,sans-serif;color:#111;text-align:center}}</style>
@@ -999,7 +993,6 @@
         <a href="#vega">Unidade Vega</a>
       </nav>
       <a href="https://propus.ia.br/previas/cockpit-arcelormittal-vega/" class="header-cta">Abrir Cockpit Vega →</a>
-      <button type="button" class="motion-toggle motion-toggle-float" id="motionToggle" aria-pressed="true" aria-label="Pausar o movimento ao vivo"><span class="mt-dot" aria-hidden="true"></span><span id="motionToggleLabel">Movimento ao vivo: Ativo · Pausar</span></button>
       <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
     </div>
     <div class="mobile-drawer" id="mobileDrawer">
@@ -3324,16 +3317,6 @@
     var st = document.createElement('style');
     st.textContent = '.drone-img,.drone-img-alt{animation:none!important}.photo-sky::after{animation:none!important;transform:translate3d(var(--cloud-x,0%),0,0)!important;opacity:var(--cloud-o,0.62)!important}';
     document.head.appendChild(st);
-
-    var btn = document.getElementById('motionToggle');
-    var lbl = document.getElementById('motionToggleLabel');
-    if (btn) btn.addEventListener('click', function () {
-      motionOn = !motionOn;
-      btn.setAttribute('aria-pressed', motionOn ? 'true' : 'false');
-      btn.setAttribute('aria-label', motionOn ? 'Pausar o movimento ao vivo' : 'Ativar o movimento ao vivo');
-      if (lbl) lbl.textContent = motionOn ? 'Movimento ao vivo: Ativo · Pausar' : 'Movimento ao vivo: Pausado · Ativar';
-      runners.forEach(function (R) { R.last = 0; });
-    });
 
     // ---------- v9: PARALLAX CINEMATOGRÁFICO DO ESTOQUE DE BOBINAS (ligado ao scroll, suavizado) ----------
     var pxPrev = 0;
