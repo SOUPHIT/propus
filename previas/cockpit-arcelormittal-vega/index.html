@@ -140,7 +140,7 @@
     .drone-card-scrim h3 { font-size: 0.98rem; color: #fff; line-height: 1.25; }
 
     /* Tab bar */
-    .tab-bar { display: flex; gap: 0.45rem; overflow-x: auto; padding: 0.85rem 0 0.45rem; scrollbar-width: none; }
+    .tab-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; overflow-x: visible; padding: 0.85rem 0 0.45rem; scrollbar-width: none; }
     .tab-bar::-webkit-scrollbar { display: none; }
     .tab-btn {
       flex: 0 0 auto; background: var(--surface-1); color: var(--muted);
@@ -235,6 +235,44 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
+
+    .cmd-bar {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;
+      margin: 0.75rem 0 0.15rem;
+    }
+    .cmd-btn {
+      background: var(--surface-2); color: #fff; border: 1px solid var(--border);
+      border-radius: 999px; padding: 0.55rem 0.95rem; font-weight: 700; font-size: 0.82rem; min-height: 42px;
+    }
+    .cmd-btn:hover { border-color: var(--accent); }
+    .tab-badge {
+      display: inline-flex; margin-left: 0.4rem; padding: 0.08rem 0.42rem;
+      border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
+      background: rgba(255,255,255,0.12); color: #fff; vertical-align: middle;
+    }
+    .tab-btn:not(.active) .tab-badge { background: rgba(255,255,255,0.08); color: #E2E8F0; }
+    .urg-n1 { background: rgba(56,189,248,0.28) !important; }
+    .urg-n2 { background: rgba(245,158,11,0.32) !important; }
+    .urg-n3, .urg-n4 { background: rgba(239,68,68,0.38) !important; }
+    .toast {
+      position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%) translateY(12px);
+      background: #122017; color: #BBF7D0; border: 1px solid rgba(34,197,94,0.45);
+      padding: 0.7rem 1rem; border-radius: 12px; font-weight: 700; font-size: 0.86rem;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 95;
+      max-width: calc(100vw - 24px);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    body.present-mode .hero-drone-banner,
+    body.present-mode .tab-media-strip,
+    body.present-mode footer { display: none !important; }
+    body.present-mode .topbar { position: sticky; }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+    .calc-out { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    @media (max-width: 760px) {
+      .calc-grid, .calc-out { grid-template-columns: 1fr; }
+    }
+
   </style>
 <!-- propus-shield-v1 -->
 <style id="propus-shield-v1-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable],[contenteditable] *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EPR%C3%89VIA EXCLUSIVA %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important;display:block!important}@media print{body>*{display:none!important}body::before{content:"PRÉVIA EXCLUSIVA PROTEGIDA · © 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida."!important;display:block!important;position:static!important;inset:auto!important;opacity:1!important;background:none!important;padding:48px;font:600 16px/1.6 system-ui,sans-serif;color:#111;text-align:center}}</style>
@@ -274,13 +312,19 @@
       </div>
     </div>
 
+
+    <div class="cmd-bar" id="cmdBar" aria-label="Barra de comando rápido">
+      <button type="button" class="cmd-btn" id="presentBtn">Modo Apresentação</button>
+      <button type="button" class="cmd-btn" id="copySummaryBtn">Copiar Resumo Executivo / Turno</button>
+    </div>
+
     <nav class="tab-bar" role="tablist" aria-label="Abas do Cockpit Operacional Vega">
-      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="exec">1. Executivo &amp; Cenários</button>
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="exec">1. Executivo &amp; Cenários <span class="tab-badge" id="badgeExec">Prov.</span></button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="rotas">2. Rotas &amp; Linhas (#49)</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="qual">3. Qualidade &amp; Urgência 1–4</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="log">4. Logística &amp; Turno SFS</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="qual">3. Qualidade &amp; Urgência 1–4 <span class="tab-badge urg-n2" id="badgeUrg">N2</span></button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="log">4. Logística &amp; Turno SFS <span class="tab-badge" id="badgeCoil">80%</span></button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="esg">5. Gargalos &amp; ESG XCarb®</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="ssma">6. Segurança, SSMA &amp; Acesso</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="ssma">6. Segurança, SSMA &amp; Acesso <span class="tab-badge" id="badgeAcc">75%</span></button>
     </nav>
 
     <main>
@@ -561,6 +605,35 @@
           <div class="chk-list" id="accChecklist"></div>
           <div class="status-box status-block" id="accStatus"></div>
         </div>
+
+        <div class="card" id="ssmaCalc">
+          <div class="card-head">
+            <div>
+              <h2>Calculadora Ilustrativa de Ganho na Portaria &amp; Prontidão SSMA</h2>
+              <p class="card-sub">Simulação ilustrativa (#55). As premissas são editáveis e não representam medição interna da planta.</p>
+            </div>
+            <span class="badge b-hyp">SIMULAÇÃO ILUSTRATIVA #55</span>
+          </div>
+          <div class="calc-grid">
+            <label class="box-inner">
+              <strong>Acessos estimados por dia</strong>
+              <span class="mono" id="accDayOut">40</span>
+              <input type="range" id="accDay" min="5" max="200" step="5" value="40">
+            </label>
+            <label class="box-inner">
+              <strong>Minutos economizados por chegada pré-validada</strong>
+              <span class="mono" id="minSaveOut">4 min</span>
+              <input type="range" id="minSave" min="1" max="15" step="1" value="4">
+            </label>
+          </div>
+          <div class="calc-out">
+            <div class="kpi"><span class="k-lbl">Horas/mês economizadas (ilustr.)</span><span class="k-val mono" id="hrsMonth">58,7 h</span><span class="k-sub">Premissa: 22 dias úteis</span></div>
+            <div class="kpi"><span class="k-lbl">Minutos/dia economizados (ilustr.)</span><span class="k-val mono" id="minDay">160 min</span><span class="k-sub">Acessos × minutos por chegada</span></div>
+            <div class="kpi"><span class="k-lbl">Redução ilustrativa de retrabalho</span><span class="k-val mono" id="reworkRed">18%</span><span class="k-sub">Estimativa proporcional, ajustável</span></div>
+          </div>
+          <div class="legal-note">Premissa ilustrativa ajustável aos dados reais da planta. Não é resultado medido nem garantia de economia.</div>
+        </div>
+
       </section>
     </main>
   </div>
@@ -776,6 +849,119 @@
     // Init
     renderScenario('prov'); renderRoutes('todos'); renderUrg('2'); updateChecklist(); renderTurno('todos'); renderGargalos('todos'); renderRule('icamento'); renderAcc();
   </script>
+<script>
+
+    // Kaizen v3: comando rápido, badges e calculadora SSMA
+    const stateV3 = { scen: 'Prov.', urg: 'N2', coil: '80%', acc: '75%' };
+    function setBadge(id, text, cls) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = text;
+      if (cls) el.className = 'tab-badge ' + cls;
+    }
+    function coilPct() {
+      const boxes = [...document.querySelectorAll('#coilChecklist input[type="checkbox"]')];
+      if (!boxes.length) return 0;
+      return Math.round(boxes.filter(b => b.checked).length / boxes.length * 100);
+    }
+    function accPct() {
+      const boxes = [...document.querySelectorAll('#accChecklist input[type="checkbox"]')];
+      if (!boxes.length) return 0;
+      return Math.round(boxes.filter(b => b.checked).length / boxes.length * 100);
+    }
+    function refreshBadges() {
+      stateV3.coil = coilPct() + '%';
+      stateV3.acc = accPct() + '%';
+      setBadge('badgeCoil', stateV3.coil);
+      setBadge('badgeAcc', stateV3.acc);
+    }
+    document.querySelectorAll('#scenPills .pill').forEach(p => p.addEventListener('click', () => {
+      stateV3.scen = p.dataset.scen === 'cons' ? 'Cons.' : p.dataset.scen === 'elev' ? 'Elev.' : 'Prov.';
+      setBadge('badgeExec', stateV3.scen);
+    }));
+    document.querySelectorAll('#urgPills .pill').forEach(p => p.addEventListener('click', () => {
+      stateV3.urg = 'N' + p.dataset.urg;
+      setBadge('badgeUrg', stateV3.urg, 'urg-n' + p.dataset.urg);
+    }));
+    document.addEventListener('change', (e) => {
+      if (e.target && e.target.matches('#coilChecklist input, #accChecklist input')) refreshBadges();
+    });
+    document.querySelectorAll('#accPills .pill').forEach(p => p.addEventListener('click', () => setTimeout(refreshBadges, 0)));
+
+    const presentBtn = document.getElementById('presentBtn');
+    presentBtn.addEventListener('click', async () => {
+      const on = document.body.classList.toggle('present-mode');
+      presentBtn.textContent = on ? 'Sair do Modo Apresentação' : 'Modo Apresentação';
+      try {
+        if (on && document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+        else if (!on && document.fullscreenElement && document.exitFullscreen) await document.exitFullscreen();
+      } catch (err) { /* fallback CSS já aplicado */ }
+    });
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && document.body.classList.contains('present-mode')) {
+        document.body.classList.remove('present-mode');
+        presentBtn.textContent = 'Modo Apresentação';
+      }
+    });
+
+    function buildSummary() {
+      return [
+        'Resumo Executivo / Turno · Cockpit conceitual Unidade ArcelorMittal Vega (São Francisco do Sul/SC)',
+        'Cenário de capacidade ativo (Aba 1): ' + stateV3.scen,
+        'Nível de urgência ativo (Aba 3): ' + stateV3.urg,
+        'Checklist de integridade de bobinas (Aba 4): ' + coilPct() + '%',
+        'Prontidão de acesso SSMA (Aba 6): ' + accPct() + '%',
+        'Observação: dados públicos + cenários ilustrativos. Não representa operação interna confirmada.',
+        '© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida'
+      ].join('\n');
+    }
+    function showToast(msg) {
+      const t = document.getElementById('copyToast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+    document.getElementById('copySummaryBtn').addEventListener('click', async () => {
+      const text = buildSummary();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          showToast('Resumo copiado');
+          return;
+        }
+      } catch (err) {}
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      document.body.removeChild(ta);
+      showToast(ok ? 'Resumo copiado' : 'Não foi possível copiar automaticamente');
+    });
+
+    function renderCalc() {
+      const day = Number(document.getElementById('accDay').value);
+      const mins = Number(document.getElementById('minSave').value);
+      document.getElementById('accDayOut').textContent = String(day);
+      document.getElementById('minSaveOut').textContent = mins + ' min';
+      const minDay = day * mins;
+      const hrs = (minDay * 22) / 60;
+      const rework = Math.min(45, Math.round(mins * 4.5));
+      document.getElementById('minDay').textContent = minDay + ' min';
+      document.getElementById('hrsMonth').textContent = hrs.toFixed(1).replace('.', ',') + ' h';
+      document.getElementById('reworkRed').textContent = rework + '%';
+    }
+    document.getElementById('accDay').addEventListener('input', renderCalc);
+    document.getElementById('minSave').addEventListener('input', renderCalc);
+    renderCalc();
+    refreshBadges();
+
+</script>
 <script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
+<div class="toast" id="copyToast" role="status">Resumo copiado</div>
 </body>
 </html>

@@ -48,7 +48,7 @@
     }
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body {
+    body { padding-bottom: 0; 
       margin: 0;
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       background-color: var(--bg-canvas);
@@ -429,7 +429,41 @@
       *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
       #emberCanvas { display: none !important; }
     }
-  </style>
+
+    /* Kaizen v3 */
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; }
+    .compare-col { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: clamp(1.15rem, 2.2vw, 1.7rem); display: grid; gap: 0.95rem; }
+    .compare-col.after { border-color: rgba(200, 67, 18, 0.35); background: linear-gradient(180deg, #FFF9F5, var(--bg-surface)); }
+    .compare-col h3 { font-size: 1.15rem; }
+    .cmp-row { display: grid; gap: 0.28rem; }
+    .cmp-head { display: flex; justify-content: space-between; gap: 0.6rem; font-size: 0.86rem; font-weight: 650; }
+    .cmp-track { height: 12px; border-radius: 999px; background: var(--bg-surface-2); overflow: hidden; }
+    .cmp-fill { height: 100%; border-radius: 999px; }
+    .cmp-fill.before { background: #64748B; }
+    .cmp-fill.after { background: linear-gradient(90deg, var(--accent), #E58C24); }
+    .cmp-note { font-size: 0.8rem; color: var(--ink-muted); }
+    .wa-dock {
+      position: static;
+      display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.55rem;
+      width: min(1220px, 100% - 2rem); margin: 0 auto 1.4rem;
+    }
+    .wa-btn, .pilot-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 999px; font-weight: 700; font-size: 0.86rem;
+      padding: 0.72rem 1.05rem; min-height: 44px; border: 1px solid transparent;
+      box-shadow: 0 10px 24px rgba(13, 17, 23, 0.16);
+    }
+    .wa-btn { background: #157347; color: #fff; }
+    .pilot-btn { background: #fff; color: var(--ink-dark); border-color: rgba(20,25,33,0.16); font-size: 0.8rem; }
+    .reveal-ready .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.55s cubic-bezier(0.16,1,0.3,1), transform 0.55s cubic-bezier(0.16,1,0.3,1); }
+    .reveal-ready .reveal.in { opacity: 1; transform: none; }
+    @media (max-width: 980px) { .compare-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .wa-dock { right: 10px; bottom: 10px; } }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-ready .reveal { opacity: 1 !important; transform: none !important; }
+    }
+
+    </style>
 <!-- propus-shield-v1 -->
 <style id="propus-shield-v1-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable],[contenteditable] *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EPR%C3%89VIA EXCLUSIVA %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important;display:block!important}@media print{body>*{display:none!important}body::before{content:"PRÉVIA EXCLUSIVA PROTEGIDA · © 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida."!important;display:block!important;position:static!important;inset:auto!important;opacity:1!important;background:none!important;padding:48px;font:600 16px/1.6 system-ui,sans-serif;color:#111;text-align:center}}</style>
 </head>
@@ -447,6 +481,7 @@
         <a href="#simulador">Durabilidade &amp; CO₂</a>
         <a href="#jornada">Jornada da Bobina</a>
         <a href="#seguranca">Segurança &amp; Acesso</a>
+        <a href="#antes-depois">Antes × Depois</a>
         <a href="#vega">Unidade Vega</a>
       </nav>
       <a href="https://propus.ia.br/previas/cockpit-arcelormittal-vega/" class="header-cta">Abrir Cockpit Vega →</a>
@@ -786,6 +821,39 @@
       </div>
     </section>
 
+
+    <section id="antes-depois" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Auditoria real · 27/12/2026</span>
+          <h2>Antes × Depois · Auditoria Real vs. Nova Experiência Digital</h2>
+          <p>Comparação transparente entre o portal público <strong>brasil.arcelormittal.com</strong>, auditado ao vivo em 27/12/2026, e esta prévia conceitual. Os números do “antes” são medições da auditoria; o “depois” descreve o que esta página entrega, sem prometer desempenho comercial.</p>
+        </div>
+        <div class="compare-grid">
+          <article class="compare-col reveal">
+            <span class="audience-tag">Antes · Portal atual auditado</span>
+            <h3>brasil.arcelormittal.com</h3>
+            <div class="cmp-row"><div class="cmp-head"><span>Peso do HTML inicial</span><strong class="mono">~270 KB</strong></div><div class="cmp-track"><div class="cmp-fill before" style="width:100%"></div></div></div>
+            <div class="cmp-row"><div class="cmp-head"><span>Scripts carregados</span><strong class="mono">37</strong></div><div class="cmp-track"><div class="cmp-fill before" style="width:100%"></div></div></div>
+            <div class="cmp-row"><div class="cmp-head"><span>Erros de console (CSP)</span><strong class="mono">10 desktop / 9 mobile</strong></div><div class="cmp-track"><div class="cmp-fill before" style="width:92%"></div></div></div>
+            <div class="cmp-row"><div class="cmp-head"><span>Imagens sem texto alternativo</span><strong class="mono">13 de 27 (48%)</strong></div><div class="cmp-track"><div class="cmp-fill before" style="width:48%"></div></div></div>
+            <div class="cmp-row"><div class="cmp-head"><span>Tempo até conteúdo principal</span><strong class="mono">4,8 s / 5,3 s</strong></div><div class="cmp-track"><div class="cmp-fill before" style="width:88%"></div></div></div>
+            <p class="cmp-note">Também foram observados 3 vídeos MP4 abortados e ausência de preparo interativo para visitantes, fornecedores e motoristas.</p>
+          </article>
+          <article class="compare-col after reveal">
+            <span class="audience-tag">Depois · Nova arquitetura desta prévia</span>
+            <h3>Experiência digital Propus</h3>
+            <div class="cmp-row"><div class="cmp-head"><span>Arquitetura</span><strong>Página única leve</strong></div><div class="cmp-track"><div class="cmp-fill after" style="width:42%"></div></div></div>
+            <div class="cmp-row"><div class="cmp-head"><span>Scripts de página</span><strong>Poucos e locais</strong></div><div class="cmp-track"><div class="cmp-fill after" style="width:18%"></div></div></div>
+            <div class="cmp-row"><div class="cmp-head"><span>Erros de console no QA</span><strong class="mono">0</strong></div><div class="cmp-track"><div class="cmp-fill after" style="width:4%"></div></div></div>
+            <div class="cmp-row"><div class="cmp-head"><span>Imagens com texto alternativo</span><strong>100% com alt</strong></div><div class="cmp-track"><div class="cmp-fill after" style="width:100%"></div></div></div>
+            <div class="cmp-row"><div class="cmp-head"><span>Experiências interativas</span><strong>4 + portal de segurança</strong></div><div class="cmp-track"><div class="cmp-fill after" style="width:100%"></div></div></div>
+            <p class="cmp-note">Inclui contraste WCAG AA, fotos com movimento suave estilo drone por GPU, Descobridor em 3 cliques, simulador de durabilidade e CO₂, jornada da bobina e Portal de Segurança Pré-Visita. Data da auditoria de referência: 27/12/2026.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- FAQ -->
     <section class="section" style="padding-top: 0;">
       <div class="container">
@@ -810,6 +878,12 @@
       </div>
     </section>
   </main>
+
+
+  <div class="wa-dock" aria-label="Contato Propus">
+    <a class="pilot-btn" id="pilotWa" href="https://wa.me/5547991722080" target="_blank" rel="noopener noreferrer">Solicitar Piloto para Unidade Vega</a>
+    <a class="wa-btn" id="smartWa" href="https://wa.me/5547991722080" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+  </div>
 
   <footer>
     <div class="container footer-inner">
@@ -1138,6 +1212,45 @@
 
     renderFinder(); renderSim(); renderJourney(0); renderVisitChecklist(); renderQuiz();
   </script>
+<script>
+
+    // Kaizen v3: revelação ao rolar (conteúdo permanece visível se JS falhar)
+    (function () {
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const targets = document.querySelectorAll('.section-head, .audience-card, .compare-col, .safety-card, .sim-card, .vega-feature, details.faq-item');
+      targets.forEach(el => el.classList.add('reveal'));
+      if (reduce || !('IntersectionObserver' in window)) return;
+      document.documentElement.classList.add('reveal-ready');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      targets.forEach(el => io.observe(el));
+    })();
+
+    function waContext() {
+      const steel = (document.getElementById('resTitle') || {}).textContent || '';
+      const sim = (document.getElementById('simSummary') || {}).textContent || '';
+      const profBtn = document.querySelector('#profilePills .prof-btn.active');
+      const prof = profBtn ? profBtn.textContent.trim() : 'Visitante';
+      const ready = (document.getElementById('readyPct') || {}).textContent || '0%';
+      return 'Olá, Ricardo. Vi a prévia conceitual da ArcelorMittal Brasil / Unidade Vega. ' +
+        'Aço recomendado: ' + steel.trim() + '. ' +
+        'Simulação: ' + sim.trim() + ' ' +
+        'Perfil no portal de segurança: ' + prof + ' (prontidão ' + ready + '). ' +
+        'Gostaria de conversar sobre um piloto para a Unidade Vega.';
+    }
+    function refreshWa() {
+      const href = 'https://wa.me/5547991722080?text=' + encodeURIComponent(waContext());
+      const a = document.getElementById('smartWa');
+      const b = document.getElementById('pilotWa');
+      if (a) a.href = href;
+      if (b) b.href = 'https://wa.me/5547991722080?text=' + encodeURIComponent('Olá, Ricardo. Quero solicitar um piloto da experiência digital para a Unidade ArcelorMittal Vega (São Francisco do Sul/SC). ' + waContext());
+    }
+    document.addEventListener('click', () => setTimeout(refreshWa, 0));
+    document.addEventListener('input', () => setTimeout(refreshWa, 0));
+    refreshWa();
+
+</script>
 <script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
 </body>
 </html>
