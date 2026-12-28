@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ArcelorMittal Brasil · Aços Inteligentes, Magnelis® e Unidade Vega</title>
+  <meta name="description" content="Prévia conceitual de nova experiência digital da ArcelorMittal Brasil: descobridor de aço em 3 cliques, simulador de durabilidade e carbono XCarb® e jornada da bobina na Unidade Vega.">
+  <meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
+  <meta name="copyright" content="© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98">
+  <meta property="og:title" content="ArcelorMittal Brasil · Experiência Digital de Nova Geração">
+  <meta property="og:description" content="Escolha o aço ideal em 3 cliques, simule durabilidade e redução de CO₂ e conheça a jornada da bobina na Unidade Vega (São Francisco do Sul/SC).">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C84312'/%3E%3Cpath d='M7 22L16 9l9 13h-4.2L16 14.8 11.2 22z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="canonical" href="https://propus.ia.br/previas/arcelormittal-brasil/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F3EFE8;
+      --bg-surface: #FAF8F4;
+      --bg-surface-2: #EAE4DA;
+      --bg-dark: #0D1117;
+      --bg-dark-2: #151C26;
+      --bg-dark-3: #1E2735;
+      --ink-dark: #141921;
+      --ink-muted: #4B5563;
+      --ink-light: #F4F6F9;
+      --ink-light-muted: #A9B4C4;
+      --accent: #C84312;
+      --accent-bright: #E55A24;
+      --accent-soft: #FCECE5;
+      --accent-dark: #9B310A;
+      --steel-blue: #274C6B;
+      --ok: #157347;
+      --border-light: rgba(20, 25, 33, 0.11);
+      --border-dark: rgba(255, 255, 255, 0.11);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --text-hero: clamp(2.15rem, 1.35rem + 3.2vw, 3.85rem);
+      --text-h2: clamp(1.65rem, 1.15rem + 2vw, 2.75rem);
+      --text-h3: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
+      --section-py: clamp(3.75rem, 6vw, 6.25rem);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(200, 67, 18, 0.06), transparent 42%),
+        radial-gradient(circle at 88% 22%, rgba(39, 76, 107, 0.06), transparent 40%);
+      color: var(--ink-dark);
+      line-height: 1.62;
+      font-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.03rem);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      margin: 0;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+    p { margin: 0; text-wrap: pretty; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    .tnum { font-variant-numeric: tabular-nums; }
+    .container { width: min(1220px, 100% - 2rem); margin-inline: auto; }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 90;
+      background: rgba(246, 243, 237, 0.94);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-light);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; min-height: 72px; padding: 0.6rem 0;
+    }
+    .brand-link { display: inline-flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+    .brand-link img { height: 36px; width: auto; object-fit: contain; }
+    .nav-links {
+      display: flex; align-items: center; gap: 1.5rem;
+      font-size: 0.92rem; font-weight: 600; color: #2B3340;
+    }
+    .nav-links a { padding: 0.35rem 0; transition: color 0.2s ease; }
+    .nav-links a:hover { color: var(--accent); }
+    .header-cta {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--ink-dark); color: #fff;
+      padding: 0.68rem 1.15rem; border-radius: 999px;
+      font-size: 0.88rem; font-weight: 600; white-space: nowrap;
+      transition: transform 0.25s var(--ease-out), background 0.2s ease;
+    }
+    .header-cta:hover { background: var(--accent); transform: translateY(-1px); }
+    .menu-toggle {
+      display: none; background: var(--bg-surface); border: 1px solid var(--border-light);
+      color: var(--ink-dark); border-radius: 10px; padding: 0.5rem 0.85rem;
+      font-weight: 700; font-size: 0.88rem; min-height: 42px;
+    }
+    .mobile-drawer {
+      display: none; padding: 0.75rem 1rem 1.2rem;
+      border-top: 1px solid var(--border-light); background: var(--bg-surface);
+    }
+    .mobile-drawer.open { display: grid; gap: 0.55rem; }
+    .mobile-drawer a { padding: 0.7rem 0.85rem; border-radius: 10px; font-weight: 600; background: var(--bg-canvas); }
+
+    .hero { padding: clamp(2.2rem, 4.2vw, 4.2rem) 0 clamp(2.8rem, 4.8vw, 4.5rem); }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.18fr 0.92fr;
+      gap: clamp(1.75rem, 3.5vw, 3.5rem); align-items: center;
+    }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent-dark); background: var(--accent-soft);
+      border: 1px solid rgba(200, 67, 18, 0.22);
+      padding: 0.42rem 0.85rem; border-radius: 999px; margin-bottom: 1.15rem;
+    }
+    .kicker::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .hero h1 { font-size: var(--text-hero); line-height: 1.05; color: var(--ink-dark); margin-bottom: 1.1rem; }
+    .hero h1 span { color: var(--accent); }
+    .hero-lead {
+      font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem);
+      color: var(--ink-muted); max-width: 58ch; margin-bottom: 1.65rem;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 1.85rem; }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+      background: var(--accent); color: #fff; padding: 0.9rem 1.45rem;
+      border-radius: 999px; font-weight: 700; font-size: 0.95rem; border: none; min-height: 46px;
+      transition: transform 0.25s var(--ease-out), background 0.2s ease;
+      box-shadow: 0 10px 26px rgba(200, 67, 18, 0.22);
+    }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+      background: var(--bg-surface); color: var(--ink-dark);
+      border: 1px solid rgba(20, 25, 33, 0.22); padding: 0.9rem 1.4rem;
+      border-radius: 999px; font-weight: 700; font-size: 0.95rem; min-height: 46px;
+      transition: transform 0.25s var(--ease-out), border-color 0.2s ease, background 0.2s ease;
+    }
+    .btn-secondary:hover { border-color: var(--accent); background: #fff; transform: translateY(-2px); }
+    .trust-strip {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.7rem; padding-top: 1.3rem; border-top: 1px solid var(--border-light);
+    }
+    .trust-item {
+      background: rgba(250, 248, 244, 0.85); border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm); padding: 0.78rem 0.85rem;
+    }
+    .trust-item strong {
+      display: block; font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.08rem); color: var(--ink-dark); line-height: 1.2;
+      overflow-wrap: break-word;
+    }
+    .trust-item span { font-size: 0.77rem; color: var(--ink-muted); display: block; margin-top: 0.18rem; line-height: 1.3; }
+
+    .hero-visual { display: grid; gap: 1rem; }
+    .hero-photo-card {
+      position: relative; border-radius: var(--radius-lg); overflow: hidden;
+      border: 1px solid rgba(20, 25, 33, 0.14); background: var(--bg-dark);
+      aspect-ratio: 4 / 3; box-shadow: 0 24px 60px rgba(13, 17, 23, 0.16);
+    }
+    .hero-photo-card img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-photo-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(13,17,23,0.12) 32%, rgba(13,17,23,0.9) 100%);
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 1.35rem; color: #fff;
+    }
+    .photo-badge {
+      display: inline-flex; align-self: flex-start; background: rgba(229, 90, 36, 0.94);
+      color: #fff; font-size: 0.73rem; font-weight: 700; letter-spacing: 0.05em;
+      text-transform: uppercase; padding: 0.28rem 0.68rem; border-radius: 999px; margin-bottom: 0.5rem;
+    }
+    .hero-photo-scrim h2 { font-size: 1.2rem; line-height: 1.2; margin-bottom: 0.25rem; }
+    .hero-photo-scrim p { font-size: 0.85rem; color: rgba(255, 255, 255, 0.86); }
+    .vega-mini-card {
+      display: grid; grid-template-columns: 110px 1fr; gap: 0.95rem; align-items: center;
+      background: var(--bg-surface); border: 1px solid var(--border-light);
+      border-radius: var(--radius-md); padding: 0.75rem;
+    }
+    .vega-mini-card img { width: 110px; height: 80px; object-fit: cover; border-radius: 10px; }
+    .vega-mini-card strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 0.96rem; color: var(--ink-dark); }
+    .vega-mini-card p { font-size: 0.82rem; color: var(--ink-muted); margin-top: 0.2rem; }
+
+    .section { padding: var(--section-py) 0; }
+    .section-dark {
+      background: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 80% 10%, rgba(229, 90, 36, 0.14), transparent 38%),
+        radial-gradient(circle at 12% 90%, rgba(39, 76, 107, 0.18), transparent 42%);
+      color: var(--ink-light);
+    }
+    .section-head { max-width: 66ch; margin-bottom: clamp(1.7rem, 3vw, 2.75rem); }
+    .section-head .eyebrow {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent);
+      margin-bottom: 0.6rem; display: block;
+    }
+    .section-dark .section-head .eyebrow { color: #FF8757; }
+    .section-head h2 { font-size: var(--text-h2); line-height: 1.09; margin-bottom: 0.8rem; }
+    .section-head p { color: var(--ink-muted); max-width: 60ch; }
+    .section-dark .section-head p { color: var(--ink-light-muted); }
+
+    .audience-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+    .audience-card {
+      background: var(--bg-surface); border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg); padding: 1.6rem; display: grid; gap: 0.8rem;
+    }
+    .audience-tag {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.73rem; font-weight: 600;
+      text-transform: uppercase; color: var(--steel-blue); letter-spacing: 0.06em;
+    }
+    .audience-card h3 { font-size: var(--text-h3); }
+    .audience-card p { color: var(--ink-muted); font-size: 0.94rem; }
+    .audience-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45rem; font-size: 0.9rem; }
+    .audience-list li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+
+    .finder-shell { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 1.5rem; align-items: start; }
+    .finder-controls {
+      background: var(--bg-dark-2); border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg); padding: clamp(1.25rem, 2.4vw, 1.9rem); display: grid; gap: 1.45rem;
+    }
+    .step-block h3 { font-size: 1rem; color: #fff; margin-bottom: 0.72rem; display: flex; align-items: center; gap: 0.6rem; }
+    .step-num {
+      display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+      background: var(--accent-bright); color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 700;
+    }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .choice-btn {
+      background: var(--bg-dark-3); color: #DCE3EE; border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.62rem 0.98rem; border-radius: 12px; font-size: 0.88rem; font-weight: 600; min-height: 44px;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out);
+    }
+    .choice-btn:hover { border-color: #FF8757; color: #fff; }
+    .choice-btn.active {
+      background: var(--accent-bright); border-color: var(--accent-bright); color: #fff;
+      box-shadow: 0 8px 20px rgba(229, 90, 36, 0.28);
+    }
+    .finder-result {
+      background: linear-gradient(160deg, #192230 0%, #121822 100%);
+      border: 1px solid rgba(229, 90, 36, 0.36); border-radius: var(--radius-lg);
+      padding: clamp(1.3rem, 2.4vw, 1.9rem); display: grid; gap: 1.1rem;
+    }
+    .res-badge {
+      display: inline-flex; align-items: center; gap: 0.45rem; justify-self: start;
+      background: rgba(229, 90, 36, 0.16); color: #FF9A70;
+      border: 1px solid rgba(229, 90, 36, 0.35); font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem; font-weight: 600; padding: 0.32rem 0.72rem; border-radius: 999px;
+    }
+    .finder-result h3 { font-size: clamp(1.38rem, 1.1rem + 0.9vw, 1.9rem); color: #fff; line-height: 1.15; }
+    .finder-result .simple-desc { color: #CBD5E1; font-size: 0.95rem; }
+    .spec-meters {
+      display: grid; gap: 0.68rem; background: rgba(255, 255, 255, 0.04);
+      padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-dark);
+    }
+    .meter-row { display: grid; gap: 0.28rem; }
+    .meter-head { display: flex; justify-content: space-between; font-size: 0.83rem; color: #D9E2EC; }
+    .meter-track { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+    .meter-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, #E55A24, #F59E0B); transition: width 0.35s var(--ease-out);
+    }
+    .benefit-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.42rem; font-size: 0.89rem; color: #E2E8F0; }
+    .benefit-list li::before { content: "→ "; color: #FF8757; font-weight: 700; }
+    .disclaimer-micro { font-size: 0.75rem; color: var(--ink-light-muted); border-top: 1px solid var(--border-dark); padding-top: 0.7rem; }
+
+    .sim-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 1.5rem; align-items: stretch; }
+    .sim-card {
+      background: var(--bg-surface); border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg); padding: clamp(1.3rem, 2.4vw, 1.9rem); display: grid; gap: 1.25rem;
+    }
+    .slider-group { display: grid; gap: 0.48rem; }
+    .slider-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; font-weight: 700; font-size: 0.94rem; }
+    .slider-val {
+      font-family: 'JetBrains Mono', monospace; color: var(--accent-dark);
+      background: var(--accent-soft); padding: 0.2rem 0.6rem; border-radius: 8px; font-size: 0.85rem;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--accent); height: 8px; cursor: pointer; }
+    .mode-toggle { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+    .mode-btn {
+      padding: 0.72rem 0.85rem; border-radius: 12px; border: 1px solid var(--border-light);
+      background: var(--bg-canvas); color: var(--ink-dark); font-weight: 700; font-size: 0.87rem; min-height: 44px;
+    }
+    .mode-btn.active { background: var(--ink-dark); color: #fff; border-color: var(--ink-dark); }
+    .sim-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.72rem; }
+    .sim-kpi { background: var(--bg-canvas); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 0.95rem 0.85rem; }
+    .sim-kpi span { display: block; font-size: 0.75rem; color: var(--ink-muted); font-weight: 600; margin-bottom: 0.3rem; }
+    .sim-kpi strong { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.3rem, 1.05rem + 0.8vw, 1.7rem); color: var(--ink-dark); line-height: 1.1; }
+    .sim-kpi.highlight strong { color: var(--accent-dark); }
+    .sim-kpi.eco strong { color: var(--ok); }
+    .bar-compare { display: grid; gap: 0.85rem; }
+    .bar-item { display: grid; gap: 0.32rem; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; gap: 0.5rem; }
+    .bar-bg { height: 13px; border-radius: 999px; background: var(--bg-surface-2); overflow: hidden; }
+    .bar-fg { height: 100%; border-radius: 999px; transition: width 0.35s var(--ease-out); }
+    .bar-fg.conv { background: #64748B; }
+    .bar-fg.adv { background: linear-gradient(90deg, var(--accent), #E58C24); }
+    .bar-fg.co2 { background: linear-gradient(90deg, #157347, #2EA067); }
+
+    .journey-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.65rem; margin-bottom: 1.45rem; }
+    .j-tab {
+      text-align: left; background: var(--bg-dark-2); border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md); padding: 0.9rem 0.95rem; color: #CBD5E1; min-height: 76px;
+      transition: all 0.22s var(--ease-out);
+    }
+    .j-tab:hover { border-color: rgba(229, 90, 36, 0.5); color: #fff; }
+    .j-tab.active {
+      background: linear-gradient(145deg, rgba(229, 90, 36, 0.22), rgba(229, 90, 36, 0.08));
+      border-color: var(--accent-bright); color: #fff;
+    }
+    .j-tab .j-step { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.71rem; color: #FF8757; margin-bottom: 0.22rem; }
+    .j-tab strong { display: block; font-size: 0.9rem; line-height: 1.25; }
+    .journey-stage {
+      display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 1.45rem;
+      background: var(--bg-dark-2); border: 1px solid var(--border-dark); border-radius: var(--radius-lg); overflow: hidden;
+    }
+    .journey-media { position: relative; min-height: 300px; background: #090C10; }
+    .journey-media img { width: 100%; height: 100%; object-fit: cover; }
+    .journey-body { padding: clamp(1.3rem, 2.4vw, 2.1rem); display: grid; gap: 0.95rem; align-content: center; }
+    .journey-body h3 { font-size: clamp(1.32rem, 1.08rem + 0.8vw, 1.8rem); color: #fff; }
+    .journey-body p { color: #CBD5E1; }
+    .journey-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+    .j-box { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-dark); border-radius: var(--radius-sm); padding: 0.88rem; }
+    .j-box span { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.71rem; color: #FF8757; text-transform: uppercase; margin-bottom: 0.28rem; }
+    .j-box p { font-size: 0.87rem; color: #E2E8F0; }
+
+    .vega-feature {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 1.7rem; align-items: center;
+      background: var(--bg-surface); border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg); padding: clamp(1.3rem, 2.6vw, 2.3rem);
+    }
+    .vega-feature-img { border-radius: var(--radius-md); overflow: hidden; aspect-ratio: 16 / 11; border: 1px solid var(--border-light); }
+    .vega-feature-img img { width: 100%; height: 100%; object-fit: cover; }
+    .vega-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin: 1.2rem 0 1.45rem; }
+    .fact-pill { background: var(--bg-canvas); border: 1px solid var(--border-light); border-radius: var(--radius-sm); padding: 0.82rem; }
+    .fact-pill strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; color: var(--accent-dark); }
+    .fact-pill span { font-size: 0.79rem; color: var(--ink-muted); }
+
+    .faq-grid { display: grid; gap: 0.8rem; max-width: 860px; }
+    details.faq-item { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.05rem 1.25rem; }
+    details.faq-item summary {
+      font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.03rem;
+      cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    details.faq-item summary::after { content: "+"; font-size: 1.35rem; color: var(--accent); font-weight: 700; }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p { margin-top: 0.8rem; color: var(--ink-muted); font-size: 0.94rem; }
+
+    footer { background: #0B0E14; color: #A9B4C4; padding: 2.35rem 0; border-top: 1px solid var(--border-dark); font-size: 0.85rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1.15rem; align-items: center; }
+    .terms-btn { background: none; border: none; color: #FF8757; font-weight: 600; padding: 0; text-decoration: underline; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(9, 12, 16, 0.72); display: none; place-items: center; padding: 1rem; z-index: 120; }
+    .modal-backdrop.open { display: grid; }
+    .modal-card { background: var(--bg-surface); color: var(--ink-dark); border-radius: var(--radius-lg); max-width: 540px; width: 100%; padding: 1.7rem; display: grid; gap: 1rem; }
+
+    @media (max-width: 980px) {
+      .hero-grid, .finder-shell, .sim-grid, .journey-stage, .vega-feature, .audience-grid { grid-template-columns: 1fr; }
+      .trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .journey-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-links, .header-cta { display: none; }
+      .menu-toggle { display: inline-flex; align-items: center; }
+    }
+    @media (max-width: 560px) {
+      .sim-kpis, .journey-meta, .vega-facts { grid-template-columns: 1fr; }
+      .journey-tabs { grid-template-columns: 1fr; }
+      .vega-mini-card { grid-template-columns: 88px 1fr; }
+      .vega-mini-card img { width: 88px; height: 70px; }
+      .brand-link img { height: 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+<!-- propus-shield-v1 -->
+<style id="propus-shield-v1-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable],[contenteditable] *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EPR%C3%89VIA EXCLUSIVA %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important;display:block!important}@media print{body>*{display:none!important}body::before{content:"PRÉVIA EXCLUSIVA PROTEGIDA · © 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida."!important;display:block!important;position:static!important;inset:auto!important;opacity:1!important;background:none!important;padding:48px;font:600 16px/1.6 system-ui,sans-serif;color:#111;text-align:center}}</style>
+</head>
+<body>
+<div class="propus-shield-wm" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#topo" class="brand-link" aria-label="ArcelorMittal Brasil - Início">
+        <img src="data:image/png;base64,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" alt="Logo oficial ArcelorMittal 20º Aniversário 2026" width="210" height="62">
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#jornadas">Soluções</a>
+        <a href="#descobridor">Descobridor</a>
+        <a href="#simulador">Durabilidade &amp; CO₂</a>
+        <a href="#jornada">Jornada da Bobina</a>
+        <a href="#vega">Unidade Vega</a>
+      </nav>
+      <a href="https://propus.ia.br/previas/cockpit-arcelormittal-vega/" class="header-cta">Abrir Cockpit Vega →</a>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#jornadas">Soluções B2B e Cliente Final</a>
+      <a href="#descobridor">Descobridor de Aço em 3 Cliques</a>
+      <a href="#simulador">Simulador de Durabilidade e CO₂</a>
+      <a href="#jornada">Jornada Interativa da Bobina</a>
+      <a href="#vega">Unidade Vega (São Francisco do Sul)</a>
+      <a href="https://propus.ia.br/previas/cockpit-arcelormittal-vega/">Abrir Cockpit Operacional Vega →</a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="kicker">ArcelorMittal Brasil · Aços Planos, Longos &amp; Revestidos</span>
+          <h1>O aço certo para construir, mover e <span>descarbonizar</span> o Brasil.</h1>
+          <p class="hero-lead">
+            Uma experiência digital direta ao ponto: descubra a família de aço ideal em 3 cliques, compare vida útil e redução ilustrativa de CO₂ com XCarb® e explore a engenharia da Unidade Vega em São Francisco do Sul (SC).
+          </p>
+          <div class="cta-row">
+            <a href="#descobridor" class="btn-primary">Descobrir aço ideal em 3 cliques</a>
+            <a href="https://propus.ia.br/previas/cockpit-arcelormittal-vega/" class="btn-secondary">Ver Cockpit Operacional Vega</a>
+          </div>
+          <div class="trust-strip" aria-label="Indicadores públicos confirmados da ArcelorMittal Brasil">
+            <div class="trust-item"><strong class="tnum">42%</strong><span>da produção nacional de aço (2025)</span></div>
+            <div class="trust-item"><strong class="tnum">R$ 25 bi</strong><span>plano de investimentos no Brasil</span></div>
+            <div class="trust-item"><strong class="tnum">2,2 Mt/ano</strong><span>capacidade instalada Unidade Vega</span></div>
+            <div class="trust-item"><strong style="font-size:0.95rem; letter-spacing:-0.03em; white-space:nowrap;">ResponsibleSteel™</strong><span>Unidade Vega certificada (DNV)</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-photo-card">
+            <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1600&q=82" alt="Produção industrial de aço em alta temperatura e precisão siderúrgica" width="1600" height="1067">
+            <div class="hero-photo-scrim">
+              <span class="photo-badge">Nova Geração · Magnelis® &amp; XCarb®</span>
+              <h2>Alta resistência à corrosão com engenharia de baixo carbono</h2>
+              <p>Soluções para construção civil, automotivo, energia solar, eletrodomésticos e indústria.</p>
+            </div>
+          </div>
+          <div class="vega-mini-card">
+            <img src="https://cdn.prod.website-files.com/653ed7060b01292cd4518d0e/6599e72ea5a2f97fb611a5d5_aerea-1-scaled.jpg" alt="Vista aérea pública da Unidade ArcelorMittal Vega em São Francisco do Sul, Santa Catarina" width="1440" height="1316">
+            <div>
+              <strong>Unidade ArcelorMittal Vega · São Francisco do Sul (SC)</strong>
+              <p>Expansão CMC de R$ 2 bilhões inaugurada em nov/2024: 1ª unidade fora da Europa a produzir Magnelis®.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="jornadas" class="section" style="padding-top: 1rem;">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Arquitetura orientada à decisão</span>
+          <h2>Duas jornadas claras, zero labirinto institucional</h2>
+          <p>Substituímos menus extensos e carrosséis genéricos por caminhos objetivos para quem compra em escala industrial e para quem projeta ou constrói.</p>
+        </div>
+        <div class="audience-grid">
+          <article class="audience-card">
+            <span class="audience-tag">Jornada B2B · Indústria, Montadoras &amp; Compradores</span>
+            <h3>Especificação técnica, previsibilidade e conformidade</h3>
+            <p>Acesso rápido a famílias de aços planos revestidos, laminados a frio, tolerâncias rigorosas e rastreabilidade certificada para cadeias automotivas, linha branca e energia renovável.</p>
+            <ul class="audience-list">
+              <li>Seleção guiada por ambiente corrosivo e carga estrutural</li>
+              <li>Visão clara de capacidade e rota produtiva na Unidade Vega</li>
+              <li>Certificações públicas de sustentabilidade e governança (ResponsibleSteel™)</li>
+            </ul>
+          </article>
+          <article class="audience-card">
+            <span class="audience-tag">Jornada Aberta · Construtores, Arquitetos &amp; Público Geral</span>
+            <h3>Linguagem simples para entender o valor do aço</h3>
+            <p>Qualquer visitante — mesmo sem formação em metalurgia — entende em segundos por que um aço revestido dura mais no litoral, reduz manutenção e economiza emissões.</p>
+            <ul class="audience-list">
+              <li>Descobridor interativo em 3 cliques sem jargão técnico fechado</li>
+              <li>Simulador visual de durabilidade e impacto ambiental</li>
+              <li>Jornada da bobina explicada etapa por etapa com fotos reais</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="descobridor" class="section section-dark">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Interação 01 · Escolha guiada</span>
+          <h2>Descobridor de Aço Ideal em 3 Cliques</h2>
+          <p>Escolha o setor, o ambiente de uso e a sua prioridade principal. O sistema traduz a engenharia metalúrgica em uma recomendação clara e imediata.</p>
+        </div>
+        <div class="finder-shell">
+          <div class="finder-controls">
+            <div class="step-block">
+              <h3><span class="step-num">1</span> Para qual setor é o projeto?</h3>
+              <div class="pill-group" data-group="sector">
+                <button type="button" class="choice-btn active" data-val="construcao">Construção Civil</button>
+                <button type="button" class="choice-btn" data-val="automotivo">Automotivo</button>
+                <button type="button" class="choice-btn" data-val="eletro">Eletrodomésticos</button>
+                <button type="button" class="choice-btn" data-val="solar">Energia Solar &amp; Agro</button>
+                <button type="button" class="choice-btn" data-val="industria">Indústria Geral</button>
+              </div>
+            </div>
+            <div class="step-block">
+              <h3><span class="step-num">2</span> Como é o ambiente de exposição?</h3>
+              <div class="pill-group" data-group="env">
+                <button type="button" class="choice-btn" data-val="interno">Interno / Protegido</button>
+                <button type="button" class="choice-btn active" data-val="litoral">Litoral / Alta Corrosão</button>
+                <button type="button" class="choice-btn" data-val="carga">Alta Carga Estrutural</button>
+              </div>
+            </div>
+            <div class="step-block">
+              <h3><span class="step-num">3</span> Qual é a sua prioridade principal?</h3>
+              <div class="pill-group" data-group="prio">
+                <button type="button" class="choice-btn active" data-val="durabilidade">Máxima Durabilidade</button>
+                <button type="button" class="choice-btn" data-val="peso">Menor Peso / Eficiência</button>
+                <button type="button" class="choice-btn" data-val="custo">Melhor Custo-Benefício</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="finder-result" id="finderResult" aria-live="polite">
+            <span class="res-badge" id="resTag">RECOMENDAÇÃO TÉCNICA ILUSTRATIVA</span>
+            <h3 id="resTitle">Magnelis® — Aço Revestido Zn-Al-Mg</h3>
+            <p class="simple-desc" id="resDesc">Revestimento metálico exclusivo (zinco, alumínio e magnésio) produzido na Unidade Vega. Cria proteção autorregenerativa em bordas cortadas, ideal para litoral e estruturas expostas.</p>
+            <div class="spec-meters">
+              <div class="meter-row">
+                <div class="meter-head"><span>Proteção contra corrosão</span><strong class="mono" id="mCorrVal">98%</strong></div>
+                <div class="meter-track"><div class="meter-fill" id="mCorrBar" style="width:98%"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-head"><span>Eficiência estrutural / conformação</span><strong class="mono" id="mStrVal">88%</strong></div>
+                <div class="meter-track"><div class="meter-fill" id="mStrBar" style="width:88%"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-head"><span>Economia no ciclo de vida</span><strong class="mono" id="mEcoVal">94%</strong></div>
+                <div class="meter-track"><div class="meter-fill" id="mEcoBar" style="width:94%"></div></div>
+              </div>
+            </div>
+            <ul class="benefit-list" id="resBenefits">
+              <li>Proteção anticorrosiva superior em atmosferas marítimas e rurais severas</li>
+              <li>Produção nacional em São Francisco do Sul (SC) via Projeto Vega CMC</li>
+              <li>Menor frequência de repintura e substituição ao longo das décadas</li>
+            </ul>
+            <div><a href="#simulador" class="btn-primary" id="applyToSim">Simular durabilidade deste aço →</a></div>
+            <p class="disclaimer-micro">Recomendação ilustrativa para orientação inicial. A especificação final de norma, espessura e camada de revestimento deve ser confirmada com engenharia técnica.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulador" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Interação 02 · Comparador visual</span>
+          <h2>Simulador de Durabilidade e Carbono</h2>
+          <p>Arraste os controles para visualizar, de forma simples, o impacto estimado de optar por aços revestidos de alta proteção e rotas de baixo carbono XCarb®.</p>
+        </div>
+        <div class="sim-grid">
+          <div class="sim-card">
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="volRange">Volume estimado do projeto</label>
+                <span class="slider-val" id="volOut">120 toneladas</span>
+              </div>
+              <input type="range" id="volRange" min="10" max="500" step="10" value="120">
+            </div>
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="yrsRange">Horizonte de exposição</label>
+                <span class="slider-val" id="yrsOut">25 anos</span>
+              </div>
+              <input type="range" id="yrsRange" min="5" max="40" step="5" value="25">
+            </div>
+            <div class="slider-group">
+              <div class="slider-head"><span>Comparar contra aço convencional:</span></div>
+              <div class="mode-toggle" id="simModeToggle">
+                <button type="button" class="mode-btn active" data-mode="magnelis">Magnelis® + XCarb®</button>
+                <button type="button" class="mode-btn" data-mode="galv">Galvanizado Premium</button>
+              </div>
+            </div>
+            <p style="font-size:0.83rem; color: var(--ink-muted); background: var(--bg-canvas); padding: 0.88rem; border-radius: 12px; border: 1px solid var(--border-light);">
+              <strong>Nota metodológica:</strong> valores exibidos são <em>estimativas ilustrativas técnicas</em> para facilitar a leitura comparativa de ciclo de vida e descarbonização. Não substituem Declaração Ambiental de Produto (EPD) ou cálculo estrutural específico.
+            </p>
+          </div>
+
+          <div class="sim-card">
+            <div class="sim-kpis">
+              <div class="sim-kpi highlight"><span>Vida útil estimada</span><strong class="tnum" id="kpiLife">38 anos</strong></div>
+              <div class="sim-kpi"><span>Menos manutenção</span><strong class="tnum" id="kpiMaint">-62%</strong></div>
+              <div class="sim-kpi eco"><span>CO₂ evitado (ilustr.)</span><strong class="tnum" id="kpiCo2">78 t</strong></div>
+            </div>
+            <div class="bar-compare">
+              <div class="bar-item">
+                <div class="bar-label"><span>Aço Convencional (vida útil base)</span><span class="mono" id="lblConv">14 anos</span></div>
+                <div class="bar-bg"><div class="bar-fg conv" id="barConv" style="width: 35%"></div></div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-label"><span id="lblAdvTitle">Magnelis® + XCarb® (vida útil estimada)</span><span class="mono" id="lblAdv">38 anos</span></div>
+                <div class="bar-bg"><div class="bar-fg adv" id="barAdv" style="width: 95%"></div></div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-label"><span>Redução ilustrativa de intensidade de CO₂</span><span class="mono" id="lblCo2Pct">~35%</span></div>
+                <div class="bar-bg"><div class="bar-fg co2" id="barCo2" style="width: 70%"></div></div>
+              </div>
+            </div>
+            <div style="padding-top:0.5rem; border-top:1px solid var(--border-light);">
+              <span style="font-size:0.86rem; color:var(--ink-muted);" id="simSummary">Para 120 t em 25 anos, o revestimento reduz intervenções e estende a vida útil além do horizonte do projeto.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="jornada" class="section section-dark">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Interação 03 · Processo transparente</span>
+          <h2>Jornada Interativa da Bobina: Da Usina à Entrega</h2>
+          <p>Clique em cada etapa para ver, sem mistério, como uma bobina laminada a quente ganha precisão dimensional, proteção anticorrosiva e rastreabilidade até chegar ao cliente.</p>
+        </div>
+
+        <div class="journey-tabs" role="tablist" aria-label="Etapas da jornada da bobina">
+          <button type="button" class="j-tab active" role="tab" aria-selected="true" data-step="0"><span class="j-step">ETAPA 01</span><strong>Recebimento LQ</strong></button>
+          <button type="button" class="j-tab" role="tab" aria-selected="false" data-step="1"><span class="j-step">ETAPA 02</span><strong>Decapagem &amp; Laminação a Frio</strong></button>
+          <button type="button" class="j-tab" role="tab" aria-selected="false" data-step="2"><span class="j-step">ETAPA 03</span><strong>Galvanização &amp; Magnelis®</strong></button>
+          <button type="button" class="j-tab" role="tab" aria-selected="false" data-step="3"><span class="j-step">ETAPA 04</span><strong>Qualidade &amp; Laboratório</strong></button>
+          <button type="button" class="j-tab" role="tab" aria-selected="false" data-step="4"><span class="j-step">ETAPA 05</span><strong>Embalagem &amp; Expedição</strong></button>
+        </div>
+
+        <div class="journey-stage" id="journeyStage" aria-live="polite">
+          <div class="journey-media">
+            <img id="jImg" src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1200&q=82" alt="Etapa industrial de beneficiamento de aço" width="1200" height="675" loading="eager">
+          </div>
+          <div class="journey-body">
+            <span class="res-badge" id="jBadge">ETAPA 01 DE 05 · ENTRADA DE MATÉRIA-PRIMA</span>
+            <h3 id="jTitle">Recebimento de Bobinas Laminadas a Quente</h3>
+            <p id="jDesc">A jornada na relaminadora começa com o recebimento das bobinas laminadas a quente (LQ), identificadas por lote e corrida química. Antes de entrar em linha, cada bobina passa por conferência de peso, largura e rastreabilidade.</p>
+            <div class="journey-meta">
+              <div class="j-box"><span>Controles críticos</span><p id="jCtrl">Conferência de corrida química, dimensões, integridade de bordas e identificação única por bobina.</p></div>
+              <div class="j-box"><span>Benefício para o cliente</span><p id="jBen">Rastreabilidade de ponta a ponta e estabilidade mecânica já garantidas antes do primeiro processamento.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="vega" class="section">
+      <div class="container">
+        <div class="vega-feature">
+          <div>
+            <span class="kicker" style="margin-bottom:0.85rem;">Destaque Santa Catarina · Dados Públicos</span>
+            <h2 style="font-size: var(--text-h2); line-height: 1.08; margin-bottom: 0.9rem;">Unidade ArcelorMittal Vega · São Francisco do Sul</h2>
+            <p style="color: var(--ink-muted);">
+              Referência mundial em beneficiamento de aços planos laminados a frio e revestidos. Com a inauguração do <strong>Projeto Vega CMC (Cold Mill Complex)</strong> em novembro de 2024, a unidade ampliou sua capacidade instalada e trouxe a produção do <strong>Magnelis®</strong> pela primeira vez para fora da Europa.
+            </p>
+            <div class="vega-facts">
+              <div class="fact-pill"><strong class="tnum">R$ 2,0 bilhões</strong><span>investimento no Projeto Vega CMC (2021–2024)</span></div>
+              <div class="fact-pill"><strong class="tnum">1,6 → 2,2 Mt/ano</strong><span>salto de capacidade instalada (+37,5%)</span></div>
+              <div class="fact-pill"><strong>Sistema Combiline</strong><span>recozimento contínuo + galvanização flexível</span></div>
+              <div class="fact-pill"><strong>Corredor Logístico SFS</strong><span>proximidade ao Porto de SFS, BR-280 e BR-101</span></div>
+            </div>
+            <a href="https://propus.ia.br/previas/cockpit-arcelormittal-vega/" class="btn-primary">Abrir Cockpit Operacional Vega (5 abas) →</a>
+          </div>
+          <div class="vega-feature-img">
+            <img src="https://cdn.prod.website-files.com/653ed7060b01292cd4518d0e/6599e72ea5a2f97fb611a5d5_aerea-1-scaled.jpg" alt="Vista aérea institucional da Unidade ArcelorMittal Vega em São Francisco do Sul, SC" width="1440" height="1316" loading="eager">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Transparência comercial</span>
+          <h2>Perguntas diretas antes de especificar</h2>
+          <p>Respostas claras às principais dúvidas sobre investimento inicial, proteção no litoral, sustentabilidade e logística.</p>
+        </div>
+        <div class="faq-grid">
+          <details class="faq-item" open>
+            <summary>Por que investir em aço revestido (como Magnelis®) em vez de aço comum mais barato?</summary>
+            <p>O preço por tonelada na compra é apenas parte da conta. Em ambientes úmidos, litorâneos ou rurais, o aço comum exige repintura e substituição precoces. Aços revestidos de alta resistência reduzem o Custo Total de Propriedade (TCO) ao estender a vida útil da estrutura.</p>
+          </details>
+          <details class="faq-item">
+            <summary>O que significa a certificação ResponsibleSteel™ da Unidade Vega?</summary>
+            <p>Conquistada em março de 2023 após cerca de um ano de auditoria independente conduzida pela DNV, a certificação verifica práticas rigorosas de governança, segurança, meio ambiente, cadeia responsável e relacionamento com a comunidade local.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Como a ArcelorMittal Brasil comprova avanços em descarbonização (XCarb®)?</summary>
+            <p>Por meio de investimentos públicos em energia limpa (R$ 5,8 bilhões reportados no Relatório de Sustentabilidade 2025), declarações ambientais de produto (EPDs) e soluções XCarb® voltadas à jornada de neutralidade de carbono até 2050 — sem promessas genéricas.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Os simuladores desta página substituem o catálogo técnico ou a engenharia de aplicação?</summary>
+            <p>Não. Os simuladores foram desenhados para dar clareza imediata na etapa inicial de escolha. Toda especificação comercial final depende de validação de norma, espessura, largura, tolerância e ensaios com a equipe técnica oficial.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:#fff;">Prévia Conceitual · ArcelorMittal Brasil &amp; Unidade Vega</strong><br>
+        <span>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://propus.ia.br/previas/cockpit-arcelormittal-vega/">Cockpit Operacional Vega</a>
+        <a href="https://brasil.arcelormittal.com/" target="_blank" rel="noopener noreferrer">Portal Oficial ArcelorMittal</a>
+        <button type="button" class="terms-btn" id="openTerms">Termos da prévia</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+    <div class="modal-card">
+      <h3 id="termsTitle">Termos da Prévia Conceitual</h3>
+      <p style="font-size:0.93rem; color:var(--ink-muted);">
+        Esta página é uma <strong>prévia exclusiva de arquitetura digital</strong> desenvolvida pela Propus (propus.ia.br) com base 100% em informações públicas oficiais da ArcelorMittal Brasil e simulações ilustrativas de experiência do usuário. Não representa canal oficial de vendas nem contém dados operacionais internos confidenciais.
+      </p>
+      <p style="font-size:0.86rem; color:var(--ink-muted);">
+        © 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução total ou parcial proibida sem autorização expressa.
+      </p>
+      <div style="display:flex; justify-content:flex-end;">
+        <button type="button" class="btn-primary" id="closeTerms" style="padding:0.65rem 1.25rem;">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    menuToggle.addEventListener('click', () => {
+      const open = mobileDrawer.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+    mobileDrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mobileDrawer.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }));
+
+    const modal = document.getElementById('termsModal');
+    document.getElementById('openTerms').addEventListener('click', () => modal.classList.add('open'));
+    document.getElementById('closeTerms').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+    const finderState = { sector: 'construcao', env: 'litoral', prio: 'durabilidade' };
+    const recommendations = {
+      magnelis: {
+        title: 'Magnelis® — Aço Revestido Zn-Al-Mg',
+        desc: 'Revestimento metálico exclusivo (zinco, alumínio e magnésio) produzido na Unidade Vega. Cria proteção autorregenerativa em bordas cortadas, ideal para litoral, energia solar e ambientes severos.',
+        corr: 98, str: 88, eco: 94, simMode: 'magnelis',
+        benefits: [
+          'Proteção anticorrosiva superior em atmosferas marítimas, industriais e rurais',
+          'Produção nacional em São Francisco do Sul (SC) via Projeto Vega CMC',
+          'Redução drástica de manutenção e troca precoce ao longo do ciclo de vida'
+        ]
+      },
+      ahss: {
+        title: 'Aços Avançados de Alta Resistência (AHSS)',
+        desc: 'Desenvolvidos para unir segurança estrutural máxima com redução de espessura e peso. Muito aplicados na indústria automotiva e em estruturas que exigem alta carga com eficiência.',
+        corr: 84, str: 98, eco: 90, simMode: 'magnelis',
+        benefits: [
+          'Maior resistência mecânica com menor peso final do componente',
+          'Excelente repetibilidade dimensional e conformabilidade em estampagem',
+          'Contribui para menor consumo energético e menos emissões no uso final'
+        ]
+      },
+      galvalume: {
+        title: 'Galvanizado / Galvalume de Alta Performance',
+        desc: 'Equilíbrio consolidado entre proteção anticorrosiva, versatilidade de conformação e excelente custo-benefício para coberturas, perfis, eletrodomésticos e aplicações industriais.',
+        corr: 90, str: 85, eco: 92, simMode: 'galv',
+        benefits: [
+          'Ótima relação entre investimento inicial e durabilidade operacional',
+          'Disponibilidade ampla em bobinas com controle rigoroso de camada',
+          'Compatível com pré-pintura e acabamentos arquitetônicos modernos'
+        ]
+      },
+      frio: {
+        title: 'Laminado a Frio · Acabamento Superficial Premium',
+        desc: 'Precisão dimensional elevada e superfície uniforme, ideal para linha branca, eletrodomésticos, painéis internos e peças que exigem pintura impecável e estampagem controlada.',
+        corr: 76, str: 86, eco: 91, simMode: 'galv',
+        benefits: [
+          'Superfície lisa e regular preparada para pintura de alto padrão visual',
+          'Controle rígido de planicidade e espessura em laminação a frio',
+          'Alta produtividade em linhas industriais automatizadas'
+        ]
+      }
+    };
+
+    function pickSteel() {
+      const { sector, env, prio } = finderState;
+      if (env === 'litoral' || sector === 'solar') return recommendations.magnelis;
+      if (sector === 'automotivo' || (env === 'carga' && prio === 'peso')) return recommendations.ahss;
+      if (sector === 'eletro' && env === 'interno') return recommendations.frio;
+      if (prio === 'durabilidade') return recommendations.magnelis;
+      return recommendations.galvalume;
+    }
+
+    function renderFinder() {
+      const rec = pickSteel();
+      document.getElementById('resTitle').textContent = rec.title;
+      document.getElementById('resDesc').textContent = rec.desc;
+      document.getElementById('mCorrVal').textContent = rec.corr + '%';
+      document.getElementById('mCorrBar').style.width = rec.corr + '%';
+      document.getElementById('mStrVal').textContent = rec.str + '%';
+      document.getElementById('mStrBar').style.width = rec.str + '%';
+      document.getElementById('mEcoVal').textContent = rec.eco + '%';
+      document.getElementById('mEcoBar').style.width = rec.eco + '%';
+      document.getElementById('resBenefits').innerHTML = rec.benefits.map(b => '<li>' + b + '</li>').join('');
+      document.getElementById('applyToSim').dataset.mode = rec.simMode;
+    }
+
+    document.querySelectorAll('.pill-group').forEach(group => {
+      const key = group.dataset.group;
+      group.querySelectorAll('.choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          group.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          finderState[key] = btn.dataset.val;
+          renderFinder();
+        });
+      });
+    });
+
+    let simMode = 'magnelis';
+    const volRange = document.getElementById('volRange');
+    const yrsRange = document.getElementById('yrsRange');
+
+    function renderSim() {
+      const vol = Number(volRange.value);
+      const yrs = Number(yrsRange.value);
+      document.getElementById('volOut').textContent = vol + ' toneladas';
+      document.getElementById('yrsOut').textContent = yrs + ' anos';
+
+      const isMag = simMode === 'magnelis';
+      const convLife = Math.min(20, Math.round(10 + yrs * 0.22));
+      const advLife = isMag ? Math.min(45, Math.round(convLife * 2.55)) : Math.min(35, Math.round(convLife * 1.85));
+      const maintRed = isMag ? Math.min(72, Math.round(48 + yrs * 0.55)) : Math.min(54, Math.round(32 + yrs * 0.45));
+      const co2Saved = Math.round(vol * (isMag ? 0.65 : 0.38) * (yrs / 25));
+      const co2Pct = isMag ? 35 : 22;
+
+      document.getElementById('kpiLife').textContent = advLife + ' anos';
+      document.getElementById('kpiMaint').textContent = '-' + maintRed + '%';
+      document.getElementById('kpiCo2').textContent = co2Saved + ' t';
+      document.getElementById('lblConv').textContent = convLife + ' anos';
+      document.getElementById('lblAdvTitle').textContent = isMag ? 'Magnelis® + XCarb® (vida útil estimada)' : 'Galvanizado Premium (vida útil estimada)';
+      document.getElementById('lblAdv').textContent = advLife + ' anos';
+      document.getElementById('lblCo2Pct').textContent = '~' + co2Pct + '%';
+      document.getElementById('barConv').style.width = Math.min(100, Math.round((convLife / 45) * 100)) + '%';
+      document.getElementById('barAdv').style.width = Math.min(100, Math.round((advLife / 45) * 100)) + '%';
+      document.getElementById('barCo2').style.width = Math.min(100, co2Pct * 2) + '%';
+      document.getElementById('simSummary').textContent =
+        'Para ' + vol + ' t em ' + yrs + ' anos, a opção ' + (isMag ? 'Magnelis® + XCarb®' : 'Galvanizado Premium') +
+        ' projeta ' + advLife + ' anos de vida útil ilustrativa e cerca de ' + co2Saved + ' t de CO₂ evitado.';
+    }
+
+    volRange.addEventListener('input', renderSim);
+    yrsRange.addEventListener('input', renderSim);
+    document.querySelectorAll('#simModeToggle .mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#simModeToggle .mode-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        simMode = btn.dataset.mode;
+        renderSim();
+      });
+    });
+    document.getElementById('applyToSim').addEventListener('click', (e) => {
+      simMode = e.currentTarget.dataset.mode || 'magnelis';
+      document.querySelectorAll('#simModeToggle .mode-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.mode === simMode);
+      });
+      renderSim();
+    });
+
+    const journeyData = [
+      {
+        badge: 'ETAPA 01 DE 05 · ENTRADA DE MATÉRIA-PRIMA',
+        title: 'Recebimento de Bobinas Laminadas a Quente',
+        desc: 'A jornada na relaminadora começa com o recebimento das bobinas laminadas a quente (LQ), identificadas por lote e corrida química. Antes de entrar em linha, cada bobina passa por conferência de peso, largura e rastreabilidade.',
+        ctrl: 'Conferência de corrida química, dimensões, integridade de bordas e identificação única por bobina.',
+        ben: 'Rastreabilidade de ponta a ponta e estabilidade mecânica já garantidas antes do primeiro processamento.',
+        img: 'https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1200&q=82',
+        alt: 'Bobinas e processos industriais de aço no recebimento'
+      },
+      {
+        badge: 'ETAPA 02 DE 05 · LIMPEZA E PRECISÃO DIMENSIONAL',
+        title: 'Decapagem & Laminação a Frio',
+        desc: 'A bobina passa pela decapagem para remoção da carepa superficial e segue para a laminação a frio, onde a espessura é reduzida com altíssima precisão e a superfície ganha uniformidade para usos nobres.',
+        ctrl: 'Controle contínuo de espessura, tensão de laminação, planicidade e limpeza superficial.',
+        ben: 'Chapas mais finas, regulares e prontas para conformação industrial precisa sem desperdício.',
+        img: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1600&q=82',
+        alt: 'Linha siderúrgica de precisão para laminação e processamento de aço'
+      },
+      {
+        badge: 'ETAPA 03 DE 05 · PROTEÇÃO ANTICORROSIVA (CMC)',
+        title: 'Recozimento Contínuo, Galvanização & Magnelis®',
+        desc: 'No sistema combiline (como a expansão CMC da Unidade Vega), o aço recebe tratamento térmico para propriedades mecânicas ideais e camada metálica protetora — incluindo o revestimento Magnelis®.',
+        ctrl: 'Temperatura de forno, gramatura da camada metálica, aderência do revestimento e inspeção superficial.',
+        ben: 'Alta resistência contra ferrugem no litoral, usinas solares, construções e carrocerias automotivas.',
+        img: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=82',
+        alt: 'Usina solar estruturada com aço revestido de alta durabilidade contra corrosão'
+      },
+      {
+        badge: 'ETAPA 04 DE 05 · VALIDAÇÃO METALÚRGICA',
+        title: 'Qualidade, Ensaios & Laboratório',
+        desc: 'Amostras passam por ensaios mecânicos, metalográficos e de revestimento para assegurar que cada bobina atende às normas técnicas e aos requisitos rigorosos de clientes automotivos, linha branca e construção.',
+        ctrl: 'Ensaios de tração, dobramento, espessura de camada, rugosidade e certificação documental do lote.',
+        ben: 'Segurança de que o material entregue na fábrica do cliente performará exatamente como especificado.',
+        img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=82',
+        alt: 'Laboratório técnico de controle de qualidade e inspeção industrial'
+      },
+      {
+        badge: 'ETAPA 05 DE 05 · PROTEÇÃO E ENTREGA',
+        title: 'Embalagem, Rastreabilidade & Expedição',
+        desc: 'A bobina aprovada recebe proteção contra umidade e impactos mecânicos, etiqueta rastreável e embarque seguro pelo corredor logístico rodoviário ou portuário até o destino final.',
+        ctrl: 'Conferência física de etiqueta/lote/peso, proteção de bordas, travamento em berço e proteção contra umidade.',
+        ben: 'Bobina entregue íntegra, sem oxidação nem avarias de transporte, pronta para entrar na linha do cliente.',
+        img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=82',
+        alt: 'Estrutura arquitetônica moderna construída com aço de alta especificação'
+      }
+    ];
+
+    document.querySelectorAll('.j-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const d = journeyData[Number(tab.dataset.step)];
+        document.querySelectorAll('.j-tab').forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+        document.getElementById('jBadge').textContent = d.badge;
+        document.getElementById('jTitle').textContent = d.title;
+        document.getElementById('jDesc').textContent = d.desc;
+        document.getElementById('jCtrl').textContent = d.ctrl;
+        document.getElementById('jBen').textContent = d.ben;
+        const img = document.getElementById('jImg');
+        img.src = d.img;
+        img.alt = d.alt;
+      });
+    });
+
+    renderFinder();
+    renderSim();
+  </script>
+<script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
+</body>
+</html>

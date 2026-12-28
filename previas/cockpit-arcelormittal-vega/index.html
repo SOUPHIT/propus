@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cockpit Operacional · Unidade ArcelorMittal Vega (São Francisco do Sul/SC)</title>
+  <meta name="description" content="Cockpit operacional arquitetado com 100% dados públicos sobre a Unidade ArcelorMittal Vega (São Francisco do Sul/SC): cenários probabilísticos, rotas, qualidade, urgência 1–4, logística SFS e ESG XCarb®.">
+  <meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
+  <meta name="copyright" content="© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C84312'/%3E%3Cpath d='M7 22L16 9l9 13h-4.2L16 14.8 11.2 22z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="canonical" href="https://propus.ia.br/previas/cockpit-arcelormittal-vega/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0A0E14;
+      --surface-1: #121823;
+      --surface-2: #1A2332;
+      --surface-3: #222E40;
+      --ink: #F1F5F9;
+      --muted: #9AA8BC;
+      --accent: #E85D22;
+      --accent-soft: rgba(232, 93, 34, 0.16);
+      --ok: #22C55E;
+      --ok-soft: rgba(34, 197, 94, 0.14);
+      --warn: #F59E0B;
+      --warn-soft: rgba(245, 158, 11, 0.15);
+      --info: #38BDF8;
+      --info-soft: rgba(56, 189, 248, 0.14);
+      --crit: #EF4444;
+      --crit-soft: rgba(239, 68, 68, 0.16);
+      --border: rgba(255, 255, 255, 0.1);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(232, 93, 34, 0.12), transparent 36%),
+        radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.08), transparent 34%);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 0.95rem;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; margin: 0; letter-spacing: -0.02em; }
+    p { margin: 0; }
+    button { font-family: inherit; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    .wrap { width: min(1240px, 100% - 1.5rem); margin-inline: auto; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 80;
+      background: rgba(10, 14, 20, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.75rem; padding: 0.75rem 0;
+    }
+    .brand-cluster { display: flex; align-items: center; gap: 0.85rem; min-width: 0; }
+    .logo-pill {
+      background: #F6F4EF; padding: 0.36rem 0.7rem; border-radius: 10px;
+      display: inline-flex; align-items: center; flex-shrink: 0;
+    }
+    .logo-pill img { height: 26px; width: auto; display: block; }
+    .title-stack h1 { font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem); line-height: 1.15; }
+    .title-stack span { font-size: 0.76rem; color: var(--muted); display: block; }
+    .top-actions { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+    .chip-live {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+      background: var(--info-soft); color: #7DD3FC;
+      border: 1px solid rgba(56, 189, 248, 0.28); padding: 0.34rem 0.68rem; border-radius: 999px;
+    }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      background: var(--surface-2); color: #fff; border: 1px solid var(--border);
+      padding: 0.45rem 0.85rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+    }
+    .btn-ghost:hover { border-color: var(--accent); }
+
+    /* Notice strip */
+    .gov-banner {
+      background: rgba(245, 158, 11, 0.09);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.22);
+      padding: 0.55rem 0; font-size: 0.8rem; color: #FDE68A;
+    }
+
+    /* Tab bar */
+    .tab-bar {
+      display: flex; gap: 0.45rem; overflow-x: auto; padding: 0.9rem 0 0.4rem;
+      scrollbar-width: none;
+    }
+    .tab-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto; background: var(--surface-1); color: var(--muted);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 0.68rem 1rem; font-weight: 700; font-size: 0.86rem; min-height: 44px;
+      transition: all 0.2s ease; white-space: nowrap;
+    }
+    .tab-btn:hover { color: #fff; border-color: rgba(232, 93, 34, 0.45); }
+    .tab-btn.active {
+      background: var(--accent); color: #fff; border-color: var(--accent);
+      box-shadow: 0 8px 20px rgba(232, 93, 34, 0.26);
+    }
+
+    /* Panels */
+    main { padding: 0.8rem 0 3rem; }
+    .tab-panel { display: none; gap: 1.15rem; }
+    .tab-panel.active { display: grid; }
+
+    .card {
+      background: var(--surface-1); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: clamp(1rem, 2vw, 1.45rem);
+      display: grid; gap: 0.95rem;
+    }
+    .card-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem;
+    }
+    .card-head h2 { font-size: clamp(1.08rem, 1rem + 0.45vw, 1.32rem); }
+    .card-sub { font-size: 0.86rem; color: var(--muted); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.8rem; }
+    .kpi {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 0.95rem; display: grid; gap: 0.3rem;
+    }
+    .kpi .k-lbl { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+    .kpi .k-val { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.75rem); font-weight: 700; color: #fff; line-height: 1.1; }
+    .kpi .k-sub { font-size: 0.75rem; color: #CBD5E1; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 600;
+      padding: 0.22rem 0.56rem; border-radius: 999px; white-space: nowrap;
+    }
+    .b-fact { background: var(--ok-soft); color: #86EFAC; border: 1px solid rgba(34,197,94,0.3); }
+    .b-est { background: var(--info-soft); color: #7DD3FC; border: 1px solid rgba(56,189,248,0.3); }
+    .b-hyp { background: var(--warn-soft); color: #FCD34D; border: 1px solid rgba(245,158,11,0.3); }
+    .b-rec { background: var(--accent-soft); color: #FDBA74; border: 1px solid rgba(232,93,34,0.35); }
+    .b-nd { background: rgba(148,163,184,0.16); color: #CBD5E1; border: 1px solid rgba(148,163,184,0.28); }
+    .b-crit { background: var(--crit-soft); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.35); }
+
+    /* Filter pills */
+    .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .pill {
+      background: var(--surface-2); color: #CBD5E1; border: 1px solid var(--border);
+      padding: 0.52rem 0.9rem; border-radius: 10px; font-weight: 600; font-size: 0.83rem; min-height: 40px;
+    }
+    .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
+
+    .box-inner {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 0.95rem; display: grid; gap: 0.45rem;
+    }
+    .box-inner h3 { font-size: 0.98rem; color: #fff; }
+    .box-inner p { font-size: 0.85rem; color: #CBD5E1; }
+
+    /* Scenario bars */
+    .prob-bar { height: 10px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
+    .prob-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #F59E0B); border-radius: 999px; transition: width 0.3s ease; }
+
+    /* Checklist #57 */
+    .chk-list { display: grid; gap: 0.55rem; }
+    .chk-item {
+      display: flex; align-items: flex-start; gap: 0.7rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 0.78rem 0.9rem; cursor: pointer;
+    }
+    .chk-item input { width: 19px; height: 19px; accent-color: var(--ok); margin-top: 0.12rem; flex-shrink: 0; }
+    .chk-item strong { display: block; font-size: 0.9rem; color: #fff; }
+    .chk-item span { display: block; font-size: 0.8rem; color: var(--muted); }
+
+    .status-box {
+      padding: 0.9rem 1rem; border-radius: var(--radius-sm);
+      font-weight: 700; font-size: 0.88rem; display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+    }
+    .status-ok { background: var(--ok-soft); border: 1px solid rgba(34,197,94,0.35); color: #86EFAC; }
+    .status-block { background: var(--crit-soft); border: 1px solid rgba(239,68,68,0.35); color: #FCA5A5; }
+
+    .legal-note {
+      background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: var(--radius-sm); padding: 0.85rem 1rem; font-size: 0.82rem; color: #BAE6FD;
+    }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 1.5rem 0 2.2rem;
+      font-size: 0.8rem; color: var(--muted);
+    }
+    .footer-flex { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; align-items: center; }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .logo-pill img { height: 22px; }
+    }
+  </style>
+<!-- propus-shield-v1 -->
+<style id="propus-shield-v1-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable],[contenteditable] *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EPR%C3%89VIA EXCLUSIVA %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important;display:block!important}@media print{body>*{display:none!important}body::before{content:"PRÉVIA EXCLUSIVA PROTEGIDA · © 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida."!important;display:block!important;position:static!important;inset:auto!important;opacity:1!important;background:none!important;padding:48px;font:600 16px/1.6 system-ui,sans-serif;color:#111;text-align:center}}</style>
+</head>
+<body>
+<div class="propus-shield-wm" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand-cluster">
+        <div class="logo-pill">
+          <img src="data:image/png;base64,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" alt="Logo oficial ArcelorMittal" width="140" height="41">
+        </div>
+        <div class="title-stack">
+          <h1>Cockpit Operacional · ArcelorMittal Vega (SFS)</h1>
+          <span>Arquétipo #49: Relaminadora &amp; Revestidora de Aços Planos · São Francisco do Sul/SC</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="chip-live">100% DADOS PÚBLICOS · SIGILO #58</span>
+        <a href="https://propus.ia.br/previas/arcelormittal-brasil/" class="btn-ghost">← Ver Site Showcase</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="gov-banner">
+    <div class="wrap">
+      <strong>Governança &amp; Limites (#55/#58):</strong> painel arquitetado exclusivamente com informações públicas oficiais da ArcelorMittal Brasil/Vega + reconstrução técnica provável e simulações ilustrativas. Sem dados internos confidenciais de planta.
+    </div>
+  </div>
+
+  <div class="wrap">
+    <nav class="tab-bar" role="tablist" aria-label="Abas do Cockpit Operacional Vega">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="exec">1. Executivo &amp; Cenários</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="rotas">2. Rotas &amp; Linhas (#49)</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="qual">3. Qualidade &amp; Urgência 1–4</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="log">4. Logística &amp; Turno SFS</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="esg">5. Gargalos &amp; ESG XCarb®</button>
+    </nav>
+
+    <main>
+      <!-- ABA 1: EXECUTIVO & CENÁRIOS PROBABILÍSTICOS -->
+      <section class="tab-panel active" id="panel-exec">
+        <div class="card">
+          <div class="card-head">
+            <h2>Indicadores Públicos Confirmados · Unidade Vega (SFS)</h2>
+            <span class="badge b-fact">FATO VERIFICADO · FONTES OFICIAIS</span>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <span class="k-lbl">Capacidade Instalada (pós-CMC)</span>
+              <span class="k-val mono">2,2 Mt/ano</span>
+              <span class="k-sub">Ampliada de 1,6 Mt/ano (+37,5%) em nov/2024</span>
+            </div>
+            <div class="kpi">
+              <span class="k-lbl">Investimento Expansão Vega CMC</span>
+              <span class="k-val mono">R$ 2,0 bi</span>
+              <span class="k-sub">Ciclo 2021–2024 · Linha combiline</span>
+            </div>
+            <div class="kpi">
+              <span class="k-lbl">Diferencial Tecnológico</span>
+              <span class="k-val">Magnelis®</span>
+              <span class="k-sub">1ª unidade fora da Europa a produzir</span>
+            </div>
+            <div class="kpi">
+              <span class="k-lbl">Certificação Internacional</span>
+              <span class="k-val">ResponsibleSteel™</span>
+              <span class="k-sub">Auditoria DNV · Conquistada mar/2023</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Simulador Probabilístico de Cenários de Capacidade (#52)</h2>
+              <p class="card-sub">Alternância explícita entre Conservador, Provável e Elevado com probabilidade estimada, intervalo de incerteza e premissas.</p>
+            </div>
+            <span class="badge b-est">ESTIMATIVA PROBABILÍSTICA · NÃO É CERTEZA</span>
+          </div>
+          <div class="pills" id="scenPills">
+            <button type="button" class="pill" data-scen="cons">Conservador (P = 25%)</button>
+            <button type="button" class="pill active" data-scen="prov">Provável (P = 55%)</button>
+            <button type="button" class="pill" data-scen="elev">Elevado (P = 20%)</button>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <span class="k-lbl">Probabilidade Atribuída</span>
+              <span class="k-val mono" id="scProb">55%</span>
+              <span class="k-sub" id="scMargin">Intervalo de utilização: 78% ± 6 pp</span>
+            </div>
+            <div class="kpi">
+              <span class="k-lbl">Volume Processado Ilustrativo</span>
+              <span class="k-val mono" id="scVol">1,72 Mt/ano</span>
+              <span class="k-sub" id="scRange">Faixa: 1,58 a 1,85 Mt/ano</span>
+            </div>
+            <div class="kpi">
+              <span class="k-lbl">Pressão em Expedição &amp; Setup</span>
+              <span class="k-val" id="scPress">Moderada-Alta</span>
+              <span class="k-sub" id="scGargalo">Gargalo provável: sequenciamento combiline</span>
+            </div>
+            <div class="kpi">
+              <span class="k-lbl">Foco de Gestão Recomendado</span>
+              <span class="k-val" id="scFoco" style="font-size:1.1rem;">OEE + Mix Nobre</span>
+              <span class="k-sub">Equilibrar campanhas Magnelis® e automotivo</span>
+            </div>
+          </div>
+          <div class="prob-bar"><div class="prob-fill" id="scBar" style="width:78%"></div></div>
+          <div class="grid-3">
+            <div class="box-inner">
+              <span class="badge b-fact" style="justify-self:start;">FATO VERIFICADO</span>
+              <p>Capacidade nominal divulgada de 2,2 Mt/ano após inauguração do Projeto Vega CMC (13/11/2024).</p>
+            </div>
+            <div class="box-inner">
+              <span class="badge b-hyp" style="justify-self:start;">HIPÓTESE / PREMISSA</span>
+              <p id="scPremissa">Ramp-up consolidado da linha combiline com demanda sustentada nos setores automotivo, construção civil e energia solar.</p>
+            </div>
+            <div class="box-inner">
+              <span class="badge b-rec" style="justify-self:start;">RECOMENDAÇÃO DE COCKPIT</span>
+              <p id="scRec">Monitorar taxa de utilização real vs. nominal separando volume processado de volume comercializado (#52).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Os 5 Sinais Públicos de Alta Precisão (#48)</h2>
+            <span class="badge b-fact">COLETA EM FONTES PRIMÁRIAS</span>
+          </div>
+          <div class="grid-3">
+            <div class="box-inner">
+              <h3>1. Comunicados de Expansão (RI)</h3>
+              <p>Confirma Projeto CMC (R$ 2 bi), salto para 2,2 Mt/ano, linha contínua de recozimento/galvanização combiline e produção de Magnelis®.</p>
+            </div>
+            <div class="box-inner">
+              <h3>2. Certificações &amp; EPDs</h3>
+              <p>ResponsibleSteel™ (DNV, 2023) + Declarações Ambientais de Produto (EPDs de bobinas Galvalume/revestidas) comprovam controle ambiental e rastreabilidade.</p>
+            </div>
+            <div class="box-inner">
+              <h3>3. Foto Aérea &amp; Localização SFS</h3>
+              <p>Planta em São Francisco do Sul (SC) evidencia integração estratégica com o corredor logístico Porto de SFS + BR-280 / BR-101.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 2: ROTAS & LINHAS (#49) -->
+      <section class="tab-panel" id="panel-rotas">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Reconstrução Técnica da Rota Produtiva (#49 e #54)</h2>
+              <p class="card-sub">Filtre por segmento atendido para visualizar quais etapas e controles ganham peso crítico.</p>
+            </div>
+            <div class="pills" id="segPills">
+              <button type="button" class="pill active" data-seg="todos">Todos os Segmentos</button>
+              <button type="button" class="pill" data-seg="auto">Automotivo</button>
+              <button type="button" class="pill" data-seg="solar">Construção &amp; Solar</button>
+              <button type="button" class="pill" data-seg="eletro">Eletrodomésticos</button>
+            </div>
+          </div>
+          <div class="grid-3" id="routeGrid"></div>
+          <div class="legal-note">
+            <strong>Aviso Obrigatório (#55):</strong> A estrutura acima é uma reconstrução técnica provável baseada no portfólio, nos clientes, no volume divulgado e nas necessidades típicas do setor. Ela não representa uma confirmação do layout ou dos processos internos da empresa.
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 3: QUALIDADE, URGÊNCIA 1-4 & DECISÃO INDUSTRIAL -->
+      <section class="tab-panel" id="panel-qual">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Simulador de Nível de Urgência (1 a 4) + Decisão Industrial (#31 e #32)</h2>
+              <p class="card-sub">Selecione um evento ilustrativo de chão de fábrica para acionar automaticamente o protocolo seguro e o modo de resposta adequado.</p>
+            </div>
+            <span class="badge b-rec">MODO DE DECISÃO INDUSTRIAL</span>
+          </div>
+          <div class="pills" id="urgPills">
+            <button type="button" class="pill" data-urg="1">Nível 1 · Observação</button>
+            <button type="button" class="pill active" data-urg="2">Nível 2 · Atenção</button>
+            <button type="button" class="pill" data-urg="3">Nível 3 · Crítico</button>
+            <button type="button" class="pill" data-urg="4">Nível 4 · Emergência</button>
+          </div>
+          <div class="grid-2" id="urgDetail"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Matriz de Exigências por Perfil de Cliente (#51)</h2>
+            <span class="badge b-hyp">HIPÓTESE TÉCNICA SETORIAL</span>
+          </div>
+          <div class="grid-2">
+            <div class="box-inner">
+              <div class="card-head"><h3>Automotivo (Padrão IATF 16949)</h3><span class="badge b-fact">ALTA EXIGÊNCIA</span></div>
+              <p>Exige rastreabilidade total de corrida/bobina, repetibilidade mecânica, inspeção superficial rigorosa, laboratório metalúrgico e atendimento técnico dedicado.</p>
+            </div>
+            <div class="box-inner">
+              <div class="card-head"><h3>Construção Civil &amp; Energia Solar</h3><span class="badge b-fact">MAGNELIS® / GALV</span></div>
+              <p>Foco em gramatura de revestimento, proteção anticorrosiva em ambientes severos, regularidade dimensional e disponibilidade logística em lotes contínuos.</p>
+            </div>
+            <div class="box-inner">
+              <div class="card-head"><h3>Eletrodomésticos (Linha Branca)</h3><span class="badge b-est">ACABAMENTO</span></div>
+              <p>Prioriza qualidade visual de superfície, rugosidade controlada para pintura, planicidade impecável e ausência de marcas mecânicas no manuseio.</p>
+            </div>
+            <div class="box-inner">
+              <div class="card-head"><h3>Distribuição &amp; Exportação</h3><span class="badge b-est">FLEXIBILIDADE</span></div>
+              <p>Requer agilidade de PCP para variedade de larguras/espessuras, embalagem reforçada contra umidade marítima e documentação/certificação completa.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 4: LOGÍSTICA SFS, CHECKLIST #57 & PASSAGEM DE TURNO #33 -->
+      <section class="tab-panel" id="panel-log">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h2>Checklist de Integridade de Bobinas (#57)</h2>
+              <span class="badge b-rec">SIMULADOR INTERATIVO</span>
+            </div>
+            <p class="card-sub">Marque todos os itens antes da liberação ilustrativa de embarque no corredor logístico de São Francisco do Sul (Porto de SFS / BR-280 / BR-101).</p>
+            <div class="chk-list" id="coilChecklist">
+              <label class="chk-item"><input type="checkbox" checked><div><strong>1. Rastreabilidade física conferida</strong><span>Etiqueta, número da bobina, lote, peso líquido/bruto e ordem de embarque conferidos.</span></div></label>
+              <label class="chk-item"><input type="checkbox" checked><div><strong>2. Içamento e proteção de bordas</strong><span>Equipamento de movimentação íntegro, sem amassamento, telescopamento ou risco de queda.</span></div></label>
+              <label class="chk-item"><input type="checkbox" checked><div><strong>3. Acondicionamento no veículo</strong><span>Berço, calços, distribuição de peso por eixo e amarração conforme procedimento oficial.</span></div></label>
+              <label class="chk-item"><input type="checkbox"><div><strong>4. Proteção contra umidade e oxidação</strong><span>Embalagem íntegra, lonamento vedado, piso seco e registro climático no embarque.</span></div></label>
+              <label class="chk-item"><input type="checkbox" checked><div><strong>5. Registro fotográfico pré-embarque</strong><span>Evidência de integridade registrada antes da liberação do transporte.</span></div></label>
+            </div>
+            <div class="status-box status-block" id="chkStatus">
+              <span>EMBARQUE BLOQUEADO (4/5) — Conclua o item de proteção contra umidade.</span>
+              <span class="mono" id="chkPct">80%</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Passagem de Turno Padronizada (#33)</h2>
+              <span class="badge b-est">CENÁRIO ILUSTRATIVO</span>
+            </div>
+            <p class="card-sub">Separação obrigatória entre resolvido, parcialmente resolvido, pendente e hipótese ainda não testada.</p>
+            <div class="pills" id="turnoPills">
+              <button type="button" class="pill active" data-t="todos">Todos (4)</button>
+              <button type="button" class="pill" data-t="resolvido">Resolvido</button>
+              <button type="button" class="pill" data-t="pendente">Pendente</button>
+              <button type="button" class="pill" data-t="hipotese">Hipótese</button>
+            </div>
+            <div style="display:grid; gap:0.65rem;" id="turnoList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 5: GARGALOS, AÇÕES & ESG XCARB® -->
+      <section class="tab-panel" id="panel-esg">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Matriz de Gargalos Prováveis × Indicador de Cockpit (#41 e #56)</h2>
+              <p class="card-sub">Conexão direta entre riscos operacionais típicos de relaminadoras de alto volume e indicadores acionáveis.</p>
+            </div>
+            <div class="pills" id="gargPills">
+              <button type="button" class="pill active" data-g="todos">Todos</button>
+              <button type="button" class="pill" data-g="processo">Processo/Setup</button>
+              <button type="button" class="pill" data-g="qualidade">Qualidade</button>
+              <button type="button" class="pill" data-g="logistica">Expedição</button>
+            </div>
+          </div>
+          <div class="grid-2" id="gargGrid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Agenda Pública ESG &amp; Descarbonização · XCarb®</h2>
+            <span class="badge b-fact">DADOS PÚBLICOS 2025/2026</span>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi"><span class="k-lbl">Energia Limpa (Brasil)</span><span class="k-val mono">R$ 5,8 bi</span><span class="k-sub">Investimentos reportados no Relatório 2025</span></div>
+            <div class="kpi"><span class="k-lbl">Participação Nacional</span><span class="k-val mono">42%</span><span class="k-sub">da produção brasileira de aço (2025)</span></div>
+            <div class="kpi"><span class="k-lbl">Habilitador Solar</span><span class="k-val">Magnelis®</span><span class="k-sub">Estruturas fotovoltaicas de longa vida útil</span></div>
+            <div class="kpi"><span class="k-lbl">Ambição Climática</span><span class="k-val mono">2050</span><span class="k-sub">Jornada global rumo à neutralidade de carbono</span></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="wrap footer-flex">
+      <div>
+        <strong style="color:#fff;">Cockpit Conceitual · Unidade ArcelorMittal Vega (São Francisco do Sul/SC)</strong><br>
+        <span>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida</span>
+      </div>
+      <div>
+        <a href="https://propus.ia.br/previas/arcelormittal-brasil/" style="color:#FF8757; font-weight:600;">Voltar ao Site Showcase →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navegação de abas
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        document.getElementById('panel-' + target).classList.add('active');
+      });
+    });
+
+    // ABA 1: Cenários Probabilísticos (#52 + Mega Data Master)
+    const scenarios = {
+      cons: {
+        prob: '25%', margin: 'Intervalo de utilização: 66% ± 6 pp', vol: '1,45 Mt/ano',
+        range: 'Faixa estimada: 1,32 a 1,58 Mt/ano', press: 'Controlada',
+        gargalo: 'Gargalo provável: ociosidade parcial em setups pequenos',
+        foco: 'Eficiência de Custo', bar: 66,
+        premissa: 'Desaceleração cíclica de construção/automotivo ou paradas programadas mais longas durante estabilização de mix.',
+        rec: 'Priorizar campanhas consolidadas por largura/revestimento e proteger margem evitando setups excessivos.'
+      },
+      prov: {
+        prob: '55%', margin: 'Intervalo de utilização: 78% ± 6 pp', vol: '1,72 Mt/ano',
+        range: 'Faixa estimada: 1,58 a 1,85 Mt/ano', press: 'Moderada-Alta',
+        gargalo: 'Gargalo provável: sequenciamento combiline & expedição',
+        foco: 'OEE + Mix Nobre', bar: 78,
+        premissa: 'Ramp-up consolidado da linha combiline com demanda sustentada nos setores automotivo, construção civil e energia solar.',
+        rec: 'Monitorar taxa de utilização real vs. nominal separando volume processado de volume comercializado (#52).'
+      },
+      elev: {
+        prob: '20%', margin: 'Intervalo de utilização: 90% ± 4 pp', vol: '1,98 Mt/ano',
+        range: 'Faixa estimada: 1,89 a 2,07 Mt/ano', press: 'Alta / Crítica',
+        gargalo: 'Gargalo provável: manutenção preventiva & janela logística',
+        foco: 'Confiabilidade & SLA', bar: 90,
+        premissa: 'Demanda simultânea forte em Magnelis® (usinas solares), montadoras e exportação, operando próximo do teto prático.',
+        rec: 'Antecipar manutenção preditiva de componentes críticos e reforçar nivelamento de janelas de expedição.'
+      }
+    };
+    function renderScenario(key) {
+      const s = scenarios[key];
+      document.getElementById('scProb').textContent = s.prob;
+      document.getElementById('scMargin').textContent = s.margin;
+      document.getElementById('scVol').textContent = s.vol;
+      document.getElementById('scRange').textContent = s.range;
+      document.getElementById('scPress').textContent = s.press;
+      document.getElementById('scGargalo').textContent = s.gargalo;
+      document.getElementById('scFoco').textContent = s.foco;
+      document.getElementById('scBar').style.width = s.bar + '%';
+      document.getElementById('scPremissa').textContent = s.premissa;
+      document.getElementById('scRec').textContent = s.rec;
+    }
+    document.querySelectorAll('#scenPills .pill').forEach(p => {
+      p.addEventListener('click', () => {
+        document.querySelectorAll('#scenPills .pill').forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+        renderScenario(p.dataset.scen);
+      });
+    });
+
+    // ABA 2: Rotas & Linhas (#49 e #54)
+    const routes = [
+      { step: '01 · Recebimento LQ', segs: ['todos','auto','solar','eletro'], conf: 'Confirmado', cls: 'b-fact', area: 'Indispensável', desc: 'Entrada de bobinas laminadas a quente, conferência de identificação, corrida química e estoque regulador.' },
+      { step: '02 · Decapagem Contínua', segs: ['todos','auto','solar','eletro'], conf: 'Muito provável', cls: 'b-est', area: 'Indispensável', desc: 'Remoção química/mecânica de carepa superficial e preparação de bordas antes da redução a frio.' },
+      { step: '03 · Laminação a Frio', segs: ['todos','auto','eletro'], conf: 'Confirmado', cls: 'b-fact', area: 'Indispensável', desc: 'Redução de espessura sob alta precisão dimensional, controle de planicidade e acabamento superficial.' },
+      { step: '04 · Recozimento & Galvanização (CMC)', segs: ['todos','auto','solar','eletro'], conf: 'Confirmado', cls: 'b-fact', area: 'Indispensável', desc: 'Linha combiline inaugurada em nov/2024: tratamento térmico + revestimento metálico incluindo Magnelis®.' },
+      { step: '05 · Inspeção & Laboratório', segs: ['todos','auto','eletro'], conf: 'Muito provável', cls: 'b-est', area: 'Indispensável', desc: 'Ensaios mecânicos, aderência de revestimento, inspeção superficial e liberação certificada de lote.' },
+      { step: '06 · Embalagem & Expedição SFS', segs: ['todos','auto','solar','eletro'], conf: 'Confirmado', cls: 'b-fact', area: 'Indispensável', desc: 'Proteção anticorrosiva de transporte, rastreabilidade de embarque e escoamento via corredor SFS.' }
+    ];
+    function renderRoutes(seg) {
+      const grid = document.getElementById('routeGrid');
+      grid.innerHTML = routes.filter(r => r.segs.includes(seg)).map(r =>
+        '<div class="box-inner">' +
+        '<div class="card-head"><h3>' + r.step + '</h3><span class="badge ' + r.cls + '">' + r.conf + '</span></div>' +
+        '<p>' + r.desc + '</p>' +
+        '<span class="mono" style="font-size:0.74rem; color:#9AA8BC;">Classificação #49: ' + r.area + '</span>' +
+        '</div>'
+      ).join('');
+    }
+    document.querySelectorAll('#segPills .pill').forEach(p => {
+      p.addEventListener('click', () => {
+        document.querySelectorAll('#segPills .pill').forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+        renderRoutes(p.dataset.seg);
+      });
+    });
+
+    // ABA 3: Simulador de Urgência 1-4 + Decisão Industrial (#31 e #32)
+    const urgencies = {
+      '1': {
+        badge: 'NÍVEL 1 · OBSERVAÇÃO', cls: 'b-est',
+        event: 'Variação leve de tendência em parâmetro de espessura ainda dentro da faixa de tolerância.',
+        mode: 'Modo Operacional (monitoramento)',
+        trigger: 'Escala para Nível 2 se repetir 2 ou mais vezes no mesmo turno.',
+        cont: 'Manter linha estável, registrar no diário de processo (#34) e acompanhar próximas 3 bobinas.',
+        val: 'Fechar como validado após 1 turno completo sem tendência de desvio.'
+      },
+      '2': {
+        badge: 'NÍVEL 2 · ATENÇÃO', cls: 'b-hyp',
+        event: 'Desvio pontual de rugosidade ou camada de revestimento em 1 bobina, com risco potencial de retrabalho.',
+        mode: 'Modo Operacional (resumo + próxima ação)',
+        trigger: 'Escala para Nível 3 se repetir em 2 bobinas/lotes consecutivos.',
+        cont: 'Segregar bobina suspeita para inspeção de qualidade, verificar calibração de sensores (#38) antes de alterar receita.',
+        val: 'Validado após sequência mínima de 3 bobinas consecutivas conformes em laboratório.'
+      },
+      '3': {
+        badge: 'NÍVEL 3 · CRÍTICO', cls: 'b-crit',
+        event: 'Defeito superficial repetido em 2 bobinas consecutivas com risco de sucata relevante ou embarque não conforme.',
+        mode: 'Modo Rápido / Chão de Fábrica (5 linhas) + MOC (#35)',
+        trigger: 'Escala para Nível 4 se houver qualquer risco físico, falha de travamento ou perda de controle.',
+        cont: 'Bloquear imediatamente expedição do lote suspeito, conter linha de forma segura, preservar evidências e acionar Qualidade + Manutenção.',
+        val: 'Retomada controlada + validação formal pelo responsável técnico após lotes consecutivos conformes.'
+      },
+      '4': {
+        badge: 'NÍVEL 4 · EMERGÊNCIA', cls: 'b-crit',
+        event: 'Sinal de falha crítica em sistema de içamento de carga pesada, risco à vida, incêndio ou perda de controle de equipamento.',
+        mode: 'Modo Rápido / Emergência (prioridade absoluta à vida)',
+        trigger: 'Acionamento imediato de parada segura, brigada/emergência e supervisão.',
+        cont: 'Interrupção segura imediata, isolamento da área, zero improvisações, preservação integral de evidências e retomada somente com autorização oficial.',
+        val: 'Investigação formal concluída, bloqueio de causa raiz e liberação expressa de Segurança e Engenharia.'
+      }
+    };
+    function renderUrg(lvl) {
+      const u = urgencies[lvl];
+      document.getElementById('urgDetail').innerHTML =
+        '<div class="box-inner">' +
+          '<div class="card-head"><h3>Evento Ilustrativo</h3><span class="badge ' + u.cls + '">' + u.badge + '</span></div>' +
+          '<p>' + u.event + '</p>' +
+          '<p><strong style="color:#fff;">Modo de Resposta:</strong> ' + u.mode + '</p>' +
+          '<p><strong style="color:#fff;">Gatilho de Escalonamento (#32):</strong> ' + u.trigger + '</p>' +
+        '</div>' +
+        '<div class="box-inner">' +
+          '<h3>Contenção Segura &amp; Validação (#31 / #42)</h3>' +
+          '<p><strong style="color:#fff;">Contenção Imediata:</strong> ' + u.cont + '</p>' +
+          '<p><strong style="color:#fff;">Critério de Validação:</strong> ' + u.val + '</p>' +
+          '<span class="mono" style="font-size:0.73rem; color:#9AA8BC;">Regra Suprema #47: nunca sacrificar segurança ou rastreabilidade por velocidade.</span>' +
+        '</div>';
+    }
+    document.querySelectorAll('#urgPills .pill').forEach(p => {
+      p.addEventListener('click', () => {
+        document.querySelectorAll('#urgPills .pill').forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+        renderUrg(p.dataset.urg);
+      });
+    });
+
+    // ABA 4: Checklist #57 & Passagem de Turno #33
+    function updateChecklist() {
+      const boxes = [...document.querySelectorAll('#coilChecklist input[type="checkbox"]')];
+      const done = boxes.filter(b => b.checked).length;
+      const pct = Math.round((done / boxes.length) * 100);
+      const st = document.getElementById('chkStatus');
+      if (done === boxes.length) {
+        st.className = 'status-box status-ok';
+        st.innerHTML = '<span>LIBERAÇÃO ILUSTRATIVA APROVADA (5/5) — Integridade e rastreabilidade conferidas.</span><span class="mono">100%</span>';
+      } else {
+        st.className = 'status-box status-block';
+        st.innerHTML = '<span>EMBARQUE BLOQUEADO (' + done + '/5) — Conclua todos os itens obrigatórios (#57).</span><span class="mono">' + pct + '%</span>';
+      }
+    }
+    document.querySelectorAll('#coilChecklist input').forEach(cb => cb.addEventListener('change', updateChecklist));
+
+    const turnoItems = [
+      { st: 'resolvido', badge: 'RESOLVIDO', cls: 'b-fact', txt: 'Calibração de balança de expedição verificada e certificada antes da janela matinal (cenário ilustrativo).' },
+      { st: 'pendente', badge: 'PENDENTE', cls: 'b-crit', txt: 'Aguardando confirmação laboratorial final de 1 lote revestido antes da liberação de embalagem.' },
+      { st: 'pendente', badge: 'PARCIALMENTE RESOLVIDO', cls: 'b-hyp', txt: 'Ajuste de sequenciamento de campanha combiline aplicado; monitorar estabilidade nas próximas 2 horas.' },
+      { st: 'hipotese', badge: 'HIPÓTESE NÃO TESTADA', cls: 'b-nd', txt: 'Possível relação entre variação de umidade ambiente e condensação em bobina fria; requer medição controlada (#39).' }
+    ];
+    function renderTurno(filter) {
+      document.getElementById('turnoList').innerHTML = turnoItems
+        .filter(i => filter === 'todos' || i.st === filter)
+        .map(i => '<div class="box-inner"><span class="badge ' + i.cls + '" style="justify-self:start;">' + i.badge + '</span><p>' + i.txt + '</p></div>')
+        .join('');
+    }
+    document.querySelectorAll('#turnoPills .pill').forEach(p => {
+      p.addEventListener('click', () => {
+        document.querySelectorAll('#turnoPills .pill').forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+        renderTurno(p.dataset.t);
+      });
+    });
+
+    // ABA 5: Gargalos x Indicadores
+    const gargalos = [
+      { cat: 'processo', prio: 'ALTO IMPACTO', cls: 'b-rec', title: 'Setup e transição de campanhas (Combiline)', ind: 'Tempo médio de setup (min) & OEE por campanha', desc: 'Trocas frequentes entre espessuras e tipos de revestimento reduzem capacidade efetiva.' },
+      { cat: 'qualidade', prio: 'CRÍTICO B2B', cls: 'b-crit', title: 'Defeito superficial em aços de alto valor', ind: 'Taxa de liberação de 1ª passagem (FPY %)', desc: 'Impacto direto em clientes automotivos e linha branca; exige detecção precoce e rastreabilidade.' },
+      { cat: 'logistica', prio: 'ALTO IMPACTO', cls: 'b-hyp', title: 'Sincronismo de estoque acabado × janela de embarque', ind: 'OTIF (%) & Tempo de permanência em expedição', desc: 'Giro intenso no corredor Porto de SFS / BR-280 demanda nivelamento de carregamento e proteção climática.' },
+      { cat: 'processo', prio: 'ESTRATÉGICO', cls: 'b-fact', title: 'Eficiência energética e intensidade de CO₂', ind: 'kWh/t processada & % energia renovável', desc: 'Conecta operação diária às metas públicas XCarb® e certificação ResponsibleSteel™.' }
+    ];
+    function renderGargalos(cat) {
+      document.getElementById('gargGrid').innerHTML = gargalos
+        .filter(g => cat === 'todos' || g.cat === cat)
+        .map(g =>
+          '<div class="box-inner">' +
+            '<div class="card-head"><h3>' + g.title + '</h3><span class="badge ' + g.cls + '">' + g.prio + '</span></div>' +
+            '<p>' + g.desc + '</p>' +
+            '<span class="mono" style="font-size:0.76rem; color:#7DD3FC;">Indicador sugerido: ' + g.ind + '</span>' +
+          '</div>'
+        ).join('');
+    }
+    document.querySelectorAll('#gargPills .pill').forEach(p => {
+      p.addEventListener('click', () => {
+        document.querySelectorAll('#gargPills .pill').forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+        renderGargalos(p.dataset.g);
+      });
+    });
+
+    // Init
+    renderScenario('prov');
+    renderRoutes('todos');
+    renderUrg('2');
+    updateChecklist();
+    renderTurno('todos');
+    renderGargalos('todos');
+  </script>
+<script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
+</body>
+</html>
