@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cockpit v5 · Gestão de Terceirizadas — Complexo Industrial Vega (SFS)</title>
+  <meta name="description" content="Cockpit operacional v5 para gestão dinâmica de empresas terceirizadas no Complexo Industrial Vega (São Francisco do Sul/SC): bobinas, avarias, perdas, custo/tonelada, simulador Automação & IA, tendências 7/30 dias, alertas por limiar e ranking 0-100." />
+  <meta name="author" content="Propus · Ricardo Rückert · propus.ia.br" />
+  <meta name="copyright" content="© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98" />
+  <meta property="og:title" content="Cockpit v5 · Gestão de Terceirizadas — Complexo Vega (SFS)" />
+  <meta property="og:description" content="Painel mobile-first dinâmico de terceirizadas: bobinas expedidas, embaladas, avariadas, perdidas, certas no local, custo/t, ranking 0-100 e simulador Manter vs. Internalizar com Automação & IA Especializada." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090D13;
+      --surface-1: #111824;
+      --surface-2: #182232;
+      --surface-3: #202D40;
+      --ink: #F1F5F9;
+      --muted: #9AA8BC;
+      --accent: #E85D22;
+      --accent-soft: rgba(232, 93, 34, 0.16);
+      --ok: #22C55E;
+      --ok-soft: rgba(34, 197, 94, 0.14);
+      --warn: #F59E0B;
+      --warn-soft: rgba(245, 158, 11, 0.15);
+      --info: #38BDF8;
+      --info-soft: rgba(56, 189, 248, 0.14);
+      --crit: #EF4444;
+      --crit-soft: rgba(239, 68, 68, 0.16);
+      --border: rgba(255, 255, 255, 0.1);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      background-image:
+        linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px),
+        radial-gradient(circle at 10% 0%, rgba(232, 93, 34, 0.15), transparent 38%),
+        radial-gradient(circle at 92% 8%, rgba(56, 189, 248, 0.1), transparent 36%);
+      background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%;
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 0.94rem;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; margin: 0; letter-spacing: -0.02em; }
+    p { margin: 0; }
+    button, input, select { font-family: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    .wrap { width: min(1280px, 100% - 1.5rem); margin-inline: auto; }
+
+    /* Animações GPU-only (transform + opacity) */
+    @keyframes dronePan {
+      0% { transform: scale(1.03) translate3d(0%, 0%, 0); }
+      50% { transform: scale(1.10) translate3d(-2.2%, -1.4%, 0); }
+      100% { transform: scale(1.15) translate3d(-3.4%, -2.0%, 0); }
+    }
+    @keyframes dronePanAlt {
+      0% { transform: scale(1.14) translate3d(-2.4%, 1.2%, 0); }
+      50% { transform: scale(1.07) translate3d(0.6%, -0.4%, 0); }
+      100% { transform: scale(1.03) translate3d(2.4%, -1.6%, 0); }
+    }
+    @keyframes skyCloudDrift {
+      0% { transform: translate3d(-16%, 0, 0) scale(1.05); opacity: 0.44; }
+      50% { transform: translate3d(12%, -3%, 0) scale(1.10); opacity: 0.62; }
+      100% { transform: translate3d(-16%, 0, 0) scale(1.05); opacity: 0.44; }
+    }
+    @keyframes metallicSheen {
+      0% { transform: translate3d(-110%, 0, 0) skewX(-18deg); opacity: 0; }
+      35% { opacity: 0.24; }
+      70% { opacity: 0.08; }
+      100% { transform: translate3d(210%, 0, 0) skewX(-18deg); opacity: 0; }
+    }
+    @keyframes coilRotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes stripFlow {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-48px, 0, 0); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.84); }
+    }
+    .drone-img {
+      width: 100%; height: 100%; object-fit: cover;
+      animation: dronePan 18s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    .drone-img-alt {
+      width: 100%; height: 100%; object-fit: cover;
+      animation: dronePanAlt 16s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    .photo-box {
+      position: relative; overflow: hidden; border-radius: var(--radius);
+      border: 1px solid var(--border); background: var(--surface-1);
+    }
+    .photo-box > img {
+      position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover;
+    }
+    .photo-box .scrim {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(180deg, rgba(9,13,19,0.22) 0%, rgba(9,13,19,0.58) 55%, rgba(9,13,19,0.92) 100%);
+    }
+    .photo-sky::after {
+      content: ""; position: absolute; inset: -10% -20% 30% -20%; pointer-events: none;
+      background:
+        radial-gradient(ellipse 38% 24% at 24% 34%, rgba(255,255,255,0.24), transparent 72%),
+        radial-gradient(ellipse 46% 26% at 68% 24%, rgba(236,246,255,0.20), transparent 74%),
+        radial-gradient(ellipse 34% 20% at 82% 46%, rgba(255,255,255,0.16), transparent 70%);
+      filter: blur(12px);
+      animation: skyCloudDrift 22s ease-in-out infinite;
+    }
+    .photo-ind::after {
+      content: ""; position: absolute; inset: 0; width: 42%; pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(232,93,34,0.18), rgba(255,255,255,0.14), transparent);
+      animation: metallicSheen 9s ease-in-out infinite;
+    }
+
+    /* Topbar & Barra de Comando */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(9, 13, 19, 0.90);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.75rem; padding: 0.65rem 0; flex-wrap: wrap;
+    }
+    .brand-row { display: flex; align-items: center; gap: 0.7rem; min-width: 0; }
+    .brand-logo {
+      height: 30px; width: auto; object-fit: contain;
+      background: #FFFFFF; padding: 4px 8px; border-radius: 8px;
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 0.98rem; font-weight: 700; line-height: 1.15; }
+    .brand-sub { font-size: 0.74rem; color: var(--muted); }
+    .coil-strip-mini {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.28rem 0.6rem; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      font-size: 0.72rem; color: var(--muted); overflow: hidden;
+    }
+    .coil-svg-spin { width: 18px; height: 18px; animation: coilRotate 9s linear infinite; flex-shrink: 0; }
+    .cmd-actions { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      padding: 0.5rem 0.85rem; border-radius: 10px; font-size: 0.82rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--ink);
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .btn:hover { border-color: rgba(255,255,255,0.28); transform: translateY(-1px); }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .btn-primary:hover { background: #cf4e17; border-color: #cf4e17; }
+    .btn-ok { background: var(--ok-soft); border-color: rgba(34,197,94,0.38); color: #86EFAC; }
+    .btn-crit { background: var(--crit-soft); border-color: rgba(239,68,68,0.42); color: #FCA5A5; }
+    .btn-sm { padding: 0.38rem 0.68rem; font-size: 0.76rem; border-radius: 8px; }
+
+    /* Pill / Badges */
+    .pill {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.24rem 0.6rem; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 600; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--ink); white-space: nowrap;
+    }
+    .pill-ok { background: var(--ok-soft); border-color: rgba(34,197,94,0.35); color: #86EFAC; }
+    .pill-warn { background: var(--warn-soft); border-color: rgba(245,158,11,0.35); color: #FCD34D; }
+    .pill-crit { background: var(--crit-soft); border-color: rgba(239,68,68,0.4); color: #FCA5A5; }
+    .pill-info { background: var(--info-soft); border-color: rgba(56,189,248,0.35); color: #7DD3FC; }
+    .pill-accent { background: var(--accent-soft); border-color: rgba(232,93,34,0.4); color: #FDBA74; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: pulseDot 2s infinite; }
+
+    /* Banner aviso #55/#58 */
+    .notice-bar {
+      margin: 0.9rem 0; padding: 0.75rem 1rem; border-radius: var(--radius-sm);
+      background: linear-gradient(90deg, rgba(56,189,248,0.11), rgba(232,93,34,0.11));
+      border: 1px solid rgba(56,189,248,0.28);
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+      font-size: 0.82rem; color: #DCE6F2;
+    }
+    .notice-bar strong { color: #FFFFFF; }
+
+    /* Hero Banner */
+    .hero-grid {
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 1rem; margin-bottom: 1.1rem;
+    }
+    .hero-main {
+      min-height: 265px; padding: 1.35rem; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.65rem;
+    }
+    .hero-main > * { position: relative; z-index: 2; }
+    .hero-main h1 { font-size: clamp(1.38rem, 1.05rem + 1.4vw, 2.05rem); line-height: 1.12; }
+    .hero-main p { color: #D4DFEC; max-width: 66ch; font-size: 0.88rem; }
+    .hero-side {
+      background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.1rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem;
+    }
+    .rolling-track {
+      position: relative; height: 22px; border-radius: 999px; overflow: hidden;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .rolling-track-inner {
+      position: absolute; inset: 0 -48px 0 0;
+      background: repeating-linear-gradient(90deg, rgba(232,93,34,0.34) 0 18px, rgba(56,189,248,0.16) 18px 36px, transparent 36px 48px);
+      animation: stripFlow 2.6s linear infinite;
+    }
+
+    /* Tabs */
+    .tabs-nav {
+      display: flex; gap: 0.45rem; overflow-x: auto; padding: 0.35rem 0 0.85rem;
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.6rem 0.95rem; border-radius: 12px;
+      background: var(--surface-1); border: 1px solid var(--border);
+      color: var(--muted); font-size: 0.83rem; font-weight: 600; white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .tab-btn.active {
+      background: var(--accent-soft); border-color: var(--accent); color: #FFFFFF;
+    }
+    .tab-badge {
+      padding: 0.12rem 0.45rem; border-radius: 999px; font-size: 0.7rem;
+      background: rgba(255,255,255,0.09); color: var(--ink);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.75rem; margin-bottom: 1rem;
+    }
+    .kpi-card {
+      background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 0.85rem; display: flex; flex-direction: column; gap: 0.28rem;
+    }
+    .kpi-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 1.28rem; font-weight: 700; line-height: 1.15; }
+    .kpi-sub { font-size: 0.72rem; color: var(--muted); }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.1rem; margin-bottom: 1rem;
+    }
+    .card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      flex-wrap: wrap; margin-bottom: 0.85rem;
+    }
+    .card-title { font-size: 1.05rem; font-weight: 700; }
+    .card-desc { font-size: 0.82rem; color: var(--muted); margin-top: 0.18rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
+
+    /* Threshold Controls & Alerts */
+    .threshold-bar {
+      display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.85rem; align-items: end;
+      padding: 0.9rem; border-radius: var(--radius-sm);
+      background: var(--surface-2); border: 1px solid var(--border); margin-bottom: 0.9rem;
+    }
+    .field-group { display: flex; flex-direction: column; gap: 0.3rem; }
+    .field-group label { font-size: 0.76rem; color: var(--muted); font-weight: 600; display: flex; justify-content: space-between; gap: 0.5rem; }
+    .field-group input[type="number"], .field-group input[type="text"], .field-group select {
+      width: 100%; padding: 0.5rem 0.65rem; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-size: 0.86rem;
+    }
+    .field-group input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .alerts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+    .alert-item {
+      padding: 0.8rem 0.9rem; border-radius: var(--radius-sm);
+      background: rgba(239,68,68,0.09); border: 1px solid rgba(239,68,68,0.34);
+      display: flex; flex-direction: column; gap: 0.35rem;
+    }
+    .alert-item.warn { background: rgba(245,158,11,0.09); border-color: rgba(245,158,11,0.34); }
+    .alert-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+
+    /* Provider Cards Selector */
+    .filter-row { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.85rem; }
+    .providers-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.7rem; }
+    .prov-card {
+      text-align: left; width: 100%; padding: 0.8rem; border-radius: var(--radius-sm);
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--ink);
+      display: flex; flex-direction: column; gap: 0.4rem;
+      transition: border-color 0.16s ease, transform 0.16s ease, background 0.16s ease;
+    }
+    .prov-card:hover { border-color: rgba(255,255,255,0.28); transform: translateY(-2px); }
+    .prov-card.selected { border-color: var(--accent); background: rgba(232,93,34,0.12); box-shadow: 0 0 0 1px var(--accent); }
+    .prov-card.has-alert { border-color: rgba(239,68,68,0.55); }
+    .prov-name { font-weight: 700; font-size: 0.88rem; line-height: 1.2; }
+    .prov-scope { font-size: 0.74rem; color: var(--muted); }
+    .prov-mini-stats { display: flex; justify-content: space-between; gap: 0.4rem; font-size: 0.74rem; border-top: 1px solid var(--border); padding-top: 0.4rem; }
+
+    /* Editor form */
+    .editor-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
+    .computed-strip {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.65rem;
+      margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px solid var(--border);
+    }
+    .comp-box {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 0.65rem 0.75rem;
+    }
+
+    /* Ranking Table */
+    .table-wrap { width: 100%; overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; min-width: 780px; font-size: 0.82rem; }
+    th, td { padding: 0.68rem 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-2); color: var(--muted); font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tr:hover td { background: rgba(255,255,255,0.03); }
+    .score-bar { width: 78px; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 0.4rem; }
+    .score-fill { height: 100%; border-radius: 999px; }
+
+    /* Charts SVG */
+    .chart-box {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 0.85rem;
+    }
+    .chart-box svg { width: 100%; height: auto; display: block; }
+
+    /* Simulator IA */
+    .verdict-box {
+      padding: 1rem; border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, rgba(232,93,34,0.14), rgba(56,189,248,0.10));
+      border: 1px solid rgba(232,93,34,0.38);
+      display: flex; flex-direction: column; gap: 0.5rem;
+    }
+
+    /* Ganchos v6 */
+    .hooks-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.75rem; }
+    .hook-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 0.85rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.5rem;
+      scroll-margin-top: 84px;
+    }
+    .hook-card:target { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(232,93,34,0.3); }
+
+    /* Visual gallery strip */
+    .photo-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; margin-bottom: 1rem; }
+    .photo-card { height: 165px; padding: 0.85rem; display: flex; flex-direction: column; justify-content: flex-end; }
+    .photo-card > * { position: relative; z-index: 2; }
+
+    /* Footer */
+    footer {
+      margin-top: 1.5rem; padding: 1.2rem 0 2rem; border-top: 1px solid var(--border);
+      font-size: 0.78rem; color: var(--muted);
+    }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 90;
+      display: none; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: min(560px, 100%); background: var(--surface-1); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem;
+    }
+
+    /* Toast & Modo Apresentação */
+    .toast {
+      position: fixed; right: 1rem; bottom: 1rem; z-index: 95;
+      background: #10B981; color: #04130D; font-weight: 700; font-size: 0.82rem;
+      padding: 0.6rem 1rem; border-radius: 10px; box-shadow: 0 10px 28px rgba(0,0,0,0.4);
+      opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity 0.2s, transform 0.2s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    body.presentation-mode .notice-bar, body.presentation-mode footer { display: none; }
+    body.presentation-mode .wrap { width: min(1420px, 100% - 1.5rem); }
+
+    @media (max-width: 1080px) {
+      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .providers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .editor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .computed-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hooks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: calc(100% - 1rem); }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2, .grid-3, .alerts-grid, .threshold-bar, .photo-strip, .providers-grid, .editor-grid, .computed-strip, .hooks-grid {
+        grid-template-columns: 1fr;
+      }
+      .topbar-inner { gap: 0.5rem; }
+      .coil-strip-mini { display: none; }
+      .cmd-actions { width: 100%; }
+      .cmd-actions .btn { flex: 1; font-size: 0.75rem; padding: 0.45rem 0.5rem; }
+      table { min-width: 640px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+  <style id="propus-shield-v1-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable],[contenteditable] *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EPR%C3%89VIA EXCLUSIVA %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important;display:block!important}@media print{body>*{display:none!important}body::before{content:"PRÉVIA EXCLUSIVA PROTEGIDA · © 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida."!important;display:block!important;position:static!important;inset:auto!important;opacity:1!important;background:none!important;padding:48px;font:600 16px/1.6 system-ui,sans-serif;color:#111;text-align:center}}</style>
+</head>
+<body>
+  <div class="propus-shield-wm" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand-row">
+        <img class="brand-logo" src="data:image/png;base64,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" alt="Logo oficial ArcelorMittal" width="120" height="30" />
+        <div>
+          <div class="brand-title">Cockpit v5 · Gestão de Terceirizadas — Complexo Vega</div>
+          <div class="brand-sub">BR-280, km 11 · Morro Grande · São Francisco do Sul/SC</div>
+        </div>
+        <div class="coil-strip-mini" aria-hidden="true">
+          <svg class="coil-svg-spin" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="#E85D22" stroke-width="2.2" stroke-dasharray="14 6"/>
+            <circle cx="12" cy="12" r="6" stroke="#38BDF8" stroke-width="1.8"/>
+            <circle cx="12" cy="12" r="2.2" fill="#F1F5F9"/>
+          </svg>
+          <span>Linha de Bobinas · Ao Vivo</span>
+        </div>
+      </div>
+
+      <div class="cmd-actions">
+        <span class="pill pill-crit" id="topAlertBadge"><span class="dot"></span> <span id="topAlertCount">0</span> alertas</span>
+        <button class="btn btn-sm" id="btnPresentation" type="button">Modo Apresentação</button>
+        <button class="btn btn-primary btn-sm" id="btnCopySummary" type="button">Copiar Resumo Executivo</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="notice-bar" role="note">
+      <div>
+        <strong>Aviso de Transparência &amp; Sigilo Industrial (#55 / #58):</strong>
+        Apenas <strong>5 empresas/frentes</strong> listadas abaixo possuem vínculo público verificado em diretórios oficiais no endereço <strong>BR-280, km 11 (Morro Grande, SFS)</strong> ou comunicados públicos da Unidade Vega. As demais <strong>7 frentes</strong> são <strong>Slots Exemplo Editáveis (#55)</strong> para preenchimento interno pelo gestor. <strong>Todos os números</strong> (bobinas, avarias, perdas, gastos, headcount e tendências) são <strong>premissas ilustrativas 100% editáveis</strong> e não representam medições reais nem contratos da planta.
+      </div>
+      <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+        <button class="btn btn-ok btn-sm" id="btnSaveAll" type="button">Salvar alterações</button>
+        <button class="btn btn-sm" id="btnResetAll" type="button">Restaurar padrão</button>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero-grid" aria-label="Visão Geral do Complexo Vega">
+      <div class="photo-box photo-sky hero-main">
+        <img class="drone-img" src="https://cdn.prod.website-files.com/653ed7060b01292cd4518d0e/6599e72ea5a2f97fb611a5d5_aerea-1-scaled.jpg" alt="Vista aérea institucional da Unidade ArcelorMittal Vega em São Francisco do Sul com céu e nuvens" width="1200" height="675" />
+        <div class="scrim"></div>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+          <span class="pill pill-accent">Cockpit v5 · Terceirizadas &amp; Custo-Benefício</span>
+          <span class="pill pill-info">5 Fontes Públicas + 7 Slots Editáveis (#55)</span>
+        </div>
+        <h1>Controle Executivo de Terceirizadas, Bobinas, Perdas &amp; Decisão de Automação</h1>
+        <p>Monitore expedição, embalagem, avarias, perdas, acuracidade no pátio, gasto mensal e headcount por prestadora — com alertas automáticos de limiar, ranking 0–100 e simulador Manter vs. Internalizar com Automação &amp; Inteligência Artificial Especializada.</p>
+      </div>
+
+      <aside class="hero-side">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.45rem;">
+            <span class="pill pill-ok"><span class="dot"></span> Motor Reativo Ativo</span>
+            <span class="mono" style="font-size:0.76rem;color:var(--muted);" id="lastSavedLabel">Cenário padrão</span>
+          </div>
+          <h2 style="font-size:1.06rem;margin-bottom:0.35rem;">Fluxo Contínuo de Expedição &amp; SLA</h2>
+          <p style="font-size:0.81rem;color:var(--muted);">Qualquer edição em bobinas, gasto mensal, headcount ou limiares recalcula instantaneamente os alertas, os gráficos 7/30 dias, o simulador de Automação &amp; IA e o Ranking 0–100.</p>
+        </div>
+        <div class="rolling-track" aria-hidden="true"><div class="rolling-track-inner"></div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.55rem;">
+          <div class="comp-box">
+            <div class="kpi-label">Melhor Nota</div>
+            <div class="mono" style="font-weight:700;font-size:0.96rem;color:#86EFAC;" id="heroTopProvider">—</div>
+          </div>
+          <div class="comp-box">
+            <div class="kpi-label">Maior Atenção</div>
+            <div class="mono" style="font-weight:700;font-size:0.96rem;color:#FCA5A5;" id="heroLowProvider">—</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- KPI CONSOLIDADO -->
+    <section class="kpi-grid" aria-label="Indicadores Consolidados">
+      <div class="kpi-card">
+        <span class="kpi-label">Bobinas Expedidas</span>
+        <span class="kpi-val mono" id="kpiExp">0</span>
+        <span class="kpi-sub" id="kpiEmbSub">Embaladas: 0</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Certinhas no Local</span>
+        <span class="kpi-val mono" id="kpiAcc" style="color:#86EFAC;">0%</span>
+        <span class="kpi-sub" id="kpiCertasSub">0 bobinas acuradas</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Avaria + Perda</span>
+        <span class="kpi-val mono" id="kpiLoss" style="color:#FCA5A5;">0%</span>
+        <span class="kpi-sub" id="kpiLossCount">0 avariadas · 0 perdidas</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Gasto Mensal Total</span>
+        <span class="kpi-val mono" id="kpiSpend">R$ 0</span>
+        <span class="kpi-sub" id="kpiSpendYear">Anual: R$ 0</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Custo Médio / t</span>
+        <span class="kpi-val mono" id="kpiCostT">R$ 0,00</span>
+        <span class="kpi-sub" id="kpiHeadSub">Headcount: 0 pessoas</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Nota Média Ranking</span>
+        <span class="kpi-val mono" id="kpiAvgScore">0/100</span>
+        <span class="kpi-sub" id="kpiAlertSub">0 em alerta</span>
+      </div>
+    </section>
+
+    <!-- NAVEGAÇÃO POR ABAS -->
+    <nav class="tabs-nav" aria-label="Módulos do Cockpit v5">
+      <button class="tab-btn active" data-tab="painel" type="button">1. Alertas &amp; Ranking <span class="tab-badge mono" id="badgeRanking">12</span></button>
+      <button class="tab-btn" data-tab="terceirizadas" type="button">2. Painel por Terceirizada <span class="tab-badge mono" id="badgeSelected">Sankyu</span></button>
+      <button class="tab-btn" data-tab="simulador" type="button">3. Manter × Automação &amp; IA <span class="tab-badge mono" id="badgeVerdict">—</span></button>
+      <button class="tab-btn" data-tab="tendencias" type="button">4. Tendências 7d / 30d <span class="tab-badge mono" id="badgeTrend">7d</span></button>
+      <button class="tab-btn" data-tab="ganchos" type="button">5. Mapeamento Público &amp; Ganchos v6 <span class="tab-badge mono">5 APIs</span></button>
+    </nav>
+
+    <!-- ABA 1: ALERTAS POR LIMIAR & RANKING 0-100 -->
+    <section class="tab-panel active" id="tab-painel">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Sistema Automático de Alertas por Limiar (Perda % &amp; Custo/Tonelada)</h2>
+            <p class="card-desc">Ajuste os tetos gerenciais abaixo. Qualquer prestadora acima do limite dispara alerta imediato com nível de urgência N1–N4 e ação corretiva.</p>
+          </div>
+          <span class="pill pill-crit" id="panelAlertPill">0 prestadoras fora do padrão</span>
+        </div>
+
+        <div class="threshold-bar">
+          <div class="field-group">
+            <label for="thrLoss">
+              <span>Limiar Máximo de Avaria + Perda (%)</span>
+              <strong class="mono" id="thrLossOut">1.8%</strong>
+            </label>
+            <input id="thrLoss" type="range" min="0.5" max="8.0" step="0.1" value="1.8" />
+          </div>
+          <div class="field-group">
+            <label for="thrCost">
+              <span>Teto de Custo por Tonelada (R$/t)</span>
+              <strong class="mono" id="thrCostOut">R$ 42,00/t</strong>
+            </label>
+            <input id="thrCost" type="range" min="15" max="120" step="1" value="42" />
+          </div>
+          <div style="display:flex;gap:0.45rem;">
+            <button class="btn btn-sm" id="btnPresetStrict" type="button">Modo Rigoroso</button>
+            <button class="btn btn-sm" id="btnPresetDefault" type="button">Padrão</button>
+          </div>
+        </div>
+
+        <div class="alerts-grid" id="alertsContainer"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Ranking Dinâmico de Custo-Benefício (Nota 0 a 100)</h2>
+            <p class="card-desc">Fórmula transparente: Acuracidade no local (35 pts) + Baixa perda/avaria vs. limiar (30 pts) + Eficiência de Custo/t (20 pts) + Produtividade/Headcount (15 pts). Clique em qualquer linha para editar a prestadora.</p>
+          </div>
+          <span class="pill pill-info">Cenário Ilustrativo Editável (#55)</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Prestadora / Frente</th>
+                <th>Origem</th>
+                <th>Expedidas</th>
+                <th>Certas (%)</th>
+                <th>Avaria+Perda</th>
+                <th>Gasto/Mês</th>
+                <th>Headcount</th>
+                <th>Custo/t</th>
+                <th>Nota (0–100)</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="rankingTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Faixa fotográfica com movimento validado -->
+      <div class="photo-strip" aria-label="Ambiente Industrial do Complexo Vega">
+        <div class="photo-box photo-ind photo-card">
+          <img class="drone-img-alt" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=82" alt="Corredor logístico industrial e controle de pátio de cargas pesadas" width="600" height="330" />
+          <div class="scrim"></div>
+          <span class="pill pill-info" style="width:fit-content;margin-bottom:0.35rem;">Pátio &amp; Expedição</span>
+          <strong style="font-size:0.9rem;">Rastreio de Bobinas Certinhas no Local</strong>
+        </div>
+        <div class="photo-box photo-ind photo-card">
+          <img class="drone-img" src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1200&q=82" alt="Linha industrial contínua de beneficiamento de aços planos" width="600" height="330" />
+          <div class="scrim"></div>
+          <span class="pill pill-accent" style="width:fit-content;margin-bottom:0.35rem;">Embalagem &amp; Qualidade</span>
+          <strong style="font-size:0.9rem;">Controle de Avaria e Perda por Contrato</strong>
+        </div>
+        <div class="photo-box photo-sky photo-card">
+          <img class="drone-img-alt" src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1200&q=82" alt="Corredor portuário e logística integrada com céu aberto em São Francisco do Sul" width="600" height="330" />
+          <div class="scrim"></div>
+          <span class="pill pill-ok" style="width:fit-content;margin-bottom:0.35rem;">Logística Multimodal</span>
+          <strong style="font-size:0.9rem;">Conexão BR-280, Ferrovia &amp; Porto SFS</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: PAINEL RESUMIDO & EDITÁVEL POR TERCEIRIZADA -->
+    <section class="tab-panel" id="tab-terceirizadas">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Seletor de Empresas Prestadoras (12 Frentes no Complexo Vega)</h2>
+            <p class="card-desc">Clique em uma prestadora para abrir os campos editáveis de bobinas, gasto mensal e headcount.</p>
+          </div>
+          <div class="filter-row" style="margin:0;">
+            <button class="btn btn-sm btn-primary filter-btn" data-filter="all" type="button">Todas (12)</button>
+            <button class="btn btn-sm filter-btn" data-filter="public" type="button">Fontes Públicas (5)</button>
+            <button class="btn btn-sm filter-btn" data-filter="slot" type="button">Slots #55 (7)</button>
+            <button class="btn btn-sm filter-btn" data-filter="alert" type="button">Em Alerta</button>
+          </div>
+        </div>
+        <div class="providers-grid" id="providersGrid"></div>
+      </div>
+
+      <div class="card" id="editorCard">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title" id="edTitle">Editor Operacional ao Vivo</h2>
+            <p class="card-desc" id="edMeta">Edite qualquer campo abaixo — todos os indicadores, alertas e o ranking atualizam em tempo real.</p>
+          </div>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+            <span class="pill pill-info" id="edSourcePill">—</span>
+            <button class="btn btn-ok btn-sm" id="btnSaveInline" type="button">Salvar alterações</button>
+          </div>
+        </div>
+
+        <div class="editor-grid">
+          <div class="field-group">
+            <label for="edName">Nome da Prestadora / Slot</label>
+            <input id="edName" type="text" />
+          </div>
+          <div class="field-group">
+            <label for="edScope">Frente / Escopo</label>
+            <input id="edScope" type="text" />
+          </div>
+          <div class="field-group">
+            <label for="edExp">Bobinas Expedidas (mês)</label>
+            <input id="edExp" type="number" min="1" step="10" />
+          </div>
+          <div class="field-group">
+            <label for="edEmb">Bobinas Embaladas (mês)</label>
+            <input id="edEmb" type="number" min="0" step="10" />
+          </div>
+          <div class="field-group">
+            <label for="edAvar">Bobinas Avariadas (mês)</label>
+            <input id="edAvar" type="number" min="0" step="1" />
+          </div>
+          <div class="field-group">
+            <label for="edPerd">Bobinas Perdidas / Não Loc.</label>
+            <input id="edPerd" type="number" min="0" step="1" />
+          </div>
+          <div class="field-group">
+            <label for="edCertas">Bobinas Certinhas no Local</label>
+            <input id="edCertas" type="number" min="0" step="10" />
+          </div>
+          <div class="field-group">
+            <label for="edPeso">Peso Médio por Bobina (t)</label>
+            <input id="edPeso" type="number" min="5" max="35" step="0.5" />
+          </div>
+          <div class="field-group">
+            <label for="edSpend">Gasto Mensal Fornecedor (R$)</label>
+            <input id="edSpend" type="number" min="0" step="5000" />
+          </div>
+          <div class="field-group">
+            <label for="edHead">Headcount (Colaboradores)</label>
+            <input id="edHead" type="number" min="1" step="1" />
+          </div>
+        </div>
+
+        <div class="computed-strip">
+          <div class="comp-box">
+            <div class="kpi-label">Acuracidade no Local</div>
+            <div class="kpi-val mono" id="edOutAcc">0%</div>
+          </div>
+          <div class="comp-box">
+            <div class="kpi-label">Taxa Avaria + Perda</div>
+            <div class="kpi-val mono" id="edOutLoss">0%</div>
+          </div>
+          <div class="comp-box">
+            <div class="kpi-label">Custo / Tonelada</div>
+            <div class="kpi-val mono" id="edOutCostT">R$ 0,00</div>
+          </div>
+          <div class="comp-box">
+            <div class="kpi-label">Produtividade / Pessoa</div>
+            <div class="kpi-val mono" id="edOutProd">0 bob/p</div>
+          </div>
+          <div class="comp-box">
+            <div class="kpi-label">Gasto Anual Projetado</div>
+            <div class="kpi-val mono" id="edOutYear">R$ 0</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 3: SIMULADOR MANTER TERCEIRIZADA VS INTERNALIZAR COM AUTOMAÇÃO & IA -->
+    <section class="tab-panel" id="tab-simulador">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Simulador Decisório: Manter Terceirizada × Internalizar com Automação &amp; IA Especializada</h2>
+            <p class="card-desc">Compare o custo total atual do contrato (mensalidade + perdas/avarias) frente à internalização assistida por Automação &amp; Inteligência Artificial Especializada. Simulação ilustrativa editável (#55).</p>
+          </div>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+            <button class="btn btn-sm btn-primary sim-scope-btn" data-scope="selected" type="button">Prestadora Selecionada</button>
+            <button class="btn btn-sm sim-scope-btn" data-scope="all" type="button">Consolidado (12 Frentes)</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div style="display:flex;flex-direction:column;gap:0.75rem;">
+            <div class="comp-box">
+              <div class="kpi-label">Escopo em Análise</div>
+              <div style="font-weight:700;font-size:1rem;margin-top:0.2rem;" id="simScopeTitle">—</div>
+              <div style="font-size:0.78rem;color:var(--muted);margin-top:0.15rem;" id="simScopeBase">—</div>
+            </div>
+
+            <div class="field-group">
+              <label for="simCapex"><span>Investimento Inicial de Implantação &amp; Automação (R$)</span><strong class="mono" id="simCapexOut">R$ 320.000</strong></label>
+              <input id="simCapex" type="range" min="40000" max="2500000" step="20000" value="320000" />
+            </div>
+            <div class="field-group">
+              <label for="simOpex"><span>Custo Mensal Recorrente Interno + IA (% do gasto atual)</span><strong class="mono" id="simOpexOut">58%</strong></label>
+              <input id="simOpex" type="range" min="25" max="95" step="1" value="58" />
+            </div>
+            <div class="field-group">
+              <label for="simLossRed"><span>Redução Estimada de Avarias &amp; Perdas com IA (%)</span><strong class="mono" id="simLossRedOut">45%</strong></label>
+              <input id="simLossRed" type="range" min="10" max="80" step="5" value="45" />
+            </div>
+            <div class="field-group">
+              <label for="simCoilLossVal"><span>Custo Médio por Bobina Avariada / Perdida (R$)</span><strong class="mono" id="simCoilLossOut">R$ 4.800</strong></label>
+              <input id="simCoilLossVal" type="range" min="1000" max="18000" step="200" value="4800" />
+            </div>
+            <div class="field-group">
+              <label for="simRisk">Risco Operacional / Trabalhista da Transição</label>
+              <select id="simRisk">
+                <option value="baixo">Baixo (operação padronizada e baixo passivo)</option>
+                <option value="moderado" selected>Moderado (requer fase híbrida de 90 dias)</option>
+                <option value="alto">Alto (atividade especializada / alta sensibilidade sindical e SSMA)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:0.75rem;">
+            <div class="verdict-box">
+              <span class="pill pill-accent" style="width:fit-content;" id="simVerdictPill">Veredito Sugerido</span>
+              <h3 style="font-size:1.3rem;" id="simVerdictTitle">—</h3>
+              <p style="font-size:0.84rem;color:#DCE6F2;" id="simVerdictDesc">—</p>
+            </div>
+
+            <div class="grid-2" style="gap:0.65rem;">
+              <div class="comp-box">
+                <div class="kpi-label">Custo Atual (Contrato + Perdas)</div>
+                <div class="kpi-val mono" id="simCurTotal">R$ 0/mês</div>
+                <div class="kpi-sub" id="simCurLoss">Perdas estimadas: R$ 0</div>
+              </div>
+              <div class="comp-box">
+                <div class="kpi-label">Cenário Internalizado + IA</div>
+                <div class="kpi-val mono" style="color:#7DD3FC;" id="simNewTotal">R$ 0/mês</div>
+                <div class="kpi-sub" id="simNewLoss">Perdas residuais: R$ 0</div>
+              </div>
+              <div class="comp-box">
+                <div class="kpi-label">Economia Anual Projetada</div>
+                <div class="kpi-val mono" style="color:#86EFAC;" id="simYearSave">R$ 0</div>
+                <div class="kpi-sub" id="simMonthSave">Mensal: R$ 0</div>
+              </div>
+              <div class="comp-box">
+                <div class="kpi-label">Payback Estimado</div>
+                <div class="kpi-val mono" id="simPayback">— meses</div>
+                <div class="kpi-sub" id="simRiskLabel">Risco: Moderado</div>
+              </div>
+            </div>
+
+            <div class="comp-box" style="font-size:0.78rem;color:var(--muted);">
+              <strong style="color:var(--ink);">Governança de Automação &amp; IA:</strong> A Inteligência Artificial Especializada atua em auditoria de pátio, conferência de etiquetas, alertas de desvio e apoio à decisão — mantendo aprovação humana obrigatória para ações contratuais, trabalhistas ou financeiras.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 4: TENDÊNCIAS 7 DIAS & 30 DIAS (SVG DINÂMICOS) -->
+    <section class="tab-panel" id="tab-tendencias">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Tendências Operacionais — 7 Dias vs. 30 Dias</h2>
+            <p class="card-desc">Séries ilustrativas ancoradas nos valores atuais editados (com linhas tracejadas dos limiares ativos de Perda % e Custo/t).</p>
+          </div>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+            <button class="btn btn-sm btn-primary trend-period-btn" data-period="7" type="button">7 dias</button>
+            <button class="btn btn-sm trend-period-btn" data-period="30" type="button">30 dias</button>
+            <button class="btn btn-sm btn-primary trend-scope-btn" data-tscope="selected" type="button">Selecionada</button>
+            <button class="btn btn-sm trend-scope-btn" data-tscope="all" type="button">Consolidado</button>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="chart-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;">
+              <strong style="font-size:0.86rem;">Bobinas Expedidas × Certas</strong>
+              <span class="mono" style="font-size:0.74rem;color:#86EFAC;" id="ch1Stat">—</span>
+            </div>
+            <div id="chartExpSvg"></div>
+          </div>
+          <div class="chart-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;">
+              <strong style="font-size:0.86rem;">Taxa de Avaria + Perda (%)</strong>
+              <span class="mono" style="font-size:0.74rem;color:#FCA5A5;" id="ch2Stat">—</span>
+            </div>
+            <div id="chartLossSvg"></div>
+          </div>
+          <div class="chart-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;">
+              <strong style="font-size:0.86rem;">Custo por Tonelada (R$/t)</strong>
+              <span class="mono" style="font-size:0.74rem;color:#FCD34D;" id="ch3Stat">—</span>
+            </div>
+            <div id="chartCostSvg"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 5: MAPEAMENTO PÚBLICO & GANCHOS V6 -->
+    <section class="tab-panel" id="tab-ganchos">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Roadmap &amp; Ganchos Linkados Prontos para a Versão v6 Final</h2>
+            <p class="card-desc">Arquitetura preparada para evoluir de protótipo editável para operação conectada por API oficial, sem substituir o legado ERP/MES.</p>
+          </div>
+          <span class="pill pill-accent">Pronto para Integração v6</span>
+        </div>
+
+        <div class="hooks-grid">
+          <article class="hook-card" id="v6-erp-api">
+            <div>
+              <span class="pill pill-info" style="margin-bottom:0.45rem;">#v6-erp-api</span>
+              <h3 style="font-size:0.94rem;margin-bottom:0.3rem;">API Oficial ERP / MES</h3>
+              <p style="font-size:0.78rem;color:var(--muted);">Leitura automática de ordens de expedição, medição mensal de contratos e headcount autorizado.</p>
+            </div>
+            <a class="btn btn-sm" href="#v6-erp-api" onclick="copyHook('#v6-erp-api','API Oficial ERP / MES')">Copiar gancho v6</a>
+          </article>
+
+          <article class="hook-card" id="v6-balanca-portaria">
+            <div>
+              <span class="pill pill-info" style="margin-bottom:0.45rem;">#v6-balanca-portaria</span>
+              <h3 style="font-size:0.94rem;margin-bottom:0.3rem;">Balança &amp; Portaria SSMA</h3>
+              <p style="font-size:0.78rem;color:var(--muted);">Integração de tempo de fila, pesagem por carreta e liberação documental de terceiros.</p>
+            </div>
+            <a class="btn btn-sm" href="#v6-balanca-portaria" onclick="copyHook('#v6-balanca-portaria','Balança & Portaria SSMA')">Copiar gancho v6</a>
+          </article>
+
+          <article class="hook-card" id="v6-visao-computacional">
+            <div>
+              <span class="pill pill-info" style="margin-bottom:0.45rem;">#v6-visao-computacional</span>
+              <h3 style="font-size:0.94rem;margin-bottom:0.3rem;">Inspeção &amp; Localização Pátio</h3>
+              <p style="font-size:0.78rem;color:var(--muted);">Conferência de etiquetas, registro fotográfico de avaria na carga e mapa de bobinas certas no local.</p>
+            </div>
+            <a class="btn btn-sm" href="#v6-visao-computacional" onclick="copyHook('#v6-visao-computacional','Inspeção & Localização Pátio')">Copiar gancho v6</a>
+          </article>
+
+          <article class="hook-card" id="v6-sla-contrato">
+            <div>
+              <span class="pill pill-info" style="margin-bottom:0.45rem;">#v6-sla-contrato</span>
+              <h3 style="font-size:0.94rem;margin-bottom:0.3rem;">SLA &amp; Auditoria Contratual</h3>
+              <p style="font-size:0.78rem;color:var(--muted);">Fechamento mensal automático por nota 0–100, histórico de reincidências e gatilhos de renegociação.</p>
+            </div>
+            <a class="btn btn-sm" href="#v6-sla-contrato" onclick="copyHook('#v6-sla-contrato','SLA & Auditoria Contratual')">Copiar gancho v6</a>
+          </article>
+
+          <article class="hook-card" id="v6-whatsapp-alerta">
+            <div>
+              <span class="pill pill-info" style="margin-bottom:0.45rem;">#v6-whatsapp-alerta</span>
+              <h3 style="font-size:0.94rem;margin-bottom:0.3rem;">Alertas &amp; Passagem de Turno</h3>
+              <p style="font-size:0.78rem;color:var(--muted);">Envio controlado de alertas críticos N1/N2 e resumo executivo de turno para gestores autorizados.</p>
+            </div>
+            <a class="btn btn-sm" href="#v6-whatsapp-alerta" onclick="copyHook('#v6-whatsapp-alerta','Alertas & Passagem de Turno')">Copiar gancho v6</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Fontes Públicas Verificadas no Complexo Industrial Vega (27/12/2026)</h2>
+            <p class="card-desc">Levantamento transparente separando registros públicos oficiais de slots editáveis (#55).</p>
+          </div>
+          <span class="pill pill-ok">100% Sigilo Industrial (#58)</span>
+        </div>
+        <div class="grid-2" style="font-size:0.82rem;color:#DCE6F2;">
+          <div class="comp-box">
+            <strong style="color:#FFFFFF;display:block;margin-bottom:0.35rem;">5 Empresas / Frentes Confirmadas em Fontes Públicas</strong>
+            <ul style="margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:0.32rem;">
+              <li><strong>Sankyu S/A (Filial SFS):</strong> Rodovia BR-280, km 11, Morro Grande — logística interna, expedição e movimentação de bobinas (Casa dos Dados / CNPJá / LinkedIn).</li>
+              <li><strong>Veolia / CLE Brasil Ltda:</strong> Rodovia BR-280, km 11, Morro Grande — utilities e contrato multisserviços industriais (Veolia América Latina / ESG Inside 2026 / Acharei).</li>
+              <li><strong>GR Serviços e Alimentação (GRSA):</strong> Rodovia BR-280, km 11 — Parte, Morro Grande — alimentação industrial (Acharei / Diretório Brasil).</li>
+              <li><strong>SMS group:</strong> fornecedora pública de engenharia/equipamentos da linha Vega CMC (SMS group Insights).</li>
+              <li><strong>Operação Ferroviária Malha Sul (SFS ↔ Araucária):</strong> retomada pública em maio/2025 (ND+ 31/05/2025).</li>
+            </ul>
+          </div>
+          <div class="comp-box">
+            <strong style="color:#FFFFFF;display:block;margin-bottom:0.35rem;">Critério Ético para os 7 Slots Editáveis (#55)</strong>
+            <p style="color:var(--muted);line-height:1.55;">
+              Registros históricos já baixados (como a antiga filial da Ambipar baixada em 2012) e siglas sem confirmação pública ativa no endereço BR-280 km 11 (como CC/CCR) não foram atribuídos como contratos ativos. Em seu lugar, o cockpit entrega 7 slots prontos e editáveis (Embalagem, Pátio, Transporte Rodoviário, Manutenção Mecânica, Elétrica, Portaria SSMA e Limpeza Industrial) para o gestor nomear localmente com segurança.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida</div>
+      <div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;">
+        <a href="https://propus.ia.br/previas/cockpit-arcelormittal-vega/?v=4" target="_blank" rel="noopener" style="color:#7DD3FC;">Cockpit Vega v4</a>
+        <a href="https://propus.ia.br/previas/arcelormittal-brasil/?v=4" target="_blank" rel="noopener" style="color:#7DD3FC;">Site Showcase v4</a>
+        <button class="btn btn-sm" id="btnTerms" type="button">Termos da prévia</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 id="termsTitle">Termos da Prévia Exclusiva — Propus</h3>
+        <button class="btn btn-sm" id="btnCloseTerms" type="button">Fechar</button>
+      </div>
+      <p style="font-size:0.84rem;color:var(--muted);">
+        Esta prévia foi desenvolvida por <strong>Propus · Ricardo Rückert (propus.ia.br)</strong> exclusivamente para demonstração executiva. Protegida pela Lei Federal 9.610/98 (Direitos Autorais). Reprodução, cópia ou redistribuição sem autorização expressa são proibidas. Todos os indicadores financeiros e operacionais exibidos são cenários ilustrativos editáveis (#55) sem exposição de dados confidenciais da planta (#58).
+      </p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Ação concluída</div>
+
+  <script>
+    const STORAGE_KEY = 'propus_cockpit_vega_v5_state';
+
+    const DEFAULT_PROVIDERS = [
+      {
+        id: 'sankyu', name: 'Sankyu S/A (Filial SFS)', scope: 'Expedição & Movimentação de Bobinas',
+        origin: 'public', sourceLabel: 'Fonte Pública · BR-280 km 11',
+        expedidas: 1850, embaladas: 1820, avariadas: 14, perdidas: 3, certasLocal: 1828, pesoMedio: 20,
+        gastoMensal: 980000, headcount: 115
+      },
+      {
+        id: 'veolia', name: 'Veolia / CLE Brasil', scope: 'Utilities & Multisserviços Industriais',
+        origin: 'public', sourceLabel: 'Fonte Pública · BR-280 km 11',
+        expedidas: 1600, embaladas: 1600, avariadas: 9, perdidas: 2, certasLocal: 1586, pesoMedio: 20,
+        gastoMensal: 840000, headcount: 78
+      },
+      {
+        id: 'grsa', name: 'GR Serviços e Alimentação (GRSA)', scope: 'Alimentação Industrial / Refeitório',
+        origin: 'public', sourceLabel: 'Fonte Pública · BR-280 km 11',
+        expedidas: 1200, embaladas: 1200, avariadas: 6, perdidas: 1, certasLocal: 1192, pesoMedio: 20,
+        gastoMensal: 460000, headcount: 54
+      },
+      {
+        id: 'sms', name: 'SMS group (Suporte de Linha)', scope: 'Engenharia & Assistência Técnica CMC',
+        origin: 'public', sourceLabel: 'Fonte Pública · Comunicado Vega',
+        expedidas: 1420, embaladas: 1405, avariadas: 8, perdidas: 1, certasLocal: 1408, pesoMedio: 20,
+        gastoMensal: 790000, headcount: 34
+      },
+      {
+        id: 'ferrovia', name: 'Operação Ferroviária Malha Sul', scope: 'Escoamento Ferroviário SFS ↔ Araucária',
+        origin: 'public', sourceLabel: 'Fonte Pública · ND+ Mai/2025',
+        expedidas: 980, embaladas: 970, avariadas: 11, perdidas: 4, certasLocal: 960, pesoMedio: 20,
+        gastoMensal: 620000, headcount: 28
+      },
+      {
+        id: 'slot-embalagem', name: 'Slot #55 · Embalagem & Arqueamento', scope: 'Embalagem, Filme, Aço & Etiquetagem',
+        origin: 'slot', sourceLabel: 'Slot Exemplo Editável (#55)',
+        expedidas: 1540, embaladas: 1525, avariadas: 26, perdidas: 6, certasLocal: 1495, pesoMedio: 20,
+        gastoMensal: 710000, headcount: 68
+      },
+      {
+        id: 'slot-patio', name: 'Slot #55 · Movimentação de Pátio', scope: 'Pontes Rolantes, Empilhadeiras & Endereçamento',
+        origin: 'slot', sourceLabel: 'Slot Exemplo Editável (#55)',
+        expedidas: 1380, embaladas: 1360, avariadas: 19, perdidas: 9, certasLocal: 1332, pesoMedio: 20,
+        gastoMensal: 740000, headcount: 62
+      },
+      {
+        id: 'slot-rodoviario', name: 'Slot #55 · Transporte Rodoviário', scope: 'Carregamento & Peação de Bobinas BR-280',
+        origin: 'slot', sourceLabel: 'Slot Exemplo Editável (#55)',
+        expedidas: 1720, embaladas: 1705, avariadas: 31, perdidas: 8, certasLocal: 1664, pesoMedio: 20,
+        gastoMensal: 1180000, headcount: 84
+      },
+      {
+        id: 'slot-mecanica', name: 'Slot #55 · Manutenção Mecânica', scope: 'Caldeiraria, Rolos & Preventiva de Linha',
+        origin: 'slot', sourceLabel: 'Slot Exemplo Editável (#55)',
+        expedidas: 1100, embaladas: 1100, avariadas: 12, perdidas: 2, certasLocal: 1084, pesoMedio: 20,
+        gastoMensal: 690000, headcount: 48
+      },
+      {
+        id: 'slot-eletrica', name: 'Slot #55 · Elétrica & Instrumentação', scope: 'Automação de Campo, Sensores & Painéis',
+        origin: 'slot', sourceLabel: 'Slot Exemplo Editável (#55)',
+        expedidas: 1050, embaladas: 1050, avariadas: 7, perdidas: 2, certasLocal: 1039, pesoMedio: 20,
+        gastoMensal: 580000, headcount: 36
+      },
+      {
+        id: 'slot-seguranca', name: 'Slot #55 · Segurança & Portaria SSMA', scope: 'Controle de Acesso, Balança & Ronda',
+        origin: 'slot', sourceLabel: 'Slot Exemplo Editável (#55)',
+        expedidas: 1250, embaladas: 1250, avariadas: 5, perdidas: 2, certasLocal: 1242, pesoMedio: 20,
+        gastoMensal: 430000, headcount: 52
+      },
+      {
+        id: 'slot-limpeza', name: 'Slot #55 · Limpeza Industrial', scope: 'Conservação de Galpões, Pátios & Resíduos',
+        origin: 'slot', sourceLabel: 'Slot Exemplo Editável (#55)',
+        expedidas: 960, embaladas: 960, avariadas: 8, perdidas: 3, certasLocal: 946, pesoMedio: 20,
+        gastoMensal: 340000, headcount: 44
+      }
+    ];
+
+    let state = {
+      providers: JSON.parse(JSON.stringify(DEFAULT_PROVIDERS)),
+      selectedId: 'sankyu',
+      filter: 'all',
+      thrLoss: 1.8,
+      thrCost: 42,
+      simScope: 'selected',
+      trendPeriod: 7,
+      trendScope: 'selected',
+      savedAt: null
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && Array.isArray(parsed.providers) && parsed.providers.length === DEFAULT_PROVIDERS.length) {
+          state = { ...state, ...parsed };
+        }
+      }
+    } catch (_) {}
+
+    const fmtInt = n => Math.round(n).toLocaleString('pt-BR');
+    const fmtBRL = n => 'R$ ' + Math.round(n).toLocaleString('pt-BR');
+    const fmtBRL2 = n => 'R$ ' + Number(n).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtPct = n => Number(n).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
+
+    function calcMetrics(p) {
+      const exp = Math.max(1, Number(p.expedidas) || 1);
+      const emb = Math.max(0, Number(p.embaladas) || 0);
+      const avar = Math.max(0, Number(p.avariadas) || 0);
+      const perd = Math.max(0, Number(p.perdidas) || 0);
+      const certas = Math.max(0, Math.min(exp, Number(p.certasLocal) || 0));
+      const peso = Math.max(1, Number(p.pesoMedio) || 20);
+      const spend = Math.max(0, Number(p.gastoMensal) || 0);
+      const hc = Math.max(1, Number(p.headcount) || 1);
+
+      const ton = exp * peso;
+      const accPct = (certas / exp) * 100;
+      const avarPct = (avar / exp) * 100;
+      const perdPct = (perd / exp) * 100;
+      const lossPct = ((avar + perd) / exp) * 100;
+      const costPerTon = spend / ton;
+      const costPerCoil = spend / exp;
+      const prodPerHead = exp / hc;
+
+      // Score 0-100: Acuracidade (35) + Baixa Perda (30) + Custo/t (20) + Produtividade (15)
+      const sAcc = Math.max(0, Math.min(35, ((accPct - 90) / 10) * 35));
+      const sLoss = Math.max(0, Math.min(30, (1 - lossPct / Math.max(1, state.thrLoss * 2.2)) * 30));
+      const sCost = Math.max(0, Math.min(20, (1 - Math.max(0, costPerTon - state.thrCost * 0.45) / (state.thrCost * 1.15)) * 20));
+      const sProd = Math.max(0, Math.min(15, (prodPerHead / 38) * 15));
+      const score = Math.round(Math.max(0, Math.min(100, sAcc + sLoss + sCost + sProd)));
+
+      const overLoss = lossPct > state.thrLoss;
+      const overCost = costPerTon > state.thrCost;
+      let urgency = 4;
+      if (overLoss && overCost) urgency = 1;
+      else if (lossPct > state.thrLoss * 1.35 || costPerTon > state.thrCost * 1.25) urgency = 1;
+      else if (overLoss || overCost) urgency = 2;
+      else if (score < 74) urgency = 3;
+
+      return {
+        exp, emb, avar, perd, certas, peso, ton, spend, hc,
+        accPct, avarPct, perdPct, lossPct, costPerTon, costPerCoil, prodPerHead,
+        score, overLoss, overCost, hasAlert: overLoss || overCost, urgency
+      };
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function saveState() {
+      state.savedAt = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      document.getElementById('lastSavedLabel').textContent = 'Salvo às ' + state.savedAt;
+      showToast('Alterações salvas localmente');
+    }
+
+    function resetState() {
+      state.providers = JSON.parse(JSON.stringify(DEFAULT_PROVIDERS));
+      state.thrLoss = 1.8;
+      state.thrCost = 42;
+      state.savedAt = null;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      document.getElementById('thrLoss').value = String(state.thrLoss);
+      document.getElementById('thrCost').value = String(state.thrCost);
+      document.getElementById('lastSavedLabel').textContent = 'Cenário padrão';
+  
+    document.addEventListener('click', function(e) {
+      const editEl = e.target && e.target.closest ? e.target.closest('[data-edit-id]') : null;
+      if (editEl) { window.selectAndEdit(editEl.getAttribute('data-edit-id')); return; }
+      const selEl = e.target && e.target.closest ? e.target.closest('[data-select-id]') : null;
+      if (selEl) { window.selectProvider(selEl.getAttribute('data-select-id')); }
+    });
+    renderAll();
+      showToast('Cenário ilustrativo padrão restaurado');
+    }
+
+    function renderAll() {
+      const enriched = state.providers.map(p => ({ p, m: calcMetrics(p) }));
+      const ranked = [...enriched].sort((a, b) => b.m.score - a.m.score);
+
+      // Consolidated KPIs
+      const totExp = enriched.reduce((s, x) => s + x.m.exp, 0);
+      const totEmb = enriched.reduce((s, x) => s + x.m.emb, 0);
+      const totCertas = enriched.reduce((s, x) => s + x.m.certas, 0);
+      const totAvar = enriched.reduce((s, x) => s + x.m.avar, 0);
+      const totPerd = enriched.reduce((s, x) => s + x.m.perd, 0);
+      const totSpend = enriched.reduce((s, x) => s + x.m.spend, 0);
+      const totTon = enriched.reduce((s, x) => s + x.m.ton, 0);
+      const totHc = enriched.reduce((s, x) => s + x.m.hc, 0);
+      const avgScore = Math.round(enriched.reduce((s, x) => s + x.m.score, 0) / enriched.length);
+      const alerts = ranked.filter(x => x.m.hasAlert).sort((a, b) => a.m.urgency - b.m.urgency);
+
+      document.getElementById('kpiExp').textContent = fmtInt(totExp);
+      document.getElementById('kpiEmbSub').textContent = 'Embaladas: ' + fmtInt(totEmb);
+      document.getElementById('kpiAcc').textContent = fmtPct((totCertas / totExp) * 100);
+      document.getElementById('kpiCertasSub').textContent = fmtInt(totCertas) + ' bobinas certinhas';
+      document.getElementById('kpiLoss').textContent = fmtPct(((totAvar + totPerd) / totExp) * 100);
+      document.getElementById('kpiLossCount').textContent = fmtInt(totAvar) + ' avariadas · ' + fmtInt(totPerd) + ' perdidas';
+      document.getElementById('kpiSpend').textContent = fmtBRL(totSpend);
+      document.getElementById('kpiSpendYear').textContent = 'Anual: ' + fmtBRL(totSpend * 12);
+      document.getElementById('kpiCostT').textContent = fmtBRL2(totSpend / totTon);
+      document.getElementById('kpiHeadSub').textContent = 'Headcount: ' + fmtInt(totHc) + ' pessoas';
+      document.getElementById('kpiAvgScore').textContent = avgScore + '/100';
+      document.getElementById('kpiAlertSub').textContent = alerts.length + ' em alerta ativo';
+
+      document.getElementById('topAlertCount').textContent = String(alerts.length);
+      document.getElementById('topAlertBadge').className = 'pill ' + (alerts.length > 0 ? 'pill-crit' : 'pill-ok');
+      document.getElementById('panelAlertPill').textContent = alerts.length + ' prestadora(s) fora do limiar';
+      document.getElementById('panelAlertPill').className = 'pill ' + (alerts.length > 0 ? 'pill-crit' : 'pill-ok');
+      document.getElementById('thrLossOut').textContent = state.thrLoss.toFixed(1) + '%';
+      document.getElementById('thrCostOut').textContent = fmtBRL2(state.thrCost) + '/t';
+
+      document.getElementById('heroTopProvider').textContent = ranked[0].p.name.split(' ')[0] + ' (' + ranked[0].m.score + ')';
+      const worst = ranked[ranked.length - 1];
+      document.getElementById('heroLowProvider').textContent = worst.p.name.split(' ')[0] + ' (' + worst.m.score + ')';
+
+      // Alerts list
+      const alertsEl = document.getElementById('alertsContainer');
+      if (alerts.length === 0) {
+        alertsEl.innerHTML = '<div class="comp-box" style="grid-column:1/-1;color:#86EFAC;"><strong>Nenhum alerta crítico ativo:</strong> todas as 12 prestadoras estão dentro dos limiares atuais de Perda (' + state.thrLoss.toFixed(1) + '%) e Custo/Tonelada (' + fmtBRL2(state.thrCost) + '/t).</div>';
+      } else {
+        alertsEl.innerHTML = alerts.map(({ p, m }) => {
+          const reasons = [];
+          if (m.overLoss) reasons.push('Perda/Avaria ' + fmtPct(m.lossPct) + ' (+' + (m.lossPct - state.thrLoss).toFixed(2) + ' p.p.)');
+          if (m.overCost) reasons.push('Custo ' + fmtBRL2(m.costPerTon) + '/t (+' + fmtBRL2(m.costPerTon - state.thrCost) + ')');
+          const action = m.overLoss && m.overCost
+            ? 'Auditoria imediata de pátio/amarração + revisão de medição e simulação de Automação & IA.'
+            : m.overLoss
+              ? 'Travar causa raiz de avaria/localização no turno e exigir plano corretivo em 48h.'
+              : 'Renegociar tarifa/headcount e comparar cenário híbrido com Automação & IA.';
+          return '<div class="alert-item ' + (m.urgency === 2 ? 'warn' : '') + '">' +
+            '<div class="alert-top"><strong>' + p.name + '</strong><span class="pill ' + (m.urgency === 1 ? 'pill-crit' : 'pill-warn') + '">Urgência N' + m.urgency + '</span></div>' +
+            '<div class="mono" style="font-size:0.78rem;color:#FDE68A;">' + reasons.join(' · ') + '</div>' +
+            '<div style="font-size:0.78rem;color:#DCE6F2;">Ação recomendada: ' + action + '</div>' +
+            '<div><button class="btn btn-sm" type="button" data-edit-id="' + p.id + '">Abrir no Editor</button></div>' +
+          '</div>';
+        }).join('');
+      }
+
+      // Ranking table
+      const tbody = document.getElementById('rankingTbody');
+      tbody.innerHTML = ranked.map(({ p, m }, idx) => {
+        const barColor = m.score >= 82 ? '#22C55E' : m.score >= 68 ? '#F59E0B' : '#EF4444';
+        const statusPill = m.hasAlert
+          ? '<span class="pill pill-crit">Alerta N' + m.urgency + '</span>'
+          : m.score >= 82
+            ? '<span class="pill pill-ok">Excelente</span>'
+            : '<span class="pill pill-warn">Atenção</span>';
+        const origPill = p.origin === 'public'
+          ? '<span class="pill pill-info">Pública</span>'
+          : '<span class="pill">Slot #55</span>';
+        return '<tr style="cursor:pointer;" data-edit-id="' + p.id + '">' +
+          '<td class="mono"><strong>#' + (idx + 1) + '</strong></td>' +
+          '<td><strong>' + p.name + '</strong><div style="font-size:0.72rem;color:var(--muted);">' + p.scope + '</div></td>' +
+          '<td>' + origPill + '</td>' +
+          '<td class="mono">' + fmtInt(m.exp) + '</td>' +
+          '<td class="mono">' + fmtPct(m.accPct) + '</td>' +
+          '<td class="mono" style="color:' + (m.overLoss ? '#FCA5A5' : 'inherit') + ';">' + fmtPct(m.lossPct) + '</td>' +
+          '<td class="mono">' + fmtBRL(m.spend) + '</td>' +
+          '<td class="mono">' + fmtInt(m.hc) + '</td>' +
+          '<td class="mono" style="color:' + (m.overCost ? '#FCD34D' : 'inherit') + ';">' + fmtBRL2(m.costPerTon) + '</td>' +
+          '<td class="mono"><span class="score-bar"><span class="score-fill" style="width:' + m.score + '%;background:' + barColor + ';"></span></span><strong>' + m.score + '</strong></td>' +
+          '<td>' + statusPill + '</td>' +
+        '</tr>';
+      }).join('');
+
+      // Providers grid
+      const gridEl = document.getElementById('providersGrid');
+      const filtered = enriched.filter(({ p, m }) => {
+        if (state.filter === 'public') return p.origin === 'public';
+        if (state.filter === 'slot') return p.origin === 'slot';
+        if (state.filter === 'alert') return m.hasAlert;
+        return true;
+      });
+      gridEl.innerHTML = filtered.map(({ p, m }) => {
+        const cls = 'prov-card' + (p.id === state.selectedId ? ' selected' : '') + (m.hasAlert ? ' has-alert' : '');
+        return '<button class="' + cls + '" type="button" data-select-id="' + p.id + '">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.35rem;">' +
+            '<span class="pill ' + (p.origin === 'public' ? 'pill-info' : '') + '" style="font-size:0.66rem;">' + (p.origin === 'public' ? 'Pública' : 'Slot #55') + '</span>' +
+            '<span class="mono" style="font-weight:700;font-size:0.78rem;color:' + (m.score >= 82 ? '#86EFAC' : m.score >= 68 ? '#FCD34D' : '#FCA5A5') + ';">' + m.score + '/100</span>' +
+          '</div>' +
+          '<div class="prov-name">' + p.name + '</div>' +
+          '<div class="prov-scope">' + p.scope + '</div>' +
+          '<div class="prov-mini-stats mono">' +
+            '<span>Exp: ' + fmtInt(m.exp) + '</span>' +
+            '<span style="color:' + (m.overLoss ? '#FCA5A5' : '#86EFAC') + ';">Perda: ' + fmtPct(m.lossPct) + '</span>' +
+            '<span>' + fmtBRL2(m.costPerTon) + '/t</span>' +
+          '</div>' +
+        '</button>';
+      }).join('');
+
+      // Editor sync
+      const sel = state.providers.find(x => x.id === state.selectedId) || state.providers[0];
+      const sm = calcMetrics(sel);
+      document.getElementById('badgeSelected').textContent = sel.name.split(' ')[0];
+      document.getElementById('edTitle').textContent = 'Editor ao Vivo · ' + sel.name;
+      document.getElementById('edMeta').textContent = sel.scope + ' · Nota atual: ' + sm.score + '/100';
+      document.getElementById('edSourcePill').textContent = sel.sourceLabel;
+
+      const setIfNotFocused = (id, val) => {
+        const el = document.getElementById(id);
+        if (document.activeElement !== el) el.value = String(val);
+      };
+      setIfNotFocused('edName', sel.name);
+      setIfNotFocused('edScope', sel.scope);
+      setIfNotFocused('edExp', sel.expedidas);
+      setIfNotFocused('edEmb', sel.embaladas);
+      setIfNotFocused('edAvar', sel.avariadas);
+      setIfNotFocused('edPerd', sel.perdidas);
+      setIfNotFocused('edCertas', sel.certasLocal);
+      setIfNotFocused('edPeso', sel.pesoMedio);
+      setIfNotFocused('edSpend', sel.gastoMensal);
+      setIfNotFocused('edHead', sel.headcount);
+
+      document.getElementById('edOutAcc').textContent = fmtPct(sm.accPct);
+      document.getElementById('edOutLoss').textContent = fmtPct(sm.lossPct);
+      document.getElementById('edOutLoss').style.color = sm.overLoss ? '#FCA5A5' : '#86EFAC';
+      document.getElementById('edOutCostT').textContent = fmtBRL2(sm.costPerTon) + '/t';
+      document.getElementById('edOutCostT').style.color = sm.overCost ? '#FCD34D' : '#F1F5F9';
+      document.getElementById('edOutProd').textContent = sm.prodPerHead.toFixed(1) + ' bob/p';
+      document.getElementById('edOutYear').textContent = fmtBRL(sm.spend * 12);
+
+      renderSimulator(enriched, sel, sm);
+      renderTrends(enriched, sel, sm);
+    }
+
+    function renderSimulator(enriched, sel, sm) {
+      const capex = Number(document.getElementById('simCapex').value);
+      const opexPct = Number(document.getElementById('simOpex').value);
+      const lossRedPct = Number(document.getElementById('simLossRed').value);
+      const coilLossVal = Number(document.getElementById('simCoilLossVal').value);
+      const risk = document.getElementById('simRisk').value;
+
+      document.getElementById('simCapexOut').textContent = fmtBRL(capex);
+      document.getElementById('simOpexOut').textContent = opexPct + '%';
+      document.getElementById('simLossRedOut').textContent = lossRedPct + '%';
+      document.getElementById('simCoilLossOut').textContent = fmtBRL(coilLossVal);
+
+      const isAll = state.simScope === 'all';
+      const baseSpend = isAll ? enriched.reduce((s, x) => s + x.m.spend, 0) : sm.spend;
+      const baseLostCoils = isAll ? enriched.reduce((s, x) => s + x.m.avar + x.m.perd, 0) : (sm.avar + sm.perd);
+      const baseHc = isAll ? enriched.reduce((s, x) => s + x.m.hc, 0) : sm.hc;
+
+      document.getElementById('simScopeTitle').textContent = isAll ? 'Consolidado das 12 Frentes do Complexo Vega' : sel.name + ' (' + sel.scope + ')';
+      document.getElementById('simScopeBase').textContent = 'Contrato atual: ' + fmtBRL(baseSpend) + '/mês · Headcount: ' + fmtInt(baseHc) + ' · Avarias+Perdas: ' + fmtInt(baseLostCoils) + ' bobinas/mês';
+
+      const curLossCost = baseLostCoils * coilLossVal;
+      const curTotal = baseSpend + curLossCost;
+      const newOpex = baseSpend * (opexPct / 100);
+      const newLossCost = curLossCost * (1 - lossRedPct / 100);
+      const newTotal = newOpex + newLossCost;
+      const monthSave = curTotal - newTotal;
+      const yearSave = monthSave * 12;
+      const payback = monthSave > 0 ? (capex / monthSave) : Infinity;
+
+      let verdict = 'Manter & Renegociar';
+      let desc = 'O retorno financeiro não compensa o risco da internalização agora. Recomendação: manter a terceirizada, aplicar SLA por nota 0–100 e renegociar tarifa.';
+      let pillCls = 'pill-warn';
+      if (monthSave > 0 && payback <= 14 && risk !== 'alto') {
+        verdict = 'Avaliar Internalização + IA';
+        desc = 'Payback rápido (' + payback.toFixed(1) + ' meses) com economia anual projetada de ' + fmtBRL(yearSave) + '. Recomendação: estruturar piloto controlado de 90 dias com Automação & Inteligência Artificial Especializada.';
+        pillCls = 'pill-ok';
+      } else if (monthSave > 0 && payback <= 28) {
+        verdict = 'Híbrido com Automação';
+        desc = 'Ganho relevante mantendo a operação terceirizada com camada de auditoria digital, alertas automáticos e conferência assistida por IA antes de internalizar headcount.';
+        pillCls = 'pill-info';
+      }
+
+      document.getElementById('simVerdictPill').className = 'pill ' + pillCls;
+      document.getElementById('simVerdictPill').textContent = 'Veredito Sugerido · Risco ' + risk.toUpperCase();
+      document.getElementById('simVerdictTitle').textContent = verdict;
+      document.getElementById('simVerdictDesc').textContent = desc;
+      document.getElementById('badgeVerdict').textContent = verdict.split(' ')[0];
+
+      document.getElementById('simCurTotal').textContent = fmtBRL(curTotal) + '/mês';
+      document.getElementById('simCurLoss').textContent = 'Perdas estimadas: ' + fmtBRL(curLossCost) + '/mês';
+      document.getElementById('simNewTotal').textContent = fmtBRL(newTotal) + '/mês';
+      document.getElementById('simNewLoss').textContent = 'Perdas residuais: ' + fmtBRL(newLossCost) + '/mês';
+      document.getElementById('simYearSave').textContent = (yearSave >= 0 ? '+' : '') + fmtBRL(yearSave);
+      document.getElementById('simMonthSave').textContent = 'Mensal: ' + (monthSave >= 0 ? '+' : '') + fmtBRL(monthSave);
+      document.getElementById('simPayback').textContent = Number.isFinite(payback) ? payback.toFixed(1) + ' meses' : 'Sem retorno';
+      document.getElementById('simRiskLabel').textContent = 'Risco de transição: ' + risk;
+    }
+
+    function buildSeries(baseVal, days, seed, jitter) {
+      const pts = [];
+      for (let i = 0; i < days; i++) {
+        const wave = Math.sin((i + seed) * 0.72) * jitter + Math.cos((i + seed * 2) * 0.38) * (jitter * 0.55);
+        const factor = i === days - 1 ? 1 : (1 + wave);
+        pts.push(Math.max(0.05, baseVal * factor));
+      }
+      return pts;
+    }
+
+    function renderLineSvg(containerId, seriesA, seriesB, colorA, colorB, thresholdVal, unit) {
+      const w = 360, h = 148, padL = 36, padR = 12, padT = 14, padB = 22;
+      const allVals = [...seriesA, ...(seriesB || [])];
+      if (thresholdVal != null) allVals.push(thresholdVal);
+      const minV = Math.min(...allVals) * 0.88;
+      const maxV = Math.max(...allVals) * 1.10 || 1;
+      const xAt = i => padL + (i / Math.max(1, seriesA.length - 1)) * (w - padL - padR);
+      const yAt = v => padT + (1 - (v - minV) / Math.max(0.001, maxV - minV)) * (h - padT - padB);
+
+      const pathOf = arr => arr.map((v, i) => (i === 0 ? 'M' : 'L') + xAt(i).toFixed(1) + ',' + yAt(v).toFixed(1)).join(' ');
+      const areaA = pathOf(seriesA) + ' L' + xAt(seriesA.length - 1).toFixed(1) + ',' + (h - padB) + ' L' + padL + ',' + (h - padB) + ' Z';
+      const thrLine = thresholdVal != null
+        ? '<line x1="' + padL + '" y1="' + yAt(thresholdVal).toFixed(1) + '" x2="' + (w - padR) + '" y2="' + yAt(thresholdVal).toFixed(1) + '" stroke="#EF4444" stroke-width="1.3" stroke-dasharray="4 4"/><text x="' + (w - padR - 2) + '" y="' + (yAt(thresholdVal) - 4).toFixed(1) + '" text-anchor="end" fill="#FCA5A5" font-size="9" font-family="JetBrains Mono">Teto ' + thresholdVal.toFixed(1) + unit + '</text>'
+        : '';
+
+      const svg = '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Gráfico de tendência">' +
+        '<line x1="' + padL + '" y1="' + (h - padB) + '" x2="' + (w - padR) + '" y2="' + (h - padB) + '" stroke="rgba(255,255,255,0.12)" />' +
+        '<text x="4" y="' + (padT + 6) + '" fill="#9AA8BC" font-size="9" font-family="JetBrains Mono">' + maxV.toFixed(unit === '%' ? 1 : 0) + unit + '</text>' +
+        '<text x="4" y="' + (h - padB) + '" fill="#9AA8BC" font-size="9" font-family="JetBrains Mono">' + minV.toFixed(unit === '%' ? 1 : 0) + unit + '</text>' +
+        '<path d="' + areaA + '" fill="' + colorA + '" fill-opacity="0.12" />' +
+        '<path d="' + pathOf(seriesA) + '" fill="none" stroke="' + colorA + '" stroke-width="2.2" />' +
+        (seriesB ? '<path d="' + pathOf(seriesB) + '" fill="none" stroke="' + colorB + '" stroke-width="1.8" stroke-dasharray="3 2" />' : '') +
+        thrLine +
+        '<circle cx="' + xAt(seriesA.length - 1).toFixed(1) + '" cy="' + yAt(seriesA[seriesA.length - 1]).toFixed(1) + '" r="3.6" fill="' + colorA + '" />' +
+        '<text x="' + padL + '" y="' + (h - 5) + '" fill="#9AA8BC" font-size="9" font-family="JetBrains Mono">D-' + (seriesA.length - 1) + '</text>' +
+        '<text x="' + (w - padR) + '" y="' + (h - 5) + '" text-anchor="end" fill="#9AA8BC" font-size="9" font-family="JetBrains Mono">Hoje</text>' +
+      '</svg>';
+      document.getElementById(containerId).innerHTML = svg;
+    }
+
+    function renderTrends(enriched, sel, sm) {
+      const days = state.trendPeriod;
+      const isAll = state.trendScope === 'all';
+      const baseExp = (isAll ? enriched.reduce((s, x) => s + x.m.exp, 0) : sm.exp) / 30;
+      const baseCertas = (isAll ? enriched.reduce((s, x) => s + x.m.certas, 0) : sm.certas) / 30;
+      const baseLoss = isAll
+        ? (enriched.reduce((s, x) => s + x.m.avar + x.m.perd, 0) / enriched.reduce((s, x) => s + x.m.exp, 0)) * 100
+        : sm.lossPct;
+      const baseCost = isAll
+        ? enriched.reduce((s, x) => s + x.m.spend, 0) / enriched.reduce((s, x) => s + x.m.ton, 0)
+        : sm.costPerTon;
+
+      const seed = isAll ? 3 : sel.id.length;
+      const sExp = buildSeries(baseExp, days, seed, 0.08);
+      const sCer = buildSeries(baseCertas, days, seed + 1, 0.07);
+      const sLoss = buildSeries(baseLoss, days, seed + 2, 0.16);
+      const sCost = buildSeries(baseCost, days, seed + 4, 0.06);
+
+      document.getElementById('ch1Stat').textContent = Math.round(baseExp) + ' bob/dia';
+      document.getElementById('ch2Stat').textContent = fmtPct(baseLoss);
+      document.getElementById('ch3Stat').textContent = fmtBRL2(baseCost) + '/t';
+      document.getElementById('badgeTrend').textContent = days + 'd';
+
+      renderLineSvg('chartExpSvg', sExp, sCer, '#38BDF8', '#22C55E', null, '');
+      renderLineSvg('chartLossSvg', sLoss, null, '#EF4444', null, state.thrLoss, '%');
+      renderLineSvg('chartCostSvg', sCost, null, '#F59E0B', null, state.thrCost, '');
+    }
+
+    window.selectProvider = function(id) {
+      state.selectedId = id;
+      renderAll();
+    };
+    window.selectAndEdit = function(id) {
+      state.selectedId = id;
+      activateTab('terceirizadas');
+      renderAll();
+      document.getElementById('editorCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    window.copyHook = function(hash, label) {
+      const url = location.origin + location.pathname + hash;
+      if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
+      showToast('Gancho v6 copiado: ' + label);
+    };
+
+    function activateTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabName));
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+    });
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.filter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('btn-primary', b === btn));
+        renderAll();
+      });
+    });
+    document.querySelectorAll('.sim-scope-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.simScope = btn.dataset.scope;
+        document.querySelectorAll('.sim-scope-btn').forEach(b => b.classList.toggle('btn-primary', b === btn));
+        renderAll();
+      });
+    });
+    document.querySelectorAll('.trend-period-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.trendPeriod = Number(btn.dataset.period);
+        document.querySelectorAll('.trend-period-btn').forEach(b => b.classList.toggle('btn-primary', b === btn));
+        renderAll();
+      });
+    });
+    document.querySelectorAll('.trend-scope-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.trendScope = btn.dataset.tscope;
+        document.querySelectorAll('.trend-scope-btn').forEach(b => b.classList.toggle('btn-primary', b === btn));
+        renderAll();
+      });
+    });
+
+    // Threshold sliders
+    document.getElementById('thrLoss').addEventListener('input', e => {
+      state.thrLoss = Number(e.target.value);
+      renderAll();
+    });
+    document.getElementById('thrCost').addEventListener('input', e => {
+      state.thrCost = Number(e.target.value);
+      renderAll();
+    });
+    document.getElementById('btnPresetStrict').addEventListener('click', () => {
+      state.thrLoss = 1.2; state.thrCost = 34;
+      document.getElementById('thrLoss').value = '1.2';
+      document.getElementById('thrCost').value = '34';
+      renderAll();
+    });
+    document.getElementById('btnPresetDefault').addEventListener('click', () => {
+      state.thrLoss = 1.8; state.thrCost = 42;
+      document.getElementById('thrLoss').value = '1.8';
+      document.getElementById('thrCost').value = '42';
+      renderAll();
+    });
+
+    // Editor inputs -> live update
+    const bindEd = (id, field, isNum = true) => {
+      document.getElementById(id).addEventListener('input', e => {
+        const sel = state.providers.find(x => x.id === state.selectedId);
+        if (!sel) return;
+        sel[field] = isNum ? Math.max(0, Number(e.target.value) || 0) : e.target.value;
+        renderAll();
+      });
+    };
+    bindEd('edName', 'name', false);
+    bindEd('edScope', 'scope', false);
+    bindEd('edExp', 'expedidas');
+    bindEd('edEmb', 'embaladas');
+    bindEd('edAvar', 'avariadas');
+    bindEd('edPerd', 'perdidas');
+    bindEd('edCertas', 'certasLocal');
+    bindEd('edPeso', 'pesoMedio');
+    bindEd('edSpend', 'gastoMensal');
+    bindEd('edHead', 'headcount');
+
+    ['simCapex', 'simOpex', 'simLossRed', 'simCoilLossVal', 'simRisk'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderAll);
+    });
+
+    document.getElementById('btnSaveAll').addEventListener('click', saveState);
+    document.getElementById('btnSaveInline').addEventListener('click', saveState);
+    document.getElementById('btnResetAll').addEventListener('click', resetState);
+
+    // Presentation mode
+    document.getElementById('btnPresentation').addEventListener('click', () => {
+      document.body.classList.toggle('presentation-mode');
+      const on = document.body.classList.contains('presentation-mode');
+      document.getElementById('btnPresentation').textContent = on ? 'Sair Apresentação' : 'Modo Apresentação';
+      if (on && document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else if (!on && document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    // Copy Executive Summary
+    document.getElementById('btnCopySummary').addEventListener('click', () => {
+      const enriched = state.providers.map(p => ({ p, m: calcMetrics(p) })).sort((a, b) => b.m.score - a.m.score);
+      const alerts = enriched.filter(x => x.m.hasAlert);
+      const totSpend = enriched.reduce((s, x) => s + x.m.spend, 0);
+      const totHc = enriched.reduce((s, x) => s + x.m.hc, 0);
+      const text = [
+        'RESUMO EXECUTIVO · COCKPIT v5 TERCEIRIZADAS — COMPLEXO VEGA (SFS)',
+        'Cenário ilustrativo editável (#55) · ' + new Date().toLocaleString('pt-BR'),
+        'Gasto Mensal Consolidado: ' + fmtBRL(totSpend) + ' | Headcount: ' + fmtInt(totHc),
+        'Limiares Ativos: Perda <= ' + state.thrLoss.toFixed(1) + '% | Custo <= ' + fmtBRL2(state.thrCost) + '/t',
+        'Alertas Ativos: ' + alerts.length + (alerts.length ? ' (' + alerts.map(a => a.p.name + ' N' + a.m.urgency).join(', ') + ')' : ''),
+        'Top 1 Ranking: ' + enriched[0].p.name + ' (' + enriched[0].m.score + '/100)',
+        'Menor Nota: ' + enriched[enriched.length - 1].p.name + ' (' + enriched[enriched.length - 1].m.score + '/100)',
+        'Veredito Simulador Automação & IA: ' + document.getElementById('simVerdictTitle').textContent
+      ].join('\n');
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      showToast('Resumo executivo copiado');
+    });
+
+    // Terms modal
+    document.getElementById('btnTerms').addEventListener('click', () => document.getElementById('termsModal').classList.add('open'));
+    document.getElementById('btnCloseTerms').addEventListener('click', () => document.getElementById('termsModal').classList.remove('open'));
+    document.getElementById('termsModal').addEventListener('click', e => {
+      if (e.target.id === 'termsModal') e.target.classList.remove('open');
+    });
+
+    // Hash deep-link to v6 hooks
+    if (location.hash && location.hash.startsWith('#v6-')) {
+      activateTab('ganchos');
+    }
+
+    if (state.savedAt) {
+      document.getElementById('lastSavedLabel').textContent = 'Salvo às ' + state.savedAt;
+    }
+    document.getElementById('thrLoss').value = String(state.thrLoss);
+    document.getElementById('thrCost').value = String(state.thrCost);
+    renderAll();
+  </script>
+  <script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
+</body>
+</html>
