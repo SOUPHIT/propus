@@ -315,6 +315,41 @@
       background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 0.65rem 0.75rem;
     }
 
+
+    /* Equilíbrio Financeiro por Contrato */
+    .eq-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 1rem; }
+    .eq-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+    .eq-bar {
+      display: flex; width: 100%; height: 18px; border-radius: 999px; overflow: hidden;
+      background: var(--surface-3); border: 1px solid var(--border); margin: 0.45rem 0 0.35rem;
+    }
+    .eq-bar span { display: block; height: 100%; }
+    .eq-seg-folha { background: #3B82A8; }
+    .eq-seg-mat { background: #C9842A; }
+    .eq-seg-margem { background: #2F9E62; }
+    .eq-seg-deficit { background: #7A2E3A; }
+    .eq-legend { display: flex; flex-wrap: wrap; gap: 0.55rem 0.9rem; font-size: 0.74rem; color: var(--muted); }
+    .eq-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 0.28rem; }
+    .seal-ok {
+      display: inline-flex; align-items: center; padding: 0.18rem 0.5rem; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 700; white-space: nowrap;
+      color: #BBF7D0; background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.42);
+    }
+    .seal-bad {
+      display: inline-flex; align-items: center; padding: 0.18rem 0.5rem; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 700; white-space: nowrap;
+      color: #F3D0D6; background: #4A1C28; border: 1px solid #7A3142;
+    }
+    .seal-warn {
+      display: inline-flex; align-items: center; padding: 0.18rem 0.5rem; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 700; white-space: nowrap;
+      color: #FDE68A; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+    tr.eq-row-bad td { box-shadow: inset 3px 0 0 #7A3142; }
+    tr.eq-row-ok td { box-shadow: inset 3px 0 0 rgba(34, 197, 94, 0.55); }
+    .eq-mini { width: 108px; padding: 0.32rem 0.4rem; border-radius: 7px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-size: 0.78rem; }
+    @media (max-width: 1080px) { .eq-grid, .eq-fields { grid-template-columns: 1fr; } }
+
     /* Ranking Table */
     .table-wrap { width: 100%; overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--border); }
     table { width: 100%; border-collapse: collapse; min-width: 780px; font-size: 0.82rem; }
@@ -523,6 +558,7 @@
       <button class="tab-btn" data-tab="terceirizadas" type="button">2. Painel por Terceirizada <span class="tab-badge mono" id="badgeSelected">Sankyu</span></button>
       <button class="tab-btn" data-tab="simulador" type="button">3. Manter × Automação &amp; IA <span class="tab-badge mono" id="badgeVerdict">—</span></button>
       <button class="tab-btn" data-tab="tendencias" type="button">4. Tendências 7d / 30d <span class="tab-badge mono" id="badgeTrend">7d</span></button>
+      <button class="tab-btn" data-tab="equilibrio" type="button">6. Equilíbrio Financeiro <span class="tab-badge mono" id="badgeEq">—</span></button>
       <button class="tab-btn" data-tab="ganchos" type="button">5. Mapeamento Público &amp; Ganchos v6 <span class="tab-badge mono">5 APIs</span></button>
     </nav>
 
@@ -841,6 +877,128 @@
       </div>
     </section>
 
+
+    <!-- ABA 6: EQUILÍBRIO FINANCEIRO POR CONTRATO -->
+    <section class="tab-panel" id="tab-equilibrio">
+      <div class="card" id="equilibrio-financeiro">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Equilíbrio Financeiro por Contrato (Faturamento Vega × Contrato Pago × Custos da Terceirizada)</h2>
+            <p class="card-desc">Cenário Editável / Ilustrativo (#55 — digite o faturamento mensal real da unidade). Todos os valores abaixo são premissas ilustrativas editáveis e não representam faturamento, contratos ou custos reais da planta.</p>
+          </div>
+          <span class="pill pill-info">#55 · 100% editável</span>
+        </div>
+
+        <div class="eq-grid">
+          <div style="display:flex;flex-direction:column;gap:0.75rem;">
+            <div class="field-group">
+              <label for="eqFaturamento">Faturamento Mensal da Unidade Vega (R$/mês) · Cenário Editável / Ilustrativo (#55 — digite o faturamento mensal real da unidade)</label>
+              <input id="eqFaturamento" type="number" min="0" step="100000" value="180000000" />
+            </div>
+            <div class="comp-box">
+              <div class="kpi-label">Prestadora em análise</div>
+              <div style="font-weight:700;margin-top:0.2rem;" id="eqSelName">—</div>
+            </div>
+            <div class="eq-fields">
+              <div class="field-group">
+                <label for="eqContrato">Valor pago por mês no contrato pela contratante (R$/mês)</label>
+                <input id="eqContrato" type="number" min="0" step="5000" />
+              </div>
+              <div class="field-group">
+                <label for="eqFolha">Gasto mensal da terceirizada com contratação/folha e encargos (R$/mês)</label>
+                <input id="eqFolha" type="number" min="0" step="5000" />
+              </div>
+              <div class="field-group">
+                <label for="eqMateriais">Gasto mensal da terceirizada com materiais, insumos e equipamentos (R$/mês)</label>
+                <input id="eqMateriais" type="number" min="0" step="5000" />
+              </div>
+              <div class="field-group">
+                <label>Sincronização</label>
+                <div class="comp-box" style="font-size:0.76rem;color:var(--muted);">O valor pago no contrato é o mesmo <strong style="color:var(--ink);">gasto mensal</strong> do painel da terceirizada. Editar um atualiza o outro.</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:0.7rem;">
+            <div class="computed-strip" style="margin-top:0;padding-top:0;border-top:0;grid-template-columns:repeat(2,minmax(0,1fr));">
+              <div class="comp-box">
+                <div class="kpi-label">Peso do contrato no faturamento</div>
+                <div class="kpi-val mono" id="eqPesoInd">0%</div>
+                <div class="kpi-sub" id="eqPesoCons">Consolidado 12 frentes: 0%</div>
+              </div>
+              <div class="comp-box">
+                <div class="kpi-label">Custo operacional direto</div>
+                <div class="kpi-val mono" id="eqCustoDir">R$ 0</div>
+                <div class="kpi-sub">Folha/encargos + materiais</div>
+              </div>
+              <div class="comp-box">
+                <div class="kpi-label">Margem / folga estimada</div>
+                <div class="kpi-val mono" id="eqMargem">R$ 0</div>
+                <div class="kpi-sub" id="eqMargemPct">0%</div>
+              </div>
+              <div class="comp-box">
+                <div class="kpi-label">Ponto de equilíbrio</div>
+                <div class="kpi-val mono" id="eqBreakEven" style="font-size:1rem;">—</div>
+                <div class="kpi-sub" id="eqBreakEvenSub">Contrato necessário = folha + materiais</div>
+              </div>
+            </div>
+
+            <div class="comp-box">
+              <div class="kpi-label">Barra de equilíbrio financeiro · Folha × Materiais × Margem</div>
+              <div class="eq-bar" id="eqBar" aria-hidden="true"></div>
+              <div class="eq-legend">
+                <span><i class="eq-seg-folha"></i>Folha / funcionários</span>
+                <span><i class="eq-seg-mat"></i>Materiais / insumos</span>
+                <span><i class="eq-seg-margem"></i>Margem da terceirizada</span>
+                <span><i class="eq-seg-deficit"></i>Déficit (custo acima do contrato)</span>
+              </div>
+            </div>
+
+            <div class="verdict-box" id="eqVerdictBox">
+              <span class="pill pill-accent" style="width:fit-content;" id="eqVerdictPill">Veredito de equilíbrio</span>
+              <h3 style="font-size:1.15rem;" id="eqVerdictTitle">—</h3>
+              <p style="font-size:0.82rem;color:#DCE6F2;" id="eqVerdictDesc">—</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Matriz Comparativa ao Vivo das 12 Prestadoras</h2>
+            <p class="card-desc">Lado a lado: valor mensal pago pela ArcelorMittal no contrato, custo da terceirizada (folha/encargos + materiais), margem de lucro (R$/mês e %) e selo de veredito. No cenário ilustrativo inicial (#55), exatamente 2 slots editáveis aparecem inviáveis — nenhuma empresa real nomeada recebe prejuízo fictício.</p>
+          </div>
+          <span class="pill" id="eqMatrixCount">10 viáveis · 2 inviáveis</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Prestadora / Frente</th>
+                <th>Contrato pago (R$/mês)</th>
+                <th>Folha + encargos</th>
+                <th>Materiais + insumos</th>
+                <th>Custo da terceirizada</th>
+                <th>Margem (R$/mês)</th>
+                <th>Margem (%)</th>
+                <th>Peso no faturamento</th>
+                <th>Veredito</th>
+              </tr>
+            </thead>
+            <tbody id="eqMatrixBody"></tbody>
+          </table>
+        </div>
+        <div class="computed-strip">
+          <div class="comp-box"><div class="kpi-label">Faturamento Vega digitado</div><div class="kpi-val mono" id="eqConsFat">R$ 0</div></div>
+          <div class="comp-box"><div class="kpi-label">Total pago em contratos</div><div class="kpi-val mono" id="eqConsContratos">R$ 0</div></div>
+          <div class="comp-box"><div class="kpi-label">% dos contratos sobre faturamento</div><div class="kpi-val mono" id="eqConsPeso">0%</div></div>
+          <div class="comp-box"><div class="kpi-label">Custo direto consolidado</div><div class="kpi-val mono" id="eqConsCusto">R$ 0</div></div>
+          <div class="comp-box"><div class="kpi-label">Margem média estimada</div><div class="kpi-val mono" id="eqConsMargem">0%</div></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ABA 5: MAPEAMENTO PÚBLICO & GANCHOS V6 -->
     <section class="tab-panel" id="tab-ganchos">
       <div class="card">
@@ -963,73 +1121,85 @@
         id: 'sankyu', name: 'Sankyu S/A (Filial SFS)', scope: 'Expedição & Movimentação de Bobinas',
         origin: 'public', sourceLabel: 'Fonte Pública · BR-280 km 11',
         expedidas: 1850, embaladas: 1820, avariadas: 14, perdidas: 3, certasLocal: 1828, pesoMedio: 20,
-        gastoMensal: 980000, headcount: 115
+        gastoMensal: 980000, headcount: 115,
+        folhaMensal: 510000, materiaisMensal: 274000
       },
       {
         id: 'veolia', name: 'Veolia / CLE Brasil', scope: 'Utilities & Multisserviços Industriais',
         origin: 'public', sourceLabel: 'Fonte Pública · BR-280 km 11',
         expedidas: 1600, embaladas: 1600, avariadas: 9, perdidas: 2, certasLocal: 1586, pesoMedio: 20,
-        gastoMensal: 840000, headcount: 78
+        gastoMensal: 840000, headcount: 78,
+        folhaMensal: 437000, materiaisMensal: 235000
       },
       {
         id: 'grsa', name: 'GR Serviços e Alimentação (GRSA)', scope: 'Alimentação Industrial / Refeitório',
         origin: 'public', sourceLabel: 'Fonte Pública · BR-280 km 11',
         expedidas: 1200, embaladas: 1200, avariadas: 6, perdidas: 1, certasLocal: 1192, pesoMedio: 20,
-        gastoMensal: 460000, headcount: 54
+        gastoMensal: 460000, headcount: 54,
+        folhaMensal: 248000, materiaisMensal: 124000
       },
       {
         id: 'sms', name: 'SMS group (Suporte de Linha)', scope: 'Engenharia & Assistência Técnica CMC',
         origin: 'public', sourceLabel: 'Fonte Pública · Comunicado Vega',
         expedidas: 1420, embaladas: 1405, avariadas: 8, perdidas: 1, certasLocal: 1408, pesoMedio: 20,
-        gastoMensal: 790000, headcount: 34
+        gastoMensal: 790000, headcount: 34,
+        folhaMensal: 395000, materiaisMensal: 221000
       },
       {
         id: 'ferrovia', name: 'Operação Ferroviária Malha Sul', scope: 'Escoamento Ferroviário SFS ↔ Araucária',
         origin: 'public', sourceLabel: 'Fonte Pública · ND+ Mai/2025',
         expedidas: 980, embaladas: 970, avariadas: 11, perdidas: 4, certasLocal: 960, pesoMedio: 20,
-        gastoMensal: 620000, headcount: 28
+        gastoMensal: 620000, headcount: 28,
+        folhaMensal: 322000, materiaisMensal: 174000
       },
       {
         id: 'slot-embalagem', name: 'Slot #55 · Embalagem & Arqueamento', scope: 'Embalagem, Filme, Aço & Etiquetagem',
         origin: 'slot', sourceLabel: 'Slot Exemplo Editável (#55)',
         expedidas: 1540, embaladas: 1525, avariadas: 26, perdidas: 6, certasLocal: 1495, pesoMedio: 20,
-        gastoMensal: 710000, headcount: 68
+        gastoMensal: 710000, headcount: 68,
+        folhaMensal: 369000, materiaisMensal: 199000
       },
       {
         id: 'slot-patio', name: 'Slot #55 · Movimentação de Pátio', scope: 'Pontes Rolantes, Empilhadeiras & Endereçamento',
         origin: 'slot', sourceLabel: 'Slot Exemplo Editável (#55)',
         expedidas: 1380, embaladas: 1360, avariadas: 19, perdidas: 9, certasLocal: 1332, pesoMedio: 20,
-        gastoMensal: 740000, headcount: 62
+        gastoMensal: 740000, headcount: 62,
+        folhaMensal: 429000, materiaisMensal: 370000
       },
       {
         id: 'slot-rodoviario', name: 'Slot #55 · Transporte Rodoviário', scope: 'Carregamento & Peação de Bobinas BR-280',
         origin: 'slot', sourceLabel: 'Slot Exemplo Editável (#55)',
         expedidas: 1720, embaladas: 1705, avariadas: 31, perdidas: 8, certasLocal: 1664, pesoMedio: 20,
-        gastoMensal: 1180000, headcount: 84
+        gastoMensal: 1180000, headcount: 84,
+        folhaMensal: 732000, materiaisMensal: 590000
       },
       {
         id: 'slot-mecanica', name: 'Slot #55 · Manutenção Mecânica', scope: 'Caldeiraria, Rolos & Preventiva de Linha',
         origin: 'slot', sourceLabel: 'Slot Exemplo Editável (#55)',
         expedidas: 1100, embaladas: 1100, avariadas: 12, perdidas: 2, certasLocal: 1084, pesoMedio: 20,
-        gastoMensal: 690000, headcount: 48
+        gastoMensal: 690000, headcount: 48,
+        folhaMensal: 359000, materiaisMensal: 193000
       },
       {
         id: 'slot-eletrica', name: 'Slot #55 · Elétrica & Instrumentação', scope: 'Automação de Campo, Sensores & Painéis',
         origin: 'slot', sourceLabel: 'Slot Exemplo Editável (#55)',
         expedidas: 1050, embaladas: 1050, avariadas: 7, perdidas: 2, certasLocal: 1039, pesoMedio: 20,
-        gastoMensal: 580000, headcount: 36
+        gastoMensal: 580000, headcount: 36,
+        folhaMensal: 302000, materiaisMensal: 162000
       },
       {
         id: 'slot-seguranca', name: 'Slot #55 · Segurança & Portaria SSMA', scope: 'Controle de Acesso, Balança & Ronda',
         origin: 'slot', sourceLabel: 'Slot Exemplo Editável (#55)',
         expedidas: 1250, embaladas: 1250, avariadas: 5, perdidas: 2, certasLocal: 1242, pesoMedio: 20,
-        gastoMensal: 430000, headcount: 52
+        gastoMensal: 430000, headcount: 52,
+        folhaMensal: 224000, materiaisMensal: 120000
       },
       {
         id: 'slot-limpeza', name: 'Slot #55 · Limpeza Industrial', scope: 'Conservação de Galpões, Pátios & Resíduos',
         origin: 'slot', sourceLabel: 'Slot Exemplo Editável (#55)',
         expedidas: 960, embaladas: 960, avariadas: 8, perdidas: 3, certasLocal: 946, pesoMedio: 20,
-        gastoMensal: 340000, headcount: 44
+        gastoMensal: 340000, headcount: 44,
+        folhaMensal: 177000, materiaisMensal: 95000
       }
     ];
 
@@ -1042,6 +1212,7 @@
       simScope: 'selected',
       trendPeriod: 7,
       trendScope: 'selected',
+      faturamentoVega: 180000000,
       savedAt: null
     };
 
@@ -1054,6 +1225,16 @@
         }
       }
     } catch (_) {}
+
+    function ensureFinanceFields() {
+      if (state.faturamentoVega == null || !Number.isFinite(Number(state.faturamentoVega))) state.faturamentoVega = 180000000;
+      state.providers.forEach(p => {
+        const def = DEFAULT_PROVIDERS.find(d => d.id === p.id);
+        if (p.folhaMensal == null || !Number.isFinite(Number(p.folhaMensal))) p.folhaMensal = def ? def.folhaMensal : 0;
+        if (p.materiaisMensal == null || !Number.isFinite(Number(p.materiaisMensal))) p.materiaisMensal = def ? def.materiaisMensal : 0;
+      });
+    }
+    ensureFinanceFields();
 
     const fmtInt = n => Math.round(n).toLocaleString('pt-BR');
     const fmtBRL = n => 'R$ ' + Math.round(n).toLocaleString('pt-BR');
@@ -1120,6 +1301,7 @@
       state.providers = JSON.parse(JSON.stringify(DEFAULT_PROVIDERS));
       state.thrLoss = 1.8;
       state.thrCost = 42;
+      state.faturamentoVega = 180000000;
       state.savedAt = null;
       try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
       document.getElementById('thrLoss').value = String(state.thrLoss);
@@ -1134,6 +1316,132 @@
     });
     renderAll();
       showToast('Cenário ilustrativo padrão restaurado');
+    }
+
+
+    function calcFinance(p) {
+      const contrato = Math.max(0, Number(p.gastoMensal) || 0);
+      const folha = Math.max(0, Number(p.folhaMensal) || 0);
+      const materiais = Math.max(0, Number(p.materiaisMensal) || 0);
+      const custo = folha + materiais;
+      const margem = contrato - custo;
+      const margemPct = contrato > 0 ? (margem / contrato) * 100 : (custo > 0 ? -100 : 0);
+      const fat = Math.max(0, Number(state.faturamentoVega) || 0);
+      const peso = fat > 0 ? (contrato / fat) * 100 : 0;
+      const inviavel = custo > contrato;
+      let nivel = 'ok';
+      let selo = 'Viável · Margem Positiva';
+      let veredito = 'Equilíbrio saudável — vale manter a terceirizada.';
+      if (inviavel) {
+        nivel = 'bad';
+        selo = 'Inviável · Prejuízo / Desequilíbrio';
+        veredito = 'Desequilíbrio relevante — vale avaliar internalização com Automação & IA Especializada.';
+      } else if (margemPct < 8) {
+        nivel = 'warn';
+        selo = 'Atenção · Renegociar';
+        veredito = 'Zona de atenção/renegociação — custo ou margem desbalanceada.';
+      }
+      return { contrato, folha, materiais, custo, margem, margemPct, peso, inviavel, nivel, selo, veredito };
+    }
+
+    function renderFinance() {
+      const fatEl = document.getElementById('eqFaturamento');
+      if (!fatEl) return;
+      if (document.activeElement !== fatEl) fatEl.value = String(state.faturamentoVega ?? 180000000);
+
+      const sel = state.providers.find(x => x.id === state.selectedId) || state.providers[0];
+      const f = calcFinance(sel);
+      document.getElementById('eqSelName').textContent = sel.name + ' · ' + sel.scope;
+
+      const setIf = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && document.activeElement !== el) el.value = String(val);
+      };
+      setIf('eqContrato', sel.gastoMensal);
+      setIf('eqFolha', sel.folhaMensal);
+      setIf('eqMateriais', sel.materiaisMensal);
+
+      const all = state.providers.map(p => ({ p, f: calcFinance(p) }));
+      const totContrato = all.reduce((s, x) => s + x.f.contrato, 0);
+      const totCusto = all.reduce((s, x) => s + x.f.custo, 0);
+      const totMargem = totContrato - totCusto;
+      const fat = Math.max(0, Number(state.faturamentoVega) || 0);
+      const pesoCons = fat > 0 ? (totContrato / fat) * 100 : 0;
+      const margemMedia = totContrato > 0 ? (totMargem / totContrato) * 100 : 0;
+      const inviaveis = all.filter(x => x.f.inviavel).length;
+      const viaveis = all.length - inviaveis;
+
+      document.getElementById('eqPesoInd').textContent = fmtPct(f.peso);
+      document.getElementById('eqPesoCons').textContent = 'Consolidado 12 frentes: ' + fmtPct(pesoCons);
+      document.getElementById('eqCustoDir').textContent = fmtBRL(f.custo);
+      document.getElementById('eqMargem').textContent = (f.margem >= 0 ? '+' : '') + fmtBRL(f.margem);
+      document.getElementById('eqMargem').style.color = f.inviavel ? '#E7B7C0' : '#86EFAC';
+      document.getElementById('eqMargemPct').textContent = fmtPct(f.margemPct) + ' sobre o contrato';
+      document.getElementById('eqBreakEven').textContent = f.inviavel ? 'Abaixo do ponto de equilíbrio' : (f.margem === 0 ? 'No ponto de equilíbrio' : 'Acima do ponto de equilíbrio');
+      document.getElementById('eqBreakEvenSub').textContent = 'Equilíbrio quando o contrato cobre ' + fmtBRL(f.custo) + ' (folha + materiais)';
+
+      const base = Math.max(f.contrato, f.custo, 1);
+      const wFolha = (f.folha / base) * 100;
+      const wMat = (f.materiais / base) * 100;
+      const wMargem = f.margem > 0 ? (f.margem / base) * 100 : 0;
+      const wDef = f.margem < 0 ? ((f.custo - f.contrato) / base) * 100 : 0;
+      document.getElementById('eqBar').innerHTML =
+        '<span class="eq-seg-folha" style="width:' + wFolha.toFixed(2) + '%"></span>' +
+        '<span class="eq-seg-mat" style="width:' + wMat.toFixed(2) + '%"></span>' +
+        (wMargem > 0 ? '<span class="eq-seg-margem" style="width:' + wMargem.toFixed(2) + '%"></span>' : '') +
+        (wDef > 0 ? '<span class="eq-seg-deficit" style="width:' + wDef.toFixed(2) + '%"></span>' : '');
+
+      const pill = document.getElementById('eqVerdictPill');
+      pill.className = f.nivel === 'bad' ? 'seal-bad' : f.nivel === 'warn' ? 'seal-warn' : 'seal-ok';
+      pill.textContent = f.selo;
+      document.getElementById('eqVerdictTitle').textContent = f.veredito;
+      document.getElementById('eqVerdictDesc').textContent = f.inviavel
+        ? 'O custo direto (' + fmtBRL(f.custo) + ') supera o contrato pago (' + fmtBRL(f.contrato) + '). Margem estimada ' + fmtBRL(f.margem) + ' (' + fmtPct(f.margemPct) + '). Simulação ilustrativa #55.'
+        : 'Contrato pago ' + fmtBRL(f.contrato) + ' cobre folha + materiais (' + fmtBRL(f.custo) + '), com folga de ' + fmtBRL(f.margem) + ' (' + fmtPct(f.margemPct) + '). Simulação ilustrativa #55.';
+
+      document.getElementById('badgeEq').textContent = inviaveis + ' inviáv.';
+      document.getElementById('eqMatrixCount').textContent = viaveis + ' viáveis · ' + inviaveis + ' inviáveis';
+      document.getElementById('eqMatrixCount').className = 'pill ' + (inviaveis ? 'pill-warn' : 'pill-ok');
+
+      const body = document.getElementById('eqMatrixBody');
+      const active = document.activeElement;
+      const activeKey = active && active.getAttribute ? active.getAttribute('data-eq-key') : null;
+      const activeId = active && active.getAttribute ? active.getAttribute('data-eq-id') : null;
+
+      body.innerHTML = all.map(({ p, f: row }) => {
+        const seal = row.inviavel
+          ? '<span class="seal-bad">Inviável · Prejuízo / Desequilíbrio</span>'
+          : '<span class="seal-ok">Viável · Margem Positiva</span>';
+        const note = row.inviavel
+          ? '<div style="font-size:0.7rem;color:#E7B7C0;margin-top:0.2rem;">Avaliar internalização com Automação &amp; IA Especializada</div>'
+          : '<div style="font-size:0.7rem;color:#BBF7D0;margin-top:0.2rem;">Vale manter a terceirizada</div>';
+        return '<tr class="' + (row.inviavel ? 'eq-row-bad' : 'eq-row-ok') + '" data-eq-row="' + p.id + '">' +
+          '<td><strong>' + p.name + '</strong><div style="font-size:0.72rem;color:var(--muted);">' + (p.origin === 'public' ? 'Fonte pública' : 'Slot Exemplo Editável (#55)') + '</div></td>' +
+          '<td><input class="eq-mini mono" type="number" min="0" step="5000" data-eq-id="' + p.id + '" data-eq-key="gastoMensal" value="' + row.contrato + '" aria-label="Contrato pago ' + p.name + '" /></td>' +
+          '<td><input class="eq-mini mono" type="number" min="0" step="5000" data-eq-id="' + p.id + '" data-eq-key="folhaMensal" value="' + row.folha + '" aria-label="Folha ' + p.name + '" /></td>' +
+          '<td><input class="eq-mini mono" type="number" min="0" step="5000" data-eq-id="' + p.id + '" data-eq-key="materiaisMensal" value="' + row.materiais + '" aria-label="Materiais ' + p.name + '" /></td>' +
+          '<td class="mono">' + fmtBRL(row.custo) + '</td>' +
+          '<td class="mono" style="color:' + (row.inviavel ? '#E7B7C0' : '#86EFAC') + ';">' + (row.margem >= 0 ? '+' : '') + fmtBRL(row.margem) + '</td>' +
+          '<td class="mono">' + fmtPct(row.margemPct) + '</td>' +
+          '<td class="mono">' + fmtPct(row.peso) + '</td>' +
+          '<td>' + seal + note + '</td>' +
+        '</tr>';
+      }).join('');
+
+      if (activeKey && activeId) {
+        const again = body.querySelector('[data-eq-id="' + activeId + '"][data-eq-key="' + activeKey + '"]');
+        if (again) {
+          again.focus();
+          const len = String(again.value).length;
+          try { again.setSelectionRange(len, len); } catch (_) {}
+        }
+      }
+
+      document.getElementById('eqConsFat').textContent = fmtBRL(fat);
+      document.getElementById('eqConsContratos').textContent = fmtBRL(totContrato);
+      document.getElementById('eqConsPeso').textContent = fmtPct(pesoCons);
+      document.getElementById('eqConsCusto').textContent = fmtBRL(totCusto);
+      document.getElementById('eqConsMargem').textContent = fmtPct(margemMedia);
     }
 
     function renderAll() {
@@ -1284,6 +1592,7 @@
 
       renderSimulator(enriched, sel, sm);
       renderTrends(enriched, sel, sm);
+      renderFinance();
     }
 
     function renderSimulator(enriched, sel, sm) {
@@ -1511,6 +1820,35 @@
       document.getElementById(id).addEventListener('input', renderAll);
     });
 
+
+    document.getElementById('eqFaturamento').addEventListener('input', e => {
+      state.faturamentoVega = Math.max(0, Number(e.target.value) || 0);
+      renderAll();
+    });
+    const bindEq = (id, field) => {
+      document.getElementById(id).addEventListener('input', e => {
+        const sel = state.providers.find(x => x.id === state.selectedId);
+        if (!sel) return;
+        sel[field] = Math.max(0, Number(e.target.value) || 0);
+        renderAll();
+      });
+    };
+    bindEq('eqContrato', 'gastoMensal');
+    bindEq('eqFolha', 'folhaMensal');
+    bindEq('eqMateriais', 'materiaisMensal');
+    document.getElementById('eqMatrixBody').addEventListener('input', e => {
+      const t = e.target;
+      if (!t || !t.getAttribute) return;
+      const id = t.getAttribute('data-eq-id');
+      const key = t.getAttribute('data-eq-key');
+      if (!id || !key) return;
+      const p = state.providers.find(x => x.id === id);
+      if (!p) return;
+      p[key] = Math.max(0, Number(t.value) || 0);
+      state.selectedId = id;
+      renderAll();
+    });
+
     document.getElementById('btnSaveAll').addEventListener('click', saveState);
     document.getElementById('btnSaveInline').addEventListener('click', saveState);
     document.getElementById('btnResetAll').addEventListener('click', resetState);
@@ -1541,7 +1879,17 @@
         'Alertas Ativos: ' + alerts.length + (alerts.length ? ' (' + alerts.map(a => a.p.name + ' N' + a.m.urgency).join(', ') + ')' : ''),
         'Top 1 Ranking: ' + enriched[0].p.name + ' (' + enriched[0].m.score + '/100)',
         'Menor Nota: ' + enriched[enriched.length - 1].p.name + ' (' + enriched[enriched.length - 1].m.score + '/100)',
-        'Veredito Simulador Automação & IA: ' + document.getElementById('simVerdictTitle').textContent
+        'Veredito Simulador Automação & IA: ' + document.getElementById('simVerdictTitle').textContent,
+        (function() {
+          const rows = state.providers.map(p => calcFinance(p));
+          const totC = rows.reduce((s, r) => s + r.contrato, 0);
+          const totK = rows.reduce((s, r) => s + r.custo, 0);
+          const fat = Math.max(0, Number(state.faturamentoVega) || 0);
+          const peso = fat > 0 ? (totC / fat) * 100 : 0;
+          const margem = totC > 0 ? ((totC - totK) / totC) * 100 : 0;
+          const inv = rows.filter(r => r.inviavel).length;
+          return 'Equilíbrio Financeiro (#55): Faturamento Vega ' + fmtBRL(fat) + ' | Total pago em contratos ' + fmtBRL(totC) + ' | Peso sobre faturamento ' + fmtPct(peso) + ' | Margem média estimada ' + fmtPct(margem) + ' | Inviáveis: ' + inv;
+        })()
       ].join('\n');
       if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
       showToast('Resumo executivo copiado');
@@ -1557,6 +1905,9 @@
     // Hash deep-link to v6 hooks
     if (location.hash && location.hash.startsWith('#v6-')) {
       activateTab('ganchos');
+    }
+    if (location.hash === '#equilibrio-financeiro' || location.hash === '#equilibrio') {
+      activateTab('equilibrio');
     }
 
     if (state.savedAt) {
