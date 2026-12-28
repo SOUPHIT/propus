@@ -1,0 +1,224 @@
+P R O P U S · P R O P U S . I A . B R 	R I C A R D O R Ü C K E R T · E N G E N H A R I A D E P R O M P T E I A E S P E C I A L I Z A D A
+D O C U M E N T O - M Ã E · F E C H A M E N T O V 7
+Ecossistema Vega: auditoria de fechamento e
+Inteligência de Portaria
+Complexo Industrial Vega · São Francisco do Sul/SC. Auditoria completa da v1 à v6 e novo Módulo de
+Inteligência de Portaria, Balança e Fluxo Completo de Veículos em padrões abertos.
+v7 FECHADA 27/12/2026 · horário de Brasília Sigilo industrial #58 LGPD · aprovação humana
+V E R E D I T O F I N A L D A V 7
+v7 FECHADA. Site Showcase, Cockpit Operacional Vega 8 abas e Cockpit de Terceirizadas 6 abas auditados ao vivo em 1440900 e
+390844. Foram aplicadas 5 correções cirúrgicas em 2 páginas, retestadas e republicadas (commit 6d352ee). A Diretriz v6 foi conferida
+somente em leitura.
+01 Três números-chave da auditoria
+3
+Superfícies auditadas
+Site, Cockpit Vega e Cockpit de Terceirizadas,
+em desktop e celular, mais a Diretriz v6 em
+leitura.
+5
+Correções cirúrgicas
+Validação de expedidas, headcount e peso;
+ícone que gerava 404; limites do campo
+Bobinas Norsul; overflow de 11 px na aba
+Mercado.
+0
+NaN / Infinity
+Nenhum campo numérico produz NaN, Infinity
+ou negativo indevido após as correções.
+02 Critério objetivo de pronto
+Critério 	Resultado
+Zero bug visível: console, imagens quebradas, overflow horizontal Atendido após correções 0 erros de console, 0 imagens quebradas, 0 overflow em 1440 e 390
+Zero campo sem validação 	Atendido: vazio, negativo, zero e número alto testados
+Todos os limiares com alerta testado 	Perda %, custo/t, margem negativa de contrato, atraso e atenção Norsul disparam e voltam ao normal
+Blindagem, copyright e sigilo #58 	propus-shield-v1 ativo nas 3 páginas; Lei 9.610/98 sem identificadores pessoais ou cadastrais
+R E C O M E N D A Ç Ã O E M 1 F R A S E
+Manter a v7 como versão fechada de referência e tratar o módulo de portaria como extensão planejada da v6, iniciando por um piloto em
+um único ponto genérico.
+03 Escopo do novo módulo
+O Módulo de Inteligência de Portaria, Balança e Fluxo Completo de Veículos organiza a chegada, a pesagem, a operação e a saída de cada classe de
+veículo no Complexo Vega, com padrões abertos ONVIF, RTSP, LPR/ANPR e UVSS, sem dependência de fornecedor único. É arquitetura conceitual:
+nada está conectado a câmeras ou em produção.
+PRÉVIA EXCLUS
+IVA · PROPUS
+ 
+· propus
+.ia.br
+© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida 	Documento-Mãe v7 · Vega · 1/5
+
+-- 1 of 5 --
+
+04 Mantido (passou sem alteração)
+Superfície Verificado 	Evidência
+Site v5 	Bobina por milimetragem 	0,5 / 0,8 / 1,5 / 3,0 mm → 4.246 / 2.654 / 1.415 / 708 m; slider 0%100%; diâmetro externo de 1.721 a 521 mm; Corte Real
+101 no canvas; desenrolar automático avança e pausa
+Site v5 	Rota Norsul e linha tipo Galva 	5 etapas trocam título e selo; Play/Pausa; 0,5 / 1 / 2; canvas animando
+Site v5 	TCO, Portal B2B, Benchmark, Segurança
+Pré-Visita
+Presentes e funcionais; nuvens apenas nas fotos externas com céu
+Cockpit Vega 8 abas, Modo Apresentação, resumo,
+gancho V5V6
+Todas abrem; apresentação entra e sai; resumo inclui Norsul; link do gancho HTTP 200
+Cockpit Vega Alertas Norsul 	Atraso → alerta crítico; Atenção → monitoramento; retorno → “Janela marítima regular · 0 atrasosˮ
+Terceirizadas 6 abas e Aba 6 	Matriz com 12 frentes: 10 viáveis (verde) e 2 inviáveis (vinho, slots ilustrativos)
+Terceirizadas Faturamento e valores de contrato 	Vazio, 500 e 0 → peso 0,00%, sem divisão por zero
+Terceirizadas Limiares e margem negativa 	Estrito → 12 alertas; frouxo → 0; padrão → 3. Custo acima do contrato → linha vinho e “3 inviáv.ˮ
+Terceirizadas Simulador, ranking, resumo 	Payback “Sem retornoˮ quando não há economia; ranking com 12 linhas; resumo inclui o equilíbrio financeiro
+Diretriz v6 Somente leitura 	Documento técnico e PDF executivo de 4 páginas existem; LGPD, anonimização e Fila de Aprovação Humana presentes
+05 Corrigido
+# Onde 	Falha 	Correção
+1 Terceirizadas · Editor Expedidas vazio, 500 ou 0 tratado como 1: perda de 1.700,00% e alerta
+falso
+Expedidas 0  0,00% e R$ 0,00/t; guardas nos KPIs consolidados e
+tendências
+2 Terceirizadas · Editor Headcount 0 tratado como 1; peso 0 voltava a 20 t 	Produtividade 0,0 e custo/t 0,00 quando o valor é 0
+3 Terceirizadas · console 404 intermitente de /favicon.ico 	Ícone embutido, igual às outras páginas
+4 Cockpit Vega · Norsul Bobinas aceitava 500, 999999 e 12,5 	Limite 0600 e valor inteiro no próprio campo
+5 Cockpit Vega ·
+Mercado
+Em 390 px, página 11 px mais larga que a tela 	Cartão limitado à largura; rolagem só dentro da tabela
+Publicação das correções: commit 6d352eee58f200283c72f5d7290fc412cbca2353 em SOUPHIT/propus (main). O site não precisou de alteração.
+06 Pausado / fora do escopo v7
+Integração real com ERP/MES, balança, portaria e câmeras: pertence à implantação da v6.
+Dados reais de contratos, folha e faturamento: campos seguem abertos para preenchimento autorizado; valores atuais são ilustrativos.
+PRÉVIA EXCLUS
+IVA · PROPUS
+ 
+· propus
+.ia.br
+© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida 	Documento-Mãe v7 · Vega · 2/5
+
+-- 2 of 5 --
+
+07 Módulo de Portaria · taxonomia de veículos e fornecedores
+Classe 	Finalidade 	O que o sistema observa
+Carretas e bitrens de bobinas de aço Entrada de matéria-prima e expedição de bobinas acabadas Conferência de amarração, peso na balança e tempo de permanência
+Ônibus e vans de colaboradores 	Chegada e saída por turno 	Faixa dedicada, fluxo por turno, contagem agregada anônima, sem
+biometria facial
+Carros leves, utilitários e visitantes Acesso administrativo, técnico e visitas 	Pré-cadastro SSMA, tempo de permanência, estacionamento autorizado
+Caçambas, basculantes e resíduos
+industriais
+Retirada e movimentação de resíduos 	Triagem do resíduo, pesagem na entrada e na saída contra desvio ou
+sobra, rota segregada
+Demais fornecedores e prestadoras Manutenção, insumos químicos e de embalagem,
+alimentação, equipamentos
+Tipo de serviço, janela agendada, documentação SSMA e área
+autorizada
+08 Diagrama do fluxo
+Fluxo de portaria, balança e taxonomia de veículos · nomes genéricos (#58)
+Carretas e bitrens
+de bobinas de aço
+Ônibus e vans
+de colaboradores
+Carros leves, utilitários
+e visitantes
+Caçambas, basculantes
+e resíduos industriais
+Demais fornecedores
+e prestadoras
+Portaria Principal
+de Carga
+LPR com hash · UVSS
+Portaria de Passageiros
+e Visitantes
+Contagem agregada anônima
+Balança Rodoviária
+Entrada/Saída)
+Peso, tara e divergência
+Zonas de Carga/Descarga
+de Bobinas · amarração
+Corredor Porto SFS Norsul
+/ Malha Ferroviária
+Ponto de Triagem de
+Caçambas e Resíduos
+passageiros e visitantes seguem para áreas autorizadas
+Detecção → Classificação N1N4  Resposta Guiada → Rascunho pós-evento → Fila de Aprovação Humana Nível 2 bloqueado) → Registro
+Padrões abertos: ONVIF · RTSP · LPR/ANPR · UVSS
+Nomes arquiteturais genéricos. Nenhum número interno real de portão, baia, balança ou doca é utilizado.
+09 Pontos de leitura
+Portaria Principal de Carga — identificação do veículo de carga e
+direcionamento.
+Portaria de Passageiros e Visitantes — ônibus, vans, carros leves e
+visitantes.
+Balança Rodoviária Entrada/Saída) — peso, tara e divergências.
+Zonas de Carga/Descarga de Bobinas — amarração, tempo de
+operação e liberação.
+Corredor de Integração Porto SFS Norsul / Malha Ferroviária —
+chegada marítima e ferroviária.
+Ponto de Triagem de Caçambas e Resíduos — classificação e pesagem
+de controle.
+PRÉVIA EXCLUS
+IVA · PROPUS
+ 
+· propus
+.ia.br
+© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida 	Documento-Mãe v7 · Vega · 3/5
+
+-- 3 of 5 --
+
+10 Analíticos em padrões abertos
+Analítico 	Função 	Salvaguarda
+LPR/ANPR 	Leitura automática de placas na entrada e na saída 	Placa anonimizada/hash nos relatórios
+Códigos de carga / contêiner / vagão 	Vincular carga, documento e destino 	Sem dado pessoal
+UVSS 	Inspeção sob o veículo nas entradas críticas 	Foco no veículo, não em pessoas
+EPI e zona de risco 	Capacete, colete e presença em área de içamento ou manobra 	Evento de segurança, nunca identificação de pessoa
+Permanência e filas 	Espera por classe de veículo 	Dados agregados
+Divergência de peso 	Comparar entrada, saída e documento 	Alerta para conferência humana
+Base técnica: ONVIF (interoperabilidade de câmeras) e RTSP (transmissão de vídeo), padrões abertos e independentes de fornecedor.
+11 Fluxo de Resposta Guiada a Alertas
+Passo 	O que acontece
+1. Detecção 	O analítico identifica o evento: divergência de peso, amarração pendente, veículo em zona de risco.
+2. Classificação 	Severidade N1 observação, N2 atenção, N3 crítico, N4 emergência.
+3. Resposta guiada Passo a passo sugerido ao operador da portaria ou ao responsável do turno.
+4. Rascunho 	Relatório pós-evento com ocorrido, evidências e ação sugerida, para revisão.
+5. Trava humana 	NÍVEL 2 BLOQUEADO Comunicação externa, bloqueio, penalidade ou registro contratual só com autorização explícita do responsável.
+6. Registro 	Relatório final com trilha de auditoria, após decisão humana.
+12 Conformidade LGPD e Safety Vision
+Rostos borrados por padrão.
+Zero reconhecimento facial sem base legal.
+Zero câmeras em espaços íntimos.
+Zero punição automática: pessoas decidem.
+Contagem de colaboradores agregada e anônima.
+Placas anonimizadas/hash em relatórios.
+PRÉVIA EXCLUS
+IVA · PROPUS
+ 
+· propus
+.ia.br
+© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida 	Documento-Mãe v7 · Vega · 4/5
+
+-- 4 of 5 --
+
+13 Integração com a v6 e roadmap
+14 Links de acesso
+Superfície 	Endereço
+Site Showcase v5 	https://propus.ia.br/previas/arcelormittal-brasil/?v=5
+Cockpit Operacional Vega v5 	https://propus.ia.br/previas/cockpit-arcelormittal-vega/?v=5
+Cockpit de Terceirizadas v5 · Equilíbrio Financeiro 	https://propus.ia.br/previas/cockpit-terceirizadas-vega/?v=5#equilibrio-financeiro
+Documento-Mãe v7 PDF 	https://propus.ia.br/previas/cockpit-terceirizadas-vega/documento-mae-v7-vega-propus.pdf
+V E R E D I T O F I N A L
+v7 FECHADA. O ecossistema v1–v6 está auditado e corrigido; o módulo de portaria fica documentado como extensão planejada, com
+anonimização por padrão e aprovação humana obrigatória.
+Propus · Ricardo Rückert 	Engenharia de Prompt e Inteligência Artificial Especializada · propus.ia.br
+Desenho do piloto
+Um único ponto genérico (ex.: Balança
+Rodoviária), com dados ilustrativos e fontes
+somente leitura autorizadas.
+30 dias
+Analíticos em teste
+LPR com hash e tempo de permanência por
+classe de veículo, em ambiente de teste.
+60 dias
+Resposta guiada
+Relatório pós-evento ligado à Fila de
+Aprovação Humana, após avaliação de
+privacidade e LGPD.
+90 dias
+PRÉVIA EXCLUS
+IVA · PROPUS
+ 
+· propus
+.ia.br
+© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida 	Documento-Mãe v7 · Vega · 5/5
+
+-- 5 of 5 --
+
