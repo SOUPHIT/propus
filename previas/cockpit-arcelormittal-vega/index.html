@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cockpit Operacional · Unidade ArcelorMittal Vega (São Francisco do Sul/SC)</title>
-  <meta name="description" content="Cockpit operacional arquitetado com 100% dados públicos sobre a Unidade ArcelorMittal Vega (São Francisco do Sul/SC): cenários probabilísticos, rotas, qualidade, urgência 1–4, logística SFS e ESG XCarb®.">
+  <meta name="description" content="Cockpit operacional arquitetado com 100% dados públicos sobre a Unidade ArcelorMittal Vega (São Francisco do Sul/SC): cenários probabilísticos, rotas, qualidade, urgência 1–4, logística SFS, ESG XCarb® e Segurança/SSMA.">
   <meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
   <meta name="copyright" content="© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C84312'/%3E%3Cpath d='M7 22L16 9l9 13h-4.2L16 14.8 11.2 22z' fill='%23fff'/%3E%3C/svg%3E">
@@ -14,10 +14,10 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0A0E14;
-      --surface-1: #121823;
-      --surface-2: #1A2332;
-      --surface-3: #222E40;
+      --bg: #090D13;
+      --surface-1: #111824;
+      --surface-2: #182232;
+      --surface-3: #202D40;
       --ink: #F1F5F9;
       --muted: #9AA8BC;
       --accent: #E85D22;
@@ -40,8 +40,11 @@
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       background: var(--bg);
       background-image:
-        radial-gradient(circle at 12% 0%, rgba(232, 93, 34, 0.12), transparent 36%),
-        radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.08), transparent 34%);
+        linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px),
+        radial-gradient(circle at 12% 0%, rgba(232, 93, 34, 0.14), transparent 38%),
+        radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.09), transparent 35%);
+      background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%;
       color: var(--ink);
       line-height: 1.55;
       font-size: 0.95rem;
@@ -51,96 +54,124 @@
     p { margin: 0; }
     button { font-family: inherit; cursor: pointer; }
     a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
     .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
     .wrap { width: min(1240px, 100% - 1.5rem); margin-inline: auto; }
+
+    /* Movimento lento estilo drone (Ken Burns GPU ultraleve) */
+    @keyframes dronePan {
+      0% { transform: scale(1.0) translate3d(0%, 0%, 0); }
+      100% { transform: scale(1.1) translate3d(-2.2%, -1.5%, 0); }
+    }
+    @keyframes dronePanAlt {
+      0% { transform: scale(1.09) translate3d(-1.6%, 1.2%, 0); }
+      100% { transform: scale(1.01) translate3d(1.6%, -1.2%, 0); }
+    }
+    .drone-img { will-change: transform; animation: dronePan 26s ease-in-out infinite alternate; }
+    .drone-img-alt { will-change: transform; animation: dronePanAlt 32s ease-in-out infinite alternate; }
 
     /* Topbar */
     .topbar {
       position: sticky; top: 0; z-index: 80;
-      background: rgba(10, 14, 20, 0.92);
+      background: rgba(9, 13, 19, 0.93);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
-    .topbar-inner {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 0.75rem; padding: 0.75rem 0;
-    }
-    .brand-cluster { display: flex; align-items: center; gap: 0.85rem; min-width: 0; }
-    .logo-pill {
-      background: #F6F4EF; padding: 0.36rem 0.7rem; border-radius: 10px;
-      display: inline-flex; align-items: center; flex-shrink: 0;
-    }
-    .logo-pill img { height: 26px; width: auto; display: block; }
-    .title-stack h1 { font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem); line-height: 1.15; }
-    .title-stack span { font-size: 0.76rem; color: var(--muted); display: block; }
+    .topbar-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.7rem 0; }
+    .brand-cluster { display: flex; align-items: center; gap: 0.8rem; min-width: 0; }
+    .logo-pill { background: #F6F4EF; padding: 0.34rem 0.68rem; border-radius: 10px; display: inline-flex; align-items: center; flex-shrink: 0; }
+    .logo-pill img { height: 25px; width: auto; }
+    .title-stack h1 { font-size: clamp(1rem, 0.9rem + 0.5vw, 1.24rem); line-height: 1.15; }
+    .title-stack span { font-size: 0.75rem; color: var(--muted); display: block; }
     .top-actions { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
     .chip-live {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
-      background: var(--info-soft); color: #7DD3FC;
-      border: 1px solid rgba(56, 189, 248, 0.28); padding: 0.34rem 0.68rem; border-radius: 999px;
+      display: inline-flex; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 0.71rem;
+      background: var(--info-soft); color: #7DD3FC; border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 0.32rem 0.66rem; border-radius: 999px;
     }
     .btn-ghost {
-      display: inline-flex; align-items: center; gap: 0.35rem;
-      background: var(--surface-2); color: #fff; border: 1px solid var(--border);
-      padding: 0.45rem 0.85rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 0.35rem; background: var(--surface-2);
+      color: #fff; border: 1px solid var(--border); padding: 0.44rem 0.84rem;
+      border-radius: 999px; font-size: 0.82rem; font-weight: 600;
     }
     .btn-ghost:hover { border-color: var(--accent); }
 
-    /* Notice strip */
-    .gov-banner {
-      background: rgba(245, 158, 11, 0.09);
-      border-bottom: 1px solid rgba(245, 158, 11, 0.22);
-      padding: 0.55rem 0; font-size: 0.8rem; color: #FDE68A;
+    /* Banner Cinematográfico no Topo */
+    .hero-drone-banner {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      min-height: 175px;
+      margin-top: 0.9rem;
+      border: 1px solid rgba(232, 93, 34, 0.28);
+      display: flex;
+      align-items: flex-end;
+    }
+    .hero-drone-banner img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    }
+    .hero-drone-scrim {
+      position: relative; z-index: 2; width: 100%;
+      background: linear-gradient(90deg, rgba(9,13,19,0.92) 0%, rgba(9,13,19,0.7) 58%, rgba(9,13,19,0.38) 100%);
+      padding: clamp(1rem, 2.2vw, 1.5rem);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 0.9rem;
     }
 
-    /* Tab bar */
-    .tab-bar {
-      display: flex; gap: 0.45rem; overflow-x: auto; padding: 0.9rem 0 0.4rem;
-      scrollbar-width: none;
+    /* Media Strip em cada aba (drone lento) */
+    .tab-media-strip {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem;
     }
+    .tab-media-strip.single { grid-template-columns: 1fr; }
+    .drone-card {
+      position: relative; border-radius: var(--radius); overflow: hidden;
+      min-height: 165px; border: 1px solid var(--border); background: #0B1018;
+      display: flex; align-items: flex-end;
+    }
+    .drone-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .drone-card-scrim {
+      position: relative; z-index: 2; width: 100%;
+      background: linear-gradient(180deg, rgba(9,13,19,0.12) 0%, rgba(9,13,19,0.88) 100%);
+      padding: 0.95rem 1.1rem;
+    }
+    .drone-card-scrim span {
+      display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
+      color: #FDBA74; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.2rem;
+    }
+    .drone-card-scrim h3 { font-size: 0.98rem; color: #fff; line-height: 1.25; }
+
+    /* Tab bar */
+    .tab-bar { display: flex; gap: 0.45rem; overflow-x: auto; padding: 0.85rem 0 0.45rem; scrollbar-width: none; }
     .tab-bar::-webkit-scrollbar { display: none; }
     .tab-btn {
       flex: 0 0 auto; background: var(--surface-1); color: var(--muted);
       border: 1px solid var(--border); border-radius: 12px;
-      padding: 0.68rem 1rem; font-weight: 700; font-size: 0.86rem; min-height: 44px;
+      padding: 0.66rem 0.95rem; font-weight: 700; font-size: 0.84rem; min-height: 44px;
       transition: all 0.2s ease; white-space: nowrap;
     }
     .tab-btn:hover { color: #fff; border-color: rgba(232, 93, 34, 0.45); }
-    .tab-btn.active {
-      background: var(--accent); color: #fff; border-color: var(--accent);
-      box-shadow: 0 8px 20px rgba(232, 93, 34, 0.26);
-    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 8px 20px rgba(232, 93, 34, 0.26); }
 
     /* Panels */
-    main { padding: 0.8rem 0 3rem; }
-    .tab-panel { display: none; gap: 1.15rem; }
+    main { padding: 0.65rem 0 3rem; }
+    .tab-panel { display: none; gap: 1.1rem; }
     .tab-panel.active { display: grid; }
-
     .card {
       background: var(--surface-1); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: clamp(1rem, 2vw, 1.45rem);
-      display: grid; gap: 0.95rem;
+      border-radius: var(--radius); padding: clamp(1rem, 2vw, 1.4rem); display: grid; gap: 0.95rem;
     }
-    .card-head {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem;
-    }
-    .card-head h2 { font-size: clamp(1.08rem, 1rem + 0.45vw, 1.32rem); }
-    .card-sub { font-size: 0.86rem; color: var(--muted); }
+    .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem; }
+    .card-head h2 { font-size: clamp(1.06rem, 0.98rem + 0.45vw, 1.3rem); }
+    .card-sub { font-size: 0.85rem; color: var(--muted); }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.8rem; }
-    .kpi {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: var(--radius-sm); padding: 0.95rem; display: grid; gap: 0.3rem;
-    }
-    .kpi .k-lbl { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
-    .kpi .k-val { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.75rem); font-weight: 700; color: #fff; line-height: 1.1; }
-    .kpi .k-sub { font-size: 0.75rem; color: #CBD5E1; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.78rem; }
+    .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.92rem; display: grid; gap: 0.28rem; }
+    .kpi .k-lbl { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+    .kpi .k-val { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.68rem); font-weight: 700; color: #fff; line-height: 1.1; }
+    .kpi .k-sub { font-size: 0.74rem; color: #CBD5E1; }
 
-    /* Badges */
     .badge {
       display: inline-flex; align-items: center; gap: 0.3rem;
-      font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 600;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; font-weight: 600;
       padding: 0.22rem 0.56rem; border-radius: 999px; white-space: nowrap;
     }
     .b-fact { background: var(--ok-soft); color: #86EFAC; border: 1px solid rgba(34,197,94,0.3); }
@@ -150,64 +181,59 @@
     .b-nd { background: rgba(148,163,184,0.16); color: #CBD5E1; border: 1px solid rgba(148,163,184,0.28); }
     .b-crit { background: var(--crit-soft); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.35); }
 
-    /* Filter pills */
-    .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 0.48rem; }
     .pill {
       background: var(--surface-2); color: #CBD5E1; border: 1px solid var(--border);
-      padding: 0.52rem 0.9rem; border-radius: 10px; font-weight: 600; font-size: 0.83rem; min-height: 40px;
+      padding: 0.5rem 0.88rem; border-radius: 10px; font-weight: 600; font-size: 0.82rem; min-height: 40px;
     }
     .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.95rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.82rem; }
+    .box-inner { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.95rem; display: grid; gap: 0.42rem; }
+    .box-inner h3 { font-size: 0.96rem; color: #fff; }
+    .box-inner p { font-size: 0.84rem; color: #CBD5E1; }
 
-    .box-inner {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: var(--radius-sm); padding: 0.95rem; display: grid; gap: 0.45rem;
-    }
-    .box-inner h3 { font-size: 0.98rem; color: #fff; }
-    .box-inner p { font-size: 0.85rem; color: #CBD5E1; }
-
-    /* Scenario bars */
     .prob-bar { height: 10px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
     .prob-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #F59E0B); border-radius: 999px; transition: width 0.3s ease; }
 
-    /* Checklist #57 */
-    .chk-list { display: grid; gap: 0.55rem; }
+    .svg-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.9rem; overflow: hidden; }
+    .svg-box svg { width: 100%; height: auto; display: block; }
+
+    .chk-list { display: grid; gap: 0.52rem; }
     .chk-item {
-      display: flex; align-items: flex-start; gap: 0.7rem;
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: var(--radius-sm); padding: 0.78rem 0.9rem; cursor: pointer;
+      display: flex; align-items: flex-start; gap: 0.7rem; background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.76rem 0.88rem; cursor: pointer;
     }
     .chk-item input { width: 19px; height: 19px; accent-color: var(--ok); margin-top: 0.12rem; flex-shrink: 0; }
-    .chk-item strong { display: block; font-size: 0.9rem; color: #fff; }
-    .chk-item span { display: block; font-size: 0.8rem; color: var(--muted); }
+    .chk-item strong { display: block; font-size: 0.89rem; color: #fff; }
+    .chk-item span { display: block; font-size: 0.79rem; color: var(--muted); }
 
     .status-box {
-      padding: 0.9rem 1rem; border-radius: var(--radius-sm);
-      font-weight: 700; font-size: 0.88rem; display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+      padding: 0.88rem 1rem; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.86rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap;
     }
     .status-ok { background: var(--ok-soft); border: 1px solid rgba(34,197,94,0.35); color: #86EFAC; }
     .status-block { background: var(--crit-soft); border: 1px solid rgba(239,68,68,0.35); color: #FCA5A5; }
 
     .legal-note {
       background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.24);
-      border-radius: var(--radius-sm); padding: 0.85rem 1rem; font-size: 0.82rem; color: #BAE6FD;
+      border-radius: var(--radius-sm); padding: 0.82rem 1rem; font-size: 0.81rem; color: #BAE6FD;
     }
 
-    footer {
-      border-top: 1px solid var(--border); padding: 1.5rem 0 2.2rem;
-      font-size: 0.8rem; color: var(--muted);
-    }
+    footer { border-top: 1px solid var(--border); padding: 1.5rem 0 2.2rem; font-size: 0.8rem; color: var(--muted); }
     .footer-flex { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; align-items: center; }
 
     @media (max-width: 900px) {
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .grid-2, .grid-3, .tab-media-strip { grid-template-columns: 1fr; }
     }
     @media (max-width: 480px) {
       .kpi-grid { grid-template-columns: 1fr; }
       .logo-pill img { height: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
 <!-- propus-shield-v1 -->
@@ -224,7 +250,7 @@
         </div>
         <div class="title-stack">
           <h1>Cockpit Operacional · ArcelorMittal Vega (SFS)</h1>
-          <span>Arquétipo #49: Relaminadora &amp; Revestidora de Aços Planos · São Francisco do Sul/SC</span>
+          <span>Relaminadora &amp; Revestidora de Aços Planos · São Francisco do Sul/SC</span>
         </div>
       </div>
       <div class="top-actions">
@@ -234,50 +260,53 @@
     </div>
   </header>
 
-  <div class="gov-banner">
-    <div class="wrap">
-      <strong>Governança &amp; Limites (#55/#58):</strong> painel arquitetado exclusivamente com informações públicas oficiais da ArcelorMittal Brasil/Vega + reconstrução técnica provável e simulações ilustrativas. Sem dados internos confidenciais de planta.
-    </div>
-  </div>
-
   <div class="wrap">
+    <!-- Banner Fotográfico Cinematográfico no Topo -->
+    <div class="hero-drone-banner">
+      <img class="drone-img" src="https://cdn.prod.website-files.com/653ed7060b01292cd4518d0e/6599e72ea5a2f97fb611a5d5_aerea-1-scaled.jpg" alt="Vista aérea institucional da Unidade ArcelorMittal Vega em São Francisco do Sul, Santa Catarina">
+      <div class="hero-drone-scrim">
+        <div style="max-width: 68ch;">
+          <span class="badge b-fact" style="margin-bottom:0.45rem;">UNIDADE VEGA · SÃO FRANCISCO DO SUL (SC)</span>
+          <h2 style="font-size:clamp(1.18rem,1rem + 0.85vw,1.65rem); color:#fff; margin-bottom:0.25rem;">Central Executiva, Operacional &amp; SSMA em 6 Abas</h2>
+          <p style="font-size:0.83rem; color:#DCE3EE;">Governança #55/#58: construído exclusivamente com dados públicos oficiais da ArcelorMittal Brasil/Vega + reconstrução técnica provável e simulações ilustrativas.</p>
+        </div>
+        <span class="badge b-rec">CAPACIDADE NOMINAL: 2,2 Mt/ANO</span>
+      </div>
+    </div>
+
     <nav class="tab-bar" role="tablist" aria-label="Abas do Cockpit Operacional Vega">
       <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="exec">1. Executivo &amp; Cenários</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="rotas">2. Rotas &amp; Linhas (#49)</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="qual">3. Qualidade &amp; Urgência 1–4</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="log">4. Logística &amp; Turno SFS</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="esg">5. Gargalos &amp; ESG XCarb®</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="ssma">6. Segurança, SSMA &amp; Acesso</button>
     </nav>
 
     <main>
-      <!-- ABA 1: EXECUTIVO & CENÁRIOS PROBABILÍSTICOS -->
+      <!-- ABA 1: EXECUTIVO & CENÁRIOS -->
       <section class="tab-panel active" id="panel-exec">
+        <div class="tab-media-strip">
+          <div class="drone-card">
+            <img class="drone-img-alt" src="https://cdn.prod.website-files.com/653ed7060b01292cd4518d0e/6599e72ea5a2f97fb611a5d5_aerea-1-scaled.jpg" alt="Vista aérea oficial da Planta ArcelorMittal Vega em São Francisco do Sul">
+            <div class="drone-card-scrim"><span>Fato Verificado · Planta SFS</span><h3>Expansão Projeto Vega CMC (R$ 2,0 bi · nov/2024)</h3></div>
+          </div>
+          <div class="drone-card">
+            <img class="drone-img" src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1200&q=82" alt="Instalação industrial de processamento de aços planos">
+            <div class="drone-card-scrim"><span>Arquétipo #49 · Aços Planos</span><h3>1ª unidade fora da Europa a produzir Magnelis®</h3></div>
+          </div>
+        </div>
+
         <div class="card">
           <div class="card-head">
             <h2>Indicadores Públicos Confirmados · Unidade Vega (SFS)</h2>
             <span class="badge b-fact">FATO VERIFICADO · FONTES OFICIAIS</span>
           </div>
           <div class="kpi-grid">
-            <div class="kpi">
-              <span class="k-lbl">Capacidade Instalada (pós-CMC)</span>
-              <span class="k-val mono">2,2 Mt/ano</span>
-              <span class="k-sub">Ampliada de 1,6 Mt/ano (+37,5%) em nov/2024</span>
-            </div>
-            <div class="kpi">
-              <span class="k-lbl">Investimento Expansão Vega CMC</span>
-              <span class="k-val mono">R$ 2,0 bi</span>
-              <span class="k-sub">Ciclo 2021–2024 · Linha combiline</span>
-            </div>
-            <div class="kpi">
-              <span class="k-lbl">Diferencial Tecnológico</span>
-              <span class="k-val">Magnelis®</span>
-              <span class="k-sub">1ª unidade fora da Europa a produzir</span>
-            </div>
-            <div class="kpi">
-              <span class="k-lbl">Certificação Internacional</span>
-              <span class="k-val">ResponsibleSteel™</span>
-              <span class="k-sub">Auditoria DNV · Conquistada mar/2023</span>
-            </div>
+            <div class="kpi"><span class="k-lbl">Capacidade Instalada (pós-CMC)</span><span class="k-val mono">2,2 Mt/ano</span><span class="k-sub">Ampliada de 1,6 Mt/ano (+37,5%)</span></div>
+            <div class="kpi"><span class="k-lbl">Investimento Expansão CMC</span><span class="k-val mono">R$ 2,0 bi</span><span class="k-sub">Ciclo 2021–2024 · Linha combiline</span></div>
+            <div class="kpi"><span class="k-lbl">Diferencial Tecnológico</span><span class="k-val">Magnelis®</span><span class="k-sub">Revestimento Zn-Al-Mg nas Américas</span></div>
+            <div class="kpi"><span class="k-lbl">Certificação Internacional</span><span class="k-val">ResponsibleSteel™</span><span class="k-sub">Auditoria DNV · Conquistada mar/2023</span></div>
           </div>
         </div>
 
@@ -285,7 +314,7 @@
           <div class="card-head">
             <div>
               <h2>Simulador Probabilístico de Cenários de Capacidade (#52)</h2>
-              <p class="card-sub">Alternância explícita entre Conservador, Provável e Elevado com probabilidade estimada, intervalo de incerteza e premissas.</p>
+              <p class="card-sub">Alternância explícita entre Conservador (25%), Provável (55%) e Elevado (20%) com gráfico SVG e premissas.</p>
             </div>
             <span class="badge b-est">ESTIMATIVA PROBABILÍSTICA · NÃO É CERTEZA</span>
           </div>
@@ -295,76 +324,60 @@
             <button type="button" class="pill" data-scen="elev">Elevado (P = 20%)</button>
           </div>
           <div class="kpi-grid">
-            <div class="kpi">
-              <span class="k-lbl">Probabilidade Atribuída</span>
-              <span class="k-val mono" id="scProb">55%</span>
-              <span class="k-sub" id="scMargin">Intervalo de utilização: 78% ± 6 pp</span>
-            </div>
-            <div class="kpi">
-              <span class="k-lbl">Volume Processado Ilustrativo</span>
-              <span class="k-val mono" id="scVol">1,72 Mt/ano</span>
-              <span class="k-sub" id="scRange">Faixa: 1,58 a 1,85 Mt/ano</span>
-            </div>
-            <div class="kpi">
-              <span class="k-lbl">Pressão em Expedição &amp; Setup</span>
-              <span class="k-val" id="scPress">Moderada-Alta</span>
-              <span class="k-sub" id="scGargalo">Gargalo provável: sequenciamento combiline</span>
-            </div>
-            <div class="kpi">
-              <span class="k-lbl">Foco de Gestão Recomendado</span>
-              <span class="k-val" id="scFoco" style="font-size:1.1rem;">OEE + Mix Nobre</span>
-              <span class="k-sub">Equilibrar campanhas Magnelis® e automotivo</span>
-            </div>
+            <div class="kpi"><span class="k-lbl">Probabilidade Atribuída</span><span class="k-val mono" id="scProb">55%</span><span class="k-sub" id="scMargin">Utilização: 78% ± 6 pp</span></div>
+            <div class="kpi"><span class="k-lbl">Volume Processado Ilustrativo</span><span class="k-val mono" id="scVol">1,72 Mt/ano</span><span class="k-sub" id="scRange">Faixa: 1,58 a 1,85 Mt/ano</span></div>
+            <div class="kpi"><span class="k-lbl">Pressão em Expedição &amp; Setup</span><span class="k-val" id="scPress">Moderada-Alta</span><span class="k-sub" id="scGargalo">Sequenciamento combiline</span></div>
+            <div class="kpi"><span class="k-lbl">Foco de Gestão</span><span class="k-val" id="scFoco" style="font-size:1.08rem;">OEE + Mix Nobre</span><span class="k-sub">Equilíbrio Magnelis® / Auto</span></div>
           </div>
           <div class="prob-bar"><div class="prob-fill" id="scBar" style="width:78%"></div></div>
-          <div class="grid-3">
-            <div class="box-inner">
-              <span class="badge b-fact" style="justify-self:start;">FATO VERIFICADO</span>
-              <p>Capacidade nominal divulgada de 2,2 Mt/ano após inauguração do Projeto Vega CMC (13/11/2024).</p>
-            </div>
-            <div class="box-inner">
-              <span class="badge b-hyp" style="justify-self:start;">HIPÓTESE / PREMISSA</span>
-              <p id="scPremissa">Ramp-up consolidado da linha combiline com demanda sustentada nos setores automotivo, construção civil e energia solar.</p>
-            </div>
-            <div class="box-inner">
-              <span class="badge b-rec" style="justify-self:start;">RECOMENDAÇÃO DE COCKPIT</span>
-              <p id="scRec">Monitorar taxa de utilização real vs. nominal separando volume processado de volume comercializado (#52).</p>
-            </div>
-          </div>
-        </div>
+          <div class="svg-box">
+            <svg viewBox="0 0 680 150" role="img" aria-label="Gráfico comparativo de capacidade nominal e cenários probabilísticos da Unidade Vega">
+              <text x="8" y="18" fill="#9AA8BC" font-size="11" font-family="JetBrains Mono, monospace">COMPARATIVO DE CAPACIDADE (Mt/ano) · NOMINAL vs. CENÁRIOS ILUSTRATIVOS (#52)</text>
+              <text x="8" y="47" fill="#CBD5E1" font-size="11.5" font-family="Plus Jakarta Sans, sans-serif">Nominal Pós-CMC (Fato)</text>
+              <rect x="195" y="34" width="410" height="16" rx="8" fill="#274C6B"/>
+              <text x="615" y="46" fill="#7DD3FC" font-size="11.5" font-family="JetBrains Mono, monospace">2,20 Mt</text>
 
-        <div class="card">
-          <div class="card-head">
-            <h2>Os 5 Sinais Públicos de Alta Precisão (#48)</h2>
-            <span class="badge b-fact">COLETA EM FONTES PRIMÁRIAS</span>
+              <text x="8" y="77" fill="#CBD5E1" font-size="11.5" font-family="Plus Jakarta Sans, sans-serif">Elevado (P=20%)</text>
+              <rect x="195" y="64" width="368" height="16" rx="8" fill="#22C55E"/>
+              <text x="573" y="76" fill="#86EFAC" font-size="11.5" font-family="JetBrains Mono, monospace">1,98 Mt</text>
+
+              <text x="8" y="107" fill="#FFFFFF" font-weight="700" font-size="11.5" font-family="Plus Jakarta Sans, sans-serif">Provável (P=55%)</text>
+              <rect x="195" y="94" width="320" height="16" rx="8" fill="#E85D22"/>
+              <text x="525" y="106" fill="#FDBA74" font-size="11.5" font-family="JetBrains Mono, monospace">1,72 Mt</text>
+
+              <text x="8" y="137" fill="#CBD5E1" font-size="11.5" font-family="Plus Jakarta Sans, sans-serif">Conservador (P=25%)</text>
+              <rect x="195" y="124" width="270" height="16" rx="8" fill="#64748B"/>
+              <text x="475" y="136" fill="#CBD5E1" font-size="11.5" font-family="JetBrains Mono, monospace">1,45 Mt</text>
+            </svg>
           </div>
           <div class="grid-3">
-            <div class="box-inner">
-              <h3>1. Comunicados de Expansão (RI)</h3>
-              <p>Confirma Projeto CMC (R$ 2 bi), salto para 2,2 Mt/ano, linha contínua de recozimento/galvanização combiline e produção de Magnelis®.</p>
-            </div>
-            <div class="box-inner">
-              <h3>2. Certificações &amp; EPDs</h3>
-              <p>ResponsibleSteel™ (DNV, 2023) + Declarações Ambientais de Produto (EPDs de bobinas Galvalume/revestidas) comprovam controle ambiental e rastreabilidade.</p>
-            </div>
-            <div class="box-inner">
-              <h3>3. Foto Aérea &amp; Localização SFS</h3>
-              <p>Planta em São Francisco do Sul (SC) evidencia integração estratégica com o corredor logístico Porto de SFS + BR-280 / BR-101.</p>
-            </div>
+            <div class="box-inner"><span class="badge b-fact" style="justify-self:start;">FATO VERIFICADO</span><p>Capacidade nominal divulgada de 2,2 Mt/ano após inauguração do Projeto Vega CMC (13/11/2024).</p></div>
+            <div class="box-inner"><span class="badge b-hyp" style="justify-self:start;">HIPÓTESE / PREMISSA</span><p id="scPremissa"></p></div>
+            <div class="box-inner"><span class="badge b-rec" style="justify-self:start;">RECOMENDAÇÃO</span><p id="scRec"></p></div>
           </div>
         </div>
       </section>
 
-      <!-- ABA 2: ROTAS & LINHAS (#49) -->
+      <!-- ABA 2: ROTAS & LINHAS -->
       <section class="tab-panel" id="panel-rotas">
+        <div class="tab-media-strip">
+          <div class="drone-card">
+            <img class="drone-img" src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1600&q=82" alt="Processo siderúrgico de alta precisão e beneficiamento de aço">
+            <div class="drone-card-scrim"><span>Rota de Aços Planos · #49</span><h3>Decapagem, Laminação a Frio e Tratamento Térmico</h3></div>
+          </div>
+          <div class="drone-card">
+            <img class="drone-img-alt" src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1200&q=82" alt="Linhas industriais contínuas de processamento de bobinas">
+            <div class="drone-card-scrim"><span>Sistema Combiline · CMC</span><h3>Beneficiamento combinado com revestimento Magnelis®</h3></div>
+          </div>
+        </div>
         <div class="card">
           <div class="card-head">
             <div>
               <h2>Reconstrução Técnica da Rota Produtiva (#49 e #54)</h2>
-              <p class="card-sub">Filtre por segmento atendido para visualizar quais etapas e controles ganham peso crítico.</p>
+              <p class="card-sub">Filtre por segmento atendido para visualizar o peso de cada macroetapa.</p>
             </div>
             <div class="pills" id="segPills">
-              <button type="button" class="pill active" data-seg="todos">Todos os Segmentos</button>
+              <button type="button" class="pill active" data-seg="todos">Todos</button>
               <button type="button" class="pill" data-seg="auto">Automotivo</button>
               <button type="button" class="pill" data-seg="solar">Construção &amp; Solar</button>
               <button type="button" class="pill" data-seg="eletro">Eletrodomésticos</button>
@@ -377,13 +390,19 @@
         </div>
       </section>
 
-      <!-- ABA 3: QUALIDADE, URGÊNCIA 1-4 & DECISÃO INDUSTRIAL -->
+      <!-- ABA 3: QUALIDADE & URGÊNCIA 1-4 -->
       <section class="tab-panel" id="panel-qual">
+        <div class="tab-media-strip single">
+          <div class="drone-card" style="min-height:175px;">
+            <img class="drone-img" src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=82" alt="Laboratório técnico de ensaios, inspeção e controle de qualidade industrial">
+            <div class="drone-card-scrim"><span>Qualidade &amp; Rigor Técnico · #31 / #32</span><h3>Ensaios Metalúrgicos, Rastreabilidade e Protocolo de Decisão por Urgência (1 a 4)</h3></div>
+          </div>
+        </div>
         <div class="card">
           <div class="card-head">
             <div>
               <h2>Simulador de Nível de Urgência (1 a 4) + Decisão Industrial (#31 e #32)</h2>
-              <p class="card-sub">Selecione um evento ilustrativo de chão de fábrica para acionar automaticamente o protocolo seguro e o modo de resposta adequado.</p>
+              <p class="card-sub">Alterne os níveis para visualizar modo de resposta, gatilho de escalonamento e critério de validação (#42).</p>
             </div>
             <span class="badge b-rec">MODO DE DECISÃO INDUSTRIAL</span>
           </div>
@@ -397,78 +416,65 @@
         </div>
 
         <div class="card">
-          <div class="card-head">
-            <h2>Matriz de Exigências por Perfil de Cliente (#51)</h2>
-            <span class="badge b-hyp">HIPÓTESE TÉCNICA SETORIAL</span>
-          </div>
+          <div class="card-head"><h2>Matriz de Exigências por Perfil de Cliente (#51)</h2><span class="badge b-hyp">HIPÓTESE TÉCNICA SETORIAL</span></div>
           <div class="grid-2">
-            <div class="box-inner">
-              <div class="card-head"><h3>Automotivo (Padrão IATF 16949)</h3><span class="badge b-fact">ALTA EXIGÊNCIA</span></div>
-              <p>Exige rastreabilidade total de corrida/bobina, repetibilidade mecânica, inspeção superficial rigorosa, laboratório metalúrgico e atendimento técnico dedicado.</p>
-            </div>
-            <div class="box-inner">
-              <div class="card-head"><h3>Construção Civil &amp; Energia Solar</h3><span class="badge b-fact">MAGNELIS® / GALV</span></div>
-              <p>Foco em gramatura de revestimento, proteção anticorrosiva em ambientes severos, regularidade dimensional e disponibilidade logística em lotes contínuos.</p>
-            </div>
-            <div class="box-inner">
-              <div class="card-head"><h3>Eletrodomésticos (Linha Branca)</h3><span class="badge b-est">ACABAMENTO</span></div>
-              <p>Prioriza qualidade visual de superfície, rugosidade controlada para pintura, planicidade impecável e ausência de marcas mecânicas no manuseio.</p>
-            </div>
-            <div class="box-inner">
-              <div class="card-head"><h3>Distribuição &amp; Exportação</h3><span class="badge b-est">FLEXIBILIDADE</span></div>
-              <p>Requer agilidade de PCP para variedade de larguras/espessuras, embalagem reforçada contra umidade marítima e documentação/certificação completa.</p>
-            </div>
+            <div class="box-inner"><div class="card-head"><h3>Automotivo (Padrão IATF 16949)</h3><span class="badge b-fact">ALTA EXIGÊNCIA</span></div><p>Rastreabilidade total de corrida/bobina, repetibilidade mecânica, inspeção superficial rigorosa e laboratório dedicado.</p></div>
+            <div class="box-inner"><div class="card-head"><h3>Construção Civil &amp; Energia Solar</h3><span class="badge b-fact">MAGNELIS® / GALV</span></div><p>Controle de gramatura de revestimento, proteção anticorrosiva severa e fornecimento regular em lotes contínuos.</p></div>
+            <div class="box-inner"><div class="card-head"><h3>Eletrodomésticos (Linha Branca)</h3><span class="badge b-est">ACABAMENTO</span></div><p>Qualidade visual de superfície, rugosidade controlada para pintura e planicidade impecável.</p></div>
+            <div class="box-inner"><div class="card-head"><h3>Distribuição &amp; Exportação</h3><span class="badge b-est">FLEXIBILIDADE</span></div><p>Agilidade de PCP, embalagem reforçada contra umidade marítima e documentação completa.</p></div>
           </div>
         </div>
       </section>
 
-      <!-- ABA 4: LOGÍSTICA SFS, CHECKLIST #57 & PASSAGEM DE TURNO #33 -->
+      <!-- ABA 4: LOGÍSTICA & TURNO SFS -->
       <section class="tab-panel" id="panel-log">
+        <div class="tab-media-strip single">
+          <div class="drone-card" style="min-height:175px;">
+            <img class="drone-img-alt" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=82" alt="Corredor logístico industrial e movimentação de cargas">
+            <div class="drone-card-scrim"><span>Corredor São Francisco do Sul · Porto de SFS / BR-280 / BR-101</span><h3>Integridade de Bobinas (#57) e Passagem de Turno Padronizada (#33)</h3></div>
+          </div>
+        </div>
         <div class="grid-2">
           <div class="card">
-            <div class="card-head">
-              <h2>Checklist de Integridade de Bobinas (#57)</h2>
-              <span class="badge b-rec">SIMULADOR INTERATIVO</span>
-            </div>
-            <p class="card-sub">Marque todos os itens antes da liberação ilustrativa de embarque no corredor logístico de São Francisco do Sul (Porto de SFS / BR-280 / BR-101).</p>
+            <div class="card-head"><h2>Checklist de Integridade de Bobinas (#57)</h2><span class="badge b-rec">SIMULADOR</span></div>
             <div class="chk-list" id="coilChecklist">
-              <label class="chk-item"><input type="checkbox" checked><div><strong>1. Rastreabilidade física conferida</strong><span>Etiqueta, número da bobina, lote, peso líquido/bruto e ordem de embarque conferidos.</span></div></label>
-              <label class="chk-item"><input type="checkbox" checked><div><strong>2. Içamento e proteção de bordas</strong><span>Equipamento de movimentação íntegro, sem amassamento, telescopamento ou risco de queda.</span></div></label>
-              <label class="chk-item"><input type="checkbox" checked><div><strong>3. Acondicionamento no veículo</strong><span>Berço, calços, distribuição de peso por eixo e amarração conforme procedimento oficial.</span></div></label>
-              <label class="chk-item"><input type="checkbox"><div><strong>4. Proteção contra umidade e oxidação</strong><span>Embalagem íntegra, lonamento vedado, piso seco e registro climático no embarque.</span></div></label>
+              <label class="chk-item"><input type="checkbox" checked><div><strong>1. Rastreabilidade física conferida</strong><span>Etiqueta, número da bobina, lote, peso líquido/bruto e ordem de embarque.</span></div></label>
+              <label class="chk-item"><input type="checkbox" checked><div><strong>2. Içamento e proteção de bordas</strong><span>Movimentação íntegra, sem amassamento, telescopamento ou risco de queda.</span></div></label>
+              <label class="chk-item"><input type="checkbox" checked><div><strong>3. Acondicionamento no veículo</strong><span>Berço, calços, distribuição de peso por eixo e amarração conforme norma.</span></div></label>
+              <label class="chk-item"><input type="checkbox"><div><strong>4. Proteção contra umidade e oxidação</strong><span>Embalagem íntegra, lonamento vedado, piso seco e registro climático.</span></div></label>
               <label class="chk-item"><input type="checkbox" checked><div><strong>5. Registro fotográfico pré-embarque</strong><span>Evidência de integridade registrada antes da liberação do transporte.</span></div></label>
             </div>
-            <div class="status-box status-block" id="chkStatus">
-              <span>EMBARQUE BLOQUEADO (4/5) — Conclua o item de proteção contra umidade.</span>
-              <span class="mono" id="chkPct">80%</span>
-            </div>
+            <div class="status-box status-block" id="chkStatus"></div>
           </div>
 
           <div class="card">
-            <div class="card-head">
-              <h2>Passagem de Turno Padronizada (#33)</h2>
-              <span class="badge b-est">CENÁRIO ILUSTRATIVO</span>
-            </div>
-            <p class="card-sub">Separação obrigatória entre resolvido, parcialmente resolvido, pendente e hipótese ainda não testada.</p>
+            <div class="card-head"><h2>Passagem de Turno Padronizada (#33)</h2><span class="badge b-est">CENÁRIO ILUSTRATIVO</span></div>
             <div class="pills" id="turnoPills">
               <button type="button" class="pill active" data-t="todos">Todos (4)</button>
               <button type="button" class="pill" data-t="resolvido">Resolvido</button>
               <button type="button" class="pill" data-t="pendente">Pendente</button>
               <button type="button" class="pill" data-t="hipotese">Hipótese</button>
             </div>
-            <div style="display:grid; gap:0.65rem;" id="turnoList"></div>
+            <div style="display:grid; gap:0.6rem;" id="turnoList"></div>
           </div>
         </div>
       </section>
 
-      <!-- ABA 5: GARGALOS, AÇÕES & ESG XCARB® -->
+      <!-- ABA 5: GARGALOS & ESG XCARB -->
       <section class="tab-panel" id="panel-esg">
+        <div class="tab-media-strip">
+          <div class="drone-card">
+            <img class="drone-img" src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=82" alt="Usina solar fotovoltaica estruturada com aço revestido de alta durabilidade">
+            <div class="drone-card-scrim"><span>Transição Energética · Magnelis®</span><h3>R$ 5,8 bi em energia limpa no Brasil (Relatório 2025)</h3></div>
+          </div>
+          <div class="drone-card">
+            <img class="drone-img-alt" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=82" alt="Arquitetura moderna construída com aços de baixo carbono">
+            <div class="drone-card-scrim"><span>Descarbonização · XCarb®</span><h3>Jornada global rumo à neutralidade de carbono até 2050</h3></div>
+          </div>
+        </div>
         <div class="card">
           <div class="card-head">
-            <div>
-              <h2>Matriz de Gargalos Prováveis × Indicador de Cockpit (#41 e #56)</h2>
-              <p class="card-sub">Conexão direta entre riscos operacionais típicos de relaminadoras de alto volume e indicadores acionáveis.</p>
-            </div>
+            <div><h2>Matriz de Gargalos Prováveis × Indicador de Cockpit (#41 e #56)</h2></div>
             <div class="pills" id="gargPills">
               <button type="button" class="pill active" data-g="todos">Todos</button>
               <button type="button" class="pill" data-g="processo">Processo/Setup</button>
@@ -478,18 +484,82 @@
           </div>
           <div class="grid-2" id="gargGrid"></div>
         </div>
+        <div class="card">
+          <div class="card-head"><h2>Investimentos Públicos &amp; ESG Brasil (2025/2026)</h2><span class="badge b-fact">DADOS PÚBLICOS</span></div>
+          <div class="svg-box">
+            <svg viewBox="0 0 680 120" role="img" aria-label="Gráfico de investimentos públicos da ArcelorMittal no Brasil">
+              <text x="8" y="18" fill="#9AA8BC" font-size="11" font-family="JetBrains Mono, monospace">INVESTIMENTOS PÚBLICOS DIVULGADOS (R$ BILHÕES)</text>
+              <text x="8" y="47" fill="#FFFFFF" font-size="11.5" font-family="Plus Jakarta Sans, sans-serif">Plano Brasil (2022–2028)</text>
+              <rect x="195" y="34" width="400" height="16" rx="8" fill="#E85D22"/>
+              <text x="605" y="46" fill="#FDBA74" font-size="11.5" font-family="JetBrains Mono, monospace">R$ 25,0 bi</text>
+
+              <text x="8" y="77" fill="#CBD5E1" font-size="11.5" font-family="Plus Jakarta Sans, sans-serif">Energia Limpa (Rel. 2025)</text>
+              <rect x="195" y="64" width="140" height="16" rx="8" fill="#22C55E"/>
+              <text x="345" y="76" fill="#86EFAC" font-size="11.5" font-family="JetBrains Mono, monospace">R$ 5,8 bi</text>
+
+              <text x="8" y="107" fill="#CBD5E1" font-size="11.5" font-family="Plus Jakarta Sans, sans-serif">Expansão Vega CMC (SFS)</text>
+              <rect x="195" y="94" width="76" height="16" rx="8" fill="#38BDF8"/>
+              <text x="281" y="106" fill="#7DD3FC" font-size="11.5" font-family="JetBrains Mono, monospace">R$ 2,0 bi</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 6 (NOVA): SEGURANÇA, SSMA & ACESSO -->
+      <section class="tab-panel" id="panel-ssma">
+        <div class="tab-media-strip single">
+          <div class="drone-card" style="min-height:185px;">
+            <img class="drone-img" src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1200&q=82" alt="Ambiente industrial seguro com foco em prevenção, EPIs e Regras que Salvam Vidas">
+            <div class="drone-card-scrim"><span>Segurança em Primeiro Lugar · Diretrizes Públicas &amp; NRs</span><h3>Regras que Salvam Vidas, Normas Críticas e Prontidão de Acesso</h3></div>
+          </div>
+        </div>
 
         <div class="card">
           <div class="card-head">
-            <h2>Agenda Pública ESG &amp; Descarbonização · XCarb®</h2>
-            <span class="badge b-fact">DADOS PÚBLICOS 2025/2026</span>
+            <h2>Indicadores de SSMA &amp; Prevenção (Painel Conceitual)</h2>
+            <span class="badge b-hyp">CENÁRIO ILUSTRATIVO (#55) · SEM DADOS INTERNOS</span>
           </div>
           <div class="kpi-grid">
-            <div class="kpi"><span class="k-lbl">Energia Limpa (Brasil)</span><span class="k-val mono">R$ 5,8 bi</span><span class="k-sub">Investimentos reportados no Relatório 2025</span></div>
-            <div class="kpi"><span class="k-lbl">Participação Nacional</span><span class="k-val mono">42%</span><span class="k-sub">da produção brasileira de aço (2025)</span></div>
-            <div class="kpi"><span class="k-lbl">Habilitador Solar</span><span class="k-val">Magnelis®</span><span class="k-sub">Estruturas fotovoltaicas de longa vida útil</span></div>
-            <div class="kpi"><span class="k-lbl">Ambição Climática</span><span class="k-val mono">2050</span><span class="k-sub">Jornada global rumo à neutralidade de carbono</span></div>
+            <div class="kpi"><span class="k-lbl">Cultura Meta (Público)</span><span class="k-val" style="color:#86EFAC;">Zero Acidente</span><span class="k-sub">Prioridade absoluta em todas as unidades</span></div>
+            <div class="kpi"><span class="k-lbl">Conformidade Pré-Acesso (Ilustr.)</span><span class="k-val mono">98,4%</span><span class="k-sub">Simulação de checklist pré-portaria</span></div>
+            <div class="kpi"><span class="k-lbl">Registros Preventivos (Ilustr.)</span><span class="k-val mono">42 / mês</span><span class="k-sub">Condições inseguras tratadas antes de incidente</span></div>
+            <div class="kpi"><span class="k-lbl">Direito de Recusa</span><span class="k-val">100% Ativo</span><span class="k-sub">Parada segura diante de risco não controlado</span></div>
           </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Regras que Salvam Vidas &amp; Normas Críticas Siderúrgicas</h2>
+              <p class="card-sub">Clique em cada norma pública para ver o risco principal, o controle preventivo e a ação em emergência (Nível 4 #32).</p>
+            </div>
+            <span class="badge b-crit">NORMAS CRÍTICAS · NÍVEL 4</span>
+          </div>
+          <div class="pills" id="rulePills">
+            <button type="button" class="pill active" data-rule="icamento">Içamento / Cargas (NR-11)</button>
+            <button type="button" class="pill" data-rule="veiculos">Veículos × Pedestres</button>
+            <button type="button" class="pill" data-rule="loto">Bloqueio / LOTO (NR-10/12)</button>
+            <button type="button" class="pill" data-rule="altura">Trabalho em Altura (NR-35)</button>
+            <button type="button" class="pill" data-rule="confinado">Espaço Confinado (NR-33)</button>
+            <button type="button" class="pill" data-rule="epis">EPIs (NR-06) &amp; Recusa</button>
+          </div>
+          <div class="grid-3" id="ruleDetail"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Simulador de Prontidão de Acesso (Portaria &amp; Integração)</h2>
+              <p class="card-sub">Valide os requisitos essenciais por perfil antes da liberação ilustrativa de entrada.</p>
+            </div>
+            <div class="pills" id="accPills">
+              <button type="button" class="pill active" data-acc="visitante">Visitante</button>
+              <button type="button" class="pill" data-acc="fornecedor">Fornecedor</button>
+              <button type="button" class="pill" data-acc="motorista">Motorista</button>
+            </div>
+          </div>
+          <div class="chk-list" id="accChecklist"></div>
+          <div class="status-box status-block" id="accStatus"></div>
         </div>
       </section>
     </main>
@@ -508,50 +578,25 @@
   </footer>
 
   <script>
-    // Navegação de abas
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.tab;
-        document.querySelectorAll('.tab-btn').forEach(b => {
-          b.classList.remove('active');
-          b.setAttribute('aria-selected', 'false');
-        });
-        btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-        document.getElementById('panel-' + target).classList.add('active');
+    function openTab(target) {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const on = b.dataset.tab === target;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', String(on));
       });
-    });
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + target));
+    }
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => openTab(btn.dataset.tab)));
+    if (location.hash === '#ssma') openTab('ssma');
 
-    // ABA 1: Cenários Probabilísticos (#52 + Mega Data Master)
+    // ABA 1: Cenários
     const scenarios = {
-      cons: {
-        prob: '25%', margin: 'Intervalo de utilização: 66% ± 6 pp', vol: '1,45 Mt/ano',
-        range: 'Faixa estimada: 1,32 a 1,58 Mt/ano', press: 'Controlada',
-        gargalo: 'Gargalo provável: ociosidade parcial em setups pequenos',
-        foco: 'Eficiência de Custo', bar: 66,
-        premissa: 'Desaceleração cíclica de construção/automotivo ou paradas programadas mais longas durante estabilização de mix.',
-        rec: 'Priorizar campanhas consolidadas por largura/revestimento e proteger margem evitando setups excessivos.'
-      },
-      prov: {
-        prob: '55%', margin: 'Intervalo de utilização: 78% ± 6 pp', vol: '1,72 Mt/ano',
-        range: 'Faixa estimada: 1,58 a 1,85 Mt/ano', press: 'Moderada-Alta',
-        gargalo: 'Gargalo provável: sequenciamento combiline & expedição',
-        foco: 'OEE + Mix Nobre', bar: 78,
-        premissa: 'Ramp-up consolidado da linha combiline com demanda sustentada nos setores automotivo, construção civil e energia solar.',
-        rec: 'Monitorar taxa de utilização real vs. nominal separando volume processado de volume comercializado (#52).'
-      },
-      elev: {
-        prob: '20%', margin: 'Intervalo de utilização: 90% ± 4 pp', vol: '1,98 Mt/ano',
-        range: 'Faixa estimada: 1,89 a 2,07 Mt/ano', press: 'Alta / Crítica',
-        gargalo: 'Gargalo provável: manutenção preventiva & janela logística',
-        foco: 'Confiabilidade & SLA', bar: 90,
-        premissa: 'Demanda simultânea forte em Magnelis® (usinas solares), montadoras e exportação, operando próximo do teto prático.',
-        rec: 'Antecipar manutenção preditiva de componentes críticos e reforçar nivelamento de janelas de expedição.'
-      }
+      cons: { prob: '25%', margin: 'Utilização: 66% ± 6 pp', vol: '1,45 Mt/ano', range: 'Faixa: 1,32 a 1,58 Mt/ano', press: 'Controlada', gargalo: 'Ociosidade parcial em setups pequenos', foco: 'Eficiência de Custo', bar: 66, premissa: 'Desaceleração cíclica de construção/automotivo ou paradas programadas mais longas.', rec: 'Priorizar campanhas consolidadas por largura/revestimento para proteger margem.' },
+      prov: { prob: '55%', margin: 'Utilização: 78% ± 6 pp', vol: '1,72 Mt/ano', range: 'Faixa: 1,58 a 1,85 Mt/ano', press: 'Moderada-Alta', gargalo: 'Sequenciamento combiline & expedição', foco: 'OEE + Mix Nobre', bar: 78, premissa: 'Ramp-up consolidado da combiline com demanda sustentada nos setores automotivo, construção e solar.', rec: 'Monitorar taxa de utilização real vs. nominal separando volume processado de comercializado (#52).' },
+      elev: { prob: '20%', margin: 'Utilização: 90% ± 4 pp', vol: '1,98 Mt/ano', range: 'Faixa: 1,89 a 2,07 Mt/ano', press: 'Alta / Crítica', gargalo: 'Manutenção preventiva & janela logística', foco: 'Confiabilidade & SLA', bar: 90, premissa: 'Demanda simultânea forte em Magnelis® (energia solar), montadoras e exportação.', rec: 'Antecipar manutenção preditiva e reforçar nivelamento de janelas de expedição.' }
     };
-    function renderScenario(key) {
-      const s = scenarios[key];
+    function renderScenario(k) {
+      const s = scenarios[k];
       document.getElementById('scProb').textContent = s.prob;
       document.getElementById('scMargin').textContent = s.margin;
       document.getElementById('scVol').textContent = s.vol;
@@ -563,15 +608,12 @@
       document.getElementById('scPremissa').textContent = s.premissa;
       document.getElementById('scRec').textContent = s.rec;
     }
-    document.querySelectorAll('#scenPills .pill').forEach(p => {
-      p.addEventListener('click', () => {
-        document.querySelectorAll('#scenPills .pill').forEach(x => x.classList.remove('active'));
-        p.classList.add('active');
-        renderScenario(p.dataset.scen);
-      });
-    });
+    document.querySelectorAll('#scenPills .pill').forEach(p => p.addEventListener('click', () => {
+      document.querySelectorAll('#scenPills .pill').forEach(x => x.classList.remove('active'));
+      p.classList.add('active'); renderScenario(p.dataset.scen);
+    }));
 
-    // ABA 2: Rotas & Linhas (#49 e #54)
+    // ABA 2: Rotas
     const routes = [
       { step: '01 · Recebimento LQ', segs: ['todos','auto','solar','eletro'], conf: 'Confirmado', cls: 'b-fact', area: 'Indispensável', desc: 'Entrada de bobinas laminadas a quente, conferência de identificação, corrida química e estoque regulador.' },
       { step: '02 · Decapagem Contínua', segs: ['todos','auto','solar','eletro'], conf: 'Muito provável', cls: 'b-est', area: 'Indispensável', desc: 'Remoção química/mecânica de carepa superficial e preparação de bordas antes da redução a frio.' },
@@ -581,83 +623,34 @@
       { step: '06 · Embalagem & Expedição SFS', segs: ['todos','auto','solar','eletro'], conf: 'Confirmado', cls: 'b-fact', area: 'Indispensável', desc: 'Proteção anticorrosiva de transporte, rastreabilidade de embarque e escoamento via corredor SFS.' }
     ];
     function renderRoutes(seg) {
-      const grid = document.getElementById('routeGrid');
-      grid.innerHTML = routes.filter(r => r.segs.includes(seg)).map(r =>
-        '<div class="box-inner">' +
-        '<div class="card-head"><h3>' + r.step + '</h3><span class="badge ' + r.cls + '">' + r.conf + '</span></div>' +
-        '<p>' + r.desc + '</p>' +
-        '<span class="mono" style="font-size:0.74rem; color:#9AA8BC;">Classificação #49: ' + r.area + '</span>' +
-        '</div>'
+      document.getElementById('routeGrid').innerHTML = routes.filter(r => r.segs.includes(seg)).map(r =>
+        '<div class="box-inner"><div class="card-head"><h3>' + r.step + '</h3><span class="badge ' + r.cls + '">' + r.conf + '</span></div><p>' + r.desc + '</p><span class="mono" style="font-size:0.73rem; color:#9AA8BC;">Classificação #49: ' + r.area + '</span></div>'
       ).join('');
     }
-    document.querySelectorAll('#segPills .pill').forEach(p => {
-      p.addEventListener('click', () => {
-        document.querySelectorAll('#segPills .pill').forEach(x => x.classList.remove('active'));
-        p.classList.add('active');
-        renderRoutes(p.dataset.seg);
-      });
-    });
+    document.querySelectorAll('#segPills .pill').forEach(p => p.addEventListener('click', () => {
+      document.querySelectorAll('#segPills .pill').forEach(x => x.classList.remove('active'));
+      p.classList.add('active'); renderRoutes(p.dataset.seg);
+    }));
 
-    // ABA 3: Simulador de Urgência 1-4 + Decisão Industrial (#31 e #32)
+    // ABA 3: Urgência 1-4
     const urgencies = {
-      '1': {
-        badge: 'NÍVEL 1 · OBSERVAÇÃO', cls: 'b-est',
-        event: 'Variação leve de tendência em parâmetro de espessura ainda dentro da faixa de tolerância.',
-        mode: 'Modo Operacional (monitoramento)',
-        trigger: 'Escala para Nível 2 se repetir 2 ou mais vezes no mesmo turno.',
-        cont: 'Manter linha estável, registrar no diário de processo (#34) e acompanhar próximas 3 bobinas.',
-        val: 'Fechar como validado após 1 turno completo sem tendência de desvio.'
-      },
-      '2': {
-        badge: 'NÍVEL 2 · ATENÇÃO', cls: 'b-hyp',
-        event: 'Desvio pontual de rugosidade ou camada de revestimento em 1 bobina, com risco potencial de retrabalho.',
-        mode: 'Modo Operacional (resumo + próxima ação)',
-        trigger: 'Escala para Nível 3 se repetir em 2 bobinas/lotes consecutivos.',
-        cont: 'Segregar bobina suspeita para inspeção de qualidade, verificar calibração de sensores (#38) antes de alterar receita.',
-        val: 'Validado após sequência mínima de 3 bobinas consecutivas conformes em laboratório.'
-      },
-      '3': {
-        badge: 'NÍVEL 3 · CRÍTICO', cls: 'b-crit',
-        event: 'Defeito superficial repetido em 2 bobinas consecutivas com risco de sucata relevante ou embarque não conforme.',
-        mode: 'Modo Rápido / Chão de Fábrica (5 linhas) + MOC (#35)',
-        trigger: 'Escala para Nível 4 se houver qualquer risco físico, falha de travamento ou perda de controle.',
-        cont: 'Bloquear imediatamente expedição do lote suspeito, conter linha de forma segura, preservar evidências e acionar Qualidade + Manutenção.',
-        val: 'Retomada controlada + validação formal pelo responsável técnico após lotes consecutivos conformes.'
-      },
-      '4': {
-        badge: 'NÍVEL 4 · EMERGÊNCIA', cls: 'b-crit',
-        event: 'Sinal de falha crítica em sistema de içamento de carga pesada, risco à vida, incêndio ou perda de controle de equipamento.',
-        mode: 'Modo Rápido / Emergência (prioridade absoluta à vida)',
-        trigger: 'Acionamento imediato de parada segura, brigada/emergência e supervisão.',
-        cont: 'Interrupção segura imediata, isolamento da área, zero improvisações, preservação integral de evidências e retomada somente com autorização oficial.',
-        val: 'Investigação formal concluída, bloqueio de causa raiz e liberação expressa de Segurança e Engenharia.'
-      }
+      '1': { badge: 'NÍVEL 1 · OBSERVAÇÃO', cls: 'b-est', event: 'Variação leve de tendência em espessura ainda dentro da faixa de tolerância.', mode: 'Modo Operacional (monitoramento)', trigger: 'Escala para Nível 2 se repetir 2+ vezes no mesmo turno.', cont: 'Manter linha estável, registrar no diário de processo (#34) e acompanhar próximas 3 bobinas.', val: 'Validado após 1 turno completo sem tendência de desvio.' },
+      '2': { badge: 'NÍVEL 2 · ATENÇÃO', cls: 'b-hyp', event: 'Desvio pontual de rugosidade ou camada de revestimento em 1 bobina, com risco de retrabalho.', mode: 'Modo Operacional (resumo + próxima ação)', trigger: 'Escala para Nível 3 se repetir em 2 bobinas/lotes consecutivos.', cont: 'Segregar bobina para inspeção de qualidade e verificar calibração de sensores (#38).', val: 'Validado após 3 bobinas consecutivas conformes em laboratório.' },
+      '3': { badge: 'NÍVEL 3 · CRÍTICO', cls: 'b-crit', event: 'Defeito superficial repetido em 2 bobinas consecutivas com risco de sucata ou embarque não conforme.', mode: 'Modo Rápido / Chão de Fábrica (5 linhas) + MOC (#35)', trigger: 'Escala para Nível 4 se houver risco físico ou perda de controle.', cont: 'Bloquear expedição do lote suspeito, conter linha de forma segura e acionar Qualidade + Manutenção.', val: 'Retomada controlada + validação formal do responsável técnico.' },
+      '4': { badge: 'NÍVEL 4 · EMERGÊNCIA', cls: 'b-crit', event: 'Falha crítica em dispositivo de içamento, risco à vida, incêndio ou perda de controle de equipamento.', mode: 'Modo Rápido / Emergência (prioridade absoluta à vida)', trigger: 'Parada segura imediata, brigada/emergência e supervisão.', cont: 'Interrupção segura imediata, isolamento de área, zero improvisações e preservação de evidências.', val: 'Investigação concluída e liberação formal de Segurança e Engenharia.' }
     };
-    function renderUrg(lvl) {
-      const u = urgencies[lvl];
+    function renderUrg(l) {
+      const u = urgencies[l];
       document.getElementById('urgDetail').innerHTML =
-        '<div class="box-inner">' +
-          '<div class="card-head"><h3>Evento Ilustrativo</h3><span class="badge ' + u.cls + '">' + u.badge + '</span></div>' +
-          '<p>' + u.event + '</p>' +
-          '<p><strong style="color:#fff;">Modo de Resposta:</strong> ' + u.mode + '</p>' +
-          '<p><strong style="color:#fff;">Gatilho de Escalonamento (#32):</strong> ' + u.trigger + '</p>' +
-        '</div>' +
-        '<div class="box-inner">' +
-          '<h3>Contenção Segura &amp; Validação (#31 / #42)</h3>' +
-          '<p><strong style="color:#fff;">Contenção Imediata:</strong> ' + u.cont + '</p>' +
-          '<p><strong style="color:#fff;">Critério de Validação:</strong> ' + u.val + '</p>' +
-          '<span class="mono" style="font-size:0.73rem; color:#9AA8BC;">Regra Suprema #47: nunca sacrificar segurança ou rastreabilidade por velocidade.</span>' +
-        '</div>';
+        '<div class="box-inner"><div class="card-head"><h3>Evento Ilustrativo</h3><span class="badge ' + u.cls + '">' + u.badge + '</span></div><p>' + u.event + '</p><p><strong style="color:#fff;">Modo de Resposta:</strong> ' + u.mode + '</p><p><strong style="color:#fff;">Gatilho (#32):</strong> ' + u.trigger + '</p></div>' +
+        '<div class="box-inner"><h3>Contenção &amp; Validação (#31 / #42)</h3><p><strong style="color:#fff;">Contenção:</strong> ' + u.cont + '</p><p><strong style="color:#fff;">Validação:</strong> ' + u.val + '</p><span class="mono" style="font-size:0.72rem; color:#9AA8BC;">Regra Suprema #47: segurança e rastreabilidade acima de velocidade.</span></div>';
     }
-    document.querySelectorAll('#urgPills .pill').forEach(p => {
-      p.addEventListener('click', () => {
-        document.querySelectorAll('#urgPills .pill').forEach(x => x.classList.remove('active'));
-        p.classList.add('active');
-        renderUrg(p.dataset.urg);
-      });
-    });
+    document.querySelectorAll('#urgPills .pill').forEach(p => p.addEventListener('click', () => {
+      document.querySelectorAll('#urgPills .pill').forEach(x => x.classList.remove('active'));
+      p.classList.add('active'); renderUrg(p.dataset.urg);
+    }));
 
-    // ABA 4: Checklist #57 & Passagem de Turno #33
+    // ABA 4: Checklist #57 & Turno #33
     function updateChecklist() {
       const boxes = [...document.querySelectorAll('#coilChecklist input[type="checkbox"]')];
       const done = boxes.filter(b => b.checked).length;
@@ -665,67 +658,123 @@
       const st = document.getElementById('chkStatus');
       if (done === boxes.length) {
         st.className = 'status-box status-ok';
-        st.innerHTML = '<span>LIBERAÇÃO ILUSTRATIVA APROVADA (5/5) — Integridade e rastreabilidade conferidas.</span><span class="mono">100%</span>';
+        st.innerHTML = '<span>LIBERAÇÃO ILUSTRATIVA APROVADA (5/5) — Integridade conferida.</span><span class="mono">100%</span>';
       } else {
         st.className = 'status-box status-block';
-        st.innerHTML = '<span>EMBARQUE BLOQUEADO (' + done + '/5) — Conclua todos os itens obrigatórios (#57).</span><span class="mono">' + pct + '%</span>';
+        st.innerHTML = '<span>EMBARQUE BLOQUEADO (' + done + '/5) — Conclua todos os itens (#57).</span><span class="mono">' + pct + '%</span>';
       }
     }
     document.querySelectorAll('#coilChecklist input').forEach(cb => cb.addEventListener('change', updateChecklist));
 
     const turnoItems = [
-      { st: 'resolvido', badge: 'RESOLVIDO', cls: 'b-fact', txt: 'Calibração de balança de expedição verificada e certificada antes da janela matinal (cenário ilustrativo).' },
-      { st: 'pendente', badge: 'PENDENTE', cls: 'b-crit', txt: 'Aguardando confirmação laboratorial final de 1 lote revestido antes da liberação de embalagem.' },
-      { st: 'pendente', badge: 'PARCIALMENTE RESOLVIDO', cls: 'b-hyp', txt: 'Ajuste de sequenciamento de campanha combiline aplicado; monitorar estabilidade nas próximas 2 horas.' },
-      { st: 'hipotese', badge: 'HIPÓTESE NÃO TESTADA', cls: 'b-nd', txt: 'Possível relação entre variação de umidade ambiente e condensação em bobina fria; requer medição controlada (#39).' }
+      { st: 'resolvido', badge: 'RESOLVIDO', cls: 'b-fact', txt: 'Calibração de balança de expedição verificada antes da janela matinal (ilustrativo).' },
+      { st: 'pendente', badge: 'PENDENTE', cls: 'b-crit', txt: 'Aguardando confirmação laboratorial final de 1 lote revestido antes da embalagem.' },
+      { st: 'pendente', badge: 'PARCIALMENTE RESOLVIDO', cls: 'b-hyp', txt: 'Ajuste de sequenciamento combiline aplicado; monitorar estabilidade nas próximas 2h.' },
+      { st: 'hipotese', badge: 'HIPÓTESE NÃO TESTADA', cls: 'b-nd', txt: 'Possível relação entre umidade ambiente e condensação em bobina fria (#39).' }
     ];
-    function renderTurno(filter) {
-      document.getElementById('turnoList').innerHTML = turnoItems
-        .filter(i => filter === 'todos' || i.st === filter)
-        .map(i => '<div class="box-inner"><span class="badge ' + i.cls + '" style="justify-self:start;">' + i.badge + '</span><p>' + i.txt + '</p></div>')
-        .join('');
+    function renderTurno(f) {
+      document.getElementById('turnoList').innerHTML = turnoItems.filter(i => f === 'todos' || i.st === f)
+        .map(i => '<div class="box-inner"><span class="badge ' + i.cls + '" style="justify-self:start;">' + i.badge + '</span><p>' + i.txt + '</p></div>').join('');
     }
-    document.querySelectorAll('#turnoPills .pill').forEach(p => {
-      p.addEventListener('click', () => {
-        document.querySelectorAll('#turnoPills .pill').forEach(x => x.classList.remove('active'));
-        p.classList.add('active');
-        renderTurno(p.dataset.t);
-      });
-    });
+    document.querySelectorAll('#turnoPills .pill').forEach(p => p.addEventListener('click', () => {
+      document.querySelectorAll('#turnoPills .pill').forEach(x => x.classList.remove('active'));
+      p.classList.add('active'); renderTurno(p.dataset.t);
+    }));
 
-    // ABA 5: Gargalos x Indicadores
+    // ABA 5: Gargalos
     const gargalos = [
-      { cat: 'processo', prio: 'ALTO IMPACTO', cls: 'b-rec', title: 'Setup e transição de campanhas (Combiline)', ind: 'Tempo médio de setup (min) & OEE por campanha', desc: 'Trocas frequentes entre espessuras e tipos de revestimento reduzem capacidade efetiva.' },
-      { cat: 'qualidade', prio: 'CRÍTICO B2B', cls: 'b-crit', title: 'Defeito superficial em aços de alto valor', ind: 'Taxa de liberação de 1ª passagem (FPY %)', desc: 'Impacto direto em clientes automotivos e linha branca; exige detecção precoce e rastreabilidade.' },
-      { cat: 'logistica', prio: 'ALTO IMPACTO', cls: 'b-hyp', title: 'Sincronismo de estoque acabado × janela de embarque', ind: 'OTIF (%) & Tempo de permanência em expedição', desc: 'Giro intenso no corredor Porto de SFS / BR-280 demanda nivelamento de carregamento e proteção climática.' },
-      { cat: 'processo', prio: 'ESTRATÉGICO', cls: 'b-fact', title: 'Eficiência energética e intensidade de CO₂', ind: 'kWh/t processada & % energia renovável', desc: 'Conecta operação diária às metas públicas XCarb® e certificação ResponsibleSteel™.' }
+      { cat: 'processo', prio: 'ALTO IMPACTO', cls: 'b-rec', title: 'Setup e transição de campanhas (Combiline)', ind: 'Tempo médio de setup (min) & OEE', desc: 'Trocas frequentes entre espessuras e tipos de revestimento reduzem capacidade efetiva.' },
+      { cat: 'qualidade', prio: 'CRÍTICO B2B', cls: 'b-crit', title: 'Defeito superficial em aços de alto valor', ind: 'Liberação de 1ª passagem (FPY %)', desc: 'Impacto direto em clientes automotivos e linha branca; exige detecção precoce.' },
+      { cat: 'logistica', prio: 'ALTO IMPACTO', cls: 'b-hyp', title: 'Sincronismo estoque acabado × embarque', ind: 'OTIF (%) & Permanência em expedição', desc: 'Giro intenso no corredor Porto de SFS / BR-280 exige nivelamento de carregamento.' },
+      { cat: 'processo', prio: 'ESTRATÉGICO', cls: 'b-fact', title: 'Eficiência energética e intensidade de CO₂', ind: 'kWh/t processada & % energia limpa', desc: 'Conecta operação diária às metas públicas XCarb® e ResponsibleSteel™.' }
     ];
     function renderGargalos(cat) {
-      document.getElementById('gargGrid').innerHTML = gargalos
-        .filter(g => cat === 'todos' || g.cat === cat)
-        .map(g =>
-          '<div class="box-inner">' +
-            '<div class="card-head"><h3>' + g.title + '</h3><span class="badge ' + g.cls + '">' + g.prio + '</span></div>' +
-            '<p>' + g.desc + '</p>' +
-            '<span class="mono" style="font-size:0.76rem; color:#7DD3FC;">Indicador sugerido: ' + g.ind + '</span>' +
-          '</div>'
-        ).join('');
+      document.getElementById('gargGrid').innerHTML = gargalos.filter(g => cat === 'todos' || g.cat === cat).map(g =>
+        '<div class="box-inner"><div class="card-head"><h3>' + g.title + '</h3><span class="badge ' + g.cls + '">' + g.prio + '</span></div><p>' + g.desc + '</p><span class="mono" style="font-size:0.75rem; color:#7DD3FC;">Indicador: ' + g.ind + '</span></div>'
+      ).join('');
     }
-    document.querySelectorAll('#gargPills .pill').forEach(p => {
-      p.addEventListener('click', () => {
-        document.querySelectorAll('#gargPills .pill').forEach(x => x.classList.remove('active'));
-        p.classList.add('active');
-        renderGargalos(p.dataset.g);
-      });
-    });
+    document.querySelectorAll('#gargPills .pill').forEach(p => p.addEventListener('click', () => {
+      document.querySelectorAll('#gargPills .pill').forEach(x => x.classList.remove('active'));
+      p.classList.add('active'); renderGargalos(p.dataset.g);
+    }));
+
+    // ABA 6 (SSMA): Regras que Salvam Vidas + Simulador de Acesso
+    const safetyRules = {
+      icamento: {
+        risco: 'Queda de bobina, prensamento ou rompimento de acessório de içamento (NR-11).',
+        controle: 'Inspeção pré-uso de garras/cintas, isolamento de zona de movimentação, distância segura e proibição absoluta de permanecer sob carga suspensa.',
+        emerg: 'Nível 4 (#32): parada segura imediata do equipamento, isolamento total da área, acionamento da emergência e preservação de evidências.'
+      },
+      veiculos: {
+        risco: 'Atropelamento, colisão em pátios e pontos cegos de veículos pesados.',
+        controle: 'Circulação exclusiva em faixas de pedestres, contato visual com motorista, zero celular ao caminhar/dirigir e respeito à velocidade interna.',
+        emerg: 'Nível 4 (#32): interromper tráfego local, sinalizar área, acionar brigada/atendimento médico e não movimentar vítima sem equipe habilitada.'
+      },
+      loto: {
+        risco: 'Acionamento inesperado de máquina ou liberação de energia elétrica/hidráulica/pneumática (NR-10 / NR-12).',
+        controle: 'Bloqueio físico individual, etiquetagem nominal, drenagem de energia residual e teste obrigatório de energia zero antes de qualquer intervenção.',
+        emerg: 'Nível 4 (#32): acionar botoeira de emergência, isolar fonte com equipe habilitada e somente retomar após auditoria de segurança.'
+      },
+      altura: {
+        risco: 'Queda de pessoas ou queda de ferramentas em trabalhos acima de 2 metros (NR-35).',
+        controle: 'Permissão de Trabalho (PT), cinto paraquedista com duplo talabarte ancorado em ponto certificado, guarda-corpo e linha de vida inspecionada.',
+        emerg: 'Nível 4 (#32): acionar plano de resgate em altura imediatamente (prevenção de trauma de suspensão) e isolar nível inferior.'
+      },
+      confinado: {
+        risco: 'Atmosfera deficiente de oxigênio, gases tóxicos ou engolfamento (NR-33).',
+        controle: 'PET emitida, medição contínua de gases, ventilação forçada, vigia permanente na entrada e equipe de resgate de prontidão.',
+        emerg: 'Nível 4 (#32): nunca entrar sem equipamento autônomo; acionar equipe de resgate treinada e manter comunicação com o vigia.'
+      },
+      epis: {
+        risco: 'Exposição a ruído, projeção de partículas, impacto mecânico ou execução de tarefa em condição insegura (NR-06).',
+        controle: 'Uso integral de EPIs com CA válido (capacete com jugular, óculos, protetor auricular, botina) e exercício imediato do Direito de Recusa.',
+        emerg: 'Nível 3/4 (#32): pausar atividade sem punição, reportar condição insegura à supervisão e retomar somente com risco controlado.'
+      }
+    };
+    function renderRule(k) {
+      const r = safetyRules[k];
+      document.getElementById('ruleDetail').innerHTML =
+        '<div class="box-inner"><span class="badge b-crit" style="justify-self:start;">RISCO CRÍTICO</span><p>' + r.risco + '</p></div>' +
+        '<div class="box-inner"><span class="badge b-fact" style="justify-self:start;">CONTROLE PREVENTIVO</span><p>' + r.controle + '</p></div>' +
+        '<div class="box-inner"><span class="badge b-rec" style="justify-self:start;">AÇÃO EM EMERGÊNCIA (#32)</span><p>' + r.emerg + '</p></div>';
+    }
+    document.querySelectorAll('#rulePills .pill').forEach(p => p.addEventListener('click', () => {
+      document.querySelectorAll('#rulePills .pill').forEach(x => x.classList.remove('active'));
+      p.classList.add('active'); renderRule(p.dataset.rule);
+    }));
+
+    const accProfiles = {
+      visitante: ['Agendamento e documento oficial com foto conferidos', 'Integração básica de segurança concluída', 'EPIs mínimos (capacete, óculos, protetor auricular, botina) e calça comprida', 'Compromisso de zero celular em circulação e acompanhamento pelo anfitrião'],
+      fornecedor: ['Documentação técnica e treinamentos NR vigentes validados', 'APR e Permissão de Trabalho (PT) aprovadas pela área', 'Bloqueio de energias (LOTO) e ferramentas inspecionadas', 'EPIs completos com CA válido e ciência do Direito de Recusa'],
+      motorista: ['CNH, documentação do veículo e janela de carregamento conferidas', 'Itens de amarração, berço, calços e condições do veículo aprovados', 'EPIs obrigatórios (capacete, óculos, colete refletivo, botina) em mãos', 'Ciência das regras de direção defensiva e permanência fora da área de içamento']
+    };
+    let accProf = 'visitante';
+    function renderAcc() {
+      const items = accProfiles[accProf];
+      const box = document.getElementById('accChecklist');
+      box.innerHTML = items.map((t, i) => '<label class="chk-item"><input type="checkbox" ' + (i < 3 ? 'checked' : '') + '><div><strong>' + t + '</strong></div></label>').join('');
+      box.querySelectorAll('input').forEach(cb => cb.addEventListener('change', updateAccStatus));
+      updateAccStatus();
+    }
+    function updateAccStatus() {
+      const cbs = [...document.querySelectorAll('#accChecklist input')];
+      const done = cbs.filter(c => c.checked).length;
+      const st = document.getElementById('accStatus');
+      if (done === cbs.length) {
+        st.className = 'status-box status-ok';
+        st.innerHTML = '<span>ACESSO ILUSTRATIVO LIBERADO (' + done + '/' + cbs.length + ') — Requisitos pré-portaria completos.</span><span class="mono">100%</span>';
+      } else {
+        st.className = 'status-box status-block';
+        st.innerHTML = '<span>ACESSO PENDENTE (' + done + '/' + cbs.length + ') — Conclua os requisitos de segurança antes da entrada.</span><span class="mono">' + Math.round((done/cbs.length)*100) + '%</span>';
+      }
+    }
+    document.querySelectorAll('#accPills .pill').forEach(p => p.addEventListener('click', () => {
+      document.querySelectorAll('#accPills .pill').forEach(x => x.classList.remove('active'));
+      p.classList.add('active'); accProf = p.dataset.acc; renderAcc();
+    }));
 
     // Init
-    renderScenario('prov');
-    renderRoutes('todos');
-    renderUrg('2');
-    updateChecklist();
-    renderTurno('todos');
-    renderGargalos('todos');
+    renderScenario('prov'); renderRoutes('todos'); renderUrg('2'); updateChecklist(); renderTurno('todos'); renderGargalos('todos'); renderRule('icamento'); renderAcc();
   </script>
 <script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
 </body>
