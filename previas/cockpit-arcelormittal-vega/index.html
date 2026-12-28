@@ -377,7 +377,102 @@
       .calc-grid, .calc-out { grid-template-columns: 1fr; }
     }
 
-  </style>
+  
+/* ================= v5: 8ª ABA LOGÍSTICA MARÍTIMA (NORSUL) & GALVA ================= */
+.tabs { flex-wrap: wrap; gap: 0.45rem; }
+.norsul-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.norsul-kpi {
+  background: rgba(255,255,255,0.035);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 0.85rem 0.95rem;
+}
+.norsul-kpi span { display: block; font-size: 0.73rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.norsul-kpi strong { display: block; font-size: 1.32rem; color: #fff; margin-top: 0.2rem; font-variant-numeric: tabular-nums; }
+.norsul-kpi small { display: block; font-size: 0.74rem; color: #9FB0C4; margin-top: 0.15rem; }
+.norsul-table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); }
+.norsul-table { width: 100%; border-collapse: collapse; min-width: 700px; font-size: 0.8rem; }
+.norsul-table th, .norsul-table td { padding: 0.58rem 0.5rem; }
+.norsul-table td:nth-child(4) { width: 82px; }
+.norsul-table td:nth-child(5), .norsul-table td:nth-child(6) { width: 124px; }
+.norsul-table td:last-child { width: 168px; }
+.norsul-table th {
+  text-align: left;
+  padding: 0.72rem 0.75rem;
+  background: rgba(255,255,255,0.05);
+  color: #CBD5E1;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.norsul-table td {
+  padding: 0.68rem 0.75rem;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  vertical-align: middle;
+}
+.norsul-inp, .norsul-sel {
+  background: #0D141F;
+  color: #F8FAFC;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  padding: 0.36rem 0.5rem;
+  font-size: 0.82rem;
+  font-family: inherit;
+  width: 100%;
+}
+.norsul-inp-num { max-width: 88px; font-variant-numeric: tabular-nums; font-weight: 700; }
+.norsul-status-pill {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.st-ok { background: rgba(16,185,129,0.18); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.4); }
+.st-warn { background: rgba(245,158,11,0.18); color: #FCD34D; border: 1px solid rgba(245,158,11,0.4); }
+.st-delay { background: rgba(239,68,68,0.2); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.45); }
+.v6-hook-card {
+  margin-top: 1rem;
+  background: linear-gradient(135deg, rgba(229,90,36,0.12) 0%, rgba(15,23,42,0.7) 100%);
+  border: 1px solid rgba(229,90,36,0.35);
+  border-radius: 14px;
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+}
+.v6-hook-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.galva-cockpit-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  background: #090E16;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+@media (max-width: 900px) { .norsul-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .norsul-kpi-grid { grid-template-columns: 1fr; } }
+
+</style>
 <!-- propus-shield-v1 -->
 <style id="propus-shield-v1-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable],[contenteditable] *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EPR%C3%89VIA EXCLUSIVA %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important;display:block!important}@media print{body>*{display:none!important}body::before{content:"PRÉVIA EXCLUSIVA PROTEGIDA · © 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida."!important;display:block!important;position:static!important;inset:auto!important;opacity:1!important;background:none!important;padding:48px;font:600 16px/1.6 system-ui,sans-serif;color:#111;text-align:center}}</style>
 </head>
@@ -419,7 +514,7 @@
       <div class="hero-drone-scrim">
         <div style="max-width: 68ch;">
           <span class="badge b-fact" style="margin-bottom:0.45rem;">UNIDADE VEGA · SÃO FRANCISCO DO SUL (SC)</span>
-          <h2 style="font-size:clamp(1.18rem,1rem + 0.85vw,1.65rem); color:#fff; margin-bottom:0.25rem;">Central Executiva, Operacional &amp; SSMA em 6 Abas</h2>
+          <h2 style="font-size:clamp(1.18rem,1rem + 0.85vw,1.65rem); color:#fff; margin-bottom:0.25rem;">Central Executiva, Operacional, SSMA &amp; Logística Marítima (8 Abas)</h2>
           <p style="font-size:0.83rem; color:#DCE3EE;">Governança #55/#58: construído exclusivamente com dados públicos oficiais da ArcelorMittal Brasil/Vega + reconstrução técnica provável e simulações ilustrativas.</p>
         </div>
         <span class="badge b-rec">CAPACIDADE NOMINAL: 2,2 Mt/ANO</span>
@@ -440,6 +535,7 @@
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="esg">5. Gargalos &amp; ESG XCarb®</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="ssma">6. Segurança, SSMA &amp; Acesso <span class="tab-badge" id="badgeAcc">75%</span></button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="mercado">7. Mercado, Fornecedores &amp; Venda B2B <span class="tab-badge" id="badgeB2b">Mix 45%</span></button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="norsul">8. Logística Marítima (Norsul) &amp; Galva <span class="tab-badge" id="badgeNorsul">640 bob.</span></button>
     </nav>
 
     <main>
@@ -892,6 +988,166 @@
         </div>
       </section>
 
+
+      <!-- ABA 8 (v5): LOGÍSTICA MARÍTIMA (NORSUL) & LINHA TIPO GALVA -->
+      <section class="tab-panel" id="panel-norsul">
+        <div class="card" style="margin-bottom:1rem;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:0.75rem;">
+            <div>
+              <span class="mono" style="font-size:0.74rem; color:#FFB38A; text-transform:uppercase; letter-spacing:0.06em;">Fatos Públicos Verificados (2024–2026) · Parceiro Marítimo</span>
+              <h2 style="margin:0.2rem 0 0.35rem 0;">Perfil Público — Companhia de Navegação Norsul (Corredor Vitória/ES ↔ SFS/SC)</h2>
+            </div>
+            <span class="norsul-status-pill st-ok">100% Fontes Públicas (#58)</span>
+          </div>
+          <div class="norsul-kpi-grid" style="margin-top:0.85rem; margin-bottom:0;">
+            <div class="norsul-kpi">
+              <span>Frota Própria · Rel. 2024</span>
+              <strong>20 embarcações</strong>
+              <small>Barcaças oceânicas Norsul 6–14 (7.484 a 10.364 DWT) + empurradores (incl. Norsul Vega, 730 DWT).</small>
+            </div>
+            <div class="norsul-kpi">
+              <span>Corredor Costeiro</span>
+              <strong>Vitória ↔ SFS</strong>
+              <small>Bases no RJ, ES e SC ligando o polo siderúrgico capixaba ao Porto de São Francisco do Sul.</small>
+            </div>
+            <div class="norsul-kpi">
+              <span>Redução de CO₂ (2023–25)</span>
+              <strong>-13 mil t CO₂</strong>
+              <small>Ganho de eficiência naval na cabotagem vs. rodovia (-11% combustível/milha). Fonte: Portogente (ago/2026).</small>
+            </div>
+            <div class="norsul-kpi">
+              <span>Projeto Terminal em SFS</span>
+              <strong>Mar Azul · R$ 1,878 bi</strong>
+              <small>Terminal privado na Baía da Babitonga p/ bobinas de aço e fertilizantes (prioridade FMM, out/2026).</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:1rem;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:0.85rem;">
+            <div>
+              <span class="mono" style="font-size:0.74rem; color:#FFB38A; text-transform:uppercase; letter-spacing:0.06em;">Simulação Ilustrativa Editável (#55) · Não é dado em tempo real</span>
+              <h2 style="margin:0.2rem 0 0 0;">Painel Logístico Vitória/ES → Porto São Francisco do Sul (Barcaças &amp; Guindastes)</h2>
+            </div>
+            <div id="norsulAlertBox" class="norsul-status-pill st-ok">Janela marítima regular · 0 atrasos</div>
+          </div>
+
+          <div class="norsul-kpi-grid">
+            <div class="norsul-kpi">
+              <span>Total de Bobinas na Cadeia</span>
+              <strong id="norsulTotBob">640 bob.</strong>
+              <small>Soma ao vivo das 3 embarcações editáveis</small>
+            </div>
+            <div class="norsul-kpi">
+              <span>Tonelagem Estimada (20 t/bob.)</span>
+              <strong id="norsulTotTon">12.800 t</strong>
+              <small>Base ilustrativa de 20 t por bobina BQ</small>
+            </div>
+            <div class="norsul-kpi">
+              <span>Em Descarga no Porto SFS</span>
+              <strong id="norsulPortoBob">190 bob.</strong>
+              <small>Prontas para alimentação da linha Galva</small>
+            </div>
+            <div class="norsul-kpi">
+              <span>Alertas de Atraso / Atenção</span>
+              <strong id="norsulAlertCount">0 alertas</strong>
+              <small id="norsulAlertSub">Guindastes e janelas dentro do previsto</small>
+            </div>
+          </div>
+
+          <div class="norsul-table-wrap">
+            <table class="norsul-table" aria-label="Quadro editável ilustrativo de barcaças Norsul na rota Vitória a São Francisco do Sul">
+              <thead>
+                <tr>
+                  <th>Comboio / Barcaça (Ilustrativo)</th>
+                  <th>Etapa Atual</th>
+                  <th>Origem</th>
+                  <th>Bobinas</th>
+                  <th>Saída</th>
+                  <th>ETA Chegada</th>
+                  <th>Guindaste / Status</th>
+                </tr>
+              </thead>
+              <tbody id="norsulTbody">
+                <tr data-vessel="0">
+                  <td><strong>Norsul 10 + Emp. Norsul Vega</strong><br><small style="color:var(--muted);">Barcaça 10.364 DWT (ref. frota)</small></td>
+                  <td>Em Carregamento (Vitória)</td>
+                  <td><input class="norsul-inp" data-field="origem" value="Vitória/ES · Praia Mole" aria-label="Origem Norsul 10"></td>
+                  <td><input class="norsul-inp norsul-inp-num" type="number" min="0" max="600" step="5" data-field="bobinas" value="230" aria-label="Bobinas Norsul 10"></td>
+                  <td><input class="norsul-inp" data-field="saida" value="28/12 · 06h00" aria-label="Saída Norsul 10"></td>
+                  <td><input class="norsul-inp" data-field="eta" value="30/12 · 18h00" aria-label="ETA Norsul 10"></td>
+                  <td>
+                    <select class="norsul-sel" data-field="status" aria-label="Status Norsul 10">
+                      <option value="ok" selected>Normal · Carregando</option>
+                      <option value="warn">Atenção · Vento/Maré</option>
+                      <option value="delay">Atraso · Janela</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr data-vessel="1">
+                  <td><strong>Norsul 12 + Emp. Norsul Rio</strong><br><small style="color:var(--muted);">Barcaça 10.364 DWT (ref. frota)</small></td>
+                  <td>Em Trânsito Marítimo</td>
+                  <td><input class="norsul-inp" data-field="origem" value="Vitória/ES · Tubarão" aria-label="Origem Norsul 12"></td>
+                  <td><input class="norsul-inp norsul-inp-num" type="number" min="0" max="600" step="5" data-field="bobinas" value="220" aria-label="Bobinas Norsul 12"></td>
+                  <td><input class="norsul-inp" data-field="saida" value="26/12 · 14h30" aria-label="Saída Norsul 12"></td>
+                  <td><input class="norsul-inp" data-field="eta" value="29/12 · 07h30" aria-label="ETA Norsul 12"></td>
+                  <td>
+                    <select class="norsul-sel" data-field="status" aria-label="Status Norsul 12">
+                      <option value="ok" selected>Normal · Cabotagem</option>
+                      <option value="warn">Atenção · Ondulação</option>
+                      <option value="delay">Atraso · Rota</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr data-vessel="2">
+                  <td><strong>Norsul 8 + Emp. Norsul Belmonte</strong><br><small style="color:var(--muted);">Barcaça 7.484 DWT (ref. frota)</small></td>
+                  <td>Descarga Guindaste (Porto SFS)</td>
+                  <td><input class="norsul-inp" data-field="origem" value="Vitória/ES · Praia Mole" aria-label="Origem Norsul 8"></td>
+                  <td><input class="norsul-inp norsul-inp-num" type="number" min="0" max="600" step="5" data-field="bobinas" value="190" aria-label="Bobinas Norsul 8"></td>
+                  <td><input class="norsul-inp" data-field="saida" value="24/12 · 09h00" aria-label="Saída Norsul 8"></td>
+                  <td><input class="norsul-inp" data-field="eta" value="27/12 · Atracada" aria-label="ETA Norsul 8"></td>
+                  <td>
+                    <select class="norsul-sel" data-field="status" aria-label="Status Norsul 8">
+                      <option value="ok" selected>Normal · 2 Guindastes</option>
+                      <option value="warn">Atenção · 1 Guindaste</option>
+                      <option value="delay">Atraso · Chuva/Berço</option>
+                    </select>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:0.8rem;">
+            <div>
+              <span class="mono" style="font-size:0.74rem; color:#FFB38A; text-transform:uppercase; letter-spacing:0.06em;">Simulação Ilustrativa Integrada (#55) · Não é cópia técnica</span>
+              <h2 style="margin:0.2rem 0 0 0;">Bobina Crua (Norsul) → Linha Contínua Tipo Galva (Estiramento &amp; Mergulho)</h2>
+            </div>
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+              <button type="button" class="pill active" id="cGalvaPlayBtn">⏸ Pausar</button>
+              <button type="button" class="pill" data-cgspeed="0.5">0,5×</button>
+              <button type="button" class="pill active" data-cgspeed="1">1×</button>
+              <button type="button" class="pill" data-cgspeed="2">2×</button>
+            </div>
+          </div>
+          <canvas id="cockpitGalvaCanvas" class="galva-cockpit-canvas" width="960" height="270" role="img" aria-label="Simulação ilustrativa de bobina crua saindo do guindaste da barcaça Norsul e entrando em estrutura tipo Galva com estiramento e mergulho no banho"></canvas>
+          <p style="font-size:0.78rem; color:var(--muted); margin:0.65rem 0 0 0;">
+            Fluxo educativo: <strong>1) Guindaste &amp; Desbobinador BQ</strong> → <strong>2) Zona de Estiramento / Tensionamento</strong> → <strong>3) Mergulho no Banho de Revestimento + Facas de Ar</strong> → <strong>4) Rebobinamento Final</strong>. Integrado automaticamente ao botão <em>Copiar Resumo Executivo / Turno</em>.
+          </p>
+
+          <div class="v6-hook-card">
+            <div>
+              <span class="mono" style="font-size:0.72rem; color:#FFB38A; text-transform:uppercase; letter-spacing:0.06em;">Integração Modular V5 → V6 Final</span>
+              <strong style="display:block; color:#fff; font-size:0.96rem; margin-top:0.15rem;">Conectar Fluxo Marítimo Norsul ao Cockpit de Terceirizadas &amp; Pátio Vega</strong>
+              <span style="font-size:0.8rem; color:#CBD5E1;">Visão paralela de custos, headcount, perda e ranking das empresas prestadoras em São Francisco do Sul, pronta para unificação na V6.</span>
+            </div>
+            <a class="v6-hook-link" href="https://propus.ia.br/previas/cockpit-terceirizadas-vega/" target="_blank" rel="noopener">Abrir Cockpit Terceirizadas Vega →</a>
+          </div>
+        </div>
+      </section>
+
     </main>
   </div>
 
@@ -919,6 +1175,7 @@
     document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => openTab(btn.dataset.tab)));
     if (location.hash === '#ssma') openTab('ssma');
     if (location.hash === '#mercado') openTab('mercado');
+    if (location.hash === '#norsul') openTab('norsul');
 
     // ABA 1: Cenários
     const scenarios = {
@@ -1170,6 +1427,7 @@
         'Checklist de integridade de bobinas (Aba 4): ' + coilPct() + '%',
         'Prontidão de acesso SSMA (Aba 6): ' + accPct() + '%',
         'Simulador B2B (Aba 7 · ilustrativo): Mix ' + (document.getElementById('simMixOut')||{}).textContent + ' nobre | Índice margem ' + (document.getElementById('b2bMarginIdx')||{}).textContent + ' | Conversão ilustrativa ' + (document.getElementById('b2bConv')||{}).textContent,
+        'Logística Marítima Norsul (Aba 8 · ilustrativo): ' + (document.getElementById('norsulTotBob')||{}).textContent + ' na cadeia (' + (document.getElementById('norsulTotTon')||{}).textContent + ') | Porto SFS: ' + (document.getElementById('norsulPortoBob')||{}).textContent + ' | Status: ' + (document.getElementById('norsulAlertCount')||{}).textContent,
         'Observação: dados públicos + cenários ilustrativos. Não representa operação interna confirmada.',
         '© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida'
       ].join('\n');
@@ -1255,6 +1513,172 @@
       if (el) el.addEventListener('input', renderB2bSim);
     });
     renderB2bSim();
+
+
+    // ================= v5: ABA 8 LOGÍSTICA MARÍTIMA NORSUL & GALVA =================
+    function renderNorsulPanel() {
+      const rows = [...document.querySelectorAll('#norsulTbody tr')];
+      if (!rows.length) return;
+      let totBob = 0, portoBob = 0, delays = 0, warns = 0;
+      rows.forEach((tr, idx) => {
+        const bEl = tr.querySelector('[data-field="bobinas"]');
+        const sEl = tr.querySelector('[data-field="status"]');
+        const qty = Math.max(0, Number(bEl ? bEl.value : 0) || 0);
+        const st = sEl ? sEl.value : 'ok';
+        totBob += qty;
+        if (idx === 2) portoBob = qty;
+        if (st === 'delay') delays++;
+        else if (st === 'warn') warns++;
+      });
+      const totTon = totBob * 20;
+      document.getElementById('norsulTotBob').textContent = totBob.toLocaleString('pt-BR') + ' bob.';
+      document.getElementById('norsulTotTon').textContent = totTon.toLocaleString('pt-BR') + ' t';
+      document.getElementById('norsulPortoBob').textContent = portoBob.toLocaleString('pt-BR') + ' bob.';
+      const totalAlerts = delays + warns;
+      document.getElementById('norsulAlertCount').textContent = totalAlerts + (totalAlerts === 1 ? ' alerta' : ' alertas');
+      const alertBox = document.getElementById('norsulAlertBox');
+      const alertSub = document.getElementById('norsulAlertSub');
+      if (delays > 0) {
+        alertBox.className = 'norsul-status-pill st-delay';
+        alertBox.textContent = 'Alerta crítico: ' + delays + ' atraso(s) na cadeia marítima';
+        alertSub.textContent = 'Reprogramar janela de guindaste / pulmão Galva';
+      } else if (warns > 0) {
+        alertBox.className = 'norsul-status-pill st-warn';
+        alertBox.textContent = 'Atenção operacional: ' + warns + ' embarcação(ões) em monitoramento';
+        alertSub.textContent = 'Acompanhar condição de maré/guindaste em SFS';
+      } else {
+        alertBox.className = 'norsul-status-pill st-ok';
+        alertBox.textContent = 'Janela marítima regular · 0 atrasos';
+        alertSub.textContent = 'Guindastes e janelas dentro do previsto';
+      }
+      const badge = document.getElementById('badgeNorsul');
+      if (badge) badge.textContent = totBob + ' bob.';
+    }
+    const nTbody = document.getElementById('norsulTbody');
+    if (nTbody) {
+      nTbody.addEventListener('input', renderNorsulPanel);
+      nTbody.addEventListener('change', renderNorsulPanel);
+      renderNorsulPanel();
+    }
+
+    (function initCockpitGalva() {
+      const canvas = document.getElementById('cockpitGalvaCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let playing = true, speed = 1, phase = 0;
+      const pBtn = document.getElementById('cGalvaPlayBtn');
+      if (pBtn) pBtn.addEventListener('click', () => {
+        playing = !playing;
+        pBtn.textContent = playing ? '⏸ Pausar' : '▶ Continuar';
+        pBtn.classList.toggle('active', playing);
+      });
+      document.querySelectorAll('[data-cgspeed]').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('[data-cgspeed]').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        speed = Number(b.dataset.cgspeed);
+      }));
+
+      function draw(t) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const W = 960, H = 270;
+        if (canvas.width !== W * dpr || canvas.height !== H * dpr) {
+          canvas.width = W * dpr; canvas.height = H * dpr;
+        }
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.fillStyle = '#090E16';
+        ctx.fillRect(0, 0, W, H);
+
+        [
+          { x: 12, w: 196, l: '1. GUINDASTE NORSUL' },
+          { x: 220, w: 228, l: '2. ESTIRAMENTO / TENSÃO' },
+          { x: 460, w: 276, l: '3. MERGULHO & FACAS DE AR' },
+          { x: 748, w: 200, l: '4. BOBINA REVESTIDA' }
+        ].forEach(z => {
+          ctx.fillStyle = 'rgba(255,255,255,0.03)';
+          ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+          ctx.beginPath(); ctx.roundRect(z.x, 10, z.w, 250, 10); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#9FB0C4'; ctx.font = '700 9.5px "JetBrains Mono", monospace';
+          ctx.fillText(z.l, z.x + 10, 27);
+        });
+
+        ctx.strokeStyle = '#F59E0B'; ctx.lineWidth = 2.8;
+        ctx.beginPath(); ctx.moveTo(42, 240); ctx.lineTo(42, 54); ctx.lineTo(130, 54); ctx.stroke();
+        ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(130, 54); ctx.lineTo(130, 96 + Math.sin(t * 1.4) * 3); ctx.stroke();
+
+        ctx.save(); ctx.translate(130, 160); ctx.rotate(t * 1.6);
+        ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.arc(0, 0, 38, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.stroke();
+        ctx.fillStyle = '#090E16'; ctx.beginPath(); ctx.arc(0, 0, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#E55A24'; ctx.lineWidth = 2.5; ctx.stroke();
+        ctx.restore();
+
+        const portoTxt = (document.getElementById('norsulPortoBob') || {}).textContent || '190 bob.';
+        ctx.fillStyle = '#CBD5E1'; ctx.font = '700 10px "JetBrains Mono", monospace';
+        ctx.fillText('SFS: ' + portoTxt, 86, 232);
+
+        const bg = ctx.createLinearGradient(500, 158, 500, 242);
+        bg.addColorStop(0, '#F59E0B'); bg.addColorStop(0.4, '#EA580C'); bg.addColorStop(1, '#7C2D12');
+        ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(500, 158, 192, 84, [4,4,12,12]); ctx.fill();
+        ctx.strokeStyle = '#FDBA74'; ctx.lineWidth = 1.8; ctx.stroke();
+        ctx.fillStyle = '#FFF7ED'; ctx.font = '700 9.5px "JetBrains Mono", monospace';
+        ctx.fillText('BANHO QUENTE (GALVA)', 530, 232);
+
+        ctx.strokeStyle = '#8FA4B8'; ctx.lineWidth = 4.5; ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(130, 122); ctx.lineTo(256, 122); ctx.lineTo(298, 154); ctx.lineTo(350, 114); ctx.lineTo(410, 154); ctx.lineTo(492, 108); ctx.lineTo(560, 206);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#F8FAFC'; ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(560, 206); ctx.lineTo(626, 206); ctx.lineTo(626, 62); ctx.lineTo(726, 62); ctx.lineTo(726, 122); ctx.lineTo(846, 122);
+        ctx.stroke();
+
+        ctx.setLineDash([10, 14]); ctx.lineDashOffset = -t * 46;
+        ctx.strokeStyle = '#FFB38A'; ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(130, 122); ctx.lineTo(256, 122); ctx.lineTo(298, 154); ctx.lineTo(350, 114); ctx.lineTo(410, 154); ctx.lineTo(492, 108); ctx.lineTo(560, 206); ctx.lineTo(626, 206); ctx.lineTo(626, 62); ctx.lineTo(726, 62); ctx.lineTo(726, 122); ctx.lineTo(846, 122);
+        ctx.stroke(); ctx.setLineDash([]);
+
+        const rDraw = (x, y, rad, d, c) => {
+          ctx.save(); ctx.translate(x, y); ctx.rotate(t * 3 * d);
+          ctx.fillStyle = c || '#334155'; ctx.beginPath(); ctx.arc(0, 0, rad, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1.4; ctx.stroke();
+          ctx.strokeStyle = '#E55A24'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-rad+3, 0); ctx.lineTo(rad-3, 0); ctx.stroke();
+          ctx.restore();
+        };
+        rDraw(256, 134, 12, 1); rDraw(298, 142, 12, -1); rDraw(350, 126, 12, 1); rDraw(410, 142, 12, -1);
+        rDraw(492, 120, 11, 1); rDraw(593, 206, 16, 1, '#9A3412'); rDraw(640, 74, 11, 1); rDraw(714, 74, 11, 1);
+
+        ctx.fillStyle = '#FFB38A'; ctx.font = '700 10px "JetBrains Mono", monospace';
+        ctx.fillText('← ESTIRAMENTO →', 284, 198);
+
+        ctx.fillStyle = '#38BDF8';
+        ctx.beginPath(); ctx.moveTo(598, 132); ctx.lineTo(618, 138); ctx.lineTo(598, 144); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(654, 132); ctx.lineTo(634, 138); ctx.lineTo(654, 144); ctx.closePath(); ctx.fill();
+
+        ctx.save(); ctx.translate(846, 162); ctx.rotate(t * 1.6);
+        const fg = ctx.createRadialGradient(-10, -10, 5, 0, 0, 40);
+        fg.addColorStop(0, '#FFFFFF'); fg.addColorStop(0.6, '#CBD5E1'); fg.addColorStop(1, '#64748B');
+        ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(0, 0, 40, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#FFB38A'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = '#090E16'; ctx.beginPath(); ctx.arc(0, 0, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#E55A24'; ctx.lineWidth = 2.5; ctx.stroke();
+        ctx.restore();
+
+        ctx.restore();
+      }
+      let last = performance.now();
+      function loop(now) {
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        if (playing) phase += dt * speed;
+        draw(phase);
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    })();
 
 </script>
 <script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>

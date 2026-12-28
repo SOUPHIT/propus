@@ -778,7 +778,173 @@
       .reveal-ready .reveal { opacity: 1 !important; transform: none !important; }
     }
 
-    </style>
+    
+/* ================= v5: BOBINA REALISTA POR MILIMETRAGEM + ROTA NORSUL & LINHA TIPO GALVA ================= */
+#bobina-vivo, #rota-norsul-galva { scroll-margin-top: 84px; }
+.coil-canvas-el {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  background: radial-gradient(circle at 22% 45%, #162232 0%, #0B111A 72%);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.coil-readout-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+.coil-readout-item {
+  background: rgba(255,255,255,0.045);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+}
+.coil-readout-item span {
+  display: block;
+  font-size: 0.72rem;
+  color: #9FB0C4;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.coil-readout-item strong {
+  display: block;
+  font-size: 1.05rem;
+  color: #fff;
+  margin-top: 0.18rem;
+  font-variant-numeric: tabular-nums;
+}
+.norsul-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.4rem;
+}
+.norsul-step-btn {
+  text-align: left;
+  background: #FFFFFF;
+  border: 1px solid rgba(15,23,42,0.12);
+  border-radius: 14px;
+  padding: 0.95rem 0.9rem;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  color: #141B24;
+  font-family: inherit;
+}
+.norsul-step-btn:hover { transform: translateY(-2px); border-color: rgba(229,90,36,0.55); }
+.norsul-step-btn.active {
+  background: linear-gradient(180deg, #121A26 0%, #0E1520 100%);
+  color: #F4F6F9;
+  border-color: #E55A24;
+  box-shadow: 0 10px 26px rgba(15,23,42,0.18);
+}
+.norsul-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(229,90,36,0.14);
+  color: #C84312;
+  font-size: 0.76rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+.norsul-step-btn.active .norsul-step-num { background: #E55A24; color: #fff; }
+.norsul-step-btn h4 { font-size: 0.92rem; line-height: 1.25; margin: 0 0 0.28rem 0; }
+.norsul-step-btn p { font-size: 0.78rem; line-height: 1.4; margin: 0; color: #475569; }
+.norsul-step-btn.active p { color: #C7D2E0; }
+.norsul-detail-box {
+  margin-top: 1rem;
+  background: #FFFFFF;
+  border: 1px solid rgba(15,23,42,0.12);
+  border-left: 4px solid #E55A24;
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.85rem;
+  align-items: center;
+}
+.norsul-facts-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 1.2rem;
+}
+.norsul-fact-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(15,23,42,0.1);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+}
+.norsul-fact-card span { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: #64748B; font-weight: 700; }
+.norsul-fact-card strong { display: block; font-size: 1.2rem; color: #0F172A; margin: 0.2rem 0; font-variant-numeric: tabular-nums; }
+.norsul-fact-card small { font-size: 0.76rem; color: #475569; line-height: 1.35; display: block; }
+.galva-sim-card {
+  margin-top: 1.6rem;
+  background: linear-gradient(180deg, #101722 0%, #0B1018 100%);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 18px;
+  padding: 1.25rem;
+  color: #F4F6F9;
+}
+.galva-sim-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.9rem;
+}
+.galva-ctrl-group { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+.galva-btn {
+  background: rgba(255,255,255,0.08);
+  color: #E2E8F0;
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 999px;
+  padding: 0.42rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+.galva-btn.active, .galva-btn:hover { background: #E55A24; border-color: #E55A24; color: #fff; }
+.galva-canvas-el {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  background: #090E16;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.galva-legend {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+.galva-leg-item {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+  font-size: 0.78rem;
+  color: #CBD5E1;
+}
+.galva-leg-item strong { display: block; color: #FFB38A; font-size: 0.8rem; margin-bottom: 0.15rem; }
+@media (max-width: 980px) {
+  .norsul-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .norsul-facts-strip, .coil-readout-bar, .galva-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .norsul-steps, .norsul-facts-strip, .coil-readout-bar, .galva-legend { grid-template-columns: 1fr; }
+}
+
+</style>
 <!-- propus-shield-v1 -->
 <style id="propus-shield-v1-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable],[contenteditable] *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EPR%C3%89VIA EXCLUSIVA %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important;display:block!important}@media print{body>*{display:none!important}body::before{content:"PRÉVIA EXCLUSIVA PROTEGIDA · © 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida."!important;display:block!important;position:static!important;inset:auto!important;opacity:1!important;background:none!important;padding:48px;font:600 16px/1.6 system-ui,sans-serif;color:#111;text-align:center}}</style>
 </head>
@@ -911,7 +1077,7 @@
 
     <!-- INTERAÇÃO 1 -->
     
-    <!-- EXPERIÊNCIA MUNDIAL INÉDITA v4: DESENROLE UMA BOBINA DE AÇO AO VIVO -->
+    <!-- EXPERIÊNCIA MUNDIAL INÉDITA v5: DESENROLE UMA BOBINA DE AÇO REALISTA POR MILIMETRAGEM -->
     <section id="bobina-vivo" class="section section-dark steel-atmos" style="position:relative;">
       <div class="mill-backdrop" aria-hidden="true">
         <svg viewBox="0 0 720 360" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -933,74 +1099,39 @@
         </svg>
       </div>
       <div class="container">
-        <span class="kicker" style="color:#FFB38A;">Experiência Interativa Exclusiva · Física Real do Aço</span>
-        <h2 style="color:#fff;">Desenrole uma Bobina de Aço de 20 Toneladas ao Vivo</h2>
+        <span class="kicker" style="color:#FFB38A;">Experiência Interativa Exclusiva v5 · Proporção Real por Milimetragem</span>
+        <h2 style="color:#fff;">Desenrole uma Bobina de Aço Realista por Milimetragem</h2>
         <p style="color:#C7D2E0; max-width:78ch; margin-top:0.55rem;">
-          Nenhuma siderúrgica permite que qualquer visitante, engenheiro ou comprador sinta na prática o que existe dentro de uma única bobina industrial. Arraste o controle abaixo ou clique em desenrolar automaticamente para ver o diâmetro diminuir e a chapa ganhar quilômetros pela tela.
+          Modelagem metálica realista em alta definição com textura escovada, olho central de 508 mm e <strong>proporção fiel para cada espessura de chapa</strong> (0,5 mm a 3,0 mm). Alterne a milimetragem para ver a quantidade de voltas na bobina e a espessura real da tira mudarem instantaneamente na tela.
         </p>
 
         <div class="coil-stage">
           <div class="coil-canvas-box">
-            <div class="coil-svg-wrap">
-              <svg id="liveCoilSvg" viewBox="0 0 680 250" role="img" aria-label="Simulação interativa de bobina de aço de 20 toneladas desenrolando em tempo real">
-                <defs>
-                  <linearGradient id="coilStripGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" id="stripStop1" stop-color="#8FA4B8"/>
-                    <stop offset="48%" id="stripStop2" stop-color="#EEF5FC"/>
-                    <stop offset="78%" id="stripStop3" stop-color="#9EB4C8"/>
-                    <stop offset="100%" id="stripStop4" stop-color="#E55A24"/>
-                  </linearGradient>
-                  <radialGradient id="coilFaceGrad" cx="42%" cy="38%" r="60%">
-                    <stop offset="0%" id="faceStop1" stop-color="#E2ECF6"/>
-                    <stop offset="55%" id="faceStop2" stop-color="#7E93A8"/>
-                    <stop offset="100%" id="faceStop3" stop-color="#273445"/>
-                  </radialGradient>
-                </defs>
-                <!-- Pista de laminação e régua -->
-                <line x1="165" y1="205" x2="650" y2="205" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
-                <g fill="rgba(255,255,255,0.45)" font-size="10" font-family="JetBrains Mono, monospace">
-                  <text x="195" y="224">0%</text>
-                  <text x="315" y="224">25%</text>
-                  <text x="430" y="224">50%</text>
-                  <text x="540" y="224">75%</text>
-                  <text x="625" y="224">100%</text>
-                </g>
-                <!-- Base do desbobinador -->
-                <rect x="64" y="196" width="102" height="16" rx="4" fill="#1F2C3D" stroke="rgba(255,255,255,0.18)"/>
-                <!-- Chapa metálica estendida dinamicamente -->
-                <rect id="liveStripRect" x="115" y="128" width="120" height="16" rx="2" fill="url(#coilStripGrad)"/>
-                <line id="liveStripShine" x1="115" y1="132" x2="235" y2="132" stroke="rgba(255,255,255,0.75)" stroke-width="2"/>
-                <!-- Rolos guia -->
-                <g id="guideRollerTop" transform="translate(212,116)">
-                  <circle r="11" fill="#2A3A4E" stroke="#9EB4C8" stroke-width="2"/>
-                  <line x1="-8" y1="0" x2="8" y2="0" stroke="#FFB38A" stroke-width="2"/>
-                </g>
-                <g id="guideRollerBot" transform="translate(212,156)">
-                  <circle r="11" fill="#2A3A4E" stroke="#9EB4C8" stroke-width="2"/>
-                  <line x1="0" y1="-8" x2="0" y2="8" stroke="#FFB38A" stroke-width="2"/>
-                </g>
-                <!-- Bobina dinâmica -->
-                <g id="liveCoilGroup" transform="translate(115,124)">
-                  <circle id="coilOuter" r="78" fill="url(#coilFaceGrad)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
-                  <circle id="coilRing1" r="64" fill="none" stroke="rgba(12,16,22,0.38)" stroke-width="1.5" stroke-dasharray="18 8"/>
-                  <circle id="coilRing2" r="50" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.3"/>
-                  <circle id="coilRing3" r="36" fill="none" stroke="rgba(12,16,22,0.42)" stroke-width="1.4" stroke-dasharray="10 6"/>
-                  <line id="coilSpoke" x1="0" y1="-74" x2="0" y2="74" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
-                  <circle r="22" fill="#0E1520" stroke="#E55A24" stroke-width="3"/>
-                  <circle r="7" fill="#E55A24"/>
-                </g>
-                <!-- Tag de comprimento na ponta da chapa -->
-                <g id="stripTipTag" transform="translate(238,116)">
-                  <rect x="0" y="-12" width="118" height="24" rx="12" fill="#C84312"/>
-                  <text id="stripTipTxt" x="59" y="4" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">664 m</text>
-                </g>
-              </svg>
+            <canvas id="liveCoilCanvas" class="coil-canvas-el" width="760" height="310" role="img" aria-label="Simulação metálica realista de bobina de aço de 20 toneladas desenrolando com proporção fiel por milimetragem"></canvas>
+
+            <div class="coil-readout-bar">
+              <div class="coil-readout-item">
+                <span>Comprimento Desenrolado</span>
+                <strong id="coilLenOut">664 m / 2.654 m</strong>
+              </div>
+              <div class="coil-readout-item">
+                <span>Diâmetro Externo Restante</span>
+                <strong id="coilDiamOut">1.644 mm</strong>
+              </div>
+              <div class="coil-readout-item">
+                <span>Voltas Restantes (est.)</span>
+                <strong id="coilTurnsOut">~578 voltas</strong>
+              </div>
+              <div class="coil-readout-item">
+                <span>Espessura Real / Proporção</span>
+                <strong id="coilThickVisualOut">0,8 mm (1,6× vs. 0,5)</strong>
+              </div>
             </div>
 
             <div class="coil-controls-row">
               <div class="coil-slider-wrap">
                 <label for="coilSlider">
-                  <span>Desenrolamento da bobina (20 t · 1.200 mm)</span>
+                  <span>Desenrolamento da bobina (20 t · largura 1.200 mm · 7,85 g/cm³)</span>
                   <strong class="mono" id="coilPctOut">25%</strong>
                 </label>
                 <input type="range" id="coilSlider" min="0" max="100" value="25" aria-label="Percentual desenrolado da bobina de aço">
@@ -1011,42 +1142,142 @@
 
           <div class="coil-panel">
             <div>
-              <span style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; color:#9FB0C4; font-weight:700;">1. Espessura da Chapa</span>
+              <span style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; color:#9FB0C4; font-weight:700;">1. Espessura Real da Chapa (mm)</span>
               <div class="coil-pill-group" id="coilThickGroup">
-                <button type="button" class="coil-pill" data-thick="0.5">0,5 mm (Fina · ~4,2 km)</button>
-                <button type="button" class="coil-pill active" data-thick="0.8">0,8 mm (Padrão · ~2,6 km)</button>
-                <button type="button" class="coil-pill" data-thick="1.5">1,5 mm (Estrutural · ~1,4 km)</button>
+                <button type="button" class="coil-pill" data-thick="0.5">0,5 mm · Extra-fina (~4.246 m)</button>
+                <button type="button" class="coil-pill active" data-thick="0.8">0,8 mm · Automotiva (~2.654 m)</button>
+                <button type="button" class="coil-pill" data-thick="1.5">1,5 mm · Estrutural (~1.415 m)</button>
+                <button type="button" class="coil-pill" data-thick="3.0">3,0 mm · Grossa (~708 m)</button>
               </div>
             </div>
 
             <div>
               <span style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; color:#9FB0C4; font-weight:700;">2. Acabamento / Revestimento</span>
               <div class="coil-pill-group" id="coilCoatGroup">
-                <button type="button" class="coil-pill" data-coat="carbono">Aço Carbono Comum</button>
-                <button type="button" class="coil-pill" data-coat="galv">Galvanizado</button>
+                <button type="button" class="coil-pill" data-coat="carbono">Aço Carbono (BQ/BF)</button>
+                <button type="button" class="coil-pill" data-coat="galvanizado">Galvanizado (Zn)</button>
                 <button type="button" class="coil-pill active" data-coat="magnelis">Magnelis® / XCarb®</button>
               </div>
             </div>
 
-            <div class="coil-metrics">
-              <div class="coil-metric"><span>Comprimento</span><strong class="tnum" id="coilMeters">664 m</strong></div>
-              <div class="coil-metric"><span>Peso estendido</span><strong class="tnum" id="coilWeight">5,0 t</strong></div>
-              <div class="coil-metric"><span>Diâmetro atual</span><strong class="tnum" id="coilDiam">1.580 mm</strong></div>
+            <div class="coil-eq-box" id="coilEqBox">
+              <span style="font-size:0.74rem; text-transform:uppercase; letter-spacing:0.06em; color:#FFB38A; font-weight:700;">Equivalência Educativa (#55 · Simulação)</span>
+              <p id="coilEqOut" style="margin:0.35rem 0 0 0; color:#E2E8F0; font-size:0.9rem; line-height:1.5;">
+                Com 664 m desenrolados (0,8 mm), esta fração equivale ilustrativamente a cerca de 9 carrocerias automotivas ou 55 geladeiras de linha branca.
+              </p>
             </div>
 
-            <div>
-              <span style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; color:#9FB0C4; font-weight:700;">O que nasce deste trecho desenrolado</span>
-              <div class="coil-translate-grid" style="margin-top:0.45rem;">
-                <div class="coil-tr-card"><strong class="tnum" id="trCars">~6 carros</strong><span>carrocerias automotivas</span></div>
-                <div class="coil-tr-card"><strong class="tnum" id="trFridges">~142 geladeiras</strong><span>gabinetes linha branca</span></div>
-                <div class="coil-tr-card"><strong class="tnum" id="trSolar">~250 mesas</strong><span>estruturas de energia solar</span></div>
-                <div class="coil-tr-card"><strong class="tnum" id="trRoofs">~16 telhados</strong><span>coberturas residenciais</span></div>
-              </div>
-            </div>
-
-            <p style="font-size:0.76rem; color:#9FB0C4; line-height:1.45;">
-              <strong>Nota técnica (#55):</strong> cálculo ilustrativo educativo baseado na física real de massa/volume do aço (densidade 7,85 g/cm³, bobina de 20 t, largura 1.200 mm) e equivalências médias didáticas por produto. Não representa especificação comercial vinculante.
+            <p style="font-size:0.74rem; color:#94A3B8; line-height:1.45; margin:0;">
+              <strong>Nota educativa (#55):</strong> cálculo baseado na física padrão do aço (7,85 g/cm³, bobina de 20 t, largura de 1.200 mm, olho interno de 508 mm). A seção transversal e a tira exibem proporção visual fiel entre 0,5 mm e 3,0 mm (corte amplificado 10:1 no canto superior direito).
             </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOVA SEÇÃO v5: LOGÍSTICA COMPLETA VITÓRIA (NORSUL) -> SFS -> LINHA TIPO GALVA -->
+    <section id="rota-norsul-galva" class="section" style="background: linear-gradient(180deg, #F5F3EE 0%, #ECE9E1 100%);">
+      <div class="container">
+        <span class="kicker">Corredor Marítimo &amp; Transformação · Fatos Públicos + Simulação Educativa (#55)</span>
+        <h2>Da Compra da Matéria-Prima à Bobina Revestida: Vitória (Norsul) → Porto SFS → Linha Tipo Galva</h2>
+        <p style="max-width:78ch; margin-top:0.55rem; color:#334155;">
+          Entenda o caminho completo que conecta a produção de aço no Espírito Santo ao polo catarinense em São Francisco do Sul pela cabotagem oceânica da <strong>Companhia de Navegação Norsul</strong>, até a entrada ilustrativa da bobina crua em uma linha contínua tipo Galva.
+        </p>
+
+        <div class="norsul-facts-strip">
+          <div class="norsul-fact-card">
+            <span>Frota Própria · Fato Público</span>
+            <strong>20 embarcações</strong>
+            <small>Maior frota privada de cabotagem do Brasil: barcaças oceânicas (Norsul 6–14, de 7.484 a 10.364 DWT) e empurradores (incl. Norsul Vega). Fonte: Rel. Sustentabilidade Norsul 2024.</small>
+          </div>
+          <div class="norsul-fact-card">
+            <span>Corredor Costeiro · Fato Público</span>
+            <strong>RJ · ES ↔ SC</strong>
+            <small>Bases operacionais no Rio de Janeiro, Espírito Santo e Santa Catarina conectando o polo siderúrgico capixaba ao Porto de São Francisco do Sul.</small>
+          </div>
+          <div class="norsul-fact-card">
+            <span>Eficiência &amp; ESG · Fato Público</span>
+            <strong>-13 mil t CO₂</strong>
+            <small>Emissões evitadas na cabotagem (2023–2025 vs. 2022) com eficiência naval, otimização de rotas e redução de ~11% no consumo por milha. Fonte: Portogente / Norsul (ago/2026).</small>
+          </div>
+          <div class="norsul-fact-card">
+            <span>Expansão em SFS · Fato Público</span>
+            <strong>Terminal Mar Azul</strong>
+            <small>Projeto de terminal privado na Baía da Babitonga para bobinas de aço e fertilizantes, com prioridade de R$ 1,878 bi no FMM (balanço Min. Portos, out/2026).</small>
+          </div>
+        </div>
+
+        <div class="norsul-steps" id="norsulSteps">
+          <button type="button" class="norsul-step-btn active" data-step="0">
+            <span class="norsul-step-num">1</span>
+            <h4>Compra &amp; Aciaria (Vitória/ES)</h4>
+            <p>Matéria-prima e laminação a quente da bobina crua (BQ).</p>
+          </button>
+          <button type="button" class="norsul-step-btn" data-step="1">
+            <span class="norsul-step-num">2</span>
+            <h4>Embarque Barcaça Norsul</h4>
+            <p>Carregamento em barcaças oceânicas (7,5 a 10,3 mil DWT).</p>
+          </button>
+          <button type="button" class="norsul-step-btn" data-step="2">
+            <span class="norsul-step-num">3</span>
+            <h4>Cabotagem ES → SC</h4>
+            <p>Navegação costeira reduzindo tráfego pesado e CO₂.</p>
+          </button>
+          <button type="button" class="norsul-step-btn" data-step="3">
+            <span class="norsul-step-num">4</span>
+            <h4>Guindastes no Porto SFS</h4>
+            <p>Descarga portuária especializada das bobinas cruas.</p>
+          </button>
+          <button type="button" class="norsul-step-btn" data-step="4">
+            <span class="norsul-step-num">5</span>
+            <h4>Linha Contínua Tipo Galva</h4>
+            <p>Estiramento, mergulho no banho e revestimento final.</p>
+          </button>
+        </div>
+
+        <div class="norsul-detail-box" id="norsulDetailBox">
+          <div style="flex:1 1 420px;">
+            <strong id="norsulStepTitle" style="color:#0F172A; font-size:0.98rem;">Etapa 1 · Compra de Matéria-Prima &amp; Aciaria (Vitória/ES)</strong>
+            <p id="norsulStepDesc" style="margin:0.3rem 0 0 0; font-size:0.86rem; color:#334155; line-height:1.5;">
+              A cadeia inicia com a aquisição de insumos siderúrgicos e produção de bobinas laminadas a quente (BQ) no polo de Vitória/ES (complexos de Tubarão/Praia Mole), preparando o aço-base para embarque marítimo rumo ao Sul.
+            </p>
+          </div>
+          <span class="mono" id="norsulStepTag" style="font-size:0.76rem; background:#FFF3EC; color:#B93B0E; padding:0.35rem 0.7rem; border-radius:999px; font-weight:700; border:1px solid rgba(229,90,36,0.28);">Origem: Vitória / ES</span>
+        </div>
+
+        <div class="galva-sim-card">
+          <div class="galva-sim-head">
+            <div>
+              <span class="mono" style="font-size:0.74rem; color:#FFB38A; text-transform:uppercase; letter-spacing:0.06em;">Simulação Ilustrativa Educativa (#55) · Não é cópia técnica interna</span>
+              <h3 style="color:#fff; margin:0.25rem 0 0 0; font-size:1.18rem;">Bobina Crua (Guindaste Norsul) → Estrutura Tipo Galva: Estiramento &amp; Mergulho</h3>
+            </div>
+            <div class="galva-ctrl-group">
+              <button type="button" class="galva-btn active" id="galvaPlayBtn">⏸ Pausar</button>
+              <button type="button" class="galva-btn" data-gspeed="0.5">0,5×</button>
+              <button type="button" class="galva-btn active" data-gspeed="1">1×</button>
+              <button type="button" class="galva-btn" data-gspeed="2">2×</button>
+            </div>
+          </div>
+
+          <canvas id="galvaSimCanvas" class="galva-canvas-el" width="960" height="310" role="img" aria-label="Animação ilustrativa educativa mostrando bobina crua descarregada por guindaste da barcaça Norsul entrando em linha tipo Galva com zona de estiramento e tanque de mergulho no banho de revestimento"></canvas>
+
+          <div class="galva-legend">
+            <div class="galva-leg-item">
+              <strong>1. Descarga &amp; Desbobinador</strong>
+              Guindaste portuário retira a bobina crua (BQ) vinda da barcaça Norsul e posiciona na entrada da linha.
+            </div>
+            <div class="galva-leg-item">
+              <strong>2. Zona de Estiramento</strong>
+              Rolos tracionadores giram sob tensão controlada para esticar, planificar e estabilizar a tira metálica.
+            </div>
+            <div class="galva-leg-item">
+              <strong>3. Mergulho no Banho</strong>
+              A tira mergulha no tanque de revestimento quente, contorna o rolo submerso e sobe pelas facas de ar.
+            </div>
+            <div class="galva-leg-item">
+              <strong>4. Resfriamento &amp; Rebobinamento</strong>
+              Após resfriamento vertical, a chapa revestida (ex.: Galvanizado / Magnelis®) é rebobinada para expedição.
+            </div>
           </div>
         </div>
       </div>
@@ -1944,111 +2175,342 @@
     refreshWa();
 
 
-    // ================= v4: DESENROLE UMA BOBINA AO VIVO (FÍSICA REAL 7,85 g/cm³) =================
-    (function initLiveCoil() {
+    // ================= v5: BOBINA REALISTA POR MILIMETRAGEM (CANVAS HiDPI) =================
+    (function initLiveCoilV5() {
+      const canvas = document.getElementById('liveCoilCanvas');
       const slider = document.getElementById('coilSlider');
-      const pctOut = document.getElementById('coilPctOut');
       const playBtn = document.getElementById('coilPlayBtn');
-      const metersEl = document.getElementById('coilMeters');
-      const weightEl = document.getElementById('coilWeight');
-      const diamEl = document.getElementById('coilDiam');
-      const trCars = document.getElementById('trCars');
-      const trFridges = document.getElementById('trFridges');
-      const trSolar = document.getElementById('trSolar');
-      const trRoofs = document.getElementById('trRoofs');
-      const coilGroup = document.getElementById('liveCoilGroup');
-      const coilOuter = document.getElementById('coilOuter');
-      const coilRing1 = document.getElementById('coilRing1');
-      const coilRing2 = document.getElementById('coilRing2');
-      const coilRing3 = document.getElementById('coilRing3');
-      const stripRect = document.getElementById('liveStripRect');
-      const stripShine = document.getElementById('liveStripShine');
-      const tipTag = document.getElementById('stripTipTag');
-      const tipTxt = document.getElementById('stripTipTxt');
-      const rTop = document.getElementById('guideRollerTop');
-      const rBot = document.getElementById('guideRollerBot');
-      if (!slider) return;
+      if (!canvas || !slider) return;
+      const ctx = canvas.getContext('2d');
+
+      const MASS_KG = 20000;
+      const DENSITY = 7.85;
+      const WIDTH_M = 1.2;
+      const ID_MM = 508;
 
       const coats = {
-        carbono: ['#4F5B68', '#9AA7B5', '#5C6875', '#C84312', '#95A2B0', '#4A5563', '#1E252E'],
-        galv: ['#93A5B7', '#F4F8FC', '#A5B7C9', '#274C6B', '#E5EEF7', '#8B9EB2', '#354354'],
-        magnelis: ['#8EA6BC', '#F5FBFF', '#99B7CC', '#E55A24', '#EAF4FC', '#7896AF', '#223244']
+        carbono:     { name: 'Aço Carbono (BQ/BF)', base: '#586776', mid: '#8798A8', hi: '#DCE6F0', dark: '#27313C', edge: '#334155', layerColor: '#64748B', coatLabel: 'Sem revest. metálico' },
+        galvanizado: { name: 'Galvanizado (Zn)',    base: '#8FA4B8', mid: '#C5D4E2', hi: '#F5FAFF', dark: '#46586B', edge: '#5A7086', layerColor: '#CBD5E1', coatLabel: 'Camada Zinco (Zn)' },
+        magnelis:    { name: 'Magnelis® / XCarb®',  base: '#A2B2C2', mid: '#DCE4EC', hi: '#FFF8F0', dark: '#546476', edge: '#E55A24', layerColor: '#FDBA74', coatLabel: 'Camada Zn-Al-Mg' }
       };
+
       let thickMm = 0.8;
       let coatKey = 'magnelis';
       let animId = null;
 
-      function applyCoatColors() {
+      function calcMetrics(pct) {
+        const totalLenM = MASS_KG / (DENSITY * WIDTH_M * thickMm);
+        const unrolledM = totalLenM * (pct / 100);
+        const remFrac = Math.max(0.005, 1 - pct / 100);
+        const areaM2 = (MASS_KG / 7850) / WIDTH_M;
+        const rInM = (ID_MM / 1000) / 2;
+        const rMaxM = Math.sqrt(rInM * rInM + areaM2 / Math.PI);
+        const rCurM = Math.sqrt(rInM * rInM + remFrac * (rMaxM * rMaxM - rInM * rInM));
+        const odMm = Math.round(rCurM * 2000);
+        const turnsTotal = Math.round((rMaxM - rInM) / (thickMm / 1000));
+        const turnsRem = Math.max(0, Math.round((rCurM - rInM) / (thickMm / 1000)));
+        return { totalLenM, unrolledM, remFrac, odMm, turnsTotal, turnsRem, rInM, rMaxM, rCurM };
+      }
+
+      function drawCoilCanvas(pct, m) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const W = 760, H = 310;
+        if (canvas.width !== W * dpr || canvas.height !== H * dpr) {
+          canvas.width = W * dpr;
+          canvas.height = H * dpr;
+        }
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, W, H);
+
         const c = coats[coatKey] || coats.magnelis;
-        ['stripStop1','stripStop2','stripStop3','stripStop4','faceStop1','faceStop2','faceStop3'].forEach((id, i) => {
-          const el = document.getElementById(id);
-          if (el) el.setAttribute('stop-color', c[i]);
+
+        const bg = ctx.createRadialGradient(165, 155, 25, 320, 160, 560);
+        bg.addColorStop(0, '#1A2738');
+        bg.addColorStop(0.55, '#0F1722');
+        bg.addColorStop(1, '#080D14');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(230, 266);
+        ctx.lineTo(725, 266);
+        ctx.stroke();
+
+        ctx.fillStyle = 'rgba(203,213,225,0.55)';
+        ctx.font = '600 10px "JetBrains Mono", monospace';
+        [0, 25, 50, 75, 100].forEach(p => {
+          const tx = 265 + (p / 100) * 435;
+          ctx.beginPath();
+          ctx.moveTo(tx, 262);
+          ctx.lineTo(tx, 270);
+          ctx.stroke();
+          ctx.fillText(p + '%', tx - 10, 284);
         });
+
+        const shadowGrad = ctx.createRadialGradient(158, 266, 12, 158, 266, 98);
+        shadowGrad.addColorStop(0, 'rgba(0,0,0,0.68)');
+        shadowGrad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = shadowGrad;
+        ctx.fillRect(55, 248, 210, 35);
+
+        ctx.fillStyle = '#1E293B';
+        ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(88, 252, 140, 20, 5);
+        ctx.fill();
+        ctx.stroke();
+
+        const cx = 158, cy = 156;
+        const rIn = 32;
+        const rMax = 104;
+        const rOut = Math.sqrt(rIn * rIn + m.remFrac * (rMax * rMax - rIn * rIn));
+        const rotRad = (pct / 100) * Math.PI * 6;
+
+        const stripPx = Math.max(3.2, thickMm * 6.4);
+        const stripY = Math.max(96, cy - rOut * 0.72);
+        const stripXStart = cx + Math.sqrt(Math.max(100, rOut * rOut - (cy - stripY) * (cy - stripY))) * 0.55;
+        const stripLenPx = 95 + (pct / 100) * 395;
+        const stripXEnd = Math.min(722, stripXStart + stripLenPx);
+
+        ctx.fillStyle = 'rgba(0,0,0,0.38)';
+        ctx.fillRect(stripXStart, stripY + stripPx + 1, stripXEnd - stripXStart, 4);
+
+        const sGrad = ctx.createLinearGradient(stripXStart, stripY, stripXStart, stripY + stripPx);
+        sGrad.addColorStop(0, c.hi);
+        sGrad.addColorStop(0.28, c.mid);
+        sGrad.addColorStop(0.72, c.base);
+        sGrad.addColorStop(1, c.dark);
+        ctx.fillStyle = sGrad;
+        ctx.fillRect(stripXStart, stripY, stripXEnd - stripXStart, stripPx);
+
+        const sheenX = stripXStart + ((pct * 4.2) % Math.max(40, stripXEnd - stripXStart - 30));
+        const sheenGrad = ctx.createLinearGradient(sheenX, stripY, sheenX + 46, stripY);
+        sheenGrad.addColorStop(0, 'rgba(255,255,255,0)');
+        sheenGrad.addColorStop(0.5, 'rgba(255,255,255,0.65)');
+        sheenGrad.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = sheenGrad;
+        ctx.fillRect(stripXStart, stripY, stripXEnd - stripXStart, Math.max(2, stripPx * 0.45));
+
+        ctx.fillStyle = c.edge;
+        ctx.fillRect(stripXEnd - 3, stripY, 3, stripPx);
+
+        const rollerX = 296;
+        const drawRoller = (rx, ry, dir) => {
+          ctx.save();
+          ctx.translate(rx, ry);
+          ctx.rotate(rotRad * dir * 1.8);
+          const rg = ctx.createRadialGradient(-3, -3, 2, 0, 0, 14);
+          rg.addColorStop(0, '#CBD5E1');
+          rg.addColorStop(0.65, '#475569');
+          rg.addColorStop(1, '#1E293B');
+          ctx.fillStyle = rg;
+          ctx.beginPath();
+          ctx.arc(0, 0, 13, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+          ctx.strokeStyle = '#FFB38A';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(-8, 0);
+          ctx.lineTo(8, 0);
+          ctx.stroke();
+          ctx.restore();
+        };
+        drawRoller(rollerX, stripY - 14, 1);
+        drawRoller(rollerX, stripY + stripPx + 14, -1);
+
+        ctx.save();
+        ctx.translate(cx, cy);
+
+        ctx.beginPath();
+        ctx.arc(3, 5, rOut + 2, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(0,0,0,0.48)';
+        ctx.fill();
+
+        const faceGrad = ctx.createRadialGradient(-rOut * 0.28, -rOut * 0.28, rIn * 0.5, 0, 0, rOut);
+        faceGrad.addColorStop(0, c.hi);
+        faceGrad.addColorStop(0.42, c.mid);
+        faceGrad.addColorStop(0.82, c.base);
+        faceGrad.addColorStop(1, c.dark);
+        ctx.beginPath();
+        ctx.arc(0, 0, rOut, 0, Math.PI * 2);
+        ctx.fillStyle = faceGrad;
+        ctx.fill();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(0, 0, rOut, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.rotate(rotRad * 0.25);
+        for (let a = 0; a < 2; a++) {
+          ctx.save();
+          ctx.rotate(a * Math.PI - 0.65);
+          const cone = ctx.createLinearGradient(-rOut, -28, rOut, 28);
+          cone.addColorStop(0, 'rgba(255,255,255,0)');
+          cone.addColorStop(0.48, 'rgba(255,255,255,0.28)');
+          cone.addColorStop(0.55, 'rgba(255,255,255,0.06)');
+          cone.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = cone;
+          ctx.fillRect(-rOut, -36, rOut * 2, 72);
+          ctx.restore();
+        }
+
+        const ringStepPx = Math.max(1.15, thickMm * 1.95);
+        let idx = 0;
+        for (let r = rIn + ringStepPx; r < rOut - 0.8; r += ringStepPx) {
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.strokeStyle = idx % 2 === 0 ? 'rgba(9,14,22,0.52)' : 'rgba(15,23,42,0.34)';
+          ctx.lineWidth = thickMm >= 1.5 ? 1.25 : 0.72;
+          ctx.stroke();
+
+          if (thickMm >= 1.5 && r + 0.9 < rOut) {
+            ctx.beginPath();
+            ctx.arc(0, 0, r + 0.85, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
+          }
+          idx++;
+        }
+
+        ctx.rotate(rotRad);
+        ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(rIn + 4, 0);
+        ctx.lineTo(rOut - 3, 0);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, rOut, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255,255,255,0.42)';
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, rIn, 0, Math.PI * 2);
+        ctx.fillStyle = '#0A1019';
+        ctx.fill();
+        ctx.strokeStyle = '#E55A24';
+        ctx.lineWidth = 3.2;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.rotate(rotRad);
+        for (let k = 0; k < 4; k++) {
+          ctx.rotate(Math.PI / 2);
+          ctx.fillStyle = '#334155';
+          ctx.fillRect(10, -3, 16, 6);
+        }
+        ctx.restore();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, 8, 0, Math.PI * 2);
+        ctx.fillStyle = '#E55A24';
+        ctx.fill();
+        ctx.restore();
+
+        const tagX = Math.min(600, Math.max(326, stripXEnd - 108));
+        const tagY = stripY + stripPx + 24;
+        ctx.fillStyle = '#C84312';
+        ctx.beginPath();
+        ctx.roundRect(tagX, tagY, 134, 26, 13);
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 11px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(Math.round(m.unrolledM).toLocaleString('pt-BR') + ' m · ' + thickMm.toFixed(1).replace('.', ',') + ' mm', tagX + 67, tagY + 17);
+        ctx.textAlign = 'left';
+
+        const ix = 492, iy = 14, iw = 254, ih = 78;
+        ctx.fillStyle = 'rgba(10,16,25,0.88)';
+        ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(ix, iy, iw, ih, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#FFB38A';
+        ctx.font = '700 9.5px "JetBrains Mono", monospace';
+        ctx.fillText('CORTE REAL · ESCALA 10:1', ix + 12, iy + 18);
+
+        const zoomH = Math.max(4, thickMm * 10);
+        const zy = iy + 48 - zoomH / 2;
+        if (coatKey !== 'carbono') {
+          ctx.fillStyle = c.layerColor;
+          ctx.fillRect(ix + 14, zy - 2, 128, zoomH + 4);
+        }
+        const zGrad = ctx.createLinearGradient(ix + 14, zy, ix + 14, zy + zoomH);
+        zGrad.addColorStop(0, c.hi);
+        zGrad.addColorStop(0.5, c.base);
+        zGrad.addColorStop(1, c.dark);
+        ctx.fillStyle = zGrad;
+        ctx.fillRect(ix + 14, zy, 128, zoomH);
+
+        ctx.strokeStyle = '#FFB38A';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(ix + 152, zy);
+        ctx.lineTo(ix + 152, zy + zoomH);
+        ctx.moveTo(ix + 148, zy);
+        ctx.lineTo(ix + 156, zy);
+        ctx.moveTo(ix + 148, zy + zoomH);
+        ctx.lineTo(ix + 156, zy + zoomH);
+        ctx.stroke();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 12px "JetBrains Mono", monospace';
+        ctx.fillText(thickMm.toFixed(1).replace('.', ',') + ' mm', ix + 160, iy + 45);
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '500 9px "Inter", sans-serif';
+        ctx.fillText(c.coatLabel, ix + 160, iy + 61);
+
+        ctx.restore();
       }
 
       function renderCoil() {
         const pct = Number(slider.value);
-        pctOut.textContent = pct + '%';
-        const totalKg = 20000;
-        const density = 7850; // kg/m³
-        const widthM = 1.2;
-        const thickM = thickMm / 1000;
-        const totalMeters = (totalKg / density) / (widthM * thickM);
-        const curMeters = Math.round(totalMeters * (pct / 100));
-        const curTons = (20 * (pct / 100));
-        // Outer diameter shrinks physically from ~1760mm to ~610mm (mandrel)
-        const dMax = 1760, dMin = 610;
-        const curDiam = Math.round(Math.sqrt(dMin * dMin + (dMax * dMax - dMin * dMin) * (1 - pct / 100)));
+        const m = calcMetrics(pct);
+        drawCoilCanvas(pct, m);
 
-        metersEl.textContent = curMeters.toLocaleString('pt-BR') + ' m';
-        weightEl.textContent = curTons.toFixed(1).replace('.', ',') + ' t';
-        diamEl.textContent = curDiam.toLocaleString('pt-BR') + ' mm';
+        document.getElementById('coilPctOut').textContent = pct + '%';
+        document.getElementById('coilLenOut').textContent = Math.round(m.unrolledM).toLocaleString('pt-BR') + ' m / ' + Math.round(m.totalLenM).toLocaleString('pt-BR') + ' m';
+        document.getElementById('coilDiamOut').textContent = m.odMm.toLocaleString('pt-BR') + ' mm';
+        document.getElementById('coilTurnsOut').textContent = '~' + m.turnsRem.toLocaleString('pt-BR') + ' voltas';
+        const ratio = (thickMm / 0.5).toFixed(1).replace('.', ',');
+        document.getElementById('coilThickVisualOut').textContent = thickMm.toFixed(1).replace('.', ',') + ' mm (' + ratio + '× vs. 0,5)';
 
-        // Educational equivalences
-        trCars.textContent = '~' + Math.round(curTons / 0.82) + ' carros';
-        trFridges.textContent = '~' + Math.round(curTons / 0.035) + ' geladeiras';
-        trSolar.textContent = '~' + Math.round(curTons / 0.02) + ' mesas';
-        trRoofs.textContent = '~' + Math.round(curTons / 0.31) + ' telhados';
-
-        // SVG physics animation
-        const r = 28 + 50 * ((curDiam - dMin) / (dMax - dMin));
-        const rot = pct * 14.4; // 4 full turns
-        coilOuter.setAttribute('r', r.toFixed(1));
-        coilRing1.setAttribute('r', Math.max(24, r * 0.82).toFixed(1));
-        coilRing2.setAttribute('r', Math.max(23, r * 0.64).toFixed(1));
-        coilRing3.setAttribute('r', Math.max(22, r * 0.46).toFixed(1));
-        coilGroup.setAttribute('transform', 'translate(115,124) rotate(' + rot.toFixed(1) + ')');
-        rTop.setAttribute('transform', 'translate(212,116) rotate(' + (-rot * 1.8).toFixed(1) + ')');
-        rBot.setAttribute('transform', 'translate(212,156) rotate(' + (rot * 1.8).toFixed(1) + ')');
-
-        const stripW = Math.round(95 + (pct / 100) * 430);
-        stripRect.setAttribute('width', String(stripW));
-        stripShine.setAttribute('x2', String(115 + stripW));
-        const tipX = Math.min(550, 115 + stripW - 10);
-        tipTag.setAttribute('transform', 'translate(' + tipX + ',116)');
-        tipTxt.textContent = curMeters.toLocaleString('pt-BR') + ' m';
+        const cars = Math.max(1, Math.round((pct / 100) * (thickMm <= 0.8 ? 36 : thickMm <= 1.5 ? 20 : 10)));
+        const solar = Math.max(1, Math.round((pct / 100) * (thickMm <= 0.8 ? 180 : thickMm <= 1.5 ? 110 : 55)));
+        const roofs = Math.max(1, Math.round(m.unrolledM / 45));
+        document.getElementById('coilEqOut').textContent =
+          pct === 0
+            ? 'Bobina fechada (20 t · ' + thickMm.toFixed(1).replace('.', ',') + ' mm · ~' + m.turnsTotal.toLocaleString('pt-BR') + ' voltas). Arraste o controle ou clique em Desenrolar para visualizar a chapa em escala proporcional.'
+            : 'Com ' + Math.round(m.unrolledM).toLocaleString('pt-BR') + ' m desenrolados em ' + thickMm.toFixed(1).replace('.', ',') + ' mm (' + coats[coatKey].name + '), esta fração equivale ilustrativamente a ~' + cars + ' carrocerias automotivas, ~' + solar + ' mesas de estrutura solar ou ~' + roofs + ' coberturas metálicas.';
       }
 
-      slider.addEventListener('input', () => {
-        if (animId) { cancelAnimationFrame(animId); animId = null; playBtn.textContent = '▶ Desenrolar Automaticamente'; }
-        renderCoil();
-      });
-
+      slider.addEventListener('input', renderCoil);
       document.querySelectorAll('#coilThickGroup .coil-pill').forEach(b => b.addEventListener('click', () => {
         document.querySelectorAll('#coilThickGroup .coil-pill').forEach(x => x.classList.remove('active'));
         b.classList.add('active');
         thickMm = Number(b.dataset.thick);
         renderCoil();
       }));
-
       document.querySelectorAll('#coilCoatGroup .coil-pill').forEach(b => b.addEventListener('click', () => {
         document.querySelectorAll('#coilCoatGroup .coil-pill').forEach(x => x.classList.remove('active'));
         b.classList.add('active');
         coatKey = b.dataset.coat;
-        applyCoatColors();
         renderCoil();
       }));
-
       playBtn.addEventListener('click', () => {
         if (animId) {
           cancelAnimationFrame(animId);
@@ -2062,21 +2524,311 @@
         function step(now) {
           const dt = (now - last) / 1000;
           last = now;
-          const next = Math.min(100, Number(slider.value) + dt * 18);
+          const next = Math.min(100, Number(slider.value) + dt * 16);
           slider.value = String(Math.round(next));
           renderCoil();
-          if (next < 100) {
-            animId = requestAnimationFrame(step);
-          } else {
-            animId = null;
-            playBtn.textContent = '↻ Desenrolar Novamente';
-          }
+          if (next < 100) animId = requestAnimationFrame(step);
+          else { animId = null; playBtn.textContent = '↻ Desenrolar Novamente'; }
         }
         animId = requestAnimationFrame(step);
       });
 
-      applyCoatColors();
       renderCoil();
+    })();
+
+    // ================= v5: ETAPAS NORSUL + SIMULAÇÃO ILUSTRATIVA LINHA TIPO GALVA =================
+    (function initNorsulGalva() {
+      const stepsData = [
+        { title: 'Etapa 1 · Compra de Matéria-Prima & Aciaria (Vitória/ES)', desc: 'A cadeia inicia com a aquisição de insumos siderúrgicos e produção de bobinas laminadas a quente (BQ) no polo de Vitória/ES (complexos de Tubarão/Praia Mole), preparando o aço-base para embarque marítimo rumo ao Sul.', tag: 'Origem: Vitória / ES' },
+        { title: 'Etapa 2 · Embarque em Barcaça Oceânica Norsul', desc: 'Fato público (Relatório de Sustentabilidade Norsul 2024): a Norsul opera a maior frota privada de cabotagem do país (20 embarcações próprias), com barcaças oceânicas de 7.484 a 10.364 DWT (Norsul 6–14) e empurradores oceânicos como o Norsul Vega.', tag: 'Frota: 20 embarcações próprias' },
+        { title: 'Etapa 3 · Navegação de Cabotagem (ES → SC)', desc: 'O transporte marítimo costeiro reduz drasticamente caminhões pesados nas rodovias federais e emissões por tonelada-quilômetro. Fato público: a Norsul evitou ~13 mil toneladas de CO₂ entre 2023 e 2025 com eficiência naval e otimização de rotas.', tag: 'ESG: -13 mil t CO₂ (2023–25)' },
+        { title: 'Etapa 4 · Descarga por Guindastes Portuários (São Francisco do Sul/SC)', desc: 'No Porto de São Francisco do Sul, guindastes especializados retiram cada bobina crua do porão da barcaça com segurança para transferência ao polo industrial de Vega. A Norsul também desenvolve o projeto público do Terminal Privado Mar Azul na Baía da Babitonga.', tag: 'Destino: Porto SFS / SC' },
+        { title: 'Etapa 5 · Entrada na Linha Contínua Tipo Galva (Simulação Educativa #55)', desc: 'A bobina crua passa por desbobinamento, zona de estiramento/tensionamento para planificação, mergulho no banho quente de revestimento metálico com facas de ar, resfriamento vertical e rebobinamento final (simulação ilustrativa educativa).', tag: 'Processo: Estiramento + Mergulho' }
+      ];
+      document.querySelectorAll('#norsulSteps .norsul-step-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#norsulSteps .norsul-step-btn').forEach(x => x.classList.remove('active'));
+          btn.classList.add('active');
+          const d = stepsData[Number(btn.dataset.step)] || stepsData[0];
+          document.getElementById('norsulStepTitle').textContent = d.title;
+          document.getElementById('norsulStepDesc').textContent = d.desc;
+          document.getElementById('norsulStepTag').textContent = d.tag;
+        });
+      });
+
+      const canvas = document.getElementById('galvaSimCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let playing = true, speed = 1, phase = 0;
+
+      const playBtn = document.getElementById('galvaPlayBtn');
+      if (playBtn) {
+        playBtn.addEventListener('click', () => {
+          playing = !playing;
+          playBtn.textContent = playing ? '⏸ Pausar' : '▶ Continuar';
+          playBtn.classList.toggle('active', playing);
+        });
+      }
+      document.querySelectorAll('[data-gspeed]').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('[data-gspeed]').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        speed = Number(b.dataset.gspeed);
+      }));
+
+      function drawGalva(t) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const W = 960, H = 310;
+        if (canvas.width !== W * dpr || canvas.height !== H * dpr) {
+          canvas.width = W * dpr;
+          canvas.height = H * dpr;
+        }
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = '#090E16';
+        ctx.fillRect(0, 0, W, H);
+
+        const zones = [
+          { x: 14, w: 196, label: '1. GUINDASTE NORSUL & BQ' },
+          { x: 222, w: 228, label: '2. ESTIRAMENTO & TENSÃO' },
+          { x: 462, w: 274, label: '3. MERGULHO NO BANHO & FACAS DE AR' },
+          { x: 748, w: 198, label: '4. REBOBINAMENTO FINAL' }
+        ];
+        zones.forEach(z => {
+          ctx.fillStyle = 'rgba(255,255,255,0.028)';
+          ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.roundRect(z.x, 12, z.w, 286, 10);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#9FB0C4';
+          ctx.font = '700 9.5px "JetBrains Mono", monospace';
+          ctx.fillText(z.label, z.x + 10, 30);
+        });
+
+        ctx.fillStyle = '#1E3A5F';
+        ctx.fillRect(24, 244, 174, 34);
+        ctx.fillStyle = '#0EA5E9';
+        ctx.globalAlpha = 0.28;
+        ctx.fillRect(24, 272, 174, 14);
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = '#CBD5E1';
+        ctx.font = '600 9px "JetBrains Mono", monospace';
+        ctx.fillText('BARCAÇA NORSUL · PORTO SFS', 34, 264);
+
+        const hookBob = Math.sin(t * 1.4) * 4;
+        ctx.strokeStyle = '#F59E0B';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(46, 244);
+        ctx.lineTo(46, 62);
+        ctx.lineTo(132, 62);
+        ctx.stroke();
+        ctx.strokeStyle = '#94A3B8';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(132, 62);
+        ctx.lineTo(132, 108 + hookBob);
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(132, 174);
+        ctx.rotate(t * 1.6);
+        const cg = ctx.createRadialGradient(-10, -10, 6, 0, 0, 44);
+        cg.addColorStop(0, '#94A3B8');
+        cg.addColorStop(0.6, '#475569');
+        cg.addColorStop(1, '#1E293B');
+        ctx.fillStyle = cg;
+        ctx.beginPath();
+        ctx.arc(0, 0, 44, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        for (let rr = 18; rr <= 38; rr += 6) {
+          ctx.beginPath();
+          ctx.arc(0, 0, rr, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(0,0,0,0.45)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.arc(0, 0, 12, 0, Math.PI * 2);
+        ctx.fillStyle = '#090E16';
+        ctx.fill();
+        ctx.strokeStyle = '#E55A24';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        ctx.restore();
+
+        const potX = 500, potY = 178, potW = 192, potH = 98;
+        const bathGrad = ctx.createLinearGradient(potX, potY, potX, potY + potH);
+        bathGrad.addColorStop(0, '#F59E0B');
+        bathGrad.addColorStop(0.35, '#EA580C');
+        bathGrad.addColorStop(1, '#7C2D12');
+        ctx.fillStyle = bathGrad;
+        ctx.beginPath();
+        ctx.roundRect(potX, potY, potW, potH, [4, 4, 14, 14]);
+        ctx.fill();
+        ctx.strokeStyle = '#FDBA74';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(255,247,237,0.55)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        for (let wx = potX + 8; wx <= potX + potW - 8; wx += 8) {
+          const wy = potY + 8 + Math.sin(wx * 0.08 + t * 3.5) * 2.5;
+          if (wx === potX + 8) ctx.moveTo(wx, wy);
+          else ctx.lineTo(wx, wy);
+        }
+        ctx.stroke();
+
+        ctx.fillStyle = '#FFF7ED';
+        ctx.font = '700 10px "JetBrains Mono", monospace';
+        ctx.fillText('BANHO DE REVESTIMENTO', potX + 30, potY + 86);
+
+        ctx.strokeStyle = '#8FA4B8';
+        ctx.lineWidth = 5;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(132, 130);
+        ctx.lineTo(258, 130);
+        ctx.lineTo(298, 166);
+        ctx.lineTo(350, 122);
+        ctx.lineTo(410, 166);
+        ctx.lineTo(492, 118);
+        ctx.lineTo(560, 232);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#F8FAFC';
+        ctx.lineWidth = 5.5;
+        ctx.beginPath();
+        ctx.moveTo(560, 232);
+        ctx.lineTo(626, 232);
+        ctx.lineTo(626, 72);
+        ctx.lineTo(726, 72);
+        ctx.lineTo(726, 134);
+        ctx.lineTo(846, 134);
+        ctx.stroke();
+
+        ctx.setLineDash([12, 16]);
+        ctx.lineDashOffset = -t * 48;
+        ctx.strokeStyle = '#FFB38A';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(132, 130);
+        ctx.lineTo(258, 130);
+        ctx.lineTo(298, 166);
+        ctx.lineTo(350, 122);
+        ctx.lineTo(410, 166);
+        ctx.lineTo(492, 118);
+        ctx.lineTo(560, 232);
+        ctx.lineTo(626, 232);
+        ctx.lineTo(626, 72);
+        ctx.lineTo(726, 72);
+        ctx.lineTo(726, 134);
+        ctx.lineTo(846, 134);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const drawRoll = (rx, ry, r, dir, col) => {
+          ctx.save();
+          ctx.translate(rx, ry);
+          ctx.rotate(t * 3.2 * dir);
+          ctx.fillStyle = col || '#334155';
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#CBD5E1';
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          ctx.strokeStyle = '#E55A24';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(-r + 4, 0);
+          ctx.lineTo(r - 4, 0);
+          ctx.stroke();
+          ctx.restore();
+        };
+        drawRoll(258, 144, 14, 1);
+        drawRoll(298, 152, 14, -1);
+        drawRoll(350, 136, 14, 1);
+        drawRoll(410, 152, 14, -1);
+
+        const pulse = 0.55 + 0.45 * Math.sin(t * 4);
+        ctx.fillStyle = 'rgba(255,179,138,' + pulse.toFixed(2) + ')';
+        ctx.font = '700 11px "JetBrains Mono", monospace';
+        ctx.fillText('← ESTIRAMENTO / TENSÃO →', 252, 214);
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '500 9.5px "Inter", sans-serif';
+        ctx.fillText('Planificação contínua da tira', 270, 232);
+
+        drawRoll(492, 130, 12, 1);
+        drawRoll(593, 232, 18, 1, '#9A3412');
+        drawRoll(640, 84, 12, 1);
+        drawRoll(714, 84, 12, 1);
+
+        ctx.fillStyle = '#38BDF8';
+        ctx.beginPath();
+        ctx.moveTo(596, 148); ctx.lineTo(618, 154); ctx.lineTo(596, 160); ctx.closePath(); ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(656, 148); ctx.lineTo(634, 154); ctx.lineTo(656, 160); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#7DD3FC';
+        ctx.font = '700 9px "JetBrains Mono", monospace';
+        ctx.fillText('FACAS DE AR', 659, 157);
+
+        ctx.save();
+        ctx.translate(846, 178);
+        ctx.rotate(t * 1.6);
+        const fg = ctx.createRadialGradient(-12, -12, 6, 0, 0, 46);
+        fg.addColorStop(0, '#FFFFFF');
+        fg.addColorStop(0.55, '#CBD5E1');
+        fg.addColorStop(1, '#64748B');
+        ctx.fillStyle = fg;
+        ctx.beginPath();
+        ctx.arc(0, 0, 46, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#FFB38A';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        for (let rr = 18; rr <= 40; rr += 5.5) {
+          ctx.beginPath();
+          ctx.arc(0, 0, rr, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(15,23,42,0.32)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.arc(0, 0, 12, 0, Math.PI * 2);
+        ctx.fillStyle = '#090E16';
+        ctx.fill();
+        ctx.strokeStyle = '#E55A24';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = '#E2E8F0';
+        ctx.font = '700 10px "JetBrains Mono", monospace';
+        ctx.fillText('BOBINA REVESTIDA', 794, 246);
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '500 9.5px "Inter", sans-serif';
+        ctx.fillText('Galvanizado / Magnelis®', 792, 262);
+
+        ctx.restore();
+      }
+
+      let lastTs = performance.now();
+      function loop(now) {
+        const dt = Math.min(0.05, (now - lastTs) / 1000);
+        lastTs = now;
+        if (playing) phase += dt * speed;
+        drawGalva(phase);
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
     })();
 
     // ================= v4: COMPARADOR INTERATIVO TCO =================
