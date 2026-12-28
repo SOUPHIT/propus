@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cockpit Operacional · Unidade ArcelorMittal Vega (São Francisco do Sul/SC)</title>
+  <title>Cockpit Operacional ArcelorMittal Vega (SFS) · v4 — Inteligência, SSMA &amp; Mercado B2B</title>
   <meta name="description" content="Cockpit operacional arquitetado com 100% dados públicos sobre a Unidade ArcelorMittal Vega (São Francisco do Sul/SC): cenários probabilísticos, rotas, qualidade, urgência 1–4, logística SFS, ESG XCarb® e Segurança/SSMA.">
   <meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
   <meta name="copyright" content="© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98">
@@ -60,15 +60,117 @@
 
     /* Movimento lento estilo drone (Ken Burns GPU ultraleve) */
     @keyframes dronePan {
-      0% { transform: scale(1.0) translate3d(0%, 0%, 0); }
-      100% { transform: scale(1.1) translate3d(-2.2%, -1.5%, 0); }
+      0% { transform: scale(1.02) translate3d(0%, 0%, 0); }
+      50% { transform: scale(1.09) translate3d(-2.2%, -1.4%, 0); }
+      100% { transform: scale(1.14) translate3d(-3.4%, -2.2%, 0); }
     }
     @keyframes dronePanAlt {
-      0% { transform: scale(1.09) translate3d(-1.6%, 1.2%, 0); }
-      100% { transform: scale(1.01) translate3d(1.6%, -1.2%, 0); }
+      0% { transform: scale(1.13) translate3d(-2.6%, 1.5%, 0); }
+      50% { transform: scale(1.07) translate3d(0.4%, -0.4%, 0); }
+      100% { transform: scale(1.02) translate3d(2.4%, -1.8%, 0); }
     }
-    .drone-img { will-change: transform; animation: dronePan 26s ease-in-out infinite alternate; }
-    .drone-img-alt { will-change: transform; animation: dronePanAlt 32s ease-in-out infinite alternate; }
+    @keyframes logisticsTrack {
+      0% { transform: scale(1.08) translate3d(-3.2%, 0%, 0); }
+      100% { transform: scale(1.12) translate3d(3.2%, -0.8%, 0); }
+    }
+    @keyframes skyCloudDrift {
+      0% { transform: translate3d(-18%, 0, 0); opacity: 0.5; }
+      50% { transform: translate3d(4%, -2%, 0); opacity: 0.72; }
+      100% { transform: translate3d(22%, 1%, 0); opacity: 0.46; }
+    }
+    @keyframes furnaceSheen {
+      0% { transform: translate3d(-45%, 0, 0) skewX(-16deg); opacity: 0.16; }
+      50% { transform: translate3d(15%, 0, 0) skewX(-16deg); opacity: 0.35; }
+      100% { transform: translate3d(65%, 0, 0) skewX(-16deg); opacity: 0.12; }
+    }
+    @keyframes labScan {
+      0% { transform: translate3d(-35%, 0, 0); opacity: 0.15; }
+      50% { transform: translate3d(25%, 0, 0); opacity: 0.32; }
+      100% { transform: translate3d(75%, 0, 0); opacity: 0.12; }
+    }
+    @keyframes safetyAmbient {
+      0% { opacity: 0.14; transform: scale(1); }
+      100% { opacity: 0.28; transform: scale(1.06); }
+    }
+    @keyframes millCoilSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes stripFlow {
+      0% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -120; }
+    }
+    .drone-img { will-change: transform; animation: dronePan 15s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
+    .drone-img-alt { will-change: transform; animation: dronePanAlt 17s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
+    .photo-logistics .drone-img, .photo-logistics .drone-img-alt { animation: logisticsTrack 14s ease-in-out infinite alternate; }
+    .photo-sky, .photo-furnace, .photo-lab, .photo-logistics, .photo-safety { position: relative; overflow: hidden; }
+    .photo-sky::after {
+      content: "";
+      position: absolute;
+      inset: -12% -25% 38% -25%;
+      pointer-events: none;
+      z-index: 2;
+      background:
+        radial-gradient(ellipse 36% 42% at 22% 38%, rgba(255,255,255,0.34), transparent 72%),
+        radial-gradient(ellipse 44% 38% at 58% 26%, rgba(244,248,255,0.28), transparent 70%),
+        radial-gradient(ellipse 30% 34% at 84% 44%, rgba(255,255,255,0.24), transparent 70%);
+      filter: blur(8px);
+      will-change: transform, opacity;
+      animation: skyCloudDrift 20s linear infinite alternate;
+    }
+    .photo-furnace::after {
+      content: "";
+      position: absolute;
+      inset: 0 -30%;
+      pointer-events: none;
+      z-index: 2;
+      background: linear-gradient(105deg, transparent 30%, rgba(229, 90, 36, 0.24) 48%, rgba(255, 198, 138, 0.22) 52%, transparent 68%);
+      will-change: transform, opacity;
+      animation: furnaceSheen 9s ease-in-out infinite alternate;
+    }
+    .photo-lab::after {
+      content: "";
+      position: absolute;
+      inset: 0 -20%;
+      pointer-events: none;
+      z-index: 2;
+      background: linear-gradient(95deg, transparent 38%, rgba(180, 224, 255, 0.24) 50%, transparent 62%);
+      will-change: transform, opacity;
+      animation: labScan 11s linear infinite;
+    }
+    .photo-safety::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background: radial-gradient(circle at 78% 24%, rgba(255, 220, 175, 0.22), transparent 58%);
+      will-change: transform, opacity;
+      animation: safetyAmbient 12s ease-in-out infinite alternate;
+    }
+    .topbar-mill-bg {
+      position: absolute; right: -10px; bottom: -16px; width: 340px; height: auto;
+      pointer-events: none; opacity: 0.14; z-index: 0;
+    }
+    .mill-coil-rotor { transform-box: fill-box; transform-origin: center; animation: millCoilSpin 22s linear infinite; }
+    .mill-strip-line { stroke-dasharray: 24 10; animation: stripFlow 5s linear infinite; }
+    /* v4: Aba 7 Mercado, Fornecedores & Venda B2B */
+    .mkt-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+    .mkt-table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 0.84rem; }
+    .mkt-table th, .mkt-table td { padding: 0.72rem 0.85rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .mkt-table thead th { background: #141B25; color: #F4F6F9; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .mkt-table tr.hi-row { background: rgba(200,67,18,0.08); }
+    .sup-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.75rem; margin-top: 0.85rem; }
+    @media (max-width: 1120px) { .sup-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); } }
+    .sup-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 0.9rem; display: flex; flex-direction: column; gap: 0.35rem; }
+    .sup-risk { display: inline-block; align-self: flex-start; font-size: 0.72rem; font-weight: 700; padding: 0.16rem 0.52rem; border-radius: 999px; }
+    .sup-risk.alta { background: rgba(200,67,18,0.14); color: #A6340B; }
+    .sup-risk.media { background: rgba(180,83,9,0.14); color: #92400E; }
+    .b2b-sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; margin-top: 0.85rem; }
+    .b2b-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.75rem; margin-top: 0.95rem; }
+    .b2b-kpi { background: #101722; color: #F4F6F9; border-radius: 12px; padding: 0.8rem 0.9rem; }
+    .b2b-kpi span { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: #A2B2C6; }
+    .b2b-kpi strong { display: block; font-size: 1.32rem; margin-top: 0.18rem; color: #FFB38A; font-family: 'Space Grotesk', sans-serif; }
 
     /* Topbar */
     .topbar {
@@ -233,6 +335,8 @@
       .logo-pill img { height: 22px; }
     }
     @media (prefers-reduced-motion: reduce) {
+      .photo-sky::after, .photo-furnace::after, .photo-lab::after, .photo-safety::after, .mill-coil-rotor, .mill-strip-line { animation: none !important; }
+
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
 
@@ -280,7 +384,17 @@
 <body>
 <div class="propus-shield-wm" aria-hidden="true"></div>
 
-  <header class="topbar">
+  <header class="topbar" style="position:relative;overflow:hidden;">
+      <svg class="topbar-mill-bg" viewBox="0 0 360 170" fill="none" aria-hidden="true">
+        <g class="mill-coil-rotor">
+          <circle cx="85" cy="95" r="62" stroke="#F4F6F9" stroke-width="2"/>
+          <circle cx="85" cy="95" r="44" stroke="#F4F6F9" stroke-width="1.5" stroke-dasharray="10 6"/>
+          <circle cx="85" cy="95" r="22" stroke="#E55A24" stroke-width="2.5"/>
+          <line x1="85" y1="33" x2="85" y2="55" stroke="#F4F6F9" stroke-width="2"/>
+        </g>
+        <path class="mill-strip-line" d="M85 33 L290 33 L355 68" stroke="#E55A24" stroke-width="2.8"/>
+        <path class="mill-strip-line" d="M85 45 L284 45 L355 80" stroke="#F4F6F9" stroke-width="1.4"/>
+      </svg>
     <div class="wrap topbar-inner">
       <div class="brand-cluster">
         <div class="logo-pill">
@@ -325,17 +439,18 @@
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="log">4. Logística &amp; Turno SFS <span class="tab-badge" id="badgeCoil">80%</span></button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="esg">5. Gargalos &amp; ESG XCarb®</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="ssma">6. Segurança, SSMA &amp; Acesso <span class="tab-badge" id="badgeAcc">75%</span></button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="mercado">7. Mercado, Fornecedores &amp; Venda B2B <span class="tab-badge" id="badgeB2b">Mix 45%</span></button>
     </nav>
 
     <main>
       <!-- ABA 1: EXECUTIVO & CENÁRIOS -->
       <section class="tab-panel active" id="panel-exec">
         <div class="tab-media-strip">
-          <div class="drone-card">
+          <div class="drone-card photo-sky">
             <img class="drone-img-alt" src="https://cdn.prod.website-files.com/653ed7060b01292cd4518d0e/6599e72ea5a2f97fb611a5d5_aerea-1-scaled.jpg" alt="Vista aérea oficial da Planta ArcelorMittal Vega em São Francisco do Sul">
             <div class="drone-card-scrim"><span>Fato Verificado · Planta SFS</span><h3>Expansão Projeto Vega CMC (R$ 2,0 bi · nov/2024)</h3></div>
           </div>
-          <div class="drone-card">
+          <div class="drone-card photo-furnace">
             <img class="drone-img" src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1200&q=82" alt="Instalação industrial de processamento de aços planos">
             <div class="drone-card-scrim"><span>Arquétipo #49 · Aços Planos</span><h3>1ª unidade fora da Europa a produzir Magnelis®</h3></div>
           </div>
@@ -405,11 +520,11 @@
       <!-- ABA 2: ROTAS & LINHAS -->
       <section class="tab-panel" id="panel-rotas">
         <div class="tab-media-strip">
-          <div class="drone-card">
+          <div class="drone-card photo-furnace">
             <img class="drone-img" src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1600&q=82" alt="Processo siderúrgico de alta precisão e beneficiamento de aço">
             <div class="drone-card-scrim"><span>Rota de Aços Planos · #49</span><h3>Decapagem, Laminação a Frio e Tratamento Térmico</h3></div>
           </div>
-          <div class="drone-card">
+          <div class="drone-card photo-furnace">
             <img class="drone-img-alt" src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1200&q=82" alt="Linhas industriais contínuas de processamento de bobinas">
             <div class="drone-card-scrim"><span>Sistema Combiline · CMC</span><h3>Beneficiamento combinado com revestimento Magnelis®</h3></div>
           </div>
@@ -437,7 +552,7 @@
       <!-- ABA 3: QUALIDADE & URGÊNCIA 1-4 -->
       <section class="tab-panel" id="panel-qual">
         <div class="tab-media-strip single">
-          <div class="drone-card" style="min-height:175px;">
+          <div class="drone-card photo-lab" style="min-height:175px;">
             <img class="drone-img" src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=82" alt="Laboratório técnico de ensaios, inspeção e controle de qualidade industrial">
             <div class="drone-card-scrim"><span>Qualidade &amp; Rigor Técnico · #31 / #32</span><h3>Ensaios Metalúrgicos, Rastreabilidade e Protocolo de Decisão por Urgência (1 a 4)</h3></div>
           </div>
@@ -473,7 +588,7 @@
       <!-- ABA 4: LOGÍSTICA & TURNO SFS -->
       <section class="tab-panel" id="panel-log">
         <div class="tab-media-strip single">
-          <div class="drone-card" style="min-height:175px;">
+          <div class="drone-card photo-logistics" style="min-height:175px;">
             <img class="drone-img-alt" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=82" alt="Corredor logístico industrial e movimentação de cargas">
             <div class="drone-card-scrim"><span>Corredor São Francisco do Sul · Porto de SFS / BR-280 / BR-101</span><h3>Integridade de Bobinas (#57) e Passagem de Turno Padronizada (#33)</h3></div>
           </div>
@@ -507,11 +622,11 @@
       <!-- ABA 5: GARGALOS & ESG XCARB -->
       <section class="tab-panel" id="panel-esg">
         <div class="tab-media-strip">
-          <div class="drone-card">
+          <div class="drone-card photo-sky">
             <img class="drone-img" src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=82" alt="Usina solar fotovoltaica estruturada com aço revestido de alta durabilidade">
             <div class="drone-card-scrim"><span>Transição Energética · Magnelis®</span><h3>R$ 5,8 bi em energia limpa no Brasil (Relatório 2025)</h3></div>
           </div>
-          <div class="drone-card">
+          <div class="drone-card photo-sky">
             <img class="drone-img-alt" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=82" alt="Arquitetura moderna construída com aços de baixo carbono">
             <div class="drone-card-scrim"><span>Descarbonização · XCarb®</span><h3>Jornada global rumo à neutralidade de carbono até 2050</h3></div>
           </div>
@@ -552,7 +667,7 @@
       <!-- ABA 6 (NOVA): SEGURANÇA, SSMA & ACESSO -->
       <section class="tab-panel" id="panel-ssma">
         <div class="tab-media-strip single">
-          <div class="drone-card" style="min-height:185px;">
+          <div class="drone-card photo-safety" style="min-height:185px;">
             <img class="drone-img" src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1200&q=82" alt="Ambiente industrial seguro com foco em prevenção, EPIs e Regras que Salvam Vidas">
             <div class="drone-card-scrim"><span>Segurança em Primeiro Lugar · Diretrizes Públicas &amp; NRs</span><h3>Regras que Salvam Vidas, Normas Críticas e Prontidão de Acesso</h3></div>
           </div>
@@ -635,6 +750,148 @@
         </div>
 
       </section>
+    
+      <!-- ABA 7 (v4): MERCADO, FORNECEDORES & VENDA B2B -->
+      <section class="tab-panel" id="panel-mercado">
+        <div class="tab-media-strip single">
+          <div class="drone-card photo-sky" style="min-height:185px;">
+            <img class="drone-img-alt" src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1200&q=82" alt="Operação portuária e cadeia global de suprimentos industriais com céu aberto">
+            <div class="drone-card-scrim">
+              <span>Inteligência Competitiva &amp; Suprimentos · Fatos Públicos 27/12/2026</span>
+              <h3>Mercado Brasileiro de Aços Planos, Fornecedores &amp; Estratégia Comercial B2B</h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1rem;">
+          <div class="card-head">
+            <div>
+              <span class="badge b-fact">Fato Público Verificado (27/12/2026)</span>
+              <h2 style="margin-top:0.35rem;">Radar Competitivo Público — Aços Planos Brasil</h2>
+            </div>
+          </div>
+          <div class="mkt-table-wrap" style="margin-top:0.75rem;">
+            <table class="mkt-table">
+              <thead>
+                <tr>
+                  <th>Siderúrgica</th>
+                  <th>Posição / Ativo Público</th>
+                  <th>Experiência Digital Atual (Fornecedor &amp; Venda)</th>
+                  <th>Gap Aberto no Mercado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="hi-row">
+                  <td><strong>ArcelorMittal Vega (SFS)</strong></td>
+                  <td>R$ 2 bi no Projeto Vega CMC · 2,2 Mt/ano · 1ª fora da Europa com Magnelis® · ResponsibleSteel™</td>
+                  <td>Código de Fornecimento Responsável + PDFs estáticos (portal atual lento na auditoria)</td>
+                  <td><strong>Propus v4 fecha 100%:</strong> Bobina ao vivo + TCO + Pré-qualificação + Briefing 30s + SSMA</td>
+                </tr>
+                <tr>
+                  <td><strong>CSN</strong></td>
+                  <td>Siderurgia integrada com portal corporativo de compras</td>
+                  <td>Página de fornecedores (22/05/2024) com apenas 2 links estáticos para SAP Ariba</td>
+                  <td>Sem comparador TCO, sem pré-qualificação aberta e sem portal pré-visita SSMA</td>
+                </tr>
+                <tr>
+                  <td><strong>Usiminas</strong></td>
+                  <td>Referência tradicional em aços planos e automotivo</td>
+                  <td>Manifesto institucional e páginas de apoio para fornecedores já cadastrados</td>
+                  <td>Sem simulador aberto de TCO, sem gerador de briefing B2B e sem quiz/checklist SSMA</td>
+                </tr>
+                <tr>
+                  <td><strong>Gerdau</strong></td>
+                  <td>Forte presença em longos/especiais e gestão corporativa SST</td>
+                  <td>Central baseada em múltiplos PDFs estáticos (Ética, Manual SST, DC28, Ariba)</td>
+                  <td>Alta fricção de leitura manual; sem experiência interativa aberta</td>
+                </tr>
+                <tr>
+                  <td><strong>Ternium Brasil</strong></td>
+                  <td>R$ 11 bi investidos no Brasil · maior acionista da Usiminas</td>
+                  <td>Posicionamento institucional e agenda pública de descarbonização</td>
+                  <td>Sem comparador aberto de revestimentos nem briefing comercial instantâneo</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1rem;">
+          <span class="badge b-est">Mapeamento Público de Suprimentos</span>
+          <h2 style="margin-top:0.35rem;">Cadeia de Fornecedores &amp; 5 Elos Críticos de Risco</h2>
+          <div class="sup-grid">
+            <article class="sup-card">
+              <span class="sup-risk alta">Criticidade Alta</span>
+              <strong>1. Insumos Metálicos &amp; Bobinas LQ</strong>
+              <p style="font-size:0.82rem; color:var(--muted);">Dependência de abastecimento contínuo de bobinas laminadas a quente e zinco/ligas para a combiline.</p>
+              <p style="font-size:0.8rem;"><strong>Controle preventivo:</strong> estoque regulador por especificação e homologação multi-origem.</p>
+            </article>
+            <article class="sup-card">
+              <span class="sup-risk alta">Criticidade Alta</span>
+              <strong>2. Energia Limpa &amp; Gás Industrial</strong>
+              <p style="font-size:0.82rem; color:var(--muted);">Custo energético e metas de descarbonização (R$ 5,8 bi em energia limpa no plano nacional).</p>
+              <p style="font-size:0.8rem;"><strong>Controle preventivo:</strong> autoprodução renovável e rastreabilidade para linha XCarb®.</p>
+            </article>
+            <article class="sup-card">
+              <span class="sup-risk alta">Criticidade Alta</span>
+              <strong>3. Manutenção &amp; Terceiros em Planta</strong>
+              <p style="font-size:0.82rem; color:var(--muted);">Paradas programadas e serviços críticos exigem integração SSMA ágil sem atraso de portaria.</p>
+              <p style="font-size:0.8rem;"><strong>Controle preventivo:</strong> pré-qualificação digital + portal pré-visita SSMA antes do deslocamento.</p>
+            </article>
+            <article class="sup-card">
+              <span class="sup-risk media">Criticidade Média-Alta</span>
+              <strong>4. Logística Rodoviária &amp; Portuária (SFS)</strong>
+              <p style="font-size:0.82rem; color:var(--muted);">Janelas de expedição rodoviária e proximidade do corredor portuário de São Francisco do Sul.</p>
+              <p style="font-size:0.8rem;"><strong>Controle preventivo:</strong> nivelamento de janelas de carga e checklist de amarração de bobinas.</p>
+            </article>
+            <article class="sup-card">
+              <span class="sup-risk media">Criticidade Média-Alta</span>
+              <strong>5. Conformidade SSMA, Ética &amp; ESG</strong>
+              <p style="font-size:0.82rem; color:var(--muted);">Manutenção da certificação ResponsibleSteel™ exige aderência da cadeia ao Código de Fornecimento Responsável.</p>
+              <p style="font-size:0.8rem;"><strong>Controle preventivo:</strong> triagem aberta nos 5 critérios antes do ingresso no SAP Ariba.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1rem;">
+          <span class="badge b-sim">Simulação Ilustrativa com Premissas Editáveis (#55)</span>
+          <h2 style="margin-top:0.35rem;">Simulador Comercial B2B — Mix, Margem Relativa &amp; Velocidade de Resposta</h2>
+          <p style="font-size:0.84rem; color:var(--muted); margin-top:0.3rem;">
+            Ajuste as premissas abaixo para simular como o mix de Alto Valor Agregado (Magnelis®, Automotivo e XCarb®) e o tempo de resposta comercial influenciam prioridade e conversão ilustrativa. Não representa dados reais de receita ou margem da planta.
+          </p>
+          <div class="b2b-sim-grid">
+            <div>
+              <label for="simMix" style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700;">
+                <span>Mix Alto Valor Agregado</span><strong class="mono" id="simMixOut">45%</strong>
+              </label>
+              <input type="range" id="simMix" min="20" max="80" step="5" value="45" style="width:100%; accent-color:var(--accent);">
+              <small style="color:var(--muted); font-size:0.76rem;">Standard: <span id="simStdOut">55%</span> · Nobre (Magnelis®/Auto/XCarb®): <span id="simNobOut">45%</span></small>
+            </div>
+            <div>
+              <label for="simResp" style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700;">
+                <span>Tempo de Resposta B2B</span><strong class="mono" id="simRespOut">8 h</strong>
+              </label>
+              <input type="range" id="simResp" min="2" max="72" step="2" value="8" style="width:100%; accent-color:var(--accent);">
+              <small style="color:var(--muted); font-size:0.76rem;">Com briefing digital em 30s, reduz atrito na qualificação técnica.</small>
+            </div>
+            <div>
+              <label for="simVol" style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700;">
+                <span>Volume Mensal Simulado</span><strong class="mono" id="simVolOut">140 kt</strong>
+              </label>
+              <input type="range" id="simVol" min="60" max="185" step="5" value="140" style="width:100%; accent-color:var(--accent);">
+              <small style="color:var(--muted); font-size:0.76rem;">Referência nominal pública da unidade: até 2,2 Mt/ano (~183 kt/mês).</small>
+            </div>
+          </div>
+
+          <div class="b2b-kpi-row">
+            <div class="b2b-kpi"><span>Índice de Margem Relativa</span><strong class="tnum" id="b2bMarginIdx">118</strong></div>
+            <div class="b2b-kpi"><span>Conversão B2B Ilustrativa</span><strong class="tnum" id="b2bConv">28%</strong></div>
+            <div class="b2b-kpi"><span>Volume Nobre Simulado</span><strong class="tnum" id="b2bNobVol">63 kt/mês</strong></div>
+            <div class="b2b-kpi"><span>Prioridade Recomendada</span><strong style="font-size:1.02rem;" id="b2bPrio">Campanhas Magnelis® + Solar</strong></div>
+          </div>
+        </div>
+      </section>
+
     </main>
   </div>
 
@@ -661,6 +918,7 @@
     }
     document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => openTab(btn.dataset.tab)));
     if (location.hash === '#ssma') openTab('ssma');
+    if (location.hash === '#mercado') openTab('mercado');
 
     // ABA 1: Cenários
     const scenarios = {
@@ -911,6 +1169,7 @@
         'Nível de urgência ativo (Aba 3): ' + stateV3.urg,
         'Checklist de integridade de bobinas (Aba 4): ' + coilPct() + '%',
         'Prontidão de acesso SSMA (Aba 6): ' + accPct() + '%',
+        'Simulador B2B (Aba 7 · ilustrativo): Mix ' + (document.getElementById('simMixOut')||{}).textContent + ' nobre | Índice margem ' + (document.getElementById('b2bMarginIdx')||{}).textContent + ' | Conversão ilustrativa ' + (document.getElementById('b2bConv')||{}).textContent,
         'Observação: dados públicos + cenários ilustrativos. Não representa operação interna confirmada.',
         '© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida'
       ].join('\n');
@@ -958,7 +1217,44 @@
     document.getElementById('accDay').addEventListener('input', renderCalc);
     document.getElementById('minSave').addEventListener('input', renderCalc);
     renderCalc();
+    renderB2bSim();
     refreshBadges();
+
+
+    // ================= v4: SIMULADOR COMERCIAL B2B (ABA 7) =================
+    function renderB2bSim() {
+      const mixEl = document.getElementById('simMix');
+      const respEl = document.getElementById('simResp');
+      const volEl = document.getElementById('simVol');
+      if (!mixEl) return;
+      const mix = Number(mixEl.value);
+      const resp = Number(respEl.value);
+      const vol = Number(volEl.value);
+      document.getElementById('simMixOut').textContent = mix + '%';
+      document.getElementById('simStdOut').textContent = (100 - mix) + '%';
+      document.getElementById('simNobOut').textContent = mix + '%';
+      document.getElementById('simRespOut').textContent = resp + ' h';
+      document.getElementById('simVolOut').textContent = vol + ' kt';
+
+      const marginIdx = Math.round(92 + mix * 0.58 + (resp <= 12 ? 4 : resp <= 24 ? 1 : -3));
+      const conv = Math.max(11, Math.min(42, Math.round(32 - resp * 0.24 + (mix - 40) * 0.08)));
+      const nobVol = Math.round(vol * (mix / 100));
+      const prio = mix >= 60 ? 'Escala Magnelis® / Auto / XCarb®'
+        : mix >= 40 ? 'Campanhas Magnelis® + Solar'
+        : 'Consolidação de Giro Standard';
+
+      document.getElementById('b2bMarginIdx').textContent = String(marginIdx);
+      document.getElementById('b2bConv').textContent = conv + '%';
+      document.getElementById('b2bNobVol').textContent = nobVol + ' kt/mês';
+      document.getElementById('b2bPrio').textContent = prio;
+      const badge = document.getElementById('badgeB2b');
+      if (badge) badge.textContent = 'Mix ' + mix + '%';
+    }
+    ['simMix', 'simResp', 'simVol'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', renderB2bSim);
+    });
+    renderB2bSim();
 
 </script>
 <script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>

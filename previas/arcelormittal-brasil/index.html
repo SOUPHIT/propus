@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ArcelorMittal Brasil · Aços Inteligentes, Unidade Vega &amp; Portal de Segurança</title>
+  <title>ArcelorMittal Brasil · Experiência Digital v4 — Bobina ao Vivo, TCO, Fornecedores & Unidade Vega (SC)</title>
   <meta name="description" content="Experiência digital conceitual da ArcelorMittal Brasil: descobridor de aço em 3 cliques, simulador de durabilidade e CO₂ XCarb®, jornada da bobina e portal interativo de segurança para visitantes, fornecedores e motoristas.">
   <meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
   <meta name="copyright" content="© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98">
@@ -71,14 +71,39 @@
     .tnum { font-variant-numeric: tabular-nums; }
     .container { width: min(1220px, 100% - 2rem); margin-inline: auto; position: relative; z-index: 2; }
 
-    /* Movimento lento estilo drone (Ken Burns GPU ultraleve) */
+    /* Movimento cinematográfico perceptível em 2s + efeito sob medida por assunto de foto (GPU ultraleve) */
     @keyframes dronePan {
-      0% { transform: scale(1.0) translate3d(0%, 0%, 0); }
-      100% { transform: scale(1.1) translate3d(-2.2%, -1.6%, 0); }
+      0% { transform: scale(1.02) translate3d(0%, 0%, 0); }
+      50% { transform: scale(1.09) translate3d(-2.2%, -1.4%, 0); }
+      100% { transform: scale(1.14) translate3d(-3.4%, -2.2%, 0); }
     }
     @keyframes dronePanAlt {
-      0% { transform: scale(1.09) translate3d(-1.8%, 1.2%, 0); }
-      100% { transform: scale(1.01) translate3d(1.5%, -1.2%, 0); }
+      0% { transform: scale(1.13) translate3d(-2.6%, 1.5%, 0); }
+      50% { transform: scale(1.07) translate3d(0.4%, -0.4%, 0); }
+      100% { transform: scale(1.02) translate3d(2.4%, -1.8%, 0); }
+    }
+    @keyframes logisticsTrack {
+      0% { transform: scale(1.08) translate3d(-3.2%, 0%, 0); }
+      100% { transform: scale(1.12) translate3d(3.2%, -0.8%, 0); }
+    }
+    @keyframes skyCloudDrift {
+      0% { transform: translate3d(-18%, 0, 0); opacity: 0.52; }
+      50% { transform: translate3d(4%, -2%, 0); opacity: 0.72; }
+      100% { transform: translate3d(22%, 1%, 0); opacity: 0.48; }
+    }
+    @keyframes furnaceSheen {
+      0% { transform: translate3d(-45%, 0, 0) skewX(-16deg); opacity: 0.16; }
+      50% { transform: translate3d(15%, 0, 0) skewX(-16deg); opacity: 0.36; }
+      100% { transform: translate3d(65%, 0, 0) skewX(-16deg); opacity: 0.12; }
+    }
+    @keyframes labScan {
+      0% { transform: translate3d(-35%, 0, 0); opacity: 0.15; }
+      50% { transform: translate3d(25%, 0, 0); opacity: 0.32; }
+      100% { transform: translate3d(75%, 0, 0); opacity: 0.12; }
+    }
+    @keyframes safetyAmbient {
+      0% { opacity: 0.14; transform: scale(1); }
+      100% { opacity: 0.28; transform: scale(1.06); }
     }
     @keyframes steelMeshDrift {
       0% { background-position: 0 0, 0 0; }
@@ -88,8 +113,296 @@
       0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.55; }
       100% { transform: translate3d(3%, -2%, 0) scale(1.08); opacity: 0.8; }
     }
-    .drone-img { will-change: transform; animation: dronePan 28s ease-in-out infinite alternate; }
-    .drone-img-alt { will-change: transform; animation: dronePanAlt 33s ease-in-out infinite alternate; }
+    @keyframes millCoilSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes stripFlow {
+      0% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -120; }
+    }
+    .drone-img { will-change: transform; animation: dronePan 15s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
+    .drone-img-alt { will-change: transform; animation: dronePanAlt 17s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
+    .photo-logistics .drone-img, .photo-logistics .drone-img-alt { animation: logisticsTrack 14s ease-in-out infinite alternate; }
+
+    /* Efeitos sob medida por assunto da foto */
+    .photo-sky, .photo-furnace, .photo-lab, .photo-logistics, .photo-safety { position: relative; overflow: hidden; }
+    .photo-sky::after {
+      content: "";
+      position: absolute;
+      inset: -12% -25% 38% -25%;
+      pointer-events: none;
+      z-index: 2;
+      background:
+        radial-gradient(ellipse 36% 42% at 22% 38%, rgba(255,255,255,0.34), transparent 72%),
+        radial-gradient(ellipse 44% 38% at 58% 26%, rgba(244,248,255,0.28), transparent 70%),
+        radial-gradient(ellipse 30% 34% at 84% 44%, rgba(255,255,255,0.24), transparent 70%);
+      filter: blur(8px);
+      will-change: transform, opacity;
+      animation: skyCloudDrift 20s linear infinite alternate;
+    }
+    .photo-furnace::after {
+      content: "";
+      position: absolute;
+      inset: 0 -30%;
+      pointer-events: none;
+      z-index: 2;
+      background: linear-gradient(105deg, transparent 30%, rgba(229, 90, 36, 0.24) 48%, rgba(255, 198, 138, 0.22) 52%, transparent 68%);
+      will-change: transform, opacity;
+      animation: furnaceSheen 9s ease-in-out infinite alternate;
+    }
+    .photo-lab::after {
+      content: "";
+      position: absolute;
+      inset: 0 -20%;
+      pointer-events: none;
+      z-index: 2;
+      background: linear-gradient(95deg, transparent 38%, rgba(180, 224, 255, 0.24) 50%, transparent 62%);
+      will-change: transform, opacity;
+      animation: labScan 11s linear infinite;
+    }
+    .photo-safety::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background: radial-gradient(circle at 78% 24%, rgba(255, 220, 175, 0.22), transparent 58%);
+      will-change: transform, opacity;
+      animation: safetyAmbient 12s ease-in-out infinite alternate;
+    }
+
+    /* Camada arquitetônica de profundidade: linha de laminação & bobina em movimento */
+    .mill-backdrop {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .mill-backdrop svg {
+      position: absolute;
+      right: -4%;
+      bottom: -8%;
+      width: min(760px, 85vw);
+      height: auto;
+      opacity: 0.14;
+    }
+    .section-dark .mill-backdrop svg { opacity: 0.17; }
+    .mill-coil-rotor { transform-box: fill-box; transform-origin: center; animation: millCoilSpin 24s linear infinite; }
+    .mill-roller-rotor { transform-box: fill-box; transform-origin: center; animation: millCoilSpin 10s linear infinite reverse; }
+    .mill-strip-line { stroke-dasharray: 28 12; animation: stripFlow 5s linear infinite; }
+
+    /* v4: Experiência Desenrole a Bobina ao Vivo */
+    .coil-stage {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.35rem;
+      align-items: stretch;
+      margin-top: 1.4rem;
+    }
+    @media (max-width: 960px) { .coil-stage { grid-template-columns: 1fr; } }
+    .coil-canvas-box {
+      background: linear-gradient(155deg, #0D141E, #162130 62%, #1C293B);
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: var(--radius-lg);
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: 0 18px 42px rgba(0,0,0,0.34);
+    }
+    .coil-svg-wrap {
+      width: 100%;
+      background: radial-gradient(circle at 22% 52%, rgba(229,90,36,0.16), transparent 55%), rgba(7,11,17,0.72);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 14px;
+      padding: 0.7rem;
+      overflow: hidden;
+    }
+    .coil-svg-wrap svg { width: 100%; height: auto; display: block; }
+    .coil-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .coil-slider-wrap { flex: 1 1 240px; }
+    .coil-slider-wrap label { display: flex; justify-content: space-between; align-items: center; gap: 0.85rem; font-size: 0.84rem; color: #D7E0EC; margin-bottom: 0.4rem; font-weight: 600; }
+    #bobina-vivo, #tco, #portal-b2b, #benchmark { scroll-margin-top: 84px; }
+    .coil-slider-wrap input[type="range"] { width: 100%; accent-color: var(--accent-bright); cursor: pointer; }
+    .coil-play-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.68rem 1.2rem;
+      font-weight: 700;
+      font-size: 0.86rem;
+      transition: transform 0.2s var(--ease-out), background 0.2s;
+      white-space: nowrap;
+    }
+    .coil-play-btn:hover { background: var(--accent-bright); transform: translateY(-1px); }
+    .coil-panel {
+      background: rgba(255,255,255,0.045);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .coil-pill-group { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.4rem; }
+    .coil-pill {
+      background: rgba(255,255,255,0.06);
+      color: #DCE3EE;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 999px;
+      padding: 0.42rem 0.82rem;
+      font-size: 0.81rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .coil-pill.active { background: var(--accent); color: #fff; border-color: var(--accent-bright); }
+    .coil-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+    }
+    @media (max-width: 540px) { .coil-metrics { grid-template-columns: 1fr; } }
+    .coil-metric {
+      background: rgba(12,16,22,0.72);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 0.72rem 0.8rem;
+    }
+    .coil-metric span { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #9FB0C4; }
+    .coil-metric strong { display: block; font-size: 1.28rem; color: #fff; margin-top: 0.15rem; font-family: 'Space Grotesk', sans-serif; }
+    .coil-translate-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem;
+    }
+    .coil-tr-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 0.65rem 0.75rem;
+    }
+    .coil-tr-card strong { display: block; font-size: 1.12rem; color: #FFB38A; font-family: 'Space Grotesk', sans-serif; }
+    .coil-tr-card span { font-size: 0.78rem; color: #C9D3E0; }
+
+    /* v4: Comparador TCO + Portal B2B + Benchmark */
+    .tco-controls {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.9rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      margin-top: 1.2rem;
+    }
+    @media (max-width: 820px) { .tco-controls { grid-template-columns: 1fr; } }
+    .tco-controls label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--ink-dark); margin-bottom: 0.4rem; }
+    .tco-select, .b2b-input, .b2b-select {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid rgba(20,25,33,0.18);
+      background: #fff;
+      color: var(--ink-dark);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .tco-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1.1rem;
+    }
+    @media (max-width: 860px) { .tco-cards { grid-template-columns: 1fr; } }
+    .tco-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .tco-card.featured {
+      background: linear-gradient(160deg, #131B27, #1C293B);
+      color: var(--ink-light);
+      border-color: rgba(229,90,36,0.5);
+      box-shadow: 0 14px 32px rgba(12,16,22,0.16);
+    }
+    .tco-card.featured p, .tco-card.featured .tco-sub { color: #C7D2E0; }
+    .tco-bar-track { height: 9px; border-radius: 999px; background: rgba(120,130,145,0.2); overflow: hidden; margin-top: 0.25rem; }
+    .tco-bar-fill { height: 100%; border-radius: 999px; background: var(--steel-blue); transition: width 0.35s var(--ease-out); }
+    .tco-card.featured .tco-bar-fill { background: linear-gradient(90deg, var(--accent), #F38B5A); }
+    .tco-big { font-size: 1.65rem; font-weight: 800; font-family: 'Space Grotesk', sans-serif; line-height: 1.1; }
+    .tco-sub { font-size: 0.82rem; color: var(--ink-muted); }
+
+    .b2b-tabs { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.2rem; }
+    .b2b-tab-btn {
+      padding: 0.65rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      color: var(--ink-dark);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .b2b-tab-btn.active { background: var(--ink-dark); color: #fff; border-color: var(--ink-dark); }
+    .b2b-panel { display: none; margin-top: 1rem; background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 1.3rem; }
+    .b2b-panel.active { display: block; }
+    .sup-list { display: grid; gap: 0.65rem; margin-top: 0.9rem; }
+    .sup-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+      background: #fff;
+      cursor: pointer;
+    }
+    .sup-item input { margin-top: 0.25rem; accent-color: var(--accent); width: 17px; height: 17px; }
+    .b2b-form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+    @media (max-width: 820px) { .b2b-form-grid { grid-template-columns: 1fr; } }
+    .brief-preview {
+      margin-top: 1rem;
+      background: #101620;
+      color: #E7EEF7;
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.81rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+    .bench-table-wrap {
+      margin-top: 1.2rem;
+      overflow-x: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+    }
+    .bench-table { width: 100%; border-collapse: collapse; min-width: 680px; font-size: 0.86rem; }
+    .bench-table th, .bench-table td { padding: 0.8rem 0.95rem; text-align: left; border-bottom: 1px solid var(--border-light); vertical-align: top; }
+    .bench-table thead th { background: #141B25; color: #F4F6F9; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .bench-table tr.propus-row { background: #FCECE5; }
+    .bench-badge-yes { display: inline-block; padding: 0.18rem 0.5rem; border-radius: 999px; background: var(--ok-soft); color: var(--ok); font-weight: 700; font-size: 0.75rem; }
+    .bench-badge-no { display: inline-block; padding: 0.18rem 0.5rem; border-radius: 999px; background: rgba(180,83,9,0.12); color: #9A3412; font-weight: 700; font-size: 0.75rem; }
+    .v4-toast {
+      position: fixed; bottom: 1.2rem; right: 1.2rem; z-index: 9999;
+      background: #141B25; color: #fff; padding: 0.7rem 1.05rem; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 700; box-shadow: 0 12px 28px rgba(0,0,0,0.28);
+      opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.25s;
+    }
+    .v4-toast.show { opacity: 1; transform: translateY(0); }
 
     /* Atmosfera siderúrgica ultraleve */
     .steel-atmos {
@@ -426,6 +739,8 @@
       .brand-link img { height: 28px; }
     }
     @media (prefers-reduced-motion: reduce) {
+      .photo-sky::after, .photo-furnace::after, .photo-lab::after, .photo-safety::after, .mill-coil-rotor, .mill-roller-rotor, .mill-strip-line { animation: none !important; }
+
       *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
       #emberCanvas { display: none !important; }
     }
@@ -477,18 +792,21 @@
         <img src="data:image/png;base64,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" alt="Logo oficial ArcelorMittal 20º Aniversário 2026" width="210" height="62">
       </a>
       <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#bobina-vivo">Bobina ao Vivo</a>
         <a href="#descobridor">Descobridor</a>
-        <a href="#simulador">Durabilidade &amp; CO₂</a>
-        <a href="#jornada">Jornada da Bobina</a>
-        <a href="#seguranca">Segurança &amp; Acesso</a>
-        <a href="#antes-depois">Antes × Depois</a>
+        <a href="#tco">TCO &amp; B2B</a>
+        <a href="#seguranca">Segurança</a>
+        <a href="#benchmark">Mercado</a>
         <a href="#vega">Unidade Vega</a>
       </nav>
       <a href="https://propus.ia.br/previas/cockpit-arcelormittal-vega/" class="header-cta">Abrir Cockpit Vega →</a>
       <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
     </div>
     <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#bobina-vivo">Desenrole uma Bobina ao Vivo</a>
       <a href="#descobridor">Descobridor de Aço em 3 Cliques</a>
+      <a href="#tco">Comparador TCO &amp; Portal Fornecedor/Comprador</a>
+      <a href="#benchmark">Benchmark Público do Setor (2026)</a>
       <a href="#simulador">Simulador de Durabilidade e CO₂</a>
       <a href="#jornada">Jornada Interativa da Bobina</a>
       <a href="#seguranca">Segurança &amp; Preparação de Visita</a>
@@ -498,7 +816,26 @@
   </header>
 
   <main id="topo">
-    <section class="hero hero-light-atmos">
+    <section class="hero hero-light-atmos" style="position:relative;overflow:hidden;">
+      <div class="mill-backdrop" aria-hidden="true">
+        <svg viewBox="0 0 720 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g class="mill-coil-rotor">
+            <circle cx="150" cy="185" r="108" stroke="currentColor" stroke-width="3"/>
+            <circle cx="150" cy="185" r="88" stroke="currentColor" stroke-width="2" stroke-dasharray="14 8"/>
+            <circle cx="150" cy="185" r="68" stroke="currentColor" stroke-width="2"/>
+            <circle cx="150" cy="185" r="46" stroke="currentColor" stroke-width="2" stroke-dasharray="8 6"/>
+            <circle cx="150" cy="185" r="24" stroke="#E55A24" stroke-width="3"/>
+            <line x1="150" y1="77" x2="150" y2="115" stroke="currentColor" stroke-width="2"/>
+            <line x1="150" y1="255" x2="150" y2="293" stroke="currentColor" stroke-width="2"/>
+          </g>
+          <path class="mill-strip-line" d="M150 77 L540 77 L695 145" stroke="#E55A24" stroke-width="3.5"/>
+          <path class="mill-strip-line" d="M150 92 L532 92 L695 162" stroke="currentColor" stroke-width="1.8"/>
+          <g class="mill-roller-rotor"><circle cx="360" cy="60" r="16" stroke="currentColor" stroke-width="2.5"/><line x1="348" y1="60" x2="372" y2="60" stroke="currentColor" stroke-width="2"/></g>
+          <g class="mill-roller-rotor"><circle cx="360" cy="112" r="16" stroke="currentColor" stroke-width="2.5"/><line x1="360" y1="100" x2="360" y2="124" stroke="currentColor" stroke-width="2"/></g>
+          <g class="mill-roller-rotor"><circle cx="515" cy="60" r="16" stroke="currentColor" stroke-width="2.5"/><line x1="503" y1="60" x2="527" y2="60" stroke="currentColor" stroke-width="2"/></g>
+          <g class="mill-roller-rotor"><circle cx="515" cy="112" r="16" stroke="currentColor" stroke-width="2.5"/><line x1="515" y1="100" x2="515" y2="124" stroke="currentColor" stroke-width="2"/></g>
+        </svg>
+      </div>
       <div class="container hero-grid">
         <div>
           <span class="kicker">ArcelorMittal Brasil · Aços Planos, Longos &amp; Revestidos</span>
@@ -519,7 +856,7 @@
         </div>
 
         <div class="hero-visual">
-          <div class="hero-photo-card">
+          <div class="hero-photo-card photo-furnace">
             <img class="drone-img" src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1600&q=82" alt="Produção industrial de aço em alta temperatura e precisão siderúrgica" width="1600" height="1067">
             <div class="hero-photo-scrim">
               <span class="photo-badge">Nova Geração · Magnelis® &amp; XCarb®</span>
@@ -528,7 +865,7 @@
             </div>
           </div>
           <div class="vega-mini-card">
-            <div class="vega-mini-thumb">
+            <div class="vega-mini-thumb photo-sky">
               <img class="drone-img-alt" src="https://cdn.prod.website-files.com/653ed7060b01292cd4518d0e/6599e72ea5a2f97fb611a5d5_aerea-1-scaled.jpg" alt="Vista aérea pública da Unidade ArcelorMittal Vega em São Francisco do Sul, Santa Catarina" width="1440" height="1316">
             </div>
             <div>
@@ -573,6 +910,148 @@
     </section>
 
     <!-- INTERAÇÃO 1 -->
+    
+    <!-- EXPERIÊNCIA MUNDIAL INÉDITA v4: DESENROLE UMA BOBINA DE AÇO AO VIVO -->
+    <section id="bobina-vivo" class="section section-dark steel-atmos" style="position:relative;">
+      <div class="mill-backdrop" aria-hidden="true">
+        <svg viewBox="0 0 720 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g class="mill-coil-rotor">
+            <circle cx="150" cy="185" r="108" stroke="currentColor" stroke-width="3"/>
+            <circle cx="150" cy="185" r="88" stroke="currentColor" stroke-width="2" stroke-dasharray="14 8"/>
+            <circle cx="150" cy="185" r="68" stroke="currentColor" stroke-width="2"/>
+            <circle cx="150" cy="185" r="46" stroke="currentColor" stroke-width="2" stroke-dasharray="8 6"/>
+            <circle cx="150" cy="185" r="24" stroke="#E55A24" stroke-width="3"/>
+            <line x1="150" y1="77" x2="150" y2="115" stroke="currentColor" stroke-width="2"/>
+            <line x1="150" y1="255" x2="150" y2="293" stroke="currentColor" stroke-width="2"/>
+          </g>
+          <path class="mill-strip-line" d="M150 77 L540 77 L695 145" stroke="#E55A24" stroke-width="3.5"/>
+          <path class="mill-strip-line" d="M150 92 L532 92 L695 162" stroke="currentColor" stroke-width="1.8"/>
+          <g class="mill-roller-rotor"><circle cx="360" cy="60" r="16" stroke="currentColor" stroke-width="2.5"/><line x1="348" y1="60" x2="372" y2="60" stroke="currentColor" stroke-width="2"/></g>
+          <g class="mill-roller-rotor"><circle cx="360" cy="112" r="16" stroke="currentColor" stroke-width="2.5"/><line x1="360" y1="100" x2="360" y2="124" stroke="currentColor" stroke-width="2"/></g>
+          <g class="mill-roller-rotor"><circle cx="515" cy="60" r="16" stroke="currentColor" stroke-width="2.5"/><line x1="503" y1="60" x2="527" y2="60" stroke="currentColor" stroke-width="2"/></g>
+          <g class="mill-roller-rotor"><circle cx="515" cy="112" r="16" stroke="currentColor" stroke-width="2.5"/><line x1="515" y1="100" x2="515" y2="124" stroke="currentColor" stroke-width="2"/></g>
+        </svg>
+      </div>
+      <div class="container">
+        <span class="kicker" style="color:#FFB38A;">Experiência Interativa Exclusiva · Física Real do Aço</span>
+        <h2 style="color:#fff;">Desenrole uma Bobina de Aço de 20 Toneladas ao Vivo</h2>
+        <p style="color:#C7D2E0; max-width:78ch; margin-top:0.55rem;">
+          Nenhuma siderúrgica permite que qualquer visitante, engenheiro ou comprador sinta na prática o que existe dentro de uma única bobina industrial. Arraste o controle abaixo ou clique em desenrolar automaticamente para ver o diâmetro diminuir e a chapa ganhar quilômetros pela tela.
+        </p>
+
+        <div class="coil-stage">
+          <div class="coil-canvas-box">
+            <div class="coil-svg-wrap">
+              <svg id="liveCoilSvg" viewBox="0 0 680 250" role="img" aria-label="Simulação interativa de bobina de aço de 20 toneladas desenrolando em tempo real">
+                <defs>
+                  <linearGradient id="coilStripGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" id="stripStop1" stop-color="#8FA4B8"/>
+                    <stop offset="48%" id="stripStop2" stop-color="#EEF5FC"/>
+                    <stop offset="78%" id="stripStop3" stop-color="#9EB4C8"/>
+                    <stop offset="100%" id="stripStop4" stop-color="#E55A24"/>
+                  </linearGradient>
+                  <radialGradient id="coilFaceGrad" cx="42%" cy="38%" r="60%">
+                    <stop offset="0%" id="faceStop1" stop-color="#E2ECF6"/>
+                    <stop offset="55%" id="faceStop2" stop-color="#7E93A8"/>
+                    <stop offset="100%" id="faceStop3" stop-color="#273445"/>
+                  </radialGradient>
+                </defs>
+                <!-- Pista de laminação e régua -->
+                <line x1="165" y1="205" x2="650" y2="205" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
+                <g fill="rgba(255,255,255,0.45)" font-size="10" font-family="JetBrains Mono, monospace">
+                  <text x="195" y="224">0%</text>
+                  <text x="315" y="224">25%</text>
+                  <text x="430" y="224">50%</text>
+                  <text x="540" y="224">75%</text>
+                  <text x="625" y="224">100%</text>
+                </g>
+                <!-- Base do desbobinador -->
+                <rect x="64" y="196" width="102" height="16" rx="4" fill="#1F2C3D" stroke="rgba(255,255,255,0.18)"/>
+                <!-- Chapa metálica estendida dinamicamente -->
+                <rect id="liveStripRect" x="115" y="128" width="120" height="16" rx="2" fill="url(#coilStripGrad)"/>
+                <line id="liveStripShine" x1="115" y1="132" x2="235" y2="132" stroke="rgba(255,255,255,0.75)" stroke-width="2"/>
+                <!-- Rolos guia -->
+                <g id="guideRollerTop" transform="translate(212,116)">
+                  <circle r="11" fill="#2A3A4E" stroke="#9EB4C8" stroke-width="2"/>
+                  <line x1="-8" y1="0" x2="8" y2="0" stroke="#FFB38A" stroke-width="2"/>
+                </g>
+                <g id="guideRollerBot" transform="translate(212,156)">
+                  <circle r="11" fill="#2A3A4E" stroke="#9EB4C8" stroke-width="2"/>
+                  <line x1="0" y1="-8" x2="0" y2="8" stroke="#FFB38A" stroke-width="2"/>
+                </g>
+                <!-- Bobina dinâmica -->
+                <g id="liveCoilGroup" transform="translate(115,124)">
+                  <circle id="coilOuter" r="78" fill="url(#coilFaceGrad)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+                  <circle id="coilRing1" r="64" fill="none" stroke="rgba(12,16,22,0.38)" stroke-width="1.5" stroke-dasharray="18 8"/>
+                  <circle id="coilRing2" r="50" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.3"/>
+                  <circle id="coilRing3" r="36" fill="none" stroke="rgba(12,16,22,0.42)" stroke-width="1.4" stroke-dasharray="10 6"/>
+                  <line id="coilSpoke" x1="0" y1="-74" x2="0" y2="74" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+                  <circle r="22" fill="#0E1520" stroke="#E55A24" stroke-width="3"/>
+                  <circle r="7" fill="#E55A24"/>
+                </g>
+                <!-- Tag de comprimento na ponta da chapa -->
+                <g id="stripTipTag" transform="translate(238,116)">
+                  <rect x="0" y="-12" width="118" height="24" rx="12" fill="#C84312"/>
+                  <text id="stripTipTxt" x="59" y="4" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">664 m</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="coil-controls-row">
+              <div class="coil-slider-wrap">
+                <label for="coilSlider">
+                  <span>Desenrolamento da bobina (20 t · 1.200 mm)</span>
+                  <strong class="mono" id="coilPctOut">25%</strong>
+                </label>
+                <input type="range" id="coilSlider" min="0" max="100" value="25" aria-label="Percentual desenrolado da bobina de aço">
+              </div>
+              <button type="button" class="coil-play-btn" id="coilPlayBtn">▶ Desenrolar Automaticamente</button>
+            </div>
+          </div>
+
+          <div class="coil-panel">
+            <div>
+              <span style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; color:#9FB0C4; font-weight:700;">1. Espessura da Chapa</span>
+              <div class="coil-pill-group" id="coilThickGroup">
+                <button type="button" class="coil-pill" data-thick="0.5">0,5 mm (Fina · ~4,2 km)</button>
+                <button type="button" class="coil-pill active" data-thick="0.8">0,8 mm (Padrão · ~2,6 km)</button>
+                <button type="button" class="coil-pill" data-thick="1.5">1,5 mm (Estrutural · ~1,4 km)</button>
+              </div>
+            </div>
+
+            <div>
+              <span style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; color:#9FB0C4; font-weight:700;">2. Acabamento / Revestimento</span>
+              <div class="coil-pill-group" id="coilCoatGroup">
+                <button type="button" class="coil-pill" data-coat="carbono">Aço Carbono Comum</button>
+                <button type="button" class="coil-pill" data-coat="galv">Galvanizado</button>
+                <button type="button" class="coil-pill active" data-coat="magnelis">Magnelis® / XCarb®</button>
+              </div>
+            </div>
+
+            <div class="coil-metrics">
+              <div class="coil-metric"><span>Comprimento</span><strong class="tnum" id="coilMeters">664 m</strong></div>
+              <div class="coil-metric"><span>Peso estendido</span><strong class="tnum" id="coilWeight">5,0 t</strong></div>
+              <div class="coil-metric"><span>Diâmetro atual</span><strong class="tnum" id="coilDiam">1.580 mm</strong></div>
+            </div>
+
+            <div>
+              <span style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; color:#9FB0C4; font-weight:700;">O que nasce deste trecho desenrolado</span>
+              <div class="coil-translate-grid" style="margin-top:0.45rem;">
+                <div class="coil-tr-card"><strong class="tnum" id="trCars">~6 carros</strong><span>carrocerias automotivas</span></div>
+                <div class="coil-tr-card"><strong class="tnum" id="trFridges">~142 geladeiras</strong><span>gabinetes linha branca</span></div>
+                <div class="coil-tr-card"><strong class="tnum" id="trSolar">~250 mesas</strong><span>estruturas de energia solar</span></div>
+                <div class="coil-tr-card"><strong class="tnum" id="trRoofs">~16 telhados</strong><span>coberturas residenciais</span></div>
+              </div>
+            </div>
+
+            <p style="font-size:0.76rem; color:#9FB0C4; line-height:1.45;">
+              <strong>Nota técnica (#55):</strong> cálculo ilustrativo educativo baseado na física real de massa/volume do aço (densidade 7,85 g/cm³, bobina de 20 t, largura 1.200 mm) e equivalências médias didáticas por produto. Não representa especificação comercial vinculante.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="descobridor" class="section section-dark steel-atmos">
       <div class="container">
         <div class="section-head">
@@ -812,15 +1291,229 @@
               <div class="fact-pill"><strong>Sistema Combiline</strong><span>recozimento contínuo + galvanização flexível</span></div>
               <div class="fact-pill"><strong>Corredor Logístico SFS</strong><span>proximidade ao Porto de SFS, BR-280 e BR-101</span></div>
             </div>
-            <a href="https://propus.ia.br/previas/cockpit-arcelormittal-vega/" class="btn-primary">Abrir Cockpit Operacional Vega (6 abas) →</a>
+            <a href="https://propus.ia.br/previas/cockpit-arcelormittal-vega/" class="btn-primary">Abrir Cockpit Operacional Vega (7 abas) →</a>
           </div>
-          <div class="vega-feature-img">
+          <div class="vega-feature-img photo-sky">
             <img class="drone-img" src="https://cdn.prod.website-files.com/653ed7060b01292cd4518d0e/6599e72ea5a2f97fb611a5d5_aerea-1-scaled.jpg" alt="Vista aérea institucional da Unidade ArcelorMittal Vega em São Francisco do Sul, SC" width="1440" height="1316">
           </div>
         </div>
       </div>
     </section>
 
+
+    
+    <!-- v4: COMPARADOR INTERATIVO DE VENDA & TCO -->
+    <section id="tco" class="section">
+      <div class="container">
+        <span class="kicker">Diferencial Exclusivo B2B · Custo Total de Propriedade</span>
+        <h2>Comparador Interativo de Venda &amp; TCO por Revestimento</h2>
+        <p style="color:var(--ink-muted); max-width:78ch; margin-top:0.5rem;">
+          Em vez de comparar apenas o preço inicial por tonelada, compradores e engenheiros visualizam o impacto ilustrativo de vida útil, ciclos de manutenção e custo total ao longo de 5 a 30 anos.
+        </p>
+
+        <div class="tco-controls">
+          <div>
+            <label for="tcoEnv">Ambiente de Exposição</label>
+            <select id="tcoEnv" class="tco-select">
+              <option value="urbano">Urbano / Interno (corrosão baixa)</option>
+              <option value="litoral" selected>Litoral / Marinho (névoa salina alta)</option>
+              <option value="industrial">Industrial Agressivo (químico/úmido)</option>
+              <option value="solar">Usina Solar / Rural (solo + intempérie)</option>
+            </select>
+          </div>
+          <div>
+            <label for="tcoTons">Tonelagem do Projeto: <strong class="mono" id="tcoTonsOut">100 t</strong></label>
+            <input type="range" id="tcoTons" min="10" max="500" step="10" value="100" style="width:100%; accent-color:var(--accent); margin-top:0.45rem;">
+          </div>
+          <div>
+            <label for="tcoYears">Horizonte de Análise</label>
+            <select id="tcoYears" class="tco-select">
+              <option value="5">5 anos</option>
+              <option value="10">10 anos</option>
+              <option value="20" selected>20 anos</option>
+              <option value="30">30 anos</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="tco-cards">
+          <article class="tco-card">
+            <span class="kicker" style="margin-bottom:0;">Referência Base</span>
+            <h3>Aço Carbono Comum</h3>
+            <div class="tco-big tnum" id="tcoIdxCarb">Índice 100</div>
+            <p class="tco-sub" id="tcoMetaCarb">Vida útil relativa: 4–6 anos · ~3 ciclos de manutenção/troca</p>
+            <div class="tco-bar-track"><div class="tco-bar-fill" id="tcoBarCarb" style="width:100%"></div></div>
+            <p style="font-size:0.84rem; color:var(--ink-muted); margin-top:0.35rem;">Menor desembolso inicial, porém maior custo acumulado de repintura, parada operacional e reposição em ambientes severos.</p>
+          </article>
+
+          <article class="tco-card">
+            <span class="kicker" style="margin-bottom:0;">Proteção Intermediária</span>
+            <h3>Galvanizado Tradicional</h3>
+            <div class="tco-big tnum" id="tcoIdxGalv">Índice 76</div>
+            <p class="tco-sub" id="tcoMetaGalv">Vida útil relativa: 10–14 anos · ~1 ciclo de manutenção</p>
+            <div class="tco-bar-track"><div class="tco-bar-fill" id="tcoBarGalv" style="width:76%"></div></div>
+            <p style="font-size:0.84rem; color:var(--ink-muted); margin-top:0.35rem;">Equilíbrio consolidado para uso geral; em áreas marítimas ou usinas solares de 20+ anos, tende a exigir intervenção intermediária.</p>
+          </article>
+
+          <article class="tco-card featured">
+            <span class="kicker" style="margin-bottom:0; color:#FFB38A;">Alta Durabilidade · Unidade Vega</span>
+            <h3>Magnelis® / XCarb®</h3>
+            <div class="tco-big tnum" id="tcoIdxMag">Índice 58</div>
+            <p class="tco-sub" id="tcoMetaMag">Vida útil relativa: 22–30+ anos · 0 ciclos previstos · -42% TCO ilustrativo</p>
+            <div class="tco-bar-track"><div class="tco-bar-fill" id="tcoBarMag" style="width:58%"></div></div>
+            <p style="font-size:0.84rem; margin-top:0.35rem;">Menor custo total no ciclo de vida em ambientes agressivos, com proteção de bordas cortadas e opção de baixo carbono XCarb®.</p>
+          </article>
+        </div>
+
+        <p style="font-size:0.79rem; color:var(--ink-muted); margin-top:0.85rem;">
+          <strong>Aviso transparente (#55):</strong> simulação ilustrativa de TCO baseada em premissas editáveis de ambiente, tonelagem e horizonte (Índice 100 = Aço Carbono Comum). <strong>Não é cotação comercial</strong> nem garantia contratual de desempenho.
+        </p>
+
+        <!-- PORTAL DUAL FORNECEDOR & COMPRADOR B2B -->
+        <div id="portal-b2b" style="margin-top:3rem;">
+          <span class="kicker">Portal Dual · Experiência Aberta Sem PDFs Estáticos</span>
+          <h2>Quer Fornecer ou Comprar em Escala?</h2>
+          <p style="color:var(--ink-muted); max-width:76ch; margin-top:0.45rem;">
+            Elimine a fricção do primeiro contato: novos fornecedores avaliam aderência em 5 critérios públicos antes do cadastro formal, e compradores B2B montam um briefing técnico-comercial padronizado em 30 segundos.
+          </p>
+
+          <div class="b2b-tabs" role="tablist" aria-label="Portal Fornecedor ou Comprador B2B">
+            <button type="button" class="b2b-tab-btn active" role="tab" aria-selected="true" data-b2b="fornecedor">Sou Fornecedor (Pré-Qualificação 5 Critérios)</button>
+            <button type="button" class="b2b-tab-btn" role="tab" aria-selected="false" data-b2b="comprador">Sou Comprador B2B (Briefing em 30s)</button>
+          </div>
+
+          <div class="b2b-panel active" id="b2b-fornecedor">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem;">
+              <strong>Aderência Pública para Homologação de Fornecedores</strong>
+              <span class="mono" id="supScoreTxt" style="font-weight:800; color:var(--accent);">60% (3/5 critérios marcados)</span>
+            </div>
+            <div class="tco-bar-track" style="margin-top:0.5rem;"><div class="tco-bar-fill" id="supScoreBar" style="width:60%; background:var(--accent);"></div></div>
+            <div class="sup-list" id="supChecklist">
+              <label class="sup-item"><input type="checkbox" checked><span><strong>1. SSMA &amp; Normas Regulamentadoras (NRs):</strong> PGR/PCMSO vigentes, ASOs em dia e aderência às Regras que Salvam Vidas em planta industrial.</span></label>
+              <label class="sup-item"><input type="checkbox" checked><span><strong>2. Código de Fornecimento Responsável:</strong> compromisso verificável com Segurança, Responsabilidade Socioambiental e Práticas Éticas (fontes públicas ArcelorMittal).</span></label>
+              <label class="sup-item"><input type="checkbox" checked><span><strong>3. Regularidade Fiscal, Trabalhista &amp; CND:</strong> certidões negativas federais, FGTS/INSS e enquadramento societário regular.</span></label>
+              <label class="sup-item"><input type="checkbox"><span><strong>4. Qualidade, Rastreabilidade &amp; SLA:</strong> controle de lotes/serviços, indicadores de prazo e capacidade de atendimento industrial contínuo.</span></label>
+              <label class="sup-item"><input type="checkbox"><span><strong>5. Compromisso ESG &amp; Descarbonização:</strong> gestão responsável de resíduos, eficiência energética ou inventário de emissões.</span></label>
+            </div>
+            <p id="supNextStep" style="margin-top:0.85rem; font-size:0.86rem; color:var(--ink-dark); font-weight:600;">
+              Diagnóstico: boa base inicial (60%). Complete Qualidade/SLA e ESG para acelerar sua entrada no portal corporativo oficial de compras.
+            </p>
+          </div>
+
+          <div class="b2b-panel" id="b2b-comprador">
+            <div class="b2b-form-grid">
+              <div>
+                <label for="bfSetor" style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:0.35rem;">Setor de Aplicação</label>
+                <select id="bfSetor" class="b2b-select">
+                  <option>Construção Civil / Coberturas</option>
+                  <option>Automotivo / Autopeças</option>
+                  <option selected>Energia Solar / Estruturas</option>
+                  <option>Linha Branca / Eletrodomésticos</option>
+                  <option>Indústria / Agronegócio</option>
+                </select>
+              </div>
+              <div>
+                <label for="bfVol" style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:0.35rem;">Volume Mensal Estimado</label>
+                <select id="bfVol" class="b2b-select">
+                  <option>Até 25 toneladas / mês</option>
+                  <option selected>25 a 150 toneladas / mês</option>
+                  <option>150 a 500 toneladas / mês</option>
+                  <option>Acima de 500 toneladas / mês</option>
+                </select>
+              </div>
+              <div>
+                <label for="bfPrazo" style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:0.35rem;">Janela / Requisito ESG</label>
+                <select id="bfPrazo" class="b2b-select">
+                  <option>Imediato (30 dias) · Padrão</option>
+                  <option selected>Trimestral · Com requisito baixo carbono (XCarb®)</option>
+                  <option>Contrato anual · Com certificação ResponsibleSteel™</option>
+                </select>
+              </div>
+            </div>
+            <div class="brief-preview" id="briefOut"></div>
+            <div class="cta-row" style="margin-top:0.9rem;">
+              <button type="button" class="btn-primary" id="copyBriefBtn">Copiar Briefing B2B</button>
+              <a href="https://wa.me/5547991722080" target="_blank" rel="noopener noreferrer" class="btn-secondary" id="waBriefBtn">Enviar Briefing no WhatsApp →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- v4: BENCHMARK PÚBLICO DO SETOR (2026) -->
+    <section id="benchmark" class="section" style="padding-top:0;">
+      <div class="container">
+        <span class="kicker">Inteligência Competitiva · Fatos Públicos Verificados em 27/12/2026</span>
+        <h2>Benchmark Público do Setor de Aços Planos no Brasil</h2>
+        <p style="color:var(--ink-muted); max-width:78ch; margin-top:0.5rem;">
+          Auditoria direta realizada nas páginas públicas oficiais das principais siderúrgicas no Brasil. Nenhuma concorrente oferece hoje essas 4 experiências abertas e interativas no portal público.
+        </p>
+        <div class="bench-table-wrap">
+          <table class="bench-table">
+            <thead>
+              <tr>
+                <th>Siderúrgica / Portal Público</th>
+                <th>Experiência Interativa de Bobina</th>
+                <th>Comparador TCO Aberto</th>
+                <th>Pré-Qualificação &amp; Briefing B2B</th>
+                <th>Portal Pré-Visita SSMA</th>
+                <th>Fato Verificado na Fonte Oficial</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>CSN</strong></td>
+                <td><span class="bench-badge-no">Não</span></td>
+                <td><span class="bench-badge-no">Não</span></td>
+                <td><span class="bench-badge-no">Só SAP Ariba</span></td>
+                <td><span class="bench-badge-no">Não</span></td>
+                <td>Página de fornecedores (atualizada em 22/05/2024) com 2 links estáticos para SAP Ariba.</td>
+              </tr>
+              <tr>
+                <td><strong>Usiminas</strong></td>
+                <td><span class="bench-badge-no">Não</span></td>
+                <td><span class="bench-badge-no">Não</span></td>
+                <td><span class="bench-badge-no">Institucional</span></td>
+                <td><span class="bench-badge-no">Não</span></td>
+                <td>Manifesto de suprimentos e páginas de apoio voltadas a fornecedores já cadastrados.</td>
+              </tr>
+              <tr>
+                <td><strong>Gerdau</strong></td>
+                <td><span class="bench-badge-no">Não</span></td>
+                <td><span class="bench-badge-no">Não</span></td>
+                <td><span class="bench-badge-no">PDFs estáticos</span></td>
+                <td><span class="bench-badge-no">PDFs estáticos</span></td>
+                <td>Exige download manual de múltiplos PDFs (Código de Ética, Manual SST, DC28, Ariba).</td>
+              </tr>
+              <tr>
+                <td><strong>Ternium Brasil</strong></td>
+                <td><span class="bench-badge-no">Não</span></td>
+                <td><span class="bench-badge-no">Não</span></td>
+                <td><span class="bench-badge-no">Não</span></td>
+                <td><span class="bench-badge-no">Não</span></td>
+                <td>Posicionamento institucional (R$ 11 bi investidos no Brasil), sem ferramentas interativas abertas.</td>
+              </tr>
+              <tr>
+                <td><strong>ArcelorMittal Brasil (atual)</strong></td>
+                <td><span class="bench-badge-no">Não</span></td>
+                <td><span class="bench-badge-no">Não</span></td>
+                <td><span class="bench-badge-no">PDFs</span></td>
+                <td><span class="bench-badge-no">Não</span></td>
+                <td>Ativos industriais líderes em Vega (R$ 2 bi, 2,2 Mt/ano, Magnelis®), mas portal atual pesado e estático.</td>
+              </tr>
+              <tr class="propus-row">
+                <td><strong>Nova Experiência Digital Propus v4</strong></td>
+                <td><span class="bench-badge-yes">Exclusivo</span></td>
+                <td><span class="bench-badge-yes">Exclusivo</span></td>
+                <td><span class="bench-badge-yes">Exclusivo</span></td>
+                <td><span class="bench-badge-yes">Exclusivo</span></td>
+                <td>Unifica vitrine mundial de bobina ao vivo, TCO, pré-qualificação/briefing B2B, SSMA e Cockpit mobile.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
     <section id="antes-depois" class="section">
       <div class="container">
@@ -1250,7 +1943,271 @@
     document.addEventListener('input', () => setTimeout(refreshWa, 0));
     refreshWa();
 
+
+    // ================= v4: DESENROLE UMA BOBINA AO VIVO (FÍSICA REAL 7,85 g/cm³) =================
+    (function initLiveCoil() {
+      const slider = document.getElementById('coilSlider');
+      const pctOut = document.getElementById('coilPctOut');
+      const playBtn = document.getElementById('coilPlayBtn');
+      const metersEl = document.getElementById('coilMeters');
+      const weightEl = document.getElementById('coilWeight');
+      const diamEl = document.getElementById('coilDiam');
+      const trCars = document.getElementById('trCars');
+      const trFridges = document.getElementById('trFridges');
+      const trSolar = document.getElementById('trSolar');
+      const trRoofs = document.getElementById('trRoofs');
+      const coilGroup = document.getElementById('liveCoilGroup');
+      const coilOuter = document.getElementById('coilOuter');
+      const coilRing1 = document.getElementById('coilRing1');
+      const coilRing2 = document.getElementById('coilRing2');
+      const coilRing3 = document.getElementById('coilRing3');
+      const stripRect = document.getElementById('liveStripRect');
+      const stripShine = document.getElementById('liveStripShine');
+      const tipTag = document.getElementById('stripTipTag');
+      const tipTxt = document.getElementById('stripTipTxt');
+      const rTop = document.getElementById('guideRollerTop');
+      const rBot = document.getElementById('guideRollerBot');
+      if (!slider) return;
+
+      const coats = {
+        carbono: ['#4F5B68', '#9AA7B5', '#5C6875', '#C84312', '#95A2B0', '#4A5563', '#1E252E'],
+        galv: ['#93A5B7', '#F4F8FC', '#A5B7C9', '#274C6B', '#E5EEF7', '#8B9EB2', '#354354'],
+        magnelis: ['#8EA6BC', '#F5FBFF', '#99B7CC', '#E55A24', '#EAF4FC', '#7896AF', '#223244']
+      };
+      let thickMm = 0.8;
+      let coatKey = 'magnelis';
+      let animId = null;
+
+      function applyCoatColors() {
+        const c = coats[coatKey] || coats.magnelis;
+        ['stripStop1','stripStop2','stripStop3','stripStop4','faceStop1','faceStop2','faceStop3'].forEach((id, i) => {
+          const el = document.getElementById(id);
+          if (el) el.setAttribute('stop-color', c[i]);
+        });
+      }
+
+      function renderCoil() {
+        const pct = Number(slider.value);
+        pctOut.textContent = pct + '%';
+        const totalKg = 20000;
+        const density = 7850; // kg/m³
+        const widthM = 1.2;
+        const thickM = thickMm / 1000;
+        const totalMeters = (totalKg / density) / (widthM * thickM);
+        const curMeters = Math.round(totalMeters * (pct / 100));
+        const curTons = (20 * (pct / 100));
+        // Outer diameter shrinks physically from ~1760mm to ~610mm (mandrel)
+        const dMax = 1760, dMin = 610;
+        const curDiam = Math.round(Math.sqrt(dMin * dMin + (dMax * dMax - dMin * dMin) * (1 - pct / 100)));
+
+        metersEl.textContent = curMeters.toLocaleString('pt-BR') + ' m';
+        weightEl.textContent = curTons.toFixed(1).replace('.', ',') + ' t';
+        diamEl.textContent = curDiam.toLocaleString('pt-BR') + ' mm';
+
+        // Educational equivalences
+        trCars.textContent = '~' + Math.round(curTons / 0.82) + ' carros';
+        trFridges.textContent = '~' + Math.round(curTons / 0.035) + ' geladeiras';
+        trSolar.textContent = '~' + Math.round(curTons / 0.02) + ' mesas';
+        trRoofs.textContent = '~' + Math.round(curTons / 0.31) + ' telhados';
+
+        // SVG physics animation
+        const r = 28 + 50 * ((curDiam - dMin) / (dMax - dMin));
+        const rot = pct * 14.4; // 4 full turns
+        coilOuter.setAttribute('r', r.toFixed(1));
+        coilRing1.setAttribute('r', Math.max(24, r * 0.82).toFixed(1));
+        coilRing2.setAttribute('r', Math.max(23, r * 0.64).toFixed(1));
+        coilRing3.setAttribute('r', Math.max(22, r * 0.46).toFixed(1));
+        coilGroup.setAttribute('transform', 'translate(115,124) rotate(' + rot.toFixed(1) + ')');
+        rTop.setAttribute('transform', 'translate(212,116) rotate(' + (-rot * 1.8).toFixed(1) + ')');
+        rBot.setAttribute('transform', 'translate(212,156) rotate(' + (rot * 1.8).toFixed(1) + ')');
+
+        const stripW = Math.round(95 + (pct / 100) * 430);
+        stripRect.setAttribute('width', String(stripW));
+        stripShine.setAttribute('x2', String(115 + stripW));
+        const tipX = Math.min(550, 115 + stripW - 10);
+        tipTag.setAttribute('transform', 'translate(' + tipX + ',116)');
+        tipTxt.textContent = curMeters.toLocaleString('pt-BR') + ' m';
+      }
+
+      slider.addEventListener('input', () => {
+        if (animId) { cancelAnimationFrame(animId); animId = null; playBtn.textContent = '▶ Desenrolar Automaticamente'; }
+        renderCoil();
+      });
+
+      document.querySelectorAll('#coilThickGroup .coil-pill').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('#coilThickGroup .coil-pill').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        thickMm = Number(b.dataset.thick);
+        renderCoil();
+      }));
+
+      document.querySelectorAll('#coilCoatGroup .coil-pill').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('#coilCoatGroup .coil-pill').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        coatKey = b.dataset.coat;
+        applyCoatColors();
+        renderCoil();
+      }));
+
+      playBtn.addEventListener('click', () => {
+        if (animId) {
+          cancelAnimationFrame(animId);
+          animId = null;
+          playBtn.textContent = '▶ Desenrolar Automaticamente';
+          return;
+        }
+        if (Number(slider.value) >= 100) slider.value = '0';
+        playBtn.textContent = '⏸ Pausar Desenrolamento';
+        let last = performance.now();
+        function step(now) {
+          const dt = (now - last) / 1000;
+          last = now;
+          const next = Math.min(100, Number(slider.value) + dt * 18);
+          slider.value = String(Math.round(next));
+          renderCoil();
+          if (next < 100) {
+            animId = requestAnimationFrame(step);
+          } else {
+            animId = null;
+            playBtn.textContent = '↻ Desenrolar Novamente';
+          }
+        }
+        animId = requestAnimationFrame(step);
+      });
+
+      applyCoatColors();
+      renderCoil();
+    })();
+
+    // ================= v4: COMPARADOR INTERATIVO TCO =================
+    (function initTco() {
+      const envEl = document.getElementById('tcoEnv');
+      const tonsEl = document.getElementById('tcoTons');
+      const yearsEl = document.getElementById('tcoYears');
+      if (!envEl) return;
+      const envData = {
+        urbano:     { carbLife: 10, galvLife: 20, magLife: 35, carbMaint: 0.10, galvMaint: 0.04, magMaint: 0.01 },
+        litoral:    { carbLife: 4,  galvLife: 11, magLife: 26, carbMaint: 0.24, galvMaint: 0.10, magMaint: 0.02 },
+        industrial: { carbLife: 5,  galvLife: 12, magLife: 25, carbMaint: 0.22, galvMaint: 0.09, magMaint: 0.025 },
+        solar:      { carbLife: 6,  galvLife: 14, magLife: 30, carbMaint: 0.18, galvMaint: 0.07, magMaint: 0.015 }
+      };
+      function renderTco() {
+        const env = envData[envEl.value] || envData.litoral;
+        const tons = Number(tonsEl.value);
+        const yrs = Number(yearsEl.value);
+        document.getElementById('tcoTonsOut').textContent = tons + ' t';
+
+        const cCycles = Math.max(0, Math.floor((yrs - 1) / env.carbLife));
+        const gCycles = Math.max(0, Math.floor((yrs - 1) / env.galvLife));
+        const mCycles = Math.max(0, Math.floor((yrs - 1) / env.magLife));
+
+        const rawC = 1.0 + cCycles * 0.72 + yrs * env.carbMaint * 0.15;
+        const rawG = 1.16 + gCycles * 0.58 + yrs * env.galvMaint * 0.12;
+        const rawM = 1.32 + mCycles * 0.45 + yrs * env.magMaint * 0.08;
+
+        const idxC = 100;
+        const idxG = Math.max(42, Math.min(115, Math.round((rawG / rawC) * 100)));
+        const idxM = Math.max(36, Math.min(108, Math.round((rawM / rawC) * 100)));
+        const savePct = idxC - idxM;
+
+        document.getElementById('tcoIdxCarb').textContent = 'Índice ' + idxC;
+        document.getElementById('tcoIdxGalv').textContent = 'Índice ' + idxG;
+        document.getElementById('tcoIdxMag').textContent = 'Índice ' + idxM;
+        document.getElementById('tcoBarCarb').style.width = '100%';
+        document.getElementById('tcoBarGalv').style.width = Math.min(100, idxG) + '%';
+        document.getElementById('tcoBarMag').style.width = Math.min(100, idxM) + '%';
+
+        document.getElementById('tcoMetaCarb').textContent = 'Vida útil relativa: ~' + env.carbLife + ' anos · ' + cCycles + ' ciclo(s) de troca/intervenção em ' + yrs + ' anos (' + tons + ' t)';
+        document.getElementById('tcoMetaGalv').textContent = 'Vida útil relativa: ~' + env.galvLife + ' anos · ' + gCycles + ' ciclo(s) de intervenção em ' + yrs + ' anos';
+        document.getElementById('tcoMetaMag').textContent = 'Vida útil relativa: ~' + env.magLife + '+ anos · ' + mCycles + ' ciclo(s) · ' + (savePct > 0 ? ('-' + savePct + '% TCO ilustrativo vs. carbono') : 'equivalente no curto prazo');
+      }
+      envEl.addEventListener('change', renderTco);
+      tonsEl.addEventListener('input', renderTco);
+      yearsEl.addEventListener('change', renderTco);
+      renderTco();
+    })();
+
+    // ================= v4: PORTAL DUAL FORNECEDOR & COMPRADOR B2B =================
+    (function initPortalB2b() {
+      const tabs = document.querySelectorAll('.b2b-tab-btn');
+      if (!tabs.length) return;
+      tabs.forEach(btn => btn.addEventListener('click', () => {
+        tabs.forEach(x => { const on = x === btn; x.classList.toggle('active', on); x.setAttribute('aria-selected', String(on)); });
+        document.querySelectorAll('.b2b-panel').forEach(p => p.classList.toggle('active', p.id === 'b2b-' + btn.dataset.b2b));
+      }));
+
+      // Fornecedor 5 critérios
+      const supChecks = document.querySelectorAll('#supChecklist input[type="checkbox"]');
+      function renderSup() {
+        const done = [...supChecks].filter(c => c.checked).length;
+        const pct = Math.round((done / supChecks.length) * 100);
+        document.getElementById('supScoreTxt').textContent = pct + '% (' + done + '/5 critérios marcados)';
+        document.getElementById('supScoreBar').style.width = pct + '%';
+        const msg = pct === 100
+          ? 'Diagnóstico: aderência pública completa (100%). Empresa pronta para avançar à homologação formal no portal corporativo.'
+          : pct >= 60
+          ? 'Diagnóstico: boa base inicial (' + pct + '%). Feche os critérios pendentes acima para reduzir retrabalho na homologação.'
+          : 'Diagnóstico: aderência inicial (' + pct + '%). Priorize SSMA/NRs, Código de Fornecimento Responsável e Regularidade Fiscal antes do cadastro.';
+        document.getElementById('supNextStep').textContent = msg;
+      }
+      supChecks.forEach(c => c.addEventListener('change', renderSup));
+      renderSup();
+
+      // Comprador B2B Briefing 30s
+      const bfSetor = document.getElementById('bfSetor');
+      const bfVol = document.getElementById('bfVol');
+      const bfPrazo = document.getElementById('bfPrazo');
+      const briefOut = document.getElementById('briefOut');
+      const waBriefBtn = document.getElementById('waBriefBtn');
+      const copyBriefBtn = document.getElementById('copyBriefBtn');
+      const toast = document.getElementById('v4Toast');
+
+      function showV4Toast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+
+      function buildBrief() {
+        const envSel = document.getElementById('tcoEnv');
+        const envTxt = envSel ? envSel.options[envSel.selectedIndex].text : 'Litoral / Marinho';
+        const txt = [
+          'BRIEFING TÉCNICO-COMERCIAL B2B · AÇOS PLANOS (PRÉVIA CONCEITUAL)',
+          '• Setor: ' + bfSetor.value,
+          '• Ambiente de exposição: ' + envTxt,
+          '• Volume mensal estimado: ' + bfVol.value,
+          '• Janela / Requisito ESG: ' + bfPrazo.value,
+          '• Interesse: comparativo técnico de revestimento (Galvanizado / Magnelis® / XCarb®) e piloto digital para Unidade Vega (SFS/SC).'
+        ].join('\n');
+        briefOut.textContent = txt;
+        waBriefBtn.href = 'https://wa.me/5547991722080?text=' + encodeURIComponent(txt);
+        return txt;
+      }
+
+      [bfSetor, bfVol, bfPrazo, document.getElementById('tcoEnv')].forEach(el => {
+        if (el) el.addEventListener('change', buildBrief);
+      });
+      copyBriefBtn.addEventListener('click', async () => {
+        const text = buildBrief();
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showV4Toast('Briefing B2B copiado');
+            return;
+          }
+        } catch (e) {}
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.left='-9999px';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); showV4Toast('Briefing B2B copiado'); } catch (e) { showV4Toast('Selecione e copie o briefing acima'); }
+        document.body.removeChild(ta);
+      });
+      buildBrief();
+    })();
+
 </script>
+<div class="v4-toast" id="v4Toast" role="status">Briefing B2B copiado</div>
 <script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
 </body>
 </html>
