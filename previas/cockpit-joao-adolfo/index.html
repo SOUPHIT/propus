@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Cockpit Estratégico · João Adolfo Stadler Colombo (Maringá/PR) | Propus</title>
+<meta name="description" content="Cockpit estratégico mobile-first de João Adolfo: aparições na mídia, conteúdo, funil dos simuladores, janelas comerciais e metas por linha de serviço.">
+<meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
+<meta name="copyright" content="© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style id="propus-shield-v1-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable],[contenteditable] *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EPR%C3%89VIA EXCLUSIVA %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important}@media print{body *{display:none!important}body::before{content:"Prévia exclusiva protegida — Propus (propus.ia.br) · Lei 9.610/98 · Reprodução e impressão não autorizadas.";display:block!important;padding:40px;font-family:sans-serif;font-size:16px;color:#111}}</style>
+<link rel="stylesheet" href="cockpit.css?v=20261230a">
+</head>
+<body>
+<div class="propus-shield-wm" aria-hidden="true"></div>
+<div class="ambient-bg" aria-hidden="true">
+  <div class="ambient-grad"></div>
+  <div class="ambient-texture"></div>
+  <svg class="ambient-motion" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <g class="chart-lines" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path class="ln ln1" d="M-40 640 L120 600 L260 622 L400 540 L540 566 L680 470 L820 500 L960 410 L1100 440 L1240 350 L1480 300"/>
+      <path class="ln ln2" d="M-40 760 L140 730 L280 748 L420 690 L560 712 L700 640 L840 668 L980 600 L1120 624 L1260 560 L1480 520"/>
+      <path class="ln ln3" d="M-40 520 L160 540 L300 480 L440 505 L580 440 L720 462 L860 390 L1000 420 L1140 360 L1300 380 L1480 330"/>
+    </g>
+    <g class="bars" fill="#C9A25D">
+      <rect x="1080" y="640" width="26" height="120" rx="4"/><rect x="1122" y="600" width="26" height="160" rx="4"/><rect x="1164" y="560" width="26" height="200" rx="4"/><rect x="1206" y="610" width="26" height="150" rx="4"/><rect x="1248" y="520" width="26" height="240" rx="4"/><rect x="1290" y="480" width="26" height="280" rx="4"/>
+    </g>
+    <g class="coins" fill="none" stroke="#DFB974" stroke-width="2">
+      <g class="coin c1"><circle cx="180" cy="180" r="34"/><circle cx="180" cy="180" r="24"/><text x="180" y="188" text-anchor="middle" fill="#DFB974" stroke="none" font-size="22" font-family="Georgia,serif">R$</text></g>
+      <g class="coin c2"><circle cx="1260" cy="160" r="26"/><circle cx="1260" cy="160" r="18"/></g>
+      <g class="coin c3"><circle cx="90" cy="700" r="22"/><circle cx="90" cy="700" r="15"/></g>
+    </g>
+  </svg>
+</div>
+
+<section class="auth-gate" id="authGate" aria-label="Acesso protegido ao Cockpit">
+  <div class="auth-card">
+    <img src="assets/logo-joao-adolfo-dark.svg" alt="João Adolfo — Economista, Estratégia e Capital" width="250" height="44" class="auth-logo">
+    <p class="kicker">ACESSO RESTRITO · COCKPIT ESTRATÉGICO</p>
+    <h1>Cockpit João Adolfo</h1>
+    <p class="muted">Digite a chave de acesso para abrir mídia, conteúdo, funil de leads, janelas comerciais e metas.</p>
+    <form id="authForm" class="auth-form">
+      <label for="pinInput" class="sr-only">Chave de acesso</label>
+      <input type="password" id="pinInput" placeholder="Digite a chave de acesso" autocomplete="off" required>
+      <button type="submit" class="btn btn-primary btn-full">Entrar no Cockpit</button>
+    </form>
+    <p class="auth-error" id="authError" role="alert"></p>
+    <p class="auth-foot">© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98</p>
+  </div>
+</section>
+
+<div class="app-shell" id="appShell" hidden>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="assets/logo-joao-adolfo-dark.svg" alt="João Adolfo — Economista, Estratégia e Capital" width="200" height="35">
+        <div class="brand-txt"><strong>Cockpit Estratégico</strong><span id="todayLabel">Maringá · PR</span></div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="summaryBtn" data-track="resumo_dia">Resumo do dia</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="lockBtn" aria-label="Bloquear cockpit">Bloquear</button>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Seções do cockpit">
+      <button type="button" role="tab" class="tab active" data-tab="hoje" aria-selected="true" aria-controls="panel-hoje">Hoje</button>
+      <button type="button" role="tab" class="tab" data-tab="midia" aria-selected="false" aria-controls="panel-midia">Mídia</button>
+      <button type="button" role="tab" class="tab" data-tab="conteudo" aria-selected="false" aria-controls="panel-conteudo">Conteúdo</button>
+      <button type="button" role="tab" class="tab" data-tab="funil" aria-selected="false" aria-controls="panel-funil">Funil <span class="badge" id="navDue" hidden>0</span></button>
+      <button type="button" role="tab" class="tab" data-tab="janelas" aria-selected="false" aria-controls="panel-janelas">Janelas</button>
+      <button type="button" role="tab" class="tab" data-tab="receita" aria-selected="false" aria-controls="panel-receita">Receita</button>
+    </nav>
+  </header>
+
+  <main class="content">
+    <section class="panel" id="panel-hoje" role="tabpanel" aria-label="Hoje">
+      <div class="hero-card">
+        <p class="kicker">PRIORIDADES DE HOJE</p>
+        <h1 id="helloTitle">Bom dia, João Adolfo.</h1>
+        <p class="quote">“Minha atuação não se baseia em fórmulas prontas, mas na construção de caminhos com lógica, análise e consistência.”</p>
+      </div>
+      <div class="kpi-grid" id="kpiGrid"></div>
+      <div class="grid-2">
+        <div class="card"><h2>Ações recomendadas</h2><div id="actionsList" class="stack"></div></div>
+        <div class="card"><h2>Próximos compromissos e janelas</h2><div id="nextList" class="stack"></div></div>
+      </div>
+      <div class="card legend"><h2>Como ler os dados deste cockpit</h2>
+        <p><span class="tag tag-real">Dado real</span> informação pública verificada no estudo de 30/12/2026 (vídeos, imprensa, registros).</p>
+        <p><span class="tag tag-user">Inserido por você</span> dado que você registra aqui; fica salvo só neste aparelho.</p>
+        <p><span class="tag tag-sug">Sugestão</span> recomendação editorial ou comercial, não é previsão nem garantia de resultado.</p>
+        <p class="muted-xs">Horário de atendimento: a confirmar. Nenhum número de audiência, lead ou faturamento foi inventado.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-midia" role="tabpanel" aria-label="Mídia" hidden>
+      <div class="sec-head"><div><p class="kicker">APARIÇÕES NA MÍDIA</p><h2>Agenda de imprensa, palestras e perícia</h2></div>
+        <button type="button" class="btn btn-primary" id="addMediaBtn" data-track="midia_nova">+ Nova aparição</button></div>
+      <div class="chips" id="mediaFilters" role="group" aria-label="Filtrar por veículo"></div>
+      <div class="grid-2">
+        <div class="card"><h3>Agenda</h3><div id="mediaAgenda" class="stack"></div></div>
+        <div class="card"><h3>Por veículo</h3><div id="mediaByVehicle" class="stack"></div><button type="button" class="btn btn-ghost btn-sm" id="exportMediaBtn">Exportar mídia (CSV)</button></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-conteudo" role="tabpanel" aria-label="Conteúdo" hidden>
+      <div class="sec-head"><div><p class="kicker">CONTEÚDO E ENGAJAMENTO</p><h2>Os 10 vídeos estudados e seus temas</h2></div></div>
+      <div class="card"><h3>Temas mais presentes nos vídeos estudados</h3>
+        <p class="muted-xs">Contagem de vídeos em que o tema aparece (estudo de 30/12/2026). Não é métrica de audiência: curtidas, visualizações e comentários não foram coletados e ficam como “inserir dado”.</p>
+        <div id="themeBars" class="stack"></div></div>
+      <div class="chips" id="themeFilters" role="group" aria-label="Filtrar vídeos por tema"></div>
+      <div id="reelsList" class="reel-grid"></div>
+      <div class="card"><h3>Indicadores do perfil</h3><div id="profileStats" class="stack"></div></div>
+    </section>
+
+    <section class="panel" id="panel-funil" role="tabpanel" aria-label="Funil" hidden>
+      <div class="sec-head"><div><p class="kicker">FUNIL DE LEADS</p><h2>Simuladores do site → conversa → proposta</h2></div>
+        <div class="btn-row"><button type="button" class="btn btn-primary" id="addLeadBtn" data-track="lead_novo">+ Novo lead</button><button type="button" class="btn btn-ghost" id="importLeadBtn">Importar do site</button></div></div>
+      <p class="muted-xs">Os simuladores do site enviam o pedido pelo WhatsApp. Registre aqui cada contato (ou importe o texto recebido) para acompanhar etapa, valor e retorno.</p>
+      <div class="funnel-bars" id="funnelBars"></div>
+      <div class="filters-row">
+        <label class="sr-only" for="leadSearch">Buscar lead</label><input type="search" id="leadSearch" placeholder="Buscar por nome ou observação">
+        <label class="sr-only" for="leadOrigin">Origem</label><select id="leadOrigin"><option value="">Todas as origens</option></select>
+        <label class="sr-only" for="leadStage">Etapa</label><select id="leadStage"><option value="">Todas as etapas</option></select>
+      </div>
+      <div id="leadsList" class="stack"></div>
+      <div class="card"><h3>Modelos de mensagem por etapa</h3><p class="muted-xs">Toque em “Usar” no lead para abrir o WhatsApp com o texto da etapa. Nada é enviado automaticamente.</p><div id="templatesList" class="stack"></div></div>
+    </section>
+
+    <section class="panel" id="panel-janelas" role="tabpanel" aria-label="Janelas" hidden>
+      <div class="sec-head"><div><p class="kicker">JANELAS COMERCIAIS</p><h2>Quando o noticiário abre espaço para conversar</h2></div></div>
+      <div class="card"><h3>Calendário econômico</h3><div id="econCalendar" class="stack"></div></div>
+      <div class="card"><h3>Janelas sugeridas por tema</h3><div id="windowsList" class="grid-cards"></div></div>
+      <div class="sec-head"><div><h3>Calendário editorial dos próximos posts</h3></div><button type="button" class="btn btn-primary" id="addPostBtn">+ Novo post</button></div>
+      <div id="editorialList" class="stack"></div>
+    </section>
+
+    <section class="panel" id="panel-receita" role="tabpanel" aria-label="Receita" hidden>
+      <div class="sec-head"><div><p class="kicker">RECEITA E METAS</p><h2>Metas por linha de serviço</h2></div>
+        <div class="btn-row"><button type="button" class="btn btn-primary" id="addRevenueBtn">+ Lançar receita</button><button type="button" class="btn btn-ghost" id="exportAllBtn">Exportar tudo (CSV)</button></div></div>
+      <div class="card"><label for="revMonth">Mês de referência</label> <input type="month" id="revMonth"></div>
+      <div id="revenueLines" class="grid-cards"></div>
+      <div class="card"><h3>Lançamentos</h3><div id="revenueEntries" class="stack"></div></div>
+      <div class="card"><h3>Backup dos dados deste aparelho</h3><p class="muted-xs">Os dados ficam salvos apenas neste navegador. Faça backup para não perder.</p>
+        <div class="btn-row"><button type="button" class="btn btn-ghost" id="backupBtn">Baixar backup (JSON)</button><label class="btn btn-ghost file-btn">Restaurar backup<input type="file" id="restoreInput" accept="application/json" hidden></label></div></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida · <button type="button" class="linklike" id="termsBtn">Termos da prévia</button></p>
+    <p>Propus · Ricardo Rückert — Engenharia de Prompt e Inteligência Artificial Especializada · <a href="https://propus.ia.br" rel="noopener">propus.ia.br</a> · <a href="https://wa.me/5547991722080" rel="noopener" data-track="rodape_whatsapp">WhatsApp (47) 99172-2080</a></p>
+    <p class="muted-xs">Prévia exclusiva preparada para João Adolfo Stadler Colombo. <a href="../joao-adolfo/" rel="noopener">Site interativo</a> · <a href="../analise-joao-adolfo/" rel="noopener">Análise</a></p>
+  </footer>
+</div>
+
+<dialog class="modal" id="mediaModal" aria-labelledby="mediaModalTitle"><form method="dialog" id="mediaForm" class="stack-form">
+  <div class="modal-head"><h3 id="mediaModalTitle">Nova aparição</h3><button type="button" class="icon-close" data-close aria-label="Fechar">✕</button></div>
+  <input type="hidden" id="mediaId">
+  <label>Veículo / tipo<select id="mediaVehicle"></select></label>
+  <label>Tema / pauta<input type="text" id="mediaTopic" required maxlength="140" placeholder="Ex.: Selic e crédito para empresas"></label>
+  <div class="grid-2-sm"><label>Data<input type="date" id="mediaDate"></label><label>Hora<input type="time" id="mediaTime"></label></div>
+  <label>Situação<select id="mediaStatus"><option value="agendada">Agendada</option><option value="realizada">Realizada</option><option value="cancelada">Cancelada</option></select></label>
+  <label>Link (opcional)<input type="url" id="mediaLink" placeholder="https://"></label>
+  <label>Observações<textarea id="mediaNotes" rows="2" maxlength="400"></textarea></label>
+  <div class="btn-row end"><button type="button" class="btn btn-danger" id="deleteMediaBtn" hidden>Excluir</button><button type="submit" class="btn btn-primary">Salvar</button></div>
+</form></dialog>
+
+<dialog class="modal" id="leadModal" aria-labelledby="leadModalTitle"><form method="dialog" id="leadForm" class="stack-form">
+  <div class="modal-head"><h3 id="leadModalTitle">Novo lead</h3><button type="button" class="icon-close" data-close aria-label="Fechar">✕</button></div>
+  <input type="hidden" id="leadId">
+  <label>Nome<input type="text" id="leadName" required maxlength="80"></label>
+  <div class="grid-2-sm"><label>WhatsApp (com DDD)<input type="tel" id="leadPhone" maxlength="20" placeholder="44 9xxxx-xxxx"></label><label>Valor estimado (R$)<input type="number" id="leadValue" min="0" step="0.01" inputmode="decimal"></label></div>
+  <label>Origem<select id="leadOriginF"></select></label>
+  <label>Etapa<select id="leadStageF"></select></label>
+  <label>Próximo retorno<input type="date" id="leadFollow"></label>
+  <label>Observações<textarea id="leadNotes" rows="3" maxlength="600"></textarea></label>
+  <div class="btn-row end"><button type="button" class="btn btn-danger" id="deleteLeadBtn" hidden>Excluir</button><button type="submit" class="btn btn-primary">Salvar</button></div>
+</form></dialog>
+
+<dialog class="modal" id="importModal" aria-labelledby="importTitle"><div class="stack-form">
+  <div class="modal-head"><h3 id="importTitle">Importar pedido do site</h3><button type="button" class="icon-close" data-close aria-label="Fechar">✕</button></div>
+  <p class="muted-xs">Cole a mensagem que o simulador enviou ao WhatsApp. A origem é identificada pelo texto; confira antes de salvar.</p>
+  <label>Mensagem recebida<textarea id="importText" rows="6"></textarea></label>
+  <p class="import-feedback" id="importFeedback" role="status"></p>
+  <div class="btn-row end"><button type="button" class="btn btn-primary" id="importParseBtn">Ler e criar lead</button></div>
+</div></dialog>
+
+<dialog class="modal" id="postModal" aria-labelledby="postModalTitle"><form method="dialog" id="postForm" class="stack-form">
+  <div class="modal-head"><h3 id="postModalTitle">Post editorial</h3><button type="button" class="icon-close" data-close aria-label="Fechar">✕</button></div>
+  <input type="hidden" id="postId">
+  <label>Título / ideia<input type="text" id="postTitle" required maxlength="140"></label>
+  <div class="grid-2-sm"><label>Data prevista<input type="date" id="postDate"></label><label>Formato<select id="postFormat"><option>Reel</option><option>Carrossel</option><option>Story</option><option>Corte de entrevista</option><option>Artigo</option></select></label></div>
+  <label>Tema<select id="postTheme"></select></label>
+  <label>Situação<select id="postStatus"><option value="ideia">Ideia</option><option value="producao">Em produção</option><option value="publicado">Publicado</option></select></label>
+  <div class="btn-row end"><button type="button" class="btn btn-danger" id="deletePostBtn" hidden>Excluir</button><button type="submit" class="btn btn-primary">Salvar</button></div>
+</form></dialog>
+
+<dialog class="modal" id="revModal" aria-labelledby="revModalTitle"><form method="dialog" id="revForm" class="stack-form">
+  <div class="modal-head"><h3 id="revModalTitle">Lançar receita</h3><button type="button" class="icon-close" data-close aria-label="Fechar">✕</button></div>
+  <label>Linha de serviço<select id="revLine"></select></label>
+  <div class="grid-2-sm"><label>Data<input type="date" id="revDate" required></label><label>Valor (R$)<input type="number" id="revValue" min="0" step="0.01" required inputmode="decimal"></label></div>
+  <label>Descrição<input type="text" id="revDesc" maxlength="120" placeholder="Ex.: Valuation empresa do setor industrial"></label>
+  <div class="btn-row end"><button type="submit" class="btn btn-primary">Salvar</button></div>
+</form></dialog>
+
+<dialog class="modal" id="goalModal" aria-labelledby="goalModalTitle"><form method="dialog" id="goalForm" class="stack-form">
+  <div class="modal-head"><h3 id="goalModalTitle">Definir meta mensal</h3><button type="button" class="icon-close" data-close aria-label="Fechar">✕</button></div>
+  <input type="hidden" id="goalLine">
+  <label>Meta do mês (R$)<input type="number" id="goalValue" min="0" step="0.01" required inputmode="decimal"></label>
+  <div class="btn-row end"><button type="submit" class="btn btn-primary">Salvar meta</button></div>
+</form></dialog>
+
+<dialog class="modal" id="summaryModal" aria-labelledby="summaryTitle"><div class="stack-form">
+  <div class="modal-head"><h3 id="summaryTitle">Resumo do dia</h3><button type="button" class="icon-close" data-close aria-label="Fechar">✕</button></div>
+  <textarea id="summaryText" rows="12" readonly aria-label="Texto do resumo do dia"></textarea>
+  <div class="btn-row end"><button type="button" class="btn btn-ghost" id="copySummaryBtn">Copiar resumo</button><button type="button" class="btn btn-primary" id="shareSummaryBtn" data-track="resumo_whatsapp">Abrir no WhatsApp</button></div>
+</div></dialog>
+
+<dialog class="modal" id="termsModal" aria-labelledby="termsTitle"><div class="stack-form">
+  <div class="modal-head"><h3 id="termsTitle">Termos da prévia</h3><button type="button" class="icon-close" data-close aria-label="Fechar">✕</button></div>
+  <p>Prévia exclusiva criada pela Propus para avaliação de João Adolfo Stadler Colombo. Conteúdo protegido pela Lei 9.610/98. Reprodução, cópia ou redistribuição não autorizadas.</p>
+</div></dialog>
+
+<div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+
+<script src="cockpit.js?v=20261230a" defer></script>
+<script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
+</body>
+</html>
