@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
+  <title>Cockpit Transporte Excelsior · Gestão ao Vivo pelo Celular</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F172A'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%2338BDF8' font-family='sans-serif' font-size='16' font-weight='800'%3EP%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Protótipo interativo de cockpit operacional para Transporte Excelsior, desenhado para decisão rápida pelo celular.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style id="propus-shield-v1-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable],[contenteditable] *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EPR%C3%89VIA EXCLUSIVA %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important}@media print{body *{display:none!important}body::before{content:"Prévia exclusiva protegida — Propus (propus.ia.br) · Lei 9.610/98 · Reprodução e impressão não autorizadas.";display:block!important;padding:40px;font-family:sans-serif;font-size:16px;color:#111}}</style>
+  <style>
+    :root{
+      --bg:#08121E;--s1:#0F1D2F;--s2:#162840;--bd:rgba(255,255,255,.11);
+      --tx:#F1F5F9;--tx2:#AEBCCB;--ac:#EAB308;--acs:rgba(234,179,8,.16);--act:#09131F;
+      --ok:#22C55E;--warn:#F59E0B;--crit:#E11D48;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{background:var(--bg);color:var(--tx);font-family:'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+    body{background:radial-gradient(800px 420px at 90% -10%,var(--acs),transparent 60%),linear-gradient(180deg,var(--bg),#060A0E)}
+    .mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+    .wrap{width:min(1220px,100% - 28px);margin-inline:auto}
+    .demo-bar{background:rgba(245,158,11,.14);border-bottom:1px solid rgba(245,158,11,.35);color:#FDE68A;font-size:.78rem;padding:8px 0;text-align:center;font-weight:600}
+    header{position:sticky;top:0;z-index:40;backdrop-filter:blur(12px);background:rgba(7,12,17,.88);border-bottom:1px solid var(--bd)}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo-pill{background:#F8FAFC;padding:5px 10px;border-radius:9px;border:1px solid var(--bd);display:inline-flex}
+    .logo-pill img{height:28px;width:auto;object-fit:contain}
+    .brand-txt h1{font-size:1.02rem;line-height:1.2}
+    .brand-txt span{font-size:.76rem;color:var(--tx2)}
+    .top-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:9px;font-weight:700;font-size:.82rem;border:1px solid var(--bd);background:var(--s1);color:var(--tx);cursor:pointer;text-decoration:none}
+    .btn-pri{background:var(--ac);color:var(--act);border-color:var(--ac)}
+    .btn-sm{padding:6px 10px;font-size:.76rem}
+    .tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 8px;scrollbar-width:none}
+    .tabs::-webkit-scrollbar{display:none}
+    .tab{white-space:nowrap;padding:9px 14px;border-radius:999px;border:1px solid var(--bd);background:var(--s1);color:var(--tx2);font-weight:700;font-size:.83rem;cursor:pointer}
+    .tab.active{background:var(--ac);color:var(--act);border-color:var(--ac)}
+    .panel{display:none;padding:14px 0 36px}
+    .panel.active{display:block}
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+    .kpi{background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:16px;position:relative}
+    .kpi .lbl{font-size:.78rem;color:var(--tx2);margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+    .dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none;margin-top:4px}
+    .dot.ok{background:var(--ok)}.dot.warn{background:var(--warn)}.dot.crit{background:var(--crit)}
+    .kpi .val{font-size:clamp(1.35rem,1rem + 1.2vw,1.9rem);font-weight:800}
+    .kpi .meta{font-size:.75rem;color:var(--tx2);margin-top:6px}
+    .sec-title{font-size:1.05rem;font-weight:800;margin:18px 0 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+    .alerts{display:grid;gap:10px}
+    .alert{background:var(--s1);border:1px solid var(--bd);border-left:4px solid var(--warn);border-radius:12px;padding:14px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+    .alert.crit{border-left-color:var(--crit)}.alert.ok{border-left-color:var(--ok)}.alert.done{opacity:.52}
+    .alert h3{font-size:.94rem;margin-bottom:4px}
+    .alert p{font-size:.83rem;color:var(--tx2)}
+    .alert .own{font-size:.74rem;color:var(--ac);margin-top:6px}
+    .table-wrap{background:var(--s1);border:1px solid var(--bd);border-radius:14px;overflow-x:auto}
+    table{width:100%;border-collapse:collapse;font-size:.84rem;min-width:640px}
+    th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--bd)}
+    th{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--tx2);background:var(--s2)}
+    .pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:.74rem;font-weight:700;background:var(--acs);color:var(--ac)}
+    .add-form{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:8px;margin-bottom:14px;background:var(--s1);border:1px solid var(--bd);padding:12px;border-radius:12px}
+    .add-form input,.add-form select{padding:9px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--s2);color:var(--tx);font-size:.84rem;width:100%}
+    .sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .box{background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:18px}
+    .fld{margin-bottom:14px}
+    .fld label{display:flex;justify-content:space-between;font-size:.83rem;color:var(--tx2);margin-bottom:6px;font-weight:600}
+    .fld input[type="range"]{width:100%}
+    .res-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bd);font-size:.9rem}
+    .res-row:last-child{border-bottom:0}
+    footer{border-top:1px solid var(--bd);padding:20px 0 32px;color:var(--tx2);font-size:.78rem}
+    .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    dialog{margin:auto;max-width:500px;width:calc(100% - 28px);background:var(--s1);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:22px}
+    dialog::backdrop{background:rgba(0,0,0,.72)}
+    @media(max-width:900px){
+      .kpis{grid-template-columns:repeat(2,1fr)}
+      .add-form,.sim-grid{grid-template-columns:1fr}
+      .alert{grid-template-columns:1fr}
+    }
+    @media(max-width:520px){
+      .kpis{grid-template-columns:1fr}
+      .top-actions{width:100%}
+      .top-actions .btn{flex:1}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+  <div class="propus-shield-wm" aria-hidden="true"></div>
+  <div class="demo-bar">PROTÓTIPO DEMONSTRATIVO · DADOS DE EXEMPLO EDITÁVEIS (localStorage) · Sem integração a sistemas internos reais</div>
+  <header>
+    <div class="wrap top">
+      <div class="brand">
+        <span class="logo-pill"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANwAAAA2CAYAAACshfdlAAAM/klEQVR42u1dz2/b9hX/WM0AB9hQZpdmuUTJhqVYDmLQYT1sQOSiSHsKpR2yWywKWG+DJegPsHQbMBiyrzmYdG51DxaT0y4VPXSHHrLQBXJwgTXypUtPZjEM9qFAd+CjTVFfkt/vl9SPON8HGLYs8fvzfd77vPd9pAAlSpTMTJZm0othVekvH47pqWVXogBXPMhqANYAVGPv+AAGANpwTF9tgRIFuHxA0wBYAGra8glWK89Qvf4NtOUTeK+uwT26Cefwdgg8E445UNugRAFOHmxDAPpq5Rn6955CWz6Z+Nj+0U2YTx5g5F8Bgc6e1YQ3tg9+zPiI22lWVpRqXFzZ2D7QALQ6zUp31n2XpgE26/4urPu7Z2DzTy+HXg0AcPf6N/jXn7egv/MtAFgwrMYM59yL/IxCkEX+t6NU8kKDrQzgJYD119fDxcC2Wnl2HrCdXsYHjz+B9901pL03a09Hiz+kGLMna+02tg90AOg0K56AddXp5ajTrIxyWGldpo2ixhCZv9ZpVtw81xc0jsx92Ng+qJKuotOsLEmum8+738UDjhNsoSwS6GQBF6GlmwBa9PeNLIXZ2D7oRz4fit1pVkzBfnsxCy3SRgtAP06jAdQ7zYrPcX2X+naJIYTsxKc2XAGA7AEoy4xDZh+iYIsyHp69Z+zdiMYqBLzSLMEGAOaTB9g5eO/stbZ8gs8fPpoXvcwrjZCKcoCtEdmwOoB22EZonUVWntrYjLRR5lTyfmQMdVKcKgOEWVIlz7QCwKa/98gL8NC6IYGtR20MqM3hFPdhRGONhhcup5FqAfBozXo09iHPfIsBnATYLiDoep1mpctjITvNig3gBoA7Ee9wtgSC/W51mpVBp1lpR/5XFmzjbrgdAK7wesio8naalXqnWXHpWp/mUeO4do0+69L6uTQOH4C+sX1Qm8Y+EBh3Iq+7nB55LdLPgPrxaA7V6QMuB9iS5DUFnSiPbxCNOqbfsiIV6xD9CS18i8YwJEut5xyDJwD8sK/9yNj8SBv6lPdBVMI57W1sH/xIVFaXGWtpHmCLX3dB6CVv7OOTNb8xj3GQN7pBlNYm4OgSBkDLMYwwRns7oU1/QbexTfQ3+mNPD3BTAJv33bWLFNPxUDiX6KU2B9CXKVH0ksZhRmJJUUqqh16RfofUasBxrROJPbVIG7pAG7OUcDx3iUK7RDNXRfexNG+wffD4k4uWSEmSkD61SOmfRyx5eRYDoBgmpIJDGodFrzclvNRzaiNMdNg8WTsyOANS1peR9QAAM8/xgAgV3tg+eE7Zx8wYkeZbo2teUqyqi9L70rzB5p9enmciZYc3U8XYgJ7IYlOg3aa+fKIj9chmyvYrNBbyamZkzi4peVsiblqhsXsA2iKJl06zUo+NwwawQmCc5j6MaN3DfTjijH3vkFHyqb82jVeI/i4tAtii8s1f/oqydpzUx8wPx5UkxqKqBE5CSosENuv+7hjYLnoiRYkC3FzBFn42XnupQLdQYhOVbKulEJelWYENAOq7D8eAlAS2Ra29VKIkr7w1K7ABwMe//Bp///ev8ep/P8sEGwA4h7dR1o6hX/0PAGD50g/40+2vwjZqeLd2hEPHU9uo5PX0cFMEG6udNLCltSnt6YL56RLrNIJjjqiNanxKiY+NMKwyJlP+Xuqd7sGd8vpY34B71n/ydTpkzvYc001dn+j7ohK0V4216dN8PKF9yhpHsNbV2Hp71JfPMdYq56xyPSbk0izBFo3H9o9uwrj1Qqj9eBt0jQXDAifodMgVx/YAdOnvdcTr5wzrRgIghjEF8JFUYWJYLWpbS3h/E0AvRXn6EKzrYxhd1vosSQJtHZN3RkQ/MyJj6XLu01KKoUmfu2HZyH6kx1Bgfj7Fsj3Rx4REkybr0wZbFDC8YBMoA9MxG+klKDsLQHHvtsXcIMOyqI00D9UCMCRlXnQZpoItkDLNRz4BFnilIYehaQB4XqCOaGf7ISilyMBbxq0XhWUjf/637thBdpLsH93kAhurTW35BNvGZ+Gd5f2ZqFJgkQex/9bGKMm5hUeMGm4ylKaP83vKeDz03kJDzbC6grS9T3RQtJ9wLXgNUBnAXsEGS6f5Cnu41UDBPysEbGHqP149wly3Wy9g3d/NBFtSm/o732Lt/X8CQFVq4+SElRJfj3kjbcIzxr0bGTpmzDh5C08oVYF4Yx6yljIfN8FbrEn0k8QIvJS1K0/BMK/KxHBV49aLsWeQFHXOZj55EIwqhW6G74WfTQJbUpvGrRfo7X8YeBrRmkDHFI9RHHNEMVUrBoQGbfY6I+licypnG465GaOmfcZ1WcmMHhyzO1OosRM3K7HETJk8kz62dmL91MB+/GI91leV4QUbMKxeZhIqPu7ksZdhWBpvLBd6uHKYepcF28i/kniozePpVivPED58KA1srDYpjgNmW4HPqoFcB/vhNGZCVq3GAMlmDNybjLixtqDeLb7+7oTSBoreY1DlPF7FZwIkeL3Caej4DG1QhwnZ8U9Umoy+v4LR91eEEyTa8inKbx8nXsMLOh6wRdukR+3NXgKLtsWgLI1MpWNbdT/FO2/G6Jk9Q/qcR6rkoeNrNyAPbeO8AFlE4gbHTkzVB/+3CzNY2Z6Ri1L63qtfaKG3CFPuWSVY44AbS9UnAiSLXvKCLRxLWTuOgs6fMei6MKxVpN9ek1QCVZmIPZJoiWP6MCyTPuMtLLwc04VhsZIia5Ro2jkbv2PKFT6zM41ZjzZ0YoZQ3lgFdJYVowoBzt0/ulnzTy9DWz5JBF1W6r8I0ImALWxj56vfnnsTuaxaNrDSqaWV8J6dApC44uxnjMEWnNldjrm5uQ62k+Y86eXLFO+26PxtgOCIRMZbaAleLNWGM/a9mjF3PWY8NAQ3ETcY8bkw4Lb808u13j8+RP/eU7A8He85Wx7QyYDNP72MrS9/HyqPjPXneSBoNxUIgQXXGRSxh/lJlTMZUTTgekTZkuLpKPg24ZhtiXmJeZcgySU6D95sptCDg0uR4NLd+vIPEyn3zx8+wt6Dx0LnbLFDaa6YThZskWvmqdw7Cd5jhDdNgjmvcNL7Fgwr77niPNfYFc0ER5MmdQAe65wrrAqJAyMtESICujxgi9RTunNZcvYhdxCYL/Z52TRB5yEoYeO5G7v2Gt5uFbAXiTj0UiwwXwEwNJ880HkpX1pMxksvteWTvGCzcyxeXs/YSqFP61OgbPzWNysunObYggRQF0CXEh2rmCxkjq6TLaDsabHwLMB2R5a9XGJkw1JBJ5oI4QHdHMGGXIfDgXdbS403DKvG+ZVcb2f0NaRs24Bzs/dnfvAdjLOM8yxgkHkNPJ5H7+sEsNpYXGdYZc55eRNJlKyDZ3ZmM4vyrlDWtRtjMBqCErEVme83LCVYppUkevn5w0fMr6DKSy/nArb8wiov8jmDby8jGRBX4iq19RKGtbeQ53CBUXgJergsWOddjunBMesMqsk7nxGTloolWsCdYAuMlsvwqpbMEpVS6MDcQbfQYAsUvsGgaJOH4azDX+BgYhOTQdSYULDFTMjEx3S38GRHMO/4tVn1jGs5qbRZVIxeyuDghYOu/9HTi+DZkGDhejh/lNp4jDJZpT5I8Jg8tHWAxZT9CUPBonPB//IklFwGdW8lGEaL4T0dCZDz3ZYlFMOxQJcQ06VVpKSds9V3Hy4W2Pis1PhdvsE18evss0ypYbVjgNQoudKNra0d8141omVtOKZHVQ0s2sqjMNc555Z1B3pVYG1YnmNI6zGI0L8+ow0Rr9NjeP0+DOsuguyhlxArhpRfRoc2cf4lJFFW0hDRyRIHugvxdAWl/qfh2YYcP30Oy9aLrJnNoD1rDMrIKoCuIrhZ8kdMfn9aQMX41qHBOTc95/r0Y55gMJHUCIzPMf1YDAMi5rGDfjYTYrlw7Z4nxHY9mWQHXZN1W1YBgCsAdAsMNhmP2GAoKet2D5OheOsMxRGttKhjsaUNsZpWH3JHMz2If2vOYOJuDDHQ2cxkj8A5YkkQ4VKguzBgY1s0n2ltqXonM6YJ5mZyKqa50MXL50akzgm6QKdkEkDn+shLRXnXWSaBsl484HKA7sKATeQ5JefWPntzgjneSIktbASHrTZeBwmMzR0at58AtHBOXo5+fKr2MFO83YBAbUpRST5DWk5M2sRkSVLxNCQ84YuXPr6Gnm2WwNaJgvoL79H45lNG/DB8en1VmYmuBZGlHBPLDToFNiVvmrwlfeWhc4p3a58C+Ng5vH01+oTkqz/9Lz761df49EUFpz/8RIFNiZLcgMsBOgU2JQpwMwKdApuSN1mWCmuJI6br33uqwKZEAW4aoOvfe4q1979gfmzkX8Efdx8qsClRgCsSdGXtGGu/+wL61W/PvNrg8Dacw9+EGUwFNiUKcAUBr4Wg2LPMeHeAsMhUiRIFuEKBp2O8WHW6B59KlChRokQJAPwfMuHJhNNkjqgAAAAASUVORK5CYII=" alt="Logo Transporte Excelsior" width="120" height="28"></span>
+        <div class="brand-txt">
+          <h1>Torre de Controle Logística Siderúrgica</h1>
+          <span>Frota · Corredor BR-280 / Sul-Sudeste · OTIF · SSMA (Exemplo Editável)</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn" id="btnCsv">Exportar CSV</button>
+        <button type="button" class="btn" id="btnReset">Resetar exemplo</button>
+        <a class="btn btn-pri" href="../transporte-excelsior/">Ver Site Prévia</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="tabs" role="tablist" aria-label="Telas do cockpit">
+      <button type="button" class="tab active" data-tab="p-home">1. Visão Geral & Alertas</button>
+      <button type="button" class="tab" data-tab="p-ops">2. Operação Editável</button>
+      <button type="button" class="tab" data-tab="p-sim">3. Simulador de Decisão</button>
+    </div>
+
+    <section class="panel active" id="p-home">
+      <div class="kpis" id="kpiGrid"></div>
+      <div class="sec-title">
+        <span>Alertas Inteligentes (Ação Imediata)</span>
+        <span class="mono" style="font-size:.78rem;color:var(--tx2)" id="alertCount"></span>
+      </div>
+      <div class="alerts" id="alertList"></div>
+    </section>
+
+    <section class="panel" id="p-ops">
+      <div class="sec-title">
+        <span>Fila Operacional (Exemplo Editável — salva no navegador)</span>
+      </div>
+      <form class="add-form" id="addForm">
+        <input id="fItem" placeholder="Viagem" required>
+        <input id="fSpec" placeholder="Carga & Rota" required>
+        <input id="fStage" placeholder="Posição / Etapa" required>
+        <select id="fStatus"><option>Em andamento</option><option>Prioridade</option><option>Concluído</option></select>
+        <button type="submit" class="btn btn-pri">+ Adicionar</button>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Viagem</th><th>Carga & Rota</th><th>Posição / Etapa</th><th>SLA Exemplo</th><th>Status</th><th>Ação</th></tr></thead>
+          <tbody id="opsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="p-sim">
+      <div class="sec-title"><span>Simulador de Eficiência de Diesel e Custo por Tonelada</span></div>
+      <p style="color:var(--tx2);font-size:.88rem;margin-bottom:16px">Simule o impacto ilustrativo de melhorar o consumo médio (km/L) na operação mensal da frota pesada.</p>
+      <div class="sim-grid">
+        <div class="box">
+          <div class="fld"><label for="eKm"><span>Quilometragem mensal da frota</span><strong class="mono" id="eKmVal">250000 km/mês</strong></label><input type="range" id="eKm" min="50000" max="600000" step="25000" value="250000"></div><div class="fld"><label for="eAtu"><span>Média atual (km/L)</span><strong class="mono" id="eAtuVal">2.2 km/L</strong></label><input type="range" id="eAtu" min="1.8" max="2.8" step="0.05" value="2.2"></div><div class="fld"><label for="eNov"><span>Meta simulada (km/L)</span><strong class="mono" id="eNovVal">2.35 km/L</strong></label><input type="range" id="eNov" min="1.9" max="3" step="0.05" value="2.35"></div><div class="fld"><label for="eDie"><span>Preço diesel referência</span><strong class="mono" id="eDieVal">6.1 R$/L</strong></label><input type="range" id="eDie" min="5" max="7.5" step="0.1" value="6.1"></div>
+        </div>
+        <div class="box" id="simOut"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida</div>
+      <button type="button" class="btn btn-sm" id="openTerms">Termos da prévia</button>
+    </div>
+  </footer>
+
+  <dialog id="termsDlg">
+    <h3 style="margin-bottom:8px">Termos da Prévia de Cockpit</h3>
+    <p style="color:var(--tx2);font-size:.86rem;margin-bottom:12px">Protótipo executivo criado sob medida pela Propus (Ricardo Rückert · propus.ia.br) para demonstrar controle operacional pelo celular para a Transporte Excelsior. Todos os números são exemplos ilustrativos editáveis armazenados localmente no dispositivo.</p>
+    <p style="color:var(--tx2);font-size:.82rem;margin-bottom:14px">Protegido pela Lei 9.610/98. Reprodução não autorizada proibida.</p>
+    <button type="button" class="btn btn-pri" id="closeTerms">Fechar</button>
+  </dialog>
+
+  <script>
+    (function(){
+      var KEY="propus_cockpit_exc_v1";
+      var DEF={"kpis":[{"id":"frt","label":"Frota Disponível / Em Rota","value":"93,5%","target":">= 92%","status":"ok"},{"id":"otif","label":"OTIF Entregas Siderúrgicas","value":"96,1%","target":">= 96%","status":"ok"},{"id":"pat","label":"Tempo Médio Portaria / Pátio","value":"68 min","target":"<= 55 min","status":"warn"},{"id":"kml","label":"Consumo Médio da Frota","value":"2,24 km/L","target":">= 2,30 km/L","status":"warn"},{"id":"ssma","label":"Ocorrências SSMA (30 dias)","value":"0","target":"0","status":"ok"},{"id":"ocp","label":"Ocupação Média Carretas","value":"94,2%","target":">= 90%","status":"ok"}],"alerts":[{"id":"a1","sev":"crit","title":"Fila elevada no acesso BR-280 / janela de descarga atrasada","detail":"3 carretas bobineiras com espera > 75 min (exemplo). Impacto na segunda viagem do dia.","action":"Reescalonar janela com portaria e cliente","owner":"Torre de Controle SC/PR","done":false},{"id":"a2","sev":"warn","title":"Preventiva de freios e suspensão vencendo em 1.200 km (#CAV-118)","detail":"Conjunto alocado na rota Araucária ↔ SFS. Janela de oficina recomendada no fim de semana.","action":"Agendar preventiva sem perda de SLA","owner":"Manutenção de Frota","done":false},{"id":"a3","sev":"ok","title":"100% dos embarques matinais aprovados no checklist SSMA","detail":"Berços, cintas, protetores de borda e lonamento validados.","action":"Manter padrão de saída","owner":"Qualidade & SSMA","done":false}],"rows":[{"id":"r1","item":"VG-3021","spec":"Bobinas 26,8 t · SFS/SC → Araucária/PR","stage":"Em rota (BR-376)","sla":"ETA 14h20","status":"Em andamento"},{"id":"r2","item":"VG-3024","spec":"Chapas 31,0 t · Araquari/SC → SP","stage":"Aguardando portaria","sla":"78 min fila","status":"Prioridade"},{"id":"r3","item":"VG-3019","spec":"Bobinas 27,0 t · Volta Redonda → PR","stage":"Descarga finalizada","sla":"POD OK","status":"Concluído"},{"id":"r4","item":"VG-3028","spec":"Multimodal 25,5 t · Porto SFS → Canoas/RS","stage":"Checklist SSMA","sla":"Saída 15h","status":"Em andamento"}]};
+      function load(){try{var s=localStorage.getItem(KEY);return s?JSON.parse(s):structuredClone(DEF);}catch(e){return structuredClone(DEF);}}
+      function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+      var st=load();
+
+      function render(){
+        document.getElementById('kpiGrid').innerHTML=st.kpis.map(function(k){
+          return '<div class="kpi"><div class="lbl"><span>'+k.label+'</span><span class="dot '+k.status+'" title="Status"></span></div><div class="val mono">'+k.value+'</div><div class="meta">Meta exemplo: '+k.target+'</div></div>';
+        }).join('');
+        var openA=st.alerts.filter(function(a){return !a.done;}).length;
+        document.getElementById('alertCount').textContent=openA+' pendente(s) de '+st.alerts.length;
+        document.getElementById('alertList').innerHTML=st.alerts.map(function(a,i){
+          return '<div class="alert '+a.sev+(a.done?' done':'')+'"><div><h3>'+a.title+'</h3><p>'+a.detail+'</p><div class="own">Responsável: '+a.owner+' · Ação: '+a.action+'</div></div><button type="button" class="btn btn-sm" data-al="'+i+'">'+(a.done?'Reabrir':'Marcar resolvido')+'</button></div>';
+        }).join('');
+        document.getElementById('opsBody').innerHTML=st.rows.map(function(r,i){
+          return '<tr><td class="mono">'+r.item+'</td><td>'+r.spec+'</td><td>'+r.stage+'</td><td class="mono">'+r.sla+'</td><td><span class="pill">'+r.status+'</span></td><td><button type="button" class="btn btn-sm" data-tog="'+i+'">Avançar</button></td></tr>';
+        }).join('');
+      }
+      render();
+
+      document.getElementById('alertList').addEventListener('click',function(e){
+        var b=e.target.closest('[data-al]');if(!b)return;
+        var i=Number(b.getAttribute('data-al'));st.alerts[i].done=!st.alerts[i].done;save();render();
+      });
+      document.getElementById('opsBody').addEventListener('click',function(e){
+        var b=e.target.closest('[data-tog]');if(!b)return;
+        var i=Number(b.getAttribute('data-tog'));
+        var ord=['Prioridade','Em andamento','Concluído'];
+        var idx=ord.indexOf(st.rows[i].status);
+        st.rows[i].status=ord[(idx+1)%ord.length];
+        save();render();
+      });
+      document.getElementById('addForm').addEventListener('submit',function(e){
+        e.preventDefault();
+        st.rows.unshift({id:'N'+Date.now(),item:document.getElementById('fItem').value.trim(),spec:document.getElementById('fSpec').value.trim(),stage:document.getElementById('fStage').value.trim(),sla:'Novo',status:document.getElementById('fStatus').value});
+        save();render();e.target.reset();
+      });
+      document.getElementById('btnReset').addEventListener('click',function(){st=structuredClone(DEF);save();render();});
+      document.getElementById('btnCsv').addEventListener('click',function(){
+        var lines=["Viagem;Carga & Rota;Posição / Etapa;SLA Exemplo;Status"];
+        st.rows.forEach(function(r){lines.push([r.item,r.spec,r.stage,r.sla,r.status].join(';'));});
+        var blob=new Blob([lines.join('\n')],{type:'text/csv;charset=utf-8'});
+        var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cockpit-transporte-excelsior-exemplo.csv';a.click();
+      });
+      document.querySelectorAll('.tab').forEach(function(t){
+        t.addEventListener('click',function(){
+          document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active');});
+          document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('active');});
+          t.classList.add('active');document.getElementById(t.getAttribute('data-tab')).classList.add('active');
+        });
+      });
+      var dlg=document.getElementById('termsDlg');
+      document.getElementById('openTerms').addEventListener('click',function(){dlg.showModal();});
+      document.getElementById('closeTerms').addEventListener('click',function(){dlg.close();});
+      function runSim(){
+      var km=Number(document.getElementById('eKm').value),a=Number(document.getElementById('eAtu').value),n=Math.max(a+0.01,Number(document.getElementById('eNov').value)),p=Number(document.getElementById('eDie').value);
+      document.getElementById('eKmVal').textContent=km.toLocaleString('pt-BR')+' km/mês';
+      document.getElementById('eAtuVal').textContent=a.toFixed(2).replace('.',',')+' km/L';
+      document.getElementById('eNovVal').textContent=n.toFixed(2).replace('.',',')+' km/L';
+      document.getElementById('eDieVal').textContent='R$ '+p.toFixed(2).replace('.',',')+'/L';
+      var litEco=(km/a)-(km/n),rsMes=litEco*p;
+      document.getElementById('simOut').innerHTML='<div class="res-row"><span>Litros economizados / mês</span><strong class="mono">'+Math.round(litEco).toLocaleString('pt-BR')+' L</strong></div><div class="res-row"><span>Economia ilustrativa / mês</span><strong class="mono">R$ '+Math.round(rsMes).toLocaleString('pt-BR')+'</strong></div><div class="res-row"><span>Projeção anual (12 meses)</span><strong class="mono">R$ '+Math.round(rsMes*12).toLocaleString('pt-BR')+'</strong></div><div class="res-row"><span>Nota</span><strong style="font-size:.78rem;color:var(--tx2)">Simulação ilustrativa sem garantia</strong></div>';
+    }
+      ["eKm","eAtu","eNov","eDie"].forEach(function(id){document.getElementById(id).addEventListener('input',runSim);});
+      runSim();
+    })();
+  </script>
+  <script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
+</body>
+</html>
