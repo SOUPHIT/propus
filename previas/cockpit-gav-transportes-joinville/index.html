@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
+  <title>Cockpit Executivo · GAV Transportes (Joinville/SC) | Prévia Propus</title>
+  <meta name="description" content="Protótipo de cockpit executivo mobile-first para a GAV Transportes (Joinville/SC): torre de controle de cargas críticas e alto valor, blindagem elétrica, 9 bases e simulador de SLA.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style id="propus-shield-v1-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable],[contenteditable] *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EPR%C3%89VIA EXCLUSIVA %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important}@media print{body *{display:none!important}body::before{content:"Prévia exclusiva protegida — Propus (propus.ia.br) · Lei 9.610/98 · Reprodução e impressão não autorizadas.";display:block!important;padding:40px;font-family:sans-serif;font-size:16px;color:#111}}</style>
+  <style>
+    :root{
+      --bg:#0A0F18;
+      --s1:rgba(16,24,38,.88);
+      --s2:rgba(22,33,52,.92);
+      --bd:rgba(148,163,184,.18);
+      --bd-strong:rgba(245,158,11,.42);
+      --tx:#F8FAFC;
+      --tx2:#B7C5D6;
+      --ac:#F59E0B;
+      --ac2:#38BDF8;
+      --act:#120B02;
+      --ok:#22C55E;
+      --warn:#F59E0B;
+      --crit:#FB7185;
+      --ease:cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{min-height:100vh;color:var(--tx);font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;overflow-x:clip;line-height:1.55}
+    body{
+      background-color:var(--bg);
+      background-image:
+        radial-gradient(880px 440px at 88% -6%, rgba(245,158,11,.17), transparent 62%),
+        radial-gradient(720px 440px at 10% 24%, rgba(56,189,248,.13), transparent 60%),
+        radial-gradient(640px 500px at 50% 98%, rgba(30,41,59,.30), transparent 65%),
+        linear-gradient(180deg, #0A101A 0%, #0E1624 52%, #070B12 100%);
+      position:relative;
+    }
+    body::before{
+      content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.26;
+      background-image:radial-gradient(rgba(253,230,138,.14) 1px, transparent 1px);
+      background-size:28px 28px;
+    }
+    .niche-motion{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.42}
+    .niche-motion svg{width:100%;height:100%;display:block}
+    .route-dash{stroke-dasharray:8 10;animation:dashFlow 22s linear infinite}
+    .radar-ring{transform-origin:1180px 210px;animation:radarPulse 5.2s ease-out infinite}
+    .convoy{animation:convoyMove 26s linear infinite}
+    @keyframes dashFlow{0%{stroke-dashoffset:0}100%{stroke-dashoffset:-360}}
+    @keyframes radarPulse{0%{opacity:.55;transform:scale(.5)}100%{opacity:0;transform:scale(1.9)}}
+    @keyframes convoyMove{0%{transform:translateX(-120px)}100%{transform:translateX(1560px)}}
+    @media (prefers-reduced-motion: reduce){
+      .route-dash,.radar-ring,.convoy{animation:none!important}
+      *{transition:none!important;scroll-behavior:auto!important}
+    }
+
+    .app-shell{position:relative;z-index:2}
+    .wrap{width:min(1200px,100% - 28px);margin-inline:auto}
+    .mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+    a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{
+      outline:2px solid var(--ac);outline-offset:2px;
+    }
+
+    .demo-bar{
+      background:rgba(245,158,11,.13);border-bottom:1px solid rgba(245,158,11,.35);
+      color:#FDE68A;font-size:.82rem;padding:8px 14px;text-align:center;font-weight:600;
+    }
+    header{
+      position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
+      background:rgba(10,15,24,.90);border-bottom:1px solid var(--bd);
+    }
+    .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .logo-pill{
+      background:rgba(15,23,42,.95);padding:6px 12px;border-radius:10px;
+      border:1px solid rgba(245,158,11,.34);display:inline-flex;align-items:center;flex-shrink:0;
+    }
+    .logo-pill img{height:30px;width:auto;object-fit:contain;display:block}
+    .brand-txt{min-width:0}
+    .brand-txt h1{font-size:clamp(1rem,0.92rem + 0.45vw,1.18rem);line-height:1.2;font-weight:800}
+    .brand-txt p{font-size:.77rem;color:var(--tx2)}
+    .top-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:7px;
+      padding:9px 14px;border-radius:10px;font-weight:700;font-size:.84rem;
+      border:1px solid var(--bd);background:var(--s2);color:var(--tx);
+      cursor:pointer;text-decoration:none;transition:transform .2s var(--ease),border-color .2s;
+    }
+    .btn:hover{transform:translateY(-1px);border-color:var(--bd-strong)}
+    .btn-pri{background:var(--ac);color:var(--act);border-color:var(--ac)}
+    .btn-pri:hover{background:#FBBF24}
+    .btn-sm{padding:6px 10px;font-size:.78rem;border-radius:8px}
+
+    .hero-strip{
+      margin-top:18px;
+      background:linear-gradient(135deg, rgba(19,29,46,.92), rgba(11,17,28,.90));
+      border:1px solid var(--bd);border-radius:18px;padding:clamp(18px,2.8vw,28px);
+      display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center;
+    }
+    .kicker{
+      display:inline-flex;align-items:center;gap:8px;font-size:.76rem;font-weight:700;
+      letter-spacing:.06em;text-transform:uppercase;color:var(--ac);margin-bottom:8px;
+    }
+    .hero-strip h2{
+      font-size:clamp(1.38rem,1.05rem + 1.5vw,2.05rem);
+      line-height:1.12;letter-spacing:-0.025em;text-wrap:balance;margin-bottom:10px;
+    }
+    .hero-strip .sub{font-size:.94rem;color:var(--tx2);max-width:60ch;margin-bottom:14px}
+    .facts-row{display:flex;flex-wrap:wrap;gap:8px}
+    .pill{
+      display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;
+      font-size:.76rem;font-weight:600;background:rgba(56,189,248,.12);
+      border:1px solid rgba(56,189,248,.28);color:#E0F2FE;
+    }
+    .pill.ex{background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.36);color:#FDE68A}
+    .pill.ok{background:rgba(34,197,94,.13);border-color:rgba(34,197,94,.34);color:#BBF7D0}
+    .pill.crit{background:rgba(251,113,133,.14);border-color:rgba(251,113,133,.36);color:#FECDD3}
+
+    .spec-card{background:rgba(8,13,22,.78);border:1px solid var(--bd);border-radius:14px;padding:16px}
+    .spec-card h3{font-size:.86rem;color:var(--ac);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .t-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .t-item{background:rgba(22,33,52,.70);border:1px solid var(--bd);border-radius:10px;padding:10px}
+    .t-item strong{display:block;font-size:1.1rem;line-height:1.2}
+    .t-item span{font-size:.75rem;color:var(--tx2)}
+
+    .tabs{display:flex;gap:8px;overflow-x:auto;padding:16px 0 10px;scrollbar-width:none}
+    .tabs::-webkit-scrollbar{display:none}
+    .tab{
+      white-space:nowrap;padding:10px 16px;border-radius:999px;border:1px solid var(--bd);
+      background:var(--s1);color:var(--tx2);font-weight:700;font-size:.85rem;cursor:pointer;
+    }
+    .tab.active{background:var(--ac);color:var(--act);border-color:var(--ac)}
+    .panel{display:none;padding:8px 0 34px}
+    .panel.active{display:block}
+
+    .sec-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:18px 0 12px}
+    .sec-head h3{font-size:1.08rem;font-weight:800}
+    .sec-head p{font-size:.82rem;color:var(--tx2)}
+
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+    .kpi{background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+    .kpi-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .kpi .lbl{font-size:.8rem;color:var(--tx2);font-weight:600}
+    .kpi .val{font-size:1.52rem;font-weight:800;line-height:1.15}
+    .kpi .meta{font-size:.78rem;color:var(--tx2)}
+
+    .grid-2{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-bottom:18px}
+    .card{background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:18px}
+    .card h4{font-size:.98rem;font-weight:800;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+
+    .alert-list{display:flex;flex-direction:column;gap:10px}
+    .alert-item{
+      background:rgba(9,14,24,.78);border:1px solid var(--bd);border-left:3px solid var(--warn);
+      border-radius:11px;padding:12px 14px;display:flex;justify-content:space-between;align-items:start;gap:12px;
+    }
+    .alert-item.crit{border-left-color:var(--crit)}
+    .alert-item.ok{border-left-color:var(--ok);opacity:.72}
+    .alert-item strong{display:block;font-size:.88rem;margin-bottom:3px}
+    .alert-item p{font-size:.8rem;color:var(--tx2)}
+
+    .filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .chip{padding:6px 12px;border-radius:999px;border:1px solid var(--bd);background:var(--s2);color:var(--tx2);font-size:.78rem;font-weight:700;cursor:pointer}
+    .chip.active{background:rgba(245,158,11,.22);border-color:var(--ac);color:#FEF3C7}
+    .table-wrap{overflow-x:auto;border:1px solid var(--bd);border-radius:12px}
+    table{width:100%;border-collapse:collapse;font-size:.84rem;min-width:560px}
+    th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--bd)}
+    th{background:rgba(10,16,28,.92);color:var(--tx2);font-size:.76rem;text-transform:uppercase;letter-spacing:.04em}
+    tr:last-child td{border-bottom:none}
+
+    .sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .field{margin-bottom:14px}
+    .field label{display:flex;justify-content:space-between;font-size:.84rem;font-weight:700;margin-bottom:6px}
+    .field select,.field input[type="range"]{
+      width:100%;background:rgba(8,13,22,.88);color:var(--tx);border:1px solid var(--bd);
+      border-radius:10px;padding:10px 12px;font-size:.88rem;font-family:inherit;
+    }
+    .field input[type="range"]{padding:6px 0;border:none;background:transparent;accent-color:var(--ac)}
+    .sim-result{
+      background:linear-gradient(155deg, rgba(32,26,18,.92), rgba(11,17,28,.95));
+      border:1px solid var(--bd-strong);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;
+    }
+    .sim-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .sim-box{background:rgba(8,13,22,.76);border:1px solid var(--bd);border-radius:11px;padding:12px}
+    .sim-box span{font-size:.76rem;color:var(--tx2);display:block;margin-bottom:4px}
+    .sim-box strong{font-size:1.18rem}
+
+    .arch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+    details{background:rgba(9,14,24,.78);border:1px solid var(--bd);border-radius:11px;padding:12px 14px;margin-bottom:8px}
+    summary{cursor:pointer;font-weight:700;font-size:.88rem}
+    details p{margin-top:8px;font-size:.84rem;color:var(--tx2);max-width:66ch}
+
+    footer{border-top:1px solid var(--bd);background:rgba(7,11,18,.94);padding:22px 0 32px;margin-top:20px;font-size:.8rem;color:var(--tx2)}
+    .foot-inner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .foot-links{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+    .link-btn{background:none;border:none;color:var(--ac);font-size:.8rem;font-weight:700;cursor:pointer;text-decoration:underline;padding:0}
+
+    .modal-bg{position:fixed;inset:0;z-index:80;background:rgba(2,6,12,.80);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
+    .modal-bg.open{display:flex}
+    .modal{width:min(540px,100%);background:#0F1726;border:1px solid var(--bd-strong);border-radius:16px;padding:22px;color:var(--tx)}
+    .modal h3{font-size:1.05rem;margin-bottom:10px}
+    .modal p{font-size:.86rem;color:var(--tx2);margin-bottom:10px}
+
+    @media (max-width: 920px){
+      .hero-strip,.grid-2,.sim-grid,.arch-grid{grid-template-columns:1fr}
+      .kpis{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width: 640px){header{position:relative}}
+    @media (max-width: 560px){
+      .kpis,.t-grid,.sim-metrics{grid-template-columns:1fr}
+      .top-actions{width:100%}
+      .top-actions .btn{flex:1}
+    }
+  </style>
+</head>
+<body>
+  <div class="propus-shield-wm" aria-hidden="true"></div>
+
+  <!-- Movimento sutil do nicho: torre de controle de cargas críticas e rotas interestaduais -->
+  <div class="niche-motion" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+      <g opacity="0.22">
+        <path class="route-dash" d="M120 720 Q 520 520, 880 410 T 1340 160" stroke="#F59E0B" stroke-width="1.5"/>
+        <path class="route-dash" d="M60 560 Q 480 460, 920 260 T 1380 280" stroke="#38BDF8" stroke-width="1.2"/>
+        <circle class="radar-ring" cx="1180" cy="210" r="52" stroke="#F59E0B" stroke-width="1.2"/>
+        <circle cx="1180" cy="210" r="4" fill="#F59E0B"/>
+        <circle cx="880" cy="410" r="3.5" fill="#38BDF8"/>
+        <circle cx="480" cy="495" r="3.5" fill="#F59E0B"/>
+      </g>
+      <g opacity="0.18">
+        <line x1="0" y1="815" x2="1440" y2="815" stroke="#94A3B8" stroke-width="1" stroke-dasharray="14 14"/>
+        <g class="convoy">
+          <rect x="0" y="796" width="56" height="14" rx="3" fill="#38BDF8" fill-opacity="0.45"/>
+          <rect x="59" y="798" width="14" height="10" rx="2" fill="#F59E0B" fill-opacity="0.72"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="app-shell">
+    <div class="demo-bar" role="status">
+      PRÉVIA INTERATIVA PROPUS · Dados institucionais públicos de gavtransportes.com.br · Embarques, telemetria e alertas ao vivo marcados como <strong>Exemplo</strong> (demonstração).
+    </div>
+
+    <header>
+      <div class="wrap top">
+        <div class="brand">
+          <div class="logo-pill">
+            <img src="https://gavtransportes.com.br/wp-content/uploads/2023/07/logocliente-300x143.png" alt="Logo oficial GAV Transportes" width="63" height="30">
+          </div>
+          <div class="brand-txt">
+            <h1>GAV Transportes · Torre de Controle</h1>
+            <p>Cargas Críticas & Alto Valor · Matriz Joinville/SC · 9 Bases em 9 Estados</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <a class="btn" href="#simulador" onclick="openTab('simulador');return false;" data-track-event="cta_simulador_topo">Simular SLA</a>
+          <a class="btn btn-pri" href="https://wa.me/5547991722080?text=Ol%C3%A1%20Ricardo%2C%20vi%20a%20pr%C3%A9via%20da%20Torre%20de%20Controle%20da%20GAV%20Transportes%20e%20quero%20conversar." target="_blank" rel="noopener" data-track-event="cta_whatsapp_topo">Falar com a Propus</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero-strip" aria-label="Resumo operacional da GAV Transportes">
+        <div>
+          <div class="kicker">Transporte de Alto Valor & Portuário · Joinville/SC</div>
+          <h2>Blindagem elétrica, 9 bases e cargas críticas sob controle no celular.</h2>
+          <p class="sub">Cockpit executivo projetado para a diretoria da GAV acompanhar embarques sensíveis, SLA de entrega, conformidade ISO 9001/SASSMAQ e rentabilidade por rota em uma única tela.</p>
+          <div class="facts-row">
+            <span class="pill ok">ISO 9001</span>
+            <span class="pill ok">SASSMAQ</span>
+            <span class="pill">Exército Brasileiro</span>
+            <span class="pill">Boas Práticas Armazenagem</span>
+          </div>
+        </div>
+        <div class="spec-card">
+          <h3><span>Estrutura Oficial · Site GAV</span><span class="pill ok">Desde 2013</span></h3>
+          <div class="t-grid">
+            <div class="t-item"><strong class="mono">2 anos</strong><span>Idade média de toda a frota</span></div>
+            <div class="t-item"><strong>Blindagem</strong><span>Elétrica sem escolta armada</span></div>
+            <div class="t-item"><strong class="mono">9 bases</strong><span>Operação em 9 estados</span></div>
+            <div class="t-item"><strong>5 frentes</strong><span>Alto valor, portuário, FOB</span></div>
+          </div>
+          <p style="font-size:.74rem;color:var(--tx2);margin-top:10px">
+            R. Quinze de Outubro, 1529 · Rio Bonito (Piraberaba) · Joinville/SC<br>
+            Horário Google Business Profile: <strong>pendente</strong> de confirmação oficial.
+          </p>
+        </div>
+      </section>
+
+      <nav class="tabs" aria-label="Telas do cockpit" role="tablist">
+        <button class="tab active" role="tab" aria-selected="true" data-tab="executiva" onclick="openTab('executiva')">1. Torre Executiva</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="embarques" onclick="openTab('embarques')">2. Embarques Críticos</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="simulador" onclick="openTab('simulador')">3. Simulador de SLA</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="arquitetura" onclick="openTab('arquitetura')">4. Integração TMS/GR</button>
+      </nav>
+
+      <!-- ABA 1 -->
+      <section id="tab-executiva" class="panel active" aria-label="Torre Executiva">
+        <div class="sec-head">
+          <h3>Indicadores Prioritários da Operação</h3>
+          <p>Números de embarques e alertas abaixo são <strong>Exemplo</strong> ilustrativo para validação com a gestão.</p>
+        </div>
+        <div class="kpis">
+          <article class="kpi">
+            <div class="kpi-top"><span class="lbl">Embarques Críticos em Trânsito</span><span class="pill ex">Exemplo</span></div>
+            <div class="val mono">42 viagens</div>
+            <div class="meta">100% com telemetria ativa · 19 com blindagem elétrica</div>
+          </article>
+          <article class="kpi">
+            <div class="kpi-top"><span class="lbl">OTIF · Entregas no Prazo</span><span class="pill ex">Exemplo</span></div>
+            <div class="val mono">98,6%</div>
+            <div class="meta">Meta corporativa ISO 9001: 97,5% · 9 bases</div>
+          </article>
+          <article class="kpi">
+            <div class="kpi-top"><span class="lbl">Sinistralidade (90 dias)</span><span class="pill ex">Exemplo</span></div>
+            <div class="val mono">0,00%</div>
+            <div class="meta">Operação de alto valor sem ocorrência crítica</div>
+          </article>
+          <article class="kpi">
+            <div class="kpi-top"><span class="lbl">Disponibilidade da Frota</span><span class="pill ex">Exemplo</span></div>
+            <div class="val mono">96,2%</div>
+            <div class="meta">Idade média oficial: 2 anos · 2 veículos em preventiva</div>
+          </article>
+          <article class="kpi">
+            <div class="kpi-top"><span class="lbl">Retiradas Portuárias (Container)</span><span class="pill ex">Exemplo</span></div>
+            <div class="val mono">16 janelas</div>
+            <div class="meta">Portos SC/PR · 100% documentação liberada</div>
+          </article>
+          <article class="kpi">
+            <div class="kpi-top"><span class="lbl">Conformidade SASSMAQ / Exército</span><span class="pill ex">Exemplo</span></div>
+            <div class="val mono">Em dia</div>
+            <div class="meta">Licenças e checklists pré-viagem validados</div>
+          </article>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h4><span>Alertas da Torre de Controle</span><span class="pill ex">Exemplo</span></h4>
+            <div class="alert-list">
+              <div class="alert-item crit" data-alert="g1">
+                <div>
+                  <strong>Parada não programada > 18 min · Corredor BR-116</strong>
+                  <p>Carga de alto valor (blindagem elétrica ativa). Motorista acionado via protocolo GR.</p>
+                </div>
+                <button class="btn btn-sm" onclick="toggleAlert('g1', this)">Validar</button>
+              </div>
+              <div class="alert-item" data-alert="g2">
+                <div>
+                  <strong>Janela portuária antecipada em 45 min · Porta Container</strong>
+                  <p>Terminal liberou coleta antecipada. Remanejar conjunto disponível em Joinville.</p>
+                </div>
+                <button class="btn btn-sm" onclick="toggleAlert('g2', this)">Validar</button>
+              </div>
+              <div class="alert-item" data-alert="g3">
+                <div>
+                  <strong>Renovação de checklist SASSMAQ — Frota Dedicada</strong>
+                  <p>3 carretas com inspeção semestral agendada para os próximos 10 dias.</p>
+                </div>
+                <button class="btn btn-sm" onclick="toggleAlert('g3', this)">Validar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4><span>Frentes Oficiais GAV Transportes</span><span class="pill">Oficial</span></h4>
+            <div class="alert-list">
+              <div class="alert-item ok" style="opacity:1">
+                <div><strong>01 · Transporte Portuário (Porta Container)</strong><p>Retiradas em porto, coletas e estufamento com agilidade e controle.</p></div>
+              </div>
+              <div class="alert-item ok" style="opacity:1">
+                <div><strong>02 · Transporte de Alto Valor</strong><p>Blindagem elétrica, rastreamento e apólice robusta sem escolta armada.</p></div>
+              </div>
+              <div class="alert-item ok" style="opacity:1">
+                <div><strong>03–05 · Lotação, Dedicado & FOB entre CDs</strong><p>Veículo exclusivo, rotas planejadas e previsibilidade nacional.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 2 -->
+      <section id="tab-embarques" class="panel" aria-label="Embarques Críticos">
+        <div class="sec-head">
+          <h3>Monitoramento de Embarques & Blindagem</h3>
+          <p>Viagens listadas abaixo são <strong>Exemplo</strong> de como a diretoria filtra riscos em 2 toques no celular.</p>
+        </div>
+        <div class="card">
+          <div class="filter-bar" role="group" aria-label="Filtrar embarques">
+            <button class="chip active" onclick="filterEmb('todos', this)">Todos (5)</button>
+            <button class="chip" onclick="filterEmb('alto-valor', this)">Alto Valor</button>
+            <button class="chip" onclick="filterEmb('portuario', this)">Portuário</button>
+            <button class="chip" onclick="filterEmb('atencao', this)">Atenção GR</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Viagem (Exemplo)</th>
+                  <th>Modalidade</th>
+                  <th>Corredor</th>
+                  <th>Proteção</th>
+                  <th>ETA</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="embBody">
+                <tr data-st="alto-valor"><td class="mono">GAV-901</td><td>Alto Valor</td><td>Joinville/SC → Guarulhos/SP</td><td>Blindagem Elétrica</td><td class="mono">15:20</td><td><span class="pill ok">Em rota</span></td></tr>
+                <tr data-st="atencao"><td class="mono">GAV-904</td><td>Alto Valor</td><td>Curitiba/PR → Campinas/SP</td><td>Blindagem + GR</td><td class="mono">16:40</td><td><span class="pill crit">Atenção GR</span></td></tr>
+                <tr data-st="portuario"><td class="mono">GAV-907</td><td>Porta Container</td><td>Porto SFS → CD Joinville</td><td>Telemetria</td><td class="mono">12:15</td><td><span class="pill ok">No prazo</span></td></tr>
+                <tr data-st="alto-valor"><td class="mono">GAV-911</td><td>FOB entre CDs</td><td>Joinville/SC → Porto Alegre/RS</td><td>Blindagem Elétrica</td><td class="mono">19:00</td><td><span class="pill ok">Em rota</span></td></tr>
+                <tr data-st="portuario"><td class="mono">GAV-915</td><td>Dedicado</td><td>Itajaí/SC → Araquari/SC</td><td>Checklist SASSMAQ</td><td class="mono">13:30</td><td><span class="pill ex">Carregando</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 3: SIMULADOR -->
+      <section id="tab-simulador" class="panel" aria-label="Simulador de SLA e Blindagem">
+        <div class="sec-head">
+          <h3>Simulador de Protocolo GR, Blindagem & SLA de Carga Crítica</h3>
+          <p>Interação do nicho de transporte de alto valor: monte o perfil do embarque e veja o protocolo recomendado (<strong>Exemplo</strong>).</p>
+        </div>
+        <div class="sim-grid">
+          <div class="card">
+            <div class="field">
+              <label for="gavMod"><span>Modalidade da operação</span></label>
+              <select id="gavMod" onchange="calcGav()">
+                <option value="altovalor">Transporte de Alto Valor (Blindagem Elétrica)</option>
+                <option value="container">Transporte Portuário — Porta Container</option>
+                <option value="lotacao">Carga Lotação (Veículo Exclusivo)</option>
+                <option value="fob">Logística FOB entre Centros de Distribuição</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="gavValor"><span>Valor estimado da carga</span><span class="mono" id="lblVal">R$ 1,5 mi</span></label>
+              <input type="range" id="gavValor" min="250" max="5000" step="250" value="1500" oninput="calcGav()">
+            </div>
+            <div class="field">
+              <label for="gavReg"><span>Exigência regulatória / certificação</span></label>
+              <select id="gavReg" onchange="calcGav()">
+                <option value="iso">Padrão ISO 9001</option>
+                <option value="sassmaq">SASSMAQ (Química / Indústria)</option>
+                <option value="exercito">Produto Controlado (Exército Brasileiro)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="gavKm"><span>Distância do corredor</span><span class="mono" id="lblKm">550 km</span></label>
+              <input type="range" id="gavKm" min="80" max="2200" step="50" value="550" oninput="calcGav()">
+            </div>
+          </div>
+
+          <div class="sim-result" aria-live="polite">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <strong style="font-size:1rem">Protocolo Simulado de Torre</strong>
+              <span class="pill ex" id="gavBadge">Exemplo · Nível Crítico</span>
+            </div>
+            <div class="sim-metrics">
+              <div class="sim-box"><span>Camada de proteção</span><strong id="outProt">Blindagem Elétrica</strong></div>
+              <div class="sim-box"><span>Check-in de torre</span><strong class="mono" id="outCheck">A cada 15 min</strong></div>
+              <div class="sim-box"><span>Escolta armada</span><strong id="outEscolta">Dispensada*</strong></div>
+              <div class="sim-box"><span>Risco operacional</span><strong id="outRisco">Controlado</strong></div>
+            </div>
+            <p id="outGavRec" style="font-size:.86rem;color:var(--tx2)">Frota com idade média de 2 anos, blindagem elétrica e monitoramento contínuo. (*Conforme regras da apólice do cliente.)</p>
+            <a id="gavWaBtn" class="btn btn-pri" href="https://wa.me/5547991722080" target="_blank" rel="noopener" data-track-event="cta_whatsapp_simulador">
+              Conversar sobre este cockpit para a GAV
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 4 -->
+      <section id="tab-arquitetura" class="panel" aria-label="Integração TMS e Gerenciamento de Risco">
+        <div class="sec-head">
+          <h3>Integração com TMS, Rastreador e Gerenciamento de Risco</h3>
+          <p>Unifica os dados das 9 bases no celular sem substituir o TMS atual.</p>
+        </div>
+        <div class="arch-grid">
+          <div class="card">
+            <h4>1. TMS + Telemetria</h4>
+            <p style="font-size:.85rem;color:var(--tx2)">Consolidação via API oficial ou exportação estruturada de CT-es, posições, janelas portuárias e alertas da torre de gerenciamento de risco.</p>
+          </div>
+          <div class="card">
+            <h4>2. Qualidade & Certificações</h4>
+            <p style="font-size:.85rem;color:var(--tx2)">Painel de vencimentos e checklists ISO 9001, SASSMAQ, Exército Brasileiro e Boas Práticas com aviso antecipado ao responsável.</p>
+          </div>
+          <div class="card">
+            <h4>3. Visão por Base (9 Estados)</h4>
+            <p style="font-size:.85rem;color:var(--tx2)">Permissões separadas para Diretoria, Gerência de Filial, Torre GR e Comercial, com registro de acesso e conformidade LGPD.</p>
+          </div>
+        </div>
+        <details>
+          <summary>Os embarques e percentuais exibidos são dados reais da GAV?</summary>
+          <p>Os dados institucionais (matriz em Joinville/SC, 9 bases em 9 estados, idade média de 2 anos na frota, blindagem elétrica sem escolta armada e certificações ISO 9001, SASSMAQ, Exército Brasileiro e Boas Práticas) são públicos do site oficial gavtransportes.com.br. Todos os números de viagens, OTIF e alertas marcados como <strong>Exemplo</strong> são ilustrativos.</p>
+        </details>
+        <details>
+          <summary>Como funciona um piloto com a Propus?</summary>
+          <p>Em uma conversa de 15 minutos com Ricardo Rückert (WhatsApp (47) 99172-2080), mapeamos os 6 indicadores prioritários da diretoria e o formato de leitura segura do TMS/planilhas.</p>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot-inner">
+        <div>
+          <strong>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida</strong><br>
+          <span>Prévia demonstrativa sem vínculo comercial ativo · Contatos públicos GAV: contato@gavtransportes.com.br · (47) 99203-5039</span>
+        </div>
+        <div class="foot-links">
+          <button class="link-btn" onclick="document.getElementById('modalTermos').classList.add('open')">Termos da prévia</button>
+          <a class="btn btn-sm btn-pri" href="https://wa.me/5547991722080" target="_blank" rel="noopener" data-track-event="cta_whatsapp_rodape">WhatsApp Propus</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="modal-bg" id="modalTermos" role="dialog" aria-modal="true" aria-labelledby="termosTitle" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal">
+      <h3 id="termosTitle">Termos da Prévia Exclusiva</h3>
+      <p>Protótipo elaborado por <strong>Propus · Ricardo Rückert (propus.ia.br)</strong> exclusivamente para demonstração conceitual à GAV Transportes.</p>
+      <p>Protegido pela Lei 9.610/98. Reprodução, cópia ou uso comercial não autorizados são proibidos.</p>
+      <button class="btn btn-pri" onclick="document.getElementById('modalTermos').classList.remove('open')">Fechar</button>
+    </div>
+  </div>
+
+  <script>
+    function openTab(id){
+      document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active')});
+      document.querySelectorAll('.tab').forEach(function(t){
+        var on = t.getAttribute('data-tab')===id;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      var el = document.getElementById('tab-'+id);
+      if(el) el.classList.add('active');
+    }
+    function toggleAlert(id, btn){
+      var row = document.querySelector('[data-alert="'+id+'"]');
+      if(!row) return;
+      var done = row.classList.toggle('ok');
+      btn.textContent = done ? 'Validado' : 'Validar';
+    }
+    function filterEmb(st, btn){
+      document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('active')});
+      btn.classList.add('active');
+      document.querySelectorAll('#embBody tr').forEach(function(tr){
+        tr.style.display = (st==='todos' || tr.getAttribute('data-st')===st) ? '' : 'none';
+      });
+    }
+    function calcGav(){
+      var mod = document.getElementById('gavMod').value;
+      var valK = parseInt(document.getElementById('gavValor').value || '1500', 10);
+      var reg = document.getElementById('gavReg').value;
+      var km = parseInt(document.getElementById('gavKm').value || '550', 10);
+
+      document.getElementById('lblVal').textContent = valK >= 1000 ? ('R$ ' + (valK/1000).toFixed(2).replace('.', ',') + ' mi') : ('R$ ' + valK + ' mil');
+      document.getElementById('lblKm').textContent = km + ' km';
+
+      var prot = (mod==='altovalor' || valK >= 1000) ? 'Blindagem Elétrica' : 'Telemetria + Lacre';
+      var check = valK >= 2500 || reg==='exercito' ? 'A cada 10 min' : (valK >= 1000 ? 'A cada 15 min' : 'A cada 30 min');
+      var escolta = prot==='Blindagem Elétrica' ? 'Dispensada*' : 'Conforme apólice';
+      var risco = (valK >= 3000 || reg==='exercito') ? 'Alto (GR reforçado)' : 'Controlado';
+      var regLabel = reg==='sassmaq' ? 'SASSMAQ' : (reg==='exercito' ? 'Exército Brasileiro' : 'ISO 9001');
+
+      document.getElementById('outProt').textContent = prot;
+      document.getElementById('outCheck').textContent = check;
+      document.getElementById('outEscolta').textContent = escolta;
+      document.getElementById('outRisco').textContent = risco;
+      document.getElementById('gavBadge').textContent = 'Exemplo · ' + regLabel;
+      document.getElementById('outGavRec').textContent =
+        'Rota de ' + km + ' km sob protocolo ' + regLabel + ' com ' + prot + ' e check-in ' + check.toLowerCase() + '. (*Dispensa de escolta sujeita à apólice do embarcador.)';
+
+      var msg = 'Olá Ricardo, testei o simulador do Cockpit GAV Transportes ('+regLabel+', '+km+' km, '+prot+') e quero conversar sobre um piloto.';
+      document.getElementById('gavWaBtn').href = 'https://wa.me/5547991722080?text=' + encodeURIComponent(msg);
+    }
+    document.addEventListener('click', function(e){
+      var el = e.target.closest('[data-track-event]');
+      if(el && window.dataLayer){ window.dataLayer.push({event: el.getAttribute('data-track-event')}); }
+    });
+    calcGav();
+  </script>
+  <script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
+</body>
+</html>
