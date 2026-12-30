@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
+  <title>Cockpit Executivo · DEEP Logística (Terminal Itapoá/SC) | Prévia Propus</title>
+  <meta name="description" content="Protótipo de cockpit executivo mobile-first para a DEEP Logística (Terminal Itapoá/SC): gate, pátio de contêineres, reach stackers, armazém e simulador operacional.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style id="propus-shield-v1-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable],[contenteditable] *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EPR%C3%89VIA EXCLUSIVA %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important}@media print{body *{display:none!important}body::before{content:"Prévia exclusiva protegida — Propus (propus.ia.br) · Lei 9.610/98 · Reprodução e impressão não autorizadas.";display:block!important;padding:40px;font-family:sans-serif;font-size:16px;color:#111}}</style>
+  <style>
+    :root{
+      --bg:#06111B;
+      --bg2:#0A1B2A;
+      --s1:rgba(13,30,46,.86);
+      --s2:rgba(18,41,62,.90);
+      --bd:rgba(148,197,233,.16);
+      --bd-strong:rgba(56,189,248,.34);
+      --tx:#F1F5F9;
+      --tx2:#B6C8D9;
+      --ac:#38BDF8;
+      --ac2:#2DD4BF;
+      --acs:rgba(56,189,248,.16);
+      --act:#04131E;
+      --ok:#22C55E;
+      --warn:#F59E0B;
+      --crit:#FB7185;
+      --ease:cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{min-height:100vh;color:var(--tx);font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;overflow-x:clip;line-height:1.55}
+    body{
+      background-color:var(--bg);
+      background-image:
+        radial-gradient(900px 460px at 88% -8%, rgba(56,189,248,.18), transparent 62%),
+        radial-gradient(720px 420px at 8% 18%, rgba(45,212,191,.11), transparent 60%),
+        radial-gradient(640px 520px at 50% 96%, rgba(14,116,144,.14), transparent 65%),
+        linear-gradient(180deg, #071420 0%, #091826 48%, #050E17 100%);
+      position:relative;
+    }
+    body::before{
+      content:"";
+      position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.32;
+      background-image:radial-gradient(rgba(186,230,253,.14) 1px, transparent 1px);
+      background-size:26px 26px;
+    }
+    .niche-motion{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.42}
+    .niche-motion svg{width:100%;height:100%;display:block}
+    .wave-1{animation:driftX 26s ease-in-out infinite alternate}
+    .wave-2{animation:driftX 34s ease-in-out infinite alternate-reverse}
+    .crane-trolley{animation:trolley 18s ease-in-out infinite alternate}
+    .gate-pulse{animation:pulseDot 4.2s ease-in-out infinite}
+    @keyframes driftX{0%{transform:translateX(-28px)}100%{transform:translateX(28px)}}
+    @keyframes trolley{0%{transform:translateX(0)}100%{transform:translateX(120px)}}
+    @keyframes pulseDot{0%,100%{opacity:.28;transform:scale(1)}50%{opacity:.85;transform:scale(1.18)}}
+    @media (prefers-reduced-motion: reduce){
+      .wave-1,.wave-2,.crane-trolley,.gate-pulse{animation:none!important}
+      *{transition:none!important;scroll-behavior:auto!important}
+    }
+
+    .app-shell{position:relative;z-index:2}
+    .wrap{width:min(1200px,100% - 28px);margin-inline:auto}
+    .mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+    a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{
+      outline:2px solid var(--ac);outline-offset:2px;
+    }
+
+    .demo-bar{
+      background:rgba(245,158,11,.13);
+      border-bottom:1px solid rgba(245,158,11,.34);
+      color:#FDE68A;
+      font-size:.82rem;
+      padding:8px 14px;
+      text-align:center;
+      font-weight:600;
+    }
+    header{
+      position:sticky;top:0;z-index:40;
+      backdrop-filter:blur(14px);
+      background:rgba(6,17,27,.88);
+      border-bottom:1px solid var(--bd);
+    }
+    .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .mono-badge{
+      width:44px;height:44px;border-radius:11px;flex-shrink:0;
+      background:linear-gradient(135deg,#0B3B5E,#0EA5E9);
+      border:1px solid rgba(186,230,253,.35);
+      display:grid;place-items:center;
+      box-shadow:0 6px 18px rgba(14,165,233,.22);
+    }
+    .brand-txt{min-width:0}
+    .brand-txt h1{font-size:clamp(1.02rem,0.92rem + 0.5vw,1.22rem);line-height:1.2;font-weight:800;letter-spacing:-0.015em}
+    .brand-txt p{font-size:.78rem;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .top-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:7px;
+      padding:9px 14px;border-radius:10px;font-weight:700;font-size:.84rem;
+      border:1px solid var(--bd);background:var(--s2);color:var(--tx);
+      cursor:pointer;text-decoration:none;transition:transform .2s var(--ease),border-color .2s;
+    }
+    .btn:hover{transform:translateY(-1px);border-color:var(--bd-strong)}
+    .btn-pri{background:var(--ac);color:var(--act);border-color:var(--ac)}
+    .btn-pri:hover{background:#7DD3FC}
+    .btn-sm{padding:6px 10px;font-size:.78rem;border-radius:8px}
+
+    .hero-strip{
+      margin-top:18px;
+      background:linear-gradient(135deg, rgba(13,34,53,.92), rgba(10,25,40,.88));
+      border:1px solid var(--bd);
+      border-radius:18px;
+      padding:clamp(18px,2.8vw,28px);
+      display:grid;grid-template-columns:1.35fr 1fr;gap:20px;align-items:center;
+    }
+    .kicker{
+      display:inline-flex;align-items:center;gap:8px;
+      font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+      color:var(--ac);margin-bottom:8px;
+    }
+    .hero-strip h2{
+      font-size:clamp(1.38rem,1.05rem + 1.5vw,2.05rem);
+      line-height:1.12;letter-spacing:-0.025em;text-wrap:balance;margin-bottom:10px;
+    }
+    .hero-strip .sub{font-size:.94rem;color:var(--tx2);max-width:60ch;margin-bottom:14px}
+    .facts-row{display:flex;flex-wrap:wrap;gap:8px}
+    .pill{
+      display:inline-flex;align-items:center;gap:6px;
+      padding:5px 10px;border-radius:999px;font-size:.76rem;font-weight:600;
+      background:rgba(56,189,248,.11);border:1px solid rgba(56,189,248,.26);color:#E0F2FE;
+    }
+    .pill.ex{background:rgba(245,158,11,.13);border-color:rgba(245,158,11,.34);color:#FDE68A}
+    .pill.ok{background:rgba(34,197,94,.13);border-color:rgba(34,197,94,.34);color:#BBF7D0}
+    .pill.crit{background:rgba(251,113,133,.14);border-color:rgba(251,113,133,.36);color:#FECDD3}
+
+    .terminal-card{
+      background:rgba(6,17,27,.72);border:1px solid var(--bd);border-radius:14px;padding:16px;
+    }
+    .terminal-card h3{font-size:.86rem;color:var(--ac2);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .t-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .t-item{background:rgba(18,41,62,.65);border:1px solid var(--bd);border-radius:10px;padding:10px}
+    .t-item strong{display:block;font-size:1.15rem;line-height:1.2}
+    .t-item span{font-size:.75rem;color:var(--tx2)}
+
+    .tabs{display:flex;gap:8px;overflow-x:auto;padding:16px 0 10px;scrollbar-width:none}
+    .tabs::-webkit-scrollbar{display:none}
+    .tab{
+      white-space:nowrap;padding:10px 16px;border-radius:999px;
+      border:1px solid var(--bd);background:var(--s1);color:var(--tx2);
+      font-weight:700;font-size:.85rem;cursor:pointer;transition:all .2s var(--ease);
+    }
+    .tab:hover{border-color:var(--bd-strong);color:var(--tx)}
+    .tab.active{background:var(--ac);color:var(--act);border-color:var(--ac)}
+
+    .panel{display:none;padding:8px 0 34px}
+    .panel.active{display:block}
+
+    .sec-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:18px 0 12px}
+    .sec-head h3{font-size:1.08rem;font-weight:800;letter-spacing:-0.01em}
+    .sec-head p{font-size:.82rem;color:var(--tx2)}
+
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+    .kpi{
+      background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:16px;
+      display:flex;flex-direction:column;gap:6px;
+    }
+    .kpi-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .kpi .lbl{font-size:.8rem;color:var(--tx2);font-weight:600}
+    .kpi .val{font-size:1.55rem;font-weight:800;line-height:1.15}
+    .kpi .meta{font-size:.78rem;color:var(--tx2)}
+
+    .grid-2{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-bottom:18px}
+    .card{
+      background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:18px;
+    }
+    .card h4{font-size:.98rem;font-weight:800;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+
+    .alert-list{display:flex;flex-direction:column;gap:10px}
+    .alert-item{
+      background:rgba(8,21,34,.75);border:1px solid var(--bd);border-left:3px solid var(--warn);
+      border-radius:11px;padding:12px 14px;display:flex;justify-content:space-between;align-items:start;gap:12px;
+    }
+    .alert-item.crit{border-left-color:var(--crit)}
+    .alert-item.ok{border-left-color:var(--ok);opacity:.72}
+    .alert-item strong{display:block;font-size:.88rem;margin-bottom:3px}
+    .alert-item p{font-size:.8rem;color:var(--tx2)}
+
+    .unit-list{display:grid;grid-template-columns:1fr;gap:8px}
+    .unit-row{
+      background:rgba(8,21,34,.72);border:1px solid var(--bd);border-radius:10px;
+      padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;
+    }
+    .unit-row strong{font-size:.86rem;display:block}
+    .unit-row span{font-size:.76rem;color:var(--tx2)}
+
+    .filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .chip{
+      padding:6px 12px;border-radius:999px;border:1px solid var(--bd);
+      background:var(--s2);color:var(--tx2);font-size:.78rem;font-weight:700;cursor:pointer;
+    }
+    .chip.active{background:rgba(56,189,248,.2);border-color:var(--ac);color:#E0F2FE}
+
+    .table-wrap{overflow-x:auto;border:1px solid var(--bd);border-radius:12px}
+    table{width:100%;border-collapse:collapse;font-size:.84rem;min-width:560px}
+    th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--bd)}
+    th{background:rgba(10,27,42,.9);color:var(--tx2);font-size:.76rem;text-transform:uppercase;letter-spacing:.04em}
+    tr:last-child td{border-bottom:none}
+
+    .sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .field{margin-bottom:14px}
+    .field label{display:flex;justify-content:space-between;font-size:.84rem;font-weight:700;margin-bottom:6px}
+    .field select,.field input[type="range"]{
+      width:100%;background:rgba(6,17,27,.85);color:var(--tx);
+      border:1px solid var(--bd);border-radius:10px;padding:10px 12px;font-size:.88rem;font-family:inherit;
+    }
+    .field input[type="range"]{padding:6px 0;border:none;background:transparent;accent-color:var(--ac)}
+    .sim-result{
+      background:linear-gradient(155deg, rgba(14,42,66,.92), rgba(7,21,34,.94));
+      border:1px solid var(--bd-strong);border-radius:16px;padding:20px;
+      display:flex;flex-direction:column;gap:14px;
+    }
+    .sim-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .sim-box{background:rgba(6,17,27,.72);border:1px solid var(--bd);border-radius:11px;padding:12px}
+    .sim-box span{font-size:.76rem;color:var(--tx2);display:block;margin-bottom:4px}
+    .sim-box strong{font-size:1.3rem}
+
+    .arch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+    details{
+      background:rgba(8,21,34,.75);border:1px solid var(--bd);border-radius:11px;
+      padding:12px 14px;margin-bottom:8px;
+    }
+    summary{cursor:pointer;font-weight:700;font-size:.88rem}
+    details p{margin-top:8px;font-size:.84rem;color:var(--tx2);max-width:66ch}
+
+    footer{
+      border-top:1px solid var(--bd);
+      background:rgba(5,13,21,.92);
+      padding:22px 0 32px;
+      margin-top:20px;
+      font-size:.8rem;color:var(--tx2);
+    }
+    .foot-inner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .foot-links{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+    .link-btn{background:none;border:none;color:var(--ac);font-size:.8rem;font-weight:700;cursor:pointer;text-decoration:underline;padding:0}
+
+    .modal-bg{
+      position:fixed;inset:0;z-index:80;background:rgba(2,8,14,.78);
+      backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;
+    }
+    .modal-bg.open{display:flex}
+    .modal{
+      width:min(540px,100%);background:#0B1D2E;border:1px solid var(--bd-strong);
+      border-radius:16px;padding:22px;color:var(--tx);
+    }
+    .modal h3{font-size:1.05rem;margin-bottom:10px}
+    .modal p{font-size:.86rem;color:var(--tx2);margin-bottom:10px}
+
+    @media (max-width: 920px){
+      .hero-strip,.grid-2,.sim-grid,.arch-grid{grid-template-columns:1fr}
+      .kpis{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width: 640px){header{position:relative}}
+    @media (max-width: 560px){
+      .kpis{grid-template-columns:1fr}
+      .t-grid,.sim-metrics{grid-template-columns:1fr}
+      .top-actions{width:100%}
+      .top-actions .btn{flex:1}
+      .brand-txt p{white-space:normal}
+    }
+  </style>
+</head>
+<body>
+  <div class="propus-shield-wm" aria-hidden="true"></div>
+
+  <!-- Movimento sutil do nicho portuário e retroportuário -->
+  <div class="niche-motion" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+      <g class="wave-1" opacity="0.28">
+        <path d="M-80 760 C 220 710, 480 810, 780 760 C 1080 710, 1280 795, 1520 755" stroke="#38BDF8" stroke-width="1.2"/>
+        <path d="M-80 795 C 240 755, 520 845, 820 795 C 1100 745, 1300 830, 1520 790" stroke="#2DD4BF" stroke-width="1"/>
+      </g>
+      <g class="wave-2" opacity="0.22">
+        <path d="M-60 830 C 260 790, 560 870, 880 825 C 1160 785, 1320 855, 1520 820" stroke="#38BDF8" stroke-width="1"/>
+      </g>
+      <!-- Silhueta geométrica de pórtico e pilhas de contêineres -->
+      <g opacity="0.16" stroke="#7DD3FC" stroke-width="1.2">
+        <line x1="940" y1="120" x2="1360" y2="120"/>
+        <line x1="990" y1="120" x2="990" y2="290"/>
+        <line x1="1310" y1="120" x2="1310" y2="290"/>
+        <g class="crane-trolley">
+          <rect x="1030" y="112" width="44" height="16" rx="3" fill="#38BDF8" fill-opacity="0.35"/>
+          <line x1="1052" y1="128" x2="1052" y2="188" stroke-dasharray="4 4"/>
+          <rect x="1028" y="188" width="48" height="22" rx="2" fill="#2DD4BF" fill-opacity="0.28"/>
+        </g>
+        <rect x="980" y="250" width="66" height="26" rx="2"/>
+        <rect x="1052" y="250" width="66" height="26" rx="2"/>
+        <rect x="1124" y="250" width="66" height="26" rx="2"/>
+        <rect x="1016" y="220" width="66" height="26" rx="2"/>
+        <rect x="1088" y="220" width="66" height="26" rx="2"/>
+      </g>
+      <circle class="gate-pulse" cx="220" cy="210" r="6" fill="#38BDF8"/>
+      <circle class="gate-pulse" cx="1220" cy="540" r="5" fill="#2DD4BF"/>
+    </svg>
+  </div>
+
+  <div class="app-shell">
+    <div class="demo-bar" role="status">
+      PRÉVIA INTERATIVA PROPUS · Dados institucionais públicos de deeplogistica.com.br · Indicadores operacionais ao vivo marcados como <strong>Exemplo</strong> (demonstração sem conexão ao ERP/TOS).
+    </div>
+
+    <header>
+      <div class="wrap top">
+        <div class="brand">
+          <div class="mono-badge" title="Monograma provisório — substituir pelo logotipo oficial da DEEP Logística">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+              <path d="M4 6h8.5C17.2 6 20 8.6 20 13s-2.8 7-7.5 7H4V6z" stroke="#F8FAFC" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M9 11h4.2M9 15h6.2" stroke="#7DD3FC" stroke-width="2.1" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="brand-txt">
+            <h1>DEEP Logística · Cockpit Executivo</h1>
+            <p>Terminal Retroportuário Itapoá/SC · Monograma provisório (aguardando arquivo oficial da marca)</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <a class="btn" href="#simulador" onclick="openTab('simulador');return false;" data-track-event="cta_simulador_topo">Simular Gate</a>
+          <a class="btn btn-pri" href="https://wa.me/5547991722080?text=Ol%C3%A1%20Ricardo%2C%20vi%20a%20pr%C3%A9via%20do%20Cockpit%20Executivo%20da%20DEEP%20Log%C3%ADstica%20e%20quero%20conversar." target="_blank" rel="noopener" data-track-event="cta_whatsapp_topo">Falar com a Propus</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero-strip" aria-label="Resumo da operação DEEP Logística">
+        <div>
+          <div class="kicker">Logística Portuária & Retroportuária · Itapoá/SC</div>
+          <h2>Controle de gate, pátio de contêineres e reach stackers na palma da mão.</h2>
+          <p class="sub">Central executiva projetada para o gestor acompanhar o Terminal Itapoá e as demais 7 unidades em uma única tela pelo celular — sem depender de planilhas espalhadas.</p>
+          <div class="facts-row">
+            <span class="pill ok">ISO 9001:2015 · SGI</span>
+            <span class="pill">+900 colaboradores</span>
+            <span class="pill">8 unidades (SC, SP, RJ, GO, MS)</span>
+            <span class="pill">Operador portuário desde 2015</span>
+          </div>
+        </div>
+        <div class="terminal-card">
+          <h3><span>Terminal Itapoá · Referência oficial</span><span class="pill ok">Ativo</span></h3>
+          <div class="t-grid">
+            <div class="t-item"><strong class="mono">26 min</strong><span>Tempo médio gate (site oficial)</span></div>
+            <div class="t-item"><strong class="mono">3 unid.</strong><span>Reach stackers em operação</span></div>
+            <div class="t-item"><strong class="mono">7.800 m²</strong><span>Área de armazém</span></div>
+            <div class="t-item"><strong>Oficina coberta</strong><span>Reparo de contêineres</span></div>
+          </div>
+          <p style="font-size:.74rem;color:var(--tx2);margin-top:10px">
+            Est. Pontal, s/n · Figueira do Pontal · Itapoá/SC · CEP 89249-000<br>
+            Site oficial: atendimento 7h30–17h30 · Horário Google Business Profile: <strong>pendente</strong>.
+          </p>
+        </div>
+      </section>
+
+      <nav class="tabs" aria-label="Telas do cockpit" role="tablist">
+        <button class="tab active" role="tab" aria-selected="true" data-tab="executiva" onclick="openTab('executiva')">1. Visão Executiva</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="patio" onclick="openTab('patio')">2. Gate & Pátio</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="simulador" onclick="openTab('simulador')">3. Simulador de Gate</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="arquitetura" onclick="openTab('arquitetura')">4. Integração ERP/TOS</button>
+      </nav>
+
+      <!-- ABA 1: VISÃO EXECUTIVA -->
+      <section id="tab-executiva" class="panel active" aria-label="Visão Executiva">
+        <div class="sec-head">
+          <h3>Indicadores Prioritários do Turno</h3>
+          <p>Números operacionais abaixo são <strong>Exemplo</strong> ilustrativo para validar o layout com a diretoria.</p>
+        </div>
+        <div class="kpis">
+          <article class="kpi">
+            <div class="kpi-top"><span class="lbl">Tempo Médio de Gate · Itapoá</span><span class="pill ex">Exemplo</span></div>
+            <div class="val mono">24,8 min</div>
+            <div class="meta">Meta referência oficial: 26 min · 142 ciclos hoje</div>
+          </article>
+          <article class="kpi">
+            <div class="kpi-top"><span class="lbl">Ocupação do Pátio & Depot</span><span class="pill ex">Exemplo</span></div>
+            <div class="val mono">78%</div>
+            <div class="meta">Armazém 7.800 m² em 74% · alerta acima de 88%</div>
+          </article>
+          <article class="kpi">
+            <div class="kpi-top"><span class="lbl">Reach Stackers Ativos</span><span class="pill ex">Exemplo</span></div>
+            <div class="val mono">3 / 3</div>
+            <div class="meta">Itapoá 3/3 disponíveis · Itajaí 5/5 (ref. oficial)</div>
+          </article>
+          <article class="kpi">
+            <div class="kpi-top"><span class="lbl">Janelas Agendadas (Hoje)</span><span class="pill ex">Exemplo</span></div>
+            <div class="val mono">186</div>
+            <div class="meta">94% dentro da janela · 11 veículos aguardando triagem</div>
+          </article>
+          <article class="kpi">
+            <div class="kpi-top"><span class="lbl">Oficina de Reparo Coberta</span><span class="pill ex">Exemplo</span></div>
+            <div class="val mono">14 OS</div>
+            <div class="meta">9 contêineres liberados · 5 em reparo estrutural</div>
+          </article>
+          <article class="kpi">
+            <div class="kpi-top"><span class="lbl">SLA Operação Break Bulk</span><span class="pill ex">Exemplo</span></div>
+            <div class="val mono">97,4%</div>
+            <div class="meta">Conformidade SGI / ISO 9001:2015 sem desvio crítico</div>
+          </article>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h4><span>Alertas Inteligentes do Turno</span><span class="pill ex">Exemplo</span></h4>
+            <div class="alert-list" id="alertList">
+              <div class="alert-item crit" data-alert="a1">
+                <div>
+                  <strong>Pico previsto no Gate Itapoá entre 14h e 15h30</strong>
+                  <p>28 agendamentos concentrados na mesma janela. Sugestão: dedicar Reach Stacker #3 para entregas rápidas.</p>
+                </div>
+                <button class="btn btn-sm" onclick="toggleAlert('a1', this)">Confirmar ação</button>
+              </div>
+              <div class="alert-item" data-alert="a2">
+                <div>
+                  <strong>Contêiner MSKU-482910 aguardando aprovação de orçamento</strong>
+                  <p>Oficina coberta · reparo de longarina parado há 3h10. Encaminhar ao armador.</p>
+                </div>
+                <button class="btn btn-sm" onclick="toggleAlert('a2', this)">Confirmar ação</button>
+              </div>
+              <div class="alert-item" data-alert="a3">
+                <div>
+                  <strong>Checklist preventivo SGI / ISO 9001 — turno tarde</strong>
+                  <p>Inspeção de piso e sinalização do pátio pendente de assinatura do supervisor.</p>
+                </div>
+                <button class="btn btn-sm" onclick="toggleAlert('a3', this)">Confirmar ação</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4><span>Rede DEEP · Unidades Públicas</span><span class="pill">Oficial</span></h4>
+            <div class="unit-list">
+              <div class="unit-row"><div><strong>Terminal Itapoá — SC</strong><span>Est. Pontal, s/n · 7.800 m² · 3 reach stackers · 26 min</span></div><span class="pill ok">Foco</span></div>
+              <div class="unit-row"><div><strong>Terminal Itajaí | Teporti — SC</strong><span>BR 101 Km 116 · +500 janelas/dia · 5 reach stackers · 60 PTI</span></div><span class="pill">SC</span></div>
+              <div class="unit-row"><div><strong>Terminal Santos — SP</strong><span>Praça da República, 87, conj. 76 · Centro</span></div><span class="pill">SP</span></div>
+              <div class="unit-row"><div><strong>Outbound & Celulose — Lençóis Paulista/SP</strong><span>Av. Vinte e Cinco de Janeiro, 207</span></div><span class="pill">SP</span></div>
+              <div class="unit-row"><div><strong>Armazém Rio de Janeiro — RJ</strong><span>Estrada da Lama Preta, 2705 · Santa Cruz</span></div><span class="pill">RJ</span></div>
+              <div class="unit-row"><div><strong>Demais operações dedicadas (GO e MS)</strong><span>Parte das 8 unidades informadas no site oficial</span></div><span class="pill">GO/MS</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 2: GATE & PÁTIO -->
+      <section id="tab-patio" class="panel" aria-label="Gate e Pátio">
+        <div class="sec-head">
+          <h3>Fila de Gate & Movimentação — Terminal Itapoá</h3>
+          <p>Registros abaixo são <strong>Exemplo</strong> de como o gestor filtra filas pelo celular em 2 toques.</p>
+        </div>
+        <div class="card">
+          <div class="filter-bar" role="group" aria-label="Filtrar fila de gate">
+            <button class="chip active" onclick="filterGate('todos', this)">Todos (5)</button>
+            <button class="chip" onclick="filterGate('atendimento', this)">Em atendimento</button>
+            <button class="chip" onclick="filterGate('fila', this)">Na fila</button>
+            <button class="chip" onclick="filterGate('alerta', this)">Acima de 26 min</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Janela</th>
+                  <th>Operação</th>
+                  <th>Unidade / Carga (Exemplo)</th>
+                  <th>Equipamento</th>
+                  <th>Tempo</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="gateBody">
+                <tr data-st="atendimento">
+                  <td class="mono">10:30</td>
+                  <td>Recebimento</td>
+                  <td class="mono">CNTR 40' HC · Exemplo #01</td>
+                  <td>Reach Stacker #1</td>
+                  <td class="mono">14 min</td>
+                  <td><span class="pill ok">Em atendimento</span></td>
+                </tr>
+                <tr data-st="alerta">
+                  <td class="mono">10:15</td>
+                  <td>Liberação + Vistoria</td>
+                  <td class="mono">CNTR 20' Dry · Exemplo #02</td>
+                  <td>Reach Stacker #2</td>
+                  <td class="mono">31 min</td>
+                  <td><span class="pill crit">Acima da meta</span></td>
+                </tr>
+                <tr data-st="fila">
+                  <td class="mono">10:45</td>
+                  <td>Coleta Depot</td>
+                  <td class="mono">CNTR 40' Reefer · Exemplo #03</td>
+                  <td>Aguardando RS #3</td>
+                  <td class="mono">09 min</td>
+                  <td><span class="pill ex">Na fila</span></td>
+                </tr>
+                <tr data-st="atendimento">
+                  <td class="mono">10:35</td>
+                  <td>Oficina Coberta</td>
+                  <td class="mono">Reparo porta · Exemplo #04</td>
+                  <td>Box Oficina 02</td>
+                  <td class="mono">22 min</td>
+                  <td><span class="pill ok">Em atendimento</span></td>
+                </tr>
+                <tr data-st="fila">
+                  <td class="mono">11:00</td>
+                  <td>Armazém 7.800 m²</td>
+                  <td class="mono">Estufagem Break Bulk · Exemplo #05</td>
+                  <td>Doca 04</td>
+                  <td class="mono">04 min</td>
+                  <td><span class="pill ex">Na fila</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 3: SIMULADOR DE GATE -->
+      <section id="tab-simulador" class="panel" aria-label="Simulador de Gate e Pátio">
+        <div class="sec-head">
+          <h3>Simulador de Capacidade de Gate & Reach Stackers</h3>
+          <p>Interação do nicho portuário: simule cenários de pico para Itapoá ou Itajaí (cálculo ilustrativo · <strong>Exemplo</strong>).</p>
+        </div>
+        <div class="sim-grid">
+          <div class="card">
+            <div class="field">
+              <label for="simTerminal"><span>Terminal</span><span class="mono" id="lblBase">Ref. oficial: 26 min</span></label>
+              <select id="simTerminal" onchange="syncTerminal(); calcSim();">
+                <option value="itapoa">Terminal Itapoá/SC (3 reach stackers · 7.800 m²)</option>
+                <option value="itajai">Terminal Itajaí | Teporti (5 reach stackers · +500 janelas/dia)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="simOp"><span>Frente operacional</span></label>
+              <select id="simOp" onchange="calcSim()">
+                <option value="1">Recebimento / Liberação de Contêiner</option>
+                <option value="1.22">Vistoria + Oficina de Reparo Coberta</option>
+                <option value="1.15">Armazenagem / Estufagem</option>
+                <option value="1.3">Operação Break Bulk / Carga Projeto</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="simVol"><span>Movimentações previstas no turno</span><span class="mono" id="lblVol">90 unid.</span></label>
+              <input type="range" id="simVol" min="20" max="220" step="5" value="90" oninput="calcSim()">
+            </div>
+            <div class="field">
+              <label for="simRs"><span>Reach Stackers ativos no turno</span><span class="mono" id="lblRs">3 ativos</span></label>
+              <input type="range" id="simRs" min="1" max="3" step="1" value="3" oninput="calcSim()">
+            </div>
+          </div>
+
+          <div class="sim-result" aria-live="polite">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <strong style="font-size:1rem">Diagnóstico Simulado do Turno</strong>
+              <span class="pill ex" id="simBadge">Exemplo · Operação estável</span>
+            </div>
+            <div class="sim-metrics">
+              <div class="sim-box"><span>Tempo médio projetado</span><strong class="mono" id="outTempo">24 min</strong></div>
+              <div class="sim-box"><span>Uso dos Reach Stackers</span><strong class="mono" id="outUso">75%</strong></div>
+              <div class="sim-box"><span>Capacidade livre no turno</span><strong class="mono" id="outFolga">30 unid.</strong></div>
+              <div class="sim-box"><span>Risco de fila no gate</span><strong id="outRisco">Baixo</strong></div>
+            </div>
+            <p id="outRec" style="font-size:.86rem;color:var(--tx2)">Dentro da referência de 26 min do Terminal Itapoá. Janelas balanceadas sem necessidade de remanejamento.</p>
+            <a id="simWaBtn" class="btn btn-pri" href="https://wa.me/5547991722080" target="_blank" rel="noopener" data-track-event="cta_whatsapp_simulador">
+              Validar este cockpit com a Propus no WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 4: INTEGRAÇÃO ERP/TOS -->
+      <section id="tab-arquitetura" class="panel" aria-label="Integração e Arquitetura">
+        <div class="sec-head">
+          <h3>Como o Cockpit se Conecta à Operação Real da DEEP</h3>
+          <p>Arquitetura modular sem mexer na estabilidade do TOS/WMS/ERP atual.</p>
+        </div>
+        <div class="arch-grid">
+          <div class="card">
+            <h4>1. Leitura Segura</h4>
+            <p style="font-size:.85rem;color:var(--tx2)">Prioridade para API oficial ou exportação estruturada (CSV/JSON) do TOS/WMS/ERP, sempre com permissão técnica formal e trilha de auditoria.</p>
+          </div>
+          <div class="card">
+            <h4>2. Perfis & LGPD</h4>
+            <p style="font-size:.85rem;color:var(--tx2)">Visão separada por função: Diretoria (8 unidades), Gerência de Terminal (Itapoá/Itajaí), Supervisão de Gate, Oficina e SGI/ISO 9001.</p>
+          </div>
+          <div class="card">
+            <h4>3. Evolução por Etapas</h4>
+            <p style="font-size:.85rem;color:var(--tx2)">Começa pelo piloto no Terminal Itapoá (gate + pátio + alertas no celular) e escala para Itajaí, Santos, Lençóis Paulista e Rio de Janeiro.</p>
+          </div>
+        </div>
+
+        <details>
+          <summary>Os números mostrados nesta prévia são reais da DEEP Logística?</summary>
+          <p>Os dados institucionais (+900 colaboradores, 8 unidades, ISO 9001:2015, 26 min e 3 reach stackers em Itapoá, 7.800 m² de armazém, 25 min e 5 reach stackers em Itajaí) são públicos do site oficial deeplogistica.com.br. Todos os números de fila, ocupação e alertas marcados com o selo <strong>Exemplo</strong> são ilustrativos para demonstração visual.</p>
+        </details>
+        <details>
+          <summary>A Propus tem acesso ao sistema interno da DEEP hoje?</summary>
+          <p>Não. Esta é uma prévia demonstrativa criada exclusivamente com dados públicos. Qualquer integração com TOS, WMS ou ERP só acontece mediante autorização formal e escopo técnico definido com a equipe da DEEP.</p>
+        </details>
+        <details>
+          <summary>Como solicitar um piloto adaptado para a DEEP Logística?</summary>
+          <p>Fale diretamente com Ricardo Rückert (Propus · Engenharia de Prompt e IA Especializada) pelo WhatsApp (47) 99172-2080 para uma conversa objetiva de 15 minutos.</p>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot-inner">
+        <div>
+          <strong>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida</strong><br>
+          <span>Prévia demonstrativa sem vínculo comercial ativo · Contatos públicos DEEP: comercial@deeplogistica.com.br · (49) 99967-0844</span>
+        </div>
+        <div class="foot-links">
+          <button class="link-btn" onclick="document.getElementById('modalTermos').classList.add('open')">Termos da prévia</button>
+          <a class="btn btn-sm btn-pri" href="https://wa.me/5547991722080" target="_blank" rel="noopener" data-track-event="cta_whatsapp_rodape">WhatsApp Propus</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="modal-bg" id="modalTermos" role="dialog" aria-modal="true" aria-labelledby="termosTitle" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal">
+      <h3 id="termosTitle">Termos da Prévia Exclusiva</h3>
+      <p>Este protótipo foi desenvolvido por <strong>Propus · Ricardo Rückert (propus.ia.br)</strong> exclusivamente para demonstração conceitual à diretoria da DEEP Logística.</p>
+      <p>Conteúdo protegido pela Lei 9.610/98 (Direitos Autorais). É proibida a reprodução, cópia de código ou uso comercial sem autorização expressa.</p>
+      <p>Todos os dados institucionais são provenientes de fontes públicas verificadas; indicadores marcados como "Exemplo" são puramente ilustrativos.</p>
+      <button class="btn btn-pri" onclick="document.getElementById('modalTermos').classList.remove('open')">Fechar</button>
+    </div>
+  </div>
+
+  <script>
+    function openTab(id){
+      document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active')});
+      document.querySelectorAll('.tab').forEach(function(t){
+        var on = t.getAttribute('data-tab')===id;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      var el = document.getElementById('tab-'+id);
+      if(el) el.classList.add('active');
+    }
+
+    function toggleAlert(id, btn){
+      var row = document.querySelector('[data-alert="'+id+'"]');
+      if(!row) return;
+      var done = row.classList.toggle('ok');
+      btn.textContent = done ? 'Resolvido' : 'Confirmar ação';
+    }
+
+    function filterGate(status, btn){
+      document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('active')});
+      btn.classList.add('active');
+      document.querySelectorAll('#gateBody tr').forEach(function(tr){
+        tr.style.display = (status==='todos' || tr.getAttribute('data-st')===status) ? '' : 'none';
+      });
+    }
+
+    function syncTerminal(){
+      var term = document.getElementById('simTerminal').value;
+      var rs = document.getElementById('simRs');
+      var lblBase = document.getElementById('lblBase');
+      if(term==='itajai'){
+        rs.max = '5'; rs.value = '5';
+        lblBase.textContent = 'Ref. oficial: 25 min';
+      }else{
+        rs.max = '3'; rs.value = '3';
+        lblBase.textContent = 'Ref. oficial: 26 min';
+      }
+    }
+
+    function calcSim(){
+      var term = document.getElementById('simTerminal').value;
+      var mult = parseFloat(document.getElementById('simOp').value || '1');
+      var vol = parseInt(document.getElementById('simVol').value || '90', 10);
+      var rs = parseInt(document.getElementById('simRs').value || '3', 10);
+      document.getElementById('lblVol').textContent = vol + ' unid.';
+      document.getElementById('lblRs').textContent = rs + (rs===1 ? ' ativo' : ' ativos');
+
+      var baseMin = term==='itajai' ? 25 : 26;
+      var capPerRs = term==='itajai' ? 44 : 40;
+      var capTotal = Math.max(1, Math.round((rs * capPerRs) / mult));
+      var uso = Math.min(140, Math.round((vol / capTotal) * 100));
+      var folga = Math.max(0, capTotal - vol);
+      var tempo = Math.round(baseMin * (uso <= 80 ? (0.88 + uso*0.0016) : (1.0 + (uso-80)*0.015)) * (mult > 1.1 ? 1.06 : 1));
+
+      var risco = 'Baixo', badge = 'Exemplo · Operação estável', rec = 'Dentro da referência oficial ('+baseMin+' min). Janelas equilibradas sem gargalo previsto.';
+      if(uso > 100){
+        risco = 'Alto'; badge = 'Exemplo · Alerta de fila';
+        rec = 'Volume acima da capacidade dos '+rs+' reach stackers. Recomenda-se redistribuir janelas ou acionar equipamento de contingência.';
+      }else if(uso > 82){
+        risco = 'Moderado'; badge = 'Exemplo · Atenção no pico';
+        rec = 'Ocupação próxima ao limite ('+uso+'%). Antecipar triagem documental no gate evita ultrapassar '+baseMin+' min.';
+      }
+
+      document.getElementById('outTempo').textContent = tempo + ' min';
+      document.getElementById('outUso').textContent = uso + '%';
+      document.getElementById('outFolga').textContent = folga + ' unid.';
+      document.getElementById('outRisco').textContent = risco;
+      document.getElementById('simBadge').textContent = badge;
+      document.getElementById('outRec').textContent = rec;
+
+      var tName = term==='itajai' ? 'Itajaí' : 'Itapoá';
+      var msg = 'Olá Ricardo, testei o simulador do Cockpit DEEP Logística ('+tName+': '+vol+' movs, '+rs+' reach stackers, tempo projetado '+tempo+' min) e quero conversar sobre um piloto.';
+      document.getElementById('simWaBtn').href = 'https://wa.me/5547991722080?text=' + encodeURIComponent(msg);
+    }
+
+    // Gancho pronto para GA4 / Google Ads
+    document.addEventListener('click', function(e){
+      var el = e.target.closest('[data-track-event]');
+      if(el && window.dataLayer){ window.dataLayer.push({event: el.getAttribute('data-track-event')}); }
+    });
+    calcSim();
+  </script>
+  <script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
+</body>
+</html>
