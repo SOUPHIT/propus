@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style id="propus-shield-v1-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable],[contenteditable] *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EPR%C3%89VIA EXCLUSIVA %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important}@media print{body *{display:none!important}body::before{content:"Prévia exclusiva protegida — Propus (propus.ia.br) · Lei 9.610/98 · Reprodução e impressão não autorizadas.";display:block!important;padding:40px;font-family:sans-serif;font-size:16px;color:#111}}</style>
-<link rel="stylesheet" href="cockpit.css?v=20261230a">
+<link rel="stylesheet" href="cockpit.css?v=20261230b">
 </head>
 <body>
 <div class="propus-shield-wm" aria-hidden="true"></div>
@@ -66,7 +66,10 @@
       </div>
     </div>
     <nav class="tabs" role="tablist" aria-label="Seções do cockpit">
-      <button type="button" role="tab" class="tab active" data-tab="hoje" aria-selected="true" aria-controls="panel-hoje">Hoje</button>
+      <button type="button" role="tab" class="tab active" data-tab="rede" aria-selected="true" aria-controls="panel-rede">Rede de indicações <span class="badge" id="navReact" hidden>0</span></button>
+      <button type="button" role="tab" class="tab" data-tab="pnm" aria-selected="false" aria-controls="panel-pnm">Grupo PNM</button>
+      <button type="button" role="tab" class="tab" data-tab="digital" aria-selected="false" aria-controls="panel-digital">Mercado digital</button>
+      <button type="button" role="tab" class="tab" data-tab="hoje" aria-selected="false" aria-controls="panel-hoje">Hoje</button>
       <button type="button" role="tab" class="tab" data-tab="midia" aria-selected="false" aria-controls="panel-midia">Mídia</button>
       <button type="button" role="tab" class="tab" data-tab="conteudo" aria-selected="false" aria-controls="panel-conteudo">Conteúdo</button>
       <button type="button" role="tab" class="tab" data-tab="funil" aria-selected="false" aria-controls="panel-funil">Funil <span class="badge" id="navDue" hidden>0</span></button>
@@ -76,7 +79,55 @@
   </header>
 
   <main class="content">
-    <section class="panel" id="panel-hoje" role="tabpanel" aria-label="Hoje">
+    <section class="panel" id="panel-rede" role="tabpanel" aria-label="Rede de indicações">
+      <div class="hero-card">
+        <p class="kicker">PAINEL PRINCIPAL · REDE DE INDICAÇÕES</p>
+        <h1>Quem indica, quem foi indicado e quem reativar.</h1>
+        <p class="quote">Os negócios chegam pela rede de contatos e pelas indicações de clientes atuais. Aqui você acompanha essa rede sem depender de anúncios.</p>
+      </div>
+      <div class="sec-head"><div class="chips" id="contactFilters" role="group" aria-label="Filtrar contatos"></div>
+        <div class="btn-row"><button type="button" class="btn btn-primary" id="addContactBtn" data-track="rede_novo_contato">+ Novo contato</button><button type="button" class="btn btn-ghost" id="exportRedeBtn">Exportar rede (CSV)</button></div></div>
+      <div class="kpi-grid" id="redeKpis"></div>
+      <div class="grid-2">
+        <div class="card"><h2>Reativar relacionamentos</h2><p class="muted-xs">Contatos e clientes sem conversa há mais tempo que o intervalo definido, ou com retorno marcado para hoje ou antes.</p><div id="reactList" class="stack"></div></div>
+        <div class="card"><h2>Maiores indicadores</h2><p class="muted-xs">Quem mais indicou pessoas, incluindo indicações de cliente para cliente.</p><div id="topReferrers" class="stack"></div></div>
+      </div>
+      <div class="grid-2">
+        <div class="card"><h2>Receita por fonte de indicação</h2><p class="muted-xs">Soma dos valores fechados, agrupados por quem indicou e por fonte.</p><div id="revBySource" class="stack"></div></div>
+        <div class="card"><h2>Mapa de indicações</h2><p class="muted-xs">Quem indicou quem.</p><div id="referralMap" class="stack"></div></div>
+      </div>
+      <div class="card"><h2>Contatos da rede</h2>
+        <label class="sr-only" for="contactSearch">Buscar contato</label><input type="search" id="contactSearch" placeholder="Buscar por nome, empresa ou observação" style="margin-bottom:.7rem">
+        <div id="contactsList" class="stack"></div></div>
+    </section>
+
+    <section class="panel" id="panel-pnm" role="tabpanel" aria-label="Grupo PNM" hidden>
+      <div class="sec-head"><div><p class="kicker">GRUPO PNM</p><h2>Engajamento, interesse e oferta no grupo</h2></div></div>
+      <div class="card"><div class="grid-2-sm">
+        <label>Participantes do grupo<input type="number" min="0" id="pnmMembers" inputmode="numeric"></label>
+        <label>Fonte do número<input type="text" id="pnmMembersSrc" readonly></label></div>
+        <p class="muted-xs">Referência informada: cerca de 2.000 participantes. Ajuste quando tiver a contagem atual.</p></div>
+      <div class="kpi-grid" id="pnmKpis"></div>
+      <div class="sec-head"><h3>Agenda de conteúdo e engajamento do grupo</h3><button type="button" class="btn btn-primary" id="addPnmPostBtn">+ Nova ação no grupo</button></div>
+      <div id="pnmAgenda" class="stack" style="margin-bottom:1rem"></div>
+      <div class="sec-head"><h3>Captura de interesse</h3><button type="button" class="btn btn-primary" id="addInterestBtn">+ Novo interessado</button></div>
+      <div id="interestList" class="stack" style="margin-bottom:1rem"></div>
+      <div class="sec-head"><h3>Ofertas pagas no grupo (Pix / checkout)</h3><button type="button" class="btn btn-primary" id="addOfferBtn">+ Nova oferta</button></div>
+      <p class="muted-xs">Cadastre produto, mentoria ou encontro. Preço, link de Pix/checkout e vagas ficam em branco até você definir. Nenhum preço ou resultado foi preenchido.</p>
+      <div id="offersList" class="grid-cards"></div>
+      <div class="card" style="margin-top:1rem"><h3>Caminho até a oferta paga</h3><ol class="path"><li>Conteúdo útil no grupo (agenda acima)</li><li>Chamada para demonstrar interesse</li><li>Interessado registrado e conversa no WhatsApp</li><li>Oferta com Pix ou checkout</li><li>Participante confirmado e pós-venda com pedido de indicação</li></ol></div>
+    </section>
+
+    <section class="panel" id="panel-digital" role="tabpanel" aria-label="Clientes do mercado digital" hidden>
+      <div class="sec-head"><div><p class="kicker">CLIENTES DO MERCADO DIGITAL</p><h2>Clientes que vendem cursos e produtos online</h2></div>
+        <button type="button" class="btn btn-primary" id="addDigitalBtn">+ Novo cliente</button></div>
+      <p class="muted-xs">Para esses clientes, site, checkout e funil fazem sentido porque vendem com compra por impulso. Registre as necessidades e as oportunidades de parceria.</p>
+      <div class="kpi-grid" id="digitalKpis"></div>
+      <div class="chips" id="digitalFilters" role="group" aria-label="Filtrar por necessidade"></div>
+      <div id="digitalList" class="stack"></div>
+    </section>
+
+    <section class="panel" id="panel-hoje" role="tabpanel" aria-label="Hoje" hidden>
       <div class="hero-card">
         <p class="kicker">PRIORIDADES DE HOJE</p>
         <h1 id="helloTitle">Bom dia, João Adolfo.</h1>
@@ -116,13 +167,14 @@
     </section>
 
     <section class="panel" id="panel-funil" role="tabpanel" aria-label="Funil" hidden>
-      <div class="sec-head"><div><p class="kicker">FUNIL DE LEADS</p><h2>Simuladores do site → conversa → proposta</h2></div>
+      <div class="sec-head"><div><p class="kicker">FUNIL DE LEADS</p><h2>Indicações, PNM, rede, mídia e site → conversa → proposta</h2></div>
         <div class="btn-row"><button type="button" class="btn btn-primary" id="addLeadBtn" data-track="lead_novo">+ Novo lead</button><button type="button" class="btn btn-ghost" id="importLeadBtn">Importar do site</button></div></div>
-      <p class="muted-xs">Os simuladores do site enviam o pedido pelo WhatsApp. Registre aqui cada contato (ou importe o texto recebido) para acompanhar etapa, valor e retorno.</p>
+      <p class="muted-xs">As indicações e a rede são as fontes principais. Mídia e simuladores do site entram como fontes secundárias. Registre cada contato com a fonte para acompanhar etapa, valor e retorno.</p>
       <div class="funnel-bars" id="funnelBars"></div>
       <div class="filters-row">
         <label class="sr-only" for="leadSearch">Buscar lead</label><input type="search" id="leadSearch" placeholder="Buscar por nome ou observação">
         <label class="sr-only" for="leadOrigin">Origem</label><select id="leadOrigin"><option value="">Todas as origens</option></select>
+        <label class="sr-only" for="leadFonte">Fonte</label><select id="leadFonte"><option value="">Todas as fontes</option></select>
         <label class="sr-only" for="leadStage">Etapa</label><select id="leadStage"><option value="">Todas as etapas</option></select>
       </div>
       <div id="leadsList" class="stack"></div>
@@ -155,6 +207,63 @@
   </footer>
 </div>
 
+<dialog class="modal" id="contactModal" aria-labelledby="contactModalTitle"><form method="dialog" id="contactForm" class="stack-form">
+  <div class="modal-head"><h3 id="contactModalTitle">Novo contato</h3><button type="button" class="icon-close" data-close aria-label="Fechar">✕</button></div>
+  <input type="hidden" id="contactId">
+  <label>Nome<input type="text" id="contactName" required maxlength="80"></label>
+  <div class="grid-2-sm"><label>Empresa<input type="text" id="contactCompany" maxlength="80"></label><label>WhatsApp (com DDD)<input type="tel" id="contactPhone" maxlength="20"></label></div>
+  <div class="grid-2-sm"><label>Tipo<select id="contactType"><option value="cliente">Cliente atual</option><option value="excliente">Ex-cliente</option><option value="parceiro">Parceiro / contato da rede</option><option value="indicado">Pessoa indicada</option></select></label><label>Indicado por<select id="contactReferrer"><option value="">— ninguém / não se aplica —</option></select></label></div>
+  <div class="grid-2-sm"><label>Último contato<input type="date" id="contactLast"></label><label>Próximo retorno<input type="date" id="contactFollow"></label></div>
+  <div class="grid-2-sm"><label>Reativar após (dias sem contato)<input type="number" min="1" id="contactInterval" value="90" inputmode="numeric"></label><label>Receita gerada (R$)<input type="number" min="0" step="0.01" id="contactRevenue" inputmode="decimal"></label></div>
+  <label>Observações<textarea id="contactNotes" rows="2" maxlength="400"></textarea></label>
+  <div class="btn-row end"><button type="button" class="btn btn-danger" id="deleteContactBtn" hidden>Excluir</button><button type="submit" class="btn btn-primary">Salvar</button></div>
+</form></dialog>
+
+<dialog class="modal" id="pnmPostModal" aria-labelledby="pnmPostTitle"><form method="dialog" id="pnmPostForm" class="stack-form">
+  <div class="modal-head"><h3 id="pnmPostTitle">Ação no grupo PNM</h3><button type="button" class="icon-close" data-close aria-label="Fechar">✕</button></div>
+  <input type="hidden" id="pnmPostId">
+  <label>Tema / ação<input type="text" id="pnmPostName" required maxlength="140"></label>
+  <div class="grid-2-sm"><label>Data<input type="date" id="pnmPostDate"></label><label>Formato<select id="pnmPostFormat"><option>Enquete</option><option>Áudio</option><option>Texto</option><option>Vídeo curto</option><option>Live / encontro</option><option>Aviso de oferta</option></select></label></div>
+  <label>Objetivo<select id="pnmPostGoal"><option value="engajar">Engajar o grupo</option><option value="interesse">Captar interesse</option><option value="oferta">Apresentar oferta</option></select></label>
+  <label>Situação<select id="pnmPostStatus"><option value="planejada">Planejada</option><option value="publicada">Publicada</option></select></label>
+  <div class="btn-row end"><button type="button" class="btn btn-danger" id="deletePnmPostBtn" hidden>Excluir</button><button type="submit" class="btn btn-primary">Salvar</button></div>
+</form></dialog>
+
+<dialog class="modal" id="interestModal" aria-labelledby="interestTitle"><form method="dialog" id="interestForm" class="stack-form">
+  <div class="modal-head"><h3 id="interestTitle">Interessado do grupo PNM</h3><button type="button" class="icon-close" data-close aria-label="Fechar">✕</button></div>
+  <input type="hidden" id="interestId">
+  <label>Nome<input type="text" id="interestName" required maxlength="80"></label>
+  <div class="grid-2-sm"><label>WhatsApp<input type="tel" id="interestPhone" maxlength="20"></label><label>Data<input type="date" id="interestDate"></label></div>
+  <label>Interesse em<select id="interestOffer"><option value="">— a definir —</option></select></label>
+  <label>Situação<select id="interestStatus"><option value="interessado">Demonstrou interesse</option><option value="conversa">Em conversa</option><option value="pagou">Pagou</option><option value="desistiu">Desistiu</option></select></label>
+  <label>Observações<textarea id="interestNotes" rows="2" maxlength="400"></textarea></label>
+  <div class="btn-row end"><button type="button" class="btn btn-danger" id="deleteInterestBtn" hidden>Excluir</button><button type="submit" class="btn btn-primary">Salvar</button></div>
+</form></dialog>
+
+<dialog class="modal" id="offerModal" aria-labelledby="offerTitle"><form method="dialog" id="offerForm" class="stack-form">
+  <div class="modal-head"><h3 id="offerTitle">Oferta no grupo PNM</h3><button type="button" class="icon-close" data-close aria-label="Fechar">✕</button></div>
+  <input type="hidden" id="offerId">
+  <label>Nome da oferta<input type="text" id="offerName" required maxlength="120"></label>
+  <div class="grid-2-sm"><label>Tipo<select id="offerType"><option>Produto</option><option>Mentoria</option><option>Encontro</option></select></label><label>Preço (R$)<input type="number" min="0" step="0.01" id="offerPrice" placeholder="a definir" inputmode="decimal"></label></div>
+  <div class="grid-2-sm"><label>Pagamento<select id="offerPay"><option>Pix</option><option>Checkout</option><option>Pix ou checkout</option><option>A definir</option></select></label><label>Vagas<input type="number" min="0" id="offerSlots" placeholder="a definir" inputmode="numeric"></label></div>
+  <label>Link de Pix / checkout<input type="url" id="offerLink" placeholder="https://"></label>
+  <label>Data prevista<input type="date" id="offerDate"></label>
+  <label>Situação<select id="offerStatus"><option value="rascunho">Rascunho</option><option value="aberta">Aberta no grupo</option><option value="encerrada">Encerrada</option></select></label>
+  <div class="btn-row end"><button type="button" class="btn btn-danger" id="deleteOfferBtn" hidden>Excluir</button><button type="submit" class="btn btn-primary">Salvar</button></div>
+</form></dialog>
+
+<dialog class="modal" id="digitalModal" aria-labelledby="digitalTitle"><form method="dialog" id="digitalForm" class="stack-form">
+  <div class="modal-head"><h3 id="digitalModalTitle">Cliente do mercado digital</h3><button type="button" class="icon-close" data-close aria-label="Fechar">✕</button></div>
+  <input type="hidden" id="digitalId">
+  <label>Cliente / empresa<input type="text" id="digitalName" required maxlength="100"></label>
+  <div class="grid-2-sm"><label>O que vende<select id="digitalSells"><option>Curso online</option><option>Produto digital</option><option>Produto físico online</option><option>Mentoria</option><option>Outro</option></select></label><label>WhatsApp<input type="tel" id="digitalPhone" maxlength="20"></label></div>
+  <fieldset class="needs"><legend>Necessidades</legend><label><input type="checkbox" value="checkout" id="needCheckout"> Checkout</label><label><input type="checkbox" value="funil" id="needFunil"> Funil</label><label><input type="checkbox" value="site" id="needSite"> Site</label><label><input type="checkbox" value="outro" id="needOutro"> Outro</label></fieldset>
+  <label>Oportunidade de parceria<select id="digitalPartner"><option value="nenhuma">Nenhuma por enquanto</option><option value="indicacao">Pode indicar clientes</option><option value="parceria">Parceria / indicação mútua</option><option value="conteudo">Conteúdo ou palestra conjunta</option><option value="andamento">Parceria em andamento</option></select></label>
+  <label>Próximo contato<input type="date" id="digitalFollow"></label>
+  <label>Observações<textarea id="digitalNotes" rows="2" maxlength="400"></textarea></label>
+  <div class="btn-row end"><button type="button" class="btn btn-danger" id="deleteDigitalBtn" hidden>Excluir</button><button type="submit" class="btn btn-primary">Salvar</button></div>
+</form></dialog>
+
 <dialog class="modal" id="mediaModal" aria-labelledby="mediaModalTitle"><form method="dialog" id="mediaForm" class="stack-form">
   <div class="modal-head"><h3 id="mediaModalTitle">Nova aparição</h3><button type="button" class="icon-close" data-close aria-label="Fechar">✕</button></div>
   <input type="hidden" id="mediaId">
@@ -172,7 +281,8 @@
   <input type="hidden" id="leadId">
   <label>Nome<input type="text" id="leadName" required maxlength="80"></label>
   <div class="grid-2-sm"><label>WhatsApp (com DDD)<input type="tel" id="leadPhone" maxlength="20" placeholder="44 9xxxx-xxxx"></label><label>Valor estimado (R$)<input type="number" id="leadValue" min="0" step="0.01" inputmode="decimal"></label></div>
-  <label>Origem<select id="leadOriginF"></select></label>
+  <div class="grid-2-sm"><label>Fonte<select id="leadFonteF"></select></label><label>Simulador / assunto<select id="leadOriginF"></select></label></div>
+  <label>Indicado por<select id="leadReferrerF"><option value="">— ninguém / não se aplica —</option></select></label>
   <label>Etapa<select id="leadStageF"></select></label>
   <label>Próximo retorno<input type="date" id="leadFollow"></label>
   <label>Observações<textarea id="leadNotes" rows="3" maxlength="600"></textarea></label>
@@ -225,7 +335,7 @@
 
 <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 
-<script src="cockpit.js?v=20261230a" defer></script>
+<script src="cockpit.js?v=20261230b" defer></script>
 <script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
 </body>
 </html>

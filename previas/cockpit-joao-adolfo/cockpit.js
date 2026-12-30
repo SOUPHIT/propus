@@ -66,6 +66,7 @@ const SEED_POSTS = [
   { id: 'sp3', title: 'Copom de janeiro: efeito da Selic no crédito e nas parcelas', date: '2027-01-28', format: 'Reel', theme: 'selic', status: 'ideia', seed: true },
   { id: 'sp4', title: 'Valuation por múltiplos: quanto vale a sua empresa?', date: '2027-02-04', format: 'Carrossel', theme: 'estrutura', status: 'ideia', seed: true }
 ];
+const FONTES = { indicacao: 'Indicação', pnm: 'Grupo PNM', rede: 'Rede de contatos', midia: 'Mídia', site: 'Site (simuladores)' };
 const ORIGINS = { consultoria: 'Termômetro de Saúde / Consultoria', valuation: 'Simulador de Valuation', credito: 'Crédito, Renegociação & Factoring', imprensa: 'Imprensa, Palestras & Perícia', outro: 'Outro canal' };
 const ORIGIN_LINE = { consultoria: 'modulus_emp', valuation: 'modulus_emp', credito: 'modulus_cap', imprensa: 'palestras' };
 const STAGES = [['novo', 'Novo'], ['contato', 'Em contato'], ['reuniao', 'Reunião marcada'], ['proposta', 'Proposta enviada'], ['fechado', 'Fechado'], ['perdido', 'Perdido']];
@@ -81,7 +82,7 @@ const TEMPLATES = {
 const LINES = [['modulus_emp', 'Modulus Empresarial'], ['modulus_cap', 'Modulus Capital'], ['pericia', 'Perícia judicial'], ['palestras', 'Palestras']];
 
 /* ---------- Estado ---------- */
-const defaults = () => ({ v: 1, media: SEED_MEDIA.map((m) => ({ ...m })), mediaEdits: {}, leads: [], posts: SEED_POSTS.map((p) => ({ ...p })), revenue: [], goals: {}, reels: {}, followers: {} });
+const defaults = () => ({ v: 1, media: SEED_MEDIA.map((m) => ({ ...m })), mediaEdits: {}, leads: [], posts: SEED_POSTS.map((p) => ({ ...p })), revenue: [], goals: {}, reels: {}, followers: {}, contacts: [], pnm: { members: 2000, membersEdited: false, posts: [], interests: [], offers: [] }, digital: [] });
 let state = defaults();
 function load() {
   try { const s = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); if (s && typeof s === 'object') state = Object.assign(defaults(), s); } catch (_) { state = defaults(); }
@@ -132,6 +133,8 @@ function renderHoje() {
     '<div class="kpi" style="cursor:default"><span>Valor em negociação</span><strong>' + (open.length ? fmtBRL(pipeline) : '—') + '</strong><small>soma dos valores estimados dos leads em aberto</small></div>';
   const acts = [];
   due.forEach((l) => acts.push({ cls: l.follow < todayISO() ? 'bad' : 'warn', text: 'Retornar ' + l.name + ' (' + (ORIGINS[l.origin] || '') + ') — previsto para ' + fmtDate(l.follow) + '.', tab: 'funil', btn: 'Ver lead' }));
+  const react = typeof reactivationList === 'function' ? reactivationList() : [];
+  if (react.length) acts.unshift({ cls: 'warn', text: react.length + ' relacionamento(s) da rede para reativar ou retornar.', tab: 'rede', btn: 'Abrir rede' });
   const novos = state.leads.filter((l) => l.stage === 'novo');
   if (novos.length) acts.push({ cls: 'warn', text: novos.length + ' lead(s) novo(s) aguardando primeiro contato.', tab: 'funil', btn: 'Abrir funil' });
   up.filter((m) => m.date && daysBetween(todayISO(), m.date) <= 3).forEach((m) => acts.push({ cls: '', text: 'Aparição em ' + m.vehicle + ' em ' + fmtDate(m.date) + ': ' + m.topic + '. Prepare os números-chave.', tab: 'midia', btn: 'Ver agenda' }));
@@ -184,10 +187,10 @@ function renderFunil() {
   const counts = STAGES.map((s) => [s[0], s[1], state.leads.filter((l) => l.stage === s[0]).length]);
   $('funnelBars').innerHTML = counts.map((c) => '<button type="button" class="fstep" data-stage-filter="' + c[0] + '"><strong>' + c[2] + '</strong><span>' + c[1] + '</span></button>').join('');
   const q = ($('leadSearch').value || '').toLowerCase(); const fo = $('leadOrigin').value; const fs = $('leadStage').value;
-  const list = state.leads.filter((l) => (!q || (l.name + ' ' + (l.notes || '')).toLowerCase().includes(q)) && (!fo || l.origin === fo) && (!fs || l.stage === fs));
+  const list = state.leads.filter((l) => (!q || (l.name + ' ' + (l.notes || '')).toLowerCase().includes(q)) && (!fo || l.origin === fo) && (!fs || l.stage === fs) && (!$('leadFonte').value || (l.fonte || 'site') === $('leadFonte').value));
   const t = todayISO();
   $('leadsList').innerHTML = list.length ? list.map((l) => { const due = l.follow && l.follow <= t && !['fechado', 'perdido'].includes(l.stage); const idx = STAGES.findIndex((s) => s[0] === l.stage); const next = idx >= 0 && idx < 4 ? STAGES[idx + 1] : null;
-    return '<div class="item' + (due ? ' alert bad' : '') + '"><div class="item-head"><h4>' + esc(l.name) + '</h4><span class="tag ' + (l.stage === 'fechado' ? 'tag-real' : l.stage === 'perdido' ? 'tag-bad' : 'tag-user') + '">' + STAGE_LABEL[l.stage] + '</span></div><p>' + esc(ORIGINS[l.origin] || '') + (l.value ? ' · ' + fmtBRL(l.value) : ' · valor não informado') + (l.phone ? ' · ' + esc(l.phone) : '') + '</p><p class="meta">Retorno: ' + (l.follow ? fmtDate(l.follow) + (due ? ' · pendente' : '') : 'não definido') + '</p>' + (l.notes ? '<p>' + esc(l.notes) + '</p>' : '') + '<div class="item-actions"><button type="button" class="btn btn-primary btn-sm" data-wa-lead="' + esc(l.id) + '" data-track="lead_whatsapp">WhatsApp · ' + STAGE_LABEL[l.stage] + '</button>' + (next ? '<button type="button" class="btn btn-ghost btn-sm" data-advance-lead="' + esc(l.id) + '">Avançar → ' + next[1] + '</button>' : '') + '<button type="button" class="btn btn-ghost btn-sm" data-edit-lead="' + esc(l.id) + '">Editar</button></div></div>'; }).join('') : '<div class="empty">' + (state.leads.length ? 'Nenhum lead neste filtro.' : 'Nenhum lead registrado ainda. Cadastre os contatos que chegarem pelos simuladores do site ou pelo WhatsApp.') + '</div>';
+    return '<div class="item' + (due ? ' alert bad' : '') + '"><div class="item-head"><h4>' + esc(l.name) + '</h4><span class="tag ' + (l.stage === 'fechado' ? 'tag-real' : l.stage === 'perdido' ? 'tag-bad' : 'tag-user') + '">' + STAGE_LABEL[l.stage] + '</span></div><p>' + esc(l.fonte ? FONTES[l.fonte] + ' · ' : '') + (ORIGINS[l.origin] || '') + (l.referrerName ? ' · indicado por ' + esc(l.referrerName) : '') + (l.value ? ' · ' + fmtBRL(l.value) : ' · valor não informado') + (l.phone ? ' · ' + esc(l.phone) : '') + '</p><p class="meta">Retorno: ' + (l.follow ? fmtDate(l.follow) + (due ? ' · pendente' : '') : 'não definido') + '</p>' + (l.notes ? '<p>' + esc(l.notes) + '</p>' : '') + '<div class="item-actions"><button type="button" class="btn btn-primary btn-sm" data-wa-lead="' + esc(l.id) + '" data-track="lead_whatsapp">WhatsApp · ' + STAGE_LABEL[l.stage] + '</button>' + (next ? '<button type="button" class="btn btn-ghost btn-sm" data-advance-lead="' + esc(l.id) + '">Avançar → ' + next[1] + '</button>' : '') + '<button type="button" class="btn btn-ghost btn-sm" data-edit-lead="' + esc(l.id) + '">Editar</button></div></div>'; }).join('') : '<div class="empty">' + (state.leads.length ? 'Nenhum lead neste filtro.' : 'Nenhum lead registrado ainda. Cadastre os contatos que chegarem pelos simuladores do site ou pelo WhatsApp.') + '</div>';
   $('templatesList').innerHTML = STAGES.map((s) => '<div class="item"><div class="item-head"><h4>' + s[1] + '</h4><button type="button" class="btn btn-ghost btn-sm" data-copy-tpl="' + s[0] + '">Copiar</button></div><p>' + esc(TEMPLATES[s[0]].replace('{nome}', '[nome]').replace('{origem}', '[simulador]')) + '</p></div>').join('');
 }
 function leadMessage(l) { return (TEMPLATES[l.stage] || TEMPLATES.novo).replace('{nome}', l.name || '').replace('{origem}', ORIGINS[l.origin] || 'site'); }
@@ -214,7 +217,7 @@ function renderReceita() {
   $('revenueEntries').innerHTML = ents.length ? ents.map((r) => '<div class="item"><div class="item-head"><h4>' + esc((LINES.find((l) => l[0] === r.line) || [])[1] || r.line) + '</h4><strong>' + fmtBRL(r.value) + '</strong></div><p class="meta">' + fmtDate(r.date) + '</p>' + (r.desc ? '<p>' + esc(r.desc) + '</p>' : '') + '<div class="item-actions"><button type="button" class="btn btn-danger btn-sm" data-del-rev="' + esc(r.id) + '">Excluir</button></div></div>').join('') : '<div class="empty">Nenhum lançamento neste mês.</div>';
 }
 
-function renderAll() { renderHoje(); renderMidia(); renderConteudo(); renderFunil(); renderJanelas(); renderReceita(); }
+function renderAll() { if (typeof renderRede === 'function') { renderRede(); renderPnm(); renderDigital(); } renderHoje(); renderMidia(); renderConteudo(); renderFunil(); renderJanelas(); renderReceita(); }
 
 /* ---------- CSV ---------- */
 function csvDownload(name, rows) {
@@ -225,7 +228,7 @@ function csvDownload(name, rows) {
 function exportMedia() { csvDownload('midia-joao-adolfo.csv', [['Veículo', 'Tema', 'Data', 'Hora', 'Situação', 'Link', 'Observações'], ...allMedia().map((m) => [m.vehicle, m.topic, m.date, m.time || '', m.status, m.link || '', m.notes || ''])]); }
 function exportAll() {
   const rows = [['Tipo', 'Data', 'Nome/Título', 'Linha/Origem', 'Etapa/Situação', 'Valor (R$)', 'Observações']];
-  state.leads.forEach((l) => rows.push(['Lead', l.created || '', l.name, ORIGINS[l.origin] || '', STAGE_LABEL[l.stage] || '', l.value || '', l.notes || '']));
+  state.leads.forEach((l) => rows.push(['Lead', l.created || '', l.name, (FONTES[l.fonte] || '') + ' / ' + (ORIGINS[l.origin] || '') + (l.referrerName ? ' / indicado por ' + l.referrerName : ''), STAGE_LABEL[l.stage] || '', l.value || '', l.notes || '']));
   allMedia().forEach((m) => rows.push(['Mídia', m.date || '', m.vehicle, m.topic, m.status, '', m.notes || '']));
   state.revenue.forEach((r) => rows.push(['Receita', r.date, (LINES.find((l) => l[0] === r.line) || [])[1] || r.line, '', '', r.value, r.desc || '']));
   state.posts.forEach((p) => rows.push(['Post', p.date || '', p.title, THEMES[p.theme] || '', p.status, '', p.format]));
@@ -239,6 +242,7 @@ function summaryText() {
   const month = todayISO().slice(0, 7); const rev = state.revenue.filter((r) => (r.date || '').slice(0, 7) === month).reduce((s, r) => s + (Number(r.value) || 0), 0);
   const nextEcon = ECON.filter((e) => !e.past && e.date >= todayISO()).sort((a, b) => a.date.localeCompare(b.date))[0];
   const L = ['Resumo do dia · ' + fmtDate(todayISO()) + ' · Cockpit João Adolfo', '',
+    '• Rede: ' + state.contacts.length + ' contato(s) · ' + (typeof reactivationList === 'function' ? reactivationList().length : 0) + ' para reativar',
     '• Leads em aberto: ' + open.length + (open.length ? ' (' + fmtBRL(open.reduce((s, l) => s + (Number(l.value) || 0), 0)) + ' em negociação)' : ''),
     '• Retornos pendentes: ' + due.length + (due.length ? ' — ' + due.map((l) => l.name).join(', ') : ''),
     '• Aparições agendadas: ' + up.length + (up.length ? ' — próxima: ' + up[0].vehicle + (up[0].date ? ' em ' + fmtDate(up[0].date) : '') : ''),
@@ -267,7 +271,9 @@ function editLead(id, preset) {
   $('leadModalTitle').textContent = l ? 'Editar lead' : 'Novo lead';
   $('leadId').value = l ? l.id : ''; $('leadName').value = l ? l.name : (p.name || ''); $('leadPhone').value = l ? (l.phone || '') : (p.phone || '');
   $('leadValue').value = l ? (l.value || '') : ''; $('leadOriginF').value = l ? l.origin : (p.origin || 'consultoria'); $('leadStageF').value = l ? l.stage : 'novo';
-  $('leadFollow').value = l ? (l.follow || '') : addDays(todayISO(), 1); $('leadNotes').value = l ? (l.notes || '') : (p.notes || '');
+  $('leadFollow').value = l ? (l.follow || '') : addDays(todayISO(), 1);
+  $('leadFonteF').value = l ? (l.fonte || 'site') : (p.fonte || 'indicacao');
+  fillReferrerSelect($('leadReferrerF'), l ? (l.referrerId || '') : (p.referrerId || '')); $('leadNotes').value = l ? (l.notes || '') : (p.notes || '');
   $('deleteLeadBtn').hidden = !l; openModal('leadModal');
 }
 function editPost(id, preset) {
@@ -329,7 +335,7 @@ function bind() {
   $('leadForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const id = $('leadId').value; const name = $('leadName').value.trim(); if (!name) return;
-    const data = { name, phone: $('leadPhone').value.trim(), value: Number($('leadValue').value) || 0, origin: $('leadOriginF').value, stage: $('leadStageF').value, follow: $('leadFollow').value, notes: $('leadNotes').value.trim() };
+    const data = { name, phone: $('leadPhone').value.trim(), value: Number($('leadValue').value) || 0, origin: $('leadOriginF').value, stage: $('leadStageF').value, follow: $('leadFollow').value, notes: $('leadNotes').value.trim(), fonte: $('leadFonteF').value, referrerId: $('leadReferrerF').value, referrerName: $('leadReferrerF').value ? $('leadReferrerF').selectedOptions[0].textContent : '' };
     if (id) Object.assign(state.leads.find((x) => x.id === id), data); else state.leads.unshift(Object.assign({ id: uid(), created: todayISO() }, data));
     save(); closeModals(); renderAll(); toast('Lead salvo.');
   });
@@ -373,6 +379,178 @@ function bind() {
   $('termsBtn').addEventListener('click', () => openModal('termsModal'));
 }
 
+
+/* ===================== v2: Rede de indicações, Grupo PNM e Mercado digital ===================== */
+const CONTACT_TYPES = { cliente: 'Cliente atual', excliente: 'Ex-cliente', parceiro: 'Parceiro / contato da rede', indicado: 'Pessoa indicada' };
+function fillReferrerSelect(sel, value) {
+  const cur = $('contactId') ? $('contactId').value : '';
+  sel.innerHTML = '<option value="">— ninguém / não se aplica —</option>' + state.contacts.filter((c) => c.id !== cur || sel.id !== 'contactReferrer').map((c) => '<option value="' + esc(c.id) + '">' + esc(c.name) + (c.company ? ' · ' + esc(c.company) : '') + '</option>').join('');
+  sel.value = value || '';
+}
+function contactById(id) { return state.contacts.find((c) => c.id === id); }
+function daysSince(iso) { return iso ? daysBetween(iso, todayISO()) : null; }
+function needsReactivation(c) {
+  const t = todayISO();
+  if (c.follow && c.follow <= t) return true;
+  const d = daysSince(c.last);
+  const lim = Number(c.interval) || 90;
+  return d != null && d >= lim;
+}
+function reactivationList() {
+  return state.contacts.filter(needsReactivation).sort((a, b) => (b.last ? daysSince(b.last) : 9999) - (a.last ? daysSince(a.last) : 9999));
+}
+function referralEdges() {
+  const edges = [];
+  state.contacts.forEach((c) => { if (c.referrerId && contactById(c.referrerId)) edges.push({ from: c.referrerId, to: c.name, kind: CONTACT_TYPES[c.type] || '', revenue: Number(c.revenue) || 0, closed: c.type === 'cliente' }); });
+  state.leads.forEach((l) => { if (l.referrerId && contactById(l.referrerId)) edges.push({ from: l.referrerId, to: l.name + ' (lead)', kind: STAGE_LABEL[l.stage] || '', revenue: l.stage === 'fechado' ? (Number(l.value) || 0) : 0, closed: l.stage === 'fechado' }); });
+  return edges;
+}
+let contactFilter = '';
+function renderRede() {
+  const cs = state.contacts;
+  const edges = referralEdges();
+  const react = reactivationList();
+  const refRevenue = edges.reduce((s, e) => s + e.revenue, 0);
+  $('redeKpis').innerHTML = [
+    ['Contatos na rede', cs.length, cs.length ? cs.filter((c) => c.type === 'cliente').length + ' cliente(s) atual(is)' : 'cadastre seus contatos'],
+    ['Indicações registradas', edges.length, edges.filter((e) => e.closed).length + ' viraram cliente/fechadas'],
+    ['Para reativar', react.length, react.length ? 'retorno ou tempo sem contato vencido' : 'nenhum pendente'],
+    ['Receita vinda de indicações', refRevenue ? fmtBRL(refRevenue) : 'inserir dado', 'valores fechados ligados a quem indicou']
+  ].map((k) => '<div class="kpi" style="cursor:default"><span>' + k[0] + '</span><strong>' + esc(k[1]) + '</strong><small>' + esc(k[2]) + '</small></div>').join('');
+  $('navReact').hidden = !react.length; $('navReact').textContent = react.length;
+
+  $('reactList').innerHTML = react.length ? react.map((c) => { const d = daysSince(c.last); return '<div class="item alert warn"><div class="item-head"><h4>' + esc(c.name) + '</h4><span class="tag tag-warn">' + esc(CONTACT_TYPES[c.type] || '') + '</span></div><p>' + (d != null ? d + ' dia(s) desde o último contato' : 'último contato não informado') + (c.follow ? ' · retorno ' + fmtDate(c.follow) : '') + '</p><div class="item-actions"><button type="button" class="btn btn-primary btn-sm" data-wa-contact="' + esc(c.id) + '" data-track="rede_reativar_whatsapp">Reativar no WhatsApp</button><button type="button" class="btn btn-ghost btn-sm" data-touch-contact="' + esc(c.id) + '">Marcar contato hoje</button><button type="button" class="btn btn-ghost btn-sm" data-edit-contact="' + esc(c.id) + '">Editar</button></div></div>'; }).join('') : '<div class="empty">' + (cs.length ? 'Nenhum relacionamento pendente de reativação.' : 'Nenhum contato cadastrado ainda. Use “+ Novo contato”.') + '</div>';
+
+  const byRef = {};
+  edges.forEach((e) => { byRef[e.from] = byRef[e.from] || { n: 0, closed: 0, rev: 0, c2c: 0 }; byRef[e.from].n++; if (e.closed) byRef[e.from].closed++; byRef[e.from].rev += e.revenue; const f = contactById(e.from); if (f && (f.type === 'cliente' || f.type === 'excliente')) byRef[e.from].c2c++; });
+  const top = Object.entries(byRef).sort((a, b) => b[1].n - a[1].n || b[1].rev - a[1].rev).slice(0, 8);
+  const maxN = Math.max(1, ...top.map((t) => t[1].n));
+  $('topReferrers').innerHTML = top.length ? top.map((t, i) => { const c = contactById(t[0]); return '<div class="bar-row"><span>' + (i + 1) + '. ' + esc(c ? c.name : '—') + (t[1].c2c ? ' <span class="tag tag-real">cliente indica cliente</span>' : '') + '</span><span>' + t[1].n + ' indicação(ões) · ' + t[1].closed + ' fechada(s) · ' + fmtBRL(t[1].rev) + '</span><div class="bar"><i style="width:' + Math.round(t[1].n / maxN * 100) + '%"></i></div></div>'; }).join('') : '<div class="empty">Nenhuma indicação registrada. Ao cadastrar um contato, informe “Indicado por”.</div>';
+
+  const srcRows = [];
+  top.forEach((t) => { const c = contactById(t[0]); srcRows.push(['Indicado por ' + (c ? c.name : '—'), t[1].rev]); });
+  Object.entries(FONTES).forEach((f) => { const v = state.leads.filter((l) => l.stage === 'fechado' && (l.fonte || 'site') === f[0] && !l.referrerId).reduce((s, l) => s + (Number(l.value) || 0), 0); const n = state.leads.filter((l) => (l.fonte || 'site') === f[0]).length; if (n) srcRows.push(['Fonte: ' + f[1] + ' (' + n + ' lead(s))', v]); });
+  $('revBySource').innerHTML = srcRows.length ? srcRows.map((r) => '<div class="item"><div class="item-head"><h4>' + esc(r[0]) + '</h4><strong>' + (r[1] ? fmtBRL(r[1]) : 'inserir dado') + '</strong></div></div>').join('') : '<div class="empty">Sem dados ainda. A receita aparece quando houver indicações ou leads fechados com fonte.</div>';
+
+  $('referralMap').innerHTML = edges.length ? edges.map((e) => { const f = contactById(e.from); return '<div class="item"><div class="item-head"><h4>' + esc(f ? f.name : '—') + ' → ' + esc(e.to) + '</h4><span class="tag tag-user">' + esc(e.kind) + '</span></div>' + (e.revenue ? '<p>' + fmtBRL(e.revenue) + '</p>' : '') + '</div>'; }).join('') : '<div class="empty">O mapa aparece quando houver contatos com “Indicado por” preenchido.</div>';
+
+  $('contactFilters').innerHTML = [['', 'Todos'], ...Object.entries(CONTACT_TYPES)].map((t) => '<button type="button" class="chip' + (contactFilter === t[0] ? ' active' : '') + '" data-cf="' + t[0] + '">' + esc(t[1]) + '</button>').join('');
+  const q = ($('contactSearch').value || '').toLowerCase();
+  const list = cs.filter((c) => (!contactFilter || c.type === contactFilter) && (!q || (c.name + ' ' + (c.company || '') + ' ' + (c.notes || '')).toLowerCase().includes(q)));
+  $('contactsList').innerHTML = list.length ? list.map((c) => { const ref = c.referrerId ? contactById(c.referrerId) : null; const given = edges.filter((e) => e.from === c.id).length; return '<div class="item' + (needsReactivation(c) ? ' alert warn' : '') + '"><div class="item-head"><h4>' + esc(c.name) + (c.company ? ' · ' + esc(c.company) : '') + '</h4><span class="tag tag-user">' + esc(CONTACT_TYPES[c.type] || '') + '</span></div><p>' + (ref ? 'Indicado por ' + esc(ref.name) : 'Sem indicador registrado') + ' · indicou ' + given + ' pessoa(s)' + (c.revenue ? ' · receita ' + fmtBRL(c.revenue) : '') + '</p><p class="meta">Último contato: ' + (c.last ? fmtDate(c.last) : 'não informado') + ' · retorno: ' + (c.follow ? fmtDate(c.follow) : 'não definido') + '</p>' + (c.notes ? '<p>' + esc(c.notes) + '</p>' : '') + '<div class="item-actions"><button type="button" class="btn btn-ghost btn-sm" data-wa-contact="' + esc(c.id) + '">WhatsApp</button><button type="button" class="btn btn-ghost btn-sm" data-touch-contact="' + esc(c.id) + '">Contato hoje</button><button type="button" class="btn btn-ghost btn-sm" data-to-lead="' + esc(c.id) + '">Levar ao funil</button><button type="button" class="btn btn-ghost btn-sm" data-edit-contact="' + esc(c.id) + '">Editar</button></div></div>'; }).join('') : '<div class="empty">' + (cs.length ? 'Nenhum contato neste filtro.' : 'Nenhum contato cadastrado. Comece pelos clientes atuais e por quem já indicou alguém.') + '</div>';
+}
+function editContact(id) {
+  const c = id ? contactById(id) : null;
+  $('contactModalTitle').textContent = c ? 'Editar contato' : 'Novo contato';
+  $('contactId').value = c ? c.id : '';
+  $('contactName').value = c ? c.name : ''; $('contactCompany').value = c ? (c.company || '') : ''; $('contactPhone').value = c ? (c.phone || '') : '';
+  $('contactType').value = c ? c.type : 'cliente';
+  fillReferrerSelect($('contactReferrer'), c ? (c.referrerId || '') : '');
+  $('contactLast').value = c ? (c.last || '') : todayISO(); $('contactFollow').value = c ? (c.follow || '') : '';
+  $('contactInterval').value = c ? (c.interval || 90) : 90; $('contactRevenue').value = c ? (c.revenue || '') : '';
+  $('contactNotes').value = c ? (c.notes || '') : '';
+  $('deleteContactBtn').hidden = !c;
+  openModal('contactModal');
+}
+
+/* Grupo PNM */
+const PNM_SEED_POSTS = [
+  { id: 'pnm-s1', name: 'Enquete: qual tema econômico mais pesa no seu negócio hoje?', format: 'Enquete', goal: 'engajar', status: 'planejada', date: '', seed: true },
+  { id: 'pnm-s2', name: 'Áudio curto: leitura da próxima decisão do Copom (27/01)', format: 'Áudio', goal: 'engajar', status: 'planejada', date: '2027-01-28', seed: true },
+  { id: 'pnm-s3', name: 'Pergunta de interesse: quem quer participar de um encontro sobre estrutura e valuation?', format: 'Texto', goal: 'interesse', status: 'planejada', date: '', seed: true }
+];
+function pnmState() { const p = state.pnm; if (!p.posts.length && !p.seeded) { p.posts = PNM_SEED_POSTS.map((x) => ({ ...x })); p.seeded = true; save(); } return p; }
+function renderPnm() {
+  const p = pnmState();
+  if (document.activeElement !== $('pnmMembers')) $('pnmMembers').value = p.members != null ? p.members : '';
+  $('pnmMembersSrc').value = p.membersEdited ? 'atualizado por você' : 'informado: cerca de 2.000';
+  const open = p.interests.filter((i) => !['pagou', 'desistiu'].includes(i.status)).length;
+  $('pnmKpis').innerHTML = [
+    ['Participantes', p.members != null && p.members !== '' ? Number(p.members).toLocaleString('pt-BR') : 'inserir dado', p.membersEdited ? 'inserido por você' : 'cerca de 2.000 (informado)'],
+    ['Interessados em aberto', open, p.interests.length + ' registrado(s) no total'],
+    ['Pagamentos confirmados', p.interests.filter((i) => i.status === 'pagou').length, 'marcados por você'],
+    ['Ofertas abertas', p.offers.filter((o) => o.status === 'aberta').length, p.offers.length + ' oferta(s) cadastrada(s)']
+  ].map((k) => '<div class="kpi" style="cursor:default"><span>' + k[0] + '</span><strong>' + esc(k[1]) + '</strong><small>' + esc(k[2]) + '</small></div>').join('');
+  const goal = { engajar: 'Engajar', interesse: 'Captar interesse', oferta: 'Apresentar oferta' };
+  const posts = p.posts.slice().sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999'));
+  $('pnmAgenda').innerHTML = posts.length ? posts.map((x) => '<div class="item"><div class="item-head"><h4>' + esc(x.name) + '</h4><span class="tag ' + (x.status === 'publicada' ? 'tag-real' : 'tag-sug') + '">' + (x.status === 'publicada' ? 'Publicada' : 'Planejada') + '</span></div><p class="meta">' + (x.date ? fmtDate(x.date) : 'sem data') + ' · ' + esc(x.format) + ' · ' + goal[x.goal] + (x.seed ? ' · sugestão Propus' : '') + '</p><div class="item-actions">' + (x.status !== 'publicada' ? '<button type="button" class="btn btn-ghost btn-sm" data-pnm-done="' + esc(x.id) + '">Marcar publicada</button>' : '') + '<button type="button" class="btn btn-ghost btn-sm" data-edit-pnm="' + esc(x.id) + '">Editar</button></div></div>').join('') : '<div class="empty">Nenhuma ação planejada.</div>';
+  const stI = { interessado: 'Demonstrou interesse', conversa: 'Em conversa', pagou: 'Pagou', desistiu: 'Desistiu' };
+  $('interestList').innerHTML = p.interests.length ? p.interests.map((i) => { const o = p.offers.find((x) => x.id === i.offerId); return '<div class="item"><div class="item-head"><h4>' + esc(i.name) + '</h4><span class="tag ' + (i.status === 'pagou' ? 'tag-real' : 'tag-user') + '">' + stI[i.status] + '</span></div><p>' + (o ? 'Interesse: ' + esc(o.name) : 'Interesse a definir') + (i.phone ? ' · ' + esc(i.phone) : '') + '</p><p class="meta">' + (i.date ? fmtDate(i.date) : '') + '</p>' + (i.notes ? '<p>' + esc(i.notes) + '</p>' : '') + '<div class="item-actions">' + (i.phone ? '<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="' + waLink(i.phone, 'Olá, ' + i.name + '! Aqui é o João Adolfo. Vi seu interesse no grupo PNM' + (o ? ' em ' + o.name : '') + '. Podemos conversar?') + '">WhatsApp</a>' : '') + (i.status !== 'pagou' ? '<button type="button" class="btn btn-ghost btn-sm" data-int-advance="' + esc(i.id) + '">Avançar etapa</button>' : '') + '<button type="button" class="btn btn-ghost btn-sm" data-edit-interest="' + esc(i.id) + '">Editar</button></div></div>'; }).join('') : '<div class="empty">Nenhum interessado registrado.</div>';
+  const stO = { rascunho: 'Rascunho', aberta: 'Aberta no grupo', encerrada: 'Encerrada' };
+  $('offersList').innerHTML = p.offers.length ? p.offers.map((o) => { const paid = p.interests.filter((i) => i.offerId === o.id && i.status === 'pagou').length; return '<div class="card" style="margin:0"><div class="item-head"><h3>' + esc(o.name) + '</h3><span class="tag ' + (o.status === 'aberta' ? 'tag-real' : 'tag-sug') + '">' + stO[o.status] + '</span></div><p class="muted-xs">' + esc(o.type) + ' · pagamento: ' + esc(o.pay) + '</p><p>Preço: <strong>' + (o.price !== '' && o.price != null ? fmtBRL(o.price) : 'a definir') + '</strong> · Vagas: <strong>' + (o.slots !== '' && o.slots != null ? esc(o.slots) : 'a definir') + '</strong></p><p class="muted-xs">Pagamentos confirmados: ' + paid + (o.date ? ' · data ' + fmtDate(o.date) : '') + '</p><div class="item-actions">' + (o.link ? '<a class="btn btn-ghost btn-sm" href="' + esc(o.link) + '" target="_blank" rel="noopener">Abrir Pix / checkout</a>' : '<span class="tag tag-warn">link a definir</span>') + '<button type="button" class="btn btn-ghost btn-sm" data-edit-offer="' + esc(o.id) + '">Editar</button></div></div>'; }).join('') : '<div class="empty">Nenhuma oferta cadastrada. Crie produto, mentoria ou encontro quando definir formato e preço.</div>';
+}
+function fillOfferSelect(value) { $('interestOffer').innerHTML = '<option value="">— a definir —</option>' + state.pnm.offers.map((o) => '<option value="' + esc(o.id) + '">' + esc(o.name) + '</option>').join(''); $('interestOffer').value = value || ''; }
+
+/* Mercado digital */
+const NEEDS = { checkout: 'Checkout', funil: 'Funil', site: 'Site', outro: 'Outro' };
+const PARTNER = { nenhuma: 'Nenhuma por enquanto', indicacao: 'Pode indicar clientes', parceria: 'Parceria / indicação mútua', conteudo: 'Conteúdo ou palestra conjunta', andamento: 'Parceria em andamento' };
+let digitalFilter = '';
+function renderDigital() {
+  const ds = state.digital; const t = todayISO();
+  $('digitalKpis').innerHTML = [
+    ['Clientes cadastrados', ds.length, ds.length ? 'inserido por você' : 'inserir dado'],
+    ['Precisam de checkout', ds.filter((d) => (d.needs || []).includes('checkout')).length, 'venda online'],
+    ['Precisam de funil ou site', ds.filter((d) => (d.needs || []).some((n) => n === 'funil' || n === 'site')).length, 'funil e/ou site'],
+    ['Parcerias possíveis', ds.filter((d) => d.partner && d.partner !== 'nenhuma').length, 'indicação, parceria ou conteúdo']
+  ].map((k) => '<div class="kpi" style="cursor:default"><span>' + k[0] + '</span><strong>' + esc(k[1]) + '</strong><small>' + esc(k[2]) + '</small></div>').join('');
+  $('digitalFilters').innerHTML = [['', 'Todos'], ...Object.entries(NEEDS)].map((n) => '<button type="button" class="chip' + (digitalFilter === n[0] ? ' active' : '') + '" data-df="' + n[0] + '">' + esc(n[1]) + '</button>').join('');
+  const list = ds.filter((d) => !digitalFilter || (d.needs || []).includes(digitalFilter));
+  $('digitalList').innerHTML = list.length ? list.map((d) => { const due = d.follow && d.follow <= t; return '<div class="item' + (due ? ' alert warn' : '') + '"><div class="item-head"><h4>' + esc(d.name) + '</h4><span class="tag tag-user">' + esc(d.sells) + '</span></div><div class="themes" style="display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.35rem">' + ((d.needs || []).length ? d.needs.map((n) => '<span class="tag tag-sug">precisa: ' + NEEDS[n] + '</span>').join('') : '<span class="tag">necessidades a levantar</span>') + '</div><p>Parceria: ' + esc(PARTNER[d.partner] || '') + (d.follow ? ' · próximo contato ' + fmtDate(d.follow) + (due ? ' · pendente' : '') : '') + '</p>' + (d.notes ? '<p>' + esc(d.notes) + '</p>' : '') + '<div class="item-actions">' + (d.phone ? '<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="' + waLink(d.phone, 'Olá! Aqui é o João Adolfo. Gostaria de conversar sobre ' + ((d.needs || []).map((n) => NEEDS[n].toLowerCase()).join(', ') || 'uma parceria') + ' para o seu negócio digital.') + '">WhatsApp</a>' : '') + '<button type="button" class="btn btn-ghost btn-sm" data-edit-digital="' + esc(d.id) + '">Editar</button></div></div>'; }).join('') : '<div class="empty">' + (ds.length ? 'Nenhum cliente neste filtro.' : 'Nenhum cliente cadastrado ainda.') + '</div>';
+}
+
+function bindV2() {
+  $('addContactBtn').addEventListener('click', () => editContact(null));
+  $('contactSearch').addEventListener('input', renderRede);
+  $('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault(); const id = $('contactId').value; const name = $('contactName').value.trim(); if (!name) return;
+    const ref = $('contactReferrer').value;
+    const data = { name, company: $('contactCompany').value.trim(), phone: $('contactPhone').value.trim(), type: $('contactType').value, referrerId: ref === id ? '' : ref, last: $('contactLast').value, follow: $('contactFollow').value, interval: Number($('contactInterval').value) || 90, revenue: Number($('contactRevenue').value) || 0, notes: $('contactNotes').value.trim() };
+    if (id) Object.assign(contactById(id), data); else state.contacts.push(Object.assign({ id: uid() }, data));
+    save(); closeModals(); renderAll(); toast('Contato salvo.');
+  });
+  $('deleteContactBtn').addEventListener('click', () => { const id = $('contactId').value; if (id && confirm('Excluir este contato? As indicações ligadas a ele ficarão sem indicador.')) { state.contacts = state.contacts.filter((c) => c.id !== id); state.contacts.forEach((c) => { if (c.referrerId === id) c.referrerId = ''; }); state.leads.forEach((l) => { if (l.referrerId === id) { l.referrerId = ''; l.referrerName = ''; } }); save(); closeModals(); renderAll(); } });
+  $('exportRedeBtn').addEventListener('click', () => { const edges = referralEdges(); csvDownload('rede-indicacoes-joao-adolfo.csv', [['Nome', 'Empresa', 'Tipo', 'Indicado por', 'WhatsApp', 'Último contato', 'Próximo retorno', 'Receita (R$)', 'Indicações feitas', 'Observações'], ...state.contacts.map((c) => { const r = c.referrerId ? contactById(c.referrerId) : null; return [c.name, c.company || '', CONTACT_TYPES[c.type] || '', r ? r.name : '', c.phone || '', c.last || '', c.follow || '', c.revenue || '', edges.filter((e) => e.from === c.id).length, c.notes || '']; })]); });
+
+  $('pnmMembers').addEventListener('change', (e) => { state.pnm.members = e.target.value === '' ? null : Math.max(0, Number(e.target.value)); state.pnm.membersEdited = true; save(); renderPnm(); });
+  $('addPnmPostBtn').addEventListener('click', () => { $('pnmPostId').value = ''; $('pnmPostName').value = ''; $('pnmPostDate').value = ''; $('deletePnmPostBtn').hidden = true; openModal('pnmPostModal'); });
+  $('pnmPostForm').addEventListener('submit', (e) => { e.preventDefault(); const id = $('pnmPostId').value; const name = $('pnmPostName').value.trim(); if (!name) return; const data = { name, date: $('pnmPostDate').value, format: $('pnmPostFormat').value, goal: $('pnmPostGoal').value, status: $('pnmPostStatus').value }; if (id) Object.assign(state.pnm.posts.find((x) => x.id === id), data); else state.pnm.posts.push(Object.assign({ id: uid() }, data)); save(); closeModals(); renderPnm(); toast('Ação salva.'); });
+  $('deletePnmPostBtn').addEventListener('click', () => { const id = $('pnmPostId').value; if (id && confirm('Excluir esta ação?')) { state.pnm.posts = state.pnm.posts.filter((x) => x.id !== id); save(); closeModals(); renderPnm(); } });
+  $('addInterestBtn').addEventListener('click', () => { $('interestId').value = ''; $('interestName').value = ''; $('interestPhone').value = ''; $('interestDate').value = todayISO(); fillOfferSelect(''); $('interestStatus').value = 'interessado'; $('interestNotes').value = ''; $('deleteInterestBtn').hidden = true; openModal('interestModal'); });
+  $('interestForm').addEventListener('submit', (e) => { e.preventDefault(); const id = $('interestId').value; const name = $('interestName').value.trim(); if (!name) return; const data = { name, phone: $('interestPhone').value.trim(), date: $('interestDate').value, offerId: $('interestOffer').value, status: $('interestStatus').value, notes: $('interestNotes').value.trim() }; if (id) Object.assign(state.pnm.interests.find((x) => x.id === id), data); else state.pnm.interests.unshift(Object.assign({ id: uid() }, data)); save(); closeModals(); renderPnm(); toast('Interessado salvo.'); });
+  $('deleteInterestBtn').addEventListener('click', () => { const id = $('interestId').value; if (id && confirm('Excluir este interessado?')) { state.pnm.interests = state.pnm.interests.filter((x) => x.id !== id); save(); closeModals(); renderPnm(); } });
+  $('addOfferBtn').addEventListener('click', () => { $('offerId').value = ''; ['offerName', 'offerPrice', 'offerSlots', 'offerLink', 'offerDate'].forEach((i) => { $(i).value = ''; }); $('offerStatus').value = 'rascunho'; $('deleteOfferBtn').hidden = true; openModal('offerModal'); });
+  $('offerForm').addEventListener('submit', (e) => { e.preventDefault(); const id = $('offerId').value; const name = $('offerName').value.trim(); if (!name) return; const data = { name, type: $('offerType').value, price: $('offerPrice').value === '' ? '' : Number($('offerPrice').value), pay: $('offerPay').value, slots: $('offerSlots').value === '' ? '' : Number($('offerSlots').value), link: $('offerLink').value.trim(), date: $('offerDate').value, status: $('offerStatus').value }; if (id) Object.assign(state.pnm.offers.find((x) => x.id === id), data); else state.pnm.offers.push(Object.assign({ id: uid() }, data)); save(); closeModals(); renderPnm(); toast('Oferta salva.'); });
+  $('deleteOfferBtn').addEventListener('click', () => { const id = $('offerId').value; if (id && confirm('Excluir esta oferta?')) { state.pnm.offers = state.pnm.offers.filter((x) => x.id !== id); save(); closeModals(); renderPnm(); } });
+
+  $('addDigitalBtn').addEventListener('click', () => editDigital(null));
+  $('digitalForm').addEventListener('submit', (e) => { e.preventDefault(); const id = $('digitalId').value; const name = $('digitalName').value.trim(); if (!name) return; const needs = ['checkout', 'funil', 'site', 'outro'].filter((n) => $('need' + n[0].toUpperCase() + n.slice(1)).checked); const data = { name, sells: $('digitalSells').value, phone: $('digitalPhone').value.trim(), needs, partner: $('digitalPartner').value, follow: $('digitalFollow').value, notes: $('digitalNotes').value.trim() }; if (id) Object.assign(state.digital.find((x) => x.id === id), data); else state.digital.push(Object.assign({ id: uid() }, data)); save(); closeModals(); renderDigital(); toast('Cliente salvo.'); });
+  $('deleteDigitalBtn').addEventListener('click', () => { const id = $('digitalId').value; if (id && confirm('Excluir este cliente?')) { state.digital = state.digital.filter((x) => x.id !== id); save(); closeModals(); renderDigital(); } });
+
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.cf != null) { contactFilter = t.dataset.cf; renderRede(); }
+    if (t.dataset.df != null) { digitalFilter = t.dataset.df; renderDigital(); }
+    if (t.dataset.editContact) editContact(t.dataset.editContact);
+    if (t.dataset.touchContact) { const c = contactById(t.dataset.touchContact); c.last = todayISO(); if (c.follow && c.follow <= todayISO()) c.follow = ''; save(); renderAll(); toast('Contato registrado hoje.'); }
+    if (t.dataset.waContact) { const c = contactById(t.dataset.waContact); window.open(waLink(c.phone, 'Olá, ' + c.name + '! Aqui é o João Adolfo. Faz um tempo que não conversamos e lembrei de você. Como estão as coisas por aí?'), '_blank', 'noopener'); }
+    if (t.dataset.toLead) { const c = contactById(t.dataset.toLead); showTab('funil'); editLead(null, { name: c.name, phone: c.phone, fonte: c.referrerId ? 'indicacao' : 'rede', referrerId: c.referrerId || '' }); }
+    if (t.dataset.pnmDone) { state.pnm.posts.find((x) => x.id === t.dataset.pnmDone).status = 'publicada'; save(); renderPnm(); }
+    if (t.dataset.editPnm) { const x = state.pnm.posts.find((y) => y.id === t.dataset.editPnm); $('pnmPostId').value = x.id; $('pnmPostName').value = x.name; $('pnmPostDate').value = x.date || ''; $('pnmPostFormat').value = x.format; $('pnmPostGoal').value = x.goal; $('pnmPostStatus').value = x.status; $('deletePnmPostBtn').hidden = false; openModal('pnmPostModal'); }
+    if (t.dataset.intAdvance) { const i = state.pnm.interests.find((x) => x.id === t.dataset.intAdvance); const order = ['interessado', 'conversa', 'pagou']; const k = order.indexOf(i.status); if (k >= 0 && k < 2) i.status = order[k + 1]; save(); renderPnm(); }
+    if (t.dataset.editInterest) { const i = state.pnm.interests.find((x) => x.id === t.dataset.editInterest); $('interestId').value = i.id; $('interestName').value = i.name; $('interestPhone').value = i.phone || ''; $('interestDate').value = i.date || ''; fillOfferSelect(i.offerId); $('interestStatus').value = i.status; $('interestNotes').value = i.notes || ''; $('deleteInterestBtn').hidden = false; openModal('interestModal'); }
+    if (t.dataset.editOffer) { const o = state.pnm.offers.find((x) => x.id === t.dataset.editOffer); $('offerId').value = o.id; $('offerName').value = o.name; $('offerType').value = o.type; $('offerPrice').value = o.price === '' || o.price == null ? '' : o.price; $('offerPay').value = o.pay; $('offerSlots').value = o.slots === '' || o.slots == null ? '' : o.slots; $('offerLink').value = o.link || ''; $('offerDate').value = o.date || ''; $('offerStatus').value = o.status; $('deleteOfferBtn').hidden = false; openModal('offerModal'); }
+    if (t.dataset.editDigital) editDigital(t.dataset.editDigital);
+  });
+}
+function editDigital(id) {
+  const d = id ? state.digital.find((x) => x.id === id) : null;
+  $('digitalModalTitle').textContent = d ? 'Editar cliente' : 'Novo cliente';
+  $('digitalId').value = d ? d.id : ''; $('digitalName').value = d ? d.name : ''; $('digitalSells').value = d ? d.sells : 'Curso online'; $('digitalPhone').value = d ? (d.phone || '') : '';
+  ['checkout', 'funil', 'site', 'outro'].forEach((n) => { $('need' + n[0].toUpperCase() + n.slice(1)).checked = !!(d && (d.needs || []).includes(n)); });
+  $('digitalPartner').value = d ? d.partner : 'nenhuma'; $('digitalFollow').value = d ? (d.follow || '') : ''; $('digitalNotes').value = d ? (d.notes || '') : '';
+  $('deleteDigitalBtn').hidden = !d; openModal('digitalModal');
+}
+
 function init() {
   load();
   fillSelect($('mediaVehicle'), VEHICLES.map((v) => [v, v]));
@@ -380,9 +558,11 @@ function init() {
   fillSelect($('leadStage'), STAGES, true); fillSelect($('leadStageF'), STAGES);
   fillSelect($('postTheme'), Object.entries(THEMES));
   fillSelect($('revLine'), LINES);
+  fillSelect($('leadFonte'), Object.entries(FONTES), true); fillSelect($('leadFonteF'), Object.entries(FONTES));
   bind();
+  bindV2();
   let ok = false; try { ok = sessionStorage.getItem(AUTH_KEY) === '1'; } catch (_) {}
-  if (ok) { unlock(); const h = (location.hash || '').slice(1); if (['hoje', 'midia', 'conteudo', 'funil', 'janelas', 'receita'].includes(h)) showTab(h); }
+  if (ok) { unlock(); const h = (location.hash || '').slice(1); if (['rede', 'pnm', 'digital', 'hoje', 'midia', 'conteudo', 'funil', 'janelas', 'receita'].includes(h)) showTab(h); }
   else setTimeout(() => $('pinInput').focus(), 50);
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

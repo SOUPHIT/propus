@@ -132,3 +132,9 @@ input[type=search],input[type=text],input[type=tel],input[type=url],input[type=n
  .filters-row{grid-template-columns:2fr 1fr 1fr}
 }
 @media (min-width:1080px){.grid-cards{grid-template-columns:repeat(4,minmax(0,1fr))}.reel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card label,.stack-form label{display:grid;gap:.25rem;font-size:.84rem;color:var(--mut);font-weight:600}
+.needs{border:1px solid var(--bd2);border-radius:10px;padding:.5rem .7rem;display:flex;flex-wrap:wrap;gap:.4rem .9rem}
+.needs legend{font-size:.84rem;color:var(--mut);font-weight:600;padding:0 .3rem}
+.needs label{display:inline-flex;align-items:center;gap:.35rem;color:var(--txt);min-height:36px}
+.needs input{width:18px;height:18px;min-height:0}
+.path{margin:.3rem 0 0;padding-left:1.2rem;color:var(--mut);font-size:.9rem}.path li{margin:.2rem 0}
