@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RW Produtos Automotivos · Loja Online de Estética Automotiva em São Francisco do Sul</title>
+  <meta name="description" content="Loja oficial de produtos para cuidado e estética automotiva em São Francisco do Sul (SC). Shampoos, ceras, vitrificadores, higienização e kits com pedido direto no WhatsApp.">
+  <meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
+  <meta name="copyright" content="© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98">
+  <link rel="canonical" href="https://propus.ia.br/previas/rw-produtos-automotivos/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RW Produtos Automotivos · Loja Virtual e Estética Automotiva (SFS/SC)">
+  <meta property="og:description" content="Monte seu kit de cuidado automotivo, calcule diluições e faça seu pedido direto pelo WhatsApp com retirada no Rocio Pequeno ou entrega em São Francisco do Sul.">
+  <meta property="og:image" content="https://propus.ia.br/previas/rw-produtos-automotivos/assets/hero-detailing.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-rw.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style id="propus-shield-v1-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable],[contenteditable] *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EPR%C3%89VIA EXCLUSIVA %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important}@media print{body *{display:none!important}body::before{content:"Prévia exclusiva protegida — Propus (propus.ia.br) · Lei 9.610/98 · Reprodução e impressão não autorizadas.";display:block!important;padding:40px;font-family:sans-serif;font-size:16px;color:#111}}</style>
+  <link rel="stylesheet" href="styles.css?v=20261230a">
+</head>
+<body>
+  <div class="propus-shield-wm" aria-hidden="true"></div>
+
+  <!-- Fundo dinâmico sutil do nicho automotivo (luz de estúdio + partículas hidrofóbicas) -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-mesh"></div>
+    <div class="ambient-sweep"></div>
+    <canvas id="hydroCanvas" class="ambient-canvas"></canvas>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a href="#topo" class="brand" aria-label="RW Produtos Automotivos - Início">
+        <img src="assets/logo-rw.svg" alt="Logo oficial RW Produtos Automotivos" width="46" height="46" class="brand-logo">
+        <div class="brand-text">
+          <span class="brand-name">RW Produtos Automotivos</span>
+          <span class="brand-sub">Estética &amp; Cuidado Automotivo · SFS/SC</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#loja" data-track="nav_loja">Loja Virtual</a>
+        <a href="#montador-kit" data-track="nav_kit">Montador de Kit</a>
+        <a href="#diluicao" data-track="nav_diluicao">Diluição</a>
+        <a href="#diagnostico" data-track="nav_diagnostico">Diagnóstico</a>
+        <a href="#localizacao" data-track="nav_loja_fisica">Loja Física</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-cart-header" id="openCartBtn" aria-label="Abrir carrinho de compras" data-track="header_open_cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-label-desktop">Carrinho</span>
+          <span class="cart-badge" id="cartCountBadge">0</span>
+        </button>
+        <button type="button" class="btn-mobile-menu" id="mobileMenuBtn" aria-label="Abrir menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#loja">Loja Virtual</a>
+      <a href="#montador-kit">Montador de Kit</a>
+      <a href="#diluicao">Calculadora de Diluição</a>
+      <a href="#diagnostico">Diagnóstico de Pintura</a>
+      <a href="#localizacao">Onde Estamos &amp; Horários</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Split Editorial Assimétrico -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">SÃO FRANCISCO DO SUL · ESTÉTICA AUTOMOTIVA PROFISSIONAL</p>
+          <h1>Brilho de estúdio e proteção real contra maresia, direto no seu carrinho.</h1>
+          <p class="hero-sub">Produtos selecionados para lavagem técnica, proteção cerâmica, higienização interna e detalhamento automotivo. Monte seu pedido online e finalize direto no WhatsApp com retirada rápida ou entrega local.</p>
+          <div class="hero-ctas">
+            <a href="#loja" class="btn btn-primary" data-track="hero_cta_loja">Explorar Loja Virtual</a>
+            <a href="#montador-kit" class="btn btn-ghost" data-track="hero_cta_kit">Montar Meu Kit Ideal</a>
+          </div>
+          <div class="trust-strip">
+            <div class="trust-item">
+              <span class="trust-dot"></span>
+              <span><strong>Retirada fácil</strong> · R. Alm. Barroso, 1186</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-dot"></span>
+              <span><strong>Seg–Sex 09h–18h</strong> · Sáb 09h–12h</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-dot"></span>
+              <span><strong>Pedido via WhatsApp</strong> · Sem cadastro</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card-media">
+            <img src="assets/hero-detailing.svg" alt="Acabamento automotivo hidrofóbico com iluminação de estúdio" width="1280" height="720" fetchpriority="high">
+            <div class="hero-media-scrim"></div>
+            <div class="hero-floating-badge">
+              <span class="mono-tag">PRÉVIA INTERATIVA · LOJA + COCKPIT</span>
+              <p>Pedidos feitos aqui já entram automaticamente no painel de separação da loja.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faixa de Categorias Fotográficas -->
+    <section class="categories-band" aria-label="Categorias principais">
+      <div class="container">
+        <div class="cat-grid">
+          <button type="button" class="cat-card" data-filter-cat="lavagem" data-track="cat_card_lavagem">
+            <img src="assets/cat-lavagem.svg" alt="Lavagem automotiva com snow foam" width="800" height="600" loading="lazy">
+            <div class="cat-scrim"></div>
+            <div class="cat-meta">
+              <span class="cat-tag">ETAPA 01</span>
+              <h3>Lavagem &amp; Pré-Lavagem</h3>
+              <p>Shampoos neutros, desengraxantes e snow foam</p>
+            </div>
+          </button>
+
+          <button type="button" class="cat-card" data-filter-cat="protecao" data-track="cat_card_protecao">
+            <img src="assets/cat-polimento.svg" alt="Polimento e vitrificação cerâmica automotiva" width="800" height="600" loading="lazy">
+            <div class="cat-scrim"></div>
+            <div class="cat-meta">
+              <span class="cat-tag">ETAPA 02</span>
+              <h3>Proteção &amp; Brilho</h3>
+              <p>Ceras de carnaúba, selantes SiO2 e vitrificação</p>
+            </div>
+          </button>
+
+          <button type="button" class="cat-card" data-filter-cat="interior" data-track="cat_card_interior">
+            <img src="assets/cat-interior.svg" alt="Higienização de painel e couro automotivo" width="800" height="600" loading="lazy">
+            <div class="cat-scrim"></div>
+            <div class="cat-meta">
+              <span class="cat-tag">ETAPA 03</span>
+              <h3>Interior, Couro &amp; Rodas</h3>
+              <p>APCs bactericidas, hidratantes de couro e pneus</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERAÇÃO 1 (PRINCIPAL): LOJA VIRTUAL COMPLETA COM CARRINHO -->
+    <section class="section" id="loja">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">INTERAÇÃO 01 · LOJA VIRTUAL</p>
+            <h2>Catálogo de Cuidado Automotivo</h2>
+            <p class="section-desc">Escolha seus produtos, monte o carrinho e envie o pedido pronto direto para o WhatsApp. <span class="muted-note">Valores exibidos como referência comercial ilustrativa — confirme disponibilidade e preço atualizado no balcão.</span></p>
+          </div>
+          <div class="catalog-controls">
+            <div class="search-wrap">
+              <label for="catalogSearch" class="sr-only">Buscar produto</label>
+              <input type="search" id="catalogSearch" placeholder="Buscar shampoo, cera, pneu, kit..." autocomplete="off">
+            </div>
+            <label for="catalogSort" class="sr-only">Ordenar catálogo</label>
+            <select id="catalogSort">
+              <option value="featured">Destaques</option>
+              <option value="price-asc">Menor preço</option>
+              <option value="price-desc">Maior preço</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-pills" id="categoryPills" role="tablist" aria-label="Filtrar por categoria">
+          <button type="button" class="pill active" data-cat="todos" role="tab" aria-selected="true">Todos (12)</button>
+          <button type="button" class="pill" data-cat="lavagem" role="tab" aria-selected="false">Lavagem</button>
+          <button type="button" class="pill" data-cat="protecao" role="tab" aria-selected="false">Proteção &amp; Brilho</button>
+          <button type="button" class="pill" data-cat="rodas" role="tab" aria-selected="false">Rodas &amp; Plásticos</button>
+          <button type="button" class="pill" data-cat="interior" role="tab" aria-selected="false">Interior &amp; Couro</button>
+          <button type="button" class="pill" data-cat="kits" role="tab" aria-selected="false">Kits &amp; Acessórios</button>
+        </div>
+
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- INTERAÇÃO 2: MONTADOR DE KIT DE CUIDADO AUTOMOTIVO POR VEÍCULO E OBJETIVO -->
+    <section class="section section-alt" id="montador-kit">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">INTERAÇÃO 02 · SIMULADOR DE NICHO</p>
+            <h2>Montador de Kit por Veículo e Objetivo</h2>
+            <p class="section-desc">Informe o perfil do seu veículo e o resultado que você busca. O simulador combina os produtos ideais — inclusive proteção reforçada contra a maresia de São Francisco do Sul.</p>
+          </div>
+        </div>
+
+        <div class="builder-grid">
+          <div class="builder-controls card-surface">
+            <div class="control-group">
+              <span class="control-label">1. Tipo de veículo</span>
+              <div class="choice-row" id="kitVehicle">
+                <button type="button" class="choice-btn active" data-val="hatch">Hatch / Sedã</button>
+                <button type="button" class="choice-btn" data-val="suv">SUV / Picape</button>
+                <button type="button" class="choice-btn" data-val="moto">Moto</button>
+                <button type="button" class="choice-btn" data-val="frota">Frota / Comercial</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">2. Objetivo principal</span>
+              <div class="choice-row" id="kitGoal">
+                <button type="button" class="choice-btn active" data-val="maresia">Proteção Pós-Praia / Maresia</button>
+                <button type="button" class="choice-btn" data-val="diaadia">Lavagem Completa Semanal</button>
+                <button type="button" class="choice-btn" data-val="showroom">Brilho Espelhado Showroom</button>
+                <button type="button" class="choice-btn" data-val="interior">Higienização Interna &amp; Couro</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">3. Nível de uso</span>
+              <div class="choice-row" id="kitLevel">
+                <button type="button" class="choice-btn active" data-val="hobby">Uso em Casa (Prático)</button>
+                <button type="button" class="choice-btn" data-val="pro">Estética / Lavação Profissional</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="builder-result card-surface" id="kitResult" aria-live="polite">
+            <!-- Preenchido via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERAÇÃO 3: CALCULADORA DE DILUIÇÃO E RENDIMENTO -->
+    <section class="section" id="diluicao">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">INTERAÇÃO 03 · FERRAMENTA TÉCNICA</p>
+            <h2>Calculadora de Diluição &amp; Custo por Lavagem</h2>
+            <p class="section-desc">Produtos concentrados rendem muito mais quando diluídos na medida certa. Simule exatamente quantos ml de produto e de água usar no seu borrifador, balde ou snow foam.</p>
+          </div>
+        </div>
+
+        <div class="dilution-grid">
+          <div class="card-surface dilution-form">
+            <div class="field">
+              <label for="dilProduct">Produto concentrado</label>
+              <select id="dilProduct">
+                <option value="vfloc">Shampoo Neutro Concentrado (ex.: V-Floc · 1:400 no balde)</option>
+                <option value="snowfoam">Pré-Lavagem / Snow Foam (1:20 no canhão)</option>
+                <option value="sintra">APC Higienizador Interno (ex.: Sintra · 1:10 pesada / 1:20 leve)</option>
+                <option value="delet">Desengraxante / Limpador de Pneus e Motor (1:5)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="dilRatio">Proporção de diluição (<span id="dilRatioLabel" class="mono-inline">1:400</span>)</label>
+              <input type="range" id="dilRatio" min="5" max="400" step="5" value="400">
+              <div class="range-ticks"><span>1:5 (Pesada)</span><span>1:20</span><span>1:100</span><span>1:400 (Ultra conc.)</span></div>
+            </div>
+
+            <div class="field">
+              <label for="dilContainer">Recipiente / Volume de preparo</label>
+              <div class="choice-row" id="dilVolumeBtns">
+                <button type="button" class="choice-btn" data-ml="500">Borrifador 500 ml</button>
+                <button type="button" class="choice-btn" data-ml="1000">Snow Foam 1 L</button>
+                <button type="button" class="choice-btn active" data-ml="10000">Balde 10 L</button>
+                <button type="button" class="choice-btn" data-ml="20000">Balde 20 L</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-surface dilution-output" id="dilutionOutput" aria-live="polite">
+            <!-- Preenchido via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERAÇÃO 4: DIAGNÓSTICO DE PINTURA & ACABAMENTO (ANTES/DEPOIS + RECEITA) -->
+    <section class="section section-alt" id="diagnostico">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">INTERAÇÃO 04 · DIAGNÓSTICO VISUAL</p>
+            <h2>Diagnóstico Rápido do Seu Veículo</h2>
+            <p class="section-desc">Compare o efeito da proteção hidrofóbica no painel abaixo e marque os sinais que você nota no carro para receber uma receita pronta de cuidados.</p>
+          </div>
+        </div>
+
+        <div class="diag-grid">
+          <div class="card-surface compare-card">
+            <div class="compare-stage" id="compareStage">
+              <img src="assets/hero-detailing.svg" alt="Pintura tratada com selante hidrofóbico" class="compare-img compare-after" width="1280" height="720" loading="lazy">
+              <div class="compare-before-wrap" id="compareBeforeWrap">
+                <img src="assets/hero-detailing.svg" alt="Pintura opaca antes do tratamento" class="compare-img compare-before" width="1280" height="720" loading="lazy">
+              </div>
+              <div class="compare-divider" id="compareDivider" aria-hidden="true"><span>↔</span></div>
+              <span class="compare-pill pill-before">Antes · Sem proteção</span>
+              <span class="compare-pill pill-after">Depois · Brilho + SiO2</span>
+            </div>
+            <div class="compare-slider-bar">
+              <label for="compareRange">Arraste para comparar o acabamento ilustrativo</label>
+              <input type="range" id="compareRange" min="10" max="90" value="50" aria-label="Comparador antes e depois">
+            </div>
+          </div>
+
+          <div class="card-surface symptoms-card">
+            <h3>O que você quer resolver hoje?</h3>
+            <p class="muted-note">Selecione um ou mais sinais abaixo:</p>
+            <div class="symptom-list" id="symptomList">
+              <label class="symptom-item"><input type="checkbox" value="verniz" checked> <span>Pintura sem brilho ou áspera ao toque (maresia / contaminação)</span></label>
+              <label class="symptom-item"><input type="checkbox" value="plastico"> <span>Plásticos externos esbranquiçados pelo sol</span></label>
+              <label class="symptom-item"><input type="checkbox" value="pneu"> <span>Pneus ressecados ou encardidos de barro/asfalto</span></label>
+              <label class="symptom-item"><input type="checkbox" value="interno"> <span>Painel empoeirado, manchas em bancos ou cheiro abafado</span></label>
+              <label class="symptom-item"><input type="checkbox" value="rodas"> <span>Rodas escurecidas com pó de freio</span></label>
+            </div>
+            <div class="diag-recipe" id="diagRecipe" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOJA FÍSICA, FACHADA REAL E HORÁRIOS OFICIAIS DO GOOGLE -->
+    <section class="section" id="localizacao">
+      <div class="container">
+        <div class="location-grid">
+          <div class="location-photo card-surface">
+            <img src="assets/fachada-rw.svg" alt="Fachada real da RW Produtos Automotivos na Rua Almirante Barroso, 1186, Rocio Pequeno, São Francisco do Sul" width="900" height="1200" loading="lazy">
+            <div class="location-photo-caption">
+              <strong>Fachada oficial · Rocio Pequeno</strong>
+              <span>Anexo ao Mercado Assis Mira · São Francisco do Sul/SC</span>
+            </div>
+          </div>
+
+          <div class="location-info card-surface">
+            <p class="kicker">LOJA FÍSICA · ATENDIMENTO LOCAL</p>
+            <h2>Visite a RW Produtos Automotivos</h2>
+            <p class="section-desc">Compre pelo site e retire em poucos minutos no balcão, ou combine a entrega em São Francisco do Sul direto pelo WhatsApp.</p>
+
+            <div class="info-blocks">
+              <div class="info-row">
+                <span class="info-title">Endereço</span>
+                <p>R. Alm. Barroso, 1186 — Rocio Pequeno<br>São Francisco do Sul - SC, CEP 89333-006<br><span class="muted-note">Localizado junto ao Mercado Assis Mira</span></p>
+              </div>
+
+              <div class="info-row">
+                <span class="info-title">Horário de Funcionamento <span class="badge-verified">Google Oficial</span></span>
+                <ul class="hours-list">
+                  <li><span>Segunda a Sexta</span><strong>09:00 – 18:00</strong></li>
+                  <li><span>Sábado</span><strong>09:00 – 12:00</strong></li>
+                  <li><span>Domingo</span><strong>Fechado</strong></li>
+                </ul>
+              </div>
+
+              <div class="info-row">
+                <span class="info-title">Canais Oficiais</span>
+                <div class="contact-links">
+                  <a href="#" id="contactWaLoja" class="btn btn-primary" data-track="contact_wa_loja">WhatsApp da Loja · (47) 98888-1888</a>
+                  <a href="https://www.google.com/maps/place/RW+Produtos+Automotivos/@-26.245026,-48.6222175,17z/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" data-track="contact_maps">Abrir Rotas no Google Maps</a>
+                  <a href="https://www.instagram.com/atacadaodalimpezaa/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" data-track="contact_instagram">Instagram @atacadaodalimpezaa</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Nativo -->
+    <section class="section section-alt" id="faq">
+      <div class="container faq-wrap">
+        <p class="kicker">DÚVIDAS FREQUENTES</p>
+        <h2>Como funciona o pedido online</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>Preciso cadastrar cartão ou pagar no site?</summary>
+            <p>Não. O pedido é montado no carrinho e enviado organizado direto para o WhatsApp. Você confirma disponibilidade e combina o pagamento (Pix, cartão ou dinheiro) na retirada ou entrega.</p>
+          </details>
+          <details>
+            <summary>Posso retirar o pedido na loja física?</summary>
+            <p>Sim! Estamos na R. Alm. Barroso, 1186 (Rocio Pequeno, junto ao Mercado Assis Mira), de segunda a sexta das 09h às 18h e aos sábados das 09h às 12h.</p>
+          </details>
+          <details>
+            <summary>Vocês atendem também lavações e estéticas profissionais?</summary>
+            <p>Sim. Além dos frascos de uso doméstico, trabalhamos com produtos concentrados de alto rendimento. Use nossa Calculadora de Diluição acima ou chame no WhatsApp para consultar embalagens maiores.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé com Copyright Discreto (Checklist Item 5) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo-rw.svg" alt="RW Produtos Automotivos" width="40" height="40">
+        <div>
+          <strong>RW Produtos Automotivos</strong>
+          <span>R. Alm. Barroso, 1186 · Rocio Pequeno · São Francisco do Sul - SC</span>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <p class="copyright-line">© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida</p>
+        <div class="footer-links">
+          <button type="button" class="link-btn" id="openTermsBtn">Termos da prévia</button>
+          <span aria-hidden="true">·</span>
+          <a href="../cockpit-rw-produtos-automotivos/" data-track="footer_cockpit_link">Cockpit Operacional</a>
+          <span aria-hidden="true">·</span>
+          <span class="muted-note">Rastreamento GA4/Ads pronto para ativação</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão Flutuante WhatsApp da Loja -->
+  <a href="#" id="floatingWaBtn" class="wa-float" aria-label="Falar com a RW Produtos Automotivos no WhatsApp" data-track="float_wa_loja">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.98.58 3.82 1.58 5.38L2.5 22l4.75-1.24A9.96 9.96 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.82 14.12c-.25.7-1.45 1.34-2 1.42-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.38-5.15-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38h.58c.18 0 .43-.07.68.52.25.6.85 2.08.93 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.13 1.35 2.43 1.5.3.15.48.13.65-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.75.83 2.05.98.3.15.5.23.58.35.07.13.07.73-.18 1.43z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <!-- Drawer do Carrinho -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Carrinho de compras" aria-hidden="true">
+    <div class="cart-head">
+      <div>
+        <h2>Seu Carrinho</h2>
+        <span class="muted-note" id="cartItemsSub">0 itens selecionados</span>
+      </div>
+      <button type="button" class="icon-close" id="closeCartBtn" aria-label="Fechar carrinho">✕</button>
+    </div>
+
+    <div class="cart-body" id="cartItemsList"></div>
+
+    <div class="cart-checkout" id="cartCheckoutForm">
+      <div class="checkout-row">
+        <label for="custName">Seu nome</label>
+        <input type="text" id="custName" placeholder="Ex.: Carlos Silva" autocomplete="name">
+      </div>
+      <div class="checkout-grid-2">
+        <div class="checkout-row">
+          <label for="custDelivery">Recebimento</label>
+          <select id="custDelivery">
+            <option value="Retirada na loja (Rocio Pequeno)">Retirada na loja</option>
+            <option value="Entrega em São Francisco do Sul">Entrega em SFS</option>
+          </select>
+        </div>
+        <div class="checkout-row">
+          <label for="custPayment">Pagamento previsto</label>
+          <select id="custPayment">
+            <option value="Pix">Pix</option>
+            <option value="Cartão na entrega/retirada">Cartão</option>
+            <option value="Dinheiro">Dinheiro</option>
+          </select>
+        </div>
+      </div>
+      <div class="checkout-row" id="addressRow" hidden>
+        <label for="custAddress">Bairro / Endereço para entrega</label>
+        <input type="text" id="custAddress" placeholder="Ex.: Centro, Rua..., nº...">
+      </div>
+
+      <div class="checkout-row">
+        <span class="dest-label">Enviar pedido para:</span>
+        <div class="dest-options" role="radiogroup" aria-label="Destino do pedido no WhatsApp">
+          <label class="dest-radio">
+            <input type="radio" name="waDest" value="dono" checked>
+            <span><strong>WhatsApp do dono</strong> (padrão)</span>
+          </label>
+          <label class="dest-radio">
+            <input type="radio" name="waDest" value="loja">
+            <span><strong>WhatsApp da loja</strong> · (47) 98888-1888</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="cart-summary">
+        <div class="summary-line">
+          <span>Total estimado</span>
+          <strong id="cartTotalValue">R$ 0,00</strong>
+        </div>
+        <p class="summary-note">Sem pagamento online. O pedido é registrado no painel da loja e abre pronto no WhatsApp.</p>
+      </div>
+
+      <div class="checkout-actions">
+        <button type="button" class="btn btn-primary btn-full" id="sendOrderWaBtn" data-track="checkout_send_wa">Finalizar Pedido no WhatsApp</button>
+        <button type="button" class="btn btn-ghost btn-full btn-sm" id="copyOrderJsonBtn" data-track="checkout_copy_json">Copiar código do pedido (para o Cockpit)</button>
+      </div>
+      <p class="order-feedback" id="orderFeedback" role="status" aria-live="polite"></p>
+    </div>
+  </aside>
+
+  <!-- Modal Termos da Prévia -->
+  <div class="modal-backdrop" id="termsModal" hidden role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="termsTitle">Termos da Prévia Exclusiva</h3>
+        <button type="button" class="icon-close" id="closeTermsBtn" aria-label="Fechar">✕</button>
+      </div>
+      <p>Este site é uma prévia demonstrativa exclusiva desenvolvida por <strong>Propus · Ricardo Rückert (propus.ia.br)</strong> para avaliação da <strong>RW Produtos Automotivos</strong>.</p>
+      <p>Os preços exibidos no catálogo são referências comerciais ilustrativas para demonstração do carrinho e do fluxo de pedido via WhatsApp, devendo ser confirmados ou atualizados pela loja antes da ativação oficial.</p>
+      <p>Todo o código, layout e arquitetura interativa são protegidos pela Lei nº 9.610/98 (Direitos Autorais). Reprodução ou uso comercial não autorizados são proibidos.</p>
+      <button type="button" class="btn btn-primary" id="okTermsBtn">Entendi</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js?v=20261230a" defer></script>
+  <script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
+</body>
+</html>

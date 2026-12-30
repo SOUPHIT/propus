@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cockpit Operacional · RW Produtos Automotivos (SFS/SC) | Propus</title>
+  <meta name="description" content="Central operacional mobile-first da RW Produtos Automotivos: fila de pedidos do carrinho, estoque com alerta mínimo, logística de entrega/retirada, financeiro do dia e automações WhatsApp.">
+  <meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
+  <meta name="copyright" content="© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-rw.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style id="propus-shield-v1-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable],[contenteditable] *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EPR%C3%89VIA EXCLUSIVA %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important}@media print{body *{display:none!important}body::before{content:"Prévia exclusiva protegida — Propus (propus.ia.br) · Lei 9.610/98 · Reprodução e impressão não autorizadas.";display:block!important;padding:40px;font-family:sans-serif;font-size:16px;color:#111}}</style>
+  <link rel="stylesheet" href="cockpit.css?v=20261230a">
+</head>
+<body>
+  <div class="propus-shield-wm" aria-hidden="true"></div>
+  <div class="ambient-bg" aria-hidden="true"><div class="ambient-mesh"></div><div class="ambient-sweep"></div></div>
+
+  <!-- Tela de Chave de Acesso -->
+  <section class="auth-gate" id="authGate" aria-label="Acesso protegido ao Cockpit">
+    <div class="auth-card">
+      <img src="assets/logo-rw.svg" alt="Logo RW Produtos Automotivos" width="64" height="64" class="auth-logo">
+      <p class="kicker">ACESSO RESTRITO · GESTÃO OPERACIONAL</p>
+      <h1>Cockpit RW Produtos Automotivos</h1>
+      <p class="muted">Digite a chave de acesso da operação para abrir a fila de pedidos, estoque, logística e financeiro do dia.</p>
+      <form id="authForm" class="auth-form">
+        <label for="pinInput" class="sr-only">Chave de acesso</label>
+        <input type="password" id="pinInput" placeholder="Digite a chave de acesso" autocomplete="off" required>
+        <button type="submit" class="btn btn-primary btn-full">Entrar no Cockpit</button>
+      </form>
+      <p class="auth-error" id="authError" role="alert"></p>
+      <p class="auth-foot">© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98</p>
+    </div>
+  </section>
+
+  <!-- Aplicação Principal do Cockpit -->
+  <div class="app-shell" id="appShell" hidden>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <img src="assets/logo-rw.svg" alt="RW Produtos Automotivos" width="40" height="40">
+          <div>
+            <strong>Cockpit RW · Operação ao Vivo</strong>
+            <span>São Francisco do Sul/SC · Seg–Sex 09h–18h · Sáb 09h–12h</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <a href="../rw-produtos-automotivos/" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">Abrir Loja</a>
+          <button type="button" class="btn btn-primary btn-sm" id="openImportBtn">+ Importar Pedido</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="lockBtn" title="Bloquear painel">Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <nav class="side-nav" aria-label="Telas do Cockpit">
+        <button type="button" class="nav-tab active" data-tab="resumo">Resumo &amp; Alertas</button>
+        <button type="button" class="nav-tab" data-tab="pedidos">Fila de Pedidos <span class="tab-pill" id="navOpenOrders">0</span></button>
+        <button type="button" class="nav-tab" data-tab="estoque">Estoque <span class="tab-pill warn" id="navLowStock">0</span></button>
+        <button type="button" class="nav-tab" data-tab="logistica">Logística &amp; Clientes</button>
+        <button type="button" class="nav-tab" data-tab="financeiro">Financeiro &amp; CSV</button>
+      </nav>
+
+      <main class="main-area">
+        <!-- Faixa informativa de sincronização -->
+        <div class="sync-banner" id="syncBanner">
+          <div>
+            <strong>Sincronização ativa com a Loja Virtual:</strong> pedidos feitos no carrinho no mesmo navegador entram automaticamente aqui.
+            <span class="badge-sample">DADOS INICIAIS ROTULADOS COMO EXEMPLO</span>
+          </div>
+          <div class="sync-actions">
+            <button type="button" class="btn btn-ghost btn-xs" id="refreshSyncBtn">Atualizar agora</button>
+            <button type="button" class="btn btn-ghost btn-xs" id="toggleDemoBtn">Ocultar exemplos</button>
+          </div>
+        </div>
+
+        <!-- ABA 1: RESUMO & ALERTAS -->
+        <section class="tab-panel active" id="tab-resumo">
+          <div class="kpi-grid" id="kpiGrid"></div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <h2>Alertas Inteligentes</h2>
+                <span class="muted-xs">Ação imediata</span>
+              </div>
+              <div id="alertsList" class="stack-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2>Funil da Fila de Pedidos</h2>
+                <span class="muted-xs">Distribuição em tempo real</span>
+              </div>
+              <div id="statusBars" class="bars-list"></div>
+              <div class="quick-actions-row">
+                <button type="button" class="btn btn-primary btn-sm" id="quickNewOrderBtn">+ Pedido Balcão</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="quickRestockWaBtn">Pedir Reposição no WhatsApp</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ABA 2: FILA DE PEDIDOS -->
+        <section class="tab-panel" id="tab-pedidos">
+          <div class="panel-toolbar">
+            <div class="filter-pills" id="orderStatusFilter">
+              <button type="button" class="pill active" data-st="todos">Todos</button>
+              <button type="button" class="pill" data-st="novo">Novo</button>
+              <button type="button" class="pill" data-st="separando">Separando</button>
+              <button type="button" class="pill" data-st="pronto">Pronto</button>
+              <button type="button" class="pill" data-st="saiu_entrega">Saiu p/ Entrega</button>
+              <button type="button" class="pill" data-st="entregue">Entregue</button>
+            </div>
+            <input type="search" id="orderSearch" placeholder="Buscar pedido ou cliente..." class="search-input">
+          </div>
+          <div id="ordersList" class="orders-grid"></div>
+        </section>
+
+        <!-- ABA 3: ESTOQUE -->
+        <section class="tab-panel" id="tab-estoque">
+          <div class="panel-toolbar">
+            <div>
+              <h2>Controle de Estoque &amp; Alerta de Mínimo</h2>
+              <p class="muted-xs">Ajuste rápido de saldo com 1 toque. Itens abaixo do mínimo geram alerta automático.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="sendRestockBtn">Enviar Lista Crítica ao Dono (WhatsApp)</button>
+          </div>
+          <div id="stockGrid" class="stock-grid"></div>
+        </section>
+
+        <!-- ABA 4: LOGÍSTICA & CLIENTES -->
+        <section class="tab-panel" id="tab-logistica">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <h2>Entregas em São Francisco do Sul</h2>
+                <span class="muted-xs">Rota &amp; Agenda</span>
+              </div>
+              <div id="deliveryList" class="stack-list"></div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h2>Retiradas no Balcão (Rocio Pequeno)</h2>
+                <span class="muted-xs">R. Alm. Barroso, 1186</span>
+              </div>
+              <div id="pickupList" class="stack-list"></div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:1rem;">
+            <div class="card-head">
+              <h2>Base de Clientes &amp; Recorrência</h2>
+              <span class="muted-xs">Consolidado por pedidos</span>
+            </div>
+            <div id="customersList" class="table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- ABA 5: FINANCEIRO, CSV & INTEGRAÇÃO FUTURA -->
+        <section class="tab-panel" id="tab-financeiro">
+          <div class="kpi-grid" id="finKpiGrid"></div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h2>Resumo por Forma de Pagamento</h2>
+              <div id="paymentBreakdown" class="bars-list"></div>
+              <div class="quick-actions-row">
+                <button type="button" class="btn btn-primary btn-sm" id="exportOrdersCsvBtn">Exportar Pedidos (.CSV)</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="exportStockCsvBtn">Exportar Estoque (.CSV)</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2>Caminho para Integração Real Futura</h2>
+              <p class="muted-xs">Hoje o Cockpit opera 100% no navegador (zero custo mensal) via <code>localStorage</code> compartilhado com o site + importação por WhatsApp/JSON.</p>
+              <ul class="roadmap-list">
+                <li><strong>Fase 2 (Multi-celular em nuvem):</strong> conectar uma tabela Supabase/Firebase (plano gratuito inicial) no evento <code>syncOrderToCockpit()</code> do site para que pedidos de qualquer cliente apareçam ao vivo no celular do dono e no balcão.</li>
+                <li><strong>Fase 3 (ERP / Estoque oficial):</strong> integrar via API oficial ou importação CSV diária com o sistema fiscal/ERP da loja, mantendo backup e validação antes de alterar saldos.</li>
+                <li><strong>Fase 4 (Notificações):</strong> alertas de resumo diário e estoque crítico sob aprovação humana.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <footer class="cockpit-footer">
+          <span>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida</span>
+          <span>Protótipo funcional · Dados iniciais marcados como EXEMPLO</span>
+        </footer>
+      </main>
+    </div>
+
+    <!-- Navegação Inferior Mobile -->
+    <nav class="bottom-nav" aria-label="Navegação mobile">
+      <button type="button" class="bnav-btn active" data-tab="resumo">Resumo</button>
+      <button type="button" class="bnav-btn" data-tab="pedidos">Pedidos</button>
+      <button type="button" class="bnav-btn" data-tab="estoque">Estoque</button>
+      <button type="button" class="bnav-btn" data-tab="logistica">Logística</button>
+      <button type="button" class="bnav-btn" data-tab="financeiro">Financeiro</button>
+    </nav>
+  </div>
+
+  <!-- Modal Importar Pedido (WhatsApp ou JSON) -->
+  <div class="modal-backdrop" id="importModal" hidden role="dialog" aria-modal="true" aria-labelledby="importTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="importTitle">Importar Pedido (WhatsApp ou JSON)</h3>
+        <button type="button" class="icon-close" id="closeImportBtn" aria-label="Fechar">✕</button>
+      </div>
+      <p class="muted-xs">Cole abaixo a mensagem recebida no WhatsApp do carrinho ou o código JSON copiado do site:</p>
+      <textarea id="importText" rows="7" placeholder="Cole aqui a mensagem do pedido do WhatsApp ou o JSON..."></textarea>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="confirmImportBtn">Importar para a Fila</button>
+        <button type="button" class="btn btn-ghost" id="cancelImportBtn">Cancelar</button>
+      </div>
+      <p class="muted-xs" id="importFeedback"></p>
+    </div>
+  </div>
+
+  <!-- Modal Novo Pedido Balcão -->
+  <div class="modal-backdrop" id="manualModal" hidden role="dialog" aria-modal="true" aria-labelledby="manualTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="manualTitle">Registrar Pedido Balcão / Telefone</h3>
+        <button type="button" class="icon-close" id="closeManualBtn" aria-label="Fechar">✕</button>
+      </div>
+      <form id="manualOrderForm" class="stack-form">
+        <label>Cliente <input type="text" id="mName" required placeholder="Nome do cliente"></label>
+        <label>Produto
+          <select id="mProduct"></select>
+        </label>
+        <div class="grid-2-sm">
+          <label>Qtd <input type="number" id="mQty" value="1" min="1" max="50"></label>
+          <label>Pagamento
+            <select id="mPayment"><option>Pix</option><option>Cartão</option><option>Dinheiro</option></select>
+          </label>
+        </div>
+        <label>Recebimento
+          <select id="mDelivery"><option value="Retirada na loja (Rocio Pequeno)">Retirada na loja</option><option value="Entrega em São Francisco do Sul">Entrega em SFS</option></select>
+        </label>
+        <label>Bairro / Obs <input type="text" id="mAddress" placeholder="Ex.: Centro · Retira às 16h"></label>
+        <button type="submit" class="btn btn-primary btn-full">Adicionar à Fila</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+
+  <script src="cockpit.js?v=20261230a" defer></script>
+  <script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
+</body>
+</html>
