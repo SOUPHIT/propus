@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
+<meta name="description" content="Cockpit de Fornecedores e Compras de Obra + Guia Real de Maringá/PR para Arquitetos, Engenheiros e Executores de Obra.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231B3644'%3E%3Cpath d='M3 21h18v-2H3v2zm2-4h4v-5H5v5zm6 0h4V7h-4v10zm6 0h2V3h-2v14z'/%3E%3C/svg%3E">
+<title>Cockpit de Fornecedores & Compras de Obra · Arquitetos e Engenheiros | Propus</title>
+<style>
+:root{
+  --slate:#1B3644;--slate-2:#274A5C;--slate-dark:#10222C;
+  --terra:#B85D2A;--terra-hover:#9A4B1F;--terra-soft:#FDF1EA;
+  --sage:#2E6B5E;--sage-soft:#EAF4F1;
+  --canvas:#F6F3EC;--canvas-2:#ECE6DA;--surface:#FFFFFF;--surface-soft:#FAF8F4;
+  --ink:#16242C;--ink-soft:#4B5E68;--border:rgba(22,36,44,.12);
+  --danger:#A63626;--danger-bg:#FDEEEB;--warn:#9C6B14;--warn-bg:#FFF7E6;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --radius:16px;--radius-sm:10px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);line-height:1.6;overflow-x:hidden;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:
+    radial-gradient(960px 560px at 8% 3%,rgba(184,93,42,.11),transparent 60%),
+    radial-gradient(880px 540px at 92% 12%,rgba(27,54,68,.12),transparent 62%),
+    radial-gradient(760px 500px at 50% 82%,rgba(46,107,94,.09),transparent 65%),
+    linear-gradient(180deg,#F7F4ED 0%,#EFE9DC 52%,#F6F3EC 100%);
+  min-height:100vh;
+}
+body.shield-active{-webkit-user-select:none;user-select:none}
+body.shield-active input,body.shield-active textarea,body.shield-active select{-webkit-user-select:text;user-select:text}
+#bg-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.62}
+.wm-layer{
+  position:fixed;inset:0;pointer-events:none;z-index:1;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='260'%3E%3Ctext x='210' y='130' text-anchor='middle' fill='%231B3644' fill-opacity='0.042' font-family='system-ui,sans-serif' font-size='12' font-weight='700' letter-spacing='2' transform='rotate(-26 210 130)'%3EPR%C3%89VIA EXCLUSIVA %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E");
+}
+.wrap{position:relative;z-index:2;max-width:1160px;margin:0 auto;padding:0 20px}
+/* Top 24h Timer Bar */
+.timer-bar{
+  position:sticky;top:0;z-index:40;
+  background:linear-gradient(90deg,var(--slate-dark),var(--slate));
+  color:#F6F3EC;border-bottom:1px solid rgba(255,255,255,.12);
+  padding:9px 14px;font-size:.86rem;
+}
+.timer-inner{max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.timer-pill{
+  display:inline-flex;align-items:center;gap:8px;background:rgba(184,93,42,.24);
+  border:1px solid rgba(255,180,130,.38);padding:4px 11px;border-radius:999px;
+  font-variant-numeric:tabular-nums;font-weight:700;color:#FFD8BF;
+}
+.timer-cta{
+  color:#FFF;background:var(--terra);text-decoration:none;font-weight:700;
+  padding:5px 12px;border-radius:8px;font-size:.82rem;transition:transform .2s var(--ease),background .2s;
+}
+.timer-cta:hover{background:var(--terra-hover);transform:translateY(-1px)}
+/* Header */
+header.site-hdr{
+  position:relative;z-index:10;padding:18px 0;border-bottom:1px solid var(--border);
+  background:rgba(246,243,236,.78);backdrop-filter:blur(10px);
+}
+.hdr-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--slate-dark);font-weight:800;letter-spacing:-.02em}
+.brand-mark{
+  width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--slate),var(--terra));
+  display:grid;place-items:center;color:#FFF;font-size:.95rem;font-weight:800;
+}
+nav.top-nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+nav.top-nav a{color:var(--ink-soft);text-decoration:none;font-size:.9rem;font-weight:600}
+nav.top-nav a:hover{color:var(--slate)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 20px;border-radius:11px;font-weight:700;font-size:.95rem;
+  text-decoration:none;border:1px solid transparent;cursor:pointer;
+  transition:transform .2s var(--ease),background .2s,border-color .2s;
+}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
+.btn-primary{background:var(--terra);color:#FFF}
+.btn-primary:hover{background:var(--terra-hover);transform:translateY(-1px)}
+.btn-secondary{background:var(--surface);color:var(--slate);border-color:var(--border)}
+.btn-secondary:hover{border-color:var(--slate);transform:translateY(-1px)}
+.btn-dark{background:var(--slate);color:#FFF}
+.btn-dark:hover{background:var(--slate-dark);transform:translateY(-1px)}
+.btn-sm{padding:8px 13px;font-size:.84rem;border-radius:9px}
+/* Hero */
+.hero{padding:clamp(2.6rem,5vw,4.6rem) 0 2.6rem}
+.hero-grid{display:grid;grid-template-columns:1.22fr .78fr;gap:28px;align-items:center}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;
+  background:var(--terra-soft);color:var(--terra-hover);font-weight:700;font-size:.8rem;
+  letter-spacing:.03em;text-transform:uppercase;border:1px solid rgba(184,93,42,.22);
+}
+h1{
+  font-size:clamp(2rem,1.25rem + 2.8vw,3.35rem);line-height:1.08;
+  letter-spacing:-.03em;margin:14px 0 14px;color:var(--slate-dark);text-wrap:balance;
+}
+.lead{font-size:clamp(1rem,.95rem + .25vw,1.12rem);color:var(--ink-soft);max-width:60ch;margin:0 0 22px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.trust-strip{display:flex;gap:10px;flex-wrap:wrap}
+.trust-chip{
+  background:rgba(255,255,255,.86);border:1px solid var(--border);border-radius:10px;
+  padding:8px 12px;font-size:.82rem;color:var(--slate);font-weight:600;
+}
+.trust-chip strong{color:var(--terra-hover);font-variant-numeric:tabular-nums}
+/* Hero visual card */
+.hero-card{
+  background:linear-gradient(160deg,var(--slate-dark),var(--slate));
+  color:#F6F3EC;border-radius:20px;padding:24px;border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 20px 44px rgba(16,34,44,.16);
+}
+.hero-card h2{margin:0 0 10px;font-size:1.15rem;color:#FFF}
+.mini-kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.mini-kpi{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.11);
+  border-radius:12px;padding:12px;
+}
+.mini-kpi .v{font-size:1.35rem;font-weight:800;color:#FFD8BF;font-variant-numeric:tabular-nums}
+.mini-kpi .l{font-size:.76rem;color:#D4E1E7;line-height:1.3;margin-top:2px}
+/* Sections */
+section.blk{padding:clamp(2.4rem,4.5vw,4rem) 0}
+.sec-head{margin-bottom:22px;max-width:72ch}
+.sec-head h2{font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);line-height:1.14;letter-spacing:-.025em;margin:8px 0 8px;color:var(--slate-dark)}
+.sec-head p{margin:0;color:var(--ink-soft)}
+.card{
+  background:rgba(255,255,255,.92);border:1px solid var(--border);border-radius:var(--radius);
+  padding:20px;box-shadow:0 6px 20px rgba(22,36,44,.04);
+}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+/* Interactive Delay Calculator */
+.calc-box{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:start;
+  background:linear-gradient(145deg,#FFFFFF,#F8F4EB);border:1px solid rgba(27,54,68,.16);
+  border-radius:20px;padding:24px;
+}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:.84rem;font-weight:700;color:var(--slate);margin-bottom:5px}
+.field input,.field select,.field textarea{
+  width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);
+  background:#FFF;color:var(--ink);font-size:.95rem;font-family:inherit;
+}
+.calc-out{
+  background:var(--slate-dark);color:#F6F3EC;border-radius:16px;padding:20px;
+}
+.calc-out .big{font-size:clamp(1.7rem,1.2rem + 1.5vw,2.35rem);font-weight:800;color:#FFD8BF;font-variant-numeric:tabular-nums;margin:6px 0}
+.calc-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:.88rem}
+.calc-row:last-of-type{border-bottom:none}
+/* Tables */
+.tbl-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border);background:#FFF}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--surface-soft);color:var(--slate);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
+tr:last-child td{border-bottom:none}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:.75rem;font-weight:700}
+.b-ok{background:var(--sage-soft);color:var(--sage)}
+.b-warn{background:var(--warn-bg);color:var(--warn)}
+.b-err{background:var(--danger-bg);color:var(--danger)}
+.b-slate{background:#E8EFF3;color:var(--slate)}
+/* Pricing */
+.plan-card{
+  position:relative;display:flex;flex-direction:column;justify-content:space-between;
+  background:#FFF;border:1px solid var(--border);border-radius:18px;padding:22px;
+}
+.plan-card.featured{
+  border:2px solid var(--terra);
+  background:linear-gradient(180deg,#FFFDF9,#FFF6EF);
+  box-shadow:0 18px 38px rgba(184,93,42,.13);
+}
+.plan-tag{
+  display:inline-block;font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;
+  padding:4px 10px;border-radius:999px;background:#E8EFF3;color:var(--slate);margin-bottom:10px;
+}
+.plan-card.featured .plan-tag{background:var(--terra);color:#FFF}
+.price-old{text-decoration:line-through;color:var(--ink-soft);font-size:.9rem;font-variant-numeric:tabular-nums}
+.price-now{font-size:2rem;font-weight:800;color:var(--slate-dark);line-height:1.1;font-variant-numeric:tabular-nums;margin:4px 0}
+.price-sub{font-size:.84rem;color:var(--ink-soft);margin-bottom:14px}
+.plan-list{list-style:none;padding:0;margin:0 0 18px}
+.plan-list li{padding:6px 0 6px 22px;position:relative;font-size:.88rem;color:var(--ink)}
+.plan-list li::before{content:"✓";position:absolute;left:0;color:var(--sage);font-weight:800}
+.bonus-banner{
+  margin-top:20px;border-radius:18px;padding:22px;
+  background:linear-gradient(135deg,#17313E,#24485A);color:#F6F3EC;
+  border:1px solid rgba(255,216,191,.28);display:grid;grid-template-columns:1.3fr .7fr;gap:18px;align-items:center;
+}
+/* FAQ */
+details.faq{
+  background:#FFF;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:10px;
+}
+details.faq summary{cursor:pointer;font-weight:700;color:var(--slate-dark);list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.faq summary::after{content:"+";font-size:1.2rem;color:var(--terra)}
+details.faq[open] summary::after{content:"−"}
+details.faq p{margin:10px 0 0;color:var(--ink-soft);font-size:.92rem}
+/* Unlock Box */
+.unlock-box{
+  background:linear-gradient(145deg,#152B36,#1E3D4D);color:#F6F3EC;
+  border-radius:20px;padding:26px;border:1px solid rgba(255,255,255,.14);
+}
+.unlock-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.unlock-form input{flex:1 1 240px;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.95);color:var(--ink);font-size:1rem;font-weight:700;letter-spacing:.04em}
+/* Cockpit App */
+#cockpit-app{display:none;padding:24px 0 48px}
+#cockpit-app.open{display:block}
+.tab-bar{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:6px;margin-bottom:18px}
+body.cockpit-unlocked .timer-bar,body.cockpit-unlocked #hdr-cta-sales{display:none}
+.tab-btn{
+  flex:0 0 auto;padding:10px 15px;border-radius:10px;border:1px solid var(--border);
+  background:#FFF;color:var(--slate);font-weight:700;font-size:.86rem;cursor:pointer;
+}
+.tab-btn.active{background:var(--slate);color:#FFF;border-color:var(--slate)}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.abc-bar{height:10px;border-radius:999px;background:#E6E1D6;overflow:hidden;margin-top:5px}
+.abc-fill{height:100%;border-radius:999px;background:var(--terra)}
+.chk-item{
+  display:flex;align-items:flex-start;gap:12px;padding:12px;border-radius:12px;
+  border:1px solid var(--border);background:#FFF;margin-bottom:8px;cursor:pointer;
+}
+.chk-item input{width:20px;height:20px;margin-top:2px;accent-color:var(--sage)}
+/* Footer & Modal */
+footer.site-ftr{
+  position:relative;z-index:2;border-top:1px solid var(--border);padding:26px 0 40px;
+  background:rgba(236,230,218,.65);font-size:.84rem;color:var(--ink-soft);
+}
+.modal-bg{
+  display:none;position:fixed;inset:0;background:rgba(16,34,44,.64);z-index:90;
+  padding:20px;align-items:center;justify-content:center;
+}
+.modal-bg.open{display:flex}
+.modal-card{background:#FFF;border-radius:16px;max-width:560px;width:100%;padding:24px;color:var(--ink);max-height:85vh;overflow-y:auto}
+.print-only{display:none}
+@media print{
+  body *{display:none !important}
+  .print-only{display:block !important;padding:40px;font-family:sans-serif;color:#111}
+}
+@media (max-width:920px){
+  .hero-grid,.calc-box,.bonus-banner,.grid-3,.grid-4,.grid-2{grid-template-columns:1fr}
+  nav.top-nav{display:none}
+  .tab-bar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .timer-bar{font-size:.78rem;padding:7px 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  #bg-canvas{display:none}
+}
+</style>
+</head>
+<body class="shield-active">
+<div class="print-only">Prévia exclusiva protegida · © 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução e impressão não autorizadas.</div>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="wm-layer" aria-hidden="true"></div>
+
+<!-- Barra do Cronômetro Real de 24h -->
+<div class="timer-bar" role="region" aria-label="Oferta de bônus de 24 horas">
+  <div class="timer-inner">
+    <div id="timer-msg"><strong>Bônus de 24h:</strong> fechando dentro do prazo, você ganha <strong>1 site profissional gratuito</strong> do nicho que escolher.</div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span class="timer-pill" id="timer-top">24:00:00</span>
+      <a class="timer-cta" href="#planos">Ver planos</a>
+    </div>
+  </div>
+</div>
+
+<header class="site-hdr">
+  <div class="wrap hdr-row">
+    <a class="brand" href="#topo">
+      <span class="brand-mark">P</span>
+      <span>Propus · Cockpit de Obra</span>
+    </a>
+    <nav class="top-nav" aria-label="Navegação principal">
+      <a href="#simulador">Simulador de atraso</a>
+      <a href="#amostra">Amostra Maringá</a>
+      <a href="#planos">Planos</a>
+      <a href="#desbloquear">Já tenho a chave</a>
+    </nav>
+    <a id="hdr-cta-sales" class="btn btn-primary btn-sm" href="#planos">Liberar acesso</a>
+  </div>
+</header>
+
+<main id="topo">
+  <!-- PÁGINA DE VENDAS -->
+  <div id="sales-view">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="kicker">Arquitetura · Engenharia · Execução de Obras</span>
+          <h1>Chega de perder prazo e margem por causa de fornecedor que atrasa na obra.</h1>
+          <p class="lead">Um cockpit leve feito para o celular no canteiro: guia real de fornecedores de Maringá/PR, comparador de cotações, alertas de entrega, Curva ABC e checklist de recebimento — sem pagar R$ 400+/mês por um ERP pesado.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#planos">Quero liberar meu acesso</a>
+            <a class="btn btn-secondary" href="#simulador">Calcular custo de atraso</a>
+          </div>
+          <div class="trust-strip">
+            <div class="trust-chip"><strong>R$ 522,5 bi</strong> construção no Brasil (IBGE PAIC 2024)</div>
+            <div class="trust-chip"><strong>101 prédios</strong> em execução em Maringá (Sinduscon Out/26)</div>
+            <div class="trust-chip"><strong>27 fornecedores</strong> reais em 9 categorias</div>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Resumo do produto">
+          <h2>O que muda na sua rotina de obra</h2>
+          <p style="font-size:.88rem;color:#D4E1E7;margin:0 0 12px">Construído para quem executa obra de verdade e precisa decidir rápido pelo celular, com dados na mão.</p>
+          <div class="mini-kpi-grid">
+            <div class="mini-kpi"><div class="v">9</div><div class="l">Categorias críticas mapeadas em Maringá</div></div>
+            <div class="mini-kpi"><div class="v">6</div><div class="l">Módulos operacionais mobile-first</div></div>
+            <div class="mini-kpi"><div class="v">CSV</div><div class="l">Exportação em 1 clique + backup local</div></div>
+            <div class="mini-kpi"><div class="v">24h</div><div class="l">Site gratuito de brinde fechando no prazo</div></div>
+          </div>
+          <a class="btn btn-primary" style="width:100%" href="#desbloquear">Já tem a chave? Abrir Cockpit</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Dores & Antes/Depois -->
+    <section class="blk">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="kicker">Diagnóstico de campo</span>
+          <h2>Por que fornecedor vira a maior dor de quem executa obra</h2>
+          <p>Cotação espalhada no WhatsApp, concreteira atrasada com equipe parada, bitola de aço errada no descarregamento e orçamento estourado sem saber onde vazou.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <span class="badge b-err">Sem método centralizado</span>
+            <h3 style="margin:10px 0 8px">Gestão no improviso (WhatsApp + planilhas soltas)</h3>
+            <ul class="plan-list" style="margin-bottom:0">
+              <li>Histórico de atraso de cada fornecedor fica só na memória</li>
+              <li>Cotação comparada só por menor preço, ignorando frete e prazo</li>
+              <li>Equipe parada no canteiro esperando entrega sem alerta prévio</li>
+              <li>Recebimento sem conferência gera retrabalho e discussão com cliente</li>
+            </ul>
+          </div>
+          <div class="card" style="border-color:rgba(46,107,94,.32);background:linear-gradient(180deg,#FFFFFF,#F2F9F6)">
+            <span class="badge b-ok">Com o Cockpit Propus</span>
+            <h3 style="margin:10px 0 8px">Compras e entregas sob controle no celular</h3>
+            <ul class="plan-list" style="margin-bottom:0">
+              <li>Ranking ponderado (Prazo, Qualidade, Preço e Confiabilidade)</li>
+              <li>Comparador de cotações com custo total entregue na obra</li>
+              <li>Painel de pedidos por obra com alerta automático de atraso</li>
+              <li>Curva ABC + Checklist de recebimento + Exportação CSV</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Padrão de Interação por Nicho v1: Calculadora de Impacto do Atraso -->
+    <section class="blk" id="simulador">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="kicker">Teste gratuito · Simulador de Obra</span>
+          <h2>Quanto custa 1 atraso de fornecedor na sua obra?</h2>
+          <p>Simule com os números da sua obra atual. Estimativa ilustrativa com premissas editáveis por você.</p>
+        </div>
+        <div class="calc-box">
+          <div>
+            <div class="field"><label for="c-eq">Custo diário da equipe parada no canteiro (R$/dia)</label><input id="c-eq" type="number" min="0" step="50" value="1400"></div>
+            <div class="field"><label for="c-loc">Locação diária de equipamentos/andaimes/bomba (R$/dia)</label><input id="c-loc" type="number" min="0" step="50" value="380"></div>
+            <div class="field"><label for="c-dias">Dias de atraso do fornecedor</label><input id="c-dias" type="number" min="1" max="60" value="3"></div>
+            <div class="field"><label for="c-compra">Valor da compra/etapa afetada (R$)</label><input id="c-compra" type="number" min="0" step="500" value="28000"></div>
+          </div>
+          <div class="calc-out">
+            <div style="font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;color:#AFC6D1">Impacto estimado de 1 único atraso</div>
+            <div class="big" id="c-total">R$ 5.340,00</div>
+            <div class="calc-row"><span>Equipe ociosa no período</span><strong id="c-eq-out">R$ 4.200,00</strong></div>
+            <div class="calc-row"><span>Equipamentos/locação parados</span><strong id="c-loc-out">R$ 1.140,00</strong></div>
+            <div class="calc-row"><span>Peso sobre a etapa comprada</span><strong id="c-pct-out">19,1%</strong></div>
+            <div class="calc-row"><span>Relação com o Cockpit (R$ 790)</span><strong id="c-pay-out">6,8× o valor do cockpit</strong></div>
+            <a id="c-wa" class="btn btn-primary" style="width:100%;margin-top:16px" target="_blank" rel="noopener" href="https://wa.me/5547991722080">Falar com Ricardo sobre minha obra</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Amostra Real de Maringá (3 de 27 fornecedores) -->
+    <section class="blk" id="amostra">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="kicker">Amostra verificada · Maringá/PR</span>
+          <h2>3 dos 27 fornecedores reais mapeados em 9 categorias</h2>
+          <p>Os outros 24 fornecedores (concreto, aço, cimento/agregados, madeira/formas, elétrica, hidráulica, esquadrias, acabamentos e locação) e o cockpit interativo completo abrem imediatamente após a chave de liberação.</p>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>Fornecedor</th><th>Categoria</th><th>Região / Endereço</th><th>Avaliação pública</th><th>Destaque verificado</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Lajeresk Concreto Usinado</strong></td>
+                <td><span class="badge b-slate">Concreto Usinado</span></td>
+                <td>Marialva / Região de Maringá</td>
+                <td>4,9★ (140+ no site) · 4,5★ (Bendito Guia)</td>
+                <td>Desde 2003; frota informada de 30 betoneiras e 6 bombas.</td>
+              </tr>
+              <tr>
+                <td><strong>Paranafer Ferro e Aço</strong></td>
+                <td><span class="badge b-slate">Aço e Armação</span></td>
+                <td>Maringá e Região</td>
+                <td>A verificar</td>
+                <td>Corte e dobra, colunas e vigas armadas (6m/12m), telas e treliças.</td>
+              </tr>
+              <tr>
+                <td><strong>Depósito Margutti</strong></td>
+                <td><span class="badge b-slate">Cimento e Agregados</span></td>
+                <td>Av. Pedro Taques, 3217 — Jd. Alvorada</td>
+                <td>4,9★ (1.751 aval. no site oficial)</td>
+                <td>Desde 1991; básico ao acabamento, catálogo WhatsApp e entrega no mesmo dia.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:.82rem;color:var(--ink-soft);margin-top:10px">Nota de transparência: dados coletados de fontes públicas em 30/12/2026; campos sem confirmação pública vêm marcados como "A verificar" para nunca inventar informação.</p>
+      </div>
+    </section>
+
+    <!-- 3 Planos de Lançamento + Bônus 24h -->
+    <section class="blk" id="planos">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="kicker">Condição exclusiva de lançamento</span>
+          <h2>Escolha o nível ideal para o seu momento</h2>
+          <p>Preços de lançamento bem abaixo da tabela cheia em troca de uma contrapartida simples: <strong>autorização para divulgar o caso</strong> (sem dados sigilosos de clientes) e um <strong>depoimento real</strong> depois de usar.</p>
+        </div>
+        <div class="grid-3">
+          <div class="plan-card">
+            <div>
+              <span class="plan-tag">Entrada · Para começar hoje</span>
+              <h3 style="margin:0 0 8px">Guia & Matriz de Campo</h3>
+              <div class="price-old">De R$ 690</div>
+              <div class="price-now">R$ 390</div>
+              <div class="price-sub">ou 2× de R$ 195 no Pix · pagamento único</div>
+              <ul class="plan-list">
+                <li>Estudo Profundo completo (PDF Executivo + Anexo)</li>
+                <li>Guia Real dos 27 Fornecedores de Maringá (9 categorias)</li>
+                <li>Checklist de Recebimento em Obra (PDF + CSV)</li>
+                <li>Matriz de Avaliação de Fornecedores pronta</li>
+              </ul>
+            </div>
+            <a class="btn btn-secondary plan-wa" data-plano="Entrada (R$ 390)" target="_blank" rel="noopener" href="https://wa.me/5547991722080">Quero o Plano Entrada no Pix</a>
+          </div>
+
+          <div class="plan-card featured">
+            <div>
+              <span class="plan-tag">Mais escolhido · Recomendado</span>
+              <h3 style="margin:0 0 8px">Profissional · Cockpit Completo</h3>
+              <div class="price-old">De R$ 1.490 + R$ 297/mês</div>
+              <div class="price-now">R$ 790 <span style="font-size:.95rem;font-weight:700;color:var(--terra-hover)">+ R$ 167/mês</span></div>
+              <div class="price-sub">ou 2× de R$ 395 no Pix · sem fidelidade</div>
+              <ul class="plan-list">
+                <li>Tudo do plano Entrada incluído</li>
+                <li>Chave de liberação do Cockpit Mobile-First completo</li>
+                <li>Ranking ponderado + Comparador de cotações</li>
+                <li>Pedidos e entregas por obra com alertas de atraso</li>
+                <li>Curva ABC + Calculadora de atraso + Exportação CSV</li>
+                <li>Atualização trimestral do Guia Maringá + onboarding 45 min</li>
+              </ul>
+            </div>
+            <a class="btn btn-primary plan-wa" data-plano="Profissional Recomendado (R$ 790 + R$ 167/mês)" target="_blank" rel="noopener" href="https://wa.me/5547991722080">Quero o Cockpit Profissional</a>
+          </div>
+
+          <div class="plan-card">
+            <div>
+              <span class="plan-tag">Máxima personalização</span>
+              <h3 style="margin:0 0 8px">Escritório Premium + Radar</h3>
+              <div class="price-old">De R$ 2.490 + R$ 497/mês</div>
+              <div class="price-now">R$ 1.290 <span style="font-size:.95rem;font-weight:700;color:var(--slate)">+ R$ 347/mês</span></div>
+              <div class="price-sub">ou 2× de R$ 645 no Pix · sem fidelidade</div>
+              <ul class="plan-list">
+                <li>Tudo do plano Profissional incluído</li>
+                <li>Cockpit com logo, paleta e obras do seu escritório</li>
+                <li>Auditoria de até 15 fornecedores extras da sua região</li>
+                <li>Radar mensal de variações SINAPI/CUB e insumos</li>
+                <li>Suporte prioritário direto no WhatsApp</li>
+              </ul>
+            </div>
+            <a class="btn btn-dark plan-wa" data-plano="Escritório Premium (R$ 1.290 + R$ 347/mês)" target="_blank" rel="noopener" href="https://wa.me/5547991722080">Quero o Escritório Premium</a>
+          </div>
+        </div>
+
+        <!-- Bloco do Bônus Real de 24 Horas -->
+        <div class="bonus-banner" id="bonus-card">
+          <div>
+            <span class="badge" style="background:rgba(255,216,191,.18);color:#FFD8BF">Brinde real · Prazo de 24h desde o seu 1º acesso</span>
+            <h3 style="margin:10px 0 8px;color:#FFF;font-size:1.3rem">Feche em até 24 horas e ganhe 1 site profissional gratuito do nicho que você escolher</h3>
+            <p style="margin:0 0 10px;font-size:.9rem;color:#DCE7EC">Se confirmar o pagamento (ou a 1ª parcela no Pix) antes de o cronômetro zerar, você ganha de brinde um <strong>site profissional completo no padrão Propus</strong> (valor de tabela acima de R$ 2.000) para o seu escritório de arquitetura/engenharia ou para qualquer outro negócio seu.</p>
+            <p style="margin:0;font-size:.78rem;color:#B4CAD4"><strong>Termos curtos do bônus:</strong> válido 1 vez por comprador para pagamento confirmado nas 24h reais do 1º acesso; inclui 1 página principal responsiva de alta conversão com identidade do negócio e CTA WhatsApp; domínio próprio/hospedagem externa ficam a cargo do cliente (ou publicação inicial gratuita em subdomínio). Sem reembolso e sem garantia de economia fixa — você avalia a amostra antes de pagar.</p>
+          </div>
+          <div style="text-align:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:18px">
+            <div style="font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:#AFC6D1">Seu prazo restante</div>
+            <div id="timer-big" style="font-size:2.1rem;font-weight:800;color:#FFD8BF;font-variant-numeric:tabular-nums;margin:6px 0">24:00:00</div>
+            <div id="timer-status" style="font-size:.8rem;color:#D4E1E7;margin-bottom:12px">Contagem real salva no seu aparelho</div>
+            <a class="btn btn-primary plan-wa" data-plano="Quero garantir o bônus 24h (Site Gratuito)" style="width:100%" target="_blank" rel="noopener" href="https://wa.me/5547991722080">Garantir pelo WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Objeções Prováveis -->
+    <section class="blk">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="kicker">Dúvidas diretas</span>
+          <h2>As 3 perguntas que quase todo arquiteto e engenheiro faz antes de entrar</h2>
+        </div>
+        <details class="faq" open>
+          <summary>1. Já uso planilhas e grupos de WhatsApp — por que mudar agora?</summary>
+          <p>Planilha não alerta atraso de entrega no celular dentro do canteiro, não pondera prazo e qualidade lado a lado na cotação e quase nunca é preenchida depois das 18h. O Cockpit foi desenhado para 3 cliques no celular, com alertas visuais e exportação CSV quando você quiser levar os dados para o Excel.</p>
+        </details>
+        <details class="faq">
+          <summary>2. ERPs como Sienge e Obra Prima não fazem isso?</summary>
+          <p>Fazem parte disso, mas voltados a construtoras maiores — o Obra Prima, por exemplo, parte de R$ 399,20/mês e o Sienge trabalha sob proposta com implantação longa. Aqui você resolve o elo mais caro (fornecedores, cotações e entregas) por menos da metade da mensalidade, sem fidelidade e rodando hoje.</p>
+        </details>
+        <details class="faq">
+          <summary>3. E se eu atuar fora de Maringá ou tiver meus próprios fornecedores?</summary>
+          <p>O Cockpit permite cadastrar qualquer fornecedor em 30 segundos (salvo localmente no seu aparelho e exportável em CSV). E no Plano Escritório Premium, a Propus audita e cadastra até 15 fornecedores extras da sua cidade ou região.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Desbloqueio AES-GCM -->
+    <section class="blk" id="desbloquear">
+      <div class="wrap">
+        <div class="unlock-box">
+          <span class="badge" style="background:rgba(255,255,255,.14);color:#FFF">Acesso protegido · Criptografia AES-256-GCM</span>
+          <h2 style="margin:10px 0 6px;color:#FFF">Já confirmou o Pix? Digite sua chave de liberação</h2>
+          <p style="margin:0;color:#CFE0E8;font-size:.92rem">A chave descriptografa localmente no seu navegador o Guia Completo de 27 Fornecedores de Maringá e libera os 6 módulos interativos do Cockpit de Obra.</p>
+          <form class="unlock-form" id="unlock-form">
+            <label for="key-input" style="position:absolute;left:-9999px">Chave de acesso</label>
+            <input id="key-input" type="text" placeholder="Ex.: OBRA-XXXX-XXXX" autocomplete="off" required>
+            <button type="submit" class="btn btn-primary">Desbloquear Cockpit</button>
+          </form>
+          <div id="unlock-err" role="alert" style="margin-top:10px;color:#FFB8A8;font-size:.88rem;font-weight:600"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- COCKPIT OPERACIONAL COMPLETO (DESBLOQUEADO VIA AES-GCM) -->
+  <section id="cockpit-app" aria-label="Cockpit Operacional de Fornecedores e Compras">
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+        <div>
+          <span class="badge b-ok">Acesso completo liberado</span>
+          <h2 style="margin:6px 0 2px;color:var(--slate-dark)">Cockpit de Fornecedores & Compras de Obra</h2>
+          <p style="margin:0;font-size:.86rem;color:var(--ink-soft)">Dados operacionais salvos no seu dispositivo (localStorage). Itens de demonstração vêm marcados como <strong>Exemplo</strong> e podem ser editados ou limpos.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-secondary btn-sm" id="btn-export-all" type="button">Exportar CSV</button>
+          <button class="btn btn-secondary btn-sm" id="btn-reset-demo" type="button">Restaurar exemplos</button>
+          <button class="btn btn-dark btn-sm" id="btn-back-sales" type="button">Ver página inicial</button>
+        </div>
+      </div>
+
+      <div class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-tab="t-visao" type="button">1. Visão & Alertas</button>
+        <button class="tab-btn" data-tab="t-forn" type="button">2. Guia & Ranking (27+)</button>
+        <button class="tab-btn" data-tab="t-cot" type="button">3. Comparador de Cotações</button>
+        <button class="tab-btn" data-tab="t-ped" type="button">4. Pedidos & Entregas</button>
+        <button class="tab-btn" data-tab="t-abc" type="button">5. Curva ABC & Atraso</button>
+        <button class="tab-btn" data-tab="t-chk" type="button">6. Checklist Recebimento</button>
+      </div>
+
+      <!-- TAB 1: VISÃO GERAL -->
+      <div class="tab-panel active" id="t-visao">
+        <div class="grid-4" id="kpi-cards" style="margin-bottom:18px"></div>
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin:0 0 10px">Alertas de Entregas & Atrasos</h3>
+            <div id="alertas-list"></div>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 10px">Top 5 Fornecedores no Ranking Atual</h3>
+            <div id="top5-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: GUIA & RANKING -->
+      <div class="tab-panel" id="t-forn">
+        <div class="card" style="margin-bottom:16px">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">
+            <div class="field" style="flex:1 1 200px;margin:0"><label for="f-busca">Buscar fornecedor ou bairro</label><input id="f-busca" type="text" placeholder="Ex.: concreto, Alvorada, Margutti..."></div>
+            <div class="field" style="flex:0 1 210px;margin:0"><label for="f-cat">Categoria</label><select id="f-cat"><option value="">Todas as 9 categorias</option></select></div>
+            <button class="btn btn-primary btn-sm" id="btn-toggle-add-f" type="button">+ Novo fornecedor</button>
+          </div>
+          <div id="add-f-box" style="display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
+            <div class="grid-3">
+              <div class="field"><label for="nf-nome">Nome</label><input id="nf-nome" type="text" placeholder="Nome da empresa"></div>
+              <div class="field"><label for="nf-cat">Categoria</label><select id="nf-cat"></select></div>
+              <div class="field"><label for="nf-reg">Região / Cidade</label><input id="nf-reg" type="text" placeholder="Bairro / Cidade"></div>
+              <div class="field"><label for="nf-tel">Contato / WhatsApp</label><input id="nf-tel" type="text" placeholder="(44) 99999-9999"></div>
+              <div class="field"><label for="nf-prazo">Nota Prazo (0–100)</label><input id="nf-prazo" type="number" min="0" max="100" value="85"></div>
+              <div class="field"><label for="nf-qual">Nota Qualidade (0–100)</label><input id="nf-qual" type="number" min="0" max="100" value="85"></div>
+            </div>
+            <button class="btn btn-dark btn-sm" id="btn-save-f" type="button">Salvar fornecedor</button>
+          </div>
+        </div>
+        <p style="font-size:.8rem;color:var(--ink-soft);margin:0 0 8px">Fórmula do Score: <strong>Prazo 35% + Qualidade 30% + Preço 20% + Confiabilidade 15%</strong>. Notas iniciais marcadas como <em>Exemplo</em> servem de ponto de partida até você registrar suas entregas reais.</p>
+        <div class="tbl-wrap"><table id="tbl-forn"><thead><tr><th>Fornecedor</th><th>Categoria</th><th>Região & Contato</th><th>Google / Fonte</th><th>Score</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <!-- TAB 3: COMPARADOR DE COTAÇÕES -->
+      <div class="tab-panel" id="t-cot">
+        <div class="card">
+          <h3 style="margin:0 0 6px">Comparador de Cotações (Custo Total Entregue + Risco de Prazo)</h3>
+          <p style="margin:0 0 14px;font-size:.86rem;color:var(--ink-soft)">Compare até 4 propostas lado a lado. O menor preço bruto nem sempre vence quando o frete é alto ou o prazo atrasa a equipe.</p>
+          <div class="grid-2" style="margin-bottom:14px">
+            <div class="field"><label for="cot-item">Insumo / Serviço cotado</label><input id="cot-item" type="text" value="Concreto Usinado FCK 30 MPa (35 m³) — Exemplo"></div>
+            <div class="field"><label for="cot-qtd">Quantidade</label><input id="cot-qtd" type="number" min="1" value="35"></div>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Fornecedor</th><th>Preço Unit. (R$)</th><th>Frete/Bomba (R$)</th><th>Prazo (dias)</th><th>Pedido Mín. (R$)</th><th>Total Entregue</th><th>Veredito</th></tr></thead>
+              <tbody id="cot-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: PEDIDOS & ENTREGAS -->
+      <div class="tab-panel" id="t-ped">
+        <div class="card" style="margin-bottom:16px">
+          <h3 style="margin:0 0 10px">Novo Pedido de Obra</h3>
+          <div class="grid-4">
+            <div class="field"><label for="np-obra">Obra</label><input id="np-obra" type="text" placeholder="Ex.: Residência Zona 03"></div>
+            <div class="field"><label for="np-forn">Fornecedor</label><input id="np-forn" type="text" placeholder="Nome do fornecedor"></div>
+            <div class="field"><label for="np-mat">Material / Etapa</label><input id="np-mat" type="text" placeholder="Ex.: Aço CA-50 10mm"></div>
+            <div class="field"><label for="np-val">Valor Total (R$)</label><input id="np-val" type="number" min="0" step="100" value="8500"></div>
+            <div class="field"><label for="np-data">Entrega prevista</label><input id="np-data" type="date" value="2027-01-06"></div>
+            <div class="field"><label for="np-st">Status</label><select id="np-st"><option value="Em aberto">Em aberto</option><option value="Atrasado">Atrasado</option><option value="Entregue">Entregue</option></select></div>
+            <div style="display:flex;align-items:end;padding-bottom:13px"><button class="btn btn-primary btn-sm" id="btn-add-ped" type="button" style="width:100%">Adicionar pedido</button></div>
+          </div>
+        </div>
+        <div class="tbl-wrap"><table id="tbl-ped"><thead><tr><th>Obra</th><th>Fornecedor</th><th>Material</th><th>Valor</th><th>Previsto</th><th>Status</th><th>Ação</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <!-- TAB 5: CURVA ABC & ATRASO -->
+      <div class="tab-panel" id="t-abc">
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin:0 0 8px">Curva ABC Automática dos Pedidos</h3>
+            <p style="margin:0 0 12px;font-size:.84rem;color:var(--ink-soft)">Classe A (até 80% do gasto acumulado) exige 3 cotações e fornecedor homologado; Classe B (80–95%); Classe C (últimos 5%).</p>
+            <div id="abc-list"></div>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 8px">Referência de Mercado Verificada</h3>
+            <div id="mercado-ref"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: CHECKLIST DE RECEBIMENTO -->
+      <div class="tab-panel" id="t-chk">
+        <div class="card">
+          <h3 style="margin:0 0 6px">Checklist Mobile de Recebimento no Canteiro</h3>
+          <p style="margin:0 0 14px;font-size:.86rem;color:var(--ink-soft)">Use no celular antes de assinar o canhoto da nota fiscal. Fica salvo no aparelho e sai na exportação CSV.</p>
+          <div class="grid-2" style="margin-bottom:12px">
+            <div class="field"><label for="ck-obra">Obra / Entrega</label><input id="ck-obra" type="text" value="Residência Zona 03 · Concreto FCK 30 (Exemplo)"></div>
+            <div class="field"><label for="ck-resp">Responsável pela conferência</label><input id="ck-resp" type="text" placeholder="Arquiteto / Engenheiro / Mestre"></div>
+          </div>
+          <div id="chk-list"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+            <button class="btn btn-primary btn-sm" id="btn-save-chk" type="button">Registrar recebimento</button>
+            <button class="btn btn-secondary btn-sm" id="btn-export-chk" type="button">Exportar histórico CSV</button>
+          </div>
+          <div id="chk-hist" style="margin-top:16px"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-ftr">
+  <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida</div>
+    <button class="btn btn-secondary btn-sm" id="btn-terms" type="button">Termos da prévia</button>
+  </div>
+</footer>
+
+<div class="modal-bg" id="terms-modal" role="dialog" aria-modal="true" aria-labelledby="terms-ttl">
+  <div class="modal-card">
+    <h3 id="terms-ttl" style="margin-top:0">Termos da prévia · Propus</h3>
+    <p style="font-size:.9rem;color:var(--ink-soft)">Este material é uma prévia comercial exclusiva preparada por Ricardo Rückert (Propus · propus.ia.br · Engenharia de Prompt e Inteligência Artificial Especializada). Protegido pela Lei 9.610/98. É proibida a reprodução, redistribuição ou uso comercial sem autorização expressa.</p>
+    <p style="font-size:.9rem;color:var(--ink-soft)">Os indicadores de mercado citam fontes públicas verificáveis (IBGE PAIC, CONFEA, CAU/BR, SINAPI, CUB/PR, Sinduscon-PR/Noroeste). Os dados de exemplo do cockpit são rotulados como "Exemplo" e servem apenas para demonstração até o usuário inserir seus próprios registros. Não há promessa de economia garantida nem política de reembolso.</p>
+    <button class="btn btn-dark btn-sm" id="btn-close-terms" type="button">Fechar</button>
+  </div>
+</div>
+
+<script id="enc-payload" type="application/json">{"v":1,"iters":120000,"salt":"ePcHSYCxoromJoxz1qXT2w==","iv":"US9y5BpcU8mBVt+Y","ct":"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"}</script>
+<script>
+(function(){
+"use strict";
+const WA="5547991722080";
+const brl=v=>Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+
+/* 1. Shield v1 (permite input/textarea/select) */
+document.addEventListener("contextmenu",e=>{if(!e.target.closest("input,textarea,select"))e.preventDefault()});
+document.addEventListener("dragstart",e=>e.preventDefault());
+document.addEventListener("keydown",e=>{
+  const inFld=e.target&&e.target.closest&&e.target.closest("input,textarea,select");
+  if((e.ctrlKey||e.metaKey)&&["u","s","p"].includes(e.key.toLowerCase()))e.preventDefault();
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="c"&&!inFld)e.preventDefault();
+});
+
+/* 2. Modal Termos */
+const tm=document.getElementById("terms-modal");
+document.getElementById("btn-terms").onclick=()=>tm.classList.add("open");
+document.getElementById("btn-close-terms").onclick=()=>tm.classList.remove("open");
+tm.onclick=e=>{if(e.target===tm)tm.classList.remove("open")};
+
+/* 3. Cronômetro Real 24h (localStorage, não zera ao recarregar) */
+const TKEY="propus_obra_24h_exp_v1";
+let exp=Number(localStorage.getItem(TKEY)||0);
+if(!exp||isNaN(exp)){exp=Date.now()+24*60*60*1000;localStorage.setItem(TKEY,String(exp));}
+let bonusActive=true;
+function tickTimer(){
+  const left=Math.max(0,exp-Date.now());
+  const h=Math.floor(left/3600000),m=Math.floor((left%3600000)/60000),s=Math.floor((left%60000)/1000);
+  const txt=[h,m,s].map(n=>String(n).padStart(2,"0")).join(":");
+  const topEl=document.getElementById("timer-top"),bigEl=document.getElementById("timer-big");
+  if(left<=0){
+    bonusActive=false;
+    if(topEl)topEl.textContent="00:00:00";
+    if(bigEl)bigEl.textContent="Encerrado";
+    const msg=document.getElementById("timer-msg");
+    if(msg)msg.innerHTML="<strong>Prazo de 24h encerrado:</strong> a condição de lançamento continua disponível (sem o bônus do site gratuito).";
+    const st=document.getElementById("timer-status");
+    if(st)st.textContent="Prazo de 24h encerrado neste aparelho";
+  }else{
+    if(topEl)topEl.textContent=txt;
+    if(bigEl)bigEl.textContent=txt;
+  }
+}
+tickTimer();setInterval(tickTimer,1000);
+
+/* 4. Links WhatsApp dos Planos */
+document.querySelectorAll(".plan-wa").forEach(a=>{
+  a.addEventListener("click",()=>{
+    const pl=a.dataset.plano||"Cockpit de Obra";
+    const b=bonusActive?" Quero garantir também o brinde do site gratuito dentro do prazo de 24h.":"";
+    a.href="https://wa.me/"+WA+"?text="+encodeURIComponent("Olá Ricardo! Vi o Cockpit de Fornecedores & Compras de Obra e tenho interesse no plano "+pl+"."+b+" Como faço o Pix para liberar o acesso?");
+  });
+});
+
+/* 5. Calculadora de Custo de Atraso */
+function updCalc(){
+  const eq=+document.getElementById("c-eq").value||0;
+  const loc=+document.getElementById("c-loc").value||0;
+  const d=+document.getElementById("c-dias").value||1;
+  const comp=+document.getElementById("c-compra").value||1;
+  const tot=(eq+loc)*d;
+  document.getElementById("c-total").textContent=brl(tot);
+  document.getElementById("c-eq-out").textContent=brl(eq*d);
+  document.getElementById("c-loc-out").textContent=brl(loc*d);
+  document.getElementById("c-pct-out").textContent=((tot/Math.max(1,comp))*100).toFixed(1)+"%";
+  document.getElementById("c-pay-out").textContent=(tot/790).toFixed(1)+"× o valor do cockpit";
+  document.getElementById("c-wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Olá Ricardo! Simulei no Cockpit de Obra: um atraso de "+d+" dias custa cerca de "+brl(tot)+" na minha obra. Quero conhecer os planos de lançamento.");
+}
+["c-eq","c-loc","c-dias","c-compra"].forEach(id=>document.getElementById(id).addEventListener("input",updCalc));
+updCalc();
+
+/* 6. Canvas Sutil de Nicho (Plantas de obra, grua e blocos se encaixando) */
+const cv=document.getElementById("bg-canvas");
+const reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(cv&&!reduceMotion){
+  const ctx=cv.getContext("2d");
+  let W=0,H=0,t=0;
+  const blocks=[{x:.12,y:.22,w:42,h:24,dx:.12},{x:.78,y:.18,w:52,h:28,dx:-.09},{x:.68,y:.72,w:46,h:26,dx:.08},{x:.18,y:.76,w:38,h:22,dx:-.1}];
+  function resize(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;}
+  window.addEventListener("resize",resize);resize();
+  function draw(){
+    t+=0.008;
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle="rgba(27,54,68,0.065)";ctx.lineWidth=1;
+    const step=72;
+    for(let x=0;x<W;x+=step){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+    for(let y=0;y<H;y+=step){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+    // Grua sutil no canto direito
+    const gx=W*0.86,gy=H*0.24,ang=Math.sin(t*0.7)*0.22;
+    ctx.save();ctx.translate(gx,gy);ctx.strokeStyle="rgba(184,93,42,0.14)";ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(0,110);ctx.lineTo(0,-30);ctx.stroke();
+    ctx.rotate(ang);
+    ctx.beginPath();ctx.moveTo(-75,-15);ctx.lineTo(85,-15);ctx.lineTo(0,-35);ctx.closePath();ctx.stroke();
+    const hookY=18+Math.sin(t*1.2)*12;
+    ctx.beginPath();ctx.moveTo(54,-15);ctx.lineTo(54,hookY);ctx.stroke();
+    ctx.strokeRect(46,hookY,16,12);
+    ctx.restore();
+    // Blocos modulares se encaixando
+    blocks.forEach((b,i)=>{
+      const px=b.x*W+Math.sin(t+i)*14,py=b.y*H+Math.cos(t*0.8+i)*10;
+      ctx.strokeStyle=i%2?"rgba(46,107,94,0.12)":"rgba(27,54,68,0.11)";
+      ctx.strokeRect(px,py,b.w,b.h);
+      ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+10,py-8);ctx.lineTo(px+b.w+10,py-8);ctx.lineTo(px+b.w,py);ctx.stroke();
+    });
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+}
+
+/* 7. Desbloqueio AES-256-GCM + Cockpit Operacional */
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let STATE={forns:[],peds:[],chks:[],mercado:[]};
+const SKEY="propus_obra_state_v1";
+
+function scoreOf(f){
+  const s=f.exemplo_scores||{prazo:85,preco:85,qualidade:85,conf:85};
+  return Math.round(s.prazo*.35+s.qualidade*.30+s.preco*.20+s.conf*.15);
+}
+function demoPedidos(data){return (data&&data.demo_pedidos)||[];}
+function saveState(){localStorage.setItem(SKEY,JSON.stringify({forns:STATE.forns,peds:STATE.peds,chks:STATE.chks}));}
+
+function renderAll(){
+  /* KPIs & Alertas */
+  const atr=STATE.peds.filter(p=>p.st==="Atrasado");
+  const totVal=STATE.peds.reduce((a,b)=>a+(+b.val||0),0);
+  document.getElementById("kpi-cards").innerHTML=[
+    {v:STATE.forns.length,l:"Fornecedores no Guia/Ranking"},
+    {v:STATE.peds.length,l:"Pedidos monitorados"},
+    {v:atr.length,l:"Entregas em atraso",cls:atr.length?"color:var(--danger)":""},
+    {v:brl(totVal),l:"Volume total em pedidos"}
+  ].map(k=>'<div class="card"><div style="font-size:1.45rem;font-weight:800;font-variant-numeric:tabular-nums;'+ (k.cls||"color:var(--slate-dark)") +'">'+k.v+'</div><div style="font-size:.82rem;color:var(--ink-soft)">'+k.l+'</div></div>').join("");
+
+  document.getElementById("alertas-list").innerHTML=atr.length?atr.map(p=>'<div style="padding:10px;border-radius:10px;background:var(--danger-bg);margin-bottom:8px;font-size:.86rem"><strong>ATRASO · '+p.obra+'</strong><br>'+p.forn+' — '+p.mat+' ('+brl(p.val)+') · Previsto: '+p.data+'</div>').join(""):'<p style="color:var(--sage);font-weight:700">Nenhum pedido em atraso no momento.</p>';
+
+  const sorted=[...STATE.forns].sort((a,b)=>scoreOf(b)-scoreOf(a));
+  document.getElementById("top5-list").innerHTML=sorted.slice(0,5).map((f,i)=>'<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:.88rem"><span><strong>#'+(i+1)+' '+f.nome+'</strong> <span style="color:var(--ink-soft)">('+f.cat+')</span></span><span class="badge b-ok">'+scoreOf(f)+'/100</span></div>').join("");
+
+  /* Tabela Fornecedores */
+  const q=(document.getElementById("f-busca").value||"").toLowerCase();
+  const cat=document.getElementById("f-cat").value;
+  const filt=sorted.filter(f=>(!cat||f.cat===cat)&&(!q||(f.nome+" "+f.regiao+" "+f.cat+" "+f.obs).toLowerCase().includes(q)));
+  document.querySelector("#tbl-forn tbody").innerHTML=filt.map(f=>'<tr><td><strong>'+f.nome+'</strong>'+(f.custom?' <span class="badge b-slate">Seu</span>':'')+'<br><span style="font-size:.78rem;color:var(--ink-soft)">'+f.obs+'</span></td><td><span class="badge b-slate">'+f.cat+'</span></td><td>'+f.endereco+'<br><strong>'+f.contato+'</strong></td><td>'+f.nota+'<br><span style="font-size:.76rem;color:var(--ink-soft)">'+f.fonte+'</span></td><td><span class="badge b-ok">'+scoreOf(f)+'/100</span><br><span style="font-size:.72rem;color:var(--ink-soft)">'+(f.custom?'Editado':'Score exemplo')+'</span></td></tr>').join("");
+
+  /* Pedidos */
+  document.querySelector("#tbl-ped tbody").innerHTML=STATE.peds.map((p,idx)=>{
+    const bc=p.st==="Entregue"?"b-ok":p.st==="Atrasado"?"b-err":"b-warn";
+    return '<tr><td>'+p.obra+'</td><td>'+p.forn+'</td><td>'+p.mat+'</td><td style="font-variant-numeric:tabular-nums">'+brl(p.val)+'</td><td>'+p.data+'</td><td><span class="badge '+bc+'">'+p.st+'</span></td><td>'+(p.st!=="Entregue"?'<button class="btn btn-secondary btn-sm" data-done="'+idx+'" type="button">Recebido</button>':'✓')+'</td></tr>';
+  }).join("");
+  document.querySelectorAll("[data-done]").forEach(b=>b.onclick=()=>{STATE.peds[+b.dataset.done].st="Entregue";saveState();renderAll();});
+
+  /* Curva ABC */
+  const byVal=[...STATE.peds].sort((a,b)=>(+b.val)-(+a.val));
+  let acc=0;
+  document.getElementById("abc-list").innerHTML=byVal.map(p=>{
+    const pct=(+p.val/Math.max(1,totVal))*100;acc+=pct;
+    const cl=acc<=80?"A":acc<=95?"B":"C";
+    const bc=cl==="A"?"b-err":cl==="B"?"b-warn":"b-ok";
+    return '<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:.86rem"><span><span class="badge '+bc+'">Classe '+cl+'</span> <strong>'+p.mat+'</strong></span><span>'+brl(p.val)+' ('+pct.toFixed(1)+'%)</span></div><div class="abc-bar"><div class="abc-fill" style="width:'+Math.min(100,pct)+'%"></div></div></div>';
+  }).join("");
+
+  /* Referência Mercado */
+  document.getElementById("mercado-ref").innerHTML=STATE.mercado.map(m=>'<div style="padding:8px 0;border-bottom:1px solid var(--border);font-size:.85rem"><strong>'+m.indicador+':</strong> '+m.valor+'<br><span style="font-size:.76rem;color:var(--ink-soft)">'+m.fonte+' ('+m.ref+')</span></div>').join("");
+
+  /* Histórico Checklist */
+  document.getElementById("chk-hist").innerHTML=STATE.chks.length?'<h4 style="margin:0 0 8px">Recebimentos registrados</h4>'+STATE.chks.map(c=>'<div style="padding:9px;border:1px solid var(--border);border-radius:10px;margin-bottom:6px;font-size:.84rem"><strong>'+c.obra+'</strong> · '+c.resp+' · '+c.data+' · <span class="badge b-ok">'+c.ok+'/'+c.tot+' itens OK</span></div>').join(""):'';
+}
+
+/* Comparador de cotações */
+const cotRows=[
+  {forn:"Lajeresk (Exemplo)",unit:540,frete:950,prazo:2,min:4000},
+  {forn:"Concrebras (Exemplo)",unit:525,frete:1200,prazo:4,min:5000},
+  {forn:"Concreteira C (Exemplo)",unit:515,frete:1450,prazo:6,min:6000},
+  {forn:"Fornecedor Local D (Exemplo)",unit:555,frete:600,prazo:1,min:2500}
+];
+function renderCot(){
+  const qtd=+document.getElementById("cot-qtd").value||1;
+  const calcs=cotRows.map(r=>({...r,tot:r.unit*qtd+r.frete,eff:(r.unit*qtd+r.frete)+(r.prazo*350)}));
+  const best=Math.min(...calcs.map(c=>c.eff));
+  document.getElementById("cot-body").innerHTML=calcs.map((r,i)=>'<tr><td><input data-ci="'+i+'" data-ck="forn" value="'+r.forn+'" style="min-width:130px;padding:6px;border:1px solid var(--border);border-radius:7px"></td><td><input type="number" data-ci="'+i+'" data-ck="unit" value="'+r.unit+'" style="width:82px;padding:6px;border:1px solid var(--border);border-radius:7px"></td><td><input type="number" data-ci="'+i+'" data-ck="frete" value="'+r.frete+'" style="width:82px;padding:6px;border:1px solid var(--border);border-radius:7px"></td><td><input type="number" data-ci="'+i+'" data-ck="prazo" value="'+r.prazo+'" style="width:62px;padding:6px;border:1px solid var(--border);border-radius:7px"></td><td><input type="number" data-ci="'+i+'" data-ck="min" value="'+r.min+'" style="width:82px;padding:6px;border:1px solid var(--border);border-radius:7px"></td><td style="font-variant-numeric:tabular-nums"><strong>'+brl(r.tot)+'</strong></td><td>'+(r.eff===best?'<span class="badge b-ok">Melhor custo-prazo</span>':'<span class="badge b-slate">Alternativa</span>')+'</td></tr>').join("");
+  document.querySelectorAll("[data-ci]").forEach(inp=>inp.onchange=()=>{const i=+inp.dataset.ci,k=inp.dataset.ck;cotRows[i][k]=k==="forn"?inp.value:+inp.value;renderCot();});
+}
+document.getElementById("cot-qtd").addEventListener("input",renderCot);
+
+/* Checklist itens */
+const CHK_ITEMS=[
+  "Nota fiscal / pedido confere com a quantidade descarregada",
+  "Especificação técnica conferida (FCK, bitola do aço, lote/tonalidade do piso)",
+  "Integridade física sem avarias, umidade excessiva ou embalagem violada",
+  "Entrega dentro da janela combinada (sem equipe parada)",
+  "Registro fotográfico da carga arquivado antes de assinar canhoto"
+];
+document.getElementById("chk-list").innerHTML=CHK_ITEMS.map((t,i)=>'<label class="chk-item"><input type="checkbox" id="cki-'+i+'"><span>'+t+'</span></label>').join("");
+
+function dlCsv(name,rows){
+  const csv=rows.map(r=>r.map(c=>'"'+String(c??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+  const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();
+}
+
+function initCockpit(data){
+  const saved=JSON.parse(localStorage.getItem(SKEY)||"null");
+  STATE.mercado=data.mercado_fatos||[];
+  STATE.forns=(saved&&saved.forns&&saved.forns.length)?saved.forns:data.fornecedores_maringa;
+  STATE.peds=(saved&&saved.peds)?saved.peds:demoPedidos(data);
+  STATE.chks=(saved&&saved.chks)?saved.chks:[];
+
+  const cats=[...new Set(data.fornecedores_maringa.map(f=>f.cat))];
+  document.getElementById("f-cat").innerHTML='<option value="">Todas as '+cats.length+' categorias</option>'+cats.map(c=>'<option value="'+c+'">'+c+'</option>').join("");
+  document.getElementById("nf-cat").innerHTML=cats.map(c=>'<option value="'+c+'">'+c+'</option>').join("");
+
+  document.getElementById("sales-view").style.display="none";
+  document.getElementById("cockpit-app").classList.add("open");document.body.classList.add("cockpit-unlocked");
+  window.scrollTo({top:0,behavior:"smooth"});
+  renderCot();renderAll();
+}
+
+document.querySelectorAll(".tab-btn").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tab-btn").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".tab-panel").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");document.getElementById(b.dataset.tab).classList.add("active");
+});
+document.getElementById("f-busca").oninput=renderAll;
+document.getElementById("f-cat").onchange=renderAll;
+document.getElementById("btn-toggle-add-f").onclick=()=>{const el=document.getElementById("add-f-box");el.style.display=el.style.display==="none"?"block":"none";};
+document.getElementById("btn-save-f").onclick=()=>{
+  const nome=document.getElementById("nf-nome").value.trim();if(!nome)return;
+  STATE.forns.unshift({id:"C"+Date.now(),nome,cat:document.getElementById("nf-cat").value,regiao:document.getElementById("nf-reg").value||"Local",endereco:document.getElementById("nf-reg").value||"Local",contato:document.getElementById("nf-tel").value||"A confirmar",nota:"Cadastro próprio",avaliacoes:"—",obs:"Cadastrado pelo usuário",fonte:"Interno",custom:true,exemplo_scores:{prazo:+document.getElementById("nf-prazo").value||85,qualidade:+document.getElementById("nf-qual").value||85,preco:85,conf:85}});
+  document.getElementById("nf-nome").value="";saveState();renderAll();
+};
+document.getElementById("btn-add-ped").onclick=()=>{
+  const obra=document.getElementById("np-obra").value.trim()||"Obra sem nome";
+  const forn=document.getElementById("np-forn").value.trim()||"Fornecedor";
+  const mat=document.getElementById("np-mat").value.trim()||"Insumo";
+  STATE.peds.unshift({id:"P"+Date.now(),obra,forn,mat,val:+document.getElementById("np-val").value||0,data:document.getElementById("np-data").value||"2027-01-10",st:document.getElementById("np-st").value});
+  saveState();renderAll();
+};
+document.getElementById("btn-save-chk").onclick=()=>{
+  const ok=CHK_ITEMS.filter((_,i)=>document.getElementById("cki-"+i).checked).length;
+  STATE.chks.unshift({obra:document.getElementById("ck-obra").value||"Obra",resp:document.getElementById("ck-resp").value||"Responsável",data:new Date().toLocaleString("pt-BR"),ok,tot:CHK_ITEMS.length});
+  saveState();renderAll();
+};
+document.getElementById("btn-export-chk").onclick=()=>dlCsv("checklist-recebimento-obra.csv",[["Obra","Responsavel","Data","Itens_OK","Total"],...STATE.chks.map(c=>[c.obra,c.resp,c.data,c.ok,c.tot])]);
+document.getElementById("btn-export-all").onclick=()=>dlCsv("cockpit-fornecedores-obra.csv",[["Tipo","Nome_Obra","Categoria_Fornecedor","Detalhe","Contato_Status","Valor_Score"],...STATE.forns.map(f=>["Fornecedor",f.nome,f.cat,f.endereco,f.contato,scoreOf(f)]),...STATE.peds.map(p=>["Pedido",p.obra,p.forn,p.mat,p.st,p.val])]);
+document.getElementById("btn-reset-demo").onclick=()=>{localStorage.removeItem(SKEY);location.reload();};
+document.getElementById("btn-back-sales").onclick=()=>{document.getElementById("cockpit-app").classList.remove("open");document.body.classList.remove("cockpit-unlocked");document.getElementById("sales-view").style.display="block";window.scrollTo({top:0,behavior:"smooth"});};
+
+document.getElementById("unlock-form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const err=document.getElementById("unlock-err");err.textContent="";
+  const pass=document.getElementById("key-input").value.trim();
+  try{
+    const enc=JSON.parse(document.getElementById("enc-payload").textContent);
+    const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]);
+    const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(enc.salt),iterations:enc.iters,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
+    const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(enc.iv)},key,b64(enc.ct));
+    const data=JSON.parse(new TextDecoder().decode(pt));
+    initCockpit(data);
+  }catch(_){
+    err.textContent="Chave inválida. Confira o código recebido no WhatsApp após a confirmação do Pix.";
+  }
+});
+})();
+</script>
+</body>
+</html>
