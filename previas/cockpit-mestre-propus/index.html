@@ -318,9 +318,65 @@
     .ag-envio .fila-actions,.ag-envio .canal-line{min-width:0}
     .canal-line .badge,.ag-reuniao{white-space:normal;max-width:100%;text-align:left}
     .fila-pend-det summary{cursor:pointer;font-weight:700;color:var(--gold-soft);padding:8px 0}
+    
+    /* ===== Kaizen 30/12/2026: desempenho, fila do dia, indicadores e fundo comercial ===== */
+    body{background-color:#070B14;background-image:
+      radial-gradient(1100px 520px at 88% -8%,rgba(37,99,235,.22),transparent 62%),
+      radial-gradient(900px 460px at -4% 22%,rgba(56,189,248,.12),transparent 60%),
+      radial-gradient(820px 420px at 52% 70%,rgba(124,92,214,.07),transparent 66%),
+      radial-gradient(760px 380px at 70% 100%,rgba(232,186,85,.09),transparent 65%),
+      linear-gradient(160deg,rgba(13,20,36,.0),rgba(9,16,30,.35) 55%,rgba(16,24,44,.0)),
+      linear-gradient(rgba(196,214,255,.026) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(196,214,255,.026) 1px,transparent 1px);background-attachment:fixed,fixed,fixed,fixed,fixed,fixed,fixed}
+    body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='220' viewBox='0 0 320 220'%3E%3Cg fill='none' stroke='%238fb4ff' stroke-opacity='.07' stroke-width='1.2'%3E%3Cpath d='M10 170 L70 140 L120 152 L180 96 L240 110 L310 52'/%3E%3Cpath d='M10 200 H310'/%3E%3C/g%3E%3Cg fill='%23e8ba55' fill-opacity='.06'%3E%3Ccircle cx='70' cy='140' r='3'/%3E%3Ccircle cx='180' cy='96' r='3'/%3E%3Ccircle cx='310' cy='52' r='3'/%3E%3C/g%3E%3Cg fill='%2338bdf8' fill-opacity='.045'%3E%3Crect x='22' y='176' width='12' height='24' rx='2'/%3E%3Crect x='44' y='166' width='12' height='34' rx='2'/%3E%3Crect x='66' y='184' width='12' height='16' rx='2'/%3E%3C/g%3E%3C/svg%3E");
+      background-size:320px 220px;animation:kzDrift 90s linear infinite}
+    @keyframes kzDrift{from{background-position:0 0}to{background-position:640px -440px}}
+    .kz-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0 0 6px}
+    .kz-kpi{background:linear-gradient(160deg,rgba(19,29,51,.92),rgba(13,20,36,.92));border:1px solid var(--line);border-radius:var(--r);padding:12px 12px 10px;min-width:0}
+    .kz-kpi .l{display:block;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+    .kz-kpi .v{display:block;font-size:clamp(1.35rem,1.1rem + .9vw,1.9rem);font-weight:800;line-height:1.15;margin-top:4px;color:var(--txt);overflow-wrap:anywhere}
+    .kz-kpi .s{display:block;font-size:.74rem;color:var(--dim);margin-top:3px;line-height:1.35}
+    .kz-kpi.ok .v{color:var(--ok-soft)} .kz-kpi.nc .v{color:var(--risk-soft)} .kz-kpi.gold .v{color:var(--gold-soft)} .kz-kpi.sent .v{color:var(--accent)}
+    .kz-note{font-size:.76rem;color:var(--dim);margin:4px 0 0}
+    .kz-filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 12px}
+    .kz-filters label{display:flex;flex-direction:column;gap:3px;font-size:.74rem;font-weight:700;color:var(--mut);min-width:0}
+    .kz-filters select{width:100%;min-width:0;font:inherit;font-size:.86rem;color:var(--txt);background:var(--s2);border:1px solid var(--line2);border-radius:10px;padding:8px 8px;min-height:40px}
+    .kz-filters select:focus-visible,.kz-pager button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+    .kz-pager{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+    .kz-pager .info{font-size:.84rem;color:var(--mut)}
+    .kz-day-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+    .kz-day-tools label{font-size:.82rem;color:var(--mut);display:inline-flex;align-items:center;gap:6px}
+    .kz-day-tools select{font:inherit;color:var(--txt);background:var(--s2);border:1px solid var(--line2);border-radius:10px;padding:7px 8px;min-height:40px}
+    .kz-day-list{display:grid;gap:10px}
+    .kz-day-row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;background:linear-gradient(160deg,rgba(19,29,51,.9),rgba(13,20,36,.9));border:1px solid var(--line);border-radius:var(--r);padding:12px}
+    .kz-day-row.done{opacity:.72;border-color:rgba(16,185,129,.35)}
+    .kz-pos{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;background:rgba(56,189,248,.12);color:var(--accent);border:1px solid rgba(56,189,248,.28)}
+    .kz-name{font-weight:700;font-size:1rem;color:var(--txt);background:none;border:0;padding:0;cursor:pointer;text-align:left;font-family:inherit}
+    .kz-name:hover{text-decoration:underline}
+    .kz-meta{font-size:.8rem;color:var(--mut);margin-top:2px;overflow-wrap:anywhere}
+    .kz-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+    .kz-acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+    .kz-acts .btn{min-height:40px}
+    .btn-wa{background:#128C4A;border-color:#1fb866;color:#fff}
+    .btn-wa:hover{background:#0f7a40}
+    .kz-msg{margin-top:8px}
+    .kz-msg summary{cursor:pointer;font-size:.8rem;color:var(--gold-soft)}
+    .kz-msg p{white-space:pre-wrap;font-size:.82rem;color:var(--mut);margin-top:6px;max-width:68ch}
+    .kz-src{font-size:.78rem;color:var(--dim)}
+    @media (max-width:1100px){.kz-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.kz-filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media (max-width:640px){.kz-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kz-filters{grid-template-columns:repeat(2,minmax(0,1fr))}body{background-attachment:scroll}body::after{background-attachment:scroll}.kz-acts .btn{flex:1 1 44%}}
+    @media (prefers-reduced-motion:reduce){body::after{animation:none!important}}
+    /* Kaizen: no celular a rádio fica no cabeçalho para não cobrir conteúdo */
+    header .radio-btn{position:static;left:auto;bottom:auto;padding:6px 10px;box-shadow:none}header .radio-btn.radio-hide{opacity:1;transform:none;visibility:visible;pointer-events:auto}header .radio-msg{position:static;margin:0 0 8px}
     </style>
+
+<!-- propus-shield-v1 -->
+<style id="propus-shield-v1-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable],[contenteditable] *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EPR%C3%89VIA EXCLUSIVA %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important;display:block!important}@media print{body>*{display:none!important}body::before{content:"PRÉVIA EXCLUSIVA PROTEGIDA · © 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida."!important;display:block!important;position:static!important;inset:auto!important;opacity:1!important;background:none!important;padding:48px;font:600 16px/1.6 system-ui,sans-serif;color:#111;text-align:center}}</style>
 </head>
 <body>
+<div class="propus-shield-wm" aria-hidden="true"></div>
+
   <a class="skip" href="#decisoes">Ir para as decisões</a>
 
   <header>
@@ -335,6 +391,7 @@
         <a href="#simulador">Simulador</a>
         <a href="#painel">Painel</a>
         <a href="#fila">Fila</a>
+        <a href="#kzDia">Fila do dia</a>
         <a href="#pipeline">Pipeline</a>
         <a href="#credito">Crédito</a>
       </nav>
@@ -350,6 +407,36 @@
     <div class="banner-err" id="errBanner" role="alert"></div>
 
     
+
+    <section id="kzResumo" aria-labelledby="h-kz-resumo">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Visão geral da base</span>
+          <h2 id="h-kz-resumo">Indicadores comerciais</h2>
+        </div>
+        <span class="kz-src" id="kzFontes">Fonte: data/propus-state.json</span>
+      </div>
+      <div class="kz-kpis" id="kzKpis" aria-live="polite"></div>
+      <p class="kz-note" id="kzKpiNote">O valor potencial do funil é uma estimativa: soma o menor preço registrado de cada empresa apta ainda não fechada. Não é receita garantida.</p>
+    </section>
+
+    <section id="kzDia" aria-labelledby="h-kz-dia">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Próximas abordagens, por prioridade</span>
+          <h2 id="h-kz-dia">Fila de envio do dia</h2>
+        </div>
+      </div>
+      <p class="kz-note" style="margin:-6px 0 12px">Ordenada por prioridade de envio, prioridade e necessidade. Só entram empresas aptas, ainda não enviadas e com mensagem pronta. Nada é enviado automaticamente: os botões apenas copiam o texto ou abrem o WhatsApp com a mensagem pronta para você revisar e enviar.</p>
+      <div class="kz-day-tools">
+        <label for="kzDayN">Mostrar <select id="kzDayN"><option value="10">10</option><option value="20" selected>20</option><option value="40">40</option></select></label>
+        <label style="cursor:pointer"><input type="checkbox" id="kzDayDone" style="accent-color:var(--accent)"> Incluir já enviadas</label>
+        <button class="btn btn-sm" id="kzExportCsv" type="button">Exportar enviadas (CSV)</button>
+        <span class="kz-src" id="kzDayInfo" aria-live="polite"></span>
+      </div>
+      <div class="kz-day-list" id="kzDayList"></div>
+    </section>
+
     <section id="painel" aria-labelledby="h-painel">
       <div class="sec-head">
         <div>
@@ -583,6 +670,16 @@
           <tbody id="priceRows"></tbody>
         </table></div>
       </details>
+      <div class="kz-filters" id="kzFilters">
+        <label for="kzCity">Cidade<select id="kzCity"><option value="">Todas</option></select></label>
+        <label for="kzSector">Segmento<select id="kzSector"><option value="">Todos</option></select></label>
+        <label for="kzVerdict">Veredito<select id="kzVerdict"><option value="">Todos</option></select></label>
+        <label for="kzPrio">Prioridade<select id="kzPrio"><option value="">Todas</option></select></label>
+        <label for="kzProd">Produto<select id="kzProd"><option value="">Todos</option></select></label>
+        <label for="kzStat">Status da proposta<select id="kzStat"><option value="">Todos</option></select></label>
+      </div>
+      <div class="kz-pager" id="kzPipePager" aria-label="Paginação do pipeline"></div>
+
       <div class="chips" id="stageChips" role="group" aria-label="Filtrar por etapa do pipeline"></div>
       <div class="chips" id="statusChips" role="group" aria-label="Filtrar por status da proposta"></div>
       <p class="device-note" id="deviceNote"><span>As marcações "Marcar como lançado" ficam salvas só neste aparelho e valem mais que o status do arquivo de dados.</span> <button class="btn btn-sm" id="btnExportMarks" type="button">Exportar marcações</button> <button class="btn btn-sm" id="btnImportMarks" type="button">Importar marcações</button> <input type="file" id="importMarksFile" accept="application/json,.json" hidden></p>
@@ -713,6 +810,10 @@
 })();
 </script>
 
-  <script src="app.js?v=20261227a" defer></script>
+  <script src="app.js?v=20261230kz1" defer></script>
+<script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
+<script>
+(function(){var b=document.getElementById("radioBtn"),m=document.getElementById("radioMsg"),hd=document.querySelector("header .hd");if(!b||!hd)return;var home=b.parentNode,next=b.nextSibling;var mq=window.matchMedia("(max-width:640px)");function place(){if(true){hd.appendChild(b);if(m)hd.insertAdjacentElement("afterend",m);}else{home.insertBefore(b,next);if(m)home.insertBefore(m,next);}}place();if(mq.addEventListener)mq.addEventListener("change",place);})();
+</script>
 </body>
 </html>

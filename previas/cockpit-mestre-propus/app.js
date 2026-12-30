@@ -507,8 +507,8 @@
     } catch (err) { showToast("Arquivo de marcações inválido."); }
     e.target.value = "";
   });
-  $("pipeSearch").addEventListener("input", renderPipeline);
-  $("onlyCockpit").addEventListener("change", renderPipeline);
+  $("pipeSearch").addEventListener("input", () => renderPipeline());
+  $("onlyCockpit").addEventListener("change", () => renderPipeline());
   $("tab7").addEventListener("click", () => { tlMode = "days7"; $("tab7").setAttribute("aria-selected","true"); $("tab30").setAttribute("aria-selected","false"); renderTimeline(); });
   $("tab30").addEventListener("click", () => { tlMode = "days30"; $("tab30").setAttribute("aria-selected","true"); $("tab7").setAttribute("aria-selected","false"); renderTimeline(); });
   
@@ -618,7 +618,10 @@
     const dlg = $("clientsDlg");
     if (dlg.open) dlg.close();
     activeStage = "all"; activeStatus = "all"; $("pipeSearch").value = ""; $("onlyCockpit").checked = false;
+    Object.keys(kzF).forEach((k) => { kzF[k] = ""; }); ["kzCity","kzSector","kzVerdict","kzPrio","kzProd","kzStat"].forEach((s) => { if ($(s)) $(s).value = ""; });
+    kzPipePage = 1;
     renderPipeline();
+    if (!document.getElementById("co-" + id) && window.__kzPipeOrder) { const ix = window.__kzPipeOrder.indexOf(String(id)); if (ix >= 0) { kzPipePage = Math.floor(ix / KZ_PAGE) + 1; renderPipeline(); } }
     const card = document.getElementById("co-" + id);
     if (!card) return;
     document.querySelectorAll(".co-card.hl").forEach((el) => el.classList.remove("hl"));
@@ -861,7 +864,7 @@
   $("btnClients").addEventListener("click", () => { clientsFromCard = false; renderClients(); $("clientsDlg").showModal(); });
   $("btnClients2").addEventListener("click", () => { clientsFromCard = false; renderClients(); $("clientsDlg").showModal(); });
   $("btnCloseClients").addEventListener("click", () => $("clientsDlg").close());
-  $("clientsSearch").addEventListener("input", renderClients);
+  $("clientsSearch").addEventListener("input", () => { kzClientsPage = 1; renderClients(); });
   $("clientsStatus").addEventListener("click", (e) => { if (e.target.closest("[data-kind-clear]")) { clientsKind = "all"; renderClients(); renderExecPanel(); return; } const b = e.target.closest("[data-clstatus]"); if (!b) return; clientsStatus = b.dataset.clstatus; renderClients(); });
   $("clientsDlg").addEventListener("close", () => { clientsFromCard = false; if (clientsKind !== "all") { clientsKind = "all"; renderExecPanel(); } });
   $("clientsBody").addEventListener("click", (e) => { const b = e.target.closest("[data-goto]"); if (b) gotoCompany(b.dataset.goto); });
@@ -932,4 +935,303 @@
     clientsFromCard = true; clientsKind = b.dataset.kind; clientsStatus = "all"; $("clientsSearch").value = "";
     renderExecPanel(); renderClients(); $("clientsDlg").showModal();
   });
+
+  // ===== Kaizen 30/12/2026: base ampliada, paginação, filtros, fila do dia e indicadores =====
+  const KZ_PAGE = 24;
+  let kzPipePage = 1;
+  let kzClientsPage = 1;
+  const KZ_CLIENTS_PAGE = 100;
+  const kzF = { city: "", sector: "", verdict: "", prio: "", prod: "", stat: "" };
+  let kzExtra = [];
+  let kzExtraName = "";
+  const kzNorm = (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  const kzCityKey = (c) => String(c.city || "Não informada").replace(/\s*\/\s*/g, "/").trim();
+  const kzPrioLabel = { alta: "Alta", media: "Média", baixa: "Baixa" };
+  const kzBrl = (v) => "R$ " + Math.round(v).toLocaleString("pt-BR");
+
+  function kzNormalizeExtra(x, i) {
+    const c = Object.assign({}, x);
+    c.name = c.name || c.nome || c.empresa || c.company || "Empresa sem nome";
+    c.city = c.city || c.cidade || [c.municipio, c.uf].filter(Boolean).join("/") || "";
+    c.sector = c.sector || c.segmento || c.niche || c.ramo || "";
+    if (!c.id) c.id = "base-" + kzNorm(c.name + "-" + c.city).replace(/[^a-z0-9]+/g, "-").slice(0, 80) + "-" + i;
+    c.note = c.note || c.observacao || c.notes || "";
+    c.stage = c.stage || (c.veredito === "nao_conforme" ? "evitada" : "pre_filtro");
+    c.priority = c.priority || c.prioridade || "baixa";
+    c.status_proposta = c.status_proposta || "nao_enviada";
+    c.recomendacao = c.recomendacao || "";
+    c._kzBase = kzExtraName;
+    return c;
+  }
+  function kzMergeExtra() {
+    if (!STATE || !Array.isArray(STATE.companies) || !kzExtra.length) return 0;
+    const ids = new Set(STATE.companies.map((c) => String(c.id)));
+    const names = new Set(STATE.companies.map((c) => kzNorm(c.name) + "|" + kzNorm(kzCityKey(c))));
+    let added = 0;
+    kzExtra.forEach((c) => {
+      const k = kzNorm(c.name) + "|" + kzNorm(kzCityKey(c));
+      if (ids.has(String(c.id)) || names.has(k)) return;
+      ids.add(String(c.id)); names.add(k);
+      STATE.companies.push(c); added += 1;
+    });
+    return added;
+  }
+  async function kzLoadExtra() {
+    for (const f of ["data/base-obra-maringa.json"]) {
+      try {
+        const res = await fetch(f + "?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) continue;
+        const j = await res.json();
+        const arr = Array.isArray(j) ? j : (Array.isArray(j.companies) ? j.companies : (Array.isArray(j.empresas) ? j.empresas : []));
+        kzExtraName = f;
+        kzExtra = arr.filter((x) => x && typeof x === "object").map(kzNormalizeExtra);
+        const added = kzMergeExtra();
+        kzAfterData(added);
+      } catch (e) { /* base ampliada ausente ou inválida: segue só com propus-state.json */ }
+    }
+  }
+  function kzRerenderAll() {
+    renderDecisions(); renderFocus(); renderAgenda(); renderSimulator(); renderCreditAndFunnel(); renderProposalFunnel(); renderPipeline(); renderTimeline(); renderClients(); renderFila(); renderExecPanel();
+  }
+  function kzAfterData() {
+    kzFillFilters();
+    kzRerenderAll();
+    const fonte = $("fonteBadge");
+    if (fonte && STATE.companies) fonte.textContent = "FONTE REAL · " + STATE.companies.length.toLocaleString("pt-BR") + " EMPRESAS";
+  }
+
+  // --- filtros do pipeline ---
+  function kzFillSelect(id, pairs, allLabel) {
+    const el = $(id); if (!el) return;
+    const cur = el.value;
+    el.innerHTML = "<option value=\"\">" + allLabel + "</option>" + pairs.map(([v, l, n]) => "<option value=\"" + esc(v) + "\">" + esc(l) + (n != null ? " (" + n + ")" : "") + "</option>").join("");
+    if ([...el.options].some((o) => o.value === cur)) el.value = cur;
+  }
+  function kzCount(fn) {
+    const m = new Map();
+    STATE.companies.forEach((c) => { const k = fn(c); m.set(k, (m.get(k) || 0) + 1); });
+    return m;
+  }
+  function kzFillFilters() {
+    if (!STATE || !$("kzCity")) return;
+    const cities = [...kzCount(kzCityKey)].sort((a, b) => a[0].localeCompare(b[0], "pt-BR"));
+    kzFillSelect("kzCity", cities.map(([k, n]) => [k, k, n]), "Todas");
+    const secs = [...kzCount((c) => String(c.sector || "Não informado"))].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "pt-BR"));
+    kzFillSelect("kzSector", secs.map(([k, n]) => [k, k, n]), "Todos");
+    const vs = kzCount(verdictOf);
+    kzFillSelect("kzVerdict", Object.keys(VERD_LABELS).filter((k) => vs.get(k)).map((k) => [k, VERD_LABELS[k], vs.get(k)]), "Todos");
+    const ps = kzCount((c) => String(c.priority || "baixa"));
+    kzFillSelect("kzPrio", ["alta", "media", "baixa"].filter((k) => ps.get(k)).map((k) => [k, kzPrioLabel[k], ps.get(k)]), "Todas");
+    const rs = kzCount((c) => String(c.recomendacao || ""));
+    kzFillSelect("kzProd", [["site", "Site"], ["cockpit", "Cockpit"], ["site+cockpit", "Site + cockpit"], ["__none", "Sem recomendação"]].filter(([k]) => k === "__none" ? [...rs.keys()].some((x) => !REC_LABELS[x]) : rs.get(k)).map(([k, l]) => [k, l, k === "__none" ? [...rs].filter(([x]) => !REC_LABELS[x]).reduce((a, [, n]) => a + n, 0) : rs.get(k)]), "Todos");
+    const ss = kzCount(statusOf);
+    kzFillSelect("kzStat", ["nao_enviada", "enviada", "fechada"].map((k) => [k, STATUS_LABELS[k], ss.get(k) || 0]), "Todos");
+  }
+  function kzMatch(c) {
+    if (kzF.city && kzCityKey(c) !== kzF.city) return false;
+    if (kzF.sector && String(c.sector || "Não informado") !== kzF.sector) return false;
+    if (kzF.verdict && verdictOf(c) !== kzF.verdict) return false;
+    if (kzF.prio && String(c.priority || "baixa") !== kzF.prio) return false;
+    if (kzF.prod) { const r = String(c.recomendacao || ""); if (kzF.prod === "__none" ? !!REC_LABELS[r] : r !== kzF.prod) return false; }
+    if (kzF.stat && statusOf(c) !== kzF.stat) return false;
+    return true;
+  }
+  function kzPager(el, page, pages, total, from, to, attr) {
+    if (!el) return;
+    if (!total) { el.innerHTML = ""; return; }
+    el.innerHTML = "<button class=\"btn btn-sm\" type=\"button\" data-" + attr + "=\"prev\"" + (page <= 1 ? " disabled" : "") + ">← Anterior</button>" +
+      "<span class=\"info\">Mostrando " + from.toLocaleString("pt-BR") + "–" + to.toLocaleString("pt-BR") + " de " + total.toLocaleString("pt-BR") + " · página " + page + " de " + pages + "</span>" +
+      "<button class=\"btn btn-sm\" type=\"button\" data-" + attr + "=\"next\"" + (page >= pages ? " disabled" : "") + ">Próxima →</button>";
+  }
+
+  const _kzRenderPipeline = renderPipeline;
+  renderPipeline = function () {
+    _kzRenderPipeline();
+    if (!STATE || !$("pipeGrid")) return;
+    const cards = [...$("pipeGrid").querySelectorAll(".co-card")];
+    const byId = new Map(STATE.companies.map((c) => [String(c.id), c]));
+    const kept = cards.filter((el) => { const c = byId.get(el.id.slice(3)); return c ? kzMatch(c) : true; });
+    const total = kept.length;
+    window.__kzPipeOrder = kept.map((el) => el.id.slice(3));
+    const pages = Math.max(1, Math.ceil(total / KZ_PAGE));
+    if (kzPipePage > pages) kzPipePage = pages;
+    const start = (kzPipePage - 1) * KZ_PAGE;
+    const show = new Set(kept.slice(start, start + KZ_PAGE));
+    cards.forEach((el) => { if (!show.has(el)) el.remove(); });
+    if (!total && cards.length) $("pipeGrid").innerHTML = "<div class=\"card\" style=\"grid-column:1/-1;text-align:center;color:var(--mut)\">Nenhuma empresa encontrada com esses filtros.</div>";
+    const pc = $("pipeCount");
+    if (pc) pc.textContent = total.toLocaleString("pt-BR") + " de " + STATE.companies.length.toLocaleString("pt-BR") + " empresas";
+    kzPager($("kzPipePager"), kzPipePage, pages, total, total ? start + 1 : 0, Math.min(start + KZ_PAGE, total), "kzpipe");
+    window.__kzPipe = { total, pages, page: kzPipePage, shown: show.size, base: STATE.companies.length };
+  };
+
+  const _kzRenderClients = renderClients;
+  renderClients = function () {
+    _kzRenderClients();
+    const body = $("clientsBody"); if (!body) return;
+    const rows = [...body.querySelectorAll("tr")].filter((tr) => tr.children.length > 1);
+    const total = rows.length;
+    const pages = Math.max(1, Math.ceil(total / KZ_CLIENTS_PAGE));
+    if (kzClientsPage > pages) kzClientsPage = pages;
+    const start = (kzClientsPage - 1) * KZ_CLIENTS_PAGE;
+    rows.forEach((tr, i) => { if (i < start || i >= start + KZ_CLIENTS_PAGE) tr.remove(); });
+    let pg = $("kzClientsPager");
+    if (!pg) { pg = document.createElement("div"); pg.className = "kz-pager"; pg.id = "kzClientsPager"; body.closest("table").insertAdjacentElement("afterend", pg); }
+    kzPager(pg, kzClientsPage, pages, total, total ? start + 1 : 0, Math.min(start + KZ_CLIENTS_PAGE, total), "kzcl");
+  };
+
+  // --- indicadores ---
+  function kzApta(c) { return verdictOf(c) !== "nao_conforme" && c.stage !== "evitada"; }
+  function kzNum(s) { return Number(String(s).replace(/\./g, "").replace(",", ".")); }
+  function kzValue(c) {
+    const p = String(c.preco_sugerido || "");
+    if (!p || /^Não ofertar/i.test(p)) return 0;
+    const rec = p.match(/recomendada\)\s*:\s*R\$\s*([\d.]+)/i);
+    if (rec) return kzNum(rec[1]);
+    const site = p.match(/R\$\s*([\d.]+)\s*(?:[–-]\s*([\d.]+))?\s*(?:\(site avulso\)|·\s*cockpit|\(site)/i) || (/^Site R\$/.test(p) ? p.match(/R\$\s*([\d.]+)/) : null);
+    if (site) return kzNum(site[1]);
+    if (/cockpit/i.test(p)) return 0; // mensalidade de cockpit não entra na estimativa de implantação
+    const any = p.match(/R\$\s*([\d.]+)/);
+    return any ? kzNum(any[1]) : 0;
+  }
+  function kzRenderKpis() {
+    const el = $("kzKpis"); if (!el || !STATE) return;
+    const cs = STATE.companies;
+    const aptas = cs.filter(kzApta);
+    const nc = cs.length - aptas.length;
+    const env = cs.filter((c) => statusOf(c) === "enviada").length;
+    const fec = cs.filter((c) => statusOf(c) === "fechada").length;
+    const abertas = aptas.filter((c) => statusOf(c) !== "fechada");
+    const valor = abertas.reduce((a, c) => a + kzValue(c), 0);
+    const semValor = abertas.filter((c) => !kzValue(c)).length;
+    const cards = [
+      ["", "Total de empresas", cs.length.toLocaleString("pt-BR"), kzExtra.length ? "inclui base ampliada" : "base do Cockpit Mestre"],
+      ["ok", "Aptas", aptas.length.toLocaleString("pt-BR"), "sem restrição no pré-filtro"],
+      ["nc", "Não conformes", nc.toLocaleString("pt-BR"), "evitadas ou com restrição"],
+      ["sent", "Enviadas", env.toLocaleString("pt-BR"), "inclui marcações deste aparelho"],
+      ["gold", "Fechadas", fec.toLocaleString("pt-BR"), "propostas fechadas"],
+      ["gold", "Valor potencial do funil", kzBrl(valor), "estimativa · " + abertas.length.toLocaleString("pt-BR") + " aptas não fechadas" + (semValor ? " · " + semValor.toLocaleString("pt-BR") + " sem valor de implantação" : "")],
+    ];
+    el.innerHTML = cards.map(([cls, l, v, s]) => "<div class=\"kz-kpi " + cls + "\"><span class=\"l\">" + esc(l) + "</span><span class=\"v\">" + esc(v) + "</span><span class=\"s\">" + esc(s) + "</span></div>").join("");
+    const f = $("kzFontes");
+    if (f) f.textContent = "Fonte: data/propus-state.json" + (kzExtra.length ? " + " + kzExtraName : "") + " · " + cs.length.toLocaleString("pt-BR") + " empresas";
+    window.__kzKpis = { total: cs.length, aptas: aptas.length, naoConformes: nc, enviadas: env, fechadas: fec, valor };
+  }
+
+  // --- fila de envio do dia ---
+  const kzRank = { alta: 0, media: 1, baixa: 2 };
+  function kzQueue() {
+    return STATE.companies.filter((c) => kzApta(c) && msgReady(c))
+      .sort((a, b) => ((b.prioridade_envio ? 1 : 0) - (a.prioridade_envio ? 1 : 0)) ||
+        ((kzRank[a.priority] ?? 3) - (kzRank[b.priority] ?? 3)) ||
+        (priorityScore(b) - priorityScore(a)) ||
+        ((Number(a.ordem_entrega) || 1e9) - (Number(b.ordem_entrega) || 1e9)));
+  }
+  function kzWaHref(c) {
+    const msg = encodeURIComponent(c.mensagem_abordagem || "");
+    const link = String(c.whatsapp_link || "");
+    const m = link.match(/(?:wa\.me\/|phone=)(\d{10,15})/);
+    if (m) return "https://wa.me/" + m[1] + "?text=" + msg;
+    const digits = String(c.whatsapp || "").replace(/\D/g, "");
+    if (digits.length >= 10 && digits.length <= 13 && !/pendente/i.test(String(c.whatsapp))) return "https://wa.me/" + (digits.length <= 11 ? "55" + digits : digits) + "?text=" + msg;
+    return "https://wa.me/?text=" + msg;
+  }
+  function kzRenderDay() {
+    const el = $("kzDayList"); if (!el || !STATE) return;
+    const n = Number(($("kzDayN") || {}).value || 20);
+    const withDone = $("kzDayDone") && $("kzDayDone").checked;
+    const q = kzQueue();
+    const pend = q.filter((c) => statusOf(c) === "nao_enviada");
+    const list = (withDone ? q : pend).slice(0, n);
+    const enviadasLocal = Object.keys(MARKS).length;
+    $("kzDayInfo").textContent = pend.length.toLocaleString("pt-BR") + " pendentes com mensagem pronta · " + enviadasLocal.toLocaleString("pt-BR") + " marcadas neste aparelho";
+    el.innerHTML = list.length ? list.map((c, i) => {
+      const st = statusOf(c);
+      const done = st !== "nao_enviada";
+      const hasWa = /wa\.me\/\d/.test(kzWaHref(c));
+      return "<article class=\"kz-day-row" + (done ? " done" : "") + "\"><div class=\"kz-pos\">" + (i + 1) + "</div><div>" +
+        "<button class=\"kz-name\" type=\"button\" data-goto=\"" + esc(c.id) + "\">" + esc(c.name) + "</button>" +
+        "<div class=\"kz-meta\">" + esc(c.city || "") + " · " + esc(c.sector || "") + "</div>" +
+        "<div class=\"kz-badges\">" + (c.prioridade_envio ? "<span class=\"badge b-gold\">" + esc(c.prioridade_envio) + "</span>" : "") +
+        "<span class=\"badge b-mut\">Prioridade " + esc((kzPrioLabel[c.priority] || c.priority || "—").toLowerCase()) + "</span>" +
+        verdictHtml(c) + "<span class=\"badge st-" + st + "\">" + esc(STATUS_LABELS[st]) + "</span>" +
+        "<span class=\"badge b-mut\">" + esc(REC_LABELS[c.recomendacao] || "produto a definir") + "</span>" +
+        (hasWa ? "<span class=\"badge b-live\">WhatsApp verificado</span>" : "<span class=\"badge b-warn\">WhatsApp a escolher no envio</span>") + "</div>" +
+        "<div class=\"kz-acts\">" +
+        "<button class=\"btn btn-sm\" type=\"button\" data-copy-msg=\"" + esc(c.id) + "\">Copiar mensagem</button>" +
+        "<a class=\"btn btn-sm btn-wa\" href=\"" + esc(kzWaHref(c)) + "\" target=\"_blank\" rel=\"noopener\" data-track=\"whatsapp_fila_dia\">Abrir WhatsApp</a>" +
+        (done ? "<button class=\"btn btn-sm\" type=\"button\" data-kz-undo=\"" + esc(c.id) + "\">Desfazer envio</button>" : "<button class=\"btn btn-sm btn-lancado\" type=\"button\" data-kz-sent=\"" + esc(c.id) + "\">Marcar como enviada</button>") +
+        "</div>" +
+        "<details class=\"kz-msg\"><summary>Ver mensagem</summary><p>" + esc(c.mensagem_abordagem) + "</p></details>" +
+        "</div></article>";
+    }).join("") : "<div class=\"card\" style=\"text-align:center;color:var(--mut)\">Nenhuma empresa pendente com mensagem pronta.</div>";
+  }
+  function kzExportCsv() {
+    const rows = STATE.companies.filter((c) => statusOf(c) !== "nao_enviada" || MARKS[c.id]);
+    const cell = (v) => "\"" + String(v ?? "").replace(/"/g, "\"\"") + "\"";
+    const lines = [["id", "empresa", "cidade", "segmento", "prioridade", "status", "marcada_neste_aparelho_em", "origem"].map(cell).join(";")];
+    rows.forEach((c) => lines.push([c.id, c.name, c.city, c.sector, c.priority, statusOf(c), MARKS[c.id] && MARKS[c.id].lancado_em || "", MARKS[c.id] ? "aparelho" : "arquivo"].map(cell).join(";")));
+    const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "propus-enviadas-" + new Date().toISOString().slice(0, 10) + ".csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    showToast("CSV exportado com " + rows.length + " empresas enviadas ou fechadas.");
+  }
+  function kzRefreshMarks() {
+    saveMarks(); renderProposalFunnel(); renderPipeline(); renderClients(); renderFila(); renderExecPanel();
+  }
+
+  const _kzLoadState = loadState;
+  loadState = async function (manual = false) {
+    await _kzLoadState(manual);
+    if (!STATE || !Array.isArray(STATE.companies)) return;
+    kzMergeExtra();
+    kzFillFilters();
+    renderPipeline(); renderClients();
+    const fonte = $("fonteBadge");
+    if (fonte) fonte.textContent = "FONTE REAL · " + STATE.companies.length.toLocaleString("pt-BR") + " EMPRESAS";
+  };
+  const _kzExec = renderExecPanel;
+  renderExecPanel = function () { _kzExec(); kzRenderKpis(); kzRenderDay(); };
+
+  if ($("kzFilters")) $("kzFilters").addEventListener("change", (e) => {
+    const map = { kzCity: "city", kzSector: "sector", kzVerdict: "verdict", kzPrio: "prio", kzProd: "prod", kzStat: "stat" };
+    const k = map[e.target.id]; if (!k) return;
+    kzF[k] = e.target.value; kzPipePage = 1; renderPipeline();
+  });
+  if ($("pipeSearch")) $("pipeSearch").addEventListener("input", () => { kzPipePage = 1; });
+  if ($("stageChips")) $("stageChips").addEventListener("click", () => { kzPipePage = 1; setTimeout(renderPipeline, 0); });
+  if ($("statusChips")) $("statusChips").addEventListener("click", () => { kzPipePage = 1; setTimeout(renderPipeline, 0); });
+  if ($("onlyCockpit")) $("onlyCockpit").addEventListener("change", () => { kzPipePage = 1; setTimeout(renderPipeline, 0); });
+  if ($("kzPipePager")) $("kzPipePager").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-kzpipe]"); if (!b) return;
+    kzPipePage += b.dataset.kzpipe === "next" ? 1 : -1; if (kzPipePage < 1) kzPipePage = 1;
+    renderPipeline(); $("pipeline").scrollIntoView({ block: "start" });
+  });
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-kzcl]"); if (!b) return;
+    kzClientsPage += b.dataset.kzcl === "next" ? 1 : -1; if (kzClientsPage < 1) kzClientsPage = 1;
+    renderClients();
+  });
+  ["clientsSearch"].forEach((id) => { if ($(id)) $(id).addEventListener("input", () => { kzClientsPage = 1; setTimeout(renderClients, 0); }); });
+  if ($("clientsStatus")) $("clientsStatus").addEventListener("click", () => { kzClientsPage = 1; setTimeout(renderClients, 0); });
+  if ($("execGrid")) $("execGrid").addEventListener("click", () => { kzClientsPage = 1; setTimeout(renderClients, 0); });
+  if ($("kzDayN")) $("kzDayN").addEventListener("change", kzRenderDay);
+  if ($("kzDayDone")) $("kzDayDone").addEventListener("change", kzRenderDay);
+  if ($("kzExportCsv")) $("kzExportCsv").addEventListener("click", kzExportCsv);
+  if ($("kzDia")) $("kzDia").addEventListener("click", (e) => {
+    const g = e.target.closest("[data-goto]"); if (g) { gotoCompany(g.dataset.goto); return; }
+    const cp = e.target.closest("[data-copy-msg]");
+    if (cp) { const c = STATE.companies.find((x) => x.id === cp.dataset.copyMsg); if (c) copyText(c.mensagem_abordagem, "Mensagem copiada!"); return; }
+    const s = e.target.closest("[data-kz-sent]");
+    if (s) { MARKS[s.dataset.kzSent] = { status_proposta: "enviada", lancado_em: new Date().toISOString() }; kzRefreshMarks(); showToast("Marcada como enviada neste aparelho."); return; }
+    const u = e.target.closest("[data-kz-undo]");
+    if (u) { delete MARKS[u.dataset.kzUndo]; kzRefreshMarks(); showToast("Envio desfeito neste aparelho."); }
+  });
+  (function kzInit() {
+    if (!STATE || !Array.isArray(STATE.companies)) { setTimeout(kzInit, 150); return; }
+    kzMergeExtra(); kzFillFilters(); renderPipeline(); renderClients(); kzRenderKpis(); kzRenderDay();
+  })();
+  kzLoadExtra();
+
 })();
