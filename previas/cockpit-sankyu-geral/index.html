@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Cockpit Geral Sankyu · Demonstração Propus</title>
+<meta name="description" content="Demonstração Propus de um cockpit geral para a operação da Sankyu: expedição de bobinas, passagem de turno, segurança, RH, treinamento, Kaizen, manutenção e comunicação PT/JP. Todos os dados são de exemplo.">
+<meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
+<meta name="copyright" content="© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<style id="propus-shield-v1-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable],[contenteditable] *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EPR%C3%89VIA EXCLUSIVA %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important}@media print{body *{display:none!important}body::before{content:"Prévia exclusiva protegida — Propus (propus.ia.br) · Lei 9.610/98 · Reprodução e impressão não autorizadas.";display:block!important;padding:40px;font-family:sans-serif;font-size:16px;color:#111}}</style>
+<style>
+:root{--bg:#0a1118;--s1:rgba(17,27,38,.86);--s2:rgba(24,37,51,.94);--s3:rgba(32,48,64,.96);--bd:rgba(226,236,242,.11);--bd2:rgba(120,178,204,.30);--txt:#eef4f7;--mut:#b3c2cc;--acc:#e3b25c;--acc-hi:#f2cb82;--steel:#7fb3cc;--ok:#4fc79a;--warn:#e8b45a;--bad:#f08a7a;--info:#8fb8e8;--r:16px;--mono:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--txt);background:var(--bg);font-size:15px;line-height:1.55;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit;max-width:100%}
+:focus-visible{outline:2px solid var(--acc-hi);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+h1,h2,h3,h4{font-weight:700;line-height:1.22;margin:0 0 .45rem;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(1.4rem,1.05rem + 1.5vw,2.15rem)}h2{font-size:clamp(1.12rem,1rem + .55vw,1.42rem)}h3{font-size:1.02rem}h4{font-size:.95rem}
+a{color:var(--acc-hi)}
+p{margin:.3rem 0 .7rem}
+.kicker{font-family:var(--mono);font-size:.7rem;font-weight:700;color:var(--acc-hi);letter-spacing:.1em;text-transform:uppercase;margin:0 0 .3rem}
+.muted{color:var(--mut);font-size:.92rem}.muted-xs{color:var(--mut);font-size:.8rem}
+.num{font-variant-numeric:tabular-nums}
+
+/* Fundo: gradientes mesclados + textura + movimento do nicho (bobinas, caminhões, ponte rolante) */
+.ambient-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#0a1118}
+.ambient-grad{position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 6% 4%,rgba(127,179,204,.20),transparent 62%),radial-gradient(ellipse 60% 50% at 94% 14%,rgba(227,178,92,.13),transparent 60%),radial-gradient(ellipse 75% 60% at 50% 104%,rgba(46,92,112,.26),transparent 66%),radial-gradient(ellipse 40% 35% at 70% 60%,rgba(79,199,154,.06),transparent 70%),linear-gradient(160deg,#0a1118 0%,#0f1a24 46%,#0c151d 100%)}
+.ambient-texture{position:absolute;inset:0;opacity:.38;background-image:radial-gradient(rgba(226,236,242,.07) 1px,transparent 1px),repeating-linear-gradient(118deg,rgba(127,179,204,.028) 0 2px,transparent 2px 8px);background-size:26px 26px,auto}
+.ambient-motion{position:absolute;inset:0;width:100%;height:100%;opacity:.6}
+.coil{opacity:.30;transform-box:fill-box;transform-origin:center}
+.coil .spin{transform-box:fill-box;transform-origin:center;animation:spin 60s linear infinite}
+.coil.c2 .spin{animation-duration:80s;animation-direction:reverse}.coil.c3 .spin{animation-duration:70s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.crane{opacity:.26;animation:crane 26s ease-in-out infinite alternate}
+.crane .hook{animation:hook 9s ease-in-out infinite alternate}
+@keyframes crane{from{transform:translateX(0)}to{transform:translateX(-180px)}}
+@keyframes hook{from{transform:translateY(0)}to{transform:translateY(34px)}}
+.road{stroke:rgba(227,178,92,.22);stroke-width:2;stroke-dasharray:18 16;animation:road 6s linear infinite}
+@keyframes road{to{stroke-dashoffset:-340}}
+.truck{opacity:.30}.truck.t1{animation:drive 34s linear infinite}.truck.t2{animation:drive 46s linear infinite;animation-delay:-20s}
+@keyframes drive{from{transform:translateX(-260px)}to{transform:translateX(1700px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;padding:.5rem 1rem;border-radius:12px;border:1px solid var(--bd2);background:var(--s2);color:var(--txt);font-weight:600;cursor:pointer;text-decoration:none;transition:transform .18s ease,border-color .18s ease}
+.btn:hover{border-color:var(--acc-hi)}.btn:active{transform:translateY(1px)}
+.btn-primary{background:linear-gradient(135deg,#f2cb82,#e3b25c 55%,#b98a36);color:#17110a;border-color:transparent}
+.btn-ghost{background:rgba(226,236,242,.04)}
+.btn-danger{color:#ffd2cb;border-color:rgba(240,138,122,.45);background:rgba(240,138,122,.08)}
+.btn-sm{min-height:38px;padding:.3rem .7rem;font-size:.84rem;border-radius:10px}
+.btn-full{width:100%}.btn-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.btn[aria-pressed="true"]{background:rgba(227,178,92,.18);border-color:var(--acc-hi);color:var(--acc-hi)}
+
+/* Acesso */
+.auth-gate{min-height:100vh;display:grid;place-items:center;padding:1.25rem}
+.auth-gate[hidden]{display:none}
+.auth-card{width:min(440px,100%);background:var(--s1);border:1px solid var(--bd2);border-radius:22px;padding:1.75rem;text-align:center;backdrop-filter:blur(12px);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.auth-logo{margin:0 auto 1rem;display:block;width:190px;max-width:70%;height:auto}
+.auth-form{display:grid;gap:.75rem}
+.auth-form input{background:var(--s2);border:1px solid var(--bd2);border-radius:12px;padding:.8rem .9rem;text-align:center;font-family:var(--mono);letter-spacing:.08em;min-height:48px}
+.auth-error{color:#ffb4a8;font-size:.86rem;min-height:1.2em;margin:.6rem 0 0}
+.auth-foot{font-size:.74rem;color:var(--mut);margin:1.1rem 0 0}
+
+/* Topo e abas */
+.app-shell[hidden]{display:none}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(10,17,24,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.topbar-inner{max-width:1280px;margin:0 auto;padding:.55rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.brand{display:flex;align-items:center;gap:.7rem;min-width:0}
+.brand img{width:118px;height:auto;display:block}
+.brand-txt{display:flex;flex-direction:column;border-left:1px solid var(--bd2);padding-left:.7rem;min-width:0}.brand-txt strong{font-size:.92rem;white-space:nowrap}.brand-txt span{font-size:.74rem;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{display:flex;gap:.4rem;flex:0 0 auto}.top-actions .btn{white-space:nowrap}
+.tabs{max-width:1280px;margin:0 auto;display:flex;gap:.3rem;overflow-x:auto;padding:.1rem 1rem .55rem;scrollbar-width:thin}
+.tab{flex:0 0 auto;min-height:42px;padding:.4rem .9rem;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--mut);font-weight:600;cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--txt)}.tab.active{background:rgba(227,178,92,.16);border-color:var(--bd2);color:var(--acc-hi)}
+.badge{display:inline-block;min-width:20px;padding:0 6px;border-radius:999px;background:var(--bad);color:#1a0b08;font-size:.72rem;font-weight:800;margin-left:.25rem}.badge[hidden]{display:none}
+.demo-strip{background:linear-gradient(90deg,rgba(227,178,92,.16),rgba(127,179,204,.12));border-bottom:1px solid var(--bd2);font-size:.8rem;color:#f6e3bd;text-align:center;padding:.3rem .8rem}
+
+.content{max-width:1280px;margin:0 auto;padding:1rem 1rem 2rem}
+.panel[hidden]{display:none}
+.panel-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:.6rem;margin:.4rem 0 1rem}
+.panel-head p{margin:0;max-width:70ch}
+
+/* Cards e grids */
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:1rem 1.05rem;backdrop-filter:blur(8px);min-width:0}
+.card+.card{margin-top:.9rem}
+.grid{display:grid;gap:.9rem;margin-bottom:.9rem}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g-7-5{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.g-5-7{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.card-title{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
+.tag{display:inline-flex;align-items:center;gap:.25rem;font-size:.72rem;font-weight:700;padding:.12rem .5rem;border-radius:999px;border:1px solid var(--bd2);color:var(--mut);white-space:nowrap}
+.tag.ex{color:#f6e3bd;border-color:rgba(227,178,92,.45);background:rgba(227,178,92,.10)}
+.tag.ok{color:#bff0dc;border-color:rgba(79,199,154,.45);background:rgba(79,199,154,.10)}
+.tag.warn{color:#f8dca6;border-color:rgba(232,180,90,.5);background:rgba(232,180,90,.10)}
+.tag.bad{color:#ffd0c8;border-color:rgba(240,138,122,.5);background:rgba(240,138,122,.10)}
+.tag.info{color:#cfe2f7;border-color:rgba(143,184,232,.45);background:rgba(143,184,232,.10)}
+
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;margin-bottom:.9rem}
+.kpi{background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:.8rem .9rem;min-width:0;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--steel)}
+.kpi.ok::before{background:var(--ok)}.kpi.warn::before{background:var(--warn)}.kpi.bad::before{background:var(--bad)}
+.kpi .lbl{font-size:.78rem;color:var(--mut);display:block}
+.kpi .val{font-size:clamp(1.35rem,1.1rem + .9vw,1.9rem);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15;display:block;margin:.1rem 0}
+.kpi .sub{font-size:.76rem;color:var(--mut)}
+
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:.9rem;margin-bottom:.9rem}
+.hero-main{background:linear-gradient(135deg,rgba(24,40,54,.92),rgba(16,27,38,.9));border:1px solid var(--bd2);border-radius:20px;padding:1.2rem 1.25rem}
+.hero-main p{max-width:62ch}
+.shift-pill{display:inline-flex;align-items:center;gap:.45rem;padding:.3rem .75rem;border-radius:999px;background:rgba(127,179,204,.14);border:1px solid var(--bd2);font-weight:700;font-size:.86rem}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(79,199,154,.18)}
+
+.list{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.item{display:flex;gap:.7rem;align-items:flex-start;background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:.6rem .75rem;min-width:0}
+.item .grow{flex:1;min-width:0}
+.item strong{display:block}
+.item small{color:var(--mut);display:block}
+.sev{flex:0 0 auto;width:10px;height:10px;border-radius:50%;margin-top:.45rem;background:var(--info)}
+.sev.alta,.sev.bad{background:var(--bad)}.sev.media,.sev.warn{background:var(--warn)}.sev.baixa,.sev.ok{background:var(--ok)}
+
+.tbl-wrap{overflow-x:auto;max-width:100%;border-radius:12px;border:1px solid var(--bd)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{padding:.5rem .6rem;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}
+th{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);background:rgba(226,236,242,.04);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+
+label.f{display:grid;gap:.25rem;font-size:.84rem;color:var(--mut);min-width:0}
+input[type=text],input[type=number],input[type=date],input[type=time],input[type=search],select,textarea{background:var(--s3);border:1px solid var(--bd2);border-radius:10px;padding:.5rem .65rem;min-height:42px;width:100%;color:var(--txt)}
+textarea{min-height:84px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--acc);min-height:32px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--ok);flex:0 0 auto;margin-top:.15rem}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.form-grid .full{grid-column:1/-1}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end;margin:.2rem 0 .8rem}
+.filters label.f{flex:1 1 150px}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.chip{min-height:36px;padding:.25rem .75rem;border-radius:999px;border:1px solid var(--bd2);background:transparent;color:var(--mut);cursor:pointer;font-size:.84rem;font-weight:600}
+.chip[aria-pressed="true"]{background:rgba(127,179,204,.18);color:var(--txt);border-color:var(--steel)}
+
+.check{display:flex;gap:.6rem;align-items:flex-start;padding:.45rem .2rem;border-bottom:1px dashed var(--bd)}
+.check:last-child{border-bottom:0}
+.check label{flex:1;cursor:pointer}
+.check.done label{color:var(--mut);text-decoration:line-through}
+.progress{height:9px;border-radius:999px;background:rgba(226,236,242,.10);overflow:hidden;margin:.3rem 0 .6rem}
+.progress>span{display:block;height:100%;background:linear-gradient(90deg,var(--steel),var(--ok));border-radius:999px;transition:width .3s ease}
+
+.bars{display:grid;gap:.45rem}
+.bar-row{display:grid;grid-template-columns:minmax(70px,120px) minmax(0,1fr) 52px;gap:.5rem;align-items:center;font-size:.84rem}
+.bar-row .track{height:12px;border-radius:999px;background:rgba(226,236,242,.08);overflow:hidden}
+.bar-row .track>span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#5f93ad,#7fb3cc)}
+.bar-row .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}
+
+/* Docas e fila */
+.docks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+.dock{border:1px solid var(--bd);border-radius:14px;padding:.7rem;background:var(--s2);min-height:118px;display:flex;flex-direction:column;gap:.25rem}
+.dock.busy{border-color:rgba(227,178,92,.5);background:linear-gradient(160deg,rgba(227,178,92,.12),rgba(24,37,51,.94))}
+.dock.free{border-style:dashed}
+.dock .nm{font-weight:800}
+.dock small{color:var(--mut)}
+.queue{display:flex;gap:.5rem;overflow-x:auto;padding:.3rem 0 .5rem}
+.qtruck{flex:0 0 auto;width:132px;border:1px solid var(--bd);border-radius:12px;background:var(--s2);padding:.5rem .6rem;font-size:.8rem}
+.qtruck.late{border-color:rgba(240,138,122,.55)}
+.qtruck svg{display:block;width:100%;height:34px;margin-bottom:.2rem}
+
+/* Escala */
+.scale{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.35rem}
+.day{border-radius:10px;padding:.45rem .2rem;text-align:center;font-size:.74rem;border:1px solid var(--bd);background:var(--s2);min-width:0}
+.day b{display:block;font-size:.8rem}
+.day.dia{background:rgba(227,178,92,.16);border-color:rgba(227,178,92,.45)}
+.day.noite{background:rgba(143,184,232,.16);border-color:rgba(143,184,232,.45)}
+.day.folga{background:rgba(79,199,154,.10)}
+.day.today{outline:2px solid var(--acc-hi);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:.6rem;font-size:.78rem;color:var(--mut);margin-top:.5rem}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:.3rem;vertical-align:-1px}
+
+/* Matriz */
+.mx{display:inline-block;min-width:26px;text-align:center;border-radius:7px;padding:.05rem .35rem;font-weight:800;font-size:.8rem}
+.mx.n0{background:rgba(226,236,242,.08);color:var(--mut)}.mx.n1{background:rgba(143,184,232,.18);color:#cfe2f7}.mx.n2{background:rgba(127,179,204,.24);color:#dff1f8}.mx.n3{background:rgba(79,199,154,.22);color:#c8f3e2}.mx.n4{background:rgba(227,178,92,.24);color:#f8e2b6}
+
+/* Simulação */
+.sim-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:.6rem 0}
+.sim-out .kpi{padding:.6rem .7rem}
+.sim-chart{width:100%;height:auto;display:block;background:rgba(10,17,24,.35);border-radius:12px;border:1px solid var(--bd)}
+
+/* Quiz */
+.quiz-opt{display:block;width:100%;text-align:left;margin:.35rem 0;min-height:44px;padding:.5rem .8rem;border-radius:10px;border:1px solid var(--bd2);background:var(--s2);cursor:pointer}
+.quiz-opt.right{border-color:var(--ok);background:rgba(79,199,154,.14)}
+.quiz-opt.wrong{border-color:var(--bad);background:rgba(240,138,122,.12)}
+
+/* PDCA */
+.pdca{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+.pdca .col{background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:.6rem;min-width:0}
+.pdca .col h4{display:flex;justify-content:space-between}
+.pdca .mini{background:var(--s3);border:1px solid var(--bd);border-radius:9px;padding:.45rem .55rem;font-size:.82rem;margin-top:.4rem}
+
+.notice{border-left:3px solid var(--acc);background:rgba(227,178,92,.08);padding:.55rem .8rem;border-radius:0 10px 10px 0;font-size:.86rem;color:#f3e6cc}
+.bi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.bi .box{background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:.7rem .8rem}
+.bi .jp{font-size:1.05rem}
+
+footer.foot{max-width:1280px;margin:0 auto;padding:1rem 1rem 2.2rem;color:var(--mut);font-size:.78rem;border-top:1px solid var(--bd)}
+footer.foot p{margin:.2rem 0}
+
+/* Modal e toast */
+.modal{position:fixed;inset:0;z-index:200;background:rgba(4,8,12,.7);display:grid;place-items:center;padding:1rem}
+.modal[hidden]{display:none}
+.modal-card{width:min(720px,100%);max-height:88vh;overflow:auto;background:#101b26;border:1px solid var(--bd2);border-radius:18px;padding:1.1rem 1.2rem}
+.modal-head{display:flex;justify-content:between;align-items:center;gap:.5rem;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:300;background:#1b2b3a;border:1px solid var(--bd2);color:var(--txt);padding:.6rem 1rem;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:92vw}
+.toast[hidden]{display:none}
+
+@media (max-width:1024px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.hero,.g-7-5,.g-5-7{grid-template-columns:minmax(0,1fr)}.docks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+ .g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}
+ .form-grid{grid-template-columns:minmax(0,1fr)}
+ .brand-txt span{display:none}.brand img{width:96px}
+ .top-actions .btn{padding:.3rem .55rem;font-size:.8rem}
+ .pdca{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sim-out{grid-template-columns:minmax(0,1fr)}
+ .bi{grid-template-columns:minmax(0,1fr)}
+ .scale{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .content{padding:.8rem .75rem 1.6rem}
+ .card{padding:.85rem .8rem}
+ table.stack thead{display:none}
+ table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
+ table.stack tr{border-bottom:1px solid var(--bd);padding:.4rem 0}
+ table.stack td{border:0;padding:.2rem .6rem;display:flex;justify-content:space-between;gap:.6rem}
+ table.stack td::before{content:attr(data-l);color:var(--mut);font-size:.76rem;flex:0 0 auto}
+ table.stack td.num{text-align:right}
+ .tbl-wrap:has(table.stack){overflow-x:visible}
+}
+#matrixTable{min-width:720px}
+@media (min-width:1180px){.tabs{flex-wrap:wrap;overflow-x:visible}}
+@media (max-width:640px){.brand-txt{display:none}.top-actions #summaryBtn{display:none}.demo-strip{font-size:.72rem}}
+</style>
+</head>
+<body>
+<div class="propus-shield-wm" aria-hidden="true"></div>
+<div class="ambient-bg" aria-hidden="true">
+  <div class="ambient-grad"></div>
+  <div class="ambient-texture"></div>
+  <svg class="ambient-motion" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <defs>
+      <g id="coilG">
+        <circle r="78" fill="none" stroke="#9fc4d6" stroke-width="10"/>
+        <circle r="62" fill="none" stroke="#7fb3cc" stroke-width="7"/>
+        <circle r="48" fill="none" stroke="#9fc4d6" stroke-width="6"/>
+        <circle r="34" fill="none" stroke="#7fb3cc" stroke-width="5"/>
+        <circle r="20" fill="none" stroke="#cfe2ec" stroke-width="4"/>
+        <path d="M0 -78 L0 -62 M68 38 L54 30 M-68 38 L-54 30" stroke="#e3b25c" stroke-width="4"/>
+      </g>
+      <g id="truckG">
+        <rect x="0" y="10" width="120" height="46" rx="4" fill="none" stroke="#9fc4d6" stroke-width="3"/>
+        <path d="M120 22 h34 l20 20 v14 h-54 z" fill="none" stroke="#9fc4d6" stroke-width="3"/>
+        <circle cx="30" cy="62" r="10" fill="none" stroke="#e3b25c" stroke-width="3"/>
+        <circle cx="92" cy="62" r="10" fill="none" stroke="#e3b25c" stroke-width="3"/>
+        <circle cx="150" cy="62" r="10" fill="none" stroke="#e3b25c" stroke-width="3"/>
+        <circle cx="60" cy="32" r="17" fill="none" stroke="#cfe2ec" stroke-width="3"/>
+      </g>
+    </defs>
+    <g class="crane" stroke="#9fc4d6" fill="none" stroke-width="3">
+      <path d="M760 40 H1400"/><path d="M780 40 V10 M1360 40 V10"/>
+      <path d="M760 52 H1400" stroke-width="1.5"/>
+      <g class="hook"><path d="M1120 52 V150"/><path d="M1106 150 h28 v16 h-28 z"/><path d="M1120 166 v22 q0 12 12 10"/></g>
+    </g>
+    <g class="coil c1" transform="translate(170 210)"><g class="spin"><use href="#coilG"/></g></g>
+    <g class="coil c2" transform="translate(1290 470) scale(.8)"><g class="spin"><use href="#coilG"/></g></g>
+    <g class="coil c3" transform="translate(330 640) scale(.62)"><g class="spin"><use href="#coilG"/></g></g>
+    <path class="road" d="M-40 830 H1480"/>
+    <g class="truck t1" transform="translate(0 752)"><use href="#truckG"/></g>
+    <g class="truck t2" transform="translate(0 752) scale(.8)"><use href="#truckG"/></g>
+  </svg>
+</div>
+
+<section class="auth-gate" id="authGate" aria-label="Acesso protegido ao Cockpit">
+  <div class="auth-card">
+    <img src="assets/logo-propus.svg" alt="Propus" width="190" height="59" class="auth-logo">
+    <p class="kicker">Demonstração Propus · Acesso restrito</p>
+    <h1>Cockpit Geral Sankyu</h1>
+    <p class="muted">Proposta de demonstração para a operação da Sankyu. Digite a chave de acesso para abrir os painéis. Todos os dados exibidos são de exemplo.</p>
+    <form id="authForm" class="auth-form">
+      <label for="pinInput" class="sr-only">Chave de acesso</label>
+      <input type="password" id="pinInput" placeholder="Digite a chave de acesso" autocomplete="off" required>
+      <button type="submit" class="btn btn-primary btn-full">Entrar no Cockpit</button>
+    </form>
+    <p class="auth-error" id="authError" role="alert"></p>
+    <p class="auth-foot">© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98</p>
+  </div>
+</section>
+
+<div class="app-shell" id="appShell" hidden>
+  <div class="demo-strip" role="note">Demonstração Propus para a operação da Sankyu · <strong>todos os dados são de exemplo</strong> · nenhum dado interno foi utilizado</div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="assets/logo-propus.svg" alt="Propus" width="118" height="37">
+        <div class="brand-txt"><strong>Cockpit Geral Sankyu</strong><span id="todayLabel">Demonstração Propus</span></div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="summaryBtn">Resumo do turno</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="lockBtn" aria-label="Bloquear cockpit">Bloquear</button>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Painéis do cockpit">
+      <button type="button" role="tab" class="tab active" data-tab="geral" aria-selected="true" aria-controls="panel-geral">Visão geral</button>
+      <button type="button" role="tab" class="tab" data-tab="expedicao" aria-selected="false" aria-controls="panel-expedicao">Expedição</button>
+      <button type="button" role="tab" class="tab" data-tab="turno" aria-selected="false" aria-controls="panel-turno">Passagem de turno</button>
+      <button type="button" role="tab" class="tab" data-tab="seguranca" aria-selected="false" aria-controls="panel-seguranca">Segurança <span class="badge" id="navSeg" hidden>0</span></button>
+      <button type="button" role="tab" class="tab" data-tab="rh" aria-selected="false" aria-controls="panel-rh">RH</button>
+      <button type="button" role="tab" class="tab" data-tab="treinamento" aria-selected="false" aria-controls="panel-treinamento">Treinamento</button>
+      <button type="button" role="tab" class="tab" data-tab="kaizen" aria-selected="false" aria-controls="panel-kaizen">Qualidade e Kaizen</button>
+      <button type="button" role="tab" class="tab" data-tab="manutencao" aria-selected="false" aria-controls="panel-manutencao">Manutenção</button>
+      <button type="button" role="tab" class="tab" data-tab="comunicacao" aria-selected="false" aria-controls="panel-comunicacao">Comunicação PT/JP</button>
+      <button type="button" role="tab" class="tab" data-tab="relatorios" aria-selected="false" aria-controls="panel-relatorios">Relatórios</button>
+    </nav>
+  </header>
+
+  <main class="content">
+    <!-- VISÃO GERAL -->
+    <section class="panel" id="panel-geral" role="tabpanel" aria-labelledby="t-geral">
+      <div class="hero">
+        <div class="hero-main">
+          <p class="kicker">Visão geral do dia · dados de exemplo</p>
+          <h1 id="t-geral">Uma tela para enxergar a operação, o turno e as pessoas.</h1>
+          <p class="muted">Painel demonstrativo que reúne expedição de bobinas, passagem de turno, segurança, RH, treinamento, qualidade, manutenção e comunicação em português e japonês. Pensado primeiro para o celular.</p>
+          <div class="btn-row">
+            <span class="shift-pill"><span class="dot" aria-hidden="true"></span><span id="shiftNow">Turno</span></span>
+            <span class="tag ex">Dados de exemplo</span>
+          </div>
+          <div class="btn-row" style="margin-top:.8rem">
+            <button type="button" class="btn btn-primary" data-goto="expedicao">Ver expedição</button>
+            <button type="button" class="btn btn-ghost" data-goto="turno">Abrir passagem de turno</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><h2>Prioridades do turno</h2><span class="tag ex">exemplo</span></div>
+          <ul class="list" id="priorities"></ul>
+        </div>
+      </div>
+      <div class="kpis" id="kpiGeral"></div>
+      <div class="grid g-7-5">
+        <div class="card">
+          <div class="card-title"><h2>Alertas que pedem ação</h2><span class="tag ex">dados de exemplo</span></div>
+          <div class="chips" id="alertFilter" role="group" aria-label="Filtrar alertas por área"></div>
+          <ul class="list" id="alertList" style="margin-top:.6rem"></ul>
+        </div>
+        <div class="card">
+          <div class="card-title"><h2>Cargas por hora do turno</h2><span class="tag ex">exemplo</span></div>
+          <div class="bars" id="hourlyBars"></div>
+          <p class="muted-xs" style="margin-top:.6rem">Leitura ilustrativa do ritmo de carregamento ao longo do turno.</p>
+        </div>
+      </div>
+      <div class="grid g3">
+        <div class="card"><h3>Segurança</h3><p class="muted" id="ovSeg"></p><button type="button" class="btn btn-sm" data-goto="seguranca">Abrir segurança</button></div>
+        <div class="card"><h3>Pessoas</h3><p class="muted" id="ovRh"></p><button type="button" class="btn btn-sm" data-goto="rh">Abrir RH</button></div>
+        <div class="card"><h3>Kaizen</h3><p class="muted" id="ovKz"></p><button type="button" class="btn btn-sm" data-goto="kaizen">Abrir Kaizen</button></div>
+      </div>
+    </section>
+
+    <!-- EXPEDIÇÃO -->
+    <section class="panel" id="panel-expedicao" role="tabpanel" hidden>
+      <div class="panel-head"><div><p class="kicker">Expedição de bobinas · dados de exemplo</p><h1>Fila, docas, carregamento e atrasos</h1><p class="muted">Acompanhe os caminhões do dia, a ocupação das docas e o tempo de carregamento. Toque em um caminhão para avançar a etapa.</p></div></div>
+      <div class="kpis" id="kpiExp"></div>
+      <div class="card" style="margin-bottom:.9rem">
+        <div class="card-title"><h2>Ocupação das docas</h2><span class="tag ex">dados de exemplo</span></div>
+        <div class="docks" id="docks"></div>
+      </div>
+      <div class="card" style="margin-bottom:.9rem">
+        <div class="card-title"><h2>Fila de caminhões</h2><span class="tag ex">dados de exemplo</span></div>
+        <div class="queue" id="queueStrip" aria-label="Caminhões aguardando"></div>
+      </div>
+      <div class="card" style="margin-bottom:.9rem">
+        <div class="card-title"><h2>Cargas do dia</h2><span class="tag ex">dados de exemplo</span></div>
+        <div class="filters">
+          <label class="f">Buscar<input type="search" id="expSearch" placeholder="Placa fictícia, transportadora ou destino"></label>
+          <label class="f">Status<select id="expStatus"><option value="">Todos</option><option>Aguardando</option><option>Na doca</option><option>Carregando</option><option>Conferência</option><option>Liberado</option></select></label>
+          <label class="f">Turno<select id="expTurno"><option value="">Todos</option><option>Dia</option><option>Noite</option></select></label>
+        </div>
+        <div class="tbl-wrap"><table class="stack" id="truckTable"><thead><tr><th>Ordem</th><th>Caminhão</th><th>Transportadora</th><th>Destino</th><th class="num">Bobinas</th><th>Chegada</th><th>Doca</th><th>Status</th><th class="num">Espera</th><th>Ação</th></tr></thead><tbody></tbody></table></div>
+        <p class="muted-xs" id="expCount" style="margin-top:.5rem"></p>
+        <details style="margin-top:.6rem"><summary>Adicionar caminhão de exemplo</summary>
+          <form id="truckForm" class="form-grid" style="margin-top:.6rem">
+            <label class="f">Placa fictícia<input type="text" name="placa" required maxlength="10" placeholder="EX-0000"></label>
+            <label class="f">Transportadora<input type="text" name="transp" required maxlength="40" placeholder="Transportadora Exemplo"></label>
+            <label class="f">Destino<input type="text" name="destino" required maxlength="40" placeholder="Destino exemplo"></label>
+            <label class="f">Bobinas<input type="number" name="bobinas" min="1" max="12" value="3"></label>
+            <label class="f">Chegada<input type="time" name="chegada" value="10:00"></label>
+            <label class="f">Turno<select name="turno"><option>Dia</option><option>Noite</option></select></label>
+            <div class="full btn-row"><button class="btn btn-primary" type="submit">Adicionar à fila</button></div>
+          </form>
+        </details>
+      </div>
+      <div class="card" style="margin-bottom:.9rem">
+        <div class="card-title"><h2>Checklist de integridade da bobina antes da liberação</h2><span class="tag ex">modelo</span></div>
+        <p class="muted-xs">Baseado em boas práticas de expedição: rastreabilidade, içamento, acondicionamento, proteção e registro de avaria. O procedimento oficial da empresa sempre prevalece.</p>
+        <div id="chkBobina"></div>
+        <div class="progress" aria-hidden="true"><span id="chkBobinaBar"></span></div>
+        <p class="muted-xs" id="chkBobinaTxt"></p>
+      </div>
+      <div class="card" id="simulacao">
+        <div class="card-title"><h2>Simulação de fila e tempo de carregamento</h2><span class="tag ex">estimativa ilustrativa</span></div>
+        <p class="muted-xs">Ajuste os controles e veja como a fila e a espera média mudam. É um modelo simples de demonstração, não uma medição real.</p>
+        <div class="grid g2" style="margin-bottom:0">
+          <div>
+            <label class="f">Caminhões chegando por hora: <strong class="num" id="simArrV">4</strong><input type="range" id="simArr" min="1" max="10" step="1" value="4"></label>
+            <label class="f">Docas em operação: <strong class="num" id="simDocksV">3</strong><input type="range" id="simDocks" min="1" max="4" step="1" value="3"></label>
+            <label class="f">Tempo médio de carregamento (min): <strong class="num" id="simLoadV">35</strong><input type="range" id="simLoad" min="15" max="80" step="1" value="35"></label>
+            <label class="f">Janela simulada (horas)<select id="simHours"><option value="4">4 horas</option><option value="8" selected>8 horas</option><option value="12">12 horas</option></select></label>
+          </div>
+          <div>
+            <div class="sim-out" id="simOut"></div>
+            <svg class="sim-chart" id="simChart" viewBox="0 0 520 200" role="img" aria-label="Gráfico da fila simulada ao longo do tempo"></svg>
+            <p class="notice" id="simAdvice" style="margin-top:.6rem"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASSAGEM DE TURNO -->
+    <section class="panel" id="panel-turno" role="tabpanel" hidden>
+      <div class="panel-head"><div><p class="kicker">Passagem de turno digital · dados de exemplo</p><h1>O turno seguinte começa sabendo tudo</h1><p class="muted">Registro estruturado: situação, pendências, segurança, equipamentos e prioridades. Diferencia o que foi resolvido, o que está parcial e o que segue pendente.</p></div></div>
+      <div class="grid g-7-5">
+        <form class="card" id="handoverForm">
+          <div class="card-title"><h2>Nova passagem de turno</h2><span class="tag ex">exemplo</span></div>
+          <div class="form-grid">
+            <label class="f">Data<input type="date" name="data" id="hoData"></label>
+            <label class="f">Turno que sai<select name="turno"><option>Dia</option><option>Noite</option></select></label>
+            <label class="f">Responsável (exemplo)<input type="text" name="resp" maxlength="40" placeholder="Ex.: Líder do turno"></label>
+            <label class="f">Cargas concluídas<input type="number" name="cargas" min="0" max="200" value="18"></label>
+            <label class="f full">Situação das bobinas e do pátio<textarea name="bobinas" placeholder="Ex.: pátio organizado, 2 bobinas aguardando conferência"></textarea></label>
+            <label class="f full">Pendências para o próximo turno<textarea name="pend" placeholder="Ex.: caminhão EX-1042 aguardando documento"></textarea></label>
+            <label class="f">Segurança<select name="seg"><option>Sem ocorrência</option><option>Quase-acidente registrado</option><option>Condição insegura em tratamento</option></select></label>
+            <label class="f">Equipamentos<select name="equip"><option>Todos disponíveis</option><option>Equipamento com restrição</option><option>Equipamento parado</option></select></label>
+            <label class="f full">Prioridades recomendadas<textarea name="prio" placeholder="Ex.: liberar doca 2 antes das 15h"></textarea></label>
+          </div>
+          <div class="btn-row" style="margin-top:.7rem"><button class="btn btn-primary" type="submit">Registrar passagem</button><button class="btn btn-ghost" type="button" id="hoCopy">Copiar resumo</button></div>
+        </form>
+        <div class="card">
+          <div class="card-title"><h2>Resumo para o próximo turno</h2><span class="tag ex">exemplo</span></div>
+          <div id="hoPreview" class="muted"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><h2>Histórico de passagens</h2><span class="tag ex">dados de exemplo</span></div>
+        <div class="filters"><label class="f">Filtrar por turno<select id="hoFilter"><option value="">Todos</option><option>Dia</option><option>Noite</option></select></label></div>
+        <ul class="list" id="hoList"></ul>
+      </div>
+    </section>
+
+    <!-- SEGURANÇA -->
+    <section class="panel" id="panel-seguranca" role="tabpanel" hidden>
+      <div class="panel-head"><div><p class="kicker">Segurança do trabalho · dados de exemplo</p><h1>Prevenção antes da pressa</h1><p class="muted">Checklists, quase-acidentes, DDS e referências normativas. A análise busca causas e barreiras, nunca culpados. A decisão é sempre humana.</p></div></div>
+      <div class="kpis" id="kpiSeg"></div>
+      <div class="grid g2">
+        <div class="card"><div class="card-title"><h2>Checklist de movimentação de carga</h2><span class="tag info">ref. NR-11</span></div><div id="chkCarga"></div><div class="progress" aria-hidden="true"><span id="chkCargaBar"></span></div><p class="muted-xs" id="chkCargaTxt"></p></div>
+        <div class="card"><div class="card-title"><h2>Checklist diário da empilhadeira</h2><span class="tag info">ref. NR-11</span></div><div id="chkEmp"></div><div class="progress" aria-hidden="true"><span id="chkEmpBar"></span></div><p class="muted-xs" id="chkEmpTxt"></p></div>
+      </div>
+      <div class="grid g-7-5">
+        <div class="card">
+          <div class="card-title"><h2>Quase-acidentes (relatos)</h2><span class="tag ex">dados de exemplo</span></div>
+          <div class="chips" id="nmFilter" role="group" aria-label="Filtrar quase-acidentes"></div>
+          <ul class="list" id="nmList" style="margin-top:.6rem"></ul>
+          <details style="margin-top:.6rem"><summary>Registrar quase-acidente de exemplo</summary>
+            <form id="nmForm" class="form-grid" style="margin-top:.6rem">
+              <label class="f">Local<input type="text" name="local" required maxlength="40" placeholder="Ex.: Doca 2"></label>
+              <label class="f">Gravidade potencial<select name="grav"><option>Baixa</option><option>Média</option><option>Alta</option></select></label>
+              <label class="f full">O que aconteceu<textarea name="desc" required maxlength="240"></textarea></label>
+              <label class="f full">Barreira sugerida<input type="text" name="barreira" maxlength="120"></label>
+              <div class="full btn-row"><button class="btn btn-primary" type="submit">Registrar</button></div>
+            </form>
+          </details>
+        </div>
+        <div>
+          <div class="card"><div class="card-title"><h2>DDS · tema do dia</h2><span class="tag ex">exemplo</span></div><div id="ddsBox"></div><div class="btn-row"><button type="button" class="btn btn-sm" id="ddsNext">Próximo tema</button></div></div>
+          <div class="card"><h2>Referências</h2><ul class="list"><li class="item"><div class="grow"><strong>NR-11</strong><small>Transporte, movimentação, armazenagem e manuseio de materiais.</small></div></li><li class="item"><div class="grow"><strong>NR-12</strong><small>Segurança no trabalho em máquinas e equipamentos.</small></div></li><li class="item"><div class="grow"><strong>NR-06</strong><small>Equipamentos de proteção individual.</small></div></li><li class="item"><div class="grow"><strong>NR-01</strong><small>Gerenciamento de riscos ocupacionais.</small></div></li></ul><p class="muted-xs">Referências gerais para organização do conteúdo. Não substituem os procedimentos internos nem o profissional de segurança.</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><h2>Visão computacional responsável (conceito)</h2><span class="tag info">somente com autorização</span></div>
+        <p class="muted">Se a liderança autorizar no futuro, câmeras já existentes poderiam apoiar a prevenção: uso de EPI em áreas operacionais, invasão de zona de içamento e proximidade entre pessoas e empilhadeiras. Sempre com anonimização por padrão, sem reconhecimento facial, sem monitoramento de áreas íntimas, com revisão humana de cada alerta e plano de desativação. Nada disso está ativo nesta demonstração.</p>
+      </div>
+    </section>
+
+    <!-- RH -->
+    <section class="panel" id="panel-rh" role="tabpanel" hidden>
+      <div class="panel-head"><div><p class="kicker">Recursos humanos · dados de exemplo</p><h1>Pessoas, integração, qualificações e escala</h1><p class="muted">Os nomes são fictícios (perfis de exemplo). Nenhum dado pessoal real é usado.</p></div></div>
+      <div class="kpis" id="kpiRh"></div>
+      <div class="card" style="margin-bottom:.9rem">
+        <div class="card-title"><h2>Escala do ciclo de 8 dias · Turma A</h2><span class="tag ex">modelo ilustrativo</span></div>
+        <p class="muted-xs">2 turnos diurnos, 2 noturnos e 4 folgas. O dia atual aparece destacado.</p>
+        <div class="scale" id="scaleA"></div>
+        <div class="legend"><span><i style="background:rgba(227,178,92,.6)"></i>Dia</span><span><i style="background:rgba(143,184,232,.6)"></i>Noite</span><span><i style="background:rgba(79,199,154,.5)"></i>Folga</span></div>
+        <div class="tbl-wrap" style="margin-top:.8rem"><table class="stack"><thead><tr><th>Turma (exemplo)</th><th>Hoje</th><th>Amanhã</th><th>Cobertura</th></tr></thead><tbody id="turmasBody"></tbody></table></div>
+      </div>
+      <div class="card" style="margin-bottom:.9rem">
+        <div class="card-title"><h2>Matriz de treinamento e qualificação</h2><span class="tag ex">dados de exemplo</span></div>
+        <div class="filters">
+          <label class="f">Buscar perfil<input type="search" id="rhSearch" placeholder="Ex.: Perfil 03"></label>
+          <label class="f">Mostrar<select id="rhFilter"><option value="">Todos</option><option value="venc">Com vencimento em até 60 dias</option><option value="treino">Em treinamento</option></select></label>
+        </div>
+        <div class="tbl-wrap"><table id="matrixTable"><thead><tr><th>Perfil</th><th>Função</th><th>NR-11 Empilhadeira</th><th>Ponte rolante</th><th>Amarração</th><th>Integração</th><th>Próx. vencimento</th></tr></thead><tbody></tbody></table></div>
+        <p class="muted-xs" style="margin-top:.5rem">Níveis: 0 não iniciado · 1 em treinamento · 2 acompanhado · 3 apto · 4 multiplicador.</p>
+      </div>
+      <div class="grid g3">
+        <div class="card"><div class="card-title"><h2>Integração (onboarding)</h2><span class="tag ex">exemplo</span></div><div id="onbList"></div></div>
+        <div class="card"><div class="card-title"><h2>Ausências</h2><span class="tag ex">exemplo</span></div><ul class="list" id="absList"></ul></div>
+        <div class="card"><div class="card-title"><h2>Clima e feedback</h2><span class="tag ex">exemplo</span></div><div class="bars" id="climaBars"></div><ul class="list" id="feedList" style="margin-top:.6rem"></ul><p class="muted-xs">Respostas agregadas e anônimas.</p></div>
+      </div>
+    </section>
+
+    <!-- TREINAMENTO -->
+    <section class="panel" id="panel-treinamento" role="tabpanel" hidden>
+      <div class="panel-head"><div><p class="kicker">Treinamento · dados de exemplo</p><h1>Aprender praticando, sem risco para a operação</h1></div></div>
+      <div class="card" style="margin-bottom:.9rem">
+        <div class="grid g-7-5" style="margin:0;align-items:center">
+          <div><p class="kicker">Simulador de fábrica</p><h2>Simulador de treinamento criado por Ricardo</h2><p class="muted">Ambiente de treino em que a pessoa caminha pela fábrica, opera a empilhadeira e passa por testes em fases. Serve para apresentar rotinas e cuidados antes da prática real.</p><div class="btn-row"><a class="btn btn-primary" href="https://propus-simulador-fabrica.netlify.app/" target="_blank" rel="noopener">Abrir o simulador</a></div></div>
+          <div class="notice">O simulador é material de apoio. Ele não substitui treinamento oficial, habilitação nem acompanhamento presencial.</div>
+        </div>
+      </div>
+      <div class="grid g-7-5">
+        <div class="card"><div class="card-title"><h2>Trilhas de aprendizagem</h2><span class="tag ex">dados de exemplo</span></div><div id="trilhas"></div></div>
+        <div class="card"><div class="card-title"><h2>Quiz rápido de segurança</h2><span class="tag ex">exemplo</span></div><div id="quiz"></div></div>
+      </div>
+    </section>
+
+    <!-- KAIZEN -->
+    <section class="panel" id="panel-kaizen" role="tabpanel" hidden>
+      <div class="panel-head"><div><p class="kicker">Qualidade e Kaizen · dados de exemplo</p><h1>Da ocorrência à ação validada</h1><p class="muted">Cada ocorrência segue: evento, causa possível, impacto, risco, decisão, ação e verificação do resultado.</p></div></div>
+      <div class="kpis" id="kpiKz"></div>
+      <div class="grid g-5-7">
+        <div class="card"><div class="card-title"><h2>Ocorrências</h2><span class="tag ex">exemplo</span></div><ul class="list" id="occList"></ul>
+          <details style="margin-top:.6rem"><summary>Registrar ocorrência de exemplo</summary>
+            <form id="occForm" class="form-grid" style="margin-top:.6rem">
+              <label class="f full">Ocorrência<input type="text" name="titulo" required maxlength="80"></label>
+              <label class="f">Área<select name="area"><option>Expedição</option><option>Segurança</option><option>Manutenção</option><option>Qualidade</option></select></label>
+              <label class="f">Nível<select name="nivel"><option>1 · Observação</option><option>2 · Atenção</option><option>3 · Crítico</option></select></label>
+              <div class="full btn-row"><button class="btn btn-primary" type="submit">Registrar</button></div>
+            </form>
+          </details>
+        </div>
+        <div class="card"><div class="card-title"><h2>5 porquês</h2><span class="tag ex">exemplo</span></div><label class="f">Ocorrência analisada<select id="pqSel"></select></label><div id="pqBox" style="margin-top:.6rem"></div></div>
+      </div>
+      <div class="card" style="margin-bottom:.9rem">
+        <div class="card-title"><h2>Ciclo PDCA</h2><span class="tag ex">dados de exemplo</span></div>
+        <div class="pdca" id="pdca"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><h2>Plano de ação</h2><span class="tag ex">dados de exemplo</span></div>
+        <div class="filters"><label class="f">Status<select id="actFilter"><option value="">Todos</option></select></label></div>
+        <div class="tbl-wrap"><table class="stack" id="actTable"><thead><tr><th>Ação</th><th>Motivo</th><th>Responsável</th><th>Prazo</th><th>Indicador</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+        <p class="muted-xs" style="margin-top:.5rem">Uma ação só passa de “concluído” para “validado” com evidência objetiva confirmada pelo responsável.</p>
+      </div>
+    </section>
+
+    <!-- MANUTENÇÃO -->
+    <section class="panel" id="panel-manutencao" role="tabpanel" hidden>
+      <div class="panel-head"><div><p class="kicker">Manutenção e equipamentos · dados de exemplo</p><h1>Pontes rolantes, empilhadeiras e inspeções</h1></div></div>
+      <div class="kpis" id="kpiMan"></div>
+      <div class="filters"><div class="chips" id="eqFilter" role="group" aria-label="Filtrar equipamentos"></div></div>
+      <div class="grid g3" id="eqGrid"></div>
+      <div class="grid g2">
+        <div class="card"><div class="card-title"><h2>Inspeção pré-uso · ponte rolante</h2><span class="tag ex">modelo</span></div><div id="chkPonte"></div><div class="progress" aria-hidden="true"><span id="chkPonteBar"></span></div><p class="muted-xs" id="chkPonteTxt"></p></div>
+        <div class="card"><div class="card-title"><h2>Chamados de manutenção</h2><span class="tag ex">dados de exemplo</span></div><ul class="list" id="chamados"></ul></div>
+      </div>
+    </section>
+
+    <!-- COMUNICAÇÃO -->
+    <section class="panel" id="panel-comunicacao" role="tabpanel" hidden>
+      <div class="panel-head"><div><p class="kicker">Comunicação PT/JP · dados de exemplo</p><h1>A mesma mensagem, clara nos dois idiomas</h1><p class="muted">Glossário operacional e comunicados bilíngues. As traduções são de apoio e devem ser revisadas por falante qualificado antes do uso oficial.</p></div></div>
+      <div class="card" style="margin-bottom:.9rem">
+        <div class="card-title"><h2>Glossário operacional</h2><span class="tag ex">apoio</span></div>
+        <div class="filters"><label class="f">Buscar termo<input type="search" id="glSearch" placeholder="Ex.: segurança, 安全, bobina"></label><label class="f">Tema<select id="glTema"><option value="">Todos</option></select></label></div>
+        <div class="tbl-wrap"><table class="stack" id="glTable"><thead><tr><th>Português</th><th>日本語</th><th>Leitura (romaji)</th><th>Tema</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><h2>Comunicados bilíngues</h2><span class="tag ex">exemplos</span></div>
+        <label class="f">Modelo<select id="biSel"></select></label>
+        <div class="bi" id="biBox" style="margin-top:.6rem"></div>
+        <details style="margin-top:.8rem"><summary>Montar comunicado a partir de um texto curto</summary>
+          <div class="form-grid" style="margin-top:.6rem">
+            <label class="f full">Texto em português<textarea id="biIn" maxlength="300" placeholder="Ex.: Atenção: uso obrigatório de capacete na área de expedição."></textarea></label>
+          </div>
+          <div class="btn-row"><button type="button" class="btn btn-primary" id="biBuild">Preparar versão bilíngue</button></div>
+          <div class="bi" id="biOut" style="margin-top:.6rem"></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- RELATÓRIOS -->
+    <section class="panel" id="panel-relatorios" role="tabpanel" hidden>
+      <div class="panel-head"><div><p class="kicker">Relatórios para a gestão · dados de exemplo</p><h1>Resumo executivo pronto para compartilhar</h1><p class="muted">Situação, impacto, risco, decisão recomendada e próxima ação, em linguagem de gestão.</p></div></div>
+      <div class="card" style="margin-bottom:.9rem">
+        <div class="card-title"><h2>Resumo executivo do turno</h2><span class="tag ex">dados de exemplo</span></div>
+        <div id="execSummary"></div>
+        <div class="btn-row" style="margin-top:.6rem"><button type="button" class="btn btn-primary" id="printBtn">Imprimir relatório</button><button type="button" class="btn btn-ghost" id="copyReport">Copiar resumo</button></div>
+        <p class="muted-xs" style="margin-top:.5rem">A impressão abre uma versão limpa do relatório, identificada como dados de exemplo.</p>
+      </div>
+      <div class="card" style="margin-bottom:.9rem">
+        <div class="card-title"><h2>Exportar dados (CSV)</h2><span class="tag ex">dados de exemplo</span></div>
+        <div class="btn-row" id="csvBtns">
+          <button type="button" class="btn btn-sm" data-csv="caminhoes">Cargas do dia</button>
+          <button type="button" class="btn btn-sm" data-csv="quase">Quase-acidentes</button>
+          <button type="button" class="btn btn-sm" data-csv="acoes">Plano de ação</button>
+          <button type="button" class="btn btn-sm" data-csv="matriz">Matriz de treinamento</button>
+          <button type="button" class="btn btn-sm" data-csv="equip">Equipamentos</button>
+          <button type="button" class="btn btn-sm" data-csv="turno">Passagens de turno</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><h2>Dados desta demonstração</h2></div>
+        <p class="muted">Tudo o que você edita fica salvo somente neste navegador (armazenamento local). Nada é enviado para servidores.</p>
+        <div class="btn-row"><button type="button" class="btn btn-danger btn-sm" id="resetBtn">Restaurar dados de exemplo</button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Demonstração Propus para a operação da Sankyu. Não é sistema oficial de nenhuma empresa. Todos os dados são de exemplo.</p>
+    <p>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida. <button type="button" class="btn btn-ghost btn-sm" id="termsBtn" style="min-height:32px">Termos da prévia</button></p>
+    <p>Ricardo Rückert — Engenharia de Prompt e Inteligência Artificial Especializada · propus.ia.br · WhatsApp (47) 99172-2080</p>
+  </footer>
+</div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div class="modal-head"><h2 id="modalTitle">Resumo</h2><button type="button" class="btn btn-ghost btn-sm" data-close aria-label="Fechar">Fechar</button></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<div id="printArea" hidden></div>
+<script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||(k==='p'&&!window.__allowPrint)||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
+<script src="cockpit.js?v=20261230a"></script>
+</body>
+</html>
