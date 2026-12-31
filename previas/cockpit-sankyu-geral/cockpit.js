@@ -6,7 +6,7 @@ const AUTH_KEY = 'sk_cockpit_auth_ok_v1';
 const STORE_KEY = 'sk_cockpit_geral_state_v1';
 
 const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '\x26amp;', '<': '\x26lt;', '>': '\x26gt;', '"': '\x26quot;', "'": '\x26#39;' }[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const pad = (n) => String(n).padStart(2, '0');
 const todayISO = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
@@ -488,6 +488,6 @@ load();
 bind();
 $('hoData').value = todayISO();
 let ok = false; try { ok = sessionStorage.getItem(AUTH_KEY) === '1'; } catch (_) {}
-if (ok) unlock();
+unlock(); // versão aberta para o Fábio (31/12)
 showTab((location.hash || '#geral').slice(1));
 })();
