@@ -1,0 +1,165 @@
+{
+ "status": "Aprovada por Ricardo em 31/12/2026 (tabela recomendada 2027)",
+ "gerado_em": "2026-12-31",
+ "premissas_preco_minimo": {
+  "formula": "(custos + horas) / (1 - impostos - taxas - margem)",
+  "valor_hora": 40,
+  "impostos": 0.06,
+  "impostos_obs": "a confirmar com o contador",
+  "taxa_pix": 0.0099,
+  "horas": "hipótese, sem registro de horas"
+ },
+ "faixas_cliente": {
+  "pequeno": "micro e pequeno porte / local",
+  "medio": "cerca de R$ 1–10 mi/ano (estimativa)",
+  "grande": "acima de R$ 10 mi/ano (estimativa)"
+ },
+ "servicos": [
+  {
+   "servico": "Landing page / site avulso",
+   "atual": "R$ 390–420",
+   "minimo": 539.6,
+   "pequeno": {
+    "implantacao": 590
+   },
+   "medio": {
+    "implantacao": 790
+   },
+   "grande": {
+    "implantacao": 1190
+   },
+   "mercado": "R$ 399–5.000; agência mediana landing R$ 2.400"
+  },
+  {
+   "servico": "Site institucional refinado (interativo)",
+   "atual": "R$ 420",
+   "minimo": 1079.19,
+   "pequeno": {
+    "implantacao": 890,
+    "mensalidade": 179
+   },
+   "medio": {
+    "implantacao": 1290,
+    "mensalidade": 197
+   },
+   "grande": {
+    "implantacao": 1890,
+    "mensalidade": 247
+   },
+   "mercado": "Freelancer R$ 1.500–5.000; agência mediana R$ 6.250"
+  },
+  {
+   "servico": "Cockpit de entrada",
+   "atual": "R$ 790 + R$ 167/mês",
+   "minimo_implantacao": 952.23,
+   "minimo_mensal": 169.78,
+   "pequeno": {
+    "implantacao": 990,
+    "mensalidade": 197
+   },
+   "medio": {
+    "implantacao": 1290,
+    "mensalidade": 247
+   },
+   "grande": {
+    "implantacao": 1690,
+    "mensalidade": 297
+   },
+   "mercado": "Freelancer R$ 1.000–3.000; painel simples R$ 8–25 mil"
+  },
+  {
+   "servico": "Cockpit profissional",
+   "atual": "R$ 1.290 + R$ 347/mês",
+   "minimo_implantacao": 1364.86,
+   "minimo_mensal": 264.1,
+   "pequeno": {
+    "implantacao": 1490,
+    "mensalidade": 347
+   },
+   "medio": {
+    "implantacao": 1890,
+    "mensalidade": 397
+   },
+   "grande": {
+    "implantacao": 2490,
+    "mensalidade": 497
+   },
+   "mercado": "Painel com integrações R$ 25–60 mil"
+  },
+  {
+   "servico": "Cockpit completo com integrações (site incluso)",
+   "atual": "R$ 1.200–3.600/mês, implantação a definir",
+   "minimo_implantacao": 4481.99,
+   "minimo_mensal": 583.21,
+   "pequeno": {
+    "implantacao": 1490,
+    "mensalidade": 1200
+   },
+   "medio": {
+    "implantacao": 2490,
+    "mensalidade": 1800
+   },
+   "grande": {
+    "implantacao": 3900,
+    "mensalidade": 2400
+   },
+   "industria_acima_100mi_mensal": "R$ 3.000–3.600",
+   "mercado": "Sistema interno simples R$ 40–100 mil"
+  },
+  {
+   "servico": "Automação com IA (WhatsApp, atendimento, follow-up)",
+   "atual": "sem tabela",
+   "minimo_implantacao": 1269.64,
+   "minimo_mensal": 339.56,
+   "pequeno": {
+    "implantacao": 1490,
+    "mensalidade": 347
+   },
+   "medio": {
+    "implantacao": 2900,
+    "mensalidade": 497
+   },
+   "grande": {
+    "implantacao": 5900,
+    "mensalidade": 890
+   },
+   "mercado": "Implantação R$ 2.500–5.500; plataformas R$ 350–3.900/mês"
+  },
+  {
+   "servico": "Manutenção de site",
+   "atual": "sem tabela própria",
+   "minimo_mensal": 179.21,
+   "pequeno": {
+    "mensalidade": 179
+   },
+   "medio": {
+    "mensalidade": 247
+   },
+   "grande": {
+    "mensalidade": 347
+   },
+   "mercado": "R$ 49–397/mês conforme nível"
+  },
+  {
+   "servico": "Kit digital (Kit Câmara)",
+   "atual": "R$ 47",
+   "minimo": 25.58,
+   "recomendado": 47
+  }
+ ],
+ "regra_reajuste": [
+  "Não reajustar antes de 10 fechamentos pagos.",
+  "Depois disso, a tabela para clientes novos pode subir quantas vezes for necessário, sem limite de rodadas e sem percentual máximo; 10% a 15% por rodada é apenas referência.",
+  "Gatilhos de referência: a cada lote de 10 fechamentos pagos, se a taxa de fechamento das propostas respondidas for de 25% ou mais; ou se a fila de entrega passar de 3 semanas.",
+  "Se a taxa ficar abaixo de 10% após 30 propostas respondidas, não baixar abaixo do mínimo; revisar a oferta.",
+  "Reajustar por faixa, somente para novas contratações.",
+  "Contratos já assinados só têm o reajuste anual por índice previsto no contrato (IPCA/IBGE ou índice oficial que o substitua); a revisão sem teto não se aplica a contrato em vigor."
+ ],
+ "sem_teto": true,
+ "nomenclatura_2027": {
+  "Site avulso": "Site institucional refinado",
+  "Plano Profissional (obras, R$ 790 + R$ 167/mês)": "Cockpit de entrada",
+  "Profissional do estudo Q1 (R$ 1.290 + R$ 347/mês) e Plano Premium de obras": "Cockpit profissional",
+  "Cockpit mensal": "Cockpit completo"
+ }
+}
