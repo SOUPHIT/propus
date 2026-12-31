@@ -332,7 +332,7 @@
       background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='220' viewBox='0 0 320 220'%3E%3Cg fill='none' stroke='%238fb4ff' stroke-opacity='.07' stroke-width='1.2'%3E%3Cpath d='M10 170 L70 140 L120 152 L180 96 L240 110 L310 52'/%3E%3Cpath d='M10 200 H310'/%3E%3C/g%3E%3Cg fill='%23e8ba55' fill-opacity='.06'%3E%3Ccircle cx='70' cy='140' r='3'/%3E%3Ccircle cx='180' cy='96' r='3'/%3E%3Ccircle cx='310' cy='52' r='3'/%3E%3C/g%3E%3Cg fill='%2338bdf8' fill-opacity='.045'%3E%3Crect x='22' y='176' width='12' height='24' rx='2'/%3E%3Crect x='44' y='166' width='12' height='34' rx='2'/%3E%3Crect x='66' y='184' width='12' height='16' rx='2'/%3E%3C/g%3E%3C/svg%3E");
       background-size:320px 220px;animation:kzDrift 90s linear infinite}
     @keyframes kzDrift{from{background-position:0 0}to{background-position:640px -440px}}
-    .kz-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0 0 6px}
+    .kz-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 6px}
     .kz-kpi{background:linear-gradient(160deg,rgba(19,29,51,.92),rgba(13,20,36,.92));border:1px solid var(--line);border-radius:var(--r);padding:12px 12px 10px;min-width:0}
     .kz-kpi .l{display:block;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
     .kz-kpi .v{display:block;font-size:clamp(1.35rem,1.1rem + .9vw,1.9rem);font-weight:800;line-height:1.15;margin-top:4px;color:var(--txt);overflow-wrap:anywhere}
@@ -811,7 +811,7 @@
 })();
 </script>
 
-  <script src="app.js?v=20261230live1" defer></script>
+  <script src="app.js?v=20261230mat1" defer></script>
 <script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
 <script>
 (function(){var b=document.getElementById("radioBtn"),m=document.getElementById("radioMsg"),hd=document.querySelector("header .hd");if(!b||!hd)return;var home=b.parentNode,next=b.nextSibling;var mq=window.matchMedia("(max-width:640px)");function place(){if(true){hd.appendChild(b);if(m)hd.insertAdjacentElement("afterend",m);}else{home.insertBefore(b,next);if(m)home.insertBefore(m,next);}}place();if(mq.addEventListener)mq.addEventListener("change",place);})();
