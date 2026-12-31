@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="pc-locked">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -610,9 +610,69 @@
 .pm-table tbody th{color:#f3f6ff;text-transform:none;letter-spacing:0;font-size:.95rem}
 .pm-chart{max-height:none}
 </style>
+
+<style id="propus-acesso-css">
+#pc-gate,#pc-gate *{box-sizing:border-box}
+#pc-gate{position:fixed;inset:0;z-index:9990;display:flex;align-items:center;justify-content:center;padding:24px 18px;overflow:auto;background:
+radial-gradient(ellipse at 85% 8%,rgba(37,99,235,.28),transparent 55%),
+radial-gradient(ellipse at 8% 88%,rgba(232,186,85,.10),transparent 50%),
+radial-gradient(ellipse at 15% 15%,rgba(56,189,248,.14),transparent 55%),
+linear-gradient(145deg,#070B14,#0D1424 55%,#10152b);color:#F3F6FF;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+#pc-gate[hidden]{display:none!important}
+#pc-gate .pc-card{width:100%;max-width:430px;margin:auto;padding:36px 32px;border:1px solid rgba(196,214,255,.23);border-radius:20px;background:linear-gradient(150deg,rgba(19,29,51,.97),rgba(13,20,36,.98));box-shadow:0 24px 70px rgba(0,0,0,.35)}
+#pc-gate .pc-icon{display:flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:14px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.35);color:#7DD3FC;margin-bottom:20px}
+#pc-gate .pc-brand{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#F7D788;font-weight:700;margin:0 0 8px}
+#pc-gate h1{font-size:1.8rem;line-height:1.2;margin:0 0 12px;color:#F3F6FF;letter-spacing:-.02em}
+#pc-gate .pc-intro{margin:0 0 26px;color:#C2CFEA;font-size:.98rem}
+#pc-gate .pc-label{display:block;margin:0 0 8px;font-size:.95rem;font-weight:600;color:#F3F6FF}
+#pc-gate .pc-field{display:flex;gap:8px}
+#pc-gate #pc-key{min-width:0;width:100%;flex:1;height:50px;padding:10px 12px;border:1px solid #899BC4;border-radius:10px;background:#070B14;color:#F3F6FF;font:400 16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-user-select:text;user-select:text}
+#pc-gate #pc-show{flex:0 0 auto;min-height:50px;padding:0 12px;border:1px solid #899BC4;border-radius:10px;background:#131D33;color:#F3F6FF;font:600 .85rem system-ui,sans-serif;cursor:pointer}
+#pc-gate .pc-remember{display:flex;align-items:center;gap:10px;min-height:44px;margin:12px 0 8px;color:#F3F6FF;font-size:.95rem;cursor:pointer}
+#pc-gate #pc-remember{width:20px;height:20px;margin:0;accent-color:#38BDF8;flex:0 0 auto}
+#pc-gate #pc-submit{width:100%;min-height:50px;margin-top:8px;border:1px solid #7DD3FC;border-radius:10px;background:#7DD3FC;color:#070B14;font:700 1rem system-ui,sans-serif;cursor:pointer}
+#pc-gate #pc-submit:hover{background:#BAE6FD}
+#pc-gate #pc-submit:disabled{opacity:.75;cursor:wait}
+#pc-gate #pc-error{color:#FFB4C3;font-size:.94rem;margin:12px 0 0;min-height:0}
+#pc-gate #pc-error:empty{display:none}
+#pc-gate #pc-key[aria-invalid="true"]{border-color:#FFB4C3}
+#pc-gate .pc-foot{margin:24px 0 0;padding-top:18px;border-top:1px solid rgba(196,214,255,.15);font-size:.78rem;color:#B4C2E4}
+#pc-gate :focus-visible,#pc-lock:focus-visible{outline:3px solid #F7D788;outline-offset:3px}
+#pc-lock{white-space:nowrap}
+html.pc-locked,html.pc-locked body{overflow:hidden!important}
+html.pc-locked body>:not(#pc-gate):not(.propus-shield-wm):not(script):not(template):not(noscript){display:none!important}
+@media(max-width:480px){#pc-gate{padding:16px 14px}#pc-gate .pc-card{padding:28px 20px;border-radius:16px}#pc-gate h1{font-size:1.55rem}#pc-lock{min-height:40px}}
+@media print{#pc-gate,#pc-lock{display:none!important}}
+#pc-lock{min-height:40px;padding:6px 12px;background:transparent;color:#C2CFEA}
+@media(max-width:680px){
+ header .hd>#pc-lock{order:0}
+}
+</style>
 </head>
 <body>
+
+<div id="pc-gate" role="main" aria-labelledby="pc-title">
+<div class="pc-card">
+<div class="pc-icon" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path><path d="M12 14v3"></path></svg></div>
+<p class="pc-brand">Propus · Acesso privado</p>
+<h1 id="pc-title">Cockpit Mestre</h1>
+<p class="pc-intro">Digite sua chave de acesso para abrir o painel.</p>
+<form id="pc-form" novalidate>
+<label class="pc-label" for="pc-key">Chave de acesso</label>
+<div class="pc-field">
+<input id="pc-key" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="pc-error" required>
+<button id="pc-show" type="button" aria-controls="pc-key" aria-pressed="false">Mostrar</button>
+</div>
+<label class="pc-remember" for="pc-remember"><input id="pc-remember" type="checkbox" checked><span>Lembrar neste aparelho</span></label>
+<button id="pc-submit" type="submit">Entrar</button>
+<p id="pc-error" role="alert" aria-live="assertive"></p>
+</form>
+<p class="pc-foot">© 2026 Propus · Ricardo Rückert · Lei 9.610/98</p>
+</div>
+<noscript><p style="position:absolute;bottom:16px;text-align:center">Ative o JavaScript para entrar no painel.</p></noscript>
+</div>
 <div class="propus-shield-wm" aria-hidden="true"></div>
+<template id="pc-conteudo">
 
   <a class="skip" href="#decisoes">Ir para as decisões</a>
 
@@ -1306,7 +1366,153 @@ message("Selecionada · "+selected.group.label+". Toque em Ouvir.");
 render();
 })();
 </script>
-  <script src="app.js?v=20261231radios1-estrategia1-planometas1" defer></script>
+  
+</template>
 <script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
+
+<script id="propus-acesso-js">
+(function(){
+"use strict";
+var SALT="2f3da7dd0fc11e321a325a7c619d8b39", HASH="3fbb04105677eb063c20ba96b3e7f32eec5e6198b0d6492336338ccef1f6f8d9", REMEMBERED="5b7318bb8fbf605e3682251eca575801fbb66e3e46e39ff27493b09b08f80190";
+var APP="app.js?v=20261231radios1-estrategia1-planometas1-20261231chave1", STORE="propus_cockpit_acesso_v1";
+var $=function(id){return document.getElementById(id);};
+var gate=$("pc-gate"),form=$("pc-form"),input=$("pc-key"),remember=$("pc-remember"),submit=$("pc-submit"),error=$("pc-error"),show=$("pc-show");
+var unlocked=false,busy=false,token=null;
+function read(kind){try{return window[kind].getItem(STORE)||"";}catch(e){return "";}}
+function clear(){try{localStorage.removeItem(STORE);}catch(e){}try{sessionStorage.removeItem(STORE);}catch(e){}}
+async function digest(value){
+ if(!window.crypto||!window.crypto.subtle)throw new Error("crypto");
+ var b=await window.crypto.subtle.digest("SHA-256",new TextEncoder().encode(value));
+ return Array.from(new Uint8Array(b),function(x){return x.toString(16).padStart(2,"0");}).join("");
+}
+function equal(a,b){
+ if(typeof a!=="string"||typeof b!=="string"||a.length!==b.length)return false;
+ var d=0;for(var i=0;i<a.length;i++)d|=a.charCodeAt(i)^b.charCodeAt(i);
+ return d===0;
+}
+function normalize(v){return String(v||"").trim().toLowerCase().replace(/\s+/g,"-");}
+function fail(msg){
+ error.textContent=msg;
+}
+function lock(){
+ clear();unlocked=false;token=null;
+ try{var audio=$("radioAudio");if(audio){audio.pause();audio.removeAttribute("src");audio.load();}}catch(e){}
+ document.documentElement.classList.add("pc-locked");
+ var tpl=$("pc-conteudo");
+ Array.from(document.body.childNodes).forEach(function(n){
+  if(n===gate)return;
+  if(n.nodeType===1&&(n.id==="propus-shield-v1-js"||n.id==="propus-acesso-js"||n.classList.contains("propus-shield-wm")))return;
+  n.remove();
+ });
+ if(tpl)tpl.remove();
+ gate.hidden=false;input.value="";input.type="password";
+ window.location.reload();
+}
+Object.defineProperty(window,"propusAcesso",{value:Object.freeze({
+ liberado:function(){return unlocked && equal(token,REMEMBERED);},
+ bloquear:lock
+}),writable:false,configurable:false});
+function mount(){
+ var tpl=$("pc-conteudo");
+ var frag=tpl.content;
+ Array.from(frag.querySelectorAll("script")).forEach(function(old){
+  var s=document.createElement("script");
+  Array.from(old.attributes).forEach(function(a){s.setAttribute(a.name,a.value);});
+  s.textContent=old.textContent;
+  old.replaceWith(s);
+ });
+ document.body.insertBefore(frag,gate);
+ tpl.remove();
+ var b=document.createElement("button");
+ b.type="button";b.id="pc-lock";b.className="btn btn-sm";b.textContent="Sair / bloquear";
+ b.setAttribute("aria-label","Sair e bloquear o Cockpit Mestre");
+ b.addEventListener("click",lock);
+ var dock=$("radioDock");
+ var bar=document.querySelector("header .live-bar")||document.querySelector("header");
+ if(dock&&dock.parentElement&&dock.parentElement.matches("header .hd"))dock.insertAdjacentElement("afterend",b);
+ else if(bar)bar.appendChild(b);else document.body.insertBefore(b,document.body.firstChild);
+}
+function unlock(t,persist){
+ unlocked=true;token=t;
+ if(persist!==undefined){
+  clear();
+  try{window[persist?"localStorage":"sessionStorage"].setItem(STORE,t);}catch(e){}
+ }
+ input.value="";
+ mount();
+ return new Promise(function(resolve){
+  var s=document.createElement("script");
+  s.src=APP;s.async=false;s.id="propus-app-protegido";
+  s.onload=function(){
+   if(!unlocked){resolve();return;}
+   gate.hidden=true;document.documentElement.classList.remove("pc-locked");
+   if(location.hash){
+    try{var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el)el.scrollIntoView({behavior:"instant",block:"start"});}catch(e){}
+   }
+   resolve();
+  };
+  s.onerror=function(){
+   fail("Não foi possível carregar o painel. Verifique sua conexão e recarregue a página.");
+   submit.disabled=false;submit.textContent="Recarregar painel";submit.dataset.retry="1";
+   resolve();
+  };
+  document.body.appendChild(s);
+ });
+}
+show.addEventListener("click",function(){
+ var visible=input.type==="password";
+ input.type=visible?"text":"password";
+ show.textContent=visible?"Ocultar":"Mostrar";
+ show.setAttribute("aria-pressed",visible?"true":"false");
+ input.focus();
+});
+input.addEventListener("input",function(){input.removeAttribute("aria-invalid");fail("");});
+form.addEventListener("submit",async function(e){
+ e.preventDefault();
+ if(submit.dataset.retry){location.reload();return;}
+ if(busy)return;
+ busy=true;submit.disabled=true;submit.textContent="Verificando…";fail("");
+ try{
+  var value=normalize(input.value);
+  var h=await digest(SALT+":"+value);
+  if(!value||!equal(h,HASH)){
+   input.setAttribute("aria-invalid","true");
+   fail("Chave incorreta. Confira a chave e tente novamente.");
+   submit.disabled=false;submit.textContent="Entrar";
+   input.focus();input.select();busy=false;return;
+  }
+  var t=await digest("lembrar:"+SALT+":"+h);
+  if(!equal(t,REMEMBERED))throw new Error("token");
+  await unlock(t,remember.checked);
+ }catch(err){
+  fail(unlocked?"Não foi possível abrir o painel. Recarregue a página.":"Não foi possível verificar a chave. Abra o painel por uma conexão segura e tente novamente.");
+  submit.disabled=false;
+  if(unlocked){submit.textContent="Recarregar painel";submit.dataset.retry="1";}
+  else submit.textContent="Entrar";
+ }
+ busy=false;
+});
+window.addEventListener("storage",function(e){
+ if(!unlocked)return;
+ if(e.key===null||(e.key===STORE&&!equal(e.newValue||"",REMEMBERED)&&!equal(read("sessionStorage"),REMEMBERED)))lock();
+});
+window.addEventListener("pageshow",function(e){
+ if(e.persisted&&unlocked&&!equal(read("localStorage"),REMEMBERED)&&!equal(read("sessionStorage"),REMEMBERED))lock();
+});
+(async function(){
+ busy=true;
+ var saved=read("localStorage")||read("sessionStorage");
+ try{
+  if(saved){
+   var a=await digest("sessao:"+saved),b=await digest("sessao:"+REMEMBERED);
+   if(equal(a,b)){submit.disabled=true;submit.textContent="Abrindo painel…";await unlock(saved);busy=false;return;}
+   clear();
+  }
+ }catch(e){fail("Não foi possível verificar o acesso salvo. Digite sua chave novamente.");}
+ busy=false;submit.disabled=false;submit.textContent="Entrar";
+ if(window.matchMedia("(pointer:fine)").matches)input.focus({preventScroll:true});
+})();
+})();
+</script>
 </body>
 </html>
