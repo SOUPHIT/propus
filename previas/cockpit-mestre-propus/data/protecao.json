@@ -1,0 +1,138 @@
+{
+  "versao": 1,
+  "fonte": "Estudo de proteção patrimonial e tributária da Propus, 31/12/2026",
+  "avisos_percentuais": [
+    70,
+    90
+  ],
+  "limites": [
+    {
+      "id": "mei",
+      "nome": "MEI em 2027, se aplicável",
+      "valor": 110000,
+      "fundamento": "LC 238/2026, art. 2º",
+      "nota": "Criação de sites (web design, CNAE 6201-5/02), design e desenvolvimento de software, em regra, não estão no Anexo XI da Resolução CGSN 140/2018 [Fonte secundária]. O limite do MEI é de R$ 140 mil a partir de 2028."
+    },
+    {
+      "id": "simples",
+      "nome": "Simples Nacional",
+      "valor": 4800000,
+      "fundamento": "Limite anual do Simples Nacional",
+      "nota": "Fator R: serviços sujeitos a ele pagam pelo Anexo III quando a folha dos últimos 12 meses (incluindo pró-labore e encargos) é igual ou maior que 28% da receita do mesmo período; abaixo disso, vão para o Anexo V (LC 123/2006, art. 18) [Fonte secundária]. Avaliar com o contador o Simples puro ou híbrido de IBS/CBS (LC 214/2025) até a janela de março de 2027."
+    }
+  ],
+  "separacao": {
+    "imposto": null,
+    "reserva": null,
+    "status": "a definir com o contador",
+    "nota": "Separar uma parte de cada recebimento para imposto e uma parte para reserva, antes de gastar. Todo recebimento da Propus numa conta própria do negócio.",
+    "reserva_recomendada": "Recomendação do estudo: primeiro 3 meses de custos fixos do negócio, depois 6 meses dos custos pessoais."
+  },
+  "checklist": [
+    {
+      "id": "contrato",
+      "nome": "Contrato assinado"
+    },
+    {
+      "id": "nota",
+      "nome": "Nota emitida"
+    },
+    {
+      "id": "pagamento",
+      "nome": "Pagamento na conta da Propus"
+    },
+    {
+      "id": "lgpd",
+      "nome": "Cláusula de LGPD"
+    }
+  ],
+  "contrato_nota": "Contrato com escopo, prazo, preço, forma de pagamento, propriedade do domínio e do código, manutenção, cláusula de limitação de responsabilidade e LGPD. Todo serviço pago deve ter nota fiscal, emitida conforme o regime confirmado.",
+  "regime": [
+    {
+      "nome": "CNPJ",
+      "status": "a confirmar",
+      "nota": "Descobrir se existe CNPJ e qual é o CNAE."
+    },
+    {
+      "nome": "Regime tributário",
+      "status": "a confirmar",
+      "nota": "Até a confirmação, não afirmar nas propostas que a Propus é MEI nem prometer nota de um regime específico."
+    },
+    {
+      "nome": "Confirmação do contador",
+      "status": "a confirmar",
+      "nota": "Precificar com o imposto embutido, usando a alíquota efetiva informada pelo contador quando aplicável."
+    }
+  ],
+  "perguntas": [
+    {
+      "pergunta": "A Propus tem CNPJ? Qual é o CNAE e o regime atual? Se for MEI, a atividade de criação de sites, cockpits e automação é permitida?",
+      "status": "a confirmar"
+    },
+    {
+      "pergunta": "Se não puder ser MEI, o melhor é Simples Nacional ou atuar como pessoa física enquanto o faturamento é baixo? Qual o custo mensal de cada caminho?",
+      "status": "a confirmar"
+    },
+    {
+      "pergunta": "No Simples, a atividade fica no Anexo III, no V ou sujeita ao Fator R? Qual pró-labore faria sentido?",
+      "status": "a confirmar"
+    },
+    {
+      "pergunta": "Como fica a contribuição previdenciária somando o emprego CLT e o pró-labore?",
+      "status": "a confirmar"
+    },
+    {
+      "pergunta": "Preciso emitir nota para todos os clientes, inclusive pessoa física? Como emitir?",
+      "status": "a confirmar"
+    },
+    {
+      "pergunta": "A Propus está no Simples \"puro\" ou \"híbrido\" de IBS/CBS em 2027? Vale rever em março de 2027?",
+      "status": "a confirmar"
+    },
+    {
+      "pergunta": "Como devo separar retiradas, pró-labore e lucro, e guardar comprovantes?",
+      "status": "a confirmar"
+    },
+    {
+      "pergunta": "A partir de que faturamento vale pensar em Lucro Presumido, holding ou outro regime?",
+      "status": "a confirmar"
+    },
+    {
+      "pergunta": "Como a retenção de 10% sobre dividendos acima de R$ 50 mil por mês afeta a forma de retirar lucro no futuro?",
+      "status": "a confirmar"
+    },
+    {
+      "pergunta": "Há alguma obrigação ou restrição por eu ser CLT e ter empresa?",
+      "status": "a confirmar"
+    }
+  ],
+  "conflito": {
+    "ids": [
+      "arcelormittal-vega-sfs",
+      "sankyu-sfs"
+    ],
+    "status": "a confirmar",
+    "aviso": "Abordagem bloqueada: aguardar a confirmação da política interna da Sankyu.",
+    "regra": "Manter ArcelorMittal Vega, Sankyu e fornecedores da Vega fora de qualquer abordagem comercial até a confirmação da política interna da Sankyu.",
+    "nota": "Não usar horário, equipamento, sistemas, dados ou contatos da Sankyu ou da ArcelorMittal Vega para a Propus."
+  },
+  "alertas_futuros": [
+    {
+      "id": "dividendos",
+      "titulo": "Retirada de lucro acima de R$ 50 mil por mês",
+      "limite": 50000,
+      "fundamento": "Lei 15.270/2025",
+      "texto": "Desde janeiro de 2026, lucros e dividendos pagos por uma mesma empresa a uma mesma pessoa física residente, acima de R$ 50.000 no mesmo mês, sofrem retenção de 10% sobre o total pago no mês.",
+      "nota": "Ficam fora os lucros de resultados apurados até 2025 cuja distribuição foi aprovada até 31/12/2025, nas condições da lei. Planejar o calendário de distribuição com o contador."
+    },
+    {
+      "id": "renda",
+      "titulo": "Renda anual acima de R$ 600 mil",
+      "limite": 600000,
+      "fundamento": "Lei 15.270/2025",
+      "texto": "A partir do ano-calendário 2026, quem soma mais de R$ 600 mil por ano de rendimentos fica sujeito à tributação mínima: a alíquota cresce de 0 a 10% entre R$ 600 mil e R$ 1,2 milhão e é de 10% a partir de R$ 1,2 milhão.",
+      "nota": "Entram rendimentos isentos, inclusive dividendos, com deduções específicas."
+    }
+  ],
+  "rodape": "Orientação geral, não substitui contador."
+}
