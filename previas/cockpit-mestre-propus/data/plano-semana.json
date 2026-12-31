@@ -6,9 +6,9 @@
  "acoes": [
   {
    "id": "primeway-pagamento",
-   "dia": "2027-01-04",
-   "titulo": "Cobrar o pagamento do site da Primeway",
-   "descricao": "Cobrar o PIX de R$ 390 do site já fechado e conferir o recebimento.",
+   "dia": "2027-01-15",
+   "titulo": "Receber o pagamento do site da Primeway",
+   "descricao": "Conferir o recebimento de R$ 390 do site fechado em 15/01/2027.",
    "empresas": [
     {
      "id": "primeway-logistica",
@@ -19,22 +19,22 @@
   },
   {
    "id": "primeway-cockpit",
-   "dia": "2027-01-04",
-   "titulo": "Formalizar a mensalidade da Primeway",
-   "descricao": "Formalizar o cockpit de R$ 1.800/mês. Registrar como contratada somente após a confirmação.",
+   "dia": "2027-01-15",
+   "titulo": "Receber a primeira mensalidade da Primeway",
+   "descricao": "Cockpit de R$ 1.800/mês fechado. Conferir em 15/01/2027 o primeiro pagamento de R$ 1.800.",
    "empresas": [
     {
      "id": "primeway-logistica",
      "nome": "Primeway Logística"
     }
    ],
-   "tipo": "contrato"
+   "tipo": "manual"
   },
   {
    "id": "sankyu-reuniao",
    "dia": "2027-01-04",
    "titulo": "Confirmar a reunião da Sankyu com o gerente",
-   "descricao": "Confirmar a apresentação de janeiro e oferecer horários de F2 a F4: 08h30, 10h00, 15h00 ou 17h00. Qualquer avanço comercial depende da confirmação da política interna da Sankyu.",
+   "descricao": "Confirmar data da reunião no início de janeiro/2027. Confirmar a apresentação de janeiro e oferecer horários de F2 a F4: 08h30, 10h00, 15h00 ou 17h00. Qualquer avanço comercial depende da confirmação da política interna da Sankyu.",
    "empresas": [
     {
      "id": "sankyu-sfs",
@@ -166,13 +166,9 @@
   {
    "id": "followup-23",
    "dia": "2027-01-05",
-   "titulo": "Fazer follow-up das 23 empresas aguardando retorno",
+   "titulo": "Fazer follow-up das 22 empresas aguardando retorno",
    "descricao": "Seguir a cadência D2, D5, D9 e D14, entregando sempre uma informação útil. Encerrar imediatamente se o contato recusar. Antes de abordar empresas ligadas à Vega e à Sankyu, confirmar a política interna.",
    "empresas": [
-    {
-     "id": "arcelormittal-vega-sfs",
-     "nome": "ArcelorMittal Vega"
-    },
     {
      "id": "locamaq-sfs",
      "nome": "Locamaq"
@@ -287,6 +283,19 @@
     {
      "id": "sankyu-sfs",
      "nome": "Sankyu"
+    }
+   ],
+   "tipo": "manual"
+  },
+  {
+   "id": "leonardo-licitacoes-pagamento",
+   "dia": "2027-01-15",
+   "titulo": "Receber a primeira mensalidade do Eng. Leonardo — Maringá",
+   "descricao": "Plano de licitações fechado. Conferir em 15/01/2027 o primeiro pagamento de R$ 1.800.",
+   "empresas": [
+    {
+     "id": "eng-leonardo-licitacoes-maringa",
+     "nome": "Eng. Leonardo — Cockpit de Licitações"
     }
    ],
    "tipo": "manual"
