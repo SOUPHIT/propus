@@ -1008,6 +1008,7 @@
     const evit = n("evitadas");
     const sent = cs.filter((c) => statusOf(c) === "enviada").length;
     const closed = cs.filter((c) => statusOf(c) === "fechada").length;
+    const matEnv = cs.filter((c) => c.material_enviado === true && statusOf(c) === "nao_enviada").length;
     const ponta = n("ponta");
     const cards = [
       ["ponta", "Concluídas ponta a ponta", ponta, "pesquisa, análise, site, cockpit e negócio fechado"],
@@ -1016,7 +1017,7 @@
       ["cockpits", "Cockpits feitos", n("cockpits"), "cockpit publicado"],
       ["analises", "Análises feitas", n("analises"), "página de análise ou PDF executivo"],
       ["preparadas", "Propostas preparadas", n("preparadas"), sent + " enviadas · " + closed + " fechadas"],
-      ["enviadas", "Propostas Enviadas", sent, closed + " fechadas · sobe ao marcar como lançado"],
+      ["enviadas", "Propostas Enviadas", sent, closed + " fechadas" + (matEnv ? " · " + matEnv + " com material enviado e proposta de valores pendente" : "") + " · sobe ao marcar como lançado"],
       ["nao_conformes", "Não conformes", n("nao_conformes"), "restrição encontrada · ver motivo na lista"],
     ];
     $("execGrid").innerHTML = cards.map(([k, l, v, s]) =>
@@ -1141,6 +1142,7 @@
     const aptas = cs.filter(kzApta);
     const nc = cs.length - aptas.length;
     const env = cs.filter((c) => statusOf(c) === "enviada").length;
+    const matEnv = cs.filter((c) => c.material_enviado === true && statusOf(c) === "nao_enviada");
     const fec = cs.filter((c) => statusOf(c) === "fechada").length;
     const abertas = aptas.filter((c) => statusOf(c) !== "fechada");
     const valor = abertas.reduce((a, c) => a + kzValue(c), 0);
@@ -1150,6 +1152,7 @@
       ["ok", "Aptas", aptas.length.toLocaleString("pt-BR"), "sem restrição no pré-filtro"],
       ["nc", "Não conformes", nc.toLocaleString("pt-BR"), "evitadas ou com restrição"],
       ["sent", "Enviadas", env.toLocaleString("pt-BR"), "inclui marcações deste aparelho"],
+      ["sent", "Material enviado", matEnv.length.toLocaleString("pt-BR"), matEnv.length ? matEnv.map((c) => c.name).slice(0, 3).join(", ") + " · proposta de valores pendente" : "sem material enviado aguardando proposta"],
       ["gold", "Fechadas", fec.toLocaleString("pt-BR"), "propostas fechadas"],
       ["gold", "Valor potencial do funil", kzBrl(valor), "estimativa · " + abertas.length.toLocaleString("pt-BR") + " aptas não fechadas" + (semValor ? " · " + semValor.toLocaleString("pt-BR") + " sem valor de implantação" : "")],
     ];
