@@ -3045,7 +3045,7 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
     function ppTratadoHtml() {
       const t = cfg.tratado_eau;
       if (!t) return "";
-      const cls = { "Fato":"tr-fato", "Estimativa":"tr-est", "Hipótese":"tr-hip", "Recomendação":"tr-rec" };
+      const cls = { "Fato":"tr-fato", "Estimativa":"tr-est", "Hipótese":"tr-hip", "Hipótese a validar":"tr-hip", "Recomendação":"tr-rec" };
       const item = (it) => {
         const sources = (it.fontes || []).map((k) => {
           const s = t.fontes[k];
@@ -3082,7 +3082,8 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
         t.simulacao.premissas.map(item).join("") + item(t.simulacao.notaUAE));
       h += section("tr-tempo","7.6 Linha do tempo: antes, na saída e depois",
         '<ol class="tr-time">' + t.etapas.map((e) => '<li><h4>' + esc(e.fase) + '</h4><p class="tr-prazo">' + esc(e.prazo) + '</p>' + e.itens.map(item).join("") + '</li>').join("") + '</ol>');
-      h += section("tr-riscos","7.7 Riscos e perguntas para os profissionais",t.riscos.map(item).join(""));
+      h += section("tr-complementos","7.7 Empresa, estabelecimentos permanentes, previdência e pontos adicionais",(t.complementos || []).map(item).join(""));
+      h += section("tr-riscos","7.8 Riscos e perguntas para os profissionais",t.riscos.map(item).join(""));
       h += '<p class="tr-footer">' + esc(t.rodape) + '</p></article>';
       return h;
     }
@@ -3180,7 +3181,7 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
         '<div class="pp-remaining"><span>Disponível (%)</span><strong id="ppDisponivel">—</strong><small>O que restar após imposto e reserva</small></div></div>' +
         '<p id="ppSplitMsg" class="pp-note" role="status" aria-live="polite"></p>' +
         '<div class="pp-actions"><button class="btn btn-sm" type="button" id="ppLimpar">Limpar percentuais</button></div>' +
-        '<div id="ppSplits"></div></article>' +
+        '<div id="ppSplits"></div><details class="pp-details" id="ppPreco"><summary>Calculadora de preço mínimo</summary><p class="pp-note"><strong>Preço mínimo = (custos + horas) ÷ (1 − impostos − taxas − margem)</strong></p><p class="pp-note">Custos e horas em reais; informe as horas já convertidas em valor do trabalho. Impostos, taxas e margem são percentuais do preço final. Simulação temporária, não salva; confirme os percentuais com o contador.</p><div class="pp-calc-grid"><label for="ppPrCustos">Custos (R$)<input id="ppPrCustos" type="number" min="0" step="0.01" inputmode="decimal" autocomplete="off" data-pp-calc="preco"></label><label for="ppPrHoras">Horas convertidas em valor (R$)<input id="ppPrHoras" type="number" min="0" step="0.01" inputmode="decimal" autocomplete="off" data-pp-calc="preco"></label><label for="ppPrImpostos">Impostos (%)<input id="ppPrImpostos" type="number" min="0" max="100" step="0.01" inputmode="decimal" autocomplete="off" data-pp-calc="preco"></label><label for="ppPrTaxas">Taxas (%)<input id="ppPrTaxas" type="number" min="0" max="100" step="0.01" inputmode="decimal" autocomplete="off" data-pp-calc="preco"></label><label for="ppPrMargem">Margem (%)<input id="ppPrMargem" type="number" min="0" max="100" step="0.01" inputmode="decimal" autocomplete="off" data-pp-calc="preco"></label></div><p class="pp-note" id="ppPrecoOut" role="status" aria-live="polite">Preencha os campos para calcular.</p></details></article>' +
         '<article class="card pp-block" id="ppClientes"><div class="pp-title"><h3>3. Checklist dos clientes fechados</h3><span class="pp-badge" id="ppClientesResumo"></span></div>' +
         '<p class="pp-note">' + esc(cfg.contrato_nota) + '</p><p class="pp-note">Marque cada item após conferir o documento. Marcar o pagamento aqui não altera o faturamento, que considera apenas recebimentos pagos registrados nos dados do cockpit.</p>' +
         '<div class="pp-grid" id="ppChecklist"></div></article>' +
@@ -3288,12 +3289,13 @@ $("ppImposto").value = local.percentuais.imposto;
           '<p><span class="pp-badge ' + cls + '">' + status + '</span></p>' +
           '<p class="pp-note">Limite: <strong>' + money(l.valor) + '</strong> · Restante: <strong>' + money(Math.max(0, l.valor - f.total)) + '</strong></p>' +
           '<p class="pp-note">Aviso aos 70%: ' + money(l.valor * a70 / 100) + ' · Alerta aos 90%: ' + money(l.valor * a90 / 100) + '</p>' +
-          '<p class="pp-note">' + esc(l.fundamento) + '. ' + esc(l.nota) + '</p></div>';
+          '<p class="pp-note">' + esc(l.fundamento) + '. ' + esc(l.nota) + (l.fonte ? ' <a class="pp-link" href="' + esc(l.fonte) + '" target="_blank" rel="noopener noreferrer">Fonte oficial</a>' : '') + '</p></div>';
       }).join("");
       $("ppTerm").innerHTML = '<div class="pp-total-line"><div><span class="pp-note">Recebimentos efetivamente pagos</span><strong id="ppFaturamento">' + money(f.total) + '</strong></div>' +
         '<div><span class="pp-note">Pagamentos pendentes · não somados</span><strong id="ppPendentes">' + money(f.pendingTotal) + '</strong></div></div>' +
-        '<p class="pp-note">Período de ' + brDay(f.per.start) + ' a ' + brDay(f.per.end) + ' (Brasília). Simulações, propostas, valores pendentes e permutas sem dinheiro não entram no faturamento. Como o regime está a confirmar, os dois limites aparecem apenas como referência. O limite do MEI considera o ano; confirme com o contador o período aplicável.</p>' +
+        '<p class="pp-note">Período de ' + brDay(f.per.start) + ' a ' + brDay(f.per.end) + ' (Brasília). Simulações, propostas, valores pendentes e permutas sem dinheiro não entram no faturamento. Como o regime está a confirmar, os limites aparecem apenas como referência. O limite do MEI considera o ano; confirme com o contador o período aplicável.</p>' +
         '<div class="pp-grid">' + gauges + '</div>' +
+        '<div class="pp-sub" id="ppFatorR" style="margin-top:14px"><div class="pp-title"><h4>Fator R · 28%</h4><span class="pp-badge pp-blue">Simulação temporária</span></div><p class="pp-note">' + (cfg.fator_r ? esc(cfg.fator_r.texto) + ' <a class="pp-link" href="' + esc(cfg.fator_r.fonte) + '" target="_blank" rel="noopener noreferrer">LC 123/2006, art. 18</a>' : '') + '</p><div class="pp-calc-grid"><label for="ppFatorFolha">Folha dos últimos 12 meses (R$)<input id="ppFatorFolha" type="number" min="0" step="0.01" inputmode="decimal" autocomplete="off" data-pp-calc="fator"></label><label for="ppFatorReceita">Receita bruta dos últimos 12 meses (R$)<input id="ppFatorReceita" type="number" min="0" step="0.01" inputmode="decimal" autocomplete="off" data-pp-calc="fator"></label></div><p class="pp-note" id="ppFatorOut" role="status" aria-live="polite">Informe a folha e a receita para simular.</p></div>' +
         (f.pending.length ? '<ul class="pp-list">' + f.pending.map((p) => '<li><strong>' + esc(p.nome) + '</strong> · ' + esc(p.descricao) + ' · ' + money(p.valor) + ' · pagamento pendente, não conta até ser pago</li>').join("") + '</ul>' : '') +
         (f.undated.length ? '<p class="pp-note pp-warning">' + f.undated.length + ' recebimento(s) pago(s) sem data registrada. Foram incluídos por precaução; registre a data para conferir o período.</p>' : '') +
         (f.excluded.length ? '<p class="pp-note">' + f.excluded.length + ' recebimento(s) fora do período não foram somados.</p>' : '');
@@ -3315,7 +3317,7 @@ $("ppImposto").value = local.percentuais.imposto;
 
     function load() {
       if (loading) return loading;
-      loading = fetch("data/protecao.json?v=20261231protecao2", { cache: "no-store" })
+      loading = fetch("data/protecao.json?v=20261231protecao3", { cache: "no-store" })
         .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
         .then((d) => {
           if (!d || !Array.isArray(d.limites) || !Array.isArray(d.checklist)) throw new Error("Formato inválido");
@@ -3459,6 +3461,31 @@ $("ppImposto").value = local.percentuais.imposto;
       scheduleDecorate();
       return result;
     };
+
+
+    root.addEventListener("input", (e) => {
+      const kind = e.target && e.target.dataset ? e.target.dataset.ppCalc : null;
+      if (!kind) return;
+      const get = (id) => { const v = $(id).value.trim(); return v === "" ? NaN : Number(v); };
+      const out = kind === "fator" ? $("ppFatorOut") : $("ppPrecoOut");
+      out.className = "pp-note";
+      if (kind === "fator") {
+        const folha = get("ppFatorFolha"), receita = get("ppFatorReceita");
+        if (!num(folha) || !num(receita)) { out.textContent = "Informe folha e receita iguais ou maiores que zero."; return; }
+        if (receita === 0) { out.textContent = "A receita precisa ser maior que zero para calcular o Fator R."; return; }
+        const r = folha / receita;
+        out.textContent = "Fator R simulado: " + pct(r * 100) + ". " + (r >= 0.28 ? "Igual ou superior a 28%: Anexo III, se a atividade estiver sujeita ao Fator R." : "Abaixo de 28%: Anexo V, se a atividade estiver sujeita ao Fator R.") + " Confirmar com o contador.";
+      } else {
+        const vals = ["ppPrCustos","ppPrHoras","ppPrImpostos","ppPrTaxas","ppPrMargem"].map(get);
+        if (vals.some((v) => !num(v))) { out.textContent = "Preencha todos os campos com valores iguais ou maiores que zero."; return; }
+        const den = 1 - (vals[2] + vals[3] + vals[4]) / 100;
+        if (den <= 0.000000001) {
+          out.textContent = "A soma de impostos, taxas e margem precisa ser menor que 100%.";
+          out.classList.add("pp-error"); return;
+        }
+        out.textContent = "Preço mínimo simulado: " + money((vals[0] + vals[1]) / den) + ". Estimativa; confirmar com o contador.";
+      }
+    });
 
     load();
   })();
