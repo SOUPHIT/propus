@@ -34,6 +34,28 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
   const htmlEntities = { "&": htmlAmp + "amp;", "<": htmlAmp + "lt;", ">": htmlAmp + "gt;", '"': htmlAmp + "quot;", "'": htmlAmp + "#39;" };
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => htmlEntities[m]);
 
+  // ===== Proteção da Propus: trava de conflito =====
+  function ppConflito(c) {
+    if (!c) return "";
+    const id = String(c.id || "");
+    if (id === "arcelormittal-vega-sfs" || id === "sankyu-sfs") return "direto";
+    const on = (v) => v === true || v === 1 || (typeof v === "string" && ["true", "sim", "1"].includes(v.trim().toLowerCase()));
+    for (const k of Object.keys(c)) {
+      if (/^(fornecedor[a]?|terceirizad[oa])_?(da_?)?(arcelor[a-z_]*_?)?vega(_|$)/i.test(k) && on(c[k])) return "fornecedor";
+    }
+    const tags = Array.isArray(c.tags) ? c.tags.map(String) : [];
+    if (tags.some((t) => /^(fornecedor[a]?|terceirizad[oa])\s+(da\s+)?(arcelormittal\s+)?vega$/i.test(t.trim()))) return "fornecedor";
+    if (/^Vega\s*·/i.test(String(c.prioridade_envio || "")) || /^Onda\s+\d+\s+Vega\b/i.test(String(c.source || "")) || tags.some((t) => /^Vega\s*·/i.test(t))) return "relacionada";
+    return "";
+  }
+  function ppAvisoConflito(c) {
+    const t = ppConflito(c);
+    if (!t) return "";
+    return '<div class="pp-conflito" data-pp-conflito="' + esc(c.id) + '"><strong>Abordagem bloqueada</strong><span>' +
+      (t === "relacionada" ? "Empresa das ondas relacionadas à Vega, bloqueada por precaução. " : t === "fornecedor" ? "Fornecedor da Vega. " : "") +
+      'Aguardar a confirmação da política interna da Sankyu.</span></div>';
+  }
+
   window.propusTrack = (eventName, detail = {}) => {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: eventName, ...detail, ts: Date.now() });
@@ -1808,7 +1830,7 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
     const id = String(c.id);
     const s = Object.prototype.hasOwnProperty.call(estData, id) ? estData[id] : null;
     const head = ' data-est-id="' + esc(id) + '"';
-    if (estBlocked.has(id) || (s && s.bloqueada)) {
+    if (estBlocked.has(id) || ppConflito(c) || (s && s.bloqueada)) {
       return '<div class="est-simples est-bloqueada"' + head + '><strong>Estratégia:</strong> Aguardando confirmação da política interna da Sankyu</div>';
     }
     if (estStatus === "loading") return '<div class="est-simples"' + head + '>Estratégia: carregando…</div>';
@@ -2113,7 +2135,7 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
     const c = pmCompanies().get(id);
     const name = c ? String(c.name || "").split(" · ")[0] : (e && e.nome) || id;
     if (!c) return '<span class="pm-missing">' + esc(name) + ' (ficha indisponível)</span>';
-    return '<a class="pm-link" href="#co-' + esc(encodeURIComponent(id)) + '" data-pm-goto="' + esc(id) + '">' + esc(name) + '</a>';
+    return '<a class="pm-link" href="#co-' + esc(encodeURIComponent(id)) + '" data-pm-goto="' + esc(id) + '">' + esc(name) + '</a>' + (ppConflito(c) ? ' <span class="pm-warn">Abordagem bloqueada: aguardar a política interna da Sankyu</span>' : '');
   }
 
   function pmStart(c) {
@@ -2396,13 +2418,13 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
       if (!n.before && n.goal > 0) { nextDay = d; break; }
     }
     const tierOrder = (c) => { const t = pmTier(c); return t ? t.tier : "Z"; };
-    const candidates = STATE.companies.filter((c) => kzApta(c) && tierOrder(c) === "A" && !pmWasSent(c) && statusOf(c) !== "fechada" && pmContact(c) && kzNorm(c.risco) !== "pendente" && !estBlocked.has(String(c.id)) && c.nao_contatar !== true)
+    const candidates = STATE.companies.filter((c) => kzApta(c) && tierOrder(c) === "A" && !pmWasSent(c) && statusOf(c) !== "fechada" && pmContact(c) && kzNorm(c.risco) !== "pendente" && !estBlocked.has(String(c.id)) && !ppConflito(c) && c.nao_contatar !== true)
       .sort((a, b) => (Number(typeof b.mensalidade_proposta === "number") - Number(typeof a.mensalidade_proposta === "number")) || pmTier(b).score - pmTier(a).score);
     const late = due.filter((f) => f.late > 0).length;
-    const blocked = (c) => estBlocked.has(String(c.id)) ? '<span class="pm-warn">Aguardar política interna da Sankyu</span>' : kzNorm(c.risco) === "pendente" ? '<span class="pm-warn">Pré-filtro de risco pendente</span>' : '';
+    const blocked = (c) => (estBlocked.has(String(c.id)) || ppConflito(c)) ? '<span class="pm-warn">Aguardar política interna da Sankyu</span>' : kzNorm(c.risco) === "pendente" ? '<span class="pm-warn">Pré-filtro de risco pendente</span>' : '';
     const dueRow = (f) => {
       const cd = PM_CADENCE[f.step];
-      const block = estBlocked.has(String(f.c.id));
+      const block = estBlocked.has(String(f.c.id)) || !!ppConflito(f.c);
       return '<li><div class="pm-fu-main"><div>' + pmLink(f.c) + ' <span class="pm-step">D' + f.step + '</span> <span class="' + (f.late ? 'pm-late' : 'pm-warn') + '">' + (f.late ? f.late + (f.late === 1 ? ' dia de atraso' : ' dias de atraso') : 'Vence hoje') + '</span></div>' +
         '<p>' + esc(cd.canal + " · " + cd.acao) + '</p><small>D0 em ' + esc(pmDate(f.start.d)) + (f.start.approx ? ' (data de referência do acompanhamento)' : '') + ' · previsto para ' + esc(pmDate(f.due)) + '</small>' + blocked(f.c) + '</div>' +
         '<button type="button" class="btn btn-sm" data-pm-fu="' + esc(f.key) + '" aria-label="' + esc("Marcar D" + f.step + " como feito: " + f.c.name) + '"' + (block ? ' disabled' : '') + '>Marcar como feito</button></li>';
@@ -2884,6 +2906,435 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
   }
   ncEnsureUi();
   ncLoad();
+
+  // ===== Proteção da Propus =====
+  (() => {
+    const root = $("protecao");
+    if (!root) return;
+    const KEY = "propus_cockpit_protecao_v1";
+    let cfg = null, loading = null, lastSig = "", built = false;
+    const money = (v) => "R$ " + (Math.round(v * 100) / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const pct = (v) => v.toLocaleString("pt-BR", { maximumFractionDigits: 2 }) + "%";
+    const num = (v) => typeof v === "number" && Number.isFinite(v) && v >= 0;
+    const cents = (v) => Math.round(v * 100);
+    const paid = (v) => ["pago", "paga", "recebido", "recebida", "confirmado", "paid"].includes(String(v || "").trim().toLowerCase());
+
+    let local = readLocal();
+    function readLocal() {
+      try {
+        const v = JSON.parse(localStorage.getItem(KEY) || "{}");
+        return {
+          percentuais: v && v.percentuais && typeof v.percentuais === "object" ? { imposto: String(v.percentuais.imposto ?? ""), reserva: String(v.percentuais.reserva ?? "") } : { imposto: "", reserva: "" },
+          checklist: v && v.checklist && typeof v.checklist === "object" && !Array.isArray(v.checklist) ? v.checklist : {}
+        };
+      } catch (e) { return { percentuais: { imposto: "", reserva: "" }, checklist: {} }; }
+    }
+    function saveLocal() {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(local));
+        $("ppStorage").textContent = "Alterações salvas somente neste navegador.";
+      } catch (e) {
+        $("ppStorage").textContent = "Não foi possível salvar neste navegador. As alterações ficam apenas enquanto esta página estiver aberta.";
+      }
+    }
+    function day(v) {
+      if (typeof v !== "string" || !v) return null;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(v)) {
+        const d = new Date(v + "T12:00:00Z");
+        return !isNaN(d) && d.toISOString().slice(0, 10) === v ? v : null;
+      }
+      const d = new Date(v);
+      if (isNaN(d)) return null;
+      const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(d).map((x) => [x.type, x.value]));
+      return p.year + "-" + p.month + "-" + p.day;
+    }
+    const brDay = (d) => d ? d.split("-").reverse().join("/") : "data não registrada";
+    function period() {
+      const end = day(new Date().toISOString());
+      const y = Number(end.slice(0, 4)) - 1, m = Number(end.slice(5, 7)), dd = Number(end.slice(8, 10));
+      const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+      const prev = new Date(Date.UTC(y, m - 1, Math.min(dd, last)));
+      prev.setUTCDate(prev.getUTCDate() + 1);
+      return { start: prev.toISOString().slice(0, 10), end };
+    }
+    const companies = () => STATE && Array.isArray(STATE.companies) ? STATE.companies : [];
+    const nameOf = (c) => String((c && (c.name || c.nome)) || (c && c.id) || "Empresa");
+    const barter = (c) => !!c && (c.permuta === true || /permuta/i.test(String(c.mensalidade_fonte || "")) || String(c.mensalidade_status || "") === "permuta");
+
+    function finance() {
+      const cs = companies(), byId = new Map(cs.map((c) => [String(c.id), c]));
+      const all = [], pending = [], seen = new Set();
+      const detailed = new Set();
+      function addList(list, owner) {
+        if (!Array.isArray(list)) return;
+        list.forEach((p, i) => {
+          if (!p || typeof p !== "object") return;
+          const cid = String(p.empresa_id ?? p.company_id ?? (owner ? owner.id : ""));
+          const c = byId.get(cid) || owner;
+          if (cid) detailed.add(cid);
+          if (!num(p.valor ?? p.value ?? p.amount)) return;
+          const valor = p.valor ?? p.value ?? p.amount;
+          const key = p.id != null ? "p:" + String(p.id) : "p:" + cid + ":" + (owner ? "c" : "s") + ":" + i;
+          if (seen.has(key)) return;
+          seen.add(key);
+          const item = { nome: c ? nameOf(c) : "Recebimento registrado", descricao: String(p.descricao || p.item || "Recebimento"), valor, data: day(p.pago_em || p.data_pagamento || p.recebido_em || p.data) };
+          const isPaid = p.pagamento_pendente !== true && (p.pago === true || paid(p.status));
+          if (p.permuta === true || p.status === "permuta") return;
+          if (isPaid) all.push(item);
+          else if (p.pagamento_pendente === true || ["pendente", "pending"].includes(String(p.status || "").toLowerCase())) pending.push(item);
+        });
+      }
+      if (STATE) { addList(STATE.recebimentos, null); addList(STATE.pagamentos, null); }
+      cs.forEach((c) => {
+        if (Array.isArray(c.recebimentos)) addList(c.recebimentos, c);
+        if (Array.isArray(c.pagamentos)) addList(c.pagamentos, c);
+      });
+      cs.forEach((c) => {
+        const id = String(c.id);
+        if (detailed.has(id) || barter(c)) return;
+        const base = { nome: nameOf(c), descricao: String(c.valor_implantacao_item || "Recebimento"), data: day(c.pago_em || c.data_pagamento || c.recebido_em) };
+        if (num(c.valor_recebido) || num(c.valor_pago)) {
+          if (c.pagamento_pendente === true) pending.push({ ...base, valor: num(c.valor_implantacao) ? c.valor_implantacao : (c.valor_recebido ?? c.valor_pago) });
+          else all.push({ ...base, valor: num(c.valor_recebido) ? c.valor_recebido : c.valor_pago });
+          return;
+        }
+        if (num(c.valor_implantacao)) {
+          if (c.pagamento_pendente === true) pending.push({ ...base, valor: c.valor_implantacao });
+          else if (c.pago === true || c.pagamento_confirmado === true || paid(c.pagamento_status) || paid(c.valor_implantacao_status) || c.pagamento_pendente === false) {
+            all.push({ ...base, valor: c.valor_implantacao });
+          }
+        }
+      });
+      const per = period();
+      const inside = [], undated = [], excluded = [];
+      all.forEach((p) => {
+        if (!p.data) undated.push(p);
+        else if (p.data >= per.start && p.data <= per.end) inside.push(p);
+        else excluded.push(p);
+      });
+      // Recebimento pago sem data entra por precaução e é sinalizado para conferência.
+      const counted = inside.concat(undated);
+      counted.sort((a, b) => String(b.data || "").localeCompare(String(a.data || "")));
+      const sum = (a) => a.reduce((s, p) => s + cents(p.valor), 0) / 100;
+      return { per, counted, undated, excluded, pending, total: sum(counted), pendingTotal: sum(pending) };
+    }
+
+    function closed() {
+      const map = new Map();
+      companies().forEach((c) => { if (statusOf(c) === "fechada") map.set(String(c.id), c); });
+      return Array.from(map.values());
+    }
+    function parseSplit() {
+      const a = local.percentuais.imposto.trim(), b = local.percentuais.reserva.trim();
+      if (a === "" && b === "") return { state: "empty", message: "Percentuais a definir com o contador. Preencha os dois campos para calcular a separação." };
+      const parse = (v) => v === "" ? NaN : Number(v.replace(",", "."));
+      const i = parse(a), r = parse(b);
+      if ((a !== "" && (!Number.isFinite(i) || i < 0 || i > 100)) || (b !== "" && (!Number.isFinite(r) || r < 0 || r > 100)))
+        return { state: "error", message: "Informe percentuais entre 0 e 100. A separação não foi calculada." };
+      if (a === "" || b === "") return { state: "empty", message: "Preencha o imposto e a reserva para calcular. Percentuais a definir com o contador." };
+      if (i + r > 100) return { state: "error", message: "Imposto e reserva somam mais de 100%. Ajuste os percentuais." };
+      return { state: "ok", i, r, message: "Separação calculada com os percentuais informados neste navegador. Confirme com o contador." };
+    }
+    function split(valor, s) {
+      const total = cents(valor);
+      const i = Math.round(total * s.i / 100), r = Math.round(total * s.r / 100);
+      return { imposto: i / 100, reserva: r / 100, disponivel: (total - i - r) / 100 };
+    }
+
+    function build() {
+      root.innerHTML =
+        '<div class="sec-head"><div><span class="kicker">Área privada</span><h2 id="h-protecao" tabindex="-1">Proteção da Propus</h2>' +
+        '<p class="pp-note">Controle de faturamento, separação de recebimentos, documentos dos clientes e conflitos de interesse. As marcações deste painel ficam somente neste navegador.</p></div></div>' +
+        '<div class="pp-resumo" id="ppResumo"></div>' +
+        '<article class="card pp-block" id="ppTermometro"><div class="pp-title"><h3>1. Termômetro de faturamento · últimos 12 meses</h3><span class="pp-badge">Regime a confirmar</span></div><div id="ppTerm"></div></article>' +
+        '<article class="card pp-block" id="ppSeparacao"><div class="pp-title"><h3>2. Separação de cada recebimento</h3><span class="pp-badge">Percentuais a definir com o contador</span></div>' +
+        '<p class="pp-note">' + esc(cfg.separacao.nota) + ' ' + esc(cfg.separacao.reserva_recomendada) + '</p>' +
+        '<div class="pp-fields">' +
+        '<label for="ppImposto">Imposto (%) <span>a definir com o contador</span><input id="ppImposto" type="number" inputmode="decimal" min="0" max="100" step="0.01" placeholder="a definir com o contador" aria-describedby="ppSplitMsg"></label>' +
+        '<label for="ppReserva">Reserva (%) <span>a definir com o contador</span><input id="ppReserva" type="number" inputmode="decimal" min="0" max="100" step="0.01" placeholder="a definir com o contador" aria-describedby="ppSplitMsg"></label>' +
+        '<div class="pp-remaining"><span>Disponível (%)</span><strong id="ppDisponivel">—</strong><small>O que restar após imposto e reserva</small></div></div>' +
+        '<p id="ppSplitMsg" class="pp-note" role="status" aria-live="polite"></p>' +
+        '<div class="pp-actions"><button class="btn btn-sm" type="button" id="ppLimpar">Limpar percentuais</button></div>' +
+        '<div id="ppSplits"></div></article>' +
+        '<article class="card pp-block" id="ppClientes"><div class="pp-title"><h3>3. Checklist dos clientes fechados</h3><span class="pp-badge" id="ppClientesResumo"></span></div>' +
+        '<p class="pp-note">' + esc(cfg.contrato_nota) + '</p><p class="pp-note">Marque cada item após conferir o documento. Marcar o pagamento aqui não altera o faturamento, que considera apenas recebimentos pagos registrados nos dados do cockpit.</p>' +
+        '<div class="pp-grid" id="ppChecklist"></div></article>' +
+        '<article class="card pp-block" id="ppRegime"><div class="pp-title"><h3>4. Status do regime tributário</h3><span class="pp-badge">a confirmar</span></div>' +
+        '<div class="pp-grid pp-grid3">' + cfg.regime.map((r) => '<div class="pp-sub"><h4>' + esc(r.nome) + '</h4><span class="pp-badge">' + esc(r.status) + '</span><p class="pp-note">' + esc(r.nota) + '</p></div>').join("") + '</div>' +
+        '<details class="pp-details"><summary>Perguntas abertas para o contador (' + cfg.perguntas.length + ') · a confirmar</summary><ol class="pp-questions">' +
+        cfg.perguntas.map((q) => '<li><span>' + esc(q.pergunta) + '</span> <span class="pp-badge">' + esc(q.status) + '</span></li>').join("") + '</ol></details></article>' +
+        '<article class="card pp-block" id="ppConflitos"><div class="pp-title"><h3>5. Trava de conflito de interesse</h3><span class="pp-badge pp-red">Bloqueio ativo</span></div>' +
+        '<p class="pp-note">' + esc(cfg.conflito.regra) + '</p><p class="pp-note">' + esc(cfg.conflito.nota) + ' Política interna da Sankyu: a confirmar.</p><div id="ppConflitoLista"></div></article>' +
+        '<article class="card pp-block" id="ppFuturo"><div class="pp-title"><h3>6. Alertas para o futuro</h3><span class="pp-badge">Monitoramento futuro</span></div>' +
+        '<div class="pp-grid">' + cfg.alertas_futuros.map((a) => '<div class="pp-sub" data-pp-alert="' + esc(a.id) + '"><div class="pp-title"><h4>' + esc(a.titulo) + '</h4></div>' +
+          '<p>' + esc(a.texto) + '</p><p class="pp-note">' + esc(a.nota) + '</p><p class="pp-note">' + esc(a.fundamento) + ' · Sem registro de retiradas ou de renda anual neste painel.</p></div>').join("") + '</div>' +
+        '<details class="pp-details"><summary>Simular retiradas ou renda para verificar os alertas</summary>' +
+        '<p class="pp-note">Simulação temporária: os valores digitados aqui não são salvos nem enviados e são apagados ao sair ou recarregar.</p>' +
+        '<div class="pp-grid">' + cfg.alertas_futuros.map((a) => '<div><label class="pp-simlabel" for="ppSim-' + esc(a.id) + '">' + (a.id === "dividendos" ? "Lucro ou dividendos pagos pela empresa à mesma pessoa no mês (R$)" : "Renda anual total (R$)") +
+          '<input type="number" inputmode="decimal" min="0" step="0.01" id="ppSim-' + esc(a.id) + '" data-pp-sim="' + esc(a.id) + '" autocomplete="off" placeholder="Valor para simulação"></label>' +
+          '<p class="pp-note" id="ppSimOut-' + esc(a.id) + '" role="status" aria-live="polite">Nenhum valor informado.</p></div>').join("") + '</div></details></article>' +
+        '<p class="pp-note" id="ppStorage" role="status"></p>' +
+        '<footer class="pp-footer">' + esc(cfg.rodape) + '</footer>';
+
+      $("ppImposto").value = local.percentuais.imposto;
+      $("ppReserva").value = local.percentuais.reserva;
+      built = true;
+      ppAjustarRolagem();
+    }
+
+    function renderSplits(f) {
+      if (!built) return;
+      f = f || finance();
+      const s = parseSplit();
+      const msg = $("ppSplitMsg");
+      msg.textContent = s.message;
+      msg.classList.toggle("pp-error", s.state === "error");
+      const a = local.percentuais.imposto.trim(), b = local.percentuais.reserva.trim();
+      const bad = (v) => v !== "" && (!Number.isFinite(Number(v)) || Number(v) < 0 || Number(v) > 100);
+      $("ppImposto").setAttribute("aria-invalid", String(bad(a) || (s.state === "error" && !bad(b))));
+      $("ppReserva").setAttribute("aria-invalid", String(bad(b) || (s.state === "error" && !bad(a))));
+      $("ppDisponivel").textContent = s.state === "ok" ? pct(100 - s.i - s.r) : "—";
+      const val = (v) => s.state === "ok" ? money(v) : "a definir";
+      const row = (label, sub, valor, cls) => {
+        const p = s.state === "ok" && valor !== null ? split(valor, s) : {};
+        return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row">' + esc(label) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</th>' +
+          '<td data-l="Valor">' + money(valor) + '</td><td data-l="Imposto">' + val(p.imposto) + '</td><td data-l="Reserva">' + val(p.reserva) + '</td><td data-l="Disponível">' + val(p.disponivel) + '</td></tr>';
+      };
+      let rows = f.counted.map((p) => row(p.nome, p.descricao + " · " + brDay(p.data), p.valor, "")).join("");
+      if (!f.counted.length) rows = '<tr><td colspan="5" class="pp-empty">Nenhum recebimento pago registrado nos últimos 12 meses.</td></tr>';
+      rows += row("Total recebido", "Últimos 12 meses", f.total, "pp-total");
+      let h = '<div class="pp-tablewrap"><table class="pp-table"><caption class="pp-sr">Separação dos recebimentos pagos</caption><thead><tr><th scope="col">Recebimento</th><th scope="col">Valor</th><th scope="col">Imposto</th><th scope="col">Reserva</th><th scope="col">Disponível</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+      if (f.pending.length) {
+        h += '<details class="pp-details" id="ppPendingSim"><summary>Simular a separação de pagamentos pendentes (fora do faturamento)</summary><div class="pp-tablewrap"><table class="pp-table"><caption class="pp-sr">Simulação de pagamentos pendentes</caption><thead><tr><th scope="col">Pagamento pendente</th><th scope="col">Valor</th><th scope="col">Imposto</th><th scope="col">Reserva</th><th scope="col">Disponível</th></tr></thead><tbody>' +
+          f.pending.map((p) => row(p.nome, p.descricao + " · simulação, ainda não recebido", p.valor, "")).join("") + '</tbody></table></div></details>';
+      }
+      const old = $("ppPendingSim"), opened = old ? old.open : false;
+      $("ppSplits").innerHTML = h;
+      if ($("ppPendingSim")) $("ppPendingSim").open = opened;
+    }
+
+    function renderChecklist() {
+      if (!built) return;
+      const active = document.activeElement;
+      const focus = active && root.contains(active) && active.dataset.ppCheck ? [active.dataset.ppClient, active.dataset.ppCheck] : null;
+      let pendingClients = 0;
+      const cs = closed();
+      const h = cs.map((c) => {
+        const id = String(c.id);
+        const saved = Object.prototype.hasOwnProperty.call(local.checklist, id) && local.checklist[id] ? local.checklist[id] : {};
+        const done = cfg.checklist.filter((i) => saved[i.id] === true).length;
+        const ok = done === cfg.checklist.length;
+        if (!ok) pendingClients++;
+        return '<div class="pp-client ' + (ok ? "pp-client-ok" : "pp-client-pend") + '" data-pp-client-card="' + esc(id) + '"><div class="pp-title"><h4>' + esc(nameOf(c)) + '</h4><span class="pp-badge ' + (ok ? "pp-green" : "pp-red") + '">' +
+          (ok ? "Completo" : "Pendências: " + (cfg.checklist.length - done)) + ' · ' + done + '/' + cfg.checklist.length + '</span></div>' +
+          (barter(c) ? '<p class="pp-note">Permuta, sem cobrança em dinheiro. Confirme com o contador como registrar a nota e o pagamento neste caso.</p>' :
+            c.pagamento_pendente === true ? '<p class="pp-note">Pagamento pendente nos dados do cockpit.</p>' : '') +
+          '<fieldset><legend class="pp-sr">Itens de ' + esc(nameOf(c)) + '</legend>' +
+          cfg.checklist.map((i) => '<label class="pp-check"><input type="checkbox" data-pp-client="' + esc(id) + '" data-pp-check="' + esc(i.id) + '"' + (saved[i.id] === true ? " checked" : "") + '><span>' + esc(i.nome) + '</span></label>').join("") +
+          '</fieldset></div>';
+      }).join("");
+      $("ppChecklist").innerHTML = h || '<p class="pp-note">Nenhum cliente fechado registrado.</p>';
+      $("ppClientesResumo").textContent = pendingClients + " de " + cs.length + (pendingClients === 1 ? " cliente" : " clientes") + " com pendências";
+      return { total: cs.length, pending: pendingClients, focus };
+    }
+
+    function update(force) {
+      if (!STATE || !cfg) return;
+      if (!built) build();
+      const f = finance();
+      const conflicts = companies().filter((c) => ppConflito(c));
+      const sig = JSON.stringify([f, closed().map((c) => [c.id, c.name, barter(c), c.pagamento_pendente]), conflicts.map((c) => [c.id, c.name, ppConflito(c)])]);
+      if (!force && sig === lastSig) return;
+      lastSig = sig;
+      const [a70, a90] = cfg.avisos_percentuais;
+      let highest = 0;
+      const gauges = cfg.limites.map((l) => {
+        const p = f.total / l.valor * 100;
+        highest = Math.max(highest, p);
+        const cls = p >= a90 ? "pp-red" : p >= a70 ? "pp-amber" : "pp-blue";
+        const status = p >= 100 ? "Limite atingido: revisar o regime com o contador" :
+          p >= a90 ? "Alerta crítico: 90% ou mais do limite" :
+          p >= a70 ? "Atenção: 70% ou mais do limite" : "Abaixo de 70% do limite";
+        return '<div class="pp-gauge ' + cls + '" data-pp-gauge="' + esc(l.id) + '"><div class="pp-title"><h4>' + esc(l.nome) + '</h4><strong>' + pct(p) + '</strong></div>' +
+          '<div class="pp-track" role="meter" aria-label="' + esc(l.nome) + '" aria-valuemin="0" aria-valuemax="' + l.valor + '" aria-valuenow="' + Math.min(f.total, l.valor) + '" aria-valuetext="' + esc(money(f.total) + " de " + money(l.valor)) + '"><span class="pp-fill" style="width:' + Math.min(100, p) + '%"></span><i style="left:70%" title="70%"></i><i style="left:90%" title="90%"></i></div>' +
+          '<div class="pp-scale" aria-hidden="true"><span>0</span><span style="left:70%">70%</span><span style="left:90%">90%</span></div>' +
+          '<p><span class="pp-badge ' + cls + '">' + status + '</span></p>' +
+          '<p class="pp-note">Limite: <strong>' + money(l.valor) + '</strong> · Restante: <strong>' + money(Math.max(0, l.valor - f.total)) + '</strong></p>' +
+          '<p class="pp-note">Aviso aos 70%: ' + money(l.valor * a70 / 100) + ' · Alerta aos 90%: ' + money(l.valor * a90 / 100) + '</p>' +
+          '<p class="pp-note">' + esc(l.fundamento) + '. ' + esc(l.nota) + '</p></div>';
+      }).join("");
+      $("ppTerm").innerHTML = '<div class="pp-total-line"><div><span class="pp-note">Recebimentos efetivamente pagos</span><strong id="ppFaturamento">' + money(f.total) + '</strong></div>' +
+        '<div><span class="pp-note">Pagamentos pendentes · não somados</span><strong id="ppPendentes">' + money(f.pendingTotal) + '</strong></div></div>' +
+        '<p class="pp-note">Período de ' + brDay(f.per.start) + ' a ' + brDay(f.per.end) + ' (Brasília). Simulações, propostas, valores pendentes e permutas sem dinheiro não entram no faturamento. Como o regime está a confirmar, os dois limites aparecem apenas como referência. O limite do MEI considera o ano; confirme com o contador o período aplicável.</p>' +
+        '<div class="pp-grid">' + gauges + '</div>' +
+        (f.pending.length ? '<ul class="pp-list">' + f.pending.map((p) => '<li><strong>' + esc(p.nome) + '</strong> · ' + esc(p.descricao) + ' · ' + money(p.valor) + ' · pagamento pendente, não conta até ser pago</li>').join("") + '</ul>' : '') +
+        (f.undated.length ? '<p class="pp-note pp-warning">' + f.undated.length + ' recebimento(s) pago(s) sem data registrada. Foram incluídos por precaução; registre a data para conferir o período.</p>' : '') +
+        (f.excluded.length ? '<p class="pp-note">' + f.excluded.length + ' recebimento(s) fora do período não foram somados.</p>' : '');
+      renderSplits(f);
+      const ck = renderChecklist();
+      if (ck && ck.focus) {
+        Array.from(root.querySelectorAll("[data-pp-check]")).forEach((el) => { if (el.dataset.ppClient === ck.focus[0] && el.dataset.ppCheck === ck.focus[1]) el.focus({ preventScroll: true }); });
+      }
+      $("ppConflitoLista").innerHTML = conflicts.length ?
+        '<p class="pp-note">Empresas registradas nas ondas relacionadas à Vega também ficam bloqueadas por precaução, mesmo sem um campo específico de fornecedor.</p><ul class="pp-conflicts">' +
+        conflicts.map((c) => '<li><button type="button" class="pp-link" data-pp-goto="' + esc(c.id) + '">' + esc(nameOf(c)) + '</button><span class="pp-badge pp-red">Bloqueada</span></li>').join("") + '</ul>' :
+        '<p class="pp-note">Nenhuma empresa bloqueada encontrada na base carregada. A regra continua ativa.</p>';
+      $("ppResumo").innerHTML =
+        '<a href="#ppTermometro"><span>Faturamento · 12 meses</span><strong>' + money(f.total) + '</strong></a>' +
+        '<a href="#ppClientes"><span>Clientes com pendências</span><strong>' + ck.pending + ' de ' + ck.total + '</strong></a>' +
+        '<a href="#ppRegime"><span>Regime tributário</span><strong>a confirmar</strong></a>' +
+        '<a href="#ppConflitos"><span>Empresas bloqueadas</span><strong>' + conflicts.length + '</strong></a>';
+    }
+
+    function load() {
+      if (loading) return loading;
+      loading = fetch("data/protecao.json?v=20261231protecao1", { cache: "no-store" })
+        .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then((d) => {
+          if (!d || !Array.isArray(d.limites) || !Array.isArray(d.checklist)) throw new Error("Formato inválido");
+          cfg = d;
+          update(true);
+        })
+        .catch(() => {
+          if (!built) root.innerHTML = '<div class="card"><h2 id="h-protecao" tabindex="-1">Proteção da Propus</h2><p class="pp-note" role="status">Não foi possível carregar as regras deste painel.</p><button type="button" class="btn btn-sm" id="ppRetry">Tentar novamente</button><footer class="pp-footer">Orientação geral, não substitui contador.</footer></div>';
+        })
+        .finally(() => { loading = null; });
+      return loading;
+    }
+
+    root.addEventListener("input", (e) => {
+      const t = e.target;
+      if (t.id === "ppImposto" || t.id === "ppReserva") {
+        local.percentuais[t.id === "ppImposto" ? "imposto" : "reserva"] = t.value;
+        saveLocal(); renderSplits();
+      } else if (t.dataset.ppSim && cfg) {
+        const a = cfg.alertas_futuros.find((x) => x.id === t.dataset.ppSim);
+        const out = $("ppSimOut-" + t.dataset.ppSim);
+        const v = t.value.trim() === "" ? null : Number(t.value);
+        out.className = "pp-note";
+        if (v === null) out.textContent = "Nenhum valor informado.";
+        else if (!num(v)) { out.textContent = "Informe um valor igual ou maior que zero."; out.classList.add("pp-error"); }
+        else if (v > a.limite) { out.textContent = "Alerta na simulação: valor acima do limite. Consulte o contador antes de definir a retirada."; out.classList.add("pp-warning"); }
+        else out.textContent = "Simulação: valor não ultrapassa o limite de " + money(a.limite) + ".";
+      }
+    });
+    root.addEventListener("change", (e) => {
+      const t = e.target;
+      if (!t.dataset.ppCheck) return;
+      const id = t.dataset.ppClient;
+      if (!Object.prototype.hasOwnProperty.call(local.checklist, id)) Object.defineProperty(local.checklist, id, { value: {}, enumerable: true, writable: true, configurable: true });
+      local.checklist[id][t.dataset.ppCheck] = t.checked;
+      saveLocal(); update(true);
+    });
+    root.addEventListener("click", (e) => {
+      if (e.target.closest("#ppLimpar")) {
+        local.percentuais = { imposto: "", reserva: "" };
+        $("ppImposto").value = ""; $("ppReserva").value = "";
+        saveLocal(); renderSplits(); $("ppImposto").focus();
+      }
+      if (e.target.closest("#ppRetry")) load();
+      const go = e.target.closest("[data-pp-goto]");
+      if (go) { gotoCompany(go.dataset.ppGoto); }
+    });
+    window.addEventListener("storage", (e) => {
+      if (e.key !== KEY || !built) return;
+      local = readLocal();
+      $("ppImposto").value = local.percentuais.imposto;
+      $("ppReserva").value = local.percentuais.reserva;
+      update(true);
+    });
+
+    // Avisos nas demais listas e marcadores com identificação da empresa.
+    let queue = false;
+    function decorate() {
+      queue = false;
+      if (!STATE) return;
+      const blocked = new Map(companies().filter((c) => ppConflito(c)).map((c) => [String(c.id), c]));
+      document.querySelectorAll(".co-card, .kz-day-row, .fila-row, #enviePrimeiro, #clientsBody tr, .ret-row").forEach((host) => {
+        let c = null;
+        if (host.classList.contains("co-card")) c = blocked.get(host.id.slice(3));
+        else {
+          const idEl = host.querySelector("[data-goto],[data-pp-id],[data-ret-goto]");
+          if (idEl) c = blocked.get(String(idEl.dataset.goto ?? idEl.dataset.ppId ?? idEl.dataset.retGoto));
+        }
+        if (!c) return;
+        if (host.querySelector("[data-pp-conflito]")) return;
+        let target = host;
+        let after = null;
+        if (host.classList.contains("co-card")) { target = host.firstElementChild || host; after = target.querySelector(":scope > h3"); }
+        else if (host.classList.contains("kz-day-row") || host.classList.contains("fila-row")) { target = host.children[1] || host; after = target.querySelector("[data-goto]"); }
+        else if (host.tagName === "TR") { target = host.querySelector("[data-goto]")?.closest("td") || host; }
+        else if (host.classList.contains("ret-row")) { target = host.querySelector(".ret-row-main") || host; }
+        target.insertAdjacentHTML(after ? "beforeend" : "beforeend", ppAvisoConflito(c));
+        if (after) after.insertAdjacentElement("afterend", target.querySelector(":scope > [data-pp-conflito]"));
+      });
+
+      // Desativa ações de abordagem dentro dos cartões bloqueados.
+      document.querySelectorAll(".co-card, .kz-day-row, .fila-row, #enviePrimeiro").forEach((host) => {
+        const w = host.querySelector("[data-pp-conflito]");
+        if (!w) return;
+        host.querySelectorAll('a[href^="mailto:"],a[href*="wa.me/"],a[href*="api.whatsapp.com"],[data-track="site_contato_empresa"],[data-copy-msg],[data-copy-contato],[data-lancado],[data-kz-sent]').forEach((el) => {
+          if (el.getAttribute("data-pp-disabled") === "1") return;
+          el.setAttribute("data-pp-disabled", "1");
+          el.setAttribute("aria-disabled", "true");
+          el.setAttribute("title", "Abordagem bloqueada até a confirmação da política interna da Sankyu");
+          if (el.tagName === "A") el.removeAttribute("href");
+          if (el.tagName === "BUTTON") el.disabled = true;
+        });
+      });
+    }
+    function scheduleDecorate() {
+      if (queue) return;
+      queue = true;
+      requestAnimationFrame(decorate);
+    }
+    function guard(e) {
+      const t = e.target instanceof Element ? e.target.closest("[data-pp-disabled],[data-copy-msg],[data-copy-contato],[data-lancado],[data-kz-sent]") : null;
+      if (!t || !STATE) return;
+      const id = t.dataset.copyMsg ?? t.dataset.copyContato ?? t.dataset.lancado ?? t.dataset.kzSent;
+      const c = id != null ? companies().find((x) => String(x.id) === String(id)) : null;
+      if (t.hasAttribute("data-pp-disabled") || (c && ppConflito(c))) {
+        e.preventDefault(); e.stopImmediatePropagation();
+        showToast("Abordagem bloqueada até a confirmação da política interna da Sankyu.");
+      }
+    }
+    window.addEventListener("click", guard, true);
+    window.addEventListener("auxclick", guard, true);
+
+    new MutationObserver((records) => {
+      if (records.some((r) => r.addedNodes.length && !root.contains(r.target))) scheduleDecorate();
+    }).observe(document.body, { childList: true, subtree: true });
+
+    function ppAjustarRolagem() {
+      const hd = document.querySelector("body > header");
+      if (!hd) return;
+      const off = Math.ceil(hd.getBoundingClientRect().height + 8) + "px";
+      root.style.scrollMarginTop = off;
+      root.querySelectorAll(".pp-block").forEach((el) => { el.style.scrollMarginTop = off; });
+    }
+    const ppHeader = document.querySelector("body > header");
+    ppAjustarRolagem();
+    if (ppHeader && window.ResizeObserver) new ResizeObserver(ppAjustarRolagem).observe(ppHeader);
+    document.addEventListener("click", (e) => {
+      if (e.target instanceof Element && e.target.closest('a[href="#protecao"]')) ppAjustarRolagem();
+    }, true);
+
+    const oldReceita = renderReceita;
+    renderReceita = function () {
+      const result = oldReceita.apply(this, arguments);
+      try { update(false); } catch (e) { console.error("Proteção da Propus:", e); }
+      scheduleDecorate();
+      return result;
+    };
+    const oldClients = renderClients;
+    renderClients = function () {
+      const result = oldClients.apply(this, arguments);
+      scheduleDecorate();
+      return result;
+    };
+
+    load();
+  })();
 
 })();
 
