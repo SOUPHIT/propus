@@ -646,7 +646,7 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
   }
 
   async function fetchExtraBase() {
-    const files = ["data/base-obra-maringa.json", "data/base-ampliada-7200.json"];
+    const files = ["data/base-obra-maringa.json", "data/base-ampliada-7200.json", "data/base-ampliada-8100.json"];
     const ts = Date.now();
     const parts = await Promise.all(files.map(async (f) => {
       const res = await fetch(f + "?t=" + ts, { cache: "no-store" });
@@ -684,7 +684,7 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
       if (!next || !Array.isArray(next.companies)) throw new Error("Lista de empresas inválida");
       const extra = await extraPromise;
       if (!extra.err) {
-        kzExtraName = "data/base-obra-maringa.json + data/base-ampliada-7200.json";
+        kzExtraName = "data/base-obra-maringa.json + data/base-ampliada-7200.json + data/base-ampliada-8100.json";
         kzExtra = extra.arr.filter((x) => x && typeof x === "object" && !Array.isArray(x)).map(kzNormalizeExtra);
       }
       const seen = new Set();
