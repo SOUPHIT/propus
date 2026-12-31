@@ -405,6 +405,7 @@
 
   <main class="wrap">
     <div class="banner-err" id="errBanner" role="alert"></div>
+    <p id="extraDataWarning" role="status" hidden style="margin:8px 0;color:var(--gold-soft);font-size:.85rem"></p>
 
     
 
@@ -414,7 +415,7 @@
           <span class="kicker">Visão geral da base</span>
           <h2 id="h-kz-resumo">Indicadores comerciais</h2>
         </div>
-        <span class="kz-src" id="kzFontes">Fonte: data/propus-state.json</span>
+        <span class="kz-src" id="kzFontes">Fonte: carregando dados…</span>
       </div>
       <div class="kz-kpis" id="kzKpis" aria-live="polite"></div>
       <p class="kz-note" id="kzKpiNote">O valor potencial do funil é uma estimativa: soma o menor preço registrado de cada empresa apta ainda não fechada. Não é receita garantida.</p>
@@ -477,7 +478,7 @@
         </div>
         <div class="card card-hl" style="padding:16px">
           <div class="row-top" style="margin-bottom:8px">
-            <span class="badge b-live" id="fonteBadge">FONTE REAL · 1.811 EMPRESAS</span>
+            <span class="badge b-live" id="fonteBadge">FONTE REAL · carregando…</span>
             <span class="badge b-mut">SEM ENVIO AUTOMÁTICO</span>
           </div>
           <p style="font-size:.86rem;color:var(--mut)">Regra operacional ativa: <strong style="color:var(--txt)">site como isca</strong>, <strong style="color:var(--txt)">cockpit só para empresas que merecem</strong> e disparo externo apenas após o seu comando explícito.</p>
@@ -576,7 +577,7 @@
         <div class="sec-head">
           <div>
             <span class="kicker">Interação por Nicho v1 · Simulador Estratégico</span>
-            <h2 id="h-sim">Simulador de Decisão &amp; Impacto na Cota</h2>
+            <h2 id="h-sim">Simulador de Decisão & Impacto na Cota</h2>
           </div>
           <span class="badge b-info">ESTIMATIVA INTERATIVA</span>
         </div>
@@ -637,12 +638,12 @@
           <div class="sec-head" style="margin-bottom:12px">
             <div>
               <span class="kicker">Verdade Operacional · Zero Invenção</span>
-              <h2>Funil Real &amp; Outras Frentes</h2>
+              <h2>Funil Real & Outras Frentes</h2>
             </div>
             <span class="badge b-live">DADOS REAIS</span>
           </div>
           <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px" id="funnelBoxes"></div>
-          <h3 style="font-size:.85rem;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Receita &amp; Canais Paralelos</h3>
+          <h3 style="font-size:.85rem;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Receita & Canais Paralelos</h3>
           <div class="stack" id="otherChannels"></div>
         </div>
       </div>
@@ -810,7 +811,7 @@
 })();
 </script>
 
-  <script src="app.js?v=20261230kz1" defer></script>
+  <script src="app.js?v=20261230live1" defer></script>
 <script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
 <script>
 (function(){var b=document.getElementById("radioBtn"),m=document.getElementById("radioMsg"),hd=document.querySelector("header .hd");if(!b||!hd)return;var home=b.parentNode,next=b.nextSibling;var mq=window.matchMedia("(max-width:640px)");function place(){if(true){hd.appendChild(b);if(m)hd.insertAdjacentElement("afterend",m);}else{home.insertBefore(b,next);if(m)home.insertBefore(m,next);}}place();if(mq.addEventListener)mq.addEventListener("change",place);})();
