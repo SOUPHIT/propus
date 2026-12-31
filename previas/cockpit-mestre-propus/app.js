@@ -1613,12 +1613,18 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
     const avg = 190.95;
     const avgMonth = 1374840.0;
     const avgYear = avgMonth * 12;
+    const avgClosed = avgAptas.filter((c) => statusOf(c) === "fechada").length;
+    const avgProposals = avgAptas.filter(mrrHas).length;
+    const avgPending = avgAptas.filter((c) => String(c.risco || "").toLowerCase() === "pendente").length;
     const avgMoney = (v) => "R$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const avgNum = (v) => v.toLocaleString("pt-BR");
     let avgHtml = P27.mainBefore + P27.mainAfter;
 
     // Meta definida pelo Ricardo: datas e alvo vêm do state; tudo o mais é recalculado.
     let metaInfo = null;
+    if (avgPending) {
+      avgHtml = avgHtml.slice(0, -6) + '<p class="mrr-avg-note mrr-avg-warn">Atenção: ' + esc(avgNum(avgPending)) + ' dessas empresas aptas ainda estão com análise de risco pendente. Confira o risco antes de abordá-las.</p></div>';
+    }
     if (avgN !== 7200 || !kzExtra.length) {
       avgHtml = avgHtml.slice(0, -6) + '<p class="mrr-avg-note mrr-avg-warn">Atenção: agora há ' + esc(avgNum(avgN)) + ' empresas aptas carregadas' + (!kzExtra.length ? ' (base ampliada não carregada)' : '') + '. A simulação acima foi calculada em 31/12/2026 sobre 7.200 aptas e precisa ser recalculada.</p></div>';
     }
