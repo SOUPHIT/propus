@@ -66,6 +66,7 @@ p{margin:.3rem 0 .7rem}
 
 /* Topo e abas */
 .app-shell[hidden]{display:none}
+#lockBtn[hidden]{display:none!important}
 .topbar{position:sticky;top:0;z-index:50;background:rgba(10,17,24,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
 .topbar-inner{max-width:1280px;margin:0 auto;padding:.55rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem}
 .brand{display:flex;align-items:center;gap:.7rem;min-width:0}
@@ -407,7 +408,7 @@ html.motion-paused .ambient-motion *{animation-play-state:paused!important}
       </div>
       <div class="top-actions">
         <button type="button" class="btn btn-ghost btn-sm" id="summaryBtn">Resumo do turno</button>
-        <button type="button" class="btn btn-ghost btn-sm" id="lockBtn" aria-label="Bloquear cockpit">Bloquear</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="lockBtn" aria-label="Bloquear cockpit" hidden>Bloquear</button>
       </div>
     </div>
     <nav class="tabs" role="tablist" aria-label="Painéis do cockpit">
