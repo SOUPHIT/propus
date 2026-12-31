@@ -1,0 +1,160 @@
+{
+  "versao": "20261231-receber1501",
+  "atualizado_em": "2026-12-31T18:51-03:00",
+  "descricao": "Atualizações aplicadas ao carregar o Cockpit Mestre; preservam data/propus-state.json.",
+  "atualizacoes": {
+    "primeway-logistica": {
+      "stage": "fechado",
+      "status_proposta": "fechada",
+      "fechada_em": "2026-12-31T18:50:00-03:00",
+      "note": "Fechado com o Marinho (informado pelo Ricardo em 31/12/2026): cockpit de R$ 1.800/mês e site institucional de R$ 390. Total a receber em 15/01/2027: R$ 2.190. Site e cockpit mini-TMS no ar.",
+      "preco_sugerido": "Cockpit R$ 1.800/mês · site institucional R$ 390",
+      "fechamento_obs": "Site institucional fechado (R$ 390) e cockpit fechado (R$ 1.800/mês). Pagamentos a receber em 15/01/2027.",
+      "veredito_motivo": "Fechado; R$ 2.190 a receber em 15/01/2027.",
+      "mensalidade": 1800,
+      "mensalidade_proposta": 1800,
+      "mensalidade_status": "contratada",
+      "mensalidade_fonte": "Ricardo em 31/12/2026 18h50: fechado; primeiro pagamento em 15/01/2027.",
+      "mensalidade_obs": "Pacote do cockpit de R$ 1.800/mês fechado; primeiro pagamento a receber em 15/01/2027.",
+      "valor_implantacao": 390,
+      "valor_implantacao_item": "site institucional",
+      "valor_implantacao_status": "fechado",
+      "pagamento_pendente": true,
+      "pagamento_status": "a_receber",
+      "primeiro_pagamento_em": "2027-01-15",
+      "data_inicio": "2027-01-15",
+      "recebimentos": [
+        {
+          "id": "primeway-cockpit-2027-01-15",
+          "descricao": "Cockpit de gestão · primeira mensalidade",
+          "valor": 1800,
+          "vencimento": "2027-01-15",
+          "data": "2027-01-15",
+          "status": "pendente",
+          "pagamento_status": "a_receber",
+          "pagamento_pendente": true,
+          "pago": false
+        },
+        {
+          "id": "primeway-site-2027-01-15",
+          "descricao": "Site institucional · pagamento único",
+          "valor": 390,
+          "vencimento": "2027-01-15",
+          "data": "2027-01-15",
+          "status": "pendente",
+          "pagamento_status": "a_receber",
+          "pagamento_pendente": true,
+          "pago": false
+        }
+      ],
+      "valor_a_receber": 2190,
+      "proxima_acao": "15/01/2027: receber do Marinho R$ 2.190 (cockpit R$ 1.800 + site R$ 390) e conferir o recebimento.",
+      "atualizado_em": "2026-12-31T18:50:00-03:00"
+    },
+    "arcelormittal-vega-sfs": {
+      "retorno_cliente": true,
+      "retorno_em": "2026-12-31T18:51-03:00",
+      "retorno_resumo": "Material da Semana Ambiental foi repassado ao gerente geral; querem conversar com Ricardo no começo de janeiro.",
+      "proxima_acao": "Aguardar e confirmar data da conversa no início de janeiro/2027.",
+      "retornos": [
+        {
+          "em": "2026-12-31T18:51-03:00",
+          "resumo": "Material da Semana Ambiental foi repassado ao gerente geral; querem conversar com Ricardo no começo de janeiro."
+        }
+      ],
+      "atualizado_em": "2026-12-31T18:51-03:00"
+    },
+    "sankyu-sfs": {
+      "retorno_cliente": true,
+      "retorno_em": "2026-12-31T18:51-03:00",
+      "retorno_resumo": "Coordenador de logística confirmou que vai repassar ao gerente e marcar reunião com Ricardo no começo de janeiro.",
+      "proxima_acao": "Confirmar data da reunião no início de janeiro/2027.",
+      "retornos": [
+        {
+          "em": "2026-12-31T00:39:00-03:00",
+          "resumo": "Fábio elogiou as propostas, já comentou com o gerente e, em janeiro, vai apresentar e marcar um momento com ele para avaliar proposta e viabilidade."
+        },
+        {
+          "em": "2026-12-31T18:51-03:00",
+          "resumo": "Coordenador de logística confirmou que vai repassar ao gerente e marcar reunião com Ricardo no começo de janeiro."
+        }
+      ],
+      "atualizado_em": "2026-12-31T18:51-03:00"
+    }
+  },
+  "novas_empresas": [
+    {
+      "id": "eng-leonardo-licitacoes-maringa",
+      "name": "Eng. Leonardo — Cockpit de Licitações",
+      "city": "Maringá/PR",
+      "sector": "Licitações",
+      "stage": "fechado",
+      "status_proposta": "fechada",
+      "source": "Fechamento informado pelo Ricardo em 31/12/2026",
+      "note": "Plano do cockpit de licitações fechado por R$ 1.800/mês, conforme informado pelo Ricardo em 31/12/2026. Início e primeiro pagamento em 15/01/2027: R$ 1.800 a receber. Nome da empresa não informado.",
+      "priority": "alta",
+      "recomendacao": "cockpit",
+      "veredito": "cockpit_vale",
+      "veredito_motivo": "Fechado; R$ 1.800 a receber em 15/01/2027.",
+      "proprietario_provavel": "Leonardo (o Engenheiro)",
+      "proprietario_fonte": "informado pelo Ricardo",
+      "siteUrl": null,
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-licitacoes-florestal-leonardo/",
+      "analiseUrl": null,
+      "preco_sugerido": "Cockpit R$ 1.800/mês",
+      "mensalidade": 1800,
+      "mensalidade_proposta": 1800,
+      "mensalidade_status": "contratada",
+      "mensalidade_fonte": "Ricardo em 31/12/2026 18h50: plano fechado; início em 15/01/2027.",
+      "fechada_em": "2026-12-31T18:50:00-03:00",
+      "data_inicio": "2027-01-15",
+      "primeiro_pagamento_em": "2027-01-15",
+      "pagamento_pendente": true,
+      "pagamento_status": "a_receber",
+      "recebimentos": [
+        {
+          "id": "leonardo-licitacoes-2027-01-15",
+          "descricao": "Cockpit de licitações · primeira mensalidade",
+          "valor": 1800,
+          "vencimento": "2027-01-15",
+          "data": "2027-01-15",
+          "status": "pendente",
+          "pagamento_status": "a_receber",
+          "pagamento_pendente": true,
+          "pago": false
+        }
+      ],
+      "valor_a_receber": 1800,
+      "proxima_acao": "15/01/2027: iniciar o plano e receber R$ 1.800 da primeira mensalidade.",
+      "entregas": [
+        {
+          "tipo": "Cockpit de licitações de engenharia",
+          "url": "https://propus.ia.br/previas/cockpit-licitacoes-eng-leonardo/"
+        },
+        {
+          "tipo": "Cockpit de licitações florestais",
+          "url": "https://propus.ia.br/previas/cockpit-licitacoes-florestal-leonardo/"
+        }
+      ],
+      "ordem_entrega": null,
+      "atualizado_em": "2026-12-31T18:50:00-03:00",
+      "concluido": true
+    }
+  ],
+  "timeline_atualizacoes": [
+    {
+      "grupo": "days7",
+      "indice": 0,
+      "titulo_original": "Cockpit Mestre: painel de receita mensal (contratada, simulação e previsão ponderada); Primeway com site R$ 390 fechado e cockpit R$ 1.800/mês em fechamento",
+      "title": "Cockpit Mestre: painel de receita mensal (contratada, simulação e previsão ponderada); Primeway com site R$ 390 e cockpit R$ 1.800/mês fechados",
+      "detail": "Indicadores de receita mensal calculados com os valores registrados nas fichas e nas propostas; cockpits da Primeway e do Eng. Leonardo, de Maringá, registrados como contratados."
+    },
+    {
+      "grupo": "days7",
+      "indice": 1,
+      "titulo_original": "Primeway: fechado e negociado com o Marinho, pagamento pendente",
+      "title": "Primeway: fechado e negociado com o Marinho, R$ 2.190 a receber em 15/01/2027",
+      "detail": "Propostas na ficha; pagamento do site (R$ 390) e primeira mensalidade do cockpit (R$ 1.800) em 15/01/2027."
+    }
+  ]
+}
