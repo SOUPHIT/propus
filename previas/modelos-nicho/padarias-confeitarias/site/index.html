@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%2338BDF8' font-family='sans-serif' font-size='18' font-weight='800'%3EP%3C/text%3E%3C/svg%3E">
+<meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
+<meta name="copyright" content="© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98">
+<meta name="description" content="Modelo base de site refinado para o nicho Padarias e Confeitarias. Pronto para personalização com logo real, horários confirmados e atendimento via WhatsApp.">
+<title>[NOME DA EMPRESA] · Modelo Base de Site — Padarias e Confeitarias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<!-- propus-shield-v1 -->
+<style id="propus-shield-v1-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable],[contenteditable] *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EPR%C3%89VIA EXCLUSIVA %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important;display:block!important}@media print{body>*{display:none!important}body::before{content:"PRÉVIA EXCLUSIVA PROTEGIDA · © 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida."!important;display:block!important;position:static!important;inset:auto!important;opacity:1!important;background:none!important;padding:48px;font:600 16px/1.6 system-ui,sans-serif;color:#111;text-align:center}}</style>
+<style>
+:root{
+  --bg:#FAF6F0; --s1:#FFFFFF; --s2:#F2E8DA;
+  --ink:#291D14; --muted:#6B5344;
+  --accent:#B45309; --accent-ink:#FFFFFF; --accent-soft:rgba(180,83,9,0.11);
+  --border:rgba(15,23,42,0.10); --border-strong:rgba(15,23,42,0.18);
+  --ease-editorial:cubic-bezier(0.65,0.05,0,1);
+  --ease-out:cubic-bezier(0.16,1,0.3,1);
+  --text-hero:clamp(2.1rem,1.25rem + 3.2vw,3.9rem);
+  --text-h2:clamp(1.6rem,1.1rem + 1.8vw,2.65rem);
+  --text-body:clamp(0.96rem,0.93rem + 0.14vw,1.05rem);
+  --section-py:clamp(3.5rem,6vw,6.2rem);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  background:
+    radial-gradient(900px 540px at 88% -6%, var(--accent-soft), transparent 65%),
+    radial-gradient(760px 460px at 6% 32%, rgba(15,23,42,0.025), transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--s2) 100%);
+  background-attachment:fixed;
+  color:var(--ink); font-size:var(--text-body); line-height:1.65;
+  overflow-x:hidden;
+}
+.bg-motif{
+  position:fixed; inset:0; width:100%; height:100%; object-fit:cover;
+  pointer-events:none; z-index:0; opacity:0.9;
+}
+.motif-float{animation:motifFloat 18s ease-in-out infinite alternate; transform-origin:center}
+.motif-drift{animation:motifDrift 22s linear infinite alternate; transform-origin:center}
+@keyframes motifFloat{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(0,-14px,0) scale(1.02)}}
+@keyframes motifDrift{0%{transform:translate3d(-12px,0,0)}100%{transform:translate3d(14px,-10px,0)}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .motif-float,.motif-drift,*{animation:none!important;transition:none!important}
+}
+.wrap{position:relative; z-index:1; max-width:1160px; margin:0 auto; padding:0 20px}
+.model-ribbon{
+  position:relative; z-index:2;
+  background:var(--s2); border-bottom:1px solid var(--border);
+  font-size:0.82rem; color:var(--muted); padding:8px 16px; text-align:center;
+}
+.model-ribbon strong{color:var(--ink)}
+header.site-hd{
+  position:sticky; top:0; z-index:30;
+  background:color-mix(in srgb, var(--s1) 88%, transparent);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.hd-inner{
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  min-height:68px; padding:10px 0;
+}
+.brand-slot{display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--ink)}
+.logo-box{
+  width:42px; height:42px; border-radius:10px; flex-shrink:0;
+  border:1.5px dashed var(--accent); background:var(--accent-soft);
+  display:grid; place-items:center; font-weight:800; font-size:0.72rem; color:var(--accent);
+  letter-spacing:0.04em;
+}
+.brand-text strong{display:block; font-size:0.98rem; line-height:1.15}
+.brand-text span{display:block; font-size:0.76rem; color:var(--muted)}
+nav.top-nav{display:flex; align-items:center; gap:20px}
+nav.top-nav a{
+  text-decoration:none; color:var(--muted); font-size:0.9rem; font-weight:500;
+  transition:color .2s var(--ease-out);
+}
+nav.top-nav a:hover,nav.top-nav a:focus-visible{color:var(--ink)}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:12px 20px; border-radius:10px; font-weight:600; font-size:0.93rem;
+  text-decoration:none; cursor:pointer; border:1px solid transparent;
+  transition:transform .2s var(--ease-out), opacity .2s var(--ease-out);
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{
+  outline:2px solid var(--accent); outline-offset:3px;
+}
+.btn-primary{background:var(--accent); color:var(--accent-ink)}
+.btn-secondary{background:var(--s1); color:var(--ink); border-color:var(--border-strong)}
+section{padding:var(--section-py) 0; position:relative; z-index:1}
+.hero{padding-top:clamp(2.4rem,5vw,4.6rem)}
+.hero-grid{
+  display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.9fr);
+  gap:clamp(24px,4vw,48px); align-items:center;
+}
+.kicker{
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:0.78rem; font-weight:700; letter-spacing:0.11em; text-transform:uppercase;
+  color:var(--accent); background:var(--accent-soft); padding:6px 12px; border-radius:999px;
+  margin-bottom:18px;
+}
+h1{
+  font-family:'Fraunces',Georgia,serif; font-size:var(--text-hero);
+  line-height:1.06; letter-spacing:-0.03em; text-wrap:balance; margin:0 0 18px;
+}
+.hero-sub{max-width:58ch; color:var(--muted); margin:0 0 26px; text-wrap:pretty}
+.cta-row{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:24px}
+.trust-row{display:flex; flex-wrap:wrap; gap:8px}
+.trust-pill{
+  font-size:0.82rem; font-weight:500; color:var(--ink);
+  background:var(--s1); border:1px solid var(--border); padding:6px 12px; border-radius:999px;
+}
+.hero-card{
+  background:var(--s1); border:1px solid var(--border); border-radius:18px;
+  padding:24px; display:flex; flex-direction:column; gap:16px;
+}
+.hero-card-tag{
+  font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent);
+}
+.placeholder-list{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+.placeholder-list li{
+  background:var(--s2); border:1px solid var(--border); border-radius:10px; padding:11px 14px;
+  font-size:0.88rem;
+}
+.placeholder-list strong{display:block; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-bottom:2px}
+.sec-head{max-width:64ch; margin-bottom:28px}
+h2{
+  font-family:'Fraunces',Georgia,serif; font-size:var(--text-h2);
+  line-height:1.12; letter-spacing:-0.025em; text-wrap:balance; margin:0 0 10px;
+}
+.sec-head p{margin:0; color:var(--muted)}
+.bento-grid{
+  display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:16px;
+}
+.bento-card{
+  grid-column:span 5; background:var(--s1); border:1px solid var(--border);
+  border-radius:16px; padding:24px;
+}
+.bento-card.wide{grid-column:span 7}
+.card-num{
+  display:inline-block; font-size:0.78rem; font-weight:700; color:var(--accent);
+  font-variant-numeric:tabular-nums; margin-bottom:10px;
+}
+.bento-card h3{margin:0 0 8px; font-size:1.15rem; line-height:1.25}
+.bento-card p{margin:0; color:var(--muted); max-width:56ch}
+.sim-box{
+  background:var(--s1); border:1px solid var(--border-strong); border-radius:20px;
+  padding:clamp(20px,3.2vw,34px);
+  display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr); gap:24px;
+}
+.sim-group{margin-bottom:18px}
+.sim-group:last-child{margin-bottom:0}
+.sim-label{font-weight:700; font-size:0.9rem; margin-bottom:10px}
+.chip-row{display:flex; flex-wrap:wrap; gap:8px}
+.chip{
+  font-family:inherit; font-size:0.86rem; font-weight:500;
+  padding:9px 14px; border-radius:10px; cursor:pointer;
+  background:var(--s2); color:var(--ink); border:1px solid var(--border);
+  transition:transform .15s var(--ease-out), background .15s;
+}
+.chip.active{background:var(--accent); color:var(--accent-ink); border-color:var(--accent); font-weight:600}
+.sim-result{
+  background:var(--s2); border:1px solid var(--border); border-radius:14px;
+  padding:20px; display:flex; flex-direction:column; justify-content:space-between; gap:16px;
+}
+.sim-metric{
+  font-size:clamp(1.65rem,1.2rem + 1.4vw,2.2rem); font-weight:800; color:var(--accent);
+  font-variant-numeric:tabular-nums; line-height:1.1;
+}
+.sim-note{font-size:0.82rem; color:var(--muted); margin:4px 0 0}
+.sim-preview{
+  background:var(--s1); border:1px solid var(--border); border-radius:10px;
+  padding:12px; font-size:0.85rem; color:var(--ink); white-space:pre-line;
+}
+.steps-list{
+  list-style:none; margin:0; padding:0;
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px;
+}
+.step-item{
+  background:var(--s1); border:1px solid var(--border); border-radius:14px; padding:20px;
+}
+.step-idx{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:32px; height:32px; border-radius:8px; background:var(--accent-soft);
+  color:var(--accent); font-weight:800; font-size:0.84rem; margin-bottom:10px;
+  font-variant-numeric:tabular-nums;
+}
+.step-item p{margin:6px 0 0; color:var(--muted); font-size:0.9rem}
+.info-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px}
+.info-card{background:var(--s1); border:1px solid var(--border); border-radius:16px; padding:24px}
+.info-card h3{margin:0 0 12px; font-size:1.12rem}
+.faq-list{display:grid; gap:10px}
+details.faq{
+  background:var(--s1); border:1px solid var(--border); border-radius:12px; padding:14px 16px;
+}
+details.faq summary{cursor:pointer; font-weight:600; list-style:none}
+details.faq p{margin:10px 0 0; color:var(--muted); font-size:0.92rem}
+footer.site-ft{
+  position:relative; z-index:1; border-top:1px solid var(--border);
+  background:var(--s1); padding:28px 0 36px; font-size:0.84rem; color:var(--muted);
+}
+.ft-row{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px}
+.ft-link{
+  background:none; border:1px solid var(--border-strong); color:var(--ink);
+  padding:6px 12px; border-radius:8px; cursor:pointer; font-family:inherit; font-size:0.82rem;
+}
+dialog.terms-dlg{
+  max-width:520px; width:calc(100% - 32px); border:1px solid var(--border-strong);
+  border-radius:16px; background:var(--s1); color:var(--ink); padding:24px;
+}
+dialog.terms-dlg::backdrop{background:rgba(0,0,0,0.55)}
+@media (max-width:900px){
+  nav.top-nav{display:none}
+  .hero-grid,.sim-box,.info-grid{grid-template-columns:1fr}
+  .bento-card,.bento-card.wide{grid-column:span 12}
+  .steps-list{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){
+  .steps-list{grid-template-columns:1fr}
+  .hd-inner .btn{padding:9px 13px; font-size:0.84rem}
+  .cta-row .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="propus-shield-wm" aria-hidden="true"></div>
+<svg class="bg-motif" aria-hidden="true" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g class="motif-float" stroke="#B45309" stroke-opacity="0.14" stroke-width="1.5">
+    <path d="M-20 320Q180 250 380 320T780 320T1220 320"/>
+    <path d="M-20 370Q200 300 400 370T800 370T1220 370" stroke-opacity="0.09"/>
+    <rect x="860" y="100" width="90" height="36" rx="18" transform="rotate(-18 860 100)"/>
+    <circle cx="180" cy="180" r="46" stroke-opacity="0.09"/>
+    <circle cx="1010" cy="540" r="64" stroke-opacity="0.09"/>
+  </g>
+</svg>
+<div class="model-ribbon">
+  <strong>MODELO BASE DE SITE · NICHO: Padarias e Confeitarias</strong> — Esqueleto pronto para clonar com logo oficial, fotos reais e horários do Google Business Profile.
+</div>
+<header class="site-hd">
+  <div class="wrap hd-inner">
+    <a class="brand-slot" href="#topo">
+      <span class="logo-box">LOGO</span>
+      <span class="brand-text">
+        <strong>[NOME DA EMPRESA]</strong>
+        <span>Padarias e Confeitarias · [CIDADE/UF]</span>
+      </span>
+    </a>
+    <nav class="top-nav" aria-label="Navegação principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#simulador">Simulador</a>
+      <a href="#processo">Como funciona</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-primary" href="#simulador" data-track="cta-header-simulador">Pedir orçamento</a>
+  </div>
+</header>
+
+<main id="topo">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="kicker">PADARIA ARTESANAL E CONFEITARIA</div>
+        <h1>Pães fresquinhos toda hora e encomendas feitas com carinho</h1>
+        <p class="hero-sub">Fornadas quentinhas ao longo do dia, bolos artesanais, salgados e kits de coffee break sob encomenda para festas e empresas.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#simulador" data-track="cta-hero-primary">Montar solicitação agora</a>
+          <a class="btn btn-secondary" href="#servicos" data-track="cta-hero-secondary">Ver serviços</a>
+        </div>
+        <div class="trust-row"><span class="trust-pill">Fornadas diárias</span><span class="trust-pill">Encomendas sob medida</span><span class="trust-pill">Retirada ou entrega local</span></div>
+      </div>
+      <aside class="hero-card" aria-label="Campos de personalização do cliente">
+        <span class="hero-card-tag">Checklist de personalização do cliente</span>
+        <ul class="placeholder-list">
+          <li><strong>Identidade visual</strong>[LOGO REAL DA EMPRESA] + paleta oficial verificada</li>
+          <li><strong>Atendimento direto</strong>[WHATSAPP +55 (XX) XXXXX-XXXX] · [CIDADE/UF]</li>
+          <li><strong>Horário de funcionamento</strong>A confirmar pelo Google Business Profile da empresa</li>
+          <li><strong>Rastreamento de conversão</strong>Ganchos GA4 / Google Ads prontos nos CTAs</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Soluções pensadas para o dia a dia do cliente</h2>
+        <p>Estrutura modular para apresentar a oferta principal com clareza em 3 segundos, sem texto inflado.</p>
+      </div>
+      <div class="bento-grid"><article class="bento-card wide">
+          <span class="card-num">01</span>
+          <h3>Pães e Fornadas do Dia</h3>
+          <p>Pão francês crocante, pães artesanais, cucas e folhados saindo quentinhos.</p>
+        </article><article class="bento-card">
+          <span class="card-num">02</span>
+          <h3>Bolos e Tortas sob Encomenda</h3>
+          <p>Sabores clássicos e especiais preparados sob medida para sua comemoração.</p>
+        </article><article class="bento-card">
+          <span class="card-num">03</span>
+          <h3>Salgados e Kits Festa</h3>
+          <p>Cento de salgados assados e fritos com preparo na hora marcada.</p>
+        </article><article class="bento-card wide">
+          <span class="card-num">04</span>
+          <h3>Coffee Break Corporativo</h3>
+          <p>Bandejas completas para reuniões, treinamentos e eventos empresariais.</p>
+        </article></div>
+    </div>
+  </section>
+
+  <section id="simulador">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Montador de Encomenda e Coffee Break</h2>
+        <p>Monte sua combinação de bolo, salgados ou coffee break para enviar o pedido pronto no WhatsApp.</p>
+      </div>
+      <div class="sim-box">
+        <div><div class="sim-group">
+          <div class="sim-label">1. Tipo de encomenda</div>
+          <div class="chip-row" role="group" aria-label="Tipo de encomenda"><button type="button" class="chip active" data-group="tipo" data-idx="0" data-val="Bolo de aniversário" aria-pressed="true">Bolo de aniversário</button><button type="button" class="chip" data-group="tipo" data-idx="1" data-val="Kit festá (bolo + salgados)" aria-pressed="false">Kit festá (bolo + salgados)</button><button type="button" class="chip" data-group="tipo" data-idx="2" data-val="Coffee break empresarial" aria-pressed="false">Coffee break empresarial</button><button type="button" class="chip" data-group="tipo" data-idx="3" data-val="Cestá de café da manhã" aria-pressed="false">Cestá de café da manhã</button></div>
+        </div><div class="sim-group">
+          <div class="sim-label">2. Quantidade de pessoas</div>
+          <div class="chip-row" role="group" aria-label="Quantidade de pessoas"><button type="button" class="chip active" data-group="padrão" data-idx="0" data-val="Até 15 pessoas" aria-pressed="true">Até 15 pessoas</button><button type="button" class="chip" data-group="padrão" data-idx="1" data-val="15 a 30 pessoas" aria-pressed="false">15 a 30 pessoas</button><button type="button" class="chip" data-group="padrão" data-idx="2" data-val="30 a 60 pessoas" aria-pressed="false">30 a 60 pessoas</button></div>
+        </div><div class="sim-group">
+          <div class="sim-label">3. Preferência principal</div>
+          <div class="chip-row" role="group" aria-label="Preferência principal"><button type="button" class="chip active" data-group="área" data-idx="0" data-val="Clássicos tradicionais" aria-pressed="true">Clássicos tradicionais</button><button type="button" class="chip" data-group="área" data-idx="1" data-val="Linhá gourmet / especial" aria-pressed="false">Linhá gourmet / especial</button><button type="button" class="chip" data-group="área" data-idx="2" data-val="Opções leves / integrais" aria-pressed="false">Opções leves / integrais</button><button type="button" class="chip" data-group="área" data-idx="3" data-val="Misto variado" aria-pressed="false">Misto variado</button></div>
+        </div></div>
+        <div class="sim-result">
+          <div>
+            <div class="hero-card-tag">Resumo interativo</div>
+            <div class="sim-metric" id="simVal">—</div>
+            <p class="sim-note">Estimativa ilustrativa — confirme prazos e valores reais diretamente com [NOME DA EMPRESA].</p>
+          </div>
+          <div class="sim-preview" id="simMsg"></div>
+          <a class="btn btn-primary" id="simWaBtn" href="#contato" target="_blank" rel="noopener" data-track="cta-simulador-whatsapp">Enviar resumo no WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="processo">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Como funciona o atendimento</h2>
+        <p>Fluxo simples e previsível do primeiro contato até a entrega.</p>
+      </div>
+      <ol class="steps-list"><li class="step-item">
+          <span class="step-idx">01</span>
+          <div><strong>Etapa 1</strong><p>Escolhá os itens no montador abaixo</p></div>
+        </li><li class="step-item">
+          <span class="step-idx">02</span>
+          <div><strong>Etapa 2</strong><p>Confirme data e horário de retirada</p></div>
+        </li><li class="step-item">
+          <span class="step-idx">03</span>
+          <div><strong>Etapa 3</strong><p>Preparamos tudo fresco no dia</p></div>
+        </li><li class="step-item">
+          <span class="step-idx">04</span>
+          <div><strong>Etapa 4</strong><p>Retire sem fila ou receba no local</p></div>
+        </li></ol>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="wrap info-grid">
+      <div class="info-card">
+        <h3>Contato e horários</h3>
+        <ul class="placeholder-list">
+          <li><strong>Empresa</strong>[NOME DA EMPRESA] — [ENDEREÇO REAL, CIDADE/UF]</li>
+          <li><strong>WhatsApp oficial</strong>[+55 (XX) XXXXX-XXXX] (substituir na ativação)</li>
+          <li><strong>Horário de funcionamento</strong>A confirmar pelo Google Business Profile da empresa (nunca inventado)</li>
+          <li><strong>Cobertura</strong>[REGIÃO DE ATENDIMENTO]</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Perguntas frequentes</h3>
+        <div class="faq-list">
+          <details class="faq" open>
+            <summary>Como funciona o orçamento pelo WhatsApp?</summary>
+            <p>Use o simulador acima para enviar seu resumo pronto. A equipe responde com confirmação de prazo e condições reais.</p>
+          </details>
+          <details class="faq">
+            <summary>Os valores e prazos do simulador são definitivos?</summary>
+            <p>Não. São referências ilustrativas para organizar seu pedido antes da avaliação técnica ou comercial da empresa.</p>
+          </details>
+          <details class="faq">
+            <summary>Qual é o horário de atendimento?</summary>
+            <p>Horário a confirmar pelo Perfil da Empresa no Google (Google Business Profile) antes da publicação para o cliente.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-ft">
+  <div class="wrap ft-row">
+    <div>© 2026 Propus · Ricardo Rückert · <a href="https://propus.ia.br" style="color:inherit">propus.ia.br</a> — Lei 9.610/98 · Reprodução proibida</div>
+    <button type="button" class="ft-link" id="openTerms">Termos da prévia</button>
+  </div>
+</footer>
+
+<dialog class="terms-dlg" id="termsDlg" aria-labelledby="termsTitle">
+  <h3 id="termsTitle" style="margin-top:0">Termos da prévia</h3>
+  <p style="font-size:0.9rem;color:var(--muted)">Este arquivo é um esqueleto modelo autoral da Propus para demonstração de estrutura e usabilidade. Todos os campos entre colchetes e estimativas são ilustrativos e devem ser substituídos por dados verificados do cliente antes de qualquer publicação comercial. Protegido pela Lei 9.610/98.</p>
+  <button type="button" class="btn btn-primary" id="closeTerms" style="margin-top:8px">Fechar</button>
+</dialog>
+
+<script>
+(function(){
+  var cfg = {"nicho": "Padarias e Confeitarias", "unit": "h de antecedência recomendada (ilustrativo)", "base": [24, 36, 24, 12], "fields": ["tipo", "padrão", "área"]};
+  var sel = {};
+  var selIdx = {};
+  cfg.fields.forEach(function(f){ selIdx[f] = 0; });
+  document.querySelectorAll('.chip.active').forEach(function(b){
+    sel[b.dataset.group] = b.dataset.val;
+    selIdx[b.dataset.group] = Number(b.dataset.idx || 0);
+  });
+  function updateSim(){
+    var f0 = cfg.fields[0], f1 = cfg.fields[1], f2 = cfg.fields[2];
+    var base = cfg.base[selIdx[f0] || 0] || 10;
+    var mult = 1 + (selIdx[f1] || 0) * 0.25 + (selIdx[f2] || 0) * 0.2;
+    var est = Math.max(1, Math.round(base * mult));
+    var valEl = document.getElementById('simVal');
+    if (valEl) valEl.textContent = '~' + est + ' ' + cfg.unit;
+    var msg = 'Olá! Vim pelo site de [NOME DA EMPRESA] (' + cfg.nicho + ').\n'
+      + '• ' + (sel[f0] || '') + '\n'
+      + '• ' + (sel[f1] || '') + '\n'
+      + '• ' + (sel[f2] || '') + '\n'
+      + 'Gostaria de confirmar prazo e orçamento reais.';
+    var msgEl = document.getElementById('simMsg');
+    if (msgEl) msgEl.textContent = msg;
+    var wa = document.getElementById('simWaBtn');
+    if (wa) wa.href = 'https://wa.me/5500000000000?text=' + encodeURIComponent(msg);
+  }
+  document.querySelectorAll('.chip').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var g = btn.dataset.group;
+      document.querySelectorAll('.chip[data-group="' + g + '"]').forEach(function(o){
+        o.classList.remove('active');
+        o.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+      sel[g] = btn.dataset.val;
+      selIdx[g] = Number(btn.dataset.idx || 0);
+      updateSim();
+    });
+  });
+  updateSim();
+  var dlg = document.getElementById('termsDlg');
+  var op = document.getElementById('openTerms');
+  var cl = document.getElementById('closeTerms');
+  if (op && dlg) op.addEventListener('click', function(){ dlg.showModal(); });
+  if (cl && dlg) cl.addEventListener('click', function(){ dlg.close(); });
+})();
+</script>
+<script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
+</body>
+</html>

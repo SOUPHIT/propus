@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%2338BDF8' font-family='sans-serif' font-size='18' font-weight='800'%3EP%3C/text%3E%3C/svg%3E">
+<meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
+<meta name="copyright" content="© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98">
+<title>Biblioteca de Modelos por Nicho · Propus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
+<!-- propus-shield-v1 -->
+<style id="propus-shield-v1-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable],[contenteditable] *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EPR%C3%89VIA EXCLUSIVA %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important;display:block!important}@media print{body>*{display:none!important}body::before{content:"PRÉVIA EXCLUSIVA PROTEGIDA · © 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida."!important;display:block!important;position:static!important;inset:auto!important;opacity:1!important;background:none!important;padding:48px;font:600 16px/1.6 system-ui,sans-serif;color:#111;text-align:center}}</style>
+<style>
+:root{
+  --bg:#0B0F17; --s1:#131A26; --s2:#1B2434; --ink:#F8FAFC; --muted:#94A3B8;
+  --accent:#38BDF8; --accent-ink:#0B0F17; --border:rgba(255,255,255,0.11);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  background:radial-gradient(900px 500px at 85% -10%, rgba(56,189,248,0.14), transparent 65%), var(--bg);
+  color:var(--ink); line-height:1.55; overflow-x:hidden;
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.wrap{max-width:1200px; margin:0 auto; padding:32px 20px 56px}
+.kicker{font-size:0.76rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent)}
+h1{font-family:'Fraunces',Georgia,serif; font-size:clamp(1.9rem,1.2rem + 2.5vw,3rem); margin:8px 0 10px; line-height:1.1}
+.sub{color:var(--muted); max-width:66ch; margin:0 0 22px}
+.stats{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px}
+.stat-pill{background:var(--s1); border:1px solid var(--border); border-radius:999px; padding:7px 14px; font-size:0.84rem; font-weight:600}
+.search-bar{
+  width:100%; max-width:420px; padding:11px 14px; border-radius:10px;
+  border:1px solid var(--border); background:var(--s1); color:var(--ink);
+  font-family:inherit; font-size:0.93rem; margin-bottom:24px;
+}
+.grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+.n-card{
+  background:var(--s1); border:1px solid var(--border); border-radius:16px;
+  padding:20px; display:flex; flex-direction:column; gap:10px;
+}
+.n-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.swatch{width:14px; height:14px; border-radius:999px; display:inline-block}
+.n-count{font-size:0.78rem; color:var(--muted); font-variant-numeric:tabular-nums}
+.n-card h2{margin:0; font-size:1.1rem; line-height:1.25}
+.n-kicker{margin:0; font-size:0.72rem; letter-spacing:0.06em; color:var(--accent); font-weight:700}
+.n-desc{margin:0; font-size:0.84rem; color:var(--muted); flex:1}
+.n-links{display:flex; gap:8px; margin-top:6px}
+.btn-m{
+  flex:1; text-align:center; text-decoration:none; font-size:0.84rem; font-weight:700;
+  padding:10px 12px; border-radius:10px;
+}
+.btn-m.pri{background:var(--accent); color:var(--accent-ink)}
+.btn-m.sec{background:var(--s2); color:var(--ink); border:1px solid var(--border)}
+footer{border-top:1px solid var(--border); margin-top:40px; padding-top:20px; font-size:0.82rem; color:var(--muted)}
+@media (max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="propus-shield-wm" aria-hidden="true"></div>
+<div class="wrap">
+  <div class="kicker">BIBLIOTECA INTERNA DE MODELOS · PROPUS</div>
+  <h1>Esqueletos de Site e Cockpit Base por Nicho</h1>
+  <p class="sub">Ponto de partida pronto para clonar e personalizar por cliente — Sites Refinados v2.1 + Interação por Nicho v1 + Cockpits Empresariais Mobile-First. Nenhum dado real de empresa está exposto nestes modelos.</p>
+  <div class="stats">
+    <span class="stat-pill">18 nichos mapeados</span>
+    <span class="stat-pill">5.818 empresas aptas</span>
+    <span class="stat-pill">5.854 empresas na base</span>
+    <span class="stat-pill">36 modelos prontos (18 sites + 18 cockpits)</span>
+  </div>
+  <input type="search" id="nSearch" class="search-bar" placeholder="Filtrar nicho..." aria-label="Filtrar nicho">
+  <div class="grid" id="nGrid"><article class="n-card" data-name="construtoras e incorporadoras construtoras-incorporadoras">
+          <div class="n-top">
+            <span class="swatch" style="background:#B45309" aria-hidden="true"></span>
+            <span class="n-count">1688 aptas · 1691 total</span>
+          </div>
+          <h2>Construtoras e Incorporadoras</h2>
+          <p class="n-kicker">CONSTRUÇÃO CIVIL E INCORPORAÇÃO</p>
+          <p class="n-desc">Interação: Simulador de Obra e Cronograma · Cockpit: Obras Ativas, Avanco Fisico Médio</p>
+          <div class="n-links">
+            <a class="btn-m pri" href="./construtoras-incorporadoras/site/">Esqueleto de Site</a>
+            <a class="btn-m sec" href="./construtoras-incorporadoras/cockpit/">Cockpit Base</a>
+          </div>
+        </article><article class="n-card" data-name="engenharia civil e projetos engenharia-civil">
+          <div class="n-top">
+            <span class="swatch" style="background:#1D4ED8" aria-hidden="true"></span>
+            <span class="n-count">842 aptas · 842 total</span>
+          </div>
+          <h2>Engenharia Civil e Projetos</h2>
+          <p class="n-kicker">ENGENHARIA CIVIL E PROJETOS TÉCNICOS</p>
+          <p class="n-desc">Interação: Configurador de Escopo de Engenharia · Cockpit: Projetos em Andamento, Entregas no Prazo</p>
+          <div class="n-links">
+            <a class="btn-m pri" href="./engenharia-civil/site/">Esqueleto de Site</a>
+            <a class="btn-m sec" href="./engenharia-civil/cockpit/">Cockpit Base</a>
+          </div>
+        </article><article class="n-card" data-name="arquitetura arquitetura">
+          <div class="n-top">
+            <span class="swatch" style="background:#7C5A3B" aria-hidden="true"></span>
+            <span class="n-count">836 aptas · 838 total</span>
+          </div>
+          <h2>Arquitetura</h2>
+          <p class="n-kicker">ARQUITETURA AUTORAL E FUNCIONAL</p>
+          <p class="n-desc">Interação: Montador de Briefing Arquitetônico · Cockpit: Projetos em Estudo, Aprovações Pendentes</p>
+          <div class="n-links">
+            <a class="btn-m pri" href="./arquitetura/site/">Esqueleto de Site</a>
+            <a class="btn-m sec" href="./arquitetura/cockpit/">Cockpit Base</a>
+          </div>
+        </article><article class="n-card" data-name="arquitetura e engenharia arquitetura-engenharia">
+          <div class="n-top">
+            <span class="swatch" style="background:#0F766E" aria-hidden="true"></span>
+            <span class="n-count">586 aptas · 586 total</span>
+          </div>
+          <h2>Arquitetura e Engenharia</h2>
+          <p class="n-kicker">ARQUITETURA E ENGENHARIA INTEGRADAS</p>
+          <p class="n-desc">Interação: Simulador de Projeto Integrado · Cockpit: Projetos Integrados, Conflitos Resolvidos</p>
+          <div class="n-links">
+            <a class="btn-m pri" href="./arquitetura-engenharia/site/">Esqueleto de Site</a>
+            <a class="btn-m sec" href="./arquitetura-engenharia/cockpit/">Cockpit Base</a>
+          </div>
+        </article><article class="n-card" data-name="farmácias e drogarias farmacias">
+          <div class="n-top">
+            <span class="swatch" style="background:#047857" aria-hidden="true"></span>
+            <span class="n-count">322 aptas · 323 total</span>
+          </div>
+          <h2>Farmácias e Drogarias</h2>
+          <p class="n-kicker">FARMÁCIA, SAÚDE E ATENDIMENTO RÁPIDO</p>
+          <p class="n-desc">Interação: Montador Rápido de Atendimento · Cockpit: Vendas do Dia (Ex.), Pedidos WhatsApp</p>
+          <div class="n-links">
+            <a class="btn-m pri" href="./farmacias/site/">Esqueleto de Site</a>
+            <a class="btn-m sec" href="./farmacias/cockpit/">Cockpit Base</a>
+          </div>
+        </article><article class="n-card" data-name="padarias e confeitarias padarias-confeitarias">
+          <div class="n-top">
+            <span class="swatch" style="background:#B45309" aria-hidden="true"></span>
+            <span class="n-count">249 aptas · 249 total</span>
+          </div>
+          <h2>Padarias e Confeitarias</h2>
+          <p class="n-kicker">PADARIA ARTESANAL E CONFEITARIA</p>
+          <p class="n-desc">Interação: Montador de Encomenda e Coffee Break · Cockpit: Faturamento Hoje (Ex.), Encomendas do Dia</p>
+          <div class="n-links">
+            <a class="btn-m pri" href="./padarias-confeitarias/site/">Esqueleto de Site</a>
+            <a class="btn-m sec" href="./padarias-confeitarias/cockpit/">Cockpit Base</a>
+          </div>
+        </article><article class="n-card" data-name="supermercados e mercados supermercados-mercados">
+          <div class="n-top">
+            <span class="swatch" style="background:#15803D" aria-hidden="true"></span>
+            <span class="n-count">238 aptas · 240 total</span>
+          </div>
+          <h2>Supermercados e Mercados</h2>
+          <p class="n-kicker">SUPERMERCADO E ABASTECIMENTO LOCAL</p>
+          <p class="n-desc">Interação: Montador de Lista de Compras da Semana · Cockpit: Vendas Hoje (Ex.), Ticket Médio</p>
+          <div class="n-links">
+            <a class="btn-m pri" href="./supermercados-mercados/site/">Esqueleto de Site</a>
+            <a class="btn-m sec" href="./supermercados-mercados/cockpit/">Cockpit Base</a>
+          </div>
+        </article><article class="n-card" data-name="restaurantes e alimentação restaurantes-alimentacao">
+          <div class="n-top">
+            <span class="swatch" style="background:#D97706" aria-hidden="true"></span>
+            <span class="n-count">197 aptas · 202 total</span>
+          </div>
+          <h2>Restaurantes e Alimentação</h2>
+          <p class="n-kicker">GASTRONOMIA E ATENDIMENTO DE EXCELÊNCIA</p>
+          <p class="n-desc">Interação: Simulador de Reserva ou Pedido de Grupo · Cockpit: Pedidos / Mesas Hoje, Tempo Médio Cozinha</p>
+          <div class="n-links">
+            <a class="btn-m pri" href="./restaurantes-alimentacao/site/">Esqueleto de Site</a>
+            <a class="btn-m sec" href="./restaurantes-alimentacao/cockpit/">Cockpit Base</a>
+          </div>
+        </article><article class="n-card" data-name="design de interiores e móveis design-interiores">
+          <div class="n-top">
+            <span class="swatch" style="background:#9A6B42" aria-hidden="true"></span>
+            <span class="n-count">167 aptas · 167 total</span>
+          </div>
+          <h2>Design de Interiores e Móveis</h2>
+          <p class="n-kicker">DESIGN DE INTERIORES E MARCENARIA</p>
+          <p class="n-desc">Interação: Configurador de Ambiente Sob Medida · Cockpit: Ambientes em Projeto, Montagens na Semana</p>
+          <div class="n-links">
+            <a class="btn-m pri" href="./design-interiores/site/">Esqueleto de Site</a>
+            <a class="btn-m sec" href="./design-interiores/cockpit/">Cockpit Base</a>
+          </div>
+        </article><article class="n-card" data-name="indústria, metalurgia e usinagem industria-metalurgia">
+          <div class="n-top">
+            <span class="swatch" style="background:#F59E0B" aria-hidden="true"></span>
+            <span class="n-count">139 aptas · 149 total</span>
+          </div>
+          <h2>Indústria, Metalurgia e Usinagem</h2>
+          <p class="n-kicker">INDÚSTRIA, METALURGIA E USINAGEM DE PRECISÃO</p>
+          <p class="n-desc">Interação: Configurador de Peças e Lotes Industriais · Cockpit: OEE / Eficiência Linha, Ordens em Fabricação</p>
+          <div class="n-links">
+            <a class="btn-m pri" href="./industria-metalurgia/site/">Esqueleto de Site</a>
+            <a class="btn-m sec" href="./industria-metalurgia/cockpit/">Cockpit Base</a>
+          </div>
+        </article><article class="n-card" data-name="varejo, moda e comércio local varejo-moda-comercio">
+          <div class="n-top">
+            <span class="swatch" style="background:#4338CA" aria-hidden="true"></span>
+            <span class="n-count">95 aptas · 96 total</span>
+          </div>
+          <h2>Varejo, Moda e Comércio Local</h2>
+          <p class="n-kicker">COMÉRCIO LOCAL E ATENDIMENTO CONSULTIVO</p>
+          <p class="n-desc">Interação: Montador de Consulta e Reserva Rápida · Cockpit: Vendas do Dia (Ex.), Ticket Médio</p>
+          <div class="n-links">
+            <a class="btn-m pri" href="./varejo-moda-comercio/site/">Esqueleto de Site</a>
+            <a class="btn-m sec" href="./varejo-moda-comercio/cockpit/">Cockpit Base</a>
+          </div>
+        </article><article class="n-card" data-name="outros segmentos empresariais outros">
+          <div class="n-top">
+            <span class="swatch" style="background:#2563EB" aria-hidden="true"></span>
+            <span class="n-count">92 aptas · 95 total</span>
+          </div>
+          <h2>Outros Segmentos Empresariais</h2>
+          <p class="n-kicker">SOLUÇÕES EMPRESARIAIS E SERVIÇOS ESPECIALIZADOS</p>
+          <p class="n-desc">Interação: Configurador Rápido de Orçamento · Cockpit: Demandas Ativas (Ex.), Orçamentos em Aberto</p>
+          <div class="n-links">
+            <a class="btn-m pri" href="./outros/site/">Esqueleto de Site</a>
+            <a class="btn-m sec" href="./outros/cockpit/">Cockpit Base</a>
+          </div>
+        </article><article class="n-card" data-name="automotivo, oficinas e concessionárias automotivo-oficinas">
+          <div class="n-top">
+            <span class="swatch" style="background:#E11D48" aria-hidden="true"></span>
+            <span class="n-count">88 aptas · 92 total</span>
+          </div>
+          <h2>Automotivo, Oficinas e Concessionárias</h2>
+          <p class="n-kicker">CENTRO AUTOMOTIVO, OFICINA E PEÇAS</p>
+          <p class="n-desc">Interação: Simulador de Revisão e Agendamento · Cockpit: OS Abertas Hoje, Aguardando Aprovação</p>
+          <div class="n-links">
+            <a class="btn-m pri" href="./automotivo-oficinas/site/">Esqueleto de Site</a>
+            <a class="btn-m sec" href="./automotivo-oficinas/cockpit/">Cockpit Base</a>
+          </div>
+        </article><article class="n-card" data-name="transporte e logística logistica-transporte">
+          <div class="n-top">
+            <span class="swatch" style="background:#0EA5E9" aria-hidden="true"></span>
+            <span class="n-count">86 aptas · 90 total</span>
+          </div>
+          <h2>Transporte e Logística</h2>
+          <p class="n-kicker">TRANSPORTE RODOVIÁRIO E LOGÍSTICA</p>
+          <p class="n-desc">Interação: Simulador de Cotação de Frete e Rota · Cockpit: Entregas no Prazo (OTIF), Veículos em Rota</p>
+          <div class="n-links">
+            <a class="btn-m pri" href="./logistica-transporte/site/">Esqueleto de Site</a>
+            <a class="btn-m sec" href="./logistica-transporte/cockpit/">Cockpit Base</a>
+          </div>
+        </article><article class="n-card" data-name="saúde, clínicas e odontologia saude-clinicas">
+          <div class="n-top">
+            <span class="swatch" style="background:#0284C7" aria-hidden="true"></span>
+            <span class="n-count">60 aptas · 61 total</span>
+          </div>
+          <h2>Saúde, Clínicas e Odontologia</h2>
+          <p class="n-kicker">SAÚDE, CLÍNICA E ATENDIMENTO HUMANIZADO</p>
+          <p class="n-desc">Interação: Agendador Guiado de Consulta · Cockpit: Agenda Hoje (Ex.), Confirmações WhatsApp</p>
+          <div class="n-links">
+            <a class="btn-m pri" href="./saude-clinicas/site/">Esqueleto de Site</a>
+            <a class="btn-m sec" href="./saude-clinicas/cockpit/">Cockpit Base</a>
+          </div>
+        </article><article class="n-card" data-name="contabilidade, advocacia e consultoria servicos-profissionais">
+          <div class="n-top">
+            <span class="swatch" style="background:#1E3A8A" aria-hidden="true"></span>
+            <span class="n-count">59 aptas · 59 total</span>
+          </div>
+          <h2>Contabilidade, Advocacia e Consultoria</h2>
+          <p class="n-kicker">CONTABILIDADE, JURÍDICO E CONSULTORIA</p>
+          <p class="n-desc">Interação: Triagem Rápida de Demanda Consultiva · Cockpit: Clientes em Carteira, Obrigações / Prazos Sem.</p>
+          <div class="n-links">
+            <a class="btn-m pri" href="./servicos-profissionais/site/">Esqueleto de Site</a>
+            <a class="btn-m sec" href="./servicos-profissionais/cockpit/">Cockpit Base</a>
+          </div>
+        </article><article class="n-card" data-name="hotéis, pousadas e turismo hoteis-hospedagem">
+          <div class="n-top">
+            <span class="swatch" style="background:#0F766E" aria-hidden="true"></span>
+            <span class="n-count">49 aptas · 49 total</span>
+          </div>
+          <h2>Hotéis, Pousadas e Turismo</h2>
+          <p class="n-kicker">HOTELARIA, POUSADA E HOSPITALIDADE</p>
+          <p class="n-desc">Interação: Simulador de Estadia e Disponibilidade · Cockpit: Taxa de Ocupação Hoje, Check-ins Previstos</p>
+          <div class="n-links">
+            <a class="btn-m pri" href="./hoteis-hospedagem/site/">Esqueleto de Site</a>
+            <a class="btn-m sec" href="./hoteis-hospedagem/cockpit/">Cockpit Base</a>
+          </div>
+        </article><article class="n-card" data-name="materiais de construção e ferragens materiais-construcao">
+          <div class="n-top">
+            <span class="swatch" style="background:#C2410C" aria-hidden="true"></span>
+            <span class="n-count">25 aptas · 25 total</span>
+          </div>
+          <h2>Materiais de Construção e Ferragens</h2>
+          <p class="n-kicker">MATERIAIS DE CONSTRUÇÃO, ELÉTRICA E FERRAGENS</p>
+          <p class="n-desc">Interação: Montador de Orçamento por Etapa da Obra · Cockpit: Vendas Hoje (Ex.), Entregas em Obra</p>
+          <div class="n-links">
+            <a class="btn-m pri" href="./materiais-construcao/site/">Esqueleto de Site</a>
+            <a class="btn-m sec" href="./materiais-construcao/cockpit/">Cockpit Base</a>
+          </div>
+        </article></div>
+  <footer>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida · Página interna não indexada.</footer>
+</div>
+<script>
+document.getElementById('nSearch').addEventListener('input', function(e){
+  var q = (e.target.value || '').toLowerCase().trim();
+  document.querySelectorAll('.n-card').forEach(function(c){
+    c.style.display = (!q || c.dataset.name.indexOf(q) !== -1) ? '' : 'none';
+  });
+});
+</script>
+<script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
+</body>
+</html>
