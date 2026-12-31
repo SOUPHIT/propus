@@ -1,0 +1,1001 @@
+[... earlier output omitted: 9096 lines, 241532 characters dropped from the start ...]
+    "faixa a confirmar",
+    "implantacao a definir"
+   ],
+   "status": "minuta"
+  },
+  "foz-plaza-hotel-foz-do-iguacu": {
+   "nome": "Foz Plaza Hotel",
+   "dia_fila": "2027-02-01",
+   "posicao_fila": 317,
+   "periodo": "manha",
+   "turno": "F2",
+   "arquivo": "contratos/foz-plaza-hotel-foz-do-iguacu.docx",
+   "plano": "Cockpit mensal (site incluso como brinde no pacote)",
+   "implantacao": {
+    "tipo": "a_definir"
+   },
+   "mensalidade": {
+    "tipo": "faixa",
+    "min": 1800,
+    "max": 2400,
+    "confirmar": true
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: cockpit R$ 1.800–2.400/mês (faixa a confirmar)",
+   "pendencias_valor": [
+    "faixa a confirmar",
+    "implantacao a definir"
+   ],
+   "status": "minuta"
+  },
+  "hotel-rafain-palace-foz-do-iguacu": {
+   "nome": "Hotel Rafain Palace",
+   "dia_fila": "2027-02-01",
+   "posicao_fila": 318,
+   "periodo": "manha",
+   "turno": "F2",
+   "arquivo": "contratos/hotel-rafain-palace-foz-do-iguacu.docx",
+   "plano": "Cockpit mensal (site incluso como brinde no pacote)",
+   "implantacao": {
+    "tipo": "a_definir"
+   },
+   "mensalidade": {
+    "tipo": "faixa",
+    "min": 1800,
+    "max": 2400,
+    "confirmar": true
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: cockpit R$ 1.800–2.400/mês (faixa a confirmar)",
+   "pendencias_valor": [
+    "faixa a confirmar",
+    "implantacao a definir"
+   ],
+   "status": "minuta"
+  },
+  "epr-iguacu-s-a-cascavel": {
+   "nome": "EPR Iguaçu S. A.",
+   "dia_fila": "2027-02-01",
+   "posicao_fila": 319,
+   "periodo": "manha",
+   "turno": "F2",
+   "arquivo": "contratos/epr-iguacu-s-a-cascavel.docx",
+   "plano": "Cockpit mensal (site incluso como brinde no pacote)",
+   "implantacao": {
+    "tipo": "a_definir"
+   },
+   "mensalidade": {
+    "tipo": "faixa",
+    "min": 1800,
+    "max": 2400,
+    "confirmar": true
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: cockpit R$ 1.800–2.400/mês (faixa a confirmar)",
+   "pendencias_valor": [
+    "faixa a confirmar",
+    "implantacao a definir"
+   ],
+   "status": "minuta"
+  },
+  "parador-cambara-do-sul-gramado": {
+   "nome": "Parador Cambará do Sul",
+   "dia_fila": "2027-02-01",
+   "posicao_fila": 320,
+   "periodo": "manha",
+   "turno": "F2",
+   "arquivo": "contratos/parador-cambara-do-sul-gramado.docx",
+   "plano": "Cockpit mensal (site incluso como brinde no pacote)",
+   "implantacao": {
+    "tipo": "a_definir"
+   },
+   "mensalidade": {
+    "tipo": "faixa",
+    "min": 1800,
+    "max": 2400,
+    "confirmar": true
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: cockpit R$ 1.800–2.400/mês (faixa a confirmar)",
+   "pendencias_valor": [
+    "faixa a confirmar",
+    "implantacao a definir"
+   ],
+   "status": "minuta"
+  },
+  "hospital-sapiranga-sapiranga": {
+   "nome": "Hospital Sapiranga",
+   "dia_fila": "2027-02-01",
+   "posicao_fila": 321,
+   "periodo": "manha",
+   "turno": "F2",
+   "arquivo": "contratos/hospital-sapiranga-sapiranga.docx",
+   "plano": "Cockpit mensal (site incluso como brinde no pacote)",
+   "implantacao": {
+    "tipo": "a_definir"
+   },
+   "mensalidade": {
+    "tipo": "faixa",
+    "min": 1800,
+    "max": 2400,
+    "confirmar": true
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: cockpit R$ 1.800–2.400/mês (faixa a confirmar)",
+   "pendencias_valor": [
+    "faixa a confirmar",
+    "implantacao a definir"
+   ],
+   "status": "minuta"
+  },
+  "vinhos-santa-felicidade-curitiba": {
+   "nome": "Vinhos Santa Felicidade",
+   "dia_fila": "2027-02-01",
+   "posicao_fila": 322,
+   "periodo": "manha",
+   "turno": "F2",
+   "arquivo": "contratos/vinhos-santa-felicidade-curitiba.docx",
+   "plano": "Cockpit mensal (site incluso como brinde no pacote)",
+   "implantacao": {
+    "tipo": "a_definir"
+   },
+   "mensalidade": {
+    "tipo": "faixa",
+    "min": 1800,
+    "max": 2400,
+    "confirmar": true
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: cockpit R$ 1.800–2.400/mês (faixa a confirmar)",
+   "pendencias_valor": [
+    "faixa a confirmar",
+    "implantacao a definir"
+   ],
+   "status": "minuta"
+  },
+  "soma-informatica-porto-alegre": {
+   "nome": "Soma Informática",
+   "dia_fila": "2027-02-01",
+   "posicao_fila": 323,
+   "periodo": "manha",
+   "turno": "F2",
+   "arquivo": "contratos/soma-informatica-porto-alegre.docx",
+   "plano": "Cockpit mensal (site incluso como brinde no pacote)",
+   "implantacao": {
+    "tipo": "a_definir"
+   },
+   "mensalidade": {
+    "tipo": "faixa",
+    "min": 1800,
+    "max": 2400,
+    "confirmar": true
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: cockpit R$ 1.800–2.400/mês (faixa a confirmar)",
+   "pendencias_valor": [
+    "faixa a confirmar",
+    "implantacao a definir"
+   ],
+   "status": "minuta"
+  },
+  "godi-transportes-joinville": {
+   "nome": "GODI Transportes",
+   "dia_fila": "2027-02-01",
+   "posicao_fila": 324,
+   "periodo": "manha",
+   "turno": "F2",
+   "arquivo": "contratos/godi-transportes-joinville.docx",
+   "plano": "Cockpit mensal (site incluso como brinde no pacote)",
+   "implantacao": {
+    "tipo": "a_definir"
+   },
+   "mensalidade": {
+    "tipo": "faixa",
+    "min": 1800,
+    "max": 2400,
+    "confirmar": true
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: cockpit R$ 1.800–2.400/mês (faixa a confirmar)",
+   "pendencias_valor": [
+    "faixa a confirmar",
+    "implantacao a definir"
+   ],
+   "status": "minuta"
+  },
+  "dominio-transportes-araquari": {
+   "nome": "Domínio Transportes (Unidade Araquari)",
+   "dia_fila": "2027-02-01",
+   "posicao_fila": 325,
+   "periodo": "tarde",
+   "turno": "F2",
+   "arquivo": "contratos/dominio-transportes-araquari.docx",
+   "plano": "Cockpit mensal (site incluso como brinde no pacote)",
+   "implantacao": {
+    "tipo": "a_definir"
+   },
+   "mensalidade": {
+    "tipo": "faixa",
+    "min": 1800,
+    "max": 2400,
+    "confirmar": true
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: cockpit R$ 1.800–2.400/mês (faixa a confirmar)",
+   "pendencias_valor": [
+    "faixa a confirmar",
+    "implantacao a definir"
+   ],
+   "status": "minuta"
+  },
+  "sanfer-logistics-park-araquari": {
+   "nome": "Sanfer Logistics Park",
+   "dia_fila": "2027-02-01",
+   "posicao_fila": 326,
+   "periodo": "tarde",
+   "turno": "F2",
+   "arquivo": "contratos/sanfer-logistics-park-araquari.docx",
+   "plano": "Cockpit mensal (site incluso como brinde no pacote)",
+   "implantacao": {
+    "tipo": "a_definir"
+   },
+   "mensalidade": {
+    "tipo": "fixo",
+    "valor": 2400
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: cockpit R$ 2.400/mês",
+   "pendencias_valor": [
+    "estimativa",
+    "implantacao a definir"
+   ],
+   "status": "minuta"
+  },
+  "gav-transportes-joinville": {
+   "nome": "GAV Transportes",
+   "dia_fila": "2027-02-01",
+   "posicao_fila": 327,
+   "periodo": "tarde",
+   "turno": "F2",
+   "arquivo": "contratos/gav-transportes-joinville.docx",
+   "plano": "Cockpit mensal (site incluso como brinde no pacote)",
+   "implantacao": {
+    "tipo": "a_definir"
+   },
+   "mensalidade": {
+    "tipo": "fixo",
+    "valor": 2400
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: cockpit R$ 2.400/mês",
+   "pendencias_valor": [
+    "estimativa",
+    "implantacao a definir"
+   ],
+   "status": "minuta"
+  },
+  "cea-logistica-araquari": {
+   "nome": "C&A Logística",
+   "dia_fila": "2027-02-01",
+   "posicao_fila": 328,
+   "periodo": "tarde",
+   "turno": "F2",
+   "arquivo": "contratos/cea-logistica-araquari.docx",
+   "plano": "Cockpit mensal (site incluso como brinde no pacote)",
+   "implantacao": {
+    "tipo": "a_definir"
+   },
+   "mensalidade": {
+    "tipo": "fixo",
+    "valor": 2400
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: cockpit R$ 2.400/mês",
+   "pendencias_valor": [
+    "estimativa",
+    "implantacao a definir"
+   ],
+   "status": "minuta"
+  },
+  "transjoi-transportes-joinville": {
+   "nome": "Transjoi Transportes",
+   "dia_fila": "2027-02-01",
+   "posicao_fila": 329,
+   "periodo": "tarde",
+   "turno": "F2",
+   "arquivo": "contratos/transjoi-transportes-joinville.docx",
+   "plano": "Cockpit mensal (site incluso como brinde no pacote)",
+   "implantacao": {
+    "tipo": "a_definir"
+   },
+   "mensalidade": {
+    "tipo": "fixo",
+    "valor": 2400
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: cockpit R$ 2.400/mês",
+   "pendencias_valor": [
+    "implantacao a definir"
+   ],
+   "status": "minuta"
+  },
+  "efitrans-transportes-joinville": {
+   "nome": "Efitrans Transportes",
+   "dia_fila": "2027-02-01",
+   "posicao_fila": 330,
+   "periodo": "tarde",
+   "turno": "F2",
+   "arquivo": "contratos/efitrans-transportes-joinville.docx",
+   "plano": "Cockpit mensal (site incluso como brinde no pacote)",
+   "implantacao": {
+    "tipo": "a_definir"
+   },
+   "mensalidade": {
+    "tipo": "fixo",
+    "valor": 2400
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: cockpit R$ 2.400/mês",
+   "pendencias_valor": [
+    "implantacao a definir"
+   ],
+   "status": "minuta"
+  },
+  "favorita-transportes-joinville": {
+   "nome": "Favorita Transportes",
+   "dia_fila": "2027-02-01",
+   "posicao_fila": 331,
+   "periodo": "tarde",
+   "turno": "F2",
+   "arquivo": "contratos/favorita-transportes-joinville.docx",
+   "plano": "Cockpit mensal (site incluso como brinde no pacote)",
+   "implantacao": {
+    "tipo": "a_definir"
+   },
+   "mensalidade": {
+    "tipo": "fixo",
+    "valor": 2400
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: cockpit R$ 2.400/mês",
+   "pendencias_valor": [
+    "implantacao a definir"
+   ],
+   "status": "minuta"
+  },
+  "containers-joinville": {
+   "nome": "Containers Joinville",
+   "dia_fila": "2027-02-01",
+   "posicao_fila": 332,
+   "periodo": "tarde",
+   "turno": "F2",
+   "arquivo": "contratos/containers-joinville.docx",
+   "plano": "Cockpit mensal (site incluso como brinde no pacote)",
+   "implantacao": {
+    "tipo": "a_definir"
+   },
+   "mensalidade": {
+    "tipo": "faixa",
+    "min": 1800,
+    "max": 2400,
+    "confirmar": true
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: cockpit R$ 1.800–2.400/mês (faixa a confirmar)",
+   "pendencias_valor": [
+    "faixa a confirmar",
+    "implantacao a definir"
+   ],
+   "status": "minuta"
+  },
+  "cootranlog-itapoa": {
+   "nome": "COOTRANLOG",
+   "dia_fila": "2027-02-01",
+   "posicao_fila": 333,
+   "periodo": "tarde",
+   "turno": "F2",
+   "arquivo": "contratos/cootranlog-itapoa.docx",
+   "plano": "Cockpit mensal (site incluso como brinde no pacote)",
+   "implantacao": {
+    "tipo": "a_definir"
+   },
+   "mensalidade": {
+    "tipo": "faixa",
+    "min": 1800,
+    "max": 2400,
+    "confirmar": true
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: cockpit R$ 1.800–2.400/mês (faixa a confirmar)",
+   "pendencias_valor": [
+    "faixa a confirmar",
+    "implantacao a definir"
+   ],
+   "status": "minuta"
+  },
+  "kamer-cargo-guaramirim": {
+   "nome": "Kamer Cargo",
+   "dia_fila": "2027-02-01",
+   "posicao_fila": 334,
+   "periodo": "tarde",
+   "turno": "F2",
+   "arquivo": "contratos/kamer-cargo-guaramirim.docx",
+   "plano": "Cockpit mensal (site incluso como brinde no pacote)",
+   "implantacao": {
+    "tipo": "a_definir"
+   },
+   "mensalidade": {
+    "tipo": "faixa",
+    "min": 1800,
+    "max": 2400,
+    "confirmar": true
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: cockpit R$ 1.800–2.400/mês (faixa a confirmar)",
+   "pendencias_valor": [
+    "faixa a confirmar",
+    "implantacao a definir"
+   ],
+   "status": "minuta"
+  },
+  "gratidao-empreendimentos-itapoa": {
+   "nome": "Gratidão Empreendimentos",
+   "dia_fila": "2027-02-01",
+   "posicao_fila": 335,
+   "periodo": "tarde",
+   "turno": "F2",
+   "arquivo": "contratos/gratidao-empreendimentos-itapoa.docx",
+   "plano": "Cockpit mensal (site incluso como brinde no pacote)",
+   "implantacao": {
+    "tipo": "a_definir"
+   },
+   "mensalidade": {
+    "tipo": "faixa",
+    "min": 1800,
+    "max": 2400,
+    "confirmar": true
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: cockpit R$ 1.800–2.400/mês (faixa a confirmar)",
+   "pendencias_valor": [
+    "faixa a confirmar",
+    "implantacao a definir"
+   ],
+   "status": "minuta"
+  },
+  "soin-terminal-de-cargas-sao-francisco-do-sul": {
+   "nome": "SOIN Terminal de Cargas (SOIN Operações Portuárias)",
+   "dia_fila": "2027-02-01",
+   "posicao_fila": 336,
+   "periodo": "tarde",
+   "turno": "F2",
+   "arquivo": "contratos/soin-terminal-de-cargas-sao-francisco-do-sul.docx",
+   "plano": "Cockpit mensal (site incluso como brinde no pacote)",
+   "implantacao": {
+    "tipo": "a_definir"
+   },
+   "mensalidade": {
+    "tipo": "fixo",
+    "valor": 2400
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: cockpit R$ 2.400/mês",
+   "pendencias_valor": [
+    "estimativa",
+    "implantacao a definir"
+   ],
+   "status": "minuta"
+  },
+  "transpezia-jaragua-do-sul": {
+   "nome": "Transpézia",
+   "dia_fila": "2027-02-02",
+   "posicao_fila": 338,
+   "periodo": "manha",
+   "turno": "F3",
+   "arquivo": "contratos/transpezia-jaragua-do-sul.docx",
+   "plano": "Cockpit mensal (site incluso como brinde no pacote)",
+   "implantacao": {
+    "tipo": "a_definir"
+   },
+   "mensalidade": {
+    "tipo": "faixa",
+    "min": 1800,
+    "max": 2400,
+    "confirmar": true
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: cockpit R$ 1.800–2.400/mês (faixa a confirmar)",
+   "pendencias_valor": [
+    "faixa a confirmar",
+    "implantacao a definir"
+   ],
+   "status": "minuta"
+  },
+  "flyville-transportes-guaramirim": {
+   "nome": "Flyville Transportes",
+   "dia_fila": "2027-02-02",
+   "posicao_fila": 339,
+   "periodo": "manha",
+   "turno": "F3",
+   "arquivo": "contratos/flyville-transportes-guaramirim.docx",
+   "plano": "Cockpit mensal (site incluso como brinde no pacote)",
+   "implantacao": {
+    "tipo": "a_definir"
+   },
+   "mensalidade": {
+    "tipo": "faixa",
+    "min": 1800,
+    "max": 2400,
+    "confirmar": true
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: cockpit R$ 1.800–2.400/mês (faixa a confirmar)",
+   "pendencias_valor": [
+    "faixa a confirmar",
+    "implantacao a definir"
+   ],
+   "status": "minuta"
+  },
+  "dequech-distribuidora-guaramirim": {
+   "nome": "Dequech Distribuidora",
+   "dia_fila": "2027-02-02",
+   "posicao_fila": 340,
+   "periodo": "manha",
+   "turno": "F3",
+   "arquivo": "contratos/dequech-distribuidora-guaramirim.docx",
+   "plano": "Cockpit mensal (site incluso como brinde no pacote)",
+   "implantacao": {
+    "tipo": "a_definir"
+   },
+   "mensalidade": {
+    "tipo": "fixo",
+    "valor": 2400
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: cockpit R$ 2.400/mês",
+   "pendencias_valor": [
+    "estimativa",
+    "implantacao a definir"
+   ],
+   "status": "minuta"
+  },
+  "transgobbi": {
+   "nome": "Transgobbi Transportes Rodoviários",
+   "dia_fila": "2027-02-02",
+   "posicao_fila": 341,
+   "periodo": "manha",
+   "turno": "F3",
+   "arquivo": "contratos/transgobbi.docx",
+   "plano": "Site avulso",
+   "implantacao": {
+    "tipo": "faixa",
+    "min": 390,
+    "max": 420,
+    "confirmar": true
+   },
+   "mensalidade": {
+    "tipo": "nao_prevista"
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: site avulso R$ 390–420; cockpit mensal, se contratado depois, a definir",
+   "pendencias_valor": [
+    "faixa a confirmar"
+   ],
+   "status": "minuta"
+  },
+  "grupo-transbrazil": {
+   "nome": "Grupo Transbrazil",
+   "dia_fila": "2027-02-02",
+   "posicao_fila": 342,
+   "periodo": "manha",
+   "turno": "F3",
+   "arquivo": "contratos/grupo-transbrazil.docx",
+   "plano": "Site avulso",
+   "implantacao": {
+    "tipo": "faixa",
+    "min": 390,
+    "max": 420,
+    "confirmar": true
+   },
+   "mensalidade": {
+    "tipo": "nao_prevista"
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: site avulso R$ 390–420; cockpit mensal, se contratado depois, a definir",
+   "pendencias_valor": [
+    "faixa a confirmar"
+   ],
+   "status": "minuta"
+  },
+  "transligue": {
+   "nome": "Transligue Transportes e Serviços",
+   "dia_fila": "2027-02-02",
+   "posicao_fila": 343,
+   "periodo": "manha",
+   "turno": "F3",
+   "arquivo": "contratos/transligue.docx",
+   "plano": "Site avulso",
+   "implantacao": {
+    "tipo": "faixa",
+    "min": 390,
+    "max": 420,
+    "confirmar": true
+   },
+   "mensalidade": {
+    "tipo": "nao_prevista"
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: site avulso R$ 390–420; cockpit mensal, se contratado depois, a definir",
+   "pendencias_valor": [
+    "faixa a confirmar"
+   ],
+   "status": "minuta"
+  },
+  "pnlog": {
+   "nome": "PNLog (Ponta Negra Logística)",
+   "dia_fila": "2027-02-02",
+   "posicao_fila": 344,
+   "periodo": "manha",
+   "turno": "F3",
+   "arquivo": "contratos/pnlog.docx",
+   "plano": "Site avulso",
+   "implantacao": {
+    "tipo": "faixa",
+    "min": 390,
+    "max": 420,
+    "confirmar": true
+   },
+   "mensalidade": {
+    "tipo": "nao_prevista"
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: site avulso R$ 390–420; cockpit mensal, se contratado depois, a definir",
+   "pendencias_valor": [
+    "faixa a confirmar"
+   ],
+   "status": "minuta"
+  },
+  "mlc-logistica": {
+   "nome": "MLC Logística",
+   "dia_fila": "2027-02-02",
+   "posicao_fila": 345,
+   "periodo": "manha",
+   "turno": "F3",
+   "arquivo": "contratos/mlc-logistica.docx",
+   "plano": "Site avulso",
+   "implantacao": {
+    "tipo": "faixa",
+    "min": 390,
+    "max": 420,
+    "confirmar": true
+   },
+   "mensalidade": {
+    "tipo": "nao_prevista"
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: site avulso R$ 390–420; cockpit mensal, se contratado depois, a definir",
+   "pendencias_valor": [
+    "faixa a confirmar"
+   ],
+   "status": "minuta"
+  },
+  "stock-distribuidor": {
+   "nome": "Stock Distribuidor",
+   "dia_fila": "2027-02-02",
+   "posicao_fila": 346,
+   "periodo": "manha",
+   "turno": "F3",
+   "arquivo": "contratos/stock-distribuidor.docx",
+   "plano": "Site avulso",
+   "implantacao": {
+    "tipo": "faixa",
+    "min": 390,
+    "max": 420,
+    "confirmar": true
+   },
+   "mensalidade": {
+    "tipo": "nao_prevista"
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: site avulso R$ 390–420; cockpit mensal, se contratado depois, a definir",
+   "pendencias_valor": [
+    "faixa a confirmar"
+   ],
+   "status": "minuta"
+  },
+  "xlaser": {
+   "nome": "Xlaser Corte e Dobra de Metais",
+   "dia_fila": "2027-02-02",
+   "posicao_fila": 347,
+   "periodo": "manha",
+   "turno": "F3",
+   "arquivo": "contratos/xlaser.docx",
+   "plano": "Site avulso",
+   "implantacao": {
+    "tipo": "faixa",
+    "min": 390,
+    "max": 420,
+    "confirmar": true
+   },
+   "mensalidade": {
+    "tipo": "nao_prevista"
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: site avulso R$ 390–420; cockpit mensal, se contratado depois, a definir",
+   "pendencias_valor": [
+    "faixa a confirmar"
+   ],
+   "status": "minuta"
+  },
+  "milbra-artefatos": {
+   "nome": "Milbra Artefatos Metálicos",
+   "dia_fila": "2027-02-02",
+   "posicao_fila": 348,
+   "periodo": "manha",
+   "turno": "F3",
+   "arquivo": "contratos/milbra-artefatos.docx",
+   "plano": "Site avulso",
+   "implantacao": {
+    "tipo": "faixa",
+    "min": 390,
+    "max": 420,
+    "confirmar": true
+   },
+   "mensalidade": {
+    "tipo": "nao_prevista"
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: site avulso R$ 390–420; cockpit mensal, se contratado depois, a definir",
+   "pendencias_valor": [
+    "faixa a confirmar"
+   ],
+   "status": "minuta"
+  },
+  "steelguard-araquari": {
+   "nome": "SteelGuard Galvanização Araquari",
+   "dia_fila": "2027-02-02",
+   "posicao_fila": 349,
+   "periodo": "tarde",
+   "turno": "F3",
+   "arquivo": "contratos/steelguard-araquari.docx",
+   "plano": "Site avulso",
+   "implantacao": {
+    "tipo": "faixa",
+    "min": 390,
+    "max": 420,
+    "confirmar": true
+   },
+   "mensalidade": {
+    "tipo": "nao_prevista"
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: site avulso R$ 390–420; cockpit mensal, se contratado depois, a definir",
+   "pendencias_valor": [
+    "faixa a confirmar"
+   ],
+   "status": "minuta"
+  },
+  "construtora-loydi": {
+   "nome": "Construtora Loydi",
+   "dia_fila": "2027-02-02",
+   "posicao_fila": 350,
+   "periodo": "tarde",
+   "turno": "F3",
+   "arquivo": "contratos/construtora-loydi.docx",
+   "plano": "Site avulso",
+   "implantacao": {
+    "tipo": "faixa",
+    "min": 390,
+    "max": 420,
+    "confirmar": true
+   },
+   "mensalidade": {
+    "tipo": "nao_prevista"
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: site avulso R$ 390–420; cockpit mensal, se contratado depois, a definir",
+   "pendencias_valor": [
+    "faixa a confirmar"
+   ],
+   "status": "minuta"
+  },
+  "metalurgica-imam": {
+   "nome": "Metalúrgica Imam",
+   "dia_fila": "2027-02-02",
+   "posicao_fila": 351,
+   "periodo": "tarde",
+   "turno": "F3",
+   "arquivo": "contratos/metalurgica-imam.docx",
+   "plano": "Site avulso",
+   "implantacao": {
+    "tipo": "faixa",
+    "min": 390,
+    "max": 420,
+    "confirmar": true
+   },
+   "mensalidade": {
+    "tipo": "nao_prevista"
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: site avulso R$ 390–420; cockpit mensal, se contratado depois, a definir",
+   "pendencias_valor": [
+    "faixa a confirmar"
+   ],
+   "status": "minuta"
+  },
+  "metalurgica-zhz": {
+   "nome": "Metalúrgica ZHZ",
+   "dia_fila": "2027-02-02",
+   "posicao_fila": 352,
+   "periodo": "tarde",
+   "turno": "F3",
+   "arquivo": "contratos/metalurgica-zhz.docx",
+   "plano": "Site avulso",
+   "implantacao": {
+    "tipo": "faixa",
+    "min": 390,
+    "max": 420,
+    "confirmar": true
+   },
+   "mensalidade": {
+    "tipo": "nao_prevista"
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: site avulso R$ 390–420; cockpit mensal, se contratado depois, a definir",
+   "pendencias_valor": [
+    "faixa a confirmar"
+   ],
+   "status": "minuta"
+  },
+  "premix-concreto-araquari": {
+   "nome": "Premix Concreto Araquari",
+   "dia_fila": "2027-02-02",
+   "posicao_fila": 353,
+   "periodo": "tarde",
+   "turno": "F3",
+   "arquivo": "contratos/premix-concreto-araquari.docx",
+   "plano": "Site avulso",
+   "implantacao": {
+    "tipo": "faixa",
+    "min": 390,
+    "max": 420,
+    "confirmar": true
+   },
+   "mensalidade": {
+    "tipo": "nao_prevista"
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: site avulso R$ 390–420; cockpit mensal, se contratado depois, a definir",
+   "pendencias_valor": [
+    "faixa a confirmar"
+   ],
+   "status": "minuta"
+  },
+  "construtora-implantec": {
+   "nome": "Construtora Implantec",
+   "dia_fila": "2027-02-02",
+   "posicao_fila": 354,
+   "periodo": "tarde",
+   "turno": "F3",
+   "arquivo": "contratos/construtora-implantec.docx",
+   "plano": "Site avulso",
+   "implantacao": {
+    "tipo": "faixa",
+    "min": 390,
+    "max": 420,
+    "confirmar": true
+   },
+   "mensalidade": {
+    "tipo": "nao_prevista"
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: site avulso R$ 390–420; cockpit mensal, se contratado depois, a definir",
+   "pendencias_valor": [
+    "faixa a confirmar"
+   ],
+   "status": "minuta"
+  },
+  "construtora-jaragua": {
+   "nome": "Construtora Jaraguá",
+   "dia_fila": "2027-02-02",
+   "posicao_fila": 355,
+   "periodo": "tarde",
+   "turno": "F3",
+   "arquivo": "contratos/construtora-jaragua.docx",
+   "plano": "Site avulso",
+   "implantacao": {
+    "tipo": "faixa",
+    "min": 390,
+    "max": 420,
+    "confirmar": true
+   },
+   "mensalidade": {
+    "tipo": "nao_prevista"
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: site avulso R$ 390–420; cockpit mensal, se contratado depois, a definir",
+   "pendencias_valor": [
+    "faixa a confirmar"
+   ],
+   "status": "minuta"
+  },
+  "tempus-tech-joinville": {
+   "nome": "Tempus Tech",
+   "dia_fila": "2027-02-02",
+   "posicao_fila": 356,
+   "periodo": "tarde",
+   "turno": "F3",
+   "arquivo": "contratos/tempus-tech-joinville.docx",
+   "plano": "Site avulso",
+   "implantacao": {
+    "tipo": "faixa",
+    "min": 390,
+    "max": 420,
+    "confirmar": true
+   },
+   "mensalidade": {
+    "tipo": "nao_prevista"
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: site avulso R$ 390–420; cockpit mensal, se contratado depois, a definir",
+   "pendencias_valor": [
+    "faixa a confirmar"
+   ],
+   "status": "minuta"
+  },
+  "pousada-pedra-das-tartarugas-sao-francisco-do-sul": {
+   "nome": "Pousada Pedra das Tartarugas",
+   "dia_fila": "2027-02-02",
+   "posicao_fila": 357,
+   "periodo": "tarde",
+   "turno": "F3",
+   "arquivo": "contratos/pousada-pedra-das-tartarugas-sao-francisco-do-sul.docx",
+   "plano": "Site avulso",
+   "implantacao": {
+    "tipo": "faixa",
+    "min": 390,
+    "max": 420,
+    "confirmar": true
+   },
+   "mensalidade": {
+    "tipo": "nao_prevista"
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: site avulso R$ 390–420; cockpit mensal, se contratado depois, a definir",
+   "pendencias_valor": [
+    "faixa a confirmar"
+   ],
+   "status": "minuta"
+  },
+  "twist-plasticos-araquari": {
+   "nome": "Twist Plásticos",
+   "dia_fila": "2027-02-02",
+   "posicao_fila": 358,
+   "periodo": "tarde",
+   "turno": "F3",
+   "arquivo": "contratos/twist-plasticos-araquari.docx",
+   "plano": "Site avulso",
+   "implantacao": {
+    "tipo": "faixa",
+    "min": 390,
+    "max": 420,
+    "confirmar": true
+   },
+   "mensalidade": {
+    "tipo": "nao_prevista"
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: site avulso R$ 390–420; cockpit mensal, se contratado depois, a definir",
+   "pendencias_valor": [
+    "faixa a confirmar"
+   ],
+   "status": "minuta"
+  },
+  "comunidade-terapeutica-vale-da-luz-joinville": {
+   "nome": "Comunidade Terapêutica Vale da Luz",
+   "dia_fila": "2027-02-02",
+   "posicao_fila": 359,
+   "periodo": "tarde",
+   "turno": "F3",
+   "arquivo": "contratos/comunidade-terapeutica-vale-da-luz-joinville.docx",
+   "plano": "Site avulso",
+   "implantacao": {
+    "tipo": "faixa",
+    "min": 390,
+    "max": 420,
+    "confirmar": true
+   },
+   "mensalidade": {
+    "tipo": "nao_prevista"
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: site avulso R$ 390–420; cockpit mensal, se contratado depois, a definir",
+   "pendencias_valor": [
+    "faixa a confirmar"
+   ],
+   "status": "minuta"
+  },
+  "ong-universo-down-joinville": {
+   "nome": "ONG Universo Down",
+   "dia_fila": "2027-02-02",
+   "posicao_fila": 360,
+   "periodo": "tarde",
+   "turno": "F3",
+   "arquivo": "contratos/ong-universo-down-joinville.docx",
+   "plano": "Site avulso",
+   "implantacao": {
+    "tipo": "faixa",
+    "min": 390,
+    "max": 420,
+    "confirmar": true
+   },
+   "mensalidade": {
+    "tipo": "nao_prevista"
+   },
+   "origem_valores": "Preço sugerido registrado na ficha: site avulso R$ 390–420; cockpit mensal, se contratado depois, a definir",
+   "pendencias_valor": [
+    "faixa a confirmar"
+   ],
+   "status": "minuta"
+  }
+ }
+}
