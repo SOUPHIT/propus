@@ -28,7 +28,9 @@
   const decidedSet = new Set(JSON.parse(localStorage.getItem(decidedKey) || "[]"));
   const simSelected = new Set(["sim-cotra-cut"]);
   const $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&", "<": "<", ">": ">", '"': """, "'": "&#39;" }[m]));
+  const htmlAmp = String.fromCharCode(38);
+  const htmlEntities = { "&": htmlAmp + "amp;", "<": htmlAmp + "lt;", ">": htmlAmp + "gt;", '"': htmlAmp + "quot;", "'": htmlAmp + "#39;" };
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => htmlEntities[m]);
 
   window.propusTrack = (eventName, detail = {}) => {
     window.dataLayer = window.dataLayer || [];
