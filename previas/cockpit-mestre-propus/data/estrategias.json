@@ -1,0 +1,266 @@
+{
+  "rw-produtos-automotivos": {
+    "resumo": "Retomar os planos já apresentados e destacar a combinação de loja virtual com cockpit, mantendo os atendimentos pelo WhatsApp e pelo balcão.",
+    "recebeu": "Site com loja virtual, cockpit e análise, em 30/12.",
+    "dor": "Hipótese: os pedidos dependem apenas do WhatsApp e do balcão. A loja não tinha site próprio nem catálogo online no Google.",
+    "oferta": "Manter os três planos já apresentados, recomendando o plano intermediário Loja + Cockpit.",
+    "preco": "R$ 1.890 / R$ 2.690 (Loja + Cockpit, recomendado) / R$ 3.490, pagamento único.",
+    "objecoes": [
+      {
+        "objecao": "Já vendo pelo WhatsApp e Instagram.",
+        "resposta": "A loja virtual complementa esses canais: os clientes consultam o catálogo online e continuam podendo falar com a RW pelo WhatsApp."
+      },
+      {
+        "objecao": "Está caro.",
+        "resposta": "Há três opções de pagamento único, a partir de R$ 1.890. Podemos comparar o que cada plano inclui e escolher o escopo adequado."
+      }
+    ],
+    "proximo_passo": "Preparar o rascunho da proposta com os três planos e, se houver aceite, marcar reunião entre 08 e 10/01/2027.",
+    "probabilidade": 20,
+    "fonte": "Estudo Maestro Q1 2027",
+    "atualizado_em": "2026-12-31T01:33:22-03:00"
+  },
+  "peixaria-aroldo": {
+    "resumo": "Aproveitar a boa avaliação no Google e os seis produtos reais da prévia, começando pela confirmação do horário de funcionamento.",
+    "recebeu": "Site com loja virtual com seis produtos reais, análise e cockpit, em 24/12.",
+    "dor": "Nota 4,9 no Google, mas sem site nem vitrine de pedidos. A bio do Instagram não tinha link para WhatsApp, e o horário divergia entre Google e Instagram.",
+    "oferta": "Essencial: loja virtual e cockpit simples. Alternativa de apenas site, caso a peixaria não queira o cockpit.",
+    "preco": "R$ 790 + R$ 167/mês; ou Site Essencial por R$ 420.",
+    "objecoes": [
+      {
+        "objecao": "Vendo bem sem site.",
+        "resposta": "O site complementa as vendas atuais: dá aos clientes que encontram a peixaria no Google um lugar para ver os produtos e fazer pedidos."
+      },
+      {
+        "objecao": "Preço.",
+        "resposta": "A opção completa custa R$ 790 + R$ 167/mês. Se preferir começar somente com o site, o Site Essencial custa R$ 420."
+      }
+    ],
+    "proximo_passo": "Confirmar primeiro o horário de funcionamento; depois preparar o rascunho da proposta e considerar uma conversa presencial, por ser um negócio local.",
+    "probabilidade": 18,
+    "fonte": "Estudo Maestro Q1 2027",
+    "atualizado_em": "2026-12-31T01:33:22-03:00"
+  },
+  "academia-garcia": {
+    "resumo": "Mostrar como um site próprio ajuda a academia a se diferenciar da homônima em Minas Gerais nos resultados do Google.",
+    "recebeu": "Site e cockpit. Rascunho de abordagem e proposta de contrato aguardando revisão.",
+    "dor": "Quem busca “Academia Garcia” no Google encontra primeiro uma academia de Minas Gerais com o mesmo nome.",
+    "oferta": "Cockpit Gestão com site incluso. Alternativa de entrada: plano Profissional, com site e cockpit.",
+    "preco": "R$ 1.200/mês com site incluso; alternativa Profissional: R$ 1.290 + R$ 347/mês.",
+    "objecoes": [
+      {
+        "objecao": "A mensalidade é alta para uma academia.",
+        "resposta": "Existe a alternativa Profissional, por R$ 1.290 de implantação + R$ 347/mês, para começar com um escopo menor."
+      },
+      {
+        "objecao": "O Instagram resolve.",
+        "resposta": "O Instagram continua sendo um canal importante. O site cria um endereço próprio da academia para quem procura pelo nome no Google e pode encontrar a homônima."
+      }
+    ],
+    "proximo_passo": "Revisar o rascunho de contrato e preparar a proposta de valores com as duas alternativas.",
+    "probabilidade": 15,
+    "fonte": "Estudo Maestro Q1 2027",
+    "atualizado_em": "2026-12-31T01:33:22-03:00"
+  },
+  "eleanor": {
+    "resumo": "Apresentar uma entrada de baixo custo que reúna em uma página a agenda, a contratação de shows e as aulas de canto.",
+    "recebeu": "Site entregue em 17/12 e análise estratégica em PDF.",
+    "dor": "Não tinha site próprio, agenda futura publicada nem tabela de preços. A contratação de shows e de aulas de canto estava dispersa nas redes sociais.",
+    "oferta": "Site Essencial reunindo apresentação, agenda e informações para contratação de shows e aulas.",
+    "preco": "R$ 420.",
+    "objecoes": [
+      {
+        "objecao": "Meu orçamento é pequeno.",
+        "resposta": "Esta é a oferta de entrada da Propus: um site por R$ 420, em pagamento único."
+      },
+      {
+        "objecao": "Instagram basta.",
+        "resposta": "O Instagram continua sendo usado para divulgação. O site reúne agenda e informações de contratação em um único endereço, que pode ser compartilhado nas redes."
+      }
+    ],
+    "proximo_passo": "Preparar o rascunho da proposta de R$ 420 para o Site Essencial.",
+    "probabilidade": 15,
+    "fonte": "Estudo Maestro Q1 2027",
+    "atualizado_em": "2026-12-31T01:33:22-03:00"
+  },
+  "locamaq-sfs": {
+    "resumo": "Conectar o investimento que a empresa já faz em Google Ads a um site com informações, formulário e consulta de disponibilidade por data.",
+    "recebeu": "Site e cockpit.",
+    "dor": "Nota 4,9 com 34 avaliações. Já investia em Google Ads, mas o site estava sem preços, sem formulário e sem reserva por data; todos os pedidos dependiam de conversa manual no WhatsApp.",
+    "oferta": "Essencial (site e cockpit simples) ou Profissional (site e cockpit), para reduzir as etapas manuais no atendimento às locações.",
+    "preco": "Essencial: R$ 790 + R$ 167/mês; Profissional: R$ 1.290 + R$ 347/mês.",
+    "objecoes": [
+      {
+        "objecao": "Já tenho site.",
+        "resposta": "A proposta é melhorar o site atual com informações, formulário e solicitação por data, que não foram encontrados no diagnóstico."
+      },
+      {
+        "objecao": "O anúncio já traz ligação.",
+        "resposta": "Os anúncios continuam trazendo visitantes. Um site mais completo ajuda esses visitantes a informar o que precisam e quais datas desejam, organizando o atendimento."
+      }
+    ],
+    "proximo_passo": "Preparar o rascunho da proposta com as duas opções e confirmar o canal de contato, ainda pendente no diagnóstico do estudo.",
+    "probabilidade": 12,
+    "fonte": "Estudo Maestro Q1 2027",
+    "atualizado_em": "2026-12-31T01:33:22-03:00"
+  },
+  "joao-adolfo": {
+    "resumo": "Definir internamente o preço antes de apresentar a proposta, explicando a diferença entre um site comum e o conjunto com cockpit para a comunidade.",
+    "recebeu": "Site interativo, análise e cockpit estratégico.",
+    "dor": "Hipótese: não tinha site pessoal antes da prévia; a rede de indicações e o grupo, com cerca de 2.000 participantes, não tinham um painel.",
+    "oferta": "Proposta já preparada de cockpit estratégico com site incluído como cortesia. Antes de apresentar, decidir entre manter o valor ou adotar uma versão de lançamento.",
+    "preco": "R$ 5.500 + R$ 497/mês, site incluído. Versão de lançamento ainda não definida.",
+    "objecoes": [
+      {
+        "objecao": "O preço mudou muito.",
+        "resposta": "A proposta atual deve explicar por escrito o escopo completo, incluindo o site e o cockpit, e só será apresentada depois da definição do valor final."
+      },
+      {
+        "objecao": "É muito mais caro que um site comum.",
+        "resposta": "A oferta vai além do site: inclui o cockpit estratégico para organizar a rede de indicações e acompanhar a comunidade."
+      }
+    ],
+    "proximo_passo": "Decidir internamente entre R$ 5.500 + R$ 497/mês e uma versão de lançamento; só então finalizar o rascunho da proposta e alinhar os valores antigos registrados no cockpit.",
+    "probabilidade": 10,
+    "fonte": "Estudo Maestro Q1 2027",
+    "atualizado_em": "2026-12-31T01:33:22-03:00"
+  },
+  "ig-td": {
+    "resumo": "Identificar o responsável pela decisão e fazer um diagnóstico antes de recomendar o cockpit de gestão.",
+    "recebeu": "Site, cockpit e diagnóstico executivo em PDF.",
+    "dor": "Dor não registrada no estudo. Levantar na conversa de diagnóstico as prioridades de gestão.",
+    "oferta": "Cockpit Gestão Plus com site incluso, apresentado por abordagem individual.",
+    "preco": "R$ 1.800/mês, site incluso.",
+    "objecoes": [
+      {
+        "objecao": "Já temos site.",
+        "resposta": "A oferta centra-se no cockpit de gestão, com o site incluso. Vale comparar o painel proposto com o que a empresa já utiliza."
+      },
+      {
+        "objecao": "Precisamos passar por aprovação interna.",
+        "resposta": "Podemos preparar uma proposta com escopo, prazo e condições por escrito para facilitar a análise das pessoas envolvidas na decisão."
+      }
+    ],
+    "proximo_passo": "Confirmar quem decide e obter um canal de contato confiável; depois preparar a proposta.",
+    "probabilidade": 8,
+    "fonte": "Estudo Maestro Q1 2027",
+    "atualizado_em": "2026-12-31T01:33:22-03:00"
+  },
+  "ourofertil": {
+    "resumo": "Conduzir a conversa pela visão unificada da matriz e das unidades, confirmando o porte antes de fechar o valor.",
+    "recebeu": "Cockpit executivo multiunidades. Proposta em PDF preparada.",
+    "dor": "Necessidade provável, conforme a proposta: ter uma visão única da matriz e das unidades.",
+    "oferta": "Cockpit Gestão como referência, mostrando o painel multiunidades já apresentado.",
+    "preco": "R$ 1.200/mês como referência para pequenas e médias empresas, a confirmar pelo porte.",
+    "objecoes": [
+      {
+        "objecao": "Já temos ERP.",
+        "resposta": "O cockpit não precisa substituir o ERP. A conversa pode identificar quais informações da matriz e das unidades faltam em uma visão única."
+      },
+      {
+        "objecao": "Não é prioridade agora.",
+        "resposta": "Quais são as prioridades atuais para a gestão das unidades? Podemos combinar uma data para retomar a conversa."
+      }
+    ],
+    "proximo_passo": "Preparar a proposta de valores com base no PDF existente e confirmar o decisor e o porte da empresa.",
+    "probabilidade": 6,
+    "fonte": "Estudo Maestro Q1 2027",
+    "atualizado_em": "2026-12-31T01:33:22-03:00"
+  },
+  "extra-cargo": {
+    "resumo": "Usar o cockpit do armazém como ponto de partida para descobrir o contato e as necessidades reais, sem definir preço antecipadamente.",
+    "recebeu": "Cockpit do armazém de fertilizantes.",
+    "dor": "Dor não registrada no estudo. Perguntar como a equipe acompanha a operação do armazém de fertilizantes.",
+    "oferta": "Cockpit mensal adequado ao porte, a definir após uma conversa de diagnóstico.",
+    "preco": "A definir após conversa.",
+    "objecoes": [
+      {
+        "objecao": "Pergunta de diagnóstico: como avaliar a necessidade de um painel?",
+        "resposta": "Podemos começar pela demonstração do cockpit do armazém e ouvir o que a equipe gostaria de acompanhar, antes de propor qualquer contrato."
+      }
+    ],
+    "proximo_passo": "Identificar o contato responsável. Ainda não há proposta preparada; o estudo prevê este contato no período de 01 a 03/02/2027.",
+    "probabilidade": 5,
+    "fonte": "Estudo Maestro Q1 2027",
+    "atualizado_em": "2026-12-31T01:33:22-03:00"
+  },
+  "freitas": {
+    "resumo": "Iniciar pelos problemas verificados no site e apresentar o cockpit multiunidades, preparando uma proposta formal para a diretoria.",
+    "recebeu": "Site e cockpits multi-CD e Araquari.",
+    "dor": "O link de WhatsApp do rodapé do site estava quebrado (erro 404), e a página inicial não tinha título principal.",
+    "oferta": "Cockpit Operação com site incluso, em abordagem individual e ciclo de venda longo.",
+    "preco": "R$ 2.400/mês, site incluso.",
+    "objecoes": [
+      {
+        "objecao": "Já temos fornecedor contratado.",
+        "resposta": "Podemos apresentar o cockpit como complemento ao trabalho atual, ou entender quando seria adequado avaliar uma nova solução."
+      },
+      {
+        "objecao": "A aprovação depende da diretoria.",
+        "resposta": "Prepararemos uma proposta formal com escopo, prazo, preço e itens não incluídos, para apresentação à diretoria."
+      }
+    ],
+    "proximo_passo": "Preparar o rascunho da proposta formal e confirmar o contato responsável, considerando um ciclo longo.",
+    "probabilidade": 4,
+    "fonte": "Estudo Maestro Q1 2027",
+    "atualizado_em": "2026-12-31T01:33:22-03:00"
+  },
+  "bunge-alimentos": {
+    "resumo": "Acompanhar como oportunidade de longo prazo: primeiro identificar o caminho de compras e só depois realizar um diagnóstico do terminal.",
+    "recebeu": "Cockpit do terminal graneleiro.",
+    "dor": "Dor não registrada no estudo. Identificar em diagnóstico as necessidades do terminal graneleiro.",
+    "oferta": "Solução sob medida após diagnóstico, respeitando o processo formal de compras.",
+    "preco": "Sob medida, após diagnóstico.",
+    "objecoes": [
+      {
+        "objecao": "Restrição provável: processo formal de compras.",
+        "resposta": "Podemos seguir o processo da empresa. Como funciona o cadastramento de fornecedores e quem avalia soluções para o terminal?"
+      }
+    ],
+    "proximo_passo": "O estudo não registrou um próximo passo específico. Sugestão: identificar o contato e o processo de compras antes de propor diagnóstico ou valores.",
+    "probabilidade": 2,
+    "fonte": "Estudo Maestro Q1 2027",
+    "atualizado_em": "2026-12-31T01:33:22-03:00"
+  },
+  "sanepar": {
+    "resumo": "Tratar como oportunidade de longo prazo, verificando primeiro o processo de contratação pública antes de propor um projeto multiunidade.",
+    "recebeu": "Análise e cockpit multiunidade.",
+    "dor": "Dor não registrada no estudo. Validar em diagnóstico as necessidades das diferentes unidades.",
+    "oferta": "Solução sob medida após diagnóstico, considerando que uma estatal costuma exigir licitação.",
+    "preco": "Sob medida, após diagnóstico.",
+    "objecoes": [
+      {
+        "objecao": "Restrição provável: contratação pública.",
+        "resposta": "Podemos seguir as regras de contratação da empresa e verificar quais editais ou modalidades seriam aplicáveis."
+      }
+    ],
+    "proximo_passo": "O estudo não registrou um próximo passo específico. Sugestão: identificar o canal institucional de contratação e verificar as exigências de licitação.",
+    "probabilidade": 2,
+    "fonte": "Estudo Maestro Q1 2027",
+    "atualizado_em": "2026-12-31T01:33:22-03:00"
+  },
+  "arcelormittal-vega-sfs": {
+    "resumo": "Aguardando confirmação da política interna da Sankyu",
+    "bloqueada": true,
+    "dor": "",
+    "oferta": "",
+    "preco": "",
+    "objecoes": [],
+    "proximo_passo": "",
+    "probabilidade": null,
+    "fonte": "Estudo Maestro Q1 2027",
+    "atualizado_em": "2026-12-31T01:33:22-03:00"
+  },
+  "sankyu-sfs": {
+    "resumo": "Aguardando confirmação da política interna da Sankyu",
+    "bloqueada": true,
+    "dor": "",
+    "oferta": "",
+    "preco": "",
+    "objecoes": [],
+    "proximo_passo": "",
+    "probabilidade": null,
+    "fonte": "Estudo Maestro Q1 2027",
+    "atualizado_em": "2026-12-31T01:33:22-03:00"
+  }
+}
