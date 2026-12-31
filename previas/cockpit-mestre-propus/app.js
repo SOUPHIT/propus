@@ -802,6 +802,11 @@
   updateClock();
   setInterval(() => {
     updateClock(); countdown--;
+    if (STATE && window.__mrr && window.__mrr.meta6m) {
+      const dayNow = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+      const part = (k) => (dayNow.find((p) => p.type === k) || {}).value;
+      if (part("year") + "-" + part("month") + "-" + part("day") !== window.__mrr.meta6m.hoje) renderReceita();
+    }
     if (countdown <= 0) { countdown = 60; loadState(false); }
     $("refreshLabel").textContent = "JSON · " + countdown + "s";
   }, 1000);
@@ -1502,15 +1507,240 @@
       const lab = { fechamento: "Em fechamento", respondeu: "Cliente respondeu", enviada: "Proposta enviada", material: "Material enviado", preparada: "Preparada, não enviada", fechada_outra: "Fechada" }[st] || st;
       return "<tr><td>" + esc(c.name) + "</td><td>" + esc(lab) + "</td><td class=\"num\">" + (mrrFee(c) !== null ? esc(brl(mrrFee(c))) : "<span class=\"mrr-none\">sem mensalidade definida</span>") + "</td><td class=\"num\">" + (typeof c.implantacao_proposta === "number" ? esc(brl(c.implantacao_proposta)) : "—") + "</td><td class=\"src\">" + esc(c.mensalidade_fonte || "—") + "</td></tr>";
     }).join("");
+    // Potencial hipotético: mesmo conjunto e mesmo critério do KPI "Aptas".
+    const avgAptas = STATE.companies.filter(kzApta);
+    const avgN = avgAptas.length;
+    const avgHas = withFee.length > 0;
+    const avg = avgHas ? sim / withFee.length : 0;
+    const avgMonth = avg * avgN;
+    const avgYear = avgMonth * 12;
+    const avgMoney = (v) => "R$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const avgNum = (v) => v.toLocaleString("pt-BR");
+    const avgClosed = avgAptas.filter((c) => statusOf(c) === "fechada").length;
+    const avgProposals = avgAptas.filter(mrrHas).length;
+    const avgPending = avgAptas.filter((c) => String(c.risco || "").toLowerCase() === "pendente").length;
+    const avgItems = [
+      ["avg", "Média de mensalidade por empresa", avgHas ? avgMoney(avg) + "/mês" : "—", avgHas ? avgMoney(sim) + " ÷ " + avgNum(withFee.length) + (withFee.length === 1 ? " proposta com mensalidade definida" : " propostas com mensalidade definida") : "nenhuma mensalidade definida"],
+      ["count", "Empresas aptas", avgNum(avgN), "mesmo critério do indicador Aptas"],
+      ["month", "Total estimado por mês", avgHas ? avgMoney(avgMonth) + "/mês" : "—", "média × todas as empresas aptas"],
+      ["year", "Total estimado por ano", avgHas ? avgMoney(avgYear) + "/ano" : "—", "total mensal × 12 meses"],
+    ];
+    let avgHtml = "<div class=\"mrr-avg\" id=\"mrrMediaAptas\" role=\"region\" aria-labelledby=\"h-mrr-media\"><div class=\"mrr-avg-head\"><h3 id=\"h-mrr-media\">Potencial com média de mensalidade · todas as aptas</h3><span class=\"mrr-avg-tag\">Simulação / estimativa</span></div>" +
+      "<dl class=\"mrr-avg-grid\">" + avgItems.map(([k, l, v, s]) => "<div class=\"mrr-avg-item mrr-avg-" + k + "\"><dt>" + esc(l) + "</dt><dd class=\"mrr-avg-v\">" + esc(v) + "</dd><dd class=\"mrr-avg-s\">" + esc(s) + "</dd></div>").join("") + "</dl>";
+    if (avgHas) {
+      avgHtml += "<p class=\"mrr-avg-note\">Premissa: se todas as " + avgNum(avgN) + " empresas aptas fechassem pela média atual de " + esc(avgMoney(avg)) + "/mês. " +
+        "Valores brutos hipotéticos, sem descontar impostos e custos; não é receita garantida nem previsão de fechamento. Não inclui implantação. Os totais usam a média exata, antes do arredondamento.</p>";
+    } else {
+      avgHtml += "<p class=\"mrr-avg-note\">Ainda não há mensalidade definida para calcular esta simulação.</p>";
+    }
+    avgHtml += "<p class=\"mrr-avg-note\">A média usa apenas as " + avgNum(withFee.length) + " propostas com mensalidade definida; propostas sem mensalidade não entram como zero. " +
+      "As aptas são as empresas sem restrição registrada e não evitadas, de um total de " + avgNum(STATE.companies.length) + " (base principal + base ampliada, sem duplicar ids), e incluem " +
+      avgNum(avgProposals) + " com proposta e " + avgNum(avgClosed) + " já fechadas.</p>";
+    if (avgPending) avgHtml += "<p class=\"mrr-avg-note mrr-avg-warn\">Atenção: " + avgNum(avgPending) + " dessas empresas aptas ainda estão marcadas com análise de risco pendente. Elas entram porque o indicador Aptas não as exclui; confira o risco antes de abordá-las.</p>";
+    if (!kzExtra.length) avgHtml += "<p class=\"mrr-avg-note mrr-avg-warn\">Base ampliada não carregada: cálculo somente com a base principal.</p>";
+    if (avgHas && avgN) {
+      const oldAvg = $("mrrMediaCenarios");
+      const scenarios = [0.001, 0.01, 0.05, 0.1].map((pct) => {
+        const n = Math.min(avgN, Math.max(1, Math.round(avgN * pct)));
+        return "<tr><td>" + (pct * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%</td><td class=\"num\">" + avgNum(n) + "</td><td class=\"num\">" + esc(avgMoney(avg * n)) + "</td><td class=\"num\">" + esc(avgMoney(avg * n * 12)) + "</td></tr>";
+      }).join("") + "<tr><td>100%</td><td class=\"num\">" + avgNum(avgN) + "</td><td class=\"num\">" + esc(avgMoney(avgMonth)) + "</td><td class=\"num\">" + esc(avgMoney(avgYear)) + "</td></tr>";
+      avgHtml += "<details class=\"mrr-det\" id=\"mrrMediaCenarios\"" + (oldAvg && oldAvg.open ? " open" : "") + "><summary>Ver cenários com fechamento parcial</summary><div class=\"mrr-tw\"><table class=\"mrr-tbl\"><thead><tr><th>Parte das aptas</th><th class=\"num\">Empresas</th><th class=\"num\">Por mês</th><th class=\"num\">Por ano</th></tr></thead><tbody>" + scenarios + "</tbody></table></div><p class=\"mrr-avg-note\">Percentuais ilustrativos, não medidos. Quantidade de empresas arredondada para número inteiro.</p></details>";
+    }
+    avgHtml += "</div>";
+
+    // Meta definida pelo Ricardo: datas e alvo vêm do state; tudo o mais é recalculado.
+    let metaInfo = null;
+    const meta = STATE.meta_6m;
+    if (meta && typeof meta === "object") {
+      const dayMs = 86400000;
+      const parseDay = (s) => {
+        if (typeof s !== "string" || !/^\d{4}-\d{2}-\d{2}/.test(s)) return null;
+        const [y, m, d] = s.slice(0, 10).split("-").map(Number);
+        const t = Date.UTC(y, m - 1, d);
+        return Number.isFinite(t) ? t / dayMs : null;
+      };
+      const dayKey = (n) => new Date(n * dayMs).toISOString().slice(0, 10);
+      const dayLabel = (n) => dayKey(n).split("-").reverse().join("/");
+      const localDay = (date) => {
+        const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date);
+        const get = (k) => (parts.find((p) => p.type === k) || {}).value;
+        return parseDay(get("year") + "-" + get("month") + "-" + get("day"));
+      };
+      const eventDay = (v) => {
+        if (typeof v !== "string" || !v) return null;
+        if (/^\d{4}-\d{2}-\d{2}$/.test(v)) return parseDay(v);
+        const t = new Date(v);
+        return Number.isNaN(t.getTime()) ? null : localDay(t);
+      };
+      const start = parseDay(meta.inicio), end = parseDay(meta.fim);
+      const target = Number(meta.alvo_aptas ?? meta.alvo_empresas);
+      if (start !== null && end !== null && end > start && Number.isFinite(target) && target > 0) {
+        const today = localDay(new Date());
+        const totalDays = end - start;
+        const before = today < start, after = today > end;
+        const elapsed = Math.max(0, Math.min(totalDays, today - start));
+        const remaining = Math.max(0, Math.min(totalDays, end - today));
+        const avgTargetMonth = avgHas ? avg * target : (typeof meta.alvo_mensal === "number" ? meta.alvo_mensal : null);
+        const avgTargetYear = avgTargetMonth === null ? null : avgTargetMonth * 12;
+        const missingBase = Math.max(0, target - avgN);
+        const closedList = avgAptas.filter((c) => statusOf(c) === "fechada");
+        const nonConforming = STATE.companies.length - avgN;
+        const goalRevenue = contracted.filter(kzApta).reduce((a, c) => a + c.mensalidade, 0);
+        const closedCount = closedList.length;
+        const contractedIds = new Set(contracted.map((c) => String(c.id)));
+        const base = meta.base_inicial || {};
+        const baseClosed = base.fechadas && typeof base.fechadas === "object" ? base.fechadas : {};
+        const baseRevenue = Object.values(baseClosed).reduce((a, c) => a + (c && typeof c.receita_mensal === "number" ? c.receita_mensal : 0), 0);
+
+        // Aniversários mensais do início, para calcular meses completos e frações.
+        const startDate = new Date(start * dayMs);
+        const anniversary = (i) => {
+          const y = startDate.getUTCFullYear(), m = startDate.getUTCMonth() + i;
+          const last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+          return Date.UTC(y, m, Math.min(startDate.getUTCDate(), last)) / dayMs;
+        };
+        const monthPosition = (day) => {
+          let i = 0;
+          while (anniversary(i + 1) <= day) i++;
+          return i + (day - anniversary(i)) / (anniversary(i + 1) - anniversary(i));
+        };
+        const totalMonths = monthPosition(end);
+        const effectiveEnd = !before && !after && today === end ? 1 : 0;
+        const paceDays = after ? 0 : Math.max(effectiveEnd, remaining);
+        const remainingMonths = before ? totalMonths : after ? 0 : Math.max(0, totalMonths - monthPosition(today)) || (effectiveEnd ? totalMonths / totalDays : 0);
+        const needClosed = Math.max(0, target - closedCount);
+        const needRevenue = avgTargetMonth === null ? null : Math.max(0, avgTargetMonth - goalRevenue);
+
+        const newClosed = closedList.filter((c) => {
+          const explicit = eventDay(c.fechada_em || c.data_fechamento || c.fechamento_em);
+          if (explicit !== null) return explicit >= start && explicit <= Math.min(today, end);
+          return !before && !Object.prototype.hasOwnProperty.call(baseClosed, String(c.id));
+        });
+        const revenueAdded = Math.max(0, goalRevenue - baseRevenue);
+        const activeDays = before ? 0 : Math.max(1, elapsed);
+        const actualClosed = before ? 0 : newClosed.length;
+
+        // Registro diário: histórico compartilhado do state + observações deste aparelho.
+        const history = new Map();
+        const addHistory = (h, source) => {
+          if (!h || typeof h !== "object") return;
+          const d = parseDay(h.data);
+          if (d === null || d > today || typeof h.fechadas !== "number" || typeof h.receita_mensal !== "number") return;
+          history.set(d, { dia: d, fechadas: h.fechadas, receita_mensal: h.receita_mensal, aptas: typeof h.aptas === "number" ? h.aptas : null, fonte: source });
+        };
+        const histKey = "propus_meta_6m_historico_" + meta.inicio + "_" + meta.fim;
+        let localHistory = {};
+        try {
+          const saved = JSON.parse(localStorage.getItem(histKey) || "{}");
+          if (saved && typeof saved === "object" && !Array.isArray(saved)) localHistory = saved;
+        } catch (e) { localHistory = {}; }
+        Object.values(localHistory).forEach((h) => addHistory(h, "aparelho"));
+        if (Array.isArray(meta.historico)) meta.historico.forEach((h) => addHistory(h, "compartilhado"));
+
+        let previous = null;
+        if (!before) {
+          const previousDays = [...history.keys()].filter((d) => d < Math.min(today, end + 1)).sort((a, b) => b - a);
+          if (previousDays.length) previous = history.get(previousDays[0]);
+          else previous = { dia: null, fechadas: Object.keys(baseClosed).length, receita_mensal: baseRevenue, aptas: typeof base.aptas === "number" ? base.aptas : null, fonte: "inicial" };
+          if (!after) {
+            localHistory[dayKey(today)] = { data: dayKey(today), fechadas: closedCount, receita_mensal: goalRevenue, aptas: avgN };
+            try { localStorage.setItem(histKey, JSON.stringify(localHistory)); } catch (e) { /* armazenamento indisponível */ }
+            if (!history.has(today) || history.get(today).fonte !== "compartilhado") history.set(today, { dia: today, fechadas: closedCount, receita_mensal: goalRevenue, aptas: avgN, fonte: "aparelho" });
+          }
+        }
+        const currentDaily = after && history.has(end) ? history.get(end) : { fechadas: closedCount, receita_mensal: goalRevenue, aptas: avgN };
+        if (after) {
+          const older = [...history.keys()].filter((d) => d < end).sort((a, b) => b - a);
+          previous = older.length ? history.get(older[0]) : { dia: null, fechadas: Object.keys(baseClosed).length, receita_mensal: baseRevenue, aptas: typeof base.aptas === "number" ? base.aptas : null, fonte: "inicial" };
+        }
+
+        const dec = (v, max = 1) => v.toLocaleString("pt-BR", { maximumFractionDigits: (max === 1 && v > 0 && v < 1) ? 2 : max });
+        const pct = (a, b) => b > 0 ? a / b * 100 : 0;
+        const pctLabel = (v) => (v > 0 && v < 0.01 ? "menos de 0,01%" : dec(v, v > 0 && v < 1 ? 2 : 1) + "%");
+        const signed = (v, money = false) => (v > 0 ? "+" : v < 0 ? "−" : "") + (money ? avgMoney(Math.abs(v)) : avgNum(Math.abs(v)));
+        const moneyOr = (v, suffix = "") => v === null ? "—" : avgMoney(v) + suffix;
+        const daysLabel = (n) => avgNum(n) + (n === 1 ? " dia" : " dias");
+        const item = (l, v, s = "", cls = "") => "<div class=\"mrr-avg-item " + cls + "\"><dt>" + esc(l) + "</dt><dd class=\"mrr-avg-v\">" + esc(v) + "</dd>" + (s ? "<dd class=\"mrr-avg-s\">" + esc(s) + "</dd>" : "") + "</div>";
+        const bar = (l, value, max, text) => {
+          const p = Math.max(0, pct(value, max));
+          return "<div class=\"mrr-goal-progress\"><div class=\"mrr-goal-progress-top\"><span>" + esc(l) + "</span><b>" + esc(text) + " · " + esc(pctLabel(p)) + "</b></div><div class=\"mrr-goal-bar\" role=\"progressbar\" aria-label=\"" + esc(l) + "\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"" + Math.min(100, p).toFixed(2) + "\" aria-valuetext=\"" + esc(text + "; " + pctLabel(p)) + "\"><span style=\"width:" + Math.min(100, p).toFixed(3) + "%\"></span></div></div>";
+        };
+        const pace = (n) => after ? "prazo encerrado" : dec(n / remainingMonths, 1) + "/mês · " + dec(n / paceDays, 1) + "/dia";
+
+        const periodLabel = dec(totalMonths, 1) + (totalMonths === 1 ? " mês" : " meses");
+        const statusText = before ? "Começa em " + dayLabel(start) + " (em " + daysLabel(start - today) + ")" : after ? "Prazo encerrado em " + dayLabel(end) : today === end ? "Hoje é o último dia do prazo" : "Em andamento";
+        let g = "<div class=\"mrr-goal\" id=\"mrrMeta6m\" role=\"region\" aria-labelledby=\"h-mrr-meta\">" +
+          "<div class=\"mrr-avg-head\"><h3 id=\"h-mrr-meta\">Meta de " + esc(periodLabel) + " · " + esc(avgNum(target)) + " empresas aptas</h3><span class=\"mrr-avg-tag\">" + esc(dayLabel(start) + " a " + dayLabel(end)) + "</span></div>" +
+          "<p class=\"mrr-goal-status\"><strong>" + esc(statusText) + "</strong> · " + esc(before ? daysLabel(remaining) + " de prazo contados a partir do início" : daysLabel(elapsed) + " decorridos · " + daysLabel(remaining) + " restantes") + "</p>";
+
+        g += "<dl class=\"mrr-goal-grid\">" +
+          item("Aptas atuais / meta de aptas", avgNum(avgN) + " / " + avgNum(target), "mesmo critério do KPI Aptas: sem restrição registrada e não evitadas") +
+          item("Base total pesquisada", avgNum(STATE.companies.length), "aptas + não conformes ou descartadas; pode passar de " + avgNum(target)) +
+          item("Não conformes", avgNum(nonConforming), "evitadas ou com restrição; não entram na meta nem na projeção") +
+          "</dl><dl class=\"mrr-goal-grid\">" +
+          item("Simulação com a base atual", moneyOr(avgHas ? avgMonth : null, "/mês"), moneyOr(avgHas ? avgYear : null, "/ano")) +
+          item("Faltam para a base da meta", avgNum(missingBase), missingBase ? "empresas aptas a acrescentar à base" : "base da meta alcançada") +
+          item("Meta de empresas aptas", avgNum(target), avgHas ? "média atual de " + avgMoney(avg) + "/mês por empresa" : "sem média definida") +
+          item("Simulação com a meta · por mês", moneyOr(avgTargetMonth, "/mês"), "média × " + avgNum(target) + " empresas aptas", "mrr-avg-month") +
+          item("Simulação com a meta · por ano", moneyOr(avgTargetYear, "/ano"), "valor mensal da meta × 12", "mrr-avg-year") +
+          "</dl>";
+
+        g += "<div class=\"mrr-goal-bars\">" +
+          bar("Aptas atuais / meta de aptas", avgN, target, avgNum(avgN) + " de " + avgNum(target)) +
+          bar("Empresas aptas fechadas acumuladas", closedCount, target, avgNum(closedCount) + " de " + avgNum(target)) +
+          (avgTargetMonth !== null ? bar("Receita mensal contratada", goalRevenue, avgTargetMonth, avgMoney(goalRevenue) + " de " + avgMoney(avgTargetMonth)) : "") +
+          bar("Tempo decorrido", elapsed, totalDays, daysLabel(elapsed) + " de " + avgNum(totalDays)) +
+          "</div>";
+
+        g += "<dl class=\"mrr-goal-grid\">" +
+          item("Ritmo necessário para fechar", after ? "—" : dec(needClosed / remainingMonths, 0) + "/mês", after ? "prazo encerrado" : dec(needClosed / paceDays, 1) + " fechamentos/dia · faltam " + avgNum(needClosed) + " empresas") +
+          item("Receita nova necessária", after || needRevenue === null ? "—" : avgMoney(needRevenue / remainingMonths) + "/mês", after || needRevenue === null ? "" : "novas mensalidades por mês · " + avgMoney(needRevenue / paceDays) + " por dia") +
+          item("Ritmo necessário da base", after ? "—" : dec(missingBase / remainingMonths, 0) + "/mês", after ? "prazo encerrado" : dec(missingBase / paceDays, 1) + " empresas aptas/dia") +
+          item("Ritmo real de fechamento", before ? "—" : dec(actualClosed / activeDays, 1) + "/dia", before ? "começa em " + dayLabel(start) : dec(actualClosed / activeDays * totalDays / totalMonths, 1) + "/mês · " + avgNum(actualClosed) + (actualClosed === 1 ? " novo fechamento" : " novos fechamentos") + " no período") +
+          item("Ritmo real de receita", before ? "—" : avgMoney(revenueAdded / activeDays) + "/dia", before ? "começa em " + dayLabel(start) : avgMoney(revenueAdded / activeDays * totalDays / totalMonths) + "/mês · " + avgMoney(revenueAdded) + "/mês contratados desde o registro inicial") +
+          item("Progresso diário", before ? "—" : signed(currentDaily.fechadas - previous.fechadas) + (Math.abs(currentDaily.fechadas - previous.fechadas) === 1 ? " fechamento" : " fechamentos"),
+            before ? "começa em " + dayLabel(start) : signed(currentDaily.receita_mensal - previous.receita_mensal, true) + "/mês de receita contratada · " + (currentDaily.aptas !== null && previous.aptas !== null ? signed(currentDaily.aptas - previous.aptas) + " aptas · " : "") + (previous.dia !== null ? "desde " + dayLabel(previous.dia) : "desde o registro inicial")) +
+          "</dl>";
+
+        const notMonthly = closedList.filter((c) => !contractedIds.has(String(c.id)));
+        g += "<p class=\"mrr-avg-note\">Simulação anualizada: o valor anual equivale a 12 meses da mensalidade estimada, não à receita acumulada durante os " + esc(periodLabel) + ". Calculado automaticamente com os dados atuais e a data de hoje (horário de Brasília).</p>" +
+          "<p class=\"mrr-avg-note\">Aptas fechadas acumuladas: empresas aptas com status fechada" + (notMonthly.length ? ", incluindo " + esc(avgNum(notMonthly.length)) + (notMonthly.length === 1 ? " sem mensalidade contratada confirmada" : " sem mensalidade contratada confirmada") : "") + ". A receita considera somente mensalidades contratadas e confirmadas.</p>";
+        if (missingBase || needClosed) {
+          g += "<p class=\"mrr-avg-note\">Ritmo necessário recalculado pelo que falta e pelo prazo restante, considerando todos os dias do calendário (fim menos início: " + esc(daysLabel(totalDays)) + ").</p>";
+        }
+
+        const oldHist = $("mrrMetaHistorico");
+        if (!before) {
+          const rows = [...history.values()].sort((a, b) => a.dia - b.dia);
+          let prev = { dia: null, fechadas: Object.keys(baseClosed).length, receita_mensal: baseRevenue, aptas: typeof base.aptas === "number" ? base.aptas : null };
+          const body = rows.filter((h) => h.dia >= start && h.dia <= end).map((h) => {
+            const row = "<tr><td>" + esc(dayLabel(h.dia)) + "</td><td class=\"num\">" + esc(signed(h.fechadas - prev.fechadas)) + "</td><td class=\"num\">" + avgNum(h.fechadas) + "</td><td class=\"num\">" + esc(avgMoney(h.receita_mensal)) + "</td><td class=\"num\">" + (h.aptas === null ? "—" : avgNum(h.aptas)) + "</td><td>" + (h.fonte === "compartilhado" ? "compartilhado" : "este aparelho") + "</td></tr>";
+            prev = h;
+            return row;
+          }).reverse().join("");
+          g += "<details class=\"mrr-det\" id=\"mrrMetaHistorico\"" + (oldHist && oldHist.open ? " open" : "") + "><summary>Ver evolução diária registrada</summary><div class=\"mrr-tw\"><table class=\"mrr-tbl\"><thead><tr><th>Data</th><th class=\"num\">Variação de fechadas</th><th class=\"num\">Fechadas acumuladas</th><th class=\"num\">Receita contratada/mês</th><th class=\"num\">Aptas</th><th>Registro</th></tr></thead><tbody>" + body + "</tbody></table></div>";
+          g += "<p class=\"mrr-avg-note\">As fichas não guardam, em geral, a data de fechamento. Por isso, a evolução diária compara os registros feitos quando o cockpit é aberto neste aparelho com os registros compartilhados disponíveis. Dias sem registro aparecem acumulados no registro seguinte.</p></details>";
+        } else {
+          g += "<p class=\"mrr-avg-note\">A evolução diária será registrada a partir de " + esc(dayLabel(start)) + ", comparando os dados atuais com o registro inicial. Os registros feitos ao abrir o cockpit ficam neste aparelho.</p>";
+        }
+        g += "</div>";
+        avgHtml = avgHtml.slice(0, -6) + g + "</div>";
+        metaInfo = { inicio: meta.inicio, fim: meta.fim, hoje: dayKey(today), antes: before, encerrada: after, totalDias: totalDays, decorridos: elapsed, restantes: remaining, alvo: target, baseAtual: avgN, faltamAptas: missingBase, metaMensal: avgTargetMonth, metaAnual: avgTargetYear, fechadas: closedCount, receita: goalRevenue, fechadasPeriodo: actualClosed, receitaPeriodo: revenueAdded, ritmoMes: after ? null : needClosed / remainingMonths, ritmoDia: after ? null : needClosed / paceDays, ritmoRealDia: before ? null : actualClosed / activeDays, diario: before ? null : { fechadas: currentDaily.fechadas - previous.fechadas, receita: currentDaily.receita_mensal - previous.receita_mensal } };
+      } else {
+        avgHtml = avgHtml.slice(0, -6) + "<p class=\"mrr-avg-note mrr-avg-warn\">Não foi possível calcular a meta: confira as datas e a quantidade de empresas registradas.</p></div>";
+      }
+    }
+
     el.innerHTML = "<div class=\"sec-head\"><div><span class=\"kicker\">Receita recorrente</span><h2 id=\"h-mrr\">Receita mensal</h2></div><span class=\"kz-src\">Só valores registrados nas fichas e nas propostas</span></div>" +
       "<div class=\"kz-kpis mrr-kpis\">" + cards.map(([cls, l, v, s]) => "<div class=\"kz-kpi mrr-" + cls + "\"><span class=\"l\">" + esc(l) + "</span><span class=\"v\">" + esc(v) + "</span><span class=\"s\">" + esc(s) + "</span></div>").join("") + "</div>" +
+      avgHtml +
       "<div class=\"mrr-cols\"><div class=\"ret-col\"><h3 class=\"ret-sub\">Oportunidade real de fechamento <span class=\"ret-dev\">mensalidade somada por etapa</span></h3><ol class=\"mrr-stages\">" + stageHtml + "</ol>" +
       "<p class=\"mrr-desc\">Fora das etapas: " + prep.length + " propostas preparadas e ainda não enviadas (" + esc(brl(prepSum)) + "/mês), que entram só na simulação" + (other.length ? "; " + esc(names(other)) : "") + ".</p></div>" +
       "<div class=\"ret-col\"><h3 class=\"ret-sub\">Evolução da receita mensal</h3><div class=\"mrr-evo\">" + evo + "</div>" +
       "<p class=\"mrr-desc\">Previsão ponderada (estimativa): soma, em cada etapa, a mensalidade × a probabilidade indicada (80% em fechamento, 40% cliente respondeu, 15% proposta enviada, 5% material enviado). As probabilidades são premissas de planejamento, não taxas medidas. Propostas preparadas e não enviadas ficam fora da previsão.</p>" +
       "<p class=\"mrr-desc\">A simulação soma a mensalidade registrada de cada proposta (opção recomendada quando há mais de uma). Não é receita garantida.</p></div></div>" +
       "<details class=\"mrr-det\"><summary>Ver as " + cs.length + " empresas com proposta e a mensalidade de cada uma</summary><div class=\"mrr-tw\"><table class=\"mrr-tbl\"><thead><tr><th>Empresa</th><th>Etapa</th><th>Mensalidade</th><th>Implantação</th><th>Fonte</th></tr></thead><tbody>" + tbl + "</tbody></table></div></details>";
-    window.__mrr = { contratada: mrr, emFechamento: closingSum, implantacao: implSum, simulacao: sim, comMensalidade: withFee.length, semMensalidade: noFee.length, total: cs.length, ponderada: Math.round(pond * 100) / 100, etapas: stages.map((s) => ({ etapa: s.k, empresas: s.list.length, soma: s.sum })), preparadas: prep.length, preparadasSoma: prepSum };
+    window.__mrr = { contratada: mrr, emFechamento: closingSum, implantacao: implSum, simulacao: sim, comMensalidade: withFee.length, semMensalidade: noFee.length, total: cs.length, ponderada: Math.round(pond * 100) / 100, etapas: stages.map((s) => ({ etapa: s.k, empresas: s.list.length, soma: s.sum })), preparadas: prep.length, preparadasSoma: prepSum, mediaAptas: { media: avgHas ? avg : null, propostas: withFee.length, aptas: avgN, mensal: avgHas ? avgMonth : null, anual: avgHas ? avgYear : null, riscoPendente: avgPending }, meta6m: metaInfo };
   }
 
   // ===== Kaizen 31/12: retornos de clientes (eventos) =====
