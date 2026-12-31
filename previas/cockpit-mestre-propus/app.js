@@ -326,7 +326,7 @@
         "<span style=\"font-size:.74rem;color:var(--dim)\">" + esc(c.sector) + "</span></div>" +
         "<h3 style=\"font-size:.96rem\">" + esc(c.name) + "</h3>" +
         "<div style=\"font-size:.8rem;color:var(--dim);margin-top:2px\">" + esc(c.city) + "</div>" +
-        "<p style=\"font-size:.82rem;color:var(--mut);margin-top:7px\">" + esc(c.note) + "</p>" +
+        "<p style=\"font-size:.82rem;color:var(--mut);margin-top:7px\">" + esc(c.note) + "</p>" + retornoBlock(c) +
         "<div class=\"prop-box\"><div><span class=\"badge st-" + statusOf(c) + "\">Proposta: " + esc(STATUS_LABELS[statusOf(c)]) + "</span> <span class=\"badge b-mut\">" + esc(REC_LABELS[c.recomendacao] || c.recomendacao || "—") + "</span>" + (c.concluido === true ? " <span class=\"badge b-live\">Concluído</span>" : "") + "</div>" +
         "<div><span class=\"pl\">Faturamento</span> <span class=\"pv\">" + esc(c.faixa_faturamento || "não verificado") + "</span></div>" +
         "<div><span class=\"pl\">Preço sugerido</span> <span class=\"pv\">" + esc(c.preco_sugerido || "—") + "</span></div></div>" + contactBlock(c) + "</div>" +
@@ -335,6 +335,30 @@
   }
 
 
+
+  function fmtDataHora(iso) {
+    if (!iso) return "";
+    const d = new Date(iso); if (isNaN(d)) return String(iso);
+    const p = (n) => String(n).padStart(2, "0");
+    const hasTime = /T\d/.test(String(iso));
+    return p(d.getDate()) + "/" + p(d.getMonth() + 1) + "/" + d.getFullYear() + (hasTime ? " " + p(d.getHours()) + "h" + p(d.getMinutes()) : "");
+  }
+  function retornoBlock(c) {
+    const hist = Array.isArray(c.retornos) ? c.retornos.slice() : [];
+    if (c.retorno_cliente === true && c.retorno_resumo && !hist.some((r) => r.resumo === c.retorno_resumo)) hist.push({ em: c.retorno_em, resumo: c.retorno_resumo });
+    const enviado = c.material_enviado === true || statusOf(c) === "enviada";
+    if (c.retorno_cliente === true && hist.length) {
+      hist.sort((a, b) => String(b.em || "").localeCompare(String(a.em || "")));
+      return "<div class=\"ret-box ret-ok\" role=\"note\"><div class=\"ret-h\">Cliente respondeu" + (hist[0].em ? " \u00b7 " + esc(fmtDataHora(hist[0].em)) : "") + "</div>" +
+        hist.map((r, i) => "<p class=\"ret-t\">" + (i ? "<span class=\"ret-d\">" + esc(fmtDataHora(r.em)) + "</span> " : "") + esc(r.resumo) + "</p>").join("") +
+        (c.proxima_acao ? "<p class=\"ret-n\"><b>Pr\u00f3xima a\u00e7\u00e3o:</b> " + esc(c.proxima_acao) + "</p>" : "") + "</div>";
+    }
+    if (enviado && c.retorno_cliente === false) {
+      const desde = c.followup_desde || c.enviado_em || c.material_enviado_em;
+      return "<div class=\"ret-box ret-wait\" role=\"note\"><div class=\"ret-h\">Aguardando retorno" + (desde ? " desde " + esc(fmtDataHora(desde)) : "") + "</div></div>";
+    }
+    return "";
+  }
   let agMode = "14";
   function computeAgendaDays(cfg, daysAhead) {
     const anchor = new Date(cfg.anchorFirstD + "T12:00:00-03:00");
