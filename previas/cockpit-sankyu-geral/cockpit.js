@@ -165,7 +165,7 @@ function cicloIdx(offset) { const base = '2027-01-03'; const d = daysBetween(bas
 function turnoAtual() { const h = new Date().getHours(); const c = CICLO[cicloIdx(0)]; return { ciclo: c, hora: h < 7 || h >= 19 ? 'Noite' : 'Dia' }; }
 
 /* ---------- Render ---------- */
-function kpi(lbl, val, sub, cls) { return '<div class="kpi ' + (cls || '') + '"><span class="lbl">' + esc(lbl) + '</span><span class="val num">' + esc(val) + '</span><span class="sub">' + esc(sub || 'dados de exemplo') + '</span></div>'; }
+/* kpi() redefinida no bloco Kaizen visual abaixo */
 function tagStatus(s) { const m = { 'Liberado': 'ok', 'Tratado': 'ok', 'Disponível': 'ok', 'validado': 'ok', 'Carregando': 'info', 'Na doca': 'info', 'Conferência': 'warn', 'Aguardando': 'warn', 'Em tratamento': 'warn', 'Com restrição': 'warn', 'Em manutenção': 'bad', 'Parado': 'bad' }; return '<span class="tag ' + (m[s] || '') + '">' + esc(s) + '</span>'; }
 
 function renderGeral() {
@@ -405,7 +405,7 @@ function printReport() {
 }
 function copyText(txt, ok) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => toast(ok), () => toast('Não foi possível copiar.')); else toast('Cópia não disponível neste navegador.'); }
 
-function renderAll() { renderGeral(); renderExp(); renderTurno(); renderSeg(); renderRh(); renderTreino(); renderKaizen(); renderMan(); renderCom(); renderRel(); }
+function renderAll() { renderGeral(); renderExp(); renderTurno(); renderSeg(); renderRh(); renderTreino(); renderKaizen(); renderMan(); renderCom(); renderRel(); renderCharts(); decorateKpis(); }
 
 /* ---------- Modal ---------- */
 function openModal(title, html) { $('modalTitle').textContent = title; $('modalBody').innerHTML = html; $('modal').hidden = false; $('modal').querySelector('[data-close]').focus(); }
@@ -482,6 +482,119 @@ function bind() {
   $('modal').addEventListener('click', (e) => { if (e.target === $('modal')) closeModal(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('modal').hidden) closeModal(); });
 }
+
+
+/* ---------- Kaizen visual 31/12: gráficos SVG e pausa do movimento ---------- */
+const CH_REDUCED = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_) { return false; } };
+function spark(vals, color) {
+  if (!vals || vals.length < 2) return '';
+  const W = 120, H = 26, mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals), rg = mx - mn || 1;
+  const pts = vals.map((v, i) => [i / (vals.length - 1) * (W - 4) + 2, H - 3 - (v - mn) / rg * (H - 7)]);
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  const last = pts[pts.length - 1];
+  return '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="fade-in" d="' + d + ' L' + (W - 2) + ' ' + H + ' L2 ' + H + ' Z" fill="' + color + '" fill-opacity=".14"/><path class="draw" pathLength="1" d="' + d + '" fill="none" stroke="' + color + '" stroke-width="1.8" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="2.4" fill="' + color + '"/></svg>';
+}
+const SPARK_COLORS = { ok: '#4fc79a', warn: '#e8b45a', bad: '#f08a7a' };
+function kpi(lbl, val, sub, cls, sp) {
+  return '<div class="kpi ' + (cls || '') + '"><span class="lbl">' + esc(lbl) + '</span><span class="val num">' + esc(val) + '</span><span class="sub">' + esc(sub || 'dados de exemplo') + '</span>' + (sp ? spark(sp, SPARK_COLORS[cls] || '#86b6d1') + '<span class="spark-note">tendência ilustrativa</span>' : '') + '</div>';
+}
+function gauge(el, pct, label, color) {
+  if (!el) return;
+  pct = Math.max(0, Math.min(100, Math.round(pct)));
+  const R = 62, C = 2 * Math.PI * R, arc = C * 0.75, off = arc * (1 - pct / 100);
+  el.innerHTML = '<svg class="chart" viewBox="0 0 180 150" role="img" aria-label="' + esc(label) + ': ' + pct + '% (dados de exemplo)">' +
+    '<g transform="rotate(135 90 82)"><circle cx="90" cy="82" r="' + R + '" fill="none" stroke="rgba(226,236,242,.10)" stroke-width="13" stroke-linecap="round" stroke-dasharray="' + arc.toFixed(2) + ' ' + C.toFixed(2) + '"/>' +
+    '<circle class="gauge-arc" style="--arc:' + arc.toFixed(2) + ';--off:0' + '" cx="90" cy="82" r="' + R + '" fill="none" stroke="' + color + '" stroke-width="13" stroke-linecap="round" stroke-dasharray="' + (arc * pct / 100).toFixed(2) + ' ' + C.toFixed(2) + '"/></g>' +
+    '<text x="90" y="88" text-anchor="middle" fill="#eef4f7" font-size="30" font-weight="800">' + pct + '%</text>' +
+    '<text x="90" y="110" text-anchor="middle" fill="#b3c2cc" font-size="12">' + esc(label) + '</text></svg>';
+}
+function vbars(el, groups, opts) {
+  if (!el) return;
+  opts = opts || {};
+  const W = 520, H = 230, pl = 34, pb = 34, pt = 16;
+  const maxV = Math.max(1, ...groups.map((g) => Math.max.apply(null, g.vals)));
+  const top = Math.ceil(maxV / 5) * 5 || 5;
+  const n = groups.length, gw = (W - pl - 12) / n;
+  let s = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(opts.label || 'Gráfico de barras') + ' (dados de exemplo)">';
+  for (let g = 0; g <= top; g += top / 4) { const y = pt + (1 - g / top) * (H - pb - pt); s += '<line x1="' + pl + '" x2="' + (W - 12) + '" y1="' + y + '" y2="' + y + '" stroke="rgba(226,236,242,.09)"/><text x="' + (pl - 6) + '" y="' + (y + 4) + '" text-anchor="end" fill="#b3c2cc" font-size="11">' + Math.round(g) + '</text>'; }
+  groups.forEach((g, i) => {
+    const k = g.vals.length, bw = Math.min(46, (gw * 0.7) / k), x0 = pl + i * gw + (gw - bw * k - 4 * (k - 1)) / 2;
+    g.vals.forEach((v, j) => {
+      const bh = v / top * (H - pb - pt), x = x0 + j * (bw + 4), y = H - pb - bh;
+      s += '<rect class="grow-y" style="animation-delay:' + (i * 0.08 + j * 0.04).toFixed(2) + 's" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(0, bh).toFixed(1) + '" rx="5" fill="' + (g.colors ? g.colors[j] : opts.colors[j]) + '"><title>' + esc(g.name) + ': ' + v + '</title></rect>';
+      if (bh > 0) s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (y - 5).toFixed(1) + '" text-anchor="middle" fill="#eef4f7" font-size="12" font-weight="700">' + v + '</text>';
+    });
+    s += '<text x="' + (pl + i * gw + gw / 2).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" fill="#b3c2cc" font-size="12">' + esc(g.name) + '</text>';
+  });
+  el.innerHTML = s + '</svg>';
+}
+function lineChart(el, pts, opts) {
+  if (!el) return;
+  opts = opts || {};
+  const W = 560, H = 230, pl = 36, pb = 36, pt = 16, pr = 14;
+  const maxV = Math.max(opts.limit || 0, ...pts.map((p) => p.v), 10);
+  const top = Math.ceil(maxV / 10) * 10;
+  const X = (i) => pl + (pts.length < 2 ? 0.5 : i / (pts.length - 1)) * (W - pl - pr);
+  const Y = (v) => pt + (1 - v / top) * (H - pb - pt);
+  let s = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(opts.label || 'Gráfico de linha') + ' (dados de exemplo)"><defs><linearGradient id="lgEspera" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8b45a" stop-opacity=".35"/><stop offset="1" stop-color="#e8b45a" stop-opacity="0"/></linearGradient></defs>';
+  for (let g = 0; g <= top; g += top / 4) { const y = Y(g); s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y + '" y2="' + y + '" stroke="rgba(226,236,242,.09)"/><text x="' + (pl - 6) + '" y="' + (y + 4) + '" text-anchor="end" fill="#b3c2cc" font-size="11">' + Math.round(g) + '</text>'; }
+  if (opts.limit) { const y = Y(opts.limit); s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y + '" y2="' + y + '" stroke="#f08a7a" stroke-width="1.5" stroke-dasharray="6 5"/>'; }
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(p.v).toFixed(1)).join(' ');
+  if (pts.length) s += '<path class="fade-in" d="' + d + ' L' + X(pts.length - 1).toFixed(1) + ' ' + Y(0) + ' L' + X(0).toFixed(1) + ' ' + Y(0) + ' Z" fill="url(#lgEspera)"/><path class="draw" pathLength="1" d="' + d + '" fill="none" stroke="#f2cb82" stroke-width="2.6" stroke-linejoin="round"/>';
+  pts.forEach((p, i) => {
+    const over = opts.limit && p.v > opts.limit;
+    s += '<circle class="fade-in" cx="' + X(i).toFixed(1) + '" cy="' + Y(p.v).toFixed(1) + '" r="4.5" fill="' + (over ? '#f08a7a' : '#0b1420') + '" stroke="' + (over ? '#ffd0c8' : '#f2cb82') + '" stroke-width="2"><title>' + esc(p.name) + ': ' + p.v + ' min</title></circle>';
+    if (pts.length <= 10 || i % 2 === 0) s += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle" fill="#b3c2cc" font-size="10.5" transform="rotate(-30 ' + X(i).toFixed(1) + ' ' + (H - 14) + ')">' + esc(p.name) + '</text>';
+  });
+  el.innerHTML = s + '</svg>';
+}
+function donut(el, parts, centerLabel) {
+  if (!el) return;
+  const total = parts.reduce((a, p) => a + p.v, 0);
+  const R = 54, C = 2 * Math.PI * R;
+  let acc = 0;
+  let s = '<svg class="chart" viewBox="0 0 150 150" role="img" aria-label="Quase-acidentes por gravidade (dados de exemplo)"><circle cx="75" cy="75" r="' + R + '" fill="none" stroke="rgba(226,236,242,.08)" stroke-width="18"/>';
+  parts.forEach((p) => {
+    if (!total || !p.v) return;
+    const len = p.v / total * C;
+    s += '<circle class="fade-in" cx="75" cy="75" r="' + R + '" fill="none" stroke="' + p.c + '" stroke-width="18" stroke-dasharray="' + Math.max(0, len - 3).toFixed(2) + ' ' + (C - Math.max(0, len - 3)).toFixed(2) + '" stroke-dashoffset="' + (-acc).toFixed(2) + '" transform="rotate(-90 75 75)"><title>' + esc(p.name) + ': ' + p.v + '</title></circle>';
+    acc += len;
+  });
+  s += '<text x="75" y="72" text-anchor="middle" fill="#eef4f7" font-size="28" font-weight="800">' + total + '</text><text x="75" y="92" text-anchor="middle" fill="#b3c2cc" font-size="11">' + esc(centerLabel) + '</text></svg>';
+  s += '<div class="chart-legend">' + parts.map((p) => '<span><i style="background:' + p.c + '"></i>' + esc(p.name) + ': <strong class="num" style="color:#eef4f7">' + p.v + '</strong></span>').join('') + '</div>';
+  el.innerHTML = s;
+}
+function renderCharts() {
+  const tr = state.trucks;
+  const lib = tr.filter((x) => x.status === 'Liberado').length;
+  const prazo = tr.filter((x) => x.espera <= 45).length;
+  gauge($('gaugeLib'), tr.length ? lib / tr.length * 100 : 0, lib + ' de ' + tr.length + ' cargas', '#4fc79a');
+  gauge($('gaugePrazo'), tr.length ? prazo / tr.length * 100 : 0, prazo + ' de ' + tr.length + ' cargas', '#86b6d1');
+  const byT = (t, onlyLib) => tr.filter((x) => x.turno === t && (!onlyLib || x.status === 'Liberado')).reduce((a, x) => a + Number(x.bobinas || 0), 0);
+  vbars($('chartBobinas'), [{ name: 'Turno dia', vals: [byT('Dia'), byT('Dia', true)] }, { name: 'Turno noite', vals: [byT('Noite'), byT('Noite', true)] }], { colors: ['#86b6d1', '#e8b45a'], label: 'Bobinas por turno' });
+  const ord = tr.slice().sort((a, b) => toMin(a.chegada) - toMin(b.chegada));
+  lineChart($('chartEspera'), ord.map((x) => ({ name: x.chegada, v: Number(x.espera || 0) })), { limit: 45, label: 'Tempo de espera por ordem de chegada' });
+  const g = (k) => state.nearMiss.filter((n) => n.grav === k).length;
+  donut($('chartSeg'), [{ name: 'Alta', v: g('Alta'), c: '#f08a7a' }, { name: 'Média', v: g('Média'), c: '#e8b45a' }, { name: 'Baixa', v: g('Baixa'), c: '#4fc79a' }], 'registros');
+  const etapas = STATUS_FLOW.map((st) => tr.filter((x) => x.status === st).length);
+  const ec = { 'Aguardando': '#e8b45a', 'Na doca': '#8fb8e8', 'Carregando': '#86b6d1', 'Conferência': '#c9a4e8', 'Liberado': '#4fc79a' };
+  vbars($('chartEtapas'), STATUS_FLOW.map((st, i) => ({ name: st, vals: [etapas[i]], colors: [ec[st]] })), { label: 'Cargas por etapa' });
+  vbars($('chartBobCam'), ord.map((x) => ({ name: x.ordem.replace('EX-', ''), vals: [Number(x.bobinas || 0)] })), { colors: ['#86b6d1'], label: 'Bobinas por caminhão' });
+}
+function decorateKpis() {
+  const hr = state.hourly || [];
+  const esp = state.trucks.slice().sort((a, b) => toMin(a.chegada) - toMin(b.chegada)).map((x) => Number(x.espera || 0));
+  const map = { kpiGeral: [hr, esp, esp, esp.slice().reverse(), null, null, hr.slice().reverse(), null], kpiExp: [hr, hr, esp, hr.slice().reverse()] };
+  Object.keys(map).forEach((id) => {
+    const box = $(id); if (!box) return;
+    [...box.children].forEach((k, i) => {
+      const sp = map[id][i]; if (!sp || k.querySelector('.spark')) return;
+      const cls = ['ok', 'warn', 'bad'].find((c) => k.classList.contains(c));
+      k.insertAdjacentHTML('beforeend', spark(sp, SPARK_COLORS[cls] || '#86b6d1') + '<span class="spark-note">tendência ilustrativa</span>');
+    });
+  });
+}
+document.addEventListener('visibilitychange', () => { document.documentElement.classList.toggle('motion-paused', document.hidden); });
 
 /* ---------- Início ---------- */
 load();
