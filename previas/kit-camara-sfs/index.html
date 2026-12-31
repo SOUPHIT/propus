@@ -260,7 +260,7 @@ var Q=[
 {q:'30 de 40 candidatos foram aprovados. O percentual é:',o:['65%','70%','75%','80%','85%'],a:2},
 {q:'Na prova, Conhecimentos Específicos vale, no total:',o:['1,50 ponto','0,75 ponto','6,25 pontos','3,75 pontos','2,50 pontos'],a:2}];
 var i=0,ok=0,box=document.getElementById('qz');
-function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&','<':'<','>':'>'}[c]})}
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'\x26amp;','<':'\x26lt;','>':'\x26gt;'}[c]})}
 function show(){if(i>=Q.length)return end();var x=Q[i];
  box.innerHTML='<p class="muted" style="margin:0">Questão '+(i+1)+' de 5</p><div class="bar"><i style="width:'+(i*20)+'%"></i></div><p><b>'+esc(x.q)+'</b></p>'+x.o.map(function(o,k){return '<button class="opt" data-k="'+k+'">'+esc(o)+'</button>'}).join('')+'<div id="fb"></div>'}
 function end(){var p=ok/5;var nota=(p*10);var faixa=nota>=6?'acima do mínimo de 6,00':'abaixo do mínimo de 6,00';
