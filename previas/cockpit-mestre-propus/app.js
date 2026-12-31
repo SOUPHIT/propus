@@ -1282,6 +1282,7 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
     kzFillSelect("kzStat", ["nao_enviada", "enviada", "fechada"].map((k) => [k, STATUS_LABELS[k], ss.get(k) || 0]), "Todos");
   }
   function kzMatch(c) {
+    if (window.__ctOnly && !(window.__ctIds && window.__ctIds.has(String(c.id)))) return false;
     if (kzF.city && kzCityKey(c) !== kzF.city) return false;
     if (kzF.sector && String(c.sector || "Não informado") !== kzF.sector) return false;
     if (kzF.verdict && verdictOf(c) !== kzF.verdict) return false;
@@ -3488,6 +3489,302 @@ $("ppImposto").value = local.percentuais.imposto;
     });
 
     load();
+  })();
+
+
+  // ===== Contratos (minuta) da fila de 15 dias · gerados no navegador =====
+  (() => {
+    const CT_TPL = [["p", "CONTRATO DE PRESTAÇÃO DE SERVIÇOS DIGITAIS"], ["p", "Implantação e, quando contratada, mensalidade de site e/ou painel de gestão"], ["p", "Minuta preparada para: {{NOME}}"], ["p", "Pelo presente instrumento particular, as partes abaixo qualificadas têm entre si justo e contratado o seguinte:"], ["p", "CONTRATANTE: [RAZÃO SOCIAL OU NOME COMPLETO DA CONTRATANTE], nome fantasia {{NOME}}, inscrita no CNPJ/CPF sob o nº [CNPJ/CPF DA CONTRATANTE], com sede/endereço em [ENDEREÇO COMPLETO DA CONTRATANTE], neste ato representada por [NOME DO REPRESENTANTE LEGAL], [CARGO], portador(a) do documento [DOCUMENTO DO REPRESENTANTE]."], ["p", "CONTRATADA: Propus · Ricardo Rückert — Engenharia de Prompt e Inteligência Artificial Especializada · propus.ia.br · WhatsApp (47) 99172-2080, inscrita sob o documento nº [CPF/CNPJ DA CONTRATADA], com endereço em [ENDEREÇO DA CONTRATADA], São Francisco do Sul/SC."], ["p", "QUADRO-RESUMO"], ["t", [["Empresa (referência)", "{{REF}}"], ["Plano", "{{PLANO}}"], ["Implantação", "{{IMPL}}"], ["Mensalidade", "{{MENS}}"], ["Origem dos valores", "{{ORIGEM}}"], ["Revisões incluídas", "Até 2 (duas) rodadas de revisão antes do aceite final"], ["Prazo de implantação", "[PRAZO] dias úteis após o recebimento dos materiais e acessos, compatível com a disponibilidade da CONTRATADA"], ["Pagamento", "PIX ou transferência para conta de titularidade da CONTRATADA, informada por escrito"]]], ["p", "{{NOTAS}}"], ["p", "CLÁUSULA 1ª — DO OBJETO E DO ESCOPO"], ["p", "1.1. O presente contrato tem por objeto a prestação, pela CONTRATADA, dos serviços do plano \"{{PLANO}}\" para a CONTRATANTE, compreendendo:"], ["p", "{{ESCOPO}}"], ["p", "1.2. O escopo detalhado, as páginas, funcionalidades e integrações serão os descritos na proposta ou prévia aprovada pela CONTRATANTE, que integra este contrato como anexo. Não estão incluídos, salvo contratação específica por escrito: criação de conteúdo não fornecido, fotografia profissional, gestão de anúncios pagos, taxas de domínio, serviços de terceiros e novas funcionalidades."], ["p", "1.3. Custos de terceiros, como registro e renovação de domínio, serviços pagos de hospedagem específica, plataformas de pagamento ou licenças escolhidas pela CONTRATANTE, correm por conta da CONTRATANTE, salvo se expressamente incluídos no quadro-resumo."], ["p", "CLÁUSULA 2ª — DAS REVISÕES"], ["p", "2.1. Estão incluídas até 2 (duas) rodadas de revisão antes do aceite final. Cada rodada corresponde a um conjunto consolidado de pedidos de ajuste enviado por escrito pela CONTRATANTE."], ["p", "2.2. Revisões adicionais, ou alterações que mudem a estrutura já aprovada, serão orçadas previamente e só executadas após aprovação por escrito da CONTRATANTE."], ["p", "CLÁUSULA 3ª — DO PRAZO"], ["p", "3.1. A implantação será concluída em até [PRAZO] dias úteis, contados do recebimento, pela CONTRATADA, de todos os materiais, informações e acessos necessários, em prazo compatível com a disponibilidade da CONTRATADA, que será informado antes da assinatura."], ["p", "3.2. O prazo fica suspenso enquanto a CONTRATANTE não entregar materiais, aprovações ou acessos solicitados, e será prorrogado por período equivalente ao atraso, sem penalidade para a CONTRATADA."], ["p", "CLÁUSULA 4ª — DO ACEITE"], ["p", "4.1. Concluída a implantação, a CONTRATADA apresentará a entrega para validação. A CONTRATANTE terá 5 (cinco) dias úteis para aprovar ou apontar, por escrito, ajustes dentro do escopo."], ["p", "4.2. Não havendo manifestação nesse prazo, ou com o uso efetivo do site ou painel em ambiente oficial, a entrega será considerada aceita, sem prejuízo da correção de defeitos cobertos pela garantia."], ["p", "4.3. A CONTRATADA corrigirá, sem custo, defeitos de funcionamento em relação ao escopo aprovado comunicados em até 30 (trinta) dias após o aceite."], ["p", "CLÁUSULA 5ª — DAS MUDANÇAS DE ESCOPO"], ["p", "5.1. Qualquer alteração de escopo deverá ser solicitada por escrito, com descrição do pedido. A CONTRATADA apresentará impacto em valor e prazo, e a mudança só será executada após aprovação por escrito da CONTRATANTE."], ["p", "CLÁUSULA 6ª — DOS VALORES E DO REAJUSTE"], ["p", "6.1. Pela implantação, a CONTRATANTE pagará: {{IMPL}}."], ["p", "6.2. Mensalidade: {{MENS}}."], ["p", "6.3. Os valores serão faturados com nota fiscal conforme regime tributário vigente da CONTRATADA."], ["p", "{{C64}}"], ["p", "6.5. Se houver criação, alteração ou majoração de tributos incidentes sobre os serviços, inclusive durante a transição para o IBS e a CBS previstos na reforma tributária, ou mudança no regime tributário da CONTRATADA que altere a carga tributária, os valores poderão ser revistos para refletir o impacto comprovado, mediante comunicação prévia por escrito com pelo menos 30 (trinta) dias de antecedência. Nesse caso, a CONTRATANTE poderá rescindir a mensalidade sem multa, se não concordar com o novo valor."], ["p", "CLÁUSULA 7ª — DA FORMA DE PAGAMENTO"], ["p", "7.1. Os pagamentos serão feitos por PIX ou transferência bancária exclusivamente para conta de titularidade da CONTRATADA, cujos dados serão informados por escrito. A CONTRATADA nunca solicitará pagamento em conta de terceiros; qualquer pedido de troca de dados bancários deve ser confirmado por outro canal antes do pagamento."], ["p", "7.2. A implantação será paga da seguinte forma: [CONDIÇÃO DE PAGAMENTO DA IMPLANTAÇÃO — ex.: 50% na assinatura e 50% no aceite]. A mensalidade, quando houver, vence todo dia [DIA] de cada mês, a partir de [DATA DE INÍCIO DA MENSALIDADE]."], ["p", "CLÁUSULA 8ª — DA INADIMPLÊNCIA"], ["p", "8.1. O atraso no pagamento sujeita o valor devido a multa de 2% (dois por cento), juros de 1% (um por cento) ao mês e correção monetária pelo IPCA, calculados proporcionalmente aos dias de atraso."], ["p", "8.2. Se a mensalidade permanecer em atraso por mais de 15 (quinze) dias após aviso por escrito, a CONTRATADA poderá suspender os serviços mensais, como suporte e hospedagem mantida por ela, até a regularização, mediante aviso prévio de 5 (cinco) dias. A cobrança será feita de forma respeitosa, sem constrangimento."], ["p", "8.3. A suspensão não autoriza apagar dados da CONTRATANTE, que serão preservados pelo prazo da Cláusula 12ª."], ["p", "CLÁUSULA 9ª — DA PROPRIEDADE, DO DOMÍNIO E DO CÓDIGO"], ["p", "9.1. O domínio é de titularidade da CONTRATANTE e deve ser registrado em seu nome, ou transferido para ela quando estiver em nome da CONTRATADA, sem custo adicional além das taxas do registrador."], ["p", "9.2. Com a quitação integral da implantação, a CONTRATANTE recebe o direito de uso pleno e definitivo do site e dos conteúdos finais entregues, bem como os arquivos finais do projeto."], ["p", "9.3. Permanecem de titularidade da CONTRATADA as ferramentas, estruturas, bibliotecas, modelos e componentes genéricos desenvolvidos previamente ou de forma reutilizável, ficando a CONTRATANTE com licença de uso perpétua, não exclusiva e gratuita sobre esses componentes enquanto integrarem a entrega."], ["p", "9.4. O código e os dados do painel de gestão (cockpit), quando mantidos pela CONTRATADA durante a mensalidade, serão disponibilizados à CONTRATANTE em formato utilizável ao término do contrato, conforme a Cláusula 14ª."], ["p", "9.5. Textos, imagens, marcas e demais conteúdos fornecidos pela CONTRATANTE permanecem de sua titularidade, e ela declara ter direito de uso sobre eles."], ["p", "CLÁUSULA 10ª — DAS LICENÇAS DE TERCEIROS"], ["p", "10.1. Componentes de terceiros, como fontes, ícones, bibliotecas de código aberto, imagens de bancos e serviços externos, permanecem sujeitos às suas próprias licenças, que serão respeitadas pelas partes."], ["p", "10.2. A CONTRATADA informará, quando solicitado, os componentes de terceiros relevantes usados na entrega e as condições de uso aplicáveis. Conteúdos gerados com apoio de inteligência artificial serão revisados pela CONTRATADA antes da entrega."], ["p", "CLÁUSULA 11ª — DO LIMITE DE RESPONSABILIDADE"], ["p", "11.1. Cada parte responde pelos danos diretos que causar à outra por descumprimento deste contrato, nos limites da lei."], ["p", "11.2. A responsabilidade total da CONTRATADA fica limitada ao valor efetivamente pago pela CONTRATANTE nos 12 (doze) meses anteriores ao fato, exceto em caso de dolo, culpa grave ou violação de dados pessoais causada por falha da CONTRATADA, hipóteses em que se aplica a legislação vigente."], ["p", "11.3. A CONTRATADA não responde por falhas de serviços de terceiros fora de seu controle, como registradores, provedores de hospedagem, plataformas de busca, redes sociais ou internet, nem por conteúdo publicado pela própria CONTRATANTE, nem por lucros cessantes indiretos, ressalvadas as normas de ordem pública aplicáveis, inclusive o Código de Defesa do Consumidor quando cabível."], ["p", "CLÁUSULA 12ª — DA PROTEÇÃO DE DADOS PESSOAIS (LGPD)"], ["p", "12.1. Papéis. Para os dados pessoais tratados no site, formulários, painel ou canais da CONTRATANTE, a CONTRATANTE atua como controladora, decidindo sobre as finalidades e os meios do tratamento, e a CONTRATADA atua como operadora, tratando os dados somente em nome e conforme as instruções documentadas da CONTRATANTE. Para os dados de contato e cadastro das próprias partes, necessários à execução e cobrança deste contrato, cada parte é controladora dos dados que trata."], ["p", "12.2. Finalidade e instruções. A CONTRATADA tratará dados pessoais exclusivamente para executar os serviços contratados, prestar suporte e cumprir obrigações legais, sendo vedado usá-los para finalidade própria, comercializá-los ou compartilhá-los sem autorização."], ["p", "12.3. Bases legais. A CONTRATANTE é responsável por definir e manter a base legal adequada para a coleta de dados de seus clientes e visitantes, incluindo avisos de privacidade e consentimentos quando necessários."], ["p", "12.4. Minimização. As partes coletarão e tratarão apenas os dados necessários à finalidade. A CONTRATANTE evitará inserir dados sensíveis ou dados de crianças e adolescentes nos painéis, salvo quando indispensável e com as salvaguardas legais."], ["p", "12.5. Segurança. A CONTRATADA adotará medidas técnicas e administrativas razoáveis, como acesso protegido por senha, controle de acessos, conexões criptografadas e cuidado com credenciais, compatíveis com o porte do projeto."], ["p", "12.6. Suboperadores e inteligência artificial. A CONTRATADA poderá usar fornecedores de hospedagem, infraestrutura e ferramentas de inteligência artificial como suboperadores, mantendo-se responsável por eles perante a CONTRATANTE. Dados pessoais da CONTRATANTE ou de seus clientes não serão usados para treinar modelos de inteligência artificial sem autorização prévia e por escrito da CONTRATANTE. A pedido, a CONTRATADA informará os suboperadores utilizados."], ["p", "12.7. Incidentes. A CONTRATADA comunicará à CONTRATANTE, sem demora injustificada e em até 48 (quarenta e oito) horas após tomar conhecimento, qualquer incidente de segurança que possa acarretar risco ou dano relevante aos dados tratados, com as informações disponíveis para que a CONTRATANTE avalie a comunicação à ANPD e aos titulares."], ["p", "12.8. Direitos dos titulares. A CONTRATADA auxiliará a CONTRATANTE, na medida do razoável, a atender solicitações de titulares, como acesso, correção, portabilidade e exclusão."], ["p", "12.9. Retenção e exclusão. Ao término do contrato, a CONTRATADA entregará os dados da CONTRATANTE e, em até 30 (trinta) dias após a entrega, excluirá as cópias sob sua guarda, salvo obrigação legal de guarda ou cópias de segurança em ciclo normal de descarte, que permanecerão protegidas até sua eliminação."], ["p", "12.10. Transferência internacional. Caso algum fornecedor armazene ou processe dados fora do Brasil, a CONTRATADA adotará fornecedores que ofereçam garantias compatíveis com a LGPD e com a regulamentação da ANPD sobre transferência internacional de dados, e informará a CONTRATANTE quando solicitado."], ["p", "12.11. Decisões automatizadas. Recursos automatizados ou de inteligência artificial eventualmente incluídos terão caráter de apoio, e a CONTRATANTE poderá solicitar revisão de decisões tomadas unicamente com base neles, quando aplicável."], ["p", "CLÁUSULA 13ª — DA CONFIDENCIALIDADE"], ["p", "13.1. As partes manterão sigilo sobre informações comerciais, técnicas, acessos e dados a que tiverem acesso em razão deste contrato, usando-os apenas para sua execução. O dever de sigilo permanece por 5 (cinco) anos após o término do contrato."], ["p", "13.2. A divulgação do projeto em portfólio pela CONTRATADA depende de autorização prévia e por escrito da CONTRATANTE."], ["p", "CLÁUSULA 14ª — DA VIGÊNCIA E DA RESCISÃO"], ["p", "14.1. Este contrato vigora a partir da assinatura. A mensalidade, quando houver, tem vigência por prazo indeterminado e pode ser encerrada por qualquer parte, sem multa, mediante aviso por escrito com 30 (trinta) dias de antecedência."], ["p", "14.2. Qualquer parte pode rescindir o contrato por descumprimento não corrigido em até 10 (dez) dias após notificação por escrito."], ["p", "14.3. Em caso de rescisão antes da conclusão da implantação, serão devidos os valores proporcionais às etapas efetivamente executadas e entregues."], ["p", "14.4. Ao término, estando quitados os valores devidos, a CONTRATADA entregará à CONTRATANTE os acessos, o domínio, os arquivos finais e os dados, em até 15 (quinze) dias, e prestará apoio razoável para a transição."], ["p", "CLÁUSULA 15ª — DA AUSÊNCIA DE GARANTIA DE RESULTADO"], ["p", "15.1. A CONTRATADA se obriga a executar os serviços com diligência e qualidade técnica, mas não garante resultados específicos, como volume de vendas, número de clientes, posição em mecanismos de busca, faturamento ou retorno financeiro, que dependem de fatores externos."], ["p", "CLÁUSULA 16ª — DAS DISPOSIÇÕES GERAIS E DO FORO"], ["p", "16.1. Este contrato não cria vínculo empregatício, sociedade ou representação entre as partes."], ["p", "16.2. As comunicações entre as partes poderão ser feitas por e-mail ou WhatsApp informados, com validade para avisos previstos neste contrato."], ["p", "16.3. A tolerância quanto ao descumprimento de qualquer cláusula não implica renúncia ou novação."], ["p", "16.4. Fica eleito o foro da Comarca de São Francisco do Sul/SC para dirimir questões oriundas deste contrato, com renúncia a qualquer outro, ressalvado o foro do domicílio do consumidor quando aplicável por lei."], ["p", "CLÁUSULA 17ª — DA ASSINATURA ELETRÔNICA"], ["p", "17.1. As partes reconhecem a validade da assinatura eletrônica deste contrato, inclusive por plataformas de assinatura eletrônica, nos termos da MP nº 2.200-2/2001 e da legislação aplicável, produzindo os mesmos efeitos da assinatura física. A data de assinatura será a da última assinatura eletrônica."], ["p", "E, por estarem de acordo, as partes assinam este contrato."], ["p", "São Francisco do Sul/SC, ______ de ______________________ de __________."], ["t", [["______________________________________", "______________________________________"], ["CONTRATANTE\n[RAZÃO SOCIAL DA CONTRATANTE]\nRepresentante: [NOME DO REPRESENTANTE]", "CONTRATADA\nPropus · Ricardo Rückert\nEngenharia de Prompt e Inteligência Artificial Especializada"]]], ["p", "Testemunhas (opcional):"], ["t", [["______________________________________", "______________________________________"], ["1ª Testemunha · Nome: [NOME]", "2ª Testemunha · Nome: [NOME]"]]]];
+    let ctData = null;
+    let ctOnly = false;
+    const ctEsc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "\x26amp;", "<": "\x26lt;", ">": "\x26gt;", '"': "\x26quot;", "'": "\x26#39;" }[m]));
+    const ctRec = (id) => ctData && ctData.contratos ? ctData.contratos[String(id)] : null;
+    const CT_UNI = ["", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "onze", "doze", "treze", "quatorze", "quinze", "dezesseis", "dezessete", "dezoito", "dezenove"];
+    const CT_DEZ = ["", "", "vinte", "trinta", "quarenta", "cinquenta", "sessenta", "setenta", "oitenta", "noventa"];
+    const CT_CEN = ["", "cento", "duzentos", "trezentos", "quatrocentos", "quinhentos", "seiscentos", "setecentos", "oitocentos", "novecentos"];
+    function ctAte999(n) {
+      if (n === 100) return "cem";
+      const c = Math.floor(n / 100), r = n % 100, parts = [];
+      if (c) parts.push(CT_CEN[c]);
+      if (r) {
+        if (r < 20) parts.push(CT_UNI[r]);
+        else { const d = Math.floor(r / 10), u = r % 10; parts.push(CT_DEZ[d] + (u ? " e " + CT_UNI[u] : "")); }
+      }
+      return parts.join(" e ");
+    }
+    function ctExtInt(n) {
+      if (n === 0) return "zero";
+      const mi = Math.floor(n / 1000000), r = n % 1000000, mil = Math.floor(r / 1000), c = r % 1000;
+      const parts = [];
+      if (mi) parts.push(mi === 1 ? "um milhão" : ctAte999(mi) + " milhões");
+      if (mil) parts.push(mil === 1 ? "mil" : ctAte999(mil) + " mil");
+      if (c) parts.push(ctAte999(c));
+      if (parts.length === 1) return parts[0];
+      const sep = (c && (c < 100 || c % 100 === 0)) || (!c && mil) ? " e " : " ";
+      return parts.slice(0, -1).join(", ") + sep + parts[parts.length - 1];
+    }
+    function ctExtenso(v) {
+      const inteiro = Math.floor(v), cent = Math.round((v - inteiro) * 100);
+      let s = ctExtInt(inteiro) + (inteiro === 1 ? " real" : " reais");
+      if (cent) s += " e " + ctExtInt(cent) + (cent === 1 ? " centavo" : " centavos");
+      return s;
+    }
+    const ctBrl = (v) => "R$ " + Number(v).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const ctValor = (v) => ctBrl(v) + " (" + ctExtenso(v) + ")";
+    function ctImpl(rec) {
+      const i = rec.implantacao;
+      if (typeof i === "number") {
+        let t = ctValor(i);
+        if (String(rec.plano).startsWith("Plano Entrada")) t += ", podendo ser pago em 2 parcelas de R$ 195,00";
+        if (String(rec.plano).startsWith("Loja virtual")) t += ", pagamento único";
+        return t;
+      }
+      if (Array.isArray(i)) return "entre " + ctBrl(i[0]) + " e " + ctBrl(i[1]) + " — valor final a confirmar antes da assinatura: " + ctBrl(i[0]) + " [  ] ou " + ctBrl(i[1]) + " [  ] ou R$ ________";
+      return "R$ ________________ (valor de implantação a definir antes da assinatura)";
+    }
+    function ctMens(rec) {
+      const m = rec.mensalidade;
+      if (typeof m === "number") return ctValor(m) + " por mês";
+      if (Array.isArray(m)) return "entre " + ctBrl(m[0]) + " e " + ctBrl(m[1]) + " por mês — valor final a confirmar antes da assinatura: " + ctBrl(m[0]) + " [  ] ou " + ctBrl(m[1]) + " [  ] ou R$ ________";
+      if (m === "nao_prevista") return "Não prevista neste plano (sem mensalidade)";
+      return "R$ ________________ por mês (a definir antes da assinatura)";
+    }
+    function ctEscopo(rec) {
+      const pl = String(rec.plano || "");
+      if (pl.startsWith("Site avulso")) return [
+        "criação ou reformulação do site institucional da CONTRATANTE, com layout responsivo para computador e celular;",
+        "organização de textos, informações de contato, botão de WhatsApp e demais canais informados pela CONTRATANTE;",
+        "publicação do site no domínio indicado pela CONTRATANTE, após o aceite;",
+        "orientações básicas de uso e entrega dos acessos ao final."];
+      if (pl.includes("fornecedores de obra")) {
+        const base = [
+          "implantação do painel de gestão (cockpit) voltado ao acompanhamento de obras, fornecedores e informações comerciais da CONTRATANTE, conforme o plano indicado no quadro-resumo;",
+          "configuração inicial com os dados fornecidos pela CONTRATANTE e treinamento breve de uso;",
+          "disponibilização de acesso protegido ao painel."];
+        if (typeof rec.mensalidade === "number") base.push("durante a vigência da mensalidade: hospedagem do painel, suporte, correções e atualizações de conteúdo dentro do escopo contratado.");
+        return base;
+      }
+      if (pl.startsWith("Loja virtual")) return [
+        "criação da loja virtual da CONTRATANTE com catálogo de produtos, informações de contato e integração com WhatsApp;",
+        "implantação do painel de gestão (cockpit) para acompanhamento de produtos, pedidos e contatos, conforme a opção recomendada registrada para a empresa;",
+        "publicação no domínio indicado pela CONTRATANTE e entrega dos acessos."];
+      if (pl.startsWith("Cockpit")) return [
+        "implantação do painel de gestão (cockpit) personalizado para a CONTRATANTE, com os indicadores e informações definidos em conjunto;",
+        "criação ou ajuste do site institucional, incluído como brinde no pacote do cockpit, quando aplicável;",
+        "configuração inicial, publicação e treinamento breve de uso;",
+        "durante a vigência da mensalidade: hospedagem, suporte, monitoramento básico, correções e atualizações de conteúdo dentro do escopo contratado."];
+      return [
+        "implantação do projeto digital (site e/ou painel de gestão) conforme a proposta registrada para a CONTRATANTE;",
+        "configuração inicial, publicação e treinamento breve de uso;",
+        "durante a vigência da mensalidade, quando houver: hospedagem, suporte, correções e atualizações dentro do escopo contratado."];
+    }
+    function ctNotas(rec) {
+      const p = Array.isArray(rec.pendencias_valor) ? rec.pendencias_valor : [];
+      const out = [];
+      if (p.includes("faixa a confirmar")) out.push("Observação interna da minuta: Há valor em faixa: confirmar o valor final com o Ricardo antes de enviar ou assinar.");
+      if (p.includes("estimativa")) out.push("Observação interna da minuta: O valor registrado na ficha está indicado como estimativa: confirmar antes de enviar ou assinar.");
+      if (rec.implantacao === "a_definir") out.push("Observação interna da minuta: O valor de implantação não está registrado na ficha: preencher antes de enviar ou assinar.");
+      return out;
+    }
+    const ctDia = (iso) => { const s = String(iso || ""); return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s.slice(8, 10) + "/" + s.slice(5, 7) + "/" + s.slice(0, 4) : s; };
+
+    function ctHtml(id) {
+      const rec = ctRec(id);
+      if (!rec) return null;
+      const nome = String(rec.nome || id);
+      const vals = {
+        "{{NOME}}": nome,
+        "{{REF}}": nome + (rec.cidade ? " · " + rec.cidade : ""),
+        "{{PLANO}}": String(rec.plano || ""),
+        "{{IMPL}}": ctImpl(rec),
+        "{{MENS}}": ctMens(rec),
+        "{{ORIGEM}}": String(rec.origem_valores || "")
+      };
+      const fill = (s) => { let t = String(s); Object.keys(vals).forEach((k) => { t = t.split(k).join(vals[k]); }); return ctEsc(t); };
+      const c64 = rec.mensalidade !== "nao_prevista"
+        ? "6.4. A mensalidade será reajustada anualmente, a cada 12 (doze) meses contados do início da vigência, pela variação acumulada do IPCA/IBGE ou de índice oficial que o substitua. Se a variação for negativa, o valor não será reduzido, salvo acordo."
+        : "6.4. Este plano não prevê mensalidade. Caso as partes contratem acompanhamento mensal no futuro, o valor e o reajuste anual serão definidos por escrito.";
+      let body = "";
+      CT_TPL.forEach((it) => {
+        if (it[0] === "t") {
+          const rows = it[1];
+          const sig = rows.length === 2 && rows[0][0].indexOf("____") === 0;
+          body += '<table class="' + (sig ? "sig" : "quadro") + '">' + rows.map((r) => "<tr>" + r.map((c) => "<td>" + fill(c).split("\n").join("<br>") + "</td>").join("") + "</tr>").join("") + "</table>";
+          return;
+        }
+        const t = it[1];
+        if (t === "{{NOTAS}}") { ctNotas(rec).forEach((n) => { body += '<p class="nota">' + ctEsc(n) + "</p>"; }); return; }
+        if (t === "{{ESCOPO}}") { ctEscopo(rec).forEach((n) => { body += '<p class="item">• ' + ctEsc(n) + "</p>"; }); return; }
+        if (t === "{{C64}}") { body += "<p>" + ctEsc(c64) + "</p>"; return; }
+        let cls = "";
+        if (t === "CONTRATO DE PRESTAÇÃO DE SERVIÇOS DIGITAIS") cls = "titulo";
+        else if (t.startsWith("Implantação e, quando contratada")) cls = "sub";
+        else if (t.startsWith("Minuta preparada para:")) cls = "para";
+        else if (t.startsWith("CLÁUSULA") || t === "QUADRO-RESUMO") cls = "clausula";
+        else if (t === "Testemunhas (opcional):") cls = "test";
+        let html = fill(t);
+        if (t.startsWith("CONTRATANTE:") || t.startsWith("CONTRATADA:")) html = "<b>" + html.slice(0, html.indexOf(":") + 1) + "</b>" + html.slice(html.indexOf(":") + 1);
+        const bold = /^12\.1\. Papéis\.|^12\.2\. Finalidade|^12\.3\. Bases|^12\.4\. Minimização\.|^12\.5\. Segurança\.|^12\.6\. Suboperadores|^12\.7\. Incidentes\.|^12\.8\. Direitos|^12\.9\. Retenção|^12\.10\. Transferência|^12\.11\. Decisões/;
+        if (bold.test(t)) { const k = html.indexOf(". ", 4); if (k > 0) { const k2 = html.indexOf(". ", k + 2); if (k2 > 0) html = html.slice(0, k + 2) + "<b>" + html.slice(k + 2, k2 + 1) + "</b>" + html.slice(k2 + 1); } }
+        body += "<p" + (cls ? ' class="' + cls + '"' : "") + ">" + html + "</p>";
+      });
+      const css = "@page{size:A4;margin:2cm 2.3cm 2cm 2.3cm;mso-header-margin:0.9cm;mso-footer-margin:0.8cm;mso-footer:f1;mso-header:h1;}" +
+        "body{font-family:Calibri,Arial,sans-serif;font-size:10.5pt;color:#1b1f24;line-height:1.25;}" +
+        "p{margin:0 0 4pt 0;} p.titulo{font-size:16pt;font-weight:bold;color:#0F2A4A;text-align:center;margin-top:4pt;}" +
+        "p.sub{font-size:10.5pt;color:#555F6D;text-align:center;margin-bottom:2pt;} p.para{font-size:11pt;font-weight:bold;color:#B08A3E;text-align:center;margin-bottom:8pt;}" +
+        "p.clausula{font-size:11.5pt;font-weight:bold;color:#0F2A4A;margin-top:10pt;margin-bottom:3pt;border-bottom:1pt solid #B08A3E;}" +
+        "p.item{margin:0 0 2pt 17pt;} p.nota{font-size:8.5pt;font-style:italic;color:#555F6D;margin:2pt 0 1pt 0;} p.test{font-size:9.5pt;color:#555F6D;margin-top:6pt;margin-bottom:10pt;}" +
+        "table{border-collapse:collapse;width:100%;margin:2pt 0 4pt 0;} table.quadro td{border:0.5pt solid #C9D1DC;padding:3pt 5pt;font-size:9.5pt;vertical-align:top;} table.quadro td.rot{background:#EEF2F7;font-weight:bold;color:#0F2A4A;width:26%;}" +
+        "table.sig td{border:none;text-align:center;font-size:9.5pt;width:50%;padding:2pt;} div.hd{border-bottom:1.5pt solid #0F2A4A;padding-bottom:2pt;} div.ft{font-size:8.5pt;}" +
+        "p.ctr{text-align:center;}";
+      const header = '<div class="hd"><b style="font-size:11pt;color:#0F2A4A">PROPUS</b><span style="font-size:8.5pt;color:#555F6D">   ·   Engenharia de Prompt e Inteligência Artificial Especializada   ·   propus.ia.br</span></div>';
+      const footer = '<div class="ft"><b style="color:#B08A3E">Minuta — revisar com advogado antes de assinar</b></div>';
+      return '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>' + ctEsc("Minuta de contrato · " + nome) + '</title>' +
+        '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->' +
+        "<style>" + css + "</style></head><body>" +
+        '<div style="mso-element:header" id="h1">' + header + "</div>" +
+        '<div style="mso-element:footer" id="f1">' + footer + "</div>" +
+        header + body +
+        '<p class="nota" style="margin-top:14pt"><b style="color:#B08A3E">Minuta — revisar com advogado antes de assinar</b></p>' +
+        "</body></html>";
+    }
+
+    function ctDownload(id) {
+      const html = ctHtml(id);
+      if (!html) return;
+      const blob = new Blob(["\ufeff", html], { type: "application/msword" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "contrato-" + String(id).replace(/[^A-Za-z0-9._-]/g, "-") + ".doc";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      if (typeof showToast === "function") showToast("Minuta de contrato gerada. Revise com advogado antes de assinar.");
+    }
+
+    function ctImplCurto(rec) {
+      const i = rec.implantacao;
+      if (typeof i === "number") return ctBrl(i);
+      if (Array.isArray(i)) return ctBrl(i[0]) + " a " + ctBrl(i[1]) + " · faixa a confirmar";
+      return "a definir";
+    }
+    function ctMensCurto(rec) {
+      const m = rec.mensalidade;
+      if (typeof m === "number") return ctBrl(m) + "/mês";
+      if (Array.isArray(m)) return ctBrl(m[0]) + " a " + ctBrl(m[1]) + "/mês · faixa a confirmar";
+      if (m === "nao_prevista") return "não prevista neste plano";
+      return "a definir";
+    }
+    function ctBloco(id) {
+      const rec = ctRec(id);
+      const pend = Array.isArray(rec.pendencias_valor) && rec.pendencias_valor.includes("estimativa") ? '<span class="ct-tag">valor estimado na ficha · confirmar</span>' : "";
+      return '<div class="ct-box" data-ct-box="' + ctEsc(id) + '"><div class="ct-h">Contrato (minuta)</div>' +
+        '<div class="ct-l"><span>Dia da fila</span><b>' + ctEsc(ctDia(rec.dia_fila)) + (rec.posicao_fila ? " · posição " + ctEsc(rec.posicao_fila) : "") + "</b></div>" +
+        '<div class="ct-l"><span>Implantação</span><b>' + ctEsc(ctImplCurto(rec)) + "</b></div>" +
+        '<div class="ct-l"><span>Mensalidade</span><b>' + ctEsc(ctMensCurto(rec)) + "</b></div>" +
+        (pend ? '<div class="ct-l">' + pend + "</div>" : "") +
+        '<button class="btn btn-sm ct-btn" type="button" data-ct-baixar="' + ctEsc(id) + '">Baixar contrato em Word</button>' +
+        '<div class="ct-f">Minuta — revisar com advogado antes de assinar</div></div>';
+    }
+    function ctEstilo() {
+      if (document.getElementById("ct-style")) return;
+      const s = document.createElement("style");
+      s.id = "ct-style";
+      s.textContent = ".ct-box{margin-top:9px;padding:9px 11px;border-radius:10px;border:1px solid rgba(176,138,62,.55);background:linear-gradient(135deg,rgba(176,138,62,.10),rgba(15,42,74,.18))}" +
+        ".ct-h{font-weight:700;color:#f0d28a;font-size:.86rem;margin-bottom:4px}" +
+        ".ct-l{display:flex;justify-content:space-between;gap:8px;font-size:.8rem;color:var(--mut,#aab4c5);padding:1px 0}.ct-l b{color:var(--txt,#e8edf5);font-weight:600;text-align:right}" +
+        ".ct-tag{font-size:.74rem;color:#f0d28a}" +
+        ".ct-btn{margin-top:7px}" +
+        ".ct-f{margin-top:5px;font-size:.72rem;color:var(--dim,#8a94a6);font-style:italic}" +
+        ".ct-filter{cursor:pointer}.ct-filter.active{outline:2px solid rgba(176,138,62,.8)}";
+      document.head.appendChild(s);
+    }
+    function ctDecorar() {
+      if (!ctData || !STATE) return;
+      ctEstilo();
+      document.querySelectorAll("#pipeGrid .co-card").forEach((el) => {
+        const id = el.id.startsWith("co-") ? el.id.slice(3) : "";
+        if (!id || !ctRec(id) || el.querySelector(":scope .ct-box")) return;
+        const host = el.firstElementChild || el;
+        host.insertAdjacentHTML("beforeend", ctBloco(id));
+      });
+      ctFiltroBotao();
+      ctFunil();
+    }
+    function ctFiltroBotao() {
+      const anchor = $("onlyCockpit");
+      if (!anchor || $("ctFila15") || !ctData) return;
+      const lab = anchor.closest("label") || anchor;
+      const n = Object.keys(ctData.contratos || {}).length;
+      const b = document.createElement("button");
+      b.type = "button"; b.id = "ctFila15"; b.className = "chip ct-filter";
+      b.setAttribute("aria-pressed", "false");
+      b.textContent = "Fila 15 dias com contrato (" + n + ")";
+      b.addEventListener("click", () => {
+        ctOnly = !ctOnly;
+        window.__ctOnly = ctOnly;
+        b.classList.toggle("active", ctOnly);
+        b.setAttribute("aria-pressed", String(ctOnly));
+        try { kzPipePage = 1; } catch (e) {}
+        renderPipeline();
+        ctDecorar();
+      });
+      lab.insertAdjacentElement("afterend", b);
+    }
+
+    // Funil calculado a partir das fichas (ignora os contadores fixos do arquivo).
+    function ctFunil() {
+      const box = $("funnelBoxes");
+      if (!box || !STATE || !Array.isArray(STATE.companies)) return;
+      const cs = STATE.companies;
+      const fechada = (c) => statusOf(c) === "fechada" || c.stage === "fechado";
+      const contato = (c) => !!(c.enviado_em || c.material_enviado === true || c.material_enviado_em || statusOf(c) === "enviada" || fechada(c) || c.stage === "enviado");
+      const nContato = cs.filter(contato).length;
+      const nFech = cs.filter(fechada).length;
+      box.querySelectorAll(".kpi").forEach((k) => {
+        const l = k.querySelector(".kpi-label"), v = k.querySelector(".kpi-val");
+        if (!l || !v) return;
+        const t = l.textContent.trim();
+        if (t === "Enviados" || t === "Com contato") { if (v.textContent !== String(nContato)) v.textContent = String(nContato); if (t !== "Com contato") l.textContent = "Com contato"; k.title = "Empresas com material ou proposta enviados, ou fechadas, conforme as fichas"; }
+        if (t === "Fechados") { if (v.textContent !== String(nFech)) v.textContent = String(nFech); }
+      });
+    }
+
+    const ctPrevPipe = renderPipeline;
+    renderPipeline = function () {
+      const r = ctPrevPipe.apply(this, arguments);
+      try { ctDecorar(); } catch (e) { console.error("Contratos:", e); }
+      return r;
+    };
+    const ctPrevFunnel = renderCreditAndFunnel;
+    renderCreditAndFunnel = function () {
+      const r = ctPrevFunnel.apply(this, arguments);
+      try { ctFunil(); } catch (e) { console.error("Funil:", e); }
+      return r;
+    };
+    document.addEventListener("click", (e) => {
+      const b = e.target instanceof Element ? e.target.closest("[data-ct-baixar]") : null;
+      if (!b) return;
+      e.preventDefault();
+      ctDownload(b.getAttribute("data-ct-baixar"));
+    });
+    let ctTimer = null;
+    new MutationObserver(() => {
+      if (ctTimer) return;
+      ctTimer = setTimeout(() => { ctTimer = null; try { ctDecorar(); } catch (e) { console.error("Contratos:", e); } }, 120);
+    }).observe(document.body, { childList: true, subtree: true });
+
+    async function ctLoad() {
+      try {
+        const res = await fetch("data/contratos.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        ctData = await res.json();
+        window.__ctIds = new Set(Object.keys((ctData && ctData.contratos) || {}));
+        window.__contratos = ctData;
+        if (STATE) { renderPipeline(); renderCreditAndFunnel(); }
+        ctDecorar();
+      } catch (e) { console.error("Contratos: não foi possível carregar data/contratos.json", e); }
+    }
+    ctLoad();
   })();
 
 })();
