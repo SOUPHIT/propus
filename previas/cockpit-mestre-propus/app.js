@@ -511,7 +511,7 @@
     el.innerHTML = opts.map(([k, l, n]) => "<button class=\"chip ret-chip" + (retFilter === k ? " active" : "") + "\" type=\"button\" data-ret-filter=\"" + k + "\" aria-pressed=\"" + (retFilter === k) + "\">" + l + " (" + n + ")</button>").join("");
   }
   function retRefreshAll() {
-    renderRetornos(); renderRetChips(); renderPipeline();
+    renderRetornos(); renderRetChips(); renderPipeline(); renderReceita();
   }
   let agMode = "14";
   function computeAgendaDays(cfg, daysAhead) {
@@ -739,7 +739,7 @@
     const lb = e.target.closest("[data-lancado]");
     if (lb) {
       MARKS[lb.dataset.lancado] = { status_proposta: "enviada", lancado_em: new Date().toISOString() };
-      saveMarks(); renderProposalFunnel(); renderPipeline(); renderClients(); renderFila(); renderExecPanel(); showToast("Marcado como lançado neste aparelho.");
+      saveMarks(); renderProposalFunnel(); renderPipeline(); renderClients(); renderFila(); renderExecPanel(); renderReceita(); showToast("Marcado como lançado neste aparelho.");
       return;
     }
     const ub = e.target.closest("[data-desfazer]");
@@ -1431,9 +1431,91 @@
   if ($("execGrid")) $("execGrid").addEventListener("click", () => { kzClientsPage = 1; setTimeout(renderClients, 0); });
   if ($("kzDayN")) $("kzDayN").addEventListener("change", kzRenderDay);
   if ($("kzDayDone")) $("kzDayDone").addEventListener("change", kzRenderDay);
+  // ===== Kaizen 31/12: receita mensal =====
+  const MRR_PROB = { fechamento: 0.8, respondeu: 0.4, enviada: 0.15, material: 0.05 };
+  function mrrHas(c) { return Object.prototype.hasOwnProperty.call(c, "mensalidade_proposta"); }
+  function mrrFee(c) { const v = c.mensalidade_proposta; return typeof v === "number" && isFinite(v) ? v : null; }
+  function mrrContracted(c) {
+    if (c.mensalidade_status === "mensalidade_em_fechamento") return false;
+    return statusOf(c) === "fechada" && typeof c.mensalidade === "number" && c.mensalidade_status === "contratada";
+  }
+  function mrrStage(c) {
+    if (c.mensalidade_status === "mensalidade_em_fechamento" || (statusOf(c) === "fechada" && c.pagamento_pendente === true && c.negociado === true)) return "fechamento";
+    if (statusOf(c) === "fechada") return "fechada_outra";
+    if (retState(c) === "ok") return "respondeu";
+    const sent = statusOf(c) === "enviada" || c.material_enviado === true || !!c.enviado_em;
+    if (!sent) return "preparada";
+    if (c.proposta_valores_enviada === true || (statusOf(c) === "enviada" && c.material_enviado !== true)) return "enviada";
+    return "material";
+  }
+  function renderReceita() {
+    const el = $("mrrPanel"); if (!el || !STATE) return;
+    const cs = STATE.companies.filter(mrrHas);
+    const brl = (v) => "R$ " + (Math.round(v * 100) / 100).toLocaleString("pt-BR", { maximumFractionDigits: 2 });
+    const contracted = STATE.companies.filter(mrrContracted);
+    const mrr = contracted.reduce((a, c) => a + c.mensalidade, 0);
+    const closing = cs.filter((c) => mrrStage(c) === "fechamento" && !mrrContracted(c));
+    const closingSum = closing.reduce((a, c) => a + (typeof c.mensalidade === "number" ? c.mensalidade : (mrrFee(c) || 0)), 0);
+    const impl = STATE.companies.filter((c) => typeof c.valor_implantacao === "number" && c.valor_implantacao_status === "fechado");
+    const implSum = impl.reduce((a, c) => a + c.valor_implantacao, 0);
+    const withFee = cs.filter((c) => mrrFee(c) !== null);
+    const noFee = cs.filter((c) => mrrFee(c) === null);
+    const sim = withFee.reduce((a, c) => a + mrrFee(c), 0);
+    const defs = [
+      ["fechamento", "Em fechamento", "negociado, aguardando confirmação ou pagamento", MRR_PROB.fechamento],
+      ["respondeu", "Cliente respondeu / interessado", "deu retorno e ainda não fechou", MRR_PROB.respondeu],
+      ["enviada", "Proposta enviada aguardando retorno", "proposta ou mensagem enviada, sem resposta", MRR_PROB.enviada],
+      ["material", "Material enviado sem proposta de valores", "prévia, site ou cockpit enviado; valores ainda não propostos", MRR_PROB.material],
+    ];
+    const stages = defs.map(([k, l, d, p]) => {
+      const list = cs.filter((c) => mrrStage(c) === k);
+      const sum = list.reduce((a, c) => a + (k === "fechamento" && typeof c.mensalidade === "number" ? c.mensalidade : (mrrFee(c) || 0)), 0);
+      return { k, l, d, p, list, sum, pond: sum * p };
+    });
+    const prep = cs.filter((c) => mrrStage(c) === "preparada");
+    const prepSum = prep.reduce((a, c) => a + (mrrFee(c) || 0), 0);
+    const other = cs.filter((c) => mrrStage(c) === "fechada_outra");
+    const pond = stages.reduce((a, s) => a + s.pond, 0);
+    const names = (list) => list.length ? list.map((c) => c.name.split(" · ")[0] + (mrrFee(c) !== null ? " (" + brl(mrrFee(c)) + "/mês)" : " (sem mensalidade definida)")).join("; ") : "nenhuma";
+    const cards = [
+      ["win", "Receita mensal contratada (MRR)", brl(mrr) + "/mês", contracted.length ? contracted.map((c) => c.name).join(", ") : "nenhum contrato mensal confirmado ainda"],
+      ["apt", "Em fechamento", "+ " + brl(closingSum) + "/mês", closing.length ? closing.map((c) => c.name.split(" · ")[0]).join(", ") + " · negociado, a confirmar; não entra no MRR" : "nenhuma mensalidade em fechamento"],
+      ["win", "Implantação fechada", brl(implSum), impl.length ? impl.map((c) => c.name.split(" · ")[0] + (c.pagamento_pendente ? " · pagamento pendente" : "")).join("; ") : "nenhuma implantação fechada"],
+      ["sim", "Simulação: se todas as propostas fechassem", brl(sim) + "/mês", "simulação · " + withFee.length + " propostas com mensalidade · " + noFee.length + " sem mensalidade definida"],
+      ["apt", "Previsão ponderada", brl(pond) + "/mês", "estimativa · MRR contratado + etapas do funil × probabilidade"],
+    ];
+    const maxStage = Math.max(1, ...stages.map((s) => s.sum));
+    const stageHtml = stages.map((s, i) =>
+      "<li class=\"mrr-stage s-" + s.k + "\"><div class=\"mrr-stage-top\"><span class=\"mrr-stage-n\">" + (i + 1) + "</span><strong>" + esc(s.l) + "</strong><span class=\"mrr-prob\">" + Math.round(s.p * 100) + "%</span></div>" +
+      "<div class=\"mrr-bar\" aria-hidden=\"true\"><span style=\"width:" + (s.sum ? Math.max(3, Math.round(s.sum / maxStage * 100)) : 0) + "%\"></span></div>" +
+      "<div class=\"mrr-stage-val\"><b>" + esc(brl(s.sum)) + "/mês</b><span>" + s.list.length + (s.list.length === 1 ? " empresa" : " empresas") + " · ponderado " + esc(brl(s.pond)) + "</span></div>" +
+      "<p class=\"mrr-names\">" + esc(names(s.list)) + "</p><p class=\"mrr-desc\">" + esc(s.d) + "</p></li>").join("");
+    const evoMax = Math.max(1, sim, pond, mrr + closingSum);
+    const evo = [
+      ["win", "Contratada", mrr],
+      ["apt", "Contratada + em fechamento", mrr + closingSum],
+      ["pond", "Previsão ponderada (estimativa)", pond],
+      ["sim", "Simulação: todas as propostas", sim],
+    ].map(([cls, l, v]) => "<div class=\"mrr-evo-row\"><span class=\"mrr-evo-l\">" + esc(l) + "</span><span class=\"mrr-evo-bar\" aria-hidden=\"true\"><span class=\"e-" + cls + "\" style=\"width:" + (v ? Math.max(1.5, v / evoMax * 100) : 0) + "%\"></span></span><b>" + esc(brl(v)) + "/mês</b></div>").join("");
+    const tbl = cs.slice().sort((a, b) => (mrrFee(b) ?? -1) - (mrrFee(a) ?? -1) || String(a.name).localeCompare(String(b.name), "pt-BR")).map((c) => {
+      const st = mrrStage(c);
+      const lab = { fechamento: "Em fechamento", respondeu: "Cliente respondeu", enviada: "Proposta enviada", material: "Material enviado", preparada: "Preparada, não enviada", fechada_outra: "Fechada" }[st] || st;
+      return "<tr><td>" + esc(c.name) + "</td><td>" + esc(lab) + "</td><td class=\"num\">" + (mrrFee(c) !== null ? esc(brl(mrrFee(c))) : "<span class=\"mrr-none\">sem mensalidade definida</span>") + "</td><td class=\"num\">" + (typeof c.implantacao_proposta === "number" ? esc(brl(c.implantacao_proposta)) : "—") + "</td><td class=\"src\">" + esc(c.mensalidade_fonte || "—") + "</td></tr>";
+    }).join("");
+    el.innerHTML = "<div class=\"sec-head\"><div><span class=\"kicker\">Receita recorrente</span><h2 id=\"h-mrr\">Receita mensal</h2></div><span class=\"kz-src\">Só valores registrados nas fichas e nas propostas</span></div>" +
+      "<div class=\"kz-kpis mrr-kpis\">" + cards.map(([cls, l, v, s]) => "<div class=\"kz-kpi mrr-" + cls + "\"><span class=\"l\">" + esc(l) + "</span><span class=\"v\">" + esc(v) + "</span><span class=\"s\">" + esc(s) + "</span></div>").join("") + "</div>" +
+      "<div class=\"mrr-cols\"><div class=\"ret-col\"><h3 class=\"ret-sub\">Oportunidade real de fechamento <span class=\"ret-dev\">mensalidade somada por etapa</span></h3><ol class=\"mrr-stages\">" + stageHtml + "</ol>" +
+      "<p class=\"mrr-desc\">Fora das etapas: " + prep.length + " propostas preparadas e ainda não enviadas (" + esc(brl(prepSum)) + "/mês), que entram só na simulação" + (other.length ? "; " + esc(names(other)) : "") + ".</p></div>" +
+      "<div class=\"ret-col\"><h3 class=\"ret-sub\">Evolução da receita mensal</h3><div class=\"mrr-evo\">" + evo + "</div>" +
+      "<p class=\"mrr-desc\">Previsão ponderada (estimativa): soma, em cada etapa, a mensalidade × a probabilidade indicada (80% em fechamento, 40% cliente respondeu, 15% proposta enviada, 5% material enviado). As probabilidades são premissas de planejamento, não taxas medidas. Propostas preparadas e não enviadas ficam fora da previsão.</p>" +
+      "<p class=\"mrr-desc\">A simulação soma a mensalidade registrada de cada proposta (opção recomendada quando há mais de uma). Não é receita garantida.</p></div></div>" +
+      "<details class=\"mrr-det\"><summary>Ver as " + cs.length + " empresas com proposta e a mensalidade de cada uma</summary><div class=\"mrr-tw\"><table class=\"mrr-tbl\"><thead><tr><th>Empresa</th><th>Etapa</th><th>Mensalidade</th><th>Implantação</th><th>Fonte</th></tr></thead><tbody>" + tbl + "</tbody></table></div></details>";
+    window.__mrr = { contratada: mrr, emFechamento: closingSum, implantacao: implSum, simulacao: sim, comMensalidade: withFee.length, semMensalidade: noFee.length, total: cs.length, ponderada: Math.round(pond * 100) / 100, etapas: stages.map((s) => ({ etapa: s.k, empresas: s.list.length, soma: s.sum })), preparadas: prep.length, preparadasSoma: prepSum };
+  }
+
   // ===== Kaizen 31/12: retornos de clientes (eventos) =====
   const _retExec = renderExecPanel;
-  renderExecPanel = function () { _retExec(); renderRetornos(); renderRetChips(); };
+  renderExecPanel = function () { _retExec(); renderRetornos(); renderRetChips(); renderReceita(); };
   const _retPipe = renderPipeline;
   renderPipeline = function () { renderRetChips(); _retPipe(); };
   if ($("retChips")) $("retChips").addEventListener("click", (e) => {
