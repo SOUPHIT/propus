@@ -371,6 +371,30 @@
     header .radio-btn{position:static;left:auto;bottom:auto;padding:6px 10px;box-shadow:none}header .radio-btn.radio-hide{opacity:1;transform:none;visibility:visible;pointer-events:auto}header .radio-msg{position:static;margin:0 0 8px}
     .ret-box{margin-top:8px;padding:8px 10px;border-radius:10px;font-size:.8rem;line-height:1.4}.ret-ok{background:rgba(47,240,127,.10);border:1px solid rgba(47,240,127,.45)}.ret-wait{background:rgba(245,190,70,.10);border:1px solid rgba(245,190,70,.45)}.ret-h{font-weight:700;font-size:.76rem;letter-spacing:.02em;margin-bottom:3px}.ret-ok .ret-h{color:#2ff07f}.ret-wait .ret-h{color:#f5be46;margin-bottom:0}.ret-t{margin:3px 0 0}.ret-d{color:var(--dim);font-size:.74rem}.ret-n{margin:5px 0 0;color:var(--mut)}
 .co-card{min-width:0}.prop-box,.prop-box>div{min-width:0;max-width:100%}.prop-box .badge{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+    /* Kaizen 31/12: receita mensal */
+    .mrr-panel{min-width:0}.mrr-kpis{grid-template-columns:repeat(5,minmax(0,1fr));margin:0 0 12px}
+    .mrr-kpis .kz-kpi .v{overflow-wrap:anywhere;font-size:1.35rem}.mrr-win .v{color:#2ff07f}.mrr-apt .v{color:#3fe0c5}.mrr-sim .v{color:#f5be46}
+    .mrr-cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
+    .mrr-stages{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+    .mrr-stage{min-width:0;padding:8px 10px;border:1px solid var(--line);border-left:4px solid #3fe0c5;border-radius:10px;background:rgba(255,255,255,.02)}
+    .mrr-stage.s-fechamento{border-left-color:#2ff07f}
+    .mrr-stage-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mrr-stage-top strong{font-size:.88rem;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+    .mrr-stage-n{flex:0 0 auto;min-width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;background:rgba(63,224,197,.15)}
+    .mrr-prob{font-size:.72rem;font-weight:800;padding:0 7px;border-radius:999px;border:1px solid currentColor;color:#3fe0c5}
+    .mrr-bar,.mrr-evo-bar{display:block;height:8px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden;margin:6px 0}
+    .mrr-bar span{display:block;height:100%;background:linear-gradient(90deg,#3fe0c5,#2ff07f)}
+    .mrr-stage-val{display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline}.mrr-stage-val b{color:#2ff07f;font-size:.95rem}.mrr-stage-val span{font-size:.76rem;color:var(--mut)}
+    .mrr-names,.mrr-desc{font-size:.76rem;color:var(--mut);line-height:1.45;margin:4px 0 0;overflow-wrap:anywhere}
+    .mrr-evo{display:grid;gap:8px}.mrr-evo-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;font-size:.8rem}
+    .mrr-evo-l{color:var(--mut)}.mrr-evo-row b{color:var(--txt);white-space:nowrap}.mrr-evo-bar{grid-column:1/-1;margin:0;height:12px}
+    .mrr-evo-bar span{display:block;height:100%}.e-win{background:#2ff07f}.e-apt{background:#3fe0c5}.e-pond{background:#7fb8ff}.e-sim{background:#f5be46}
+    .mrr-det{margin-top:12px}.mrr-det summary{cursor:pointer;font-size:.82rem;font-weight:700;padding:4px 0}
+    .mrr-det summary:focus-visible{outline:2px solid #3fe0c5;outline-offset:2px}
+    .mrr-tw{overflow-x:auto;max-width:100%}.mrr-tbl{width:100%;border-collapse:collapse;font-size:.78rem}
+    .mrr-tbl th,.mrr-tbl td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+    .mrr-tbl td.num{white-space:nowrap;text-align:right}.mrr-tbl td.src{color:var(--mut);min-width:180px;overflow-wrap:anywhere}.mrr-none{color:var(--mut)}
+    @media (max-width:1100px){.mrr-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.mrr-cols{grid-template-columns:minmax(0,1fr)}}
+    @media (max-width:640px){.mrr-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
     /* Kaizen 31/12: retornos de clientes */
     .kz-kpi.win .v{color:#2ff07f}.kz-kpi.late .v{color:#ff8a8a}.kz-kpi.mid .v{color:#f5be46}
     .ret-panel{min-width:0}.ret-panel .kz-src{white-space:normal;text-align:right;max-width:100%}.ret-kpis{margin:0 0 12px}
@@ -462,6 +486,8 @@
       <div class="kz-kpis" id="kzKpis" aria-live="polite"></div>
       <p class="kz-note" id="kzKpiNote">O valor potencial do funil é uma estimativa: soma o menor preço registrado de cada empresa apta ainda não fechada. Não é receita garantida.</p>
     </section>
+
+    <section class="ret-panel mrr-panel" id="mrrPanel" aria-labelledby="h-mrr"></section>
 
     <section class="ret-panel" id="retPanel" aria-labelledby="h-ret"></section>
 
@@ -856,7 +882,7 @@
 })();
 </script>
 
-  <script src="app.js?v=20261231ret3" defer></script>
+  <script src="app.js?v=20261231mrr1" defer></script>
 <script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
 <script>
 (function(){var b=document.getElementById("radioBtn"),m=document.getElementById("radioMsg"),hd=document.querySelector("header .hd");if(!b||!hd)return;var home=b.parentNode,next=b.nextSibling;var mq=window.matchMedia("(max-width:640px)");function place(){if(true){hd.appendChild(b);if(m)hd.insertAdjacentElement("afterend",m);}else{home.insertBefore(b,next);if(m)home.insertBefore(m,next);}}place();if(mq.addEventListener)mq.addEventListener("change",place);})();
