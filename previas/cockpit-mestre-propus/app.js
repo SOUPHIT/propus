@@ -1783,4 +1783,169 @@
     const u = e.target.closest("[data-kz-undo]");
     if (u) { delete MARKS[u.dataset.kzUndo]; kzRefreshMarks(); showToast("Envio desfeito neste aparelho."); }
   });
+  // ===== Estratégia comercial por empresa (arquivo independente) =====
+  let estData = Object.create(null);
+  let estStatus = "loading";
+  let estLoading = null;
+  const estOpen = new Set();
+  const estBlocked = new Set(["arcelormittal-vega-sfs", "sankyu-sfs"]);
+
+  function estRemember(root, view) {
+    if (!root) return;
+    root.querySelectorAll("details.est-bloco").forEach((d) => {
+      const key = view + ":" + d.dataset.estId;
+      if (d.open) estOpen.add(key); else estOpen.delete(key);
+    });
+  }
+
+  function estHtml(c, view) {
+    const id = String(c.id);
+    const s = Object.prototype.hasOwnProperty.call(estData, id) ? estData[id] : null;
+    const head = ' data-est-id="' + esc(id) + '"';
+    if (estBlocked.has(id) || (s && s.bloqueada)) {
+      return '<div class="est-simples est-bloqueada"' + head + '><strong>Estratégia:</strong> Aguardando confirmação da política interna da Sankyu</div>';
+    }
+    if (estStatus === "loading") return '<div class="est-simples"' + head + '>Estratégia: carregando…</div>';
+    if (estStatus === "error" && !s) return '<div class="est-simples"' + head + '>Estratégia: não foi possível carregar. <button type="button" class="est-retry">Tentar novamente</button></div>';
+    if (!s || typeof s !== "object") return '<div class="est-simples"' + head + '>Estratégia: a definir</div>';
+
+    const field = (label, value, cls) => '<div class="est-campo ' + (cls || "") + '"><dt>' + esc(label) + '</dt><dd>' + esc(value || "Não registrado no estudo.") + '</dd></div>';
+    const p = s.probabilidade;
+    const prob = typeof p === "number" && isFinite(p) ? p.toLocaleString("pt-BR") + "%" : (p ? String(p) : "");
+    const badge = prob ? '<span class="est-prob">' + esc(prob) + ' · estimativa</span>' : '';
+    const objections = Array.isArray(s.objecoes) ? s.objecoes : [];
+    const objHtml = objections.length ? '<ul class="est-obj">' + objections.map((o) => {
+      if (typeof o === "string") return '<li><strong>' + esc(o) + '</strong></li>';
+      o = o || {};
+      return '<li><strong>' + esc(o.objecao || "") + '</strong>' + (o.resposta ? '<span>' + esc(o.resposta) + '</span>' : '') + '</li>';
+    }).join("") + '</ul>' : '<p>Não registradas no estudo.</p>';
+    let date = "";
+    if (s.atualizado_em) {
+      const d = new Date(s.atualizado_em);
+      if (!isNaN(d.getTime())) date = " · " + new Intl.DateTimeFormat("pt-BR", {timeZone:"America/Sao_Paulo", dateStyle:"short"}).format(d);
+    }
+    return '<details class="est-bloco"' + head + ' data-est-view="' + view + '"' + (estOpen.has(view + ":" + id) ? ' open' : '') + '>' +
+      '<summary><span>Estratégia</span>' + badge + '</summary>' +
+      '<div class="est-corpo">' +
+      (s.resumo ? '<p class="est-resumo">' + esc(s.resumo) + '</p>' : '') +
+      '<dl>' +
+      (s.recebeu ? field("Material recebido", s.recebeu) : '') +
+      field("Dor provável", s.dor) +
+      '<div class="est-oferta">' + field("Oferta", s.oferta) + field("Preço", s.preco, "est-preco") + '</div>' +
+      '</dl>' +
+      '<div class="est-secao"><h4>Objeções e respostas sugeridas</h4>' + objHtml + '</div>' +
+      '<div class="est-proximo"><h4>Próximo passo</h4><p>' + esc(s.proximo_passo || "Não registrado no estudo.") + '</p></div>' +
+      '<p class="est-fonte">' + (prob ? 'Probabilidade de fechamento com pagamento no 1º trimestre de 2027: estimativa, sem garantia de resultado.<br>' : '') +
+      'Fonte: ' + esc(s.fonte || "Estudo comercial") + esc(date) + '</p>' +
+      '</div></details>';
+  }
+
+  function estDecorate(view, refresh) {
+    if (!STATE || !Array.isArray(STATE.companies)) return;
+    const root = $(view === "clientes" ? "clientsBody" : "pipeGrid");
+    if (!root) return;
+    let byId = null;
+    const items = root.querySelectorAll(view === "clientes" ? "tr" : ".co-card");
+    items.forEach((el) => {
+      let id, host;
+      if (view === "clientes") {
+        const b = el.querySelector("[data-goto]");
+        if (!b) return;
+        id = b.dataset.goto;
+        host = b.closest("td");
+      } else {
+        if (!el.id || !el.id.startsWith("co-")) return;
+        id = el.id.slice(3);
+        host = el.firstElementChild;
+      }
+      if (!host) return;
+      const existing = Array.from(host.children).find((x) => x.dataset && x.dataset.estId !== undefined);
+      if (existing && !refresh) return;
+      if (!byId) byId = new Map(STATE.companies.map((c) => [String(c.id), c]));
+      const c = byId.get(String(id));
+      if (!c) return;
+      if (existing) existing.remove();
+      const html = estHtml(c, view);
+      if (view === "clientes") host.insertAdjacentHTML("beforeend", html);
+      else {
+        const contact = Array.from(host.children).find((x) => x.classList.contains("contact-box"));
+        if (contact) contact.insertAdjacentHTML("beforebegin", html);
+        else host.insertAdjacentHTML("beforeend", html);
+      }
+    });
+  }
+
+  function estFocus(root) {
+    const a = document.activeElement;
+    if (!root || !a || !root.contains(a)) return null;
+    const d = a.closest(".est-bloco[data-est-id], .est-simples[data-est-id]");
+    if (!d) return null;
+    if (a.tagName !== "SUMMARY" && !a.classList.contains("est-retry")) return null;
+    return {id:d.dataset.estId, selector:a.tagName === "SUMMARY" ? "summary" : ".est-retry"};
+  }
+  function estRestoreFocus(root, f) {
+    if (!root || !f) return;
+    const d = Array.from(root.querySelectorAll("[data-est-id]")).find((x) => x.dataset.estId === f.id);
+    const target = d && d.querySelector(f.selector);
+    if (target) target.focus({preventScroll:true});
+  }
+
+  const estWrap = (fn, element, view) => function () {
+    const root = $(element);
+    estRemember(root, view);
+    const focus = estFocus(root);
+    const result = fn.apply(this, arguments);
+    estDecorate(view, false);
+    if (focus && (document.activeElement === document.body || !document.activeElement || !document.activeElement.isConnected)) estRestoreFocus(root, focus);
+    return result;
+  };
+  renderPipeline = estWrap(renderPipeline, "pipeGrid", "card");
+  renderClients = estWrap(renderClients, "clientsBody", "clientes");
+
+  document.addEventListener("toggle", (e) => {
+    const d = e.target;
+    if (d && d.matches && d.matches("details.est-bloco") && d.isConnected) {
+      const key = d.dataset.estView + ":" + d.dataset.estId;
+      if (d.open) estOpen.add(key); else estOpen.delete(key);
+    }
+  }, true);
+
+  function estRefreshAll() {
+    [["pipeGrid","card"],["clientsBody","clientes"]].forEach(([element,view]) => {
+      const root = $(element);
+      if (!root) return;
+      estRemember(root, view);
+      const focus = estFocus(root);
+      estDecorate(view, true);
+      estRestoreFocus(root, focus);
+    });
+  }
+
+  function estLoad() {
+    if (estLoading) return estLoading;
+    estLoading = (async () => {
+      const before = JSON.stringify(estData);
+      const old = estStatus;
+      try {
+        const res = await fetch("data/estrategias.json?v=20261231estrategia1&t=" + Date.now(), {cache:"no-store"});
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("Formato inválido");
+        estData = Object.assign(Object.create(null), data);
+        estStatus = "ready";
+      } catch (err) {
+        if (estStatus !== "ready") estStatus = "error";
+      } finally {
+        estLoading = null;
+      }
+      if (old !== estStatus || before !== JSON.stringify(estData)) estRefreshAll();
+    })();
+    return estLoading;
+  }
+  document.addEventListener("click", (e) => {
+    if (e.target.closest && e.target.closest(".est-retry")) estLoad();
+  });
+  if ($("btnRefresh")) $("btnRefresh").addEventListener("click", () => estLoad());
+  estRefreshAll();
+  estLoad();
 })();
