@@ -305,6 +305,7 @@
     const filtered = STATE.companies.filter((c) => {
       if (activeStage !== "all" && c.stage !== activeStage) return false;
       if (activeStatus !== "all" && statusOf(c) !== activeStatus) return false;
+      if (retFilter !== "all" && retState(c) !== retFilter) return false;
       if (onlyCk && !c.cockpitUrl) return false;
       if (q && !(c.name + " " + c.city + " " + c.sector + " " + c.note).toLowerCase().includes(q)) return false;
       return true;
@@ -338,26 +339,179 @@
 
   function fmtDataHora(iso) {
     if (!iso) return "";
-    const d = new Date(iso); if (isNaN(d)) return String(iso);
+    // Data sem hora (AAAA-MM-DD) é lida como meio-dia de Brasília, para não voltar um dia.
+    const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(String(iso)) ? String(iso) + "T12:00:00-03:00" : iso); if (isNaN(d)) return String(iso);
     const p = (n) => String(n).padStart(2, "0");
     const hasTime = /T\d/.test(String(iso));
     return p(d.getDate()) + "/" + p(d.getMonth() + 1) + "/" + d.getFullYear() + (hasTime ? " " + p(d.getHours()) + "h" + p(d.getMinutes()) : "");
   }
-  function retornoBlock(c) {
-    const hist = Array.isArray(c.retornos) ? c.retornos.slice() : [];
+
+  // ===== Kaizen 31/12: retornos de clientes =====
+  const RET_LOCAL_KEY = "propus_cockpit_retornos_v1";
+  let RET_LOCAL = {};
+  try { RET_LOCAL = JSON.parse(localStorage.getItem(RET_LOCAL_KEY) || "{}") || {}; } catch (e) { RET_LOCAL = {}; }
+  function saveRetLocal() { try { localStorage.setItem(RET_LOCAL_KEY, JSON.stringify(RET_LOCAL)); } catch (e) { showToast("Não foi possível salvar neste aparelho."); } }
+  let retFilter = "all";
+  const brtDayFmt = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" });
+  function brtDayNum(v) {
+    const d = v instanceof Date ? v : new Date(/^\d{4}-\d{2}-\d{2}$/.test(String(v)) ? String(v) + "T12:00:00-03:00" : v);
+    if (isNaN(d)) return null;
+    const [y, m, dd] = brtDayFmt.format(d).split("-").map(Number);
+    return Math.round(Date.UTC(y, m - 1, dd) / 86400000);
+  }
+  function retDays(iso) {
+    if (!iso) return null;
+    const a = brtDayNum(iso); if (a === null) return null;
+    return Math.max(0, brtDayNum(new Date()) - a);
+  }
+  function retDaysLabel(n) { return n === null ? "" : n === 0 ? "hoje" : "há " + n + (n === 1 ? " dia" : " dias"); }
+  function retAge(n) { return n === null || n <= 2 ? "age-new" : n <= 6 ? "age-mid" : "age-late"; }
+  function retLocalOf(c) {
+    const l = RET_LOCAL[c.id];
+    return l && typeof l === "object" && l.resumo ? l : null;
+  }
+  function retSent(c) {
+    const m = MARKS[c.id];
+    return c.material_enviado === true || statusOf(c) === "enviada" || !!(m && m.status_proposta === "enviada");
+  }
+  function retSentIso(c) {
+    const m = MARKS[c.id];
+    return c.material_enviado_em || c.enviado_em || c.followup_desde || c.enviado_em_registrado || (m && m.status_proposta === "enviada" ? m.lancado_em : null) || null;
+  }
+  function retSinceIso(c) { return c.followup_desde || c.enviado_em || c.material_enviado_em || c.enviado_em_registrado || (MARKS[c.id] && MARKS[c.id].lancado_em) || null; }
+  function retHist(c) {
+    const hist = Array.isArray(c.retornos) ? c.retornos.filter((r) => r && typeof r === "object").slice() : [];
     if (c.retorno_cliente === true && c.retorno_resumo && !hist.some((r) => r.resumo === c.retorno_resumo)) hist.push({ em: c.retorno_em, resumo: c.retorno_resumo });
-    const enviado = c.material_enviado === true || statusOf(c) === "enviada";
-    if (c.retorno_cliente === true && hist.length) {
-      hist.sort((a, b) => String(b.em || "").localeCompare(String(a.em || "")));
-      return "<div class=\"ret-box ret-ok\" role=\"note\"><div class=\"ret-h\">Cliente respondeu" + (hist[0].em ? " \u00b7 " + esc(fmtDataHora(hist[0].em)) : "") + "</div>" +
-        hist.map((r, i) => "<p class=\"ret-t\">" + (i ? "<span class=\"ret-d\">" + esc(fmtDataHora(r.em)) + "</span> " : "") + esc(r.resumo) + "</p>").join("") +
-        (c.proxima_acao ? "<p class=\"ret-n\"><b>Pr\u00f3xima a\u00e7\u00e3o:</b> " + esc(c.proxima_acao) + "</p>" : "") + "</div>";
-    }
-    if (enviado && c.retorno_cliente === false) {
-      const desde = c.followup_desde || c.enviado_em || c.material_enviado_em;
-      return "<div class=\"ret-box ret-wait\" role=\"note\"><div class=\"ret-h\">Aguardando retorno" + (desde ? " desde " + esc(fmtDataHora(desde)) : "") + "</div></div>";
-    }
+    hist.sort((a, b) => String(b.em || "").localeCompare(String(a.em || "")));
+    return hist;
+  }
+  // "ok" respondeu · "wait" aguardando · "" fora do acompanhamento
+  function retState(c) {
+    if (c.retorno_cliente === true && retHist(c).length) return "ok";
+    if (retLocalOf(c) && retSent(c)) return "ok";
+    if (retSent(c) && c.retorno_cliente !== true && statusOf(c) !== "fechada") return "wait";
+    if (retSent(c) && c.retorno_cliente === false && statusOf(c) === "fechada") return "wait";
     return "";
+  }
+  function retForm(c) {
+    return "<details class=\"ret-reg\"><summary>Registrar retorno</summary>" +
+      "<label class=\"ret-lab\" for=\"retIn-" + esc(c.id) + "\">O que o cliente respondeu</label>" +
+      "<textarea id=\"retIn-" + esc(c.id) + "\" class=\"ret-in\" rows=\"2\" maxlength=\"400\" data-ret-in=\"" + esc(c.id) + "\" placeholder=\"Ex.: gostou e pediu a proposta de valores\"></textarea>" +
+      "<div class=\"ret-reg-act\"><button class=\"btn btn-sm\" type=\"button\" data-ret-save=\"" + esc(c.id) + "\">Salvar neste aparelho</button><span class=\"ret-dev\">Fica salvo só neste aparelho.</span></div></details>";
+  }
+  function retTimeline(c) {
+    const st = retState(c);
+    const closed = statusOf(c) === "fechada";
+    if (!st && !closed && !retSent(c)) return "";
+    const steps = [];
+    const sentIso = retSentIso(c);
+    const isMat = c.material_enviado === true;
+    if (retSent(c)) steps.push({ k: "done", t: isMat ? "Material enviado" : "Proposta enviada", d: sentIso ? fmtDataHora(sentIso) : "data não registrada" });
+    else steps.push({ k: "todo", t: "Envio", d: "não registrado" });
+    if (st === "ok") {
+      const h = retHist(c);
+      const loc = c.retorno_cliente === true && h.length ? null : retLocalOf(c);
+      const em = loc ? loc.em : (h[0] && h[0].em);
+      steps.push({ k: "ok", t: "Retorno do cliente" + (loc ? " (neste aparelho)" : ""), d: em ? fmtDataHora(em) : "data não registrada" });
+    } else if (st === "wait") {
+      const n = retDays(retSinceIso(c));
+      steps.push({ k: "wait " + retAge(n), t: "Retorno do cliente", d: "aguardando" + (n !== null ? " · " + retDaysLabel(n) : "") });
+    } else steps.push({ k: "todo", t: "Retorno do cliente", d: "sem registro" });
+    if (closed) steps.push({ k: "win", t: "Fechada", d: c.data_conclusao ? fmtDataHora(c.data_conclusao) : "data não registrada" });
+    else steps.push({ k: "todo", t: "Fechada", d: "ainda não" });
+    return "<details class=\"ret-tl\"><summary>Linha do tempo do cliente</summary><ol class=\"ret-tl-l\">" +
+      steps.map((s) => "<li class=\"tl-" + s.k.replace(" ", " tl-") + "\"><span class=\"tl-t\">" + esc(s.t) + "</span><span class=\"tl-d\">" + esc(s.d) + "</span></li>").join("") + "</ol></details>";
+  }
+  function retornoBlock(c) {
+    const st = retState(c);
+    let out = "";
+    if (st === "ok") {
+      const hist = retHist(c);
+      const official = c.retorno_cliente === true && hist.length;
+      if (official) {
+        out = "<div class=\"ret-box ret-ok\" role=\"note\"><div class=\"ret-h\">Cliente respondeu" + (hist[0].em ? " \u00b7 " + esc(fmtDataHora(hist[0].em)) : "") + "</div>" +
+          hist.map((r, i) => "<p class=\"ret-t\">" + (i ? "<span class=\"ret-d\">" + esc(fmtDataHora(r.em)) + "</span> " : "") + esc(r.resumo) + "</p>").join("") +
+          (c.proxima_acao ? "<p class=\"ret-n\"><b>Próxima ação:</b> " + esc(c.proxima_acao) + "</p>" : "") + "</div>";
+      } else {
+        const l = retLocalOf(c);
+        out = "<div class=\"ret-box ret-ok ret-local\" role=\"note\"><div class=\"ret-h\">Cliente respondeu" + (l.em ? " \u00b7 " + esc(fmtDataHora(l.em)) : "") + " <span class=\"ret-dev\">salvo neste aparelho</span></div>" +
+          "<p class=\"ret-t\">" + esc(l.resumo) + "</p>" +
+          (c.proxima_acao ? "<p class=\"ret-n\"><b>Próxima ação:</b> " + esc(c.proxima_acao) + "</p>" : "") +
+          "<button class=\"btn btn-sm ret-undo\" type=\"button\" data-ret-undo=\"" + esc(c.id) + "\">Desfazer retorno deste aparelho</button></div>";
+      }
+    } else if (st === "wait") {
+      const desde = retSinceIso(c);
+      const n = retDays(desde);
+      const age = retAge(n);
+      const closedNote = statusOf(c) === "fechada" ? " <span class=\"ret-dev\">proposta fechada</span>" : "";
+      out = "<div class=\"ret-box ret-wait " + age + "\" role=\"note\"><div class=\"ret-h\">Aguardando retorno" + (desde ? " desde " + esc(fmtDataHora(desde)) : "") +
+        (n !== null ? " <span class=\"ret-age\">" + esc(retDaysLabel(n)) + "</span>" : "") + closedNote + "</div>" +
+        (c.proxima_acao ? "<p class=\"ret-n\"><b>Próxima ação:</b> " + esc(c.proxima_acao) + "</p>" : "") + retForm(c) + "</div>";
+    }
+    return out + retTimeline(c);
+  }
+  function retDefaultAction(c) {
+    const n = retDays(retSinceIso(c));
+    return n !== null && n >= 3 ? "Fazer contato de acompanhamento" : "Acompanhar: fazer contato se não houver resposta até o 3º dia";
+  }
+  function renderRetornos() {
+    const el = $("retPanel"); if (!el || !STATE) return;
+    const cs = STATE.companies;
+    const ok = cs.filter((c) => retState(c) === "ok");
+    const wait = cs.filter((c) => retState(c) === "wait");
+    const base = ok.length + wait.length;
+    const taxa = base ? Math.round((ok.length / base) * 1000) / 10 : null;
+    const days = wait.map((c) => retDays(retSinceIso(c))).filter((n) => n !== null);
+    const avg = days.length ? days.reduce((a, b) => a + b, 0) / days.length : null;
+    const late = wait.filter((c) => (retDays(retSinceIso(c)) ?? 0) >= 7).length;
+    const mid = wait.filter((c) => { const n = retDays(retSinceIso(c)) ?? 0; return n >= 3 && n <= 6; }).length;
+    const localN = ok.filter((c) => !(c.retorno_cliente === true && retHist(c).length)).length;
+    const fmtN = (x) => x.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
+    const kpis = [
+      ["win", "Responderam", ok.length.toLocaleString("pt-BR"), localN ? localN + " salvo(s) só neste aparelho" : "clientes que deram retorno"],
+      ["apt", "Aguardando", wait.length.toLocaleString("pt-BR"), mid + " entre 3 e 6 dias · " + late + " com 7 dias ou mais"],
+      ["apt", "Taxa de resposta", taxa === null ? "—" : fmtN(taxa) + "%", base ? ok.length + " de " + base + " empresas acompanhadas" : "nenhuma empresa acompanhada"],
+      [late ? "late" : mid ? "mid" : "apt", "Média de espera", avg === null ? "—" : fmtN(avg) + (avg === 1 ? " dia" : " dias"), "das empresas que aguardam retorno"],
+    ];
+    const sorted = wait.slice().sort((a, b) => String(retSinceIso(a) || "9999").localeCompare(String(retSinceIso(b) || "9999")) || String(a.name).localeCompare(String(b.name), "pt-BR"));
+    const rows = sorted.map((c, i) => {
+      const desde = retSinceIso(c);
+      const n = retDays(desde);
+      const acao = c.proxima_acao || retDefaultAction(c);
+      return "<li class=\"ret-row " + retAge(n) + "\"><span class=\"ret-pos\" aria-hidden=\"true\">" + (i + 1) + "</span><div class=\"ret-row-main\"><strong>" + esc(c.name) + "</strong>" +
+        "<span class=\"ret-meta\">Enviado: " + esc(desde ? fmtDataHora(desde) : "data não registrada") + " · <span class=\"ret-age\">" + esc(n !== null ? retDaysLabel(n) : "sem data") + "</span>" + (statusOf(c) === "fechada" ? " · proposta fechada" : "") + "</span>" +
+        "<span class=\"ret-acao\"><b>Próxima ação:</b> " + esc(acao) + "</span></div>" +
+        "<button class=\"btn btn-sm ret-go\" type=\"button\" data-ret-goto=\"" + esc(c.id) + "\" aria-label=\"Ver ficha de " + esc(c.name) + "\">Ver ficha</button></li>";
+    }).join("");
+    const okRows = ok.map((c) => {
+      const h = retHist(c);
+      const official = c.retorno_cliente === true && h.length;
+      const l = official ? null : retLocalOf(c);
+      const em = official ? h[0].em : (l && l.em);
+      const resumo = official ? h[0].resumo : (l && l.resumo);
+      return "<li class=\"ret-row ok\"><div class=\"ret-row-main\"><strong>" + esc(c.name) + "</strong>" +
+        "<span class=\"ret-meta\">Respondeu" + (em ? " em " + esc(fmtDataHora(em)) : "") + (l ? " · salvo neste aparelho" : "") + "</span>" +
+        (resumo ? "<span class=\"ret-acao\">" + esc(resumo) + "</span>" : "") +
+        (c.proxima_acao ? "<span class=\"ret-acao\"><b>Próxima ação:</b> " + esc(c.proxima_acao) + "</span>" : "") + "</div>" +
+        "<button class=\"btn btn-sm ret-go\" type=\"button\" data-ret-goto=\"" + esc(c.id) + "\" aria-label=\"Ver ficha de " + esc(c.name) + "\">Ver ficha</button></li>";
+    }).join("");
+    el.innerHTML = "<div class=\"sec-head\"><div><span class=\"kicker\">Acompanhamento comercial</span><h2 id=\"h-ret\">Retornos de clientes</h2></div>" +
+      "<span class=\"kz-src\">Alerta: amarelo a partir de 3 dias · vermelho a partir de 7 dias</span></div>" +
+      "<div class=\"kz-kpis ret-kpis\">" + kpis.map(([cls, l, v, s]) => "<div class=\"kz-kpi " + cls + "\"><span class=\"l\">" + esc(l) + "</span><span class=\"v\">" + esc(v) + "</span><span class=\"s\">" + esc(s) + "</span></div>").join("") + "</div>" +
+      "<div class=\"ret-cols" + (ok.length ? "" : " one") + "\"><div class=\"ret-col\"><h3 class=\"ret-sub\">Cobrar primeiro <span class=\"ret-dev\">quem espera há mais tempo vem primeiro</span></h3>" +
+      (rows ? "<ol class=\"ret-list\">" + rows + "</ol>" : "<p class=\"ret-empty\">Nenhuma empresa aguardando retorno.</p>") + "</div>" +
+      (ok.length ? "<div class=\"ret-col\"><h3 class=\"ret-sub\">Responderam</h3><ul class=\"ret-list\">" + okRows + "</ul></div>" : "") + "</div>" +
+      "<p class=\"kz-note\">Dias contados pela data de Brasília desde o envio registrado. \"Registrar retorno\" na ficha da empresa salva a resposta só neste aparelho; para valer em todos os aparelhos, o retorno precisa ser registrado no arquivo de dados.</p>";
+    window.__retornos = { responderam: ok.length, aguardando: wait.length, taxa, mediaDias: avg, late, mid, locais: localN };
+  }
+  function renderRetChips() {
+    const el = $("retChips"); if (!el || !STATE) return;
+    const cs = STATE.companies;
+    const opts = [["all", "Todos", cs.length], ["ok", "Responderam", cs.filter((c) => retState(c) === "ok").length], ["wait", "Aguardando retorno", cs.filter((c) => retState(c) === "wait").length]];
+    el.innerHTML = opts.map(([k, l, n]) => "<button class=\"chip ret-chip" + (retFilter === k ? " active" : "") + "\" type=\"button\" data-ret-filter=\"" + k + "\" aria-pressed=\"" + (retFilter === k) + "\">" + l + " (" + n + ")</button>").join("");
+  }
+  function retRefreshAll() {
+    renderRetornos(); renderRetChips(); renderPipeline();
   }
   let agMode = "14";
   function computeAgendaDays(cfg, daysAhead) {
@@ -737,6 +891,7 @@
   function gotoCompany(id) {
     const dlg = $("clientsDlg");
     if (dlg.open) dlg.close();
+    retFilter = "all"; renderRetChips();
     activeStage = "all"; activeStatus = "all"; $("pipeSearch").value = ""; $("onlyCockpit").checked = false;
     Object.keys(kzF).forEach((k) => { kzF[k] = ""; }); ["kzCity","kzSector","kzVerdict","kzPrio","kzProd","kzStat"].forEach((s) => { if ($(s)) $(s).value = ""; });
     kzPipePage = 1;
@@ -1276,6 +1431,36 @@
   if ($("execGrid")) $("execGrid").addEventListener("click", () => { kzClientsPage = 1; setTimeout(renderClients, 0); });
   if ($("kzDayN")) $("kzDayN").addEventListener("change", kzRenderDay);
   if ($("kzDayDone")) $("kzDayDone").addEventListener("change", kzRenderDay);
+  // ===== Kaizen 31/12: retornos de clientes (eventos) =====
+  const _retExec = renderExecPanel;
+  renderExecPanel = function () { _retExec(); renderRetornos(); renderRetChips(); };
+  const _retPipe = renderPipeline;
+  renderPipeline = function () { renderRetChips(); _retPipe(); };
+  if ($("retChips")) $("retChips").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-ret-filter]"); if (!b) return;
+    retFilter = b.dataset.retFilter; kzPipePage = 1; renderPipeline();
+  });
+  if ($("retPanel")) $("retPanel").addEventListener("click", (e) => {
+    const g = e.target.closest("[data-ret-goto]"); if (!g) return;
+    gotoCompany(g.dataset.retGoto);
+  });
+  $("pipeGrid").addEventListener("click", (e) => {
+    const sv = e.target.closest("[data-ret-save]");
+    if (sv) {
+      const id = sv.dataset.retSave;
+      const inp = $("pipeGrid").querySelector('[data-ret-in="' + CSS.escape(id) + '"]');
+      const txt = inp ? inp.value.trim() : "";
+      if (!txt) { showToast("Escreva o que o cliente respondeu antes de salvar."); if (inp) inp.focus(); return; }
+      RET_LOCAL[id] = { em: new Date().toISOString(), resumo: txt.slice(0, 400) };
+      saveRetLocal(); retRefreshAll(); showToast("Retorno salvo neste aparelho.");
+      return;
+    }
+    const un = e.target.closest("[data-ret-undo]");
+    if (un) {
+      delete RET_LOCAL[un.dataset.retUndo];
+      saveRetLocal(); retRefreshAll(); showToast("Retorno deste aparelho desfeito.");
+    }
+  });
   if ($("kzExportCsv")) $("kzExportCsv").addEventListener("click", kzExportCsv);
   if ($("kzDia")) $("kzDia").addEventListener("click", (e) => {
     const g = e.target.closest("[data-goto]"); if (g) { gotoCompany(g.dataset.goto); return; }
