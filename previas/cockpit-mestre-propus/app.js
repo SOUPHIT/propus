@@ -3041,6 +3041,131 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
       return { imposto: i / 100, reserva: r / 100, disponivel: (total - i - r) / 100 };
     }
 
+
+    function ppTratadoHtml() {
+      const t = cfg.tratado_eau;
+      if (!t) return "";
+      const cls = { "Fato":"tr-fato", "Estimativa":"tr-est", "Hipótese":"tr-hip", "Recomendação":"tr-rec" };
+      const item = (it) => {
+        const sources = (it.fontes || []).map((k) => {
+          const s = t.fontes[k];
+          return s ? '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(s[0]) + '</a>' : "";
+        }).join("");
+        return '<div class="tr-item"><div class="tr-head"><span class="tr-tag ' + (cls[it.tipo] || "") + '">' + esc(it.tipo) + '</span>' +
+          (it.titulo ? '<strong>' + esc(it.titulo) + '</strong>' : '') + '</div><p>' + esc(it.texto) + '</p>' +
+          (sources ? '<div class="tr-sources">Fonte oficial: ' + sources + '</div>' : '') + '</div>';
+      };
+      const section = (id, title, body, open) => '<details class="tr-group" id="' + id + '"' + (open ? " open" : "") + '><summary>' + esc(title) + '</summary><div class="tr-body">' + body + '</div></details>';
+      const p = t.simulacao.padrao;
+      const field = (id, label, value, max) => '<label for="' + id + '">' + esc(label) + '<input id="' + id + '" type="number" inputmode="decimal" min="0" ' + (max ? 'max="' + max + '" ' : '') + 'step="0.01" value="' + value + '" data-tr-input autocomplete="off"></label>';
+      let h = '<article class="card pp-block" id="ppTratado" aria-labelledby="ppTratadoTitulo">' +
+        '<div class="pp-title"><h3 id="ppTratadoTitulo">7. ' + esc(t.titulo) + '</h3><span class="pp-badge pp-blue">Guia genérico</span></div>' +
+        '<p class="pp-note">' + esc(t.introducao) + '</p>' +
+        '<div class="tr-toolbar"><button type="button" class="btn btn-sm" id="trExpandir" aria-expanded="false">Expandir todo o guia</button></div>';
+      t.grupos.forEach((g, i) => {
+        h += section("tr-" + g.id, "7." + (i + 1) + " " + g.titulo, g.itens.map(item).join(""), i === 0);
+      });
+      h += section("tr-comparacao", "7.4 Comparação lado a lado: Brasil e EAU",
+        '<div class="tr-compare"><div class="tr-compare-head"><span>Tema</span><span>Brasil</span><span>Emirados Árabes Unidos</span></div>' +
+        t.comparacao.map((r) => '<div class="tr-compare-row"><strong class="tr-topic">' + esc(r.tema) + '</strong><div><span class="tr-country">Brasil</span>' + item(r.brasil) + '</div><div><span class="tr-country">EAU</span>' + item(r.eau) + '</div></div>').join("") + '</div></div>');
+
+      h += section("tr-simulacao", "7.5 Simulação de receita com clientes brasileiros",
+        '<p><span class="tr-tag tr-est">Estimativa</span> <strong>Estimativa ilustrativa</strong></p><p class="pp-note">' + esc(t.simulacao.introducao) + '</p>' +
+        '<div class="tr-fields">' +
+        field("trReceita","Receita mensal ilustrativa (R$)",p.receita) +
+        field("trCustos","Custos operacionais (% da receita)",p.custos,100) +
+        field("trEmpA","Tributos da empresa · cenário A (% da receita)",p.empresaA,100) +
+        field("trEmpB","Tributos da empresa · cenário B (% da receita)",p.empresaB,100) +
+        '</div><label class="tr-period" for="trPeriodo">Período exibido<select id="trPeriodo"><option value="1">Mensal</option><option value="12">Anual · 12 meses iguais</option></select></label>' +
+        '<p class="pp-note" id="trErro" role="status" aria-live="polite"></p><div id="trResultado" aria-live="polite"></div>' +
+        '<div class="tr-actions"><button type="button" class="btn btn-sm" id="trRestaurar">Restaurar valores ilustrativos</button></div>' +
+        t.simulacao.premissas.map(item).join("") + item(t.simulacao.notaUAE));
+      h += section("tr-tempo","7.6 Linha do tempo: antes, na saída e depois",
+        '<ol class="tr-time">' + t.etapas.map((e) => '<li><h4>' + esc(e.fase) + '</h4><p class="tr-prazo">' + esc(e.prazo) + '</p>' + e.itens.map(item).join("") + '</li>').join("") + '</ol>');
+      h += section("tr-riscos","7.7 Riscos e perguntas para os profissionais",t.riscos.map(item).join(""));
+      h += '<p class="tr-footer">' + esc(t.rodape) + '</p></article>';
+      return h;
+    }
+
+    function ppTratadoCalcular() {
+      const ids = ["trReceita","trCustos","trEmpA","trEmpB"];
+      const raw = ids.map((id) => $(id).value.trim());
+      const [receita, custos, empA, empB] = raw.map((v) => v === "" ? NaN : Number(v));
+      const err = $("trErro");
+      const invalid = !Number.isFinite(receita) || receita < 0 || [custos,empA,empB].some((v) => !Number.isFinite(v) || v < 0 || v > 100);
+      ids.forEach((id,i) => {
+        const v = Number(raw[i]);
+        $(id).setAttribute("aria-invalid",String(raw[i] === "" || !Number.isFinite(v) || v < 0 || (i > 0 && v > 100)));
+      });
+      if (invalid) {
+        err.textContent = "Informe receita igual ou maior que zero e percentuais entre 0 e 100.";
+        err.classList.add("pp-error");
+        $("trResultado").innerHTML = "";
+        return;
+      }
+      err.textContent = ""; err.classList.remove("pp-error");
+      const round = (v) => Math.round(v * 100) / 100;
+      const custo = receita * custos / 100;
+      const empresa = (nome, taxa, naoResidente) => {
+        const impostoEmpresa = round(receita * taxa / 100);
+        const lucro = round(receita - custo - impostoEmpresa);
+        if (lucro < 0) return { nome, impostoEmpresa: impostoEmpresa, retencao: 0, imposto: impostoEmpresa, liquido: lucro, negativo: true };
+        const retencao = round(naoResidente ? lucro * 0.10 : lucro > 50000 ? lucro * 0.10 : 0);
+        return { nome, impostoEmpresa, retencao, imposto: round(impostoEmpresa + retencao), liquido: round(lucro - retencao), negativo: false };
+      };
+      const direto = (nome, taxa) => {
+        const retencao = round(receita * taxa);
+        return { nome, impostoEmpresa: 0, retencao, imposto: retencao, liquido: round(receita - custo - retencao), negativo: receita - custo - retencao < 0 };
+      };
+      const rows = [
+        empresa("A · Sócio residente no Brasil; empresa brasileira fatura",empA,false),
+        empresa("B · Sócio nos EAU; empresa brasileira fatura e distribui lucros",empB,true),
+        direto("C · Sócio nos EAU recebe diretamente; serviços a 25%",0.25),
+        direto("D · Sócio nos EAU recebe diretamente; serviços técnicos a 15%",0.15)
+      ];
+      const m = Number($("trPeriodo").value) || 1;
+      const v = (n) => (n < 0 ? "− " : "") + money(Math.abs(n * m));
+      const signed = (n) => Math.abs(n) < 0.005 ? money(0) : (n > 0 ? "+ " : "− ") + money(Math.abs(n * m));
+      $("trResultado").innerHTML = '<div class="pp-tablewrap"><table class="pp-table tr-table"><caption class="tr-caption">Estimativa ilustrativa · ' + (m === 12 ? "anual" : "mensal") + '</caption><thead><tr>' +
+        '<th scope="col">Cenário</th><th scope="col">Tributos da empresa no Brasil</th><th scope="col">Retenção no Brasil</th><th scope="col">Imposto nos EAU (premissa)</th><th scope="col">Total de tributos</th><th scope="col">Líquido após custos e tributos</th><th scope="col">Diferença de tributos em relação a A</th></tr></thead><tbody>' +
+        rows.map((r) => '<tr><th scope="row">' + esc(r.nome) + (r.negativo ? '<small>Resultado negativo: receita insuficiente para cobrir custos e tributos.' + (r.nome[0] === "A" || r.nome[0] === "B" ? " Sem distribuição de lucros." : "") + '</small>' : '') + '</th>' +
+          '<td data-l="Tributos da empresa no Brasil">' + v(r.impostoEmpresa) + '</td>' +
+          '<td data-l="Retenção no Brasil">' + v(r.retencao) + '</td>' +
+          '<td data-l="Imposto nos EAU (premissa)">' + (r.nome[0] === "A" ? "Não se aplica" : v(0)) + '</td>' +
+          '<td data-l="Total de tributos"><strong>' + v(r.imposto) + '</strong></td>' +
+          '<td data-l="Líquido após custos e tributos"><strong>' + v(r.liquido) + '</strong></td>' +
+          '<td data-l="Diferença de tributos em relação a A">' + signed(r.imposto-rows[0].imposto) + '</td></tr>').join("") +
+        '</tbody></table></div><p class="pp-note">Hipótese para todos os cenários: o resultado varia conforme regime, classificação do serviço e elegibilidade ao acordo. A coluna de diferença positiva indica mais tributos que no cenário A; negativa indica menos tributos, somente nestas premissas.</p>';
+    }
+
+    function ppTratadoInit() {
+      const box = $("ppTratado");
+      if (!box) return;
+      box.addEventListener("input", (e) => { if (e.target.matches("[data-tr-input]")) ppTratadoCalcular(); });
+      $("trPeriodo").addEventListener("change", ppTratadoCalcular);
+      $("trRestaurar").addEventListener("click", () => {
+        const p = cfg.tratado_eau.simulacao.padrao;
+        $("trReceita").value = p.receita; $("trCustos").value = p.custos;
+        $("trEmpA").value = p.empresaA; $("trEmpB").value = p.empresaB;
+        $("trPeriodo").value = "1";
+        ppTratadoCalcular();
+      });
+      const sync = () => {
+        const all = Array.from(box.querySelectorAll("details.tr-group"));
+        const open = all.every((d) => d.open);
+        $("trExpandir").textContent = open ? "Recolher todo o guia" : "Expandir todo o guia";
+        $("trExpandir").setAttribute("aria-expanded",String(open));
+      };
+      $("trExpandir").addEventListener("click", () => {
+        const all = Array.from(box.querySelectorAll("details.tr-group"));
+        const open = !all.every((d) => d.open);
+        all.forEach((d) => { d.open = open; });
+        sync();
+      });
+      box.addEventListener("toggle",sync,true);
+      ppTratadoCalcular();
+    }
+
     function build() {
       root.innerHTML =
         '<div class="sec-head"><div><span class="kicker">Área privada</span><h2 id="h-protecao" tabindex="-1">Proteção da Propus</h2>' +
@@ -3073,11 +3198,13 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
         '<div class="pp-grid">' + cfg.alertas_futuros.map((a) => '<div><label class="pp-simlabel" for="ppSim-' + esc(a.id) + '">' + (a.id === "dividendos" ? "Lucro ou dividendos pagos pela empresa à mesma pessoa no mês (R$)" : "Renda anual total (R$)") +
           '<input type="number" inputmode="decimal" min="0" step="0.01" id="ppSim-' + esc(a.id) + '" data-pp-sim="' + esc(a.id) + '" autocomplete="off" placeholder="Valor para simulação"></label>' +
           '<p class="pp-note" id="ppSimOut-' + esc(a.id) + '" role="status" aria-live="polite">Nenhum valor informado.</p></div>').join("") + '</div></details></article>' +
+        ppTratadoHtml() +
         '<p class="pp-note" id="ppStorage" role="status"></p>' +
         '<footer class="pp-footer">' + esc(cfg.rodape) + '</footer>';
 
-      $("ppImposto").value = local.percentuais.imposto;
+$("ppImposto").value = local.percentuais.imposto;
       $("ppReserva").value = local.percentuais.reserva;
+      ppTratadoInit();
       built = true;
       ppAjustarRolagem();
     }
@@ -3188,7 +3315,7 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
 
     function load() {
       if (loading) return loading;
-      loading = fetch("data/protecao.json?v=20261231protecao1", { cache: "no-store" })
+      loading = fetch("data/protecao.json?v=20261231protecao2", { cache: "no-store" })
         .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
         .then((d) => {
           if (!d || !Array.isArray(d.limites) || !Array.isArray(d.checklist)) throw new Error("Formato inválido");
