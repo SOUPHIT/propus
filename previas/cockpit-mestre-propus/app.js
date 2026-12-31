@@ -627,13 +627,17 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
   }
 
   async function fetchExtraBase() {
-    const f = "data/base-obra-maringa.json";
-    const res = await fetch(f + "?t=" + Date.now(), { cache: "no-store" });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const j = await res.json();
-    const arr = Array.isArray(j) ? j : (j && Array.isArray(j.companies) ? j.companies : (j && Array.isArray(j.empresas) ? j.empresas : null));
-    if (!arr) throw new Error("Formato inválido");
-    return arr;
+    const files = ["data/base-obra-maringa.json", "data/base-ampliada-7200.json"];
+    const ts = Date.now();
+    const parts = await Promise.all(files.map(async (f) => {
+      const res = await fetch(f + "?t=" + ts, { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status + " (" + f + ")");
+      const j = await res.json();
+      const arr = Array.isArray(j) ? j : (j && Array.isArray(j.companies) ? j.companies : (j && Array.isArray(j.empresas) ? j.empresas : null));
+      if (!arr) throw new Error("Formato inválido (" + f + ")");
+      return arr;
+    }));
+    return parts.reduce((acc, arr) => acc.concat(arr), []);
   }
 
   function showExtraWarning(failed) {
@@ -661,7 +665,7 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
       if (!next || !Array.isArray(next.companies)) throw new Error("Lista de empresas inválida");
       const extra = await extraPromise;
       if (!extra.err) {
-        kzExtraName = "data/base-obra-maringa.json";
+        kzExtraName = "data/base-obra-maringa.json + data/base-ampliada-7200.json";
         kzExtra = extra.arr.filter((x) => x && typeof x === "object" && !Array.isArray(x)).map(kzNormalizeExtra);
       }
       const seen = new Set();
@@ -2663,7 +2667,7 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
   pmLoad();
 
   // --- Modulo de Nichos e Modelos Base (site + cockpit por nicho) ---
-  const NC_VERSION = "20261231nichos1";
+  const NC_VERSION = "20261231nichos2";
   let ncData = null, ncFilter = "", ncLoading = null;
   const NC_CACHE = new WeakMap();
 
