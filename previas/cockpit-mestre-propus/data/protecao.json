@@ -134,5 +134,618 @@
       "nota": "Entram rendimentos isentos, inclusive dividendos, com deduções específicas."
     }
   ],
-  "rodape": "Orientação geral, não substitui contador."
+  "rodape": "Orientação geral, não substitui contador.",
+  "tratado_eau": {
+    "titulo": "Tratado Brasil–Emirados Árabes Unidos e mudança de residência fiscal",
+    "introducao": "Guia genérico. Cenário: sócio que muda a residência fiscal para os EAU. Fontes oficiais consultadas em 31/12/2026. Não determina o resultado tributário de nenhum caso concreto.",
+    "fontes": {
+      "tratado": [
+        "Planalto · Decreto 10.705/2021",
+        "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/decreto/d10705.htm"
+      ],
+      "saida": [
+        "gov.br · Comunicar saída definitiva",
+        "https://www.gov.br/pt-br/servicos/comunicar-saida-definitiva-do-pais"
+      ],
+      "residente": [
+        "Receita Federal · Residente e não residente",
+        "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/preenchimento/dsdp/nao-residente"
+      ],
+      "trib": [
+        "Receita Federal · Tributação do não residente",
+        "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/preenchimento/dsdp/tributacao"
+      ],
+      "dsdp": [
+        "Receita Federal · Declaração de Saída Definitiva",
+        "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/preenchimento/dsdp/forma"
+      ],
+      "nota": [
+        "Receita Federal · Nota executiva de outubro de 2025",
+        "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2025/outubro/receita-federal-alerta-para-fake-news-sobre-rastreamento-de-brasileiros-que-passaram-a-residir-no-exterior/ne-saida-definitiva-do-pais.pdf"
+      ],
+      "lei14754": [
+        "Planalto · Lei 14.754/2023",
+        "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14754.htm"
+      ],
+      "lei15270": [
+        "Planalto · Lei 15.270/2025",
+        "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm"
+      ],
+      "simples": [
+        "Planalto · LC 123/2006",
+        "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm"
+      ],
+      "cd85": [
+        "FTA · Cabinet Decision 85/2022",
+        "https://tax.gov.ae/Datafolder/Files/Legislation/Corporate%20Tax/Cabinet%20Decision%2085%20of%202022%20-%20For%20publishing.pdf"
+      ],
+      "min27": [
+        "Ministério das Finanças dos EAU · Decisão Ministerial 27/2023",
+        "https://mof.gov.ae/wp-content/uploads/2023/03/Ministerial-Decision-27-of-2023-of-Tax-Residency.pdf"
+      ],
+      "uaemof": [
+        "Ministério das Finanças dos EAU · Nota de 02/03/2023",
+        "https://mof.gov.ae/en/news/following-cabinet-decision-85-of-2022/"
+      ],
+      "trc": [
+        "Ministério das Finanças dos EAU · Decisão Ministerial 247/2023",
+        "https://mof.gov.ae/wp-content/uploads/2023/10/Ministerial-Decision-No247-of-2023-on-the-Issuance-of-Tax-Residency-Certificate-for-the-Purposes-of-International-Agreements.pdf"
+      ],
+      "cd49": [
+        "Ministério das Finanças dos EAU · Cabinet Decision 49/2023",
+        "https://mof.gov.ae/wp-content/uploads/2023/05/Cabinet-Decision-No.-49-of-2023.pdf"
+      ],
+      "uae": [
+        "Governo dos EAU · Tributação",
+        "https://u.ae/information-and-services/finance-and-investment/taxation"
+      ],
+      "moffaq": [
+        "Ministério das Finanças dos EAU · Perguntas frequentes",
+        "https://mof.gov.ae/en/qa/"
+      ],
+      "crs": [
+        "Receita Federal · Troca automática de informações",
+        "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2025/dezembro/receita-federal-atualiza-legislacao-para-intercambio-automatico-de-informacoes-a-partir-de-2027"
+      ]
+    },
+    "grupos": [
+      {
+        "id": "acordo",
+        "titulo": "Acordo: assinatura, vigência e alcance",
+        "itens": [
+          {
+            "tipo": "Fato",
+            "titulo": "Assinatura e promulgação",
+            "texto": "A Convenção entre Brasil e Emirados Árabes Unidos para Eliminar a Dupla Tributação em Relação aos Tributos sobre a Renda e Prevenir a Evasão e a Elisão Fiscais e seu Protocolo foram assinados em Brasília em 12/11/2018. O Congresso aprovou o acordo pelo Decreto Legislativo 4, de 26/02/2021. A promulgação ocorreu pelo Decreto 10.705, de 26/05/2021, publicado no DOU de 27/05/2021; o Planalto registra retificação em 16/08/2024.",
+            "fontes": [
+              "tratado"
+            ]
+          },
+          {
+            "tipo": "Fato",
+            "titulo": "Entrada em vigor e efeitos",
+            "texto": "Entrou em vigor em 15/03/2021. Pelo art. 31, aplica-se aos tributos retidos na fonte sobre rendas pagas, remetidas ou creditadas a partir de 01/01/2022 e, nos demais tributos, aos anos fiscais iniciados a partir dessa data. O acordo prevê procedimento de denúncia; antes de uma operação, deve-se conferir se continua em vigor.",
+            "fontes": [
+              "tratado"
+            ]
+          },
+          {
+            "tipo": "Fato",
+            "titulo": "Pessoas e tributos abrangidos",
+            "texto": "Aplica-se a residentes de um ou de ambos os países (art. 1º). No Brasil, abrange o imposto federal sobre a renda e a CSLL; nos EAU, o imposto sobre a renda e o imposto sobre sociedades (art. 2º). Não trata de tributos sobre consumo, como IBS/CBS e IVA, nem de impostos sucessórios.",
+            "fontes": [
+              "tratado"
+            ]
+          },
+          {
+            "tipo": "Fato",
+            "titulo": "Restrição importante para pessoa física brasileira",
+            "texto": "O art. 4º, § 1º, b, i, define como indivíduo residente dos EAU, para fins do acordo, quem tem domicílio nos EAU e é nacional dos EAU. Para sociedades emiradenses, exige incorporação e administração efetiva nos EAU, além de requisitos de propriedade e controle; o Protocolo prevê certificado de residência para essa confirmação. Portanto, uma pessoa que não seja nacional dos EAU não deve presumir que terá os benefícios do acordo apenas por morar lá ou obter um certificado doméstico.",
+            "fontes": [
+              "tratado",
+              "trc"
+            ]
+          },
+          {
+            "tipo": "Fato",
+            "titulo": "O que o acordo distribui para pessoa física elegível",
+            "texto": "Quando a pessoa é elegível, o acordo permite ao Brasil tributar rendimentos de imóveis brasileiros, inclusive aluguéis (art. 6º). Prevê teto de 15% para dividendos no caso geral (art. 10) e para serviços técnicos (art. 13). O teto do acordo não aumenta um imposto interno menor: se a lei interna cobra 10%, prevalece a menor. Também trata de ganhos de capital (art. 14), serviços pessoais independentes (art. 15) e emprego (art. 16), e prevê mecanismo de crédito para eliminar a dupla tributação e troca de informações entre autoridades (art. 28).",
+            "fontes": [
+              "tratado"
+            ]
+          },
+          {
+            "tipo": "Fato",
+            "titulo": "Limites aos benefícios",
+            "texto": "O art. 29 permite negar benefícios quando a obtenção deles for um dos principais objetivos de um arranjo, entre outras limitações. Para sociedades dos EAU, há ainda condições específicas.",
+            "fontes": [
+              "tratado"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "residencia",
+        "titulo": "Residência fiscal no Brasil e nos EAU",
+        "itens": [
+          {
+            "tipo": "Fato",
+            "titulo": "Brasil: quem é residente",
+            "texto": "É residente quem mora no Brasil em caráter permanente. O brasileiro que já era não residente volta a ser residente na data da chegada, se retornar com ânimo definitivo.",
+            "fontes": [
+              "residente"
+            ]
+          },
+          {
+            "tipo": "Fato",
+            "titulo": "Brasil: saída permanente ou temporária",
+            "texto": "Na saída permanente, a pessoa passa a ser não residente na data da saída, desde que faça a Comunicação de Saída Definitiva. Sem a comunicação, permanece residente durante os primeiros 12 meses consecutivos de ausência. Na saída temporária, também permanece residente nesses 12 meses e passa a ser não residente no dia seguinte ao término desse período. Base: IN SRF 208/2002, conforme as orientações da Receita.",
+            "fontes": [
+              "saida",
+              "residente"
+            ]
+          },
+          {
+            "tipo": "Fato",
+            "titulo": "Brasil: significado dos 183 dias",
+            "texto": "A Receita descreve a entrada no Brasil com visto temporário: até 183 dias, consecutivos ou não, em até 12 meses, a pessoa continua não residente; ao completar 184 dias, torna-se residente. Há exceções, como visto permanente ou trabalho com vínculo. Contar menos de 183 dias não é, por si só, um procedimento de saída definitiva.",
+            "fontes": [
+              "residente"
+            ]
+          },
+          {
+            "tipo": "Fato",
+            "titulo": "Brasil: Comunicação e Declaração de Saída Definitiva",
+            "texto": "A Comunicação de Saída Definitiva do País (CSDP) é feita da data da saída até o último dia de fevereiro do ano seguinte; na saída temporária, conta-se da data em que a pessoa se torna não residente. A Declaração de Saída Definitiva do País (DSDP) é entregue no ano seguinte, no prazo da declaração anual, e informa rendimentos, bens, direitos e dívidas do período em que a pessoa ainda era residente. O imposto é pago em quota única até esse prazo. A DSDP continua obrigatória mesmo se a CSDP não tiver sido enviada, e as declarações anteriores pendentes continuam devidas.",
+            "fontes": [
+              "saida",
+              "dsdp"
+            ]
+          },
+          {
+            "tipo": "Fato",
+            "titulo": "Brasil: atraso",
+            "texto": "Segundo a Receita, a multa por atraso é de R$ 165,74 ou 1% ao mês-calendário ou fração sobre o imposto devido, limitada a 20% (art. 13 da IN SRF 208/2002). Fora do prazo da CSDP, o sistema não a aceita; ainda pode ser possível regularizar pela DSDP dentro do prazo aplicável.",
+            "fontes": [
+              "nota"
+            ]
+          },
+          {
+            "tipo": "Fato",
+            "titulo": "EAU: critérios domésticos",
+            "texto": "A Cabinet Decision 85/2022, emitida em 02/09/2022 e vigente desde 01/03/2023, considera residente a pessoa física que cumpra um destes critérios: (a) tenha nos EAU sua residência habitual ou principal e o centro de seus interesses financeiros e pessoais; (b) permaneça fisicamente nos EAU por 183 dias ou mais em 12 meses consecutivos; ou (c) permaneça 90 dias ou mais em 12 meses consecutivos, seja nacional dos EAU, titular de autorização de residência válida ou nacional de país do Conselho de Cooperação do Golfo, e tenha moradia permanente ou exerça emprego ou negócio nos EAU.",
+            "fontes": [
+              "cd85",
+              "uaemof"
+            ]
+          },
+          {
+            "tipo": "Fato",
+            "titulo": "EAU: contagem de dias e moradia",
+            "texto": "A Decisão Ministerial 27/2023 esclarece que qualquer dia ou parte de dia de presença nos EAU conta para os testes de 183 e 90 dias. A moradia permanente não precisa ser própria, mas deve estar continuamente disponível.",
+            "fontes": [
+              "min27",
+              "uaemof"
+            ]
+          },
+          {
+            "tipo": "Fato",
+            "titulo": "EAU: Tax Residency Certificate",
+            "texto": "A pessoa que cumpre os critérios pode pedir à Federal Tax Authority (FTA) o certificado doméstico. A Decisão Ministerial 247/2023 separa o certificado para fins de um acordo internacional: a FTA só o emite se considerar cumpridos os critérios daquele acordo. O certificado indica o acordo e o período de validade. Seus campos incluem identificação, passaporte, visto, Emirates ID e, quando aplicável, licença comercial e registro fiscal.",
+            "fontes": [
+              "cd85",
+              "trc"
+            ]
+          },
+          {
+            "tipo": "Fato",
+            "titulo": "Desempate quando os dois países consideram a pessoa residente",
+            "texto": "Pelo art. 4º, § 3º, a ordem é: (1) país onde há habitação permanente; se houver nos dois, país do centro de interesses vitais, isto é, relações pessoais e econômicas mais estreitas; (2) país onde vive habitualmente; (3) nacionalidade; (4) acordo entre as autoridades competentes. O desempate pressupõe que a pessoa seja residente dos dois países segundo as definições do próprio acordo.",
+            "fontes": [
+              "tratado"
+            ]
+          },
+          {
+            "tipo": "Hipótese",
+            "titulo": "Mudança apenas formal",
+            "texto": "Se o sócio obtiver somente um visto ou mantiver no Brasil a moradia, a família, o trabalho e a direção do negócio, a mudança de residência fiscal pode ser questionada. A análise depende dos fatos."
+          }
+        ]
+      },
+      {
+        "id": "rendas",
+        "titulo": "Rendas após a mudança e efeitos sobre a empresa brasileira",
+        "itens": [
+          {
+            "tipo": "Fato",
+            "titulo": "Fonte brasileira e aviso aos pagadores",
+            "texto": "Após a saída definitiva, rendimentos de fonte brasileira pagos a não residente ficam sujeitos à tributação exclusiva na fonte ou definitiva. A pessoa deve informar formalmente a mudança aos pagadores brasileiros, como empresa, clientes, bancos, corretoras e locatários.",
+            "fontes": [
+              "trib",
+              "nota"
+            ]
+          },
+          {
+            "tipo": "Fato",
+            "titulo": "Serviços pagos diretamente a não residente",
+            "texto": "Trabalho e prestação de serviços pagos por fonte brasileira a não residente: retenção interna de 25%. Royalties e serviços técnicos, assistência técnica, administrativa e semelhantes: 15%. Demais rendimentos sem regra específica: 15%, com possibilidade de 25% para residente em país com tributação favorecida, conforme a categoria. A classificação do serviço e a aplicação do acordo precisam ser verificadas.",
+            "fontes": [
+              "trib",
+              "tratado"
+            ]
+          },
+          {
+            "tipo": "Fato",
+            "titulo": "Serviços independentes e locais de atuação",
+            "texto": "Para beneficiário elegível, o art. 15 permite ao outro país tributar serviços independentes quando o prestador dispõe regularmente de instalação fixa nesse país ou permanece ali por 183 dias ou mais em período de doze meses, limitado aos rendimentos correspondentes. O art. 13, sobre serviços técnicos, prevalece sobre o art. 15 nos casos que abrange.",
+            "fontes": [
+              "tratado"
+            ]
+          },
+          {
+            "tipo": "Fato",
+            "titulo": "Lucros e dividendos",
+            "texto": "A Lei 15.270/2025 incluiu o art. 10, § 4º, na Lei 9.249/1995: lucros ou dividendos pagos, creditados, entregues, empregados ou remetidos ao exterior sofrem retenção de 10%. O parágrafo não reproduz o limite mensal de R$ 50 mil aplicado aos residentes. Há exceções, incluindo determinados lucros apurados até 2025 com distribuição aprovada até 31/12/2025. O art. 10-A prevê crédito opcional em situações de carga combinada elevada.",
+            "fontes": [
+              "lei15270"
+            ]
+          },
+          {
+            "tipo": "Fato",
+            "titulo": "Aluguéis e venda de bens no Brasil",
+            "texto": "O acordo permite tributar no país onde está o imóvel os rendimentos de seu uso ou locação (art. 6º). Para não residente, rendimentos de fonte brasileira estão sujeitos à retenção exclusiva ou tributação definitiva. A taxa e o responsável pelo recolhimento sobre aluguel devem ser confirmados para o caso concreto. A venda, por não residente, de bens situados no Brasil sujeita-se à tributação definitiva do ganho de capital.",
+            "fontes": [
+              "tratado",
+              "trib"
+            ]
+          },
+          {
+            "tipo": "Fato",
+            "titulo": "Empresa brasileira que continua faturando",
+            "texto": "A mudança de residência do sócio não encerra a empresa brasileira. Ela continua sujeita às regras brasileiras sobre sua própria receita e lucro, e o art. 10 do acordo preserva a tributação da sociedade sobre os lucros distribuídos. A Receita informa que não residente não pode abrir nem manter MEI e que pessoa jurídica com sócio ou administrador não residente não pode optar nem permanecer no Simples Nacional (LC 123/2006, art. 17, II). Orienta solicitar desenquadramento ou baixa, conforme o caso.",
+            "fontes": [
+              "tratado",
+              "nota",
+              "simples"
+            ]
+          },
+          {
+            "tipo": "Fato",
+            "titulo": "Antes de deixar de ser residente no Brasil",
+            "texto": "Enquanto a pessoa física for residente no Brasil, a Lei 14.754/2023, arts. 2º e 5º, prevê 15% na declaração anual sobre rendimentos de aplicações financeiras no exterior e sobre lucros de entidades controladas no exterior, nas hipóteses legais. Assim, abrir uma estrutura nos EAU antes de concluir a saída fiscal brasileira não elimina, por si só, a tributação brasileira.",
+            "fontes": [
+              "lei14754"
+            ]
+          },
+          {
+            "tipo": "Fato",
+            "titulo": "Tributação nos EAU",
+            "texto": "O governo dos EAU informa que não cobra imposto de renda de pessoas físicas; cobra IVA de 5% sobre bens e serviços. Pessoas físicas com atividade empresarial ficam sujeitas ao imposto corporativo se o faturamento dessa atividade exceder AED 1.000.000 no ano-calendário, conforme a Cabinet Decision 49/2023, vigente desde 01/06/2023. A regra geral do imposto corporativo é 0% até AED 375.000 de lucro tributável e 9% sobre o excedente.",
+            "fontes": [
+              "uae",
+              "cd49",
+              "moffaq"
+            ]
+          },
+          {
+            "tipo": "Hipótese",
+            "titulo": "Faturamento por empresa constituída nos EAU",
+            "texto": "Se uma empresa dos EAU cobrar clientes brasileiros, o tratamento dependerá de quem contrata, onde o serviço é executado, da classificação do serviço, do local de administração efetiva, de eventual estabelecimento permanente e do cumprimento das condições restritivas do acordo. Não se presume isenção no Brasil."
+          },
+          {
+            "tipo": "Fato",
+            "titulo": "Troca de informações",
+            "texto": "O Brasil e os EAU têm, no próprio acordo, regra de intercâmbio de informações. A Receita Federal também informou a atualização das regras de troca automática de informações pela IN RFB 2.298/2025, incluindo criptoativos, com intercâmbios no novo padrão a partir de 2027.",
+            "fontes": [
+              "tratado",
+              "crs"
+            ]
+          }
+        ]
+      }
+    ],
+    "comparacao": [
+      {
+        "tema": "Critério principal",
+        "brasil": {
+          "tipo": "Fato",
+          "titulo": "",
+          "texto": "Brasil: residência permanente no país.",
+          "fontes": [
+            "residente"
+          ]
+        },
+        "eau": {
+          "tipo": "Fato",
+          "titulo": "",
+          "texto": "EAU: residência habitual e centro de interesses, ou testes de 183 ou 90 dias.",
+          "fontes": [
+            "cd85"
+          ]
+        }
+      },
+      {
+        "tema": "Contagem de dias",
+        "brasil": {
+          "tipo": "Fato",
+          "titulo": "",
+          "texto": "Entrada com visto temporário: residente ao completar 184 dias em até 12 meses. Retorno definitivo: residente na chegada.",
+          "fontes": [
+            "residente"
+          ]
+        },
+        "eau": {
+          "tipo": "Fato",
+          "titulo": "",
+          "texto": "183 dias ou mais em 12 meses consecutivos; 90 dias com requisitos adicionais. Conta-se também parte de um dia.",
+          "fontes": [
+            "cd85",
+            "uaemof"
+          ]
+        }
+      },
+      {
+        "tema": "Procedimento",
+        "brasil": {
+          "tipo": "Fato",
+          "titulo": "",
+          "texto": "CSDP e, no ano seguinte, DSDP. Avisar formalmente os pagadores brasileiros.",
+          "fontes": [
+            "saida",
+            "trib"
+          ]
+        },
+        "eau": {
+          "tipo": "Fato",
+          "titulo": "",
+          "texto": "Pedido à FTA de certificado doméstico ou, separadamente, de certificado para um acordo específico.",
+          "fontes": [
+            "cd85",
+            "trc"
+          ]
+        }
+      },
+      {
+        "tema": "Prazos",
+        "brasil": {
+          "tipo": "Fato",
+          "titulo": "",
+          "texto": "CSDP: da saída até o último dia de fevereiro do ano seguinte. DSDP e pagamento em quota única: prazo da declaração anual do ano seguinte.",
+          "fontes": [
+            "dsdp"
+          ]
+        },
+        "eau": {
+          "tipo": "Fato",
+          "titulo": "",
+          "texto": "Após cumprir os critérios, solicitar à FTA. O certificado informa seu período de validade; conferir no pedido a lista atual de documentos e prazos.",
+          "fontes": [
+            "trc"
+          ]
+        }
+      },
+      {
+        "tema": "Visto de residência",
+        "brasil": {
+          "tipo": "Fato",
+          "titulo": "",
+          "texto": "A residência fiscal brasileira depende das regras da Receita, não apenas de um visto estrangeiro.",
+          "fontes": [
+            "residente"
+          ]
+        },
+        "eau": {
+          "tipo": "Fato",
+          "titulo": "",
+          "texto": "O visto é um dos requisitos da via de 90 dias. Nem ele nem o certificado doméstico garantem acesso ao acordo Brasil–EAU.",
+          "fontes": [
+            "cd85",
+            "tratado",
+            "trc"
+          ]
+        }
+      },
+      {
+        "tema": "Alcance da tributação",
+        "brasil": {
+          "tipo": "Fato",
+          "titulo": "",
+          "texto": "Não residente: tributação no Brasil sobre rendimentos de fonte brasileira. Residente: regras brasileiras também alcançam rendimentos no exterior, como os da Lei 14.754/2023.",
+          "fontes": [
+            "nota",
+            "lei14754"
+          ]
+        },
+        "eau": {
+          "tipo": "Fato",
+          "titulo": "",
+          "texto": "Sem imposto de renda pessoal; imposto corporativo pode atingir atividades empresariais e empresas.",
+          "fontes": [
+            "uae",
+            "cd49"
+          ]
+        }
+      }
+    ],
+    "simulacao": {
+      "introducao": "Estimativa ilustrativa. Valores mensais fictícios, em reais, para comparar estruturas. Não é previsão nem promessa de economia.",
+      "premissas": [
+        {
+          "tipo": "Hipótese",
+          "titulo": "Premissas comuns",
+          "texto": "Toda a receita vem de clientes brasileiros. Os custos operacionais são iguais em todos os cenários e não há outras receitas. A simulação inicial usa receita de R$ 30.000 por mês, custos de 30% da receita e tributos da empresa brasileira de 6% da receita. Esses percentuais são apenas premissas editáveis; 6% não representa confirmação de regime nem garante permanência no Simples."
+        },
+        {
+          "tipo": "Hipótese",
+          "titulo": "Cenários",
+          "texto": "A: sócio permanece residente no Brasil e a empresa brasileira fatura e distribui todo o lucro do mês como dividendo. B: sócio é não residente nos EAU e a mesma empresa brasileira fatura; usa-se a retenção interna de 10% sobre dividendos remetidos ao exterior. C: o cliente brasileiro paga diretamente ao sócio não residente, e o serviço é classificado como prestação de serviços a 25%. D: o pagamento direto é classificado como serviço técnico a 15%."
+        },
+        {
+          "tipo": "Hipótese",
+          "titulo": "Tributos nos EAU na simulação",
+          "texto": "Nos cenários B, C e D, pressupõe-se recebimento pela pessoa física nos EAU, sem imposto corporativo emiradense: no cenário B, por recebimento de dividendos como investimento pessoal; em C e D, por faturamento empresarial até AED 1.000.000 no ano. Essa classificação precisa ser confirmada."
+        },
+        {
+          "tipo": "Recomendação",
+          "titulo": "Limites da conta",
+          "texto": "A conta não inclui IVA, IBS/CBS separado, CIDE e outros tributos incidentes sobre remessas, custos de câmbio, licenças, contabilidade, mudança ou custo de vida. Para avaliar um valor sem depender do acordo, os cenários usam somente as alíquotas internas brasileiras. O valor anual multiplica o mês por 12 e não considera variações entre meses."
+        }
+      ],
+      "padrao": {
+        "receita": 30000,
+        "custos": 30,
+        "empresaA": 6,
+        "empresaB": 6
+      },
+      "notaUAE": {
+        "tipo": "Estimativa",
+        "titulo": "Estimativa ilustrativa separada, em dirrãs",
+        "texto": "Para uma atividade sujeita ao imposto corporativo dos EAU pela regra geral, com lucro tributável de AED 500.000: 9% sobre AED 275.000 = AED 24.750. Premissas: sem incentivos, sem regime especial de zona franca e sem outros ajustes. Não foi feita conversão para reais."
+      }
+    },
+    "etapas": [
+      {
+        "fase": "Antes · etapa 1",
+        "prazo": "A partir de agora, antes de assumir compromissos de mudança",
+        "itens": [
+          {
+            "tipo": "Recomendação",
+            "titulo": "Diagnóstico fiscal",
+            "texto": "Levantar regime tributário, CNAE, contratos, formas de pagamento, vínculos de trabalho e locais de moradia e gestão. Checkpoint: parecer escrito de contador e advogado tributarista no Brasil sobre residência, Simples/MEI e elegibilidade ao art. 4º do acordo."
+          },
+          {
+            "tipo": "Recomendação",
+            "titulo": "Documentos",
+            "texto": "Reunir contrato social e alterações, cartão CNPJ, declarações e recibos de imposto de renda, comprovantes de tributos, relação de bens e dívidas, contratos com clientes e registros de entrada e saída dos países."
+          }
+        ]
+      },
+      {
+        "fase": "Antes · etapa 2",
+        "prazo": "Antes da data da saída",
+        "itens": [
+          {
+            "tipo": "Recomendação",
+            "titulo": "Reorganizar a empresa e os contratos",
+            "texto": "Definir quem continuará faturando e administrando a empresa brasileira, o novo regime se houver desenquadramento, a representação no Brasil e eventual registro de capital estrangeiro. Verificar com profissional licença comercial e requisitos migratórios nos EAU. Checkpoint: nenhuma transferência de faturamento sem contratos revisados e análise de tributos nos dois países."
+          },
+          {
+            "tipo": "Recomendação",
+            "titulo": "Documentos",
+            "texto": "Preparar atos societários, pedido de desenquadramento, procurações se necessárias, aditivos com clientes, passaporte, visto ou autorização de residência, licença comercial e comprovante de moradia nos EAU."
+          }
+        ]
+      },
+      {
+        "fase": "Na saída",
+        "prazo": "Data da saída até o último dia de fevereiro do ano seguinte",
+        "itens": [
+          {
+            "tipo": "Fato",
+            "titulo": "Comunicar a saída à Receita",
+            "texto": "Enviar a CSDP a partir da saída permanente e até o último dia de fevereiro do ano seguinte. Se a saída foi temporária, o prazo começa quando a pessoa passa à condição de não residente.",
+            "fontes": [
+              "saida"
+            ]
+          },
+          {
+            "tipo": "Fato",
+            "titulo": "Avisar os pagadores",
+            "texto": "Comunicar formalmente a data da saída às fontes pagadoras brasileiras para que apliquem a retenção adequada.",
+            "fontes": [
+              "trib",
+              "nota"
+            ]
+          },
+          {
+            "tipo": "Recomendação",
+            "titulo": "Documentos e checkpoint",
+            "texto": "Guardar passagens e comprovante da saída, recibo da CSDP, protocolo das comunicações aos pagadores, atos de atualização cadastral da empresa e comprovantes de instalação nos EAU. Conferir se o primeiro pagamento após a saída teve a retenção correta."
+          }
+        ]
+      },
+      {
+        "fase": "Depois · primeiros 12 meses",
+        "prazo": "Durante os 12 meses consecutivos após a saída",
+        "itens": [
+          {
+            "tipo": "Fato",
+            "titulo": "Período de transição",
+            "texto": "Quem saiu sem comunicação ou saiu temporariamente permanece residente no Brasil durante os primeiros 12 meses consecutivos de ausência.",
+            "fontes": [
+              "residente"
+            ]
+          },
+          {
+            "tipo": "Recomendação",
+            "titulo": "Controlar permanência e solicitar certificado",
+            "texto": "Registrar dias de presença nos dois países, evitando tratar o teste de 183 dias como regra isolada. Ao cumprir os critérios dos EAU, solicitar o tipo adequado de certificado à FTA. Checkpoint: revisar elegibilidade aos benefícios do acordo antes de pedir a um pagador qualquer redução de retenção. Documentos: relatório de viagens, passaporte, visto, Emirates ID, contrato de moradia e certificado emitido."
+          }
+        ]
+      },
+      {
+        "fase": "Depois · ano seguinte",
+        "prazo": "No prazo anual da declaração de imposto de renda definido para aquele ano",
+        "itens": [
+          {
+            "tipo": "Fato",
+            "titulo": "Entregar a Declaração de Saída Definitiva",
+            "texto": "Informar rendimentos, bens, direitos e dívidas do período como residente e pagar o saldo em quota única até o prazo de entrega. Entregar também declarações anteriores pendentes.",
+            "fontes": [
+              "dsdp"
+            ]
+          },
+          {
+            "tipo": "Recomendação",
+            "titulo": "Documentos e checkpoint",
+            "texto": "Separar informes de rendimentos, extratos, documentos de bens e dívidas e comprovantes de impostos. Guardar recibo da DSDP e comprovante de pagamento. Conferir pendências com o contador."
+          }
+        ]
+      },
+      {
+        "fase": "Depois · acompanhamento",
+        "prazo": "A cada pagamento, em cada renovação e antes de qualquer retorno",
+        "itens": [
+          {
+            "tipo": "Recomendação",
+            "titulo": "Monitoramento contínuo",
+            "texto": "Conferir retenções, declarações da empresa brasileira, obrigações e eventual imposto corporativo nos EAU, validade do certificado e mudanças nas leis. Antes de retornar com ânimo definitivo, revisar o retorno à residência fiscal brasileira. Documentos: notas fiscais, comprovantes de retenção e remessa, declarações, registros contábeis e certificados vigentes."
+          }
+        ]
+      }
+    ],
+    "riscos": [
+      {
+        "tipo": "Hipótese",
+        "titulo": "Elegibilidade ao acordo",
+        "texto": "Um brasileiro sem nacionalidade dos EAU poderia não ser considerado residente dos EAU para fins do art. 4º. Nesse caso, aplicar-se-ia a legislação interna brasileira. Somente a análise profissional confirma o enquadramento."
+      },
+      {
+        "tipo": "Hipótese",
+        "titulo": "Administração em dois países",
+        "texto": "Se as decisões, a equipe ou a execução dos serviços continuarem no Brasil, pode haver questionamento sobre a residência do sócio ou sobre a tributação da atividade no Brasil."
+      },
+      {
+        "tipo": "Hipótese",
+        "titulo": "Mudança do regime da empresa",
+        "texto": "A perda do Simples Nacional ou do MEI pode alterar o custo tributário da empresa brasileira e inverter o resultado de qualquer comparação."
+      },
+      {
+        "tipo": "Recomendação",
+        "titulo": "Perguntas para o contador no Brasil",
+        "texto": "Qual é o regime atual da empresa? Quando ocorre o desenquadramento? Qual regime substituto é possível? Como classificar criação de sites, software, assinaturas e suporte? Qual retenção se aplica a cada pagamento feito por cliente pessoa física ou jurídica? Como recolher tributos sobre aluguéis e remessas?"
+      },
+      {
+        "tipo": "Recomendação",
+        "titulo": "Perguntas para o advogado tributarista no Brasil",
+        "texto": "A restrição de nacionalidade do art. 4º, § 1º, b, i, impede o benefício para o sócio? Há alteração, protocolo ou interpretação oficial posterior? Quais provas demonstram a saída efetiva? Que regras societárias, cambiais e de capital estrangeiro se aplicam à manutenção da empresa brasileira? Há efeito sobre pró-labore e previdência?"
+      },
+      {
+        "tipo": "Recomendação",
+        "titulo": "Perguntas para profissionais nos EAU",
+        "texto": "Quais documentos a FTA exige atualmente para cada tipo de certificado? A atividade exige licença e registro para imposto corporativo ou IVA? A empresa brasileira administrada dos EAU pode se tornar residente ou ter estabelecimento permanente nos EAU? Como são tributados dividendos recebidos do Brasil pela estrutura escolhida?"
+      }
+    ],
+    "rodape": "Validar com contador e advogado tributarista no Brasil e nos EAU"
+  }
 }
