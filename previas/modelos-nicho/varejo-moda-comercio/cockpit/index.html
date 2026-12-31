@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%2338BDF8' font-family='sans-serif' font-size='18' font-weight='800'%3EP%3C/text%3E%3C/svg%3E">
+<meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
+<meta name="copyright" content="© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98">
+<meta name="description" content="Cockpit operacional base mobile-first para o nicho Varejo, Moda e Comércio Local. Dados de exemplo ilustrativos, pronto para clonar e conectar ao cliente.">
+<title>[NOME DA EMPRESA] · Cockpit Base — Varejo, Moda e Comércio Local</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- propus-shield-v1 -->
+<style id="propus-shield-v1-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable],[contenteditable] *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EPR%C3%89VIA EXCLUSIVA %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important;display:block!important}@media print{body>*{display:none!important}body::before{content:"PRÉVIA EXCLUSIVA PROTEGIDA · © 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida."!important;display:block!important;position:static!important;inset:auto!important;opacity:1!important;background:none!important;padding:48px;font:600 16px/1.6 system-ui,sans-serif;color:#111;text-align:center}}</style>
+<style>
+:root{
+  --bg:#F8F7F4; --s1:#FFFFFF; --s2:#EEECE6;
+  --ink:#18181B; --muted:#52525B;
+  --accent:#4338CA; --accent-ink:#FFFFFF; --accent-soft:rgba(67,56,202,0.10);
+  --border:rgba(15,23,42,0.10); --border-strong:rgba(15,23,42,0.18);
+  --ok-bg:rgba(5,150,105,0.11); --ok-ink:#065F46;
+  --warn-bg:rgba(180,83,9,0.11); --warn-ink:#92400E;
+  --err-bg:rgba(190,18,60,0.11); --err-ink:#9F1239;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  background:
+    radial-gradient(820px 480px at 90% 0%, var(--accent-soft), transparent 65%),
+    linear-gradient(180deg, var(--bg) 0%, var(--s2) 100%);
+  background-attachment:fixed;
+  color:var(--ink); font-size:0.95rem; line-height:1.55; overflow-x:hidden;
+}
+.bg-motif{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; opacity:0.8}
+.motif-float{animation:mf 18s ease-in-out infinite alternate}
+.motif-drift{animation:md 22s linear infinite alternate}
+@keyframes mf{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(0,-12px,0)}}
+@keyframes md{0%{transform:translate3d(-10px,0,0)}100%{transform:translate3d(12px,-8px,0)}}
+@media (prefers-reduced-motion:reduce){.motif-float,.motif-drift,*{animation:none!important;transition:none!important}}
+.demo-banner{
+  position:relative; z-index:2; background:var(--warn-bg); color:var(--warn-ink);
+  border-bottom:1px solid var(--border); padding:8px 16px; text-align:center;
+  font-size:0.82rem; font-weight:600;
+}
+header.cp-hd{
+  position:sticky; top:0; z-index:30;
+  background:color-mix(in srgb, var(--s1) 90%, transparent);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.wrap{position:relative; z-index:1; max-width:1180px; margin:0 auto; padding:0 16px}
+.hd-row{
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;
+  padding:12px 0;
+}
+.brand{display:flex; align-items:center; gap:10px}
+.logo-slot{
+  width:40px; height:40px; border-radius:10px; flex-shrink:0;
+  border:1.5px dashed var(--accent); background:var(--accent-soft);
+  display:grid; place-items:center; font-size:0.7rem; font-weight:800; color:var(--accent);
+}
+.brand strong{display:block; font-size:0.98rem; line-height:1.15}
+.brand span{display:block; font-size:0.78rem; color:var(--muted)}
+.tab-bar{display:flex; flex-wrap:wrap; gap:6px}
+.tab-btn{
+  font-family:inherit; font-size:0.86rem; font-weight:600;
+  padding:9px 14px; border-radius:10px; cursor:pointer;
+  background:var(--s2); color:var(--ink); border:1px solid var(--border);
+}
+.tab-btn.active{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
+.tab-btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+main.cp-main{padding:22px 0 48px}
+.panel{display:none}
+.panel.active{display:block}
+.kpi-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:20px}
+.kpi-card{background:var(--s1); border:1px solid var(--border); border-radius:16px; padding:18px}
+.kpi-top{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px}
+.kpi-cat{font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:var(--muted)}
+.kpi-val{font-size:1.75rem; font-weight:800; font-variant-numeric:tabular-nums; line-height:1.1; margin-bottom:4px}
+.kpi-title{font-weight:600; font-size:0.92rem}
+.kpi-sub{font-size:0.8rem; color:var(--muted); margin-top:4px}
+.st-pill{
+  display:inline-flex; align-items:center; padding:3px 9px; border-radius:999px;
+  font-size:0.74rem; font-weight:700; white-space:nowrap;
+}
+.st-ok{background:var(--ok-bg); color:var(--ok-ink)}
+.st-warn{background:var(--warn-bg); color:var(--warn-ink)}
+.st-err{background:var(--err-bg); color:var(--err-ink)}
+.box{background:var(--s1); border:1px solid var(--border); border-radius:16px; padding:20px; margin-bottom:18px}
+.box h2{margin:0 0 6px; font-size:1.15rem}
+.box-sub{margin:0 0 16px; font-size:0.86rem; color:var(--muted)}
+.two-col{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,0.9fr); gap:16px}
+.toolbar{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px}
+.inp{
+  font-family:inherit; font-size:0.9rem; padding:10px 12px; border-radius:10px;
+  border:1px solid var(--border-strong); background:var(--s2); color:var(--ink);
+  flex:1 1 200px; min-width:0;
+}
+.filter-pills{display:flex; flex-wrap:wrap; gap:6px}
+.fpill{
+  font-family:inherit; font-size:0.82rem; font-weight:600; padding:8px 12px;
+  border-radius:10px; border:1px solid var(--border); background:var(--s2); color:var(--ink); cursor:pointer;
+}
+.fpill.active{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
+.table-wrap{overflow-x:auto}
+table.op-tbl{width:100%; border-collapse:collapse; font-size:0.88rem}
+table.op-tbl th{
+  text-align:left; font-size:0.76rem; text-transform:uppercase; letter-spacing:0.06em;
+  color:var(--muted); padding:10px 12px; border-bottom:1px solid var(--border-strong);
+}
+table.op-tbl td{padding:12px; border-bottom:1px solid var(--border); vertical-align:middle}
+.op-cards{display:none; gap:10px}
+.op-card{background:var(--s2); border:1px solid var(--border); border-radius:12px; padding:14px}
+.op-card-hd{display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px}
+.op-card-kv{display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:0.82rem; color:var(--muted)}
+.op-card-kv strong{display:block; color:var(--ink); font-size:0.84rem}
+.alert-list{display:grid; gap:12px}
+.alert-item{
+  background:var(--s2); border:1px solid var(--border); border-radius:12px; padding:14px 16px;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;
+}
+.alert-item.resolved{opacity:0.55}
+.btn-sm{
+  font-family:inherit; font-size:0.82rem; font-weight:600; padding:8px 13px; border-radius:9px;
+  cursor:pointer; border:1px solid var(--border-strong); background:var(--s1); color:var(--ink);
+}
+.btn-sm.pri{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
+.actions-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+.act-card{background:var(--s2); border:1px solid var(--border); border-radius:12px; padding:16px}
+.act-card h3{margin:0 0 6px; font-size:0.98rem}
+.act-card p{margin:0 0 12px; font-size:0.84rem; color:var(--muted)}
+.chk-list{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+.chk-list li{background:var(--s2); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:0.86rem}
+.toast{
+  position:fixed; bottom:18px; left:50%; transform:translateX(-50%);
+  background:var(--ink); color:var(--bg); padding:10px 18px; border-radius:10px;
+  font-size:0.86rem; font-weight:600; z-index:60; display:none;
+}
+footer.cp-ft{
+  position:relative; z-index:1; border-top:1px solid var(--border);
+  background:var(--s1); padding:22px 0; font-size:0.82rem; color:var(--muted);
+}
+.ft-row{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px}
+dialog.terms-dlg{
+  max-width:520px; width:calc(100% - 32px); border:1px solid var(--border-strong);
+  border-radius:16px; background:var(--s1); color:var(--ink); padding:24px;
+}
+dialog.terms-dlg::backdrop{background:rgba(0,0,0,0.55)}
+@media (max-width:920px){
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two-col,.actions-grid{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .kpi-grid{grid-template-columns:1fr}
+  .table-wrap{display:none}
+  .op-cards{display:grid}
+  .tab-bar{width:100%}
+  .tab-btn{flex:1 1 auto; text-align:center; padding:8px 10px; font-size:0.8rem}
+}
+</style>
+</head>
+<body>
+<div class="propus-shield-wm" aria-hidden="true"></div>
+<svg class="bg-motif" aria-hidden="true" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g class="motif-float" stroke="#4338CA" stroke-opacity="0.14" stroke-width="1.3">
+    <circle cx="940" cy="170" r="110" stroke-dasharray="6 8"/>
+    <circle cx="220" cy="540" r="80" stroke-opacity="0.09"/>
+    <path d="M80 140H340M860 560H1120"/>
+  </g>
+</svg>
+<div class="demo-banner">
+  MODELO BASE DE COCKPIT · DADOS DE EXEMPLO ILUSTRATIVOS — Nicho: Varejo, Moda e Comércio Local · Pronto para clonar e conectar ao ERP/planilha do cliente
+</div>
+<header class="cp-hd">
+  <div class="wrap hd-row">
+    <div class="brand">
+      <div class="logo-slot">LOGO</div>
+      <div>
+        <strong>[NOME DA EMPRESA] · Cockpit</strong>
+        <span>Varejo, Moda e Comércio Local · Gestão ao vivo pelo celular</span>
+      </div>
+    </div>
+    <nav class="tab-bar" role="tablist" aria-label="Camadas do cockpit">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="resumo">Resumo</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="operacao">Operação</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="alertas">Alertas (<span id="alertCount">3</span>)</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="acoes">Ações</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap cp-main">
+  <section class="panel active" id="tab-resumo" role="tabpanel">
+    <div class="kpi-grid"><article class="kpi-card">
+          <div class="kpi-top"><span class="kpi-cat">comercial</span><span class="st-pill st-ok">Dentro da meta</span></div>
+          <div class="kpi-val">R$ 9.340</div>
+          <div class="kpi-title">Vendas do Dia (Ex.)</div>
+          <div class="kpi-sub">Meta: R$ 8.500</div>
+        </article><article class="kpi-card">
+          <div class="kpi-top"><span class="kpi-cat">comercial</span><span class="st-pill st-ok">Dentro da meta</span></div>
+          <div class="kpi-val">R$ 186,80</div>
+          <div class="kpi-title">Ticket Médio</div>
+          <div class="kpi-sub">50 vendas hoje</div>
+        </article><article class="kpi-card">
+          <div class="kpi-top"><span class="kpi-cat">estoque</span><span class="st-pill st-warn">Atenção</span></div>
+          <div class="kpi-val">28 SKUs</div>
+          <div class="kpi-title">Produtos Parados >60d</div>
+          <div class="kpi-sub">Criar ação de giro</div>
+        </article><article class="kpi-card">
+          <div class="kpi-top"><span class="kpi-cat">financeiro</span><span class="st-pill st-ok">Dentro da meta</span></div>
+          <div class="kpi-val">44%</div>
+          <div class="kpi-title">Margem Media</div>
+          <div class="kpi-sub">Meta: >= 42%</div>
+        </article></div>
+    <div class="two-col">
+      <div class="box">
+        <h2>Ritmo operacional da semana (dados de exemplo)</h2>
+        <p class="box-sub">Visualização ilustrativa de cumprimento de metas por dia útil — substitua pela leitura real do ERP ou planilha.</p>
+        <svg viewBox="0 0 460 150" width="100%" height="150" role="img" aria-label="Gráfico ilustrativo de ritmo semanal">
+          <g fill="var(--accent)" opacity="0.88">
+            <rect x="24" y="48" width="46" height="74" rx="6"/>
+            <rect x="104" y="34" width="46" height="88" rx="6"/>
+            <rect x="184" y="42" width="46" height="80" rx="6"/>
+            <rect x="264" y="24" width="46" height="98" rx="6"/>
+            <rect x="344" y="36" width="46" height="86" rx="6"/>
+          </g>
+          <g fill="var(--muted)" font-size="12" font-family="system-ui,sans-serif" text-anchor="middle">
+            <text x="47" y="140">Seg</text><text x="127" y="140">Ter</text>
+            <text x="207" y="140">Qua</text><text x="287" y="140">Qui</text><text x="367" y="140">Sex</text>
+          </g>
+        </svg>
+      </div>
+      <div class="box">
+        <h2>Prioridades imediatas (exemplo)</h2>
+        <p class="box-sub">Itens que exigem decisão rápida do gestor hoje.</p>
+        <div id="miniAlerts" class="alert-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-operacao" role="tabpanel">
+    <div class="box">
+      <h2>Painel operacional — Varejo, Moda e Comércio Local (dados de exemplo)</h2>
+      <p class="box-sub">Filtre por nome ou status. No celular, a tabela se adapta automaticamente em cards sem rolagem lateral.</p>
+      <div class="toolbar">
+        <input type="search" id="opSearch" class="inp" placeholder="Buscar na operação de exemplo..." aria-label="Buscar na operação">
+        <div class="filter-pills" role="group" aria-label="Filtrar por status">
+          <button type="button" class="fpill active" data-st="todos">Todos</button>
+          <button type="button" class="fpill" data-st="No prazo">No prazo</button>
+          <button type="button" class="fpill" data-st="Atenção">Atenção</button>
+          <button type="button" class="fpill" data-st="Atraso">Atraso</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="op-tbl">
+          <thead id="opHead"></thead>
+          <tbody id="opBody"></tbody>
+        </table>
+      </div>
+      <div class="op-cards" id="opCards"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-alertas" role="tabpanel">
+    <div class="box">
+      <h2>Alertas inteligentes do nicho (dados de exemplo)</h2>
+      <p class="box-sub">Somente alertas acionáveis, com prioridade, impacto e responsável.</p>
+      <div id="fullAlerts" class="alert-list"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-acoes" role="tabpanel">
+    <div class="box">
+      <h2>Ações rápidas e implantação para cliente</h2>
+      <p class="box-sub">Ações críticas sempre exigem confirmação explícita antes de executar.</p>
+      <div class="actions-grid" style="margin-bottom:18px">
+        <div class="act-card">
+          <h3>Exportar resumo diário (exemplo)</h3>
+          <p>Gera texto pronto para enviar ao gestor ou sócio pelo WhatsApp.</p>
+          <button type="button" class="btn-sm pri" data-act="resumo">Copiar resumo ilustrativo</button>
+        </div>
+        <div class="act-card">
+          <h3>Simular aprovação crítica</h3>
+          <p>Demonstra confirmação em 2 passos para ações financeiras ou irreversíveis.</p>
+          <button type="button" class="btn-sm" data-act="aprovar">Testar confirmação segura</button>
+        </div>
+      </div>
+      <h3 style="margin:0 0 10px;font-size:1rem">Checklist de clonagem deste cockpit para um cliente real</h3>
+      <ul class="chk-list">
+        <li>1. Substituir [LOGO REAL], [NOME DA EMPRESA] e paleta oficial verificada da marca.</li>
+        <li>2. Conectar fonte real autorizada (API do ERP, exportação CSV/Excel ou planilha validada).</li>
+        <li>3. Validar fórmula e meta de cada KPI junto ao responsável da operação.</li>
+        <li>4. Configurar controle de acesso (proprietário, gerente, operação) e horários oficiais do Google Business Profile.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer class="cp-ft">
+  <div class="wrap ft-row">
+    <div>© 2026 Propus · Ricardo Rückert · <a href="https://propus.ia.br" style="color:inherit">propus.ia.br</a> — Lei 9.610/98 · Reprodução proibida</div>
+    <button type="button" class="btn-sm" id="openTerms">Termos da prévia</button>
+  </div>
+</footer>
+
+<dialog class="terms-dlg" id="termsDlg" aria-labelledby="termsTitle">
+  <h3 id="termsTitle" style="margin-top:0">Termos da prévia</h3>
+  <p style="font-size:0.88rem;color:var(--muted)">Cockpit modelo base da Propus com dados de exemplo ilustrativos. Nenhuma integração com ERP ou dado real de empresa está conectada nesta prévia. Protegido pela Lei 9.610/98.</p>
+  <button type="button" class="btn-sm pri" id="closeTerms">Fechar</button>
+</dialog>
+
+<script>
+(function(){
+  var COLS = ["Categoria / Linha", "Vendas Mes (Ex.)", "Estoque", "Giro", "Status"];
+  var ROWS = [["Linhá Principal A (Exemplo)", "R$ 42.100", "185 un", "Alto", "No prazo"], ["Lançamentos Temporada (Exemplo)", "R$ 29.800", "92 un", "Alto", "No prazo"], ["Acessórios e Complementos (Exemplo)", "R$ 14.500", "240 un", "Médio", "No prazo"], ["Linhá Promocional (Exemplo)", "R$ 8.200", "64 un", "Baixo", "Atenção"], ["Itens Curva A em Baixa (Exemplo)", "R$ 19.400", "7 un", "Crítico", "Atraso"]];
+  var ALERTS = [["alta", "7 itens campeoes de venda com menos de 3 dias de estoque", "Acionar reposição imediata no fornecedor", "Compras"], ["media", "28 SKUs sem giro há mais de 60 dias", "Montar combo de vitrine e oferta para clientes recorrentes", "Comercial"], ["baixa", "12 clientes aguardando aviso de reposição no WhatsApp", "Enviar mensagem assim que a nota fiscal entrar", "Vendas"]].map(function(a, i){ return {id:i, prio:a[0], titulo:a[1], desc:a[2], resp:a[3], done:false}; });
+  var curSt = 'todos';
+
+  function toast(msg){
+    var t = document.getElementById('toast');
+    if(!t) return;
+    t.textContent = msg; t.style.display = 'block';
+    clearTimeout(window.__tt);
+    window.__tt = setTimeout(function(){ t.style.display = 'none'; }, 2600);
+  }
+  function stClass(s){
+    if(s === 'No prazo') return 'st-ok';
+    if(s === 'Atenção') return 'st-warn';
+    return 'st-err';
+  }
+
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.tab-btn').forEach(function(x){ x.classList.remove('active'); x.setAttribute('aria-selected','false'); });
+      document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
+      b.classList.add('active'); b.setAttribute('aria-selected','true');
+      var pan = document.getElementById('tab-' + b.dataset.tab);
+      if(pan) pan.classList.add('active');
+    });
+  });
+
+  // Table & Mobile Cards
+  function renderOp(){
+    var q = (document.getElementById('opSearch').value || '').toLowerCase().trim();
+    var head = document.getElementById('opHead');
+    var body = document.getElementById('opBody');
+    var cards = document.getElementById('opCards');
+    head.textContent = '';
+    var htr = document.createElement('tr');
+    COLS.forEach(function(c){ var th = document.createElement('th'); th.textContent = c; htr.appendChild(th); });
+    head.appendChild(htr);
+
+    var filtered = ROWS.filter(function(r){
+      var stOk = curSt === 'todos' || r[4] === curSt;
+      var qOk = !q || r.join(' ').toLowerCase().indexOf(q) !== -1;
+      return stOk && qOk;
+    });
+    body.textContent = ''; cards.textContent = '';
+    if(!filtered.length){
+      var tr = document.createElement('tr');
+      var td = document.createElement('td'); td.colSpan = COLS.length; td.textContent = 'Nenhum registro de exemplo encontrado para esse filtro.';
+      tr.appendChild(td); body.appendChild(tr);
+      var empty = document.createElement('div'); empty.className = 'op-card'; empty.textContent = td.textContent;
+      cards.appendChild(empty);
+      return;
+    }
+    filtered.forEach(function(r){
+      var tr = document.createElement('tr');
+      r.forEach(function(val, idx){
+        var td = document.createElement('td');
+        if(idx === 4){
+          var sp = document.createElement('span'); sp.className = 'st-pill ' + stClass(val); sp.textContent = val; td.appendChild(sp);
+        } else {
+          td.textContent = val;
+        }
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+
+      var cd = document.createElement('div'); cd.className = 'op-card';
+      var ch = document.createElement('div'); ch.className = 'op-card-hd';
+      var stStrong = document.createElement('strong'); stStrong.textContent = r[0];
+      var pill = document.createElement('span'); pill.className = 'st-pill ' + stClass(r[4]); pill.textContent = r[4];
+      ch.appendChild(stStrong); ch.appendChild(pill);
+      var kv = document.createElement('div'); kv.className = 'op-card-kv';
+      for(var i=1;i<4;i++){
+        var cell = document.createElement('div');
+        var lbl = document.createElement('span'); lbl.textContent = COLS[i];
+        var v = document.createElement('strong'); v.textContent = r[i];
+        cell.appendChild(lbl); cell.appendChild(v); kv.appendChild(cell);
+      }
+      cd.appendChild(ch); cd.appendChild(kv); cards.appendChild(cd);
+    });
+  }
+
+  function renderAlerts(){
+    var pending = ALERTS.filter(function(a){ return !a.done; }).length;
+    document.getElementById('alertCount').textContent = String(pending);
+    ['miniAlerts','fullAlerts'].forEach(function(id){
+      var box = document.getElementById(id);
+      if(!box) return;
+      box.textContent = '';
+      var list = id === 'miniAlerts' ? ALERTS.slice(0,2) : ALERTS;
+      list.forEach(function(a){
+        var item = document.createElement('div');
+        item.className = 'alert-item' + (a.done ? ' resolved' : '');
+        var left = document.createElement('div');
+        var badge = document.createElement('span');
+        badge.className = 'st-pill ' + (a.prio === 'alta' ? 'st-err' : (a.prio === 'media' ? 'st-warn' : 'st-ok'));
+        badge.textContent = 'Prioridade ' + (a.prio === 'media' ? 'média' : a.prio);
+        var ttl = document.createElement('div'); ttl.style.fontWeight = '700'; ttl.style.marginTop = '6px'; ttl.textContent = a.titulo;
+        var dsc = document.createElement('div'); dsc.style.fontSize = '0.83rem'; dsc.style.color = 'var(--muted)'; dsc.textContent = a.desc + ' · Resp.: ' + a.resp;
+        left.appendChild(badge); left.appendChild(ttl); left.appendChild(dsc);
+        var btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'btn-sm' + (a.done ? '' : ' pri');
+        btn.textContent = a.done ? 'Reabrir' : 'Marcar resolvido';
+        btn.addEventListener('click', function(){
+          a.done = !a.done; renderAlerts();
+          toast(a.done ? 'Alerta de exemplo marcado como resolvido.' : 'Alerta reaberto.');
+        });
+        item.appendChild(left); item.appendChild(btn); box.appendChild(item);
+      });
+    });
+  }
+
+  document.getElementById('opSearch').addEventListener('input', renderOp);
+  document.querySelectorAll('.fpill').forEach(function(p){
+    p.addEventListener('click', function(){
+      document.querySelectorAll('.fpill').forEach(function(x){ x.classList.remove('active'); });
+      p.classList.add('active'); curSt = p.dataset.st; renderOp();
+    });
+  });
+  document.querySelectorAll('[data-act]').forEach(function(b){
+    b.addEventListener('click', function(){
+      if(b.dataset.act === 'resumo'){
+        toast('Resumo diário ilustrativo preparado (dados de exemplo).');
+      } else {
+        if(window.confirm('Confirmar ação crítica de exemplo? Em produção, ações financeiras ou irreversíveis sempre pedem confirmação.')){
+          toast('Confirmação validada (simulação segura).');
+        }
+      }
+    });
+  });
+
+  renderOp(); renderAlerts();
+  var dlg = document.getElementById('termsDlg');
+  document.getElementById('openTerms').addEventListener('click', function(){ dlg.showModal(); });
+  document.getElementById('closeTerms').addEventListener('click', function(){ dlg.close(); });
+})();
+</script>
+<script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
+</body>
+</html>
