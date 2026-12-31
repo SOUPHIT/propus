@@ -463,7 +463,8 @@
     @media (max-width:900px){.ret-cols{grid-template-columns:minmax(0,1fr)}}
     @media (max-width:480px){.ret-panel .kz-src{text-align:left}.ret-row{flex-wrap:wrap}.ret-go{margin-left:auto}.ret-list{max-height:560px;overflow:auto}}
 
-</style>
+.radio-dock{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;padding:2px;border:1px solid rgba(34,211,238,.28);border-radius:999px;background:linear-gradient(150deg,#102444,#0a1730);max-width:100%;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}.radio-dock .radio-btn,header .radio-dock .radio-btn{position:static;left:auto;bottom:auto;padding:5px 10px 5px 8px;border:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;min-height:40px;min-width:0;gap:8px;opacity:1;transform:none;visibility:visible}.radio-dock .radio-btn:hover{transform:none;background:rgba(56,189,248,.08)}.radio-dock .radio-txt{max-width:150px;min-width:0}.radio-dock .radio-label,.radio-dock .radio-sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.radio-dock .radio-sub{color:#c0cdeb;font-size:.72rem}.radio-dock:has(.is-playing){border-color:rgba(232,186,85,.7)}.radio-dock .radio-btn.is-playing .radio-ico i{opacity:1;animation:radioWave 1.1s ease-in-out infinite}.radio-chevron{width:16px;height:16px;fill:none;stroke:#c0cdeb;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;transition:transform .18s}#radioBtn[aria-expanded="true"] .radio-chevron{transform:rotate(180deg)}.radio-quick,.rp-icon,.rp-play,.rp-station{font:inherit;cursor:pointer}.radio-quick{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid rgba(56,189,248,.45);background:#17385c;color:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0}.radio-quick svg{width:19px;height:19px;fill:currentColor}.radio-quick:hover{background:#20517f}.radio-panel{position:fixed;z-index:80;display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid rgba(196,214,255,.28);border-radius:18px;background:linear-gradient(145deg,#101e36,#0b1426 65%,#111c30);color:#f3f6ff;box-shadow:0 24px 70px rgba(0,0,0,.6);overflow:hidden;text-align:left;line-height:1.3}.radio-panel[hidden]{display:none}.rp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}.rp-head h2{font-size:1.2rem;line-height:1.2;color:#fff}.rp-head p{margin-top:3px;color:#c0cdeb;font-size:.8rem}.radio-panel svg{width:20px;height:20px;flex:none}.radio-panel .rp-line{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.rp-icon{width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;flex:none;border:1px solid rgba(196,214,255,.22);border-radius:10px;background:#14223b;color:#f3f6ff}.rp-icon svg,.rp-play svg{fill:currentColor}.rp-icon:hover{background:#203454;border-color:#7dd3fc}.rp-now{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid rgba(232,186,85,.3);border-radius:12px;background:#17243b;flex:none}.rp-now-text{min-width:0;flex:1}.rp-now-text strong{display:block;font-size:.96rem;color:#fff;overflow-wrap:anywhere}.radio-panel .radio-msg{position:static;max-width:none;margin:3px 0 0;padding:0;border:0;background:none;box-shadow:none;color:#c9d5ef;font-size:.8rem;line-height:1.4}.rp-transport{display:flex;align-items:center;gap:6px;flex:none}.rp-play{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:7px 13px;border:1px solid #e8ba55;border-radius:10px;background:#e8ba55;color:#101827;font-size:.86rem;font-weight:700}.rp-play:hover{background:#f7d788}.rp-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:3px;scrollbar-width:thin;scrollbar-color:#536b91 transparent}.rp-group{display:flex;flex-direction:column;gap:6px;min-width:0;padding:10px;border:1px solid rgba(196,214,255,.12);border-radius:12px;background:rgba(7,13,26,.48)}.rp-group h3{display:flex;align-items:center;gap:8px;font-size:.88rem;color:#f7d788;margin:0 0 3px}.rp-group h3 svg{width:18px;height:18px;color:#7dd3fc}.rp-station{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:52px;padding:7px 10px;border:1px solid rgba(196,214,255,.14);border-radius:9px;background:#131f35;color:#f3f6ff;text-align:left}.rp-station:hover{background:#1d3050;border-color:#7dd3fc}.rp-station[aria-pressed="true"]{background:#193c58;border-color:#7dd3fc;box-shadow:inset 3px 0 0 #7dd3fc}.rp-station.is-playing{border-color:#e8ba55}.rp-station-text{display:flex;flex-direction:column;gap:2px;min-width:0}.rp-station-name{font-size:.86rem;font-weight:650;line-height:1.25;overflow-wrap:anywhere}.rp-station-detail{font-size:.74rem;color:#c9d5ef;line-height:1.3}.rp-check{display:none;flex:none;color:#fff;font-weight:800}.rp-station[aria-pressed="true"] .rp-check{display:inline}.rp-volume{display:flex;align-items:center;gap:12px;flex:none;padding-top:11px;border-top:1px solid rgba(196,214,255,.16);font-size:.84rem;color:#e5ecfb}.rp-volume input{flex:1;min-width:0;width:100%;height:32px;margin:0;accent-color:#38bdf8;cursor:pointer}.rp-volume output{min-width:42px;text-align:right;font-variant-numeric:tabular-nums}.radio-dock :focus-visible,.radio-panel :focus-visible{outline:3px solid #f7d788;outline-offset:2px}@media(max-width:1000px){.radio-panel{width:min(620px,calc(100vw - 24px))}.rp-list{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.radio-dock{padding:2px;margin-left:auto}.radio-dock .radio-btn,header .radio-dock .radio-btn{padding:4px 4px 4px 7px;gap:6px}.radio-dock .radio-ico{width:16px}.radio-dock .radio-txt{max-width:132px}.radio-dock .radio-label{display:block;font-size:.78rem}.radio-dock .radio-short{display:none}.radio-dock .radio-sub{display:block;font-size:.7rem}.radio-quick{width:40px;height:40px}.radio-panel{padding:12px;gap:9px;border-radius:14px}.rp-now{flex-wrap:wrap;padding:9px;gap:8px}.rp-now-text{flex-basis:100%}.rp-transport{width:100%}.rp-play{flex:1}.rp-list{grid-template-columns:minmax(0,1fr);gap:9px}.rp-group{padding:8px;gap:5px}.rp-station{min-height:46px;padding:6px 9px}.rp-volume{gap:9px;padding-top:8px}.rp-icon,.radio-quick{min-width:40px}}@media(prefers-reduced-motion:reduce){.radio-dock .radio-btn.is-playing .radio-ico i,.radio-chevron{animation:none;transition:none}}.rp-filters{display:none}@media(max-width:640px){.rp-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;flex:none}.rp-filter{min-height:40px;padding:5px 4px;border:1px solid rgba(196,214,255,.22);border-radius:8px;background:#14223b;color:#e5ecfb;font:inherit;font-size:.78rem;font-weight:600;cursor:pointer}.rp-filter[aria-pressed="true"]{background:#e8ba55;border-color:#e8ba55;color:#101827}.rp-list .rp-group{display:none}.rp-list .rp-group.rp-filter-active{display:flex}}
+  </style>
 
 <!-- propus-shield-v1 -->
 <style id="propus-shield-v1-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable],[contenteditable] *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EPR%C3%89VIA EXCLUSIVA %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important;display:block!important}@media print{body>*{display:none!important}body::before{content:"PRÉVIA EXCLUSIVA PROTEGIDA · © 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida."!important;display:block!important;position:static!important;inset:auto!important;opacity:1!important;background:none!important;padding:48px;font:600 16px/1.6 system-ui,sans-serif;color:#111;text-align:center}}</style>
@@ -863,57 +864,307 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   
-<button class="radio-btn" id="radioBtn" type="button" aria-pressed="false" aria-label="Ouvir Rádio Antena 1">
-  <span class="radio-ico" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-  <span class="radio-txt"><span class="radio-label">Rádio Antena 1</span><span class="radio-short" aria-hidden="true">Rádio</span><span class="radio-sub">94,7 FM · <span class="radio-state">pausada</span></span></span>
+<div class="radio-dock" id="radioDock" role="group" aria-label="Controles de rádio">
+<button class="radio-btn" id="radioBtn" type="button" aria-expanded="false" aria-controls="radioPanel" aria-label="Escolher rádio. Rádio atual: Rádio Antena 1">
+<span class="radio-ico" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="radio-txt"><span class="radio-label">Rádio Antena 1</span><span class="radio-short" aria-hidden="true">Rádio</span><span class="radio-sub"><span class="radio-genre">Antena 1</span> · <span class="radio-state">pausada</span></span></span>
+<svg class="radio-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
 </button>
+<button class="radio-quick" id="radioQuick" type="button" aria-label="Tocar Rádio Antena 1" title="Tocar rádio"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z"/></svg></button>
+</div>
 <audio id="radioAudio" preload="none"></audio>
-<p class="radio-msg" id="radioMsg" hidden role="status">Rádio indisponível agora</p>
-<script>
+<section class="radio-panel" id="radioPanel" aria-labelledby="radioTitle" hidden>
+<div class="rp-head">
+<div><h2 id="radioTitle">Rádios</h2><p>17 estações ao vivo em 6 estilos</p></div>
+<button class="rp-icon" id="radioClose" type="button" aria-label="Fechar seletor de rádios"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="rp-line" d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div class="rp-now">
+<div class="rp-now-text"><strong id="radioNow">Rádio Antena 1</strong><p class="radio-msg" id="radioMsg" role="status" aria-live="polite">Escolha uma estação ou toque em Ouvir.</p></div>
+<div class="rp-transport">
+<button class="rp-icon" id="radioPrev" type="button" aria-label="Rádio anterior" title="Rádio anterior"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5h2v14H6zM19 5L9 12l10 7z"/></svg></button>
+<button class="rp-play" id="radioPlay" type="button" aria-label="Ouvir Rádio Antena 1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z"/></svg><span>Ouvir</span></button>
+<button class="rp-icon" id="radioNext" type="button" aria-label="Próxima rádio" title="Próxima rádio"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 5h2v14h-2zM5 5l10 7-10 7z"/></svg></button>
+</div>
+</div>
+<div class="rp-filters" id="radioFilters" role="group" aria-label="Escolher estilo musical"></div>
+<div class="rp-list" id="radioList"></div>
+<div class="rp-volume">
+<button class="rp-icon" id="radioMute" type="button" aria-label="Silenciar rádio" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="rp-line" d="M4 9h4l5-4v14l-5-4H4zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></svg></button>
+<label for="radioVolume">Volume</label>
+<input id="radioVolume" type="range" min="0" max="100" step="1" value="80" aria-label="Volume do rádio">
+<output id="radioVolumeOut" for="radioVolume">80%</output>
+</div>
+</section>
+<script id="propus-radio-v2">
 (function(){
-  var btn=document.getElementById("radioBtn");
-  var audio=document.getElementById("radioAudio");
-  var msg=document.getElementById("radioMsg");
-  var state=btn.querySelector(".radio-state");
-  var SRC="https://antenaone.crossradio.com.br/stream/1";
-  var on=false;
-  function ui(playing){
-    btn.setAttribute("aria-pressed", playing ? "true" : "false");
-    btn.setAttribute("aria-label", "Ouvir Rádio Antena 1");
-    if(state) state.textContent = playing ? "no ar" : "pausada";
-  }
-  function fail(){
-    on=false; ui(false);
-    try{ audio.pause(); }catch(e){}
-    msg.hidden=false;
-  }
-  audio.addEventListener("error", fail);
-  btn.addEventListener("click", function(){
-    msg.hidden=true;
-    if(on){
-      on=false; ui(false); audio.pause();
-      return;
-    }
-    if(!audio.getAttribute("src")) audio.src=SRC;
-    on=true; ui(true);
-    var p=audio.play();
-    if(p && p.catch) p.catch(function(){ fail(); });
-  });
-  var hideTimer=null;
-  window.addEventListener("scroll", function(){
-    if(window.matchMedia("(max-width:640px)").matches){
-      btn.classList.add("radio-hide");
-      clearTimeout(hideTimer);
-      hideTimer=setTimeout(function(){ btn.classList.remove("radio-hide"); }, 700);
-    }
-  }, {passive:true});
+"use strict";
+var groups=[{"id":"antena","label":"Antena 1 e música suave","icon":"M4 8h16v12H4z M8 8l8-5 M8 14a2 2 0 1 0 4 0 2 2 0 0 0-4 0 M15 12h2m-2 4h2","stations":[{"id":"antena1","name":"Rádio Antena 1","short":"Antena 1","q":"320 kbps","urls":["https://hd-antena1.crossradio.com.br/stream/2;","https://antenaone.crossradio.com.br/stream/1","https://antenaone.crossradio.com.br/stream/2;"],"origin":"Brasil","altQ":["320 kbps","96 kbps","128 kbps"]},{"id":"fip","name":"FIP · música eclética","short":"FIP","q":"192 kbps","urls":["https://icecast.radiofrance.fr/fip-hifi.aac"],"origin":"França"}]},{"id":"eletronica","label":"Eletrônica","icon":"M4 10v4m4-8v12m4-16v20m4-16v12m4-8v4","stations":[{"id":"fipelectro","name":"FIP Electro","short":"FIP Electro","q":"192 kbps","urls":["https://icecast.radiofrance.fr/fipelectro-hifi.aac"],"origin":"França"},{"id":"maracutaia","name":"maracutaia.fm","short":"maracutaia.fm","q":"320 kbps","urls":["https://stream.maracutaia.fm/"],"origin":"Brasil"},{"id":"psy","name":"Psybrazil Electro","short":"Psybrazil Electro","q":"192 kbps","urls":["https://radio.psybrazil.com.br/electro"],"origin":"Brasil"}]},{"id":"chill","label":"Chill out / lounge","icon":"M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5z","stations":[{"id":"rp-mellow","name":"Radio Paradise Mellow Mix","short":"Mellow Mix","q":"320 kbps","urls":["https://stream.radioparadise.com/mellow-320"],"origin":"EUA"},{"id":"fipgroove","name":"FIP Groove","short":"FIP Groove","q":"192 kbps","urls":["https://icecast.radiofrance.fr/fipgroove-hifi.aac"],"origin":"França"},{"id":"swissjazz","name":"Radio Swiss Jazz","short":"Swiss Jazz","q":"192 kbps","urls":["https://stream.srg-ssr.ch/srgssr/rsj/aac/192"],"origin":"Suíça"}]},{"id":"pop","label":"Pop","icon":"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z","stations":[{"id":"fippop","name":"FIP Pop","short":"FIP Pop","q":"192 kbps","urls":["https://icecast.radiofrance.fr/fippop-hifi.aac"],"origin":"França"},{"id":"swisspop","name":"Radio Swiss Pop","short":"Swiss Pop","q":"192 kbps","urls":["https://stream.srg-ssr.ch/srgssr/rsp/aac/192","https://stream.srg-ssr.ch/srgssr/rsp/mp3/128"],"origin":"Suíça","altQ":["192 kbps","128 kbps"]},{"id":"jovempan","name":"Jovem Pan FM Florianópolis","short":"Jovem Pan FM","q":"128 kbps","urls":["https://live.paineldj.com.br/proxy/jfloripa?mp=/stream"],"origin":"Brasil · rádio comercial"}]},{"id":"rock","label":"Rock nacional","icon":"M13 2L4 14h7l-1 8 10-12h-7z","stations":[{"id":"rockbr","name":"Rádio RockBR","short":"RockBR","q":"96 kbps","urls":["https://app.micast.com.br/radio/radio-rock-br"],"origin":"Somente rock nacional"},{"id":"89rock","name":"89 A Rádio Rock","short":"89 A Rádio Rock","q":"128 kbps","urls":["https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_89FM_ADP.aac?dist=site-89fm"],"origin":"Rock nacional e internacional"},{"id":"poprockbr","name":"Pop Rock Brasil","short":"Pop Rock Brasil","q":"128 kbps","urls":["https://stm2.sradios.com.br:7048/stream"],"extra":["https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_KISSFM_ADP.aac"],"origin":"Brasil"}],"extraName":"Kiss FM","extraQ":"128 kbps","extraOrigin":"Brasil"},{"id":"classica","label":"Música clássica","icon":"M9 18V5l11-2v13 M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0z M20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z","stations":[{"id":"francemusique","name":"France Musique","short":"France Musique","q":"192 kbps","urls":["https://icecast.radiofrance.fr/francemusique-hifi.aac"],"origin":"França"},{"id":"swissclassic","name":"Radio Swiss Classic","short":"Swiss Classic","q":"192 kbps","urls":["https://stream.srg-ssr.ch/srgssr/rsc_de/aac/192"],"origin":"Suíça"},{"id":"pianozen","name":"France Musique Piano Zen","short":"Piano Zen","q":"192 kbps","urls":["https://icecast.radiofrance.fr/francemusiquepianozen-hifi.aac"],"origin":"Piano"}]}];
+var $=function(id){return document.getElementById(id);};
+var dock=$("radioDock"),btn=$("radioBtn"),panel=$("radioPanel"),audio=$("radioAudio");
+var hd=document.querySelector("header .hd");
+if(hd) hd.appendChild(dock);
+var KEY="propus_cockpit_radio_v2";
+var stations=[],buttons={},byId={};
+groups.forEach(function(g){g.stations.forEach(function(s){s.group=g;stations.push(s);byId[s.id]=s;});});
+var selected=stations[0],playing=selected,wanted=false,status="paused",gen=0;
+var queue=[],attempt=0,tokenStream=null,volume=.8,muted=false,lastTime=0,lastProgress=0;
+try{
+var saved=JSON.parse(localStorage.getItem(KEY)||"null");
+if(saved && typeof saved==="object"){
+if(byId[saved.id]) selected=playing=byId[saved.id];
+if(typeof saved.volume==="number" && isFinite(saved.volume)) volume=Math.max(0,Math.min(1,saved.volume));
+muted=saved.muted===true;
+}
+}catch(e){}
+function save(){
+try{localStorage.setItem(KEY,JSON.stringify({id:selected.id,volume:volume,muted:muted}));}catch(e){}
+}
+var NS="http://www.w3.org/2000/svg";
+function icon(d){
+var s=document.createElementNS(NS,"svg");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");s.setAttribute("focusable","false");
+var p=document.createElementNS(NS,"path");p.setAttribute("d",d);p.setAttribute("class","rp-line");s.appendChild(p);return s;
+}
+var list=$("radioList");
+groups.forEach(function(g){
+var section=document.createElement("div");section.className="rp-group";section.setAttribute("role","group");
+var h=document.createElement("h3");h.id="radio-group-"+g.id;h.appendChild(icon(g.icon));h.appendChild(document.createTextNode(g.label));
+section.setAttribute("aria-labelledby",h.id);section.appendChild(h);
+g.stations.forEach(function(s){
+var b=document.createElement("button");b.type="button";b.className="rp-station";b.dataset.station=s.id;
+b.setAttribute("aria-label","Ouvir "+s.name+", "+g.label+", "+s.q);
+var text=document.createElement("span");text.className="rp-station-text";
+var name=document.createElement("span");name.className="rp-station-name";name.textContent=s.name;
+var detail=document.createElement("span");detail.className="rp-station-detail";
+var check=document.createElement("span");check.className="rp-check";check.setAttribute("aria-hidden","true");check.textContent="✓";
+text.appendChild(name);text.appendChild(detail);b.appendChild(text);b.appendChild(check);
+b.addEventListener("click",function(){select(s);});
+buttons[s.id]=b;section.appendChild(b);
+});
+list.appendChild(section);
+});
+var filters=$("radioFilters"),sections={},filterButtons={};
+var shortGenres={antena:"Antena 1",eletronica:"Eletrônica",chill:"Chill out",pop:"Pop",rock:"Rock BR",classica:"Clássica"};
+function showGenre(id){
+groups.forEach(function(g){
+sections[g.id].classList.toggle("rp-filter-active",g.id===id);
+filterButtons[g.id].setAttribute("aria-pressed",g.id===id?"true":"false");
+});
+list.scrollTop=0;
+}
+groups.forEach(function(g,i){
+sections[g.id]=list.children[i];
+var f=document.createElement("button");f.type="button";f.className="rp-filter";
+f.textContent=shortGenres[g.id];f.setAttribute("aria-label","Mostrar rádios: "+g.label);
+f.addEventListener("click",function(){showGenre(g.id);});
+filterButtons[g.id]=f;filters.appendChild(f);
+});
+function setIcon(b,pause){
+var p=b.querySelector("path");
+if(p) p.setAttribute("d",pause?"M7 5h4v14H7zM14 5h4v14h-4z":"M8 5l11 7-11 7z");
+}
+function render(){
+var active=playing;
+var label=status==="playing"?"no ar":status==="loading"?"conectando":"pausada";
+btn.querySelector(".radio-label").textContent=active.name;
+btn.querySelector(".radio-genre").textContent=active.group.id==="antena"?(active.id==="antena1"?"94,7 FM":"Eclética"):active.group.label;
+btn.querySelector(".radio-state").textContent=label;
+btn.classList.toggle("is-playing",status==="playing");
+btn.setAttribute("aria-label","Escolher rádio. Rádio atual: "+active.name+", "+label);
+var action=(wanted?"Pausar ":"Ouvir ")+active.name;
+[$("radioQuick"),$("radioPlay")].forEach(function(b){setIcon(b,wanted);b.setAttribute("aria-label",action);b.title=action;});
+$("radioPlay").querySelector("span").textContent=wanted?"Pausar":"Ouvir";
+$("radioNow").textContent=active.name;
+stations.forEach(function(s){
+var b=buttons[s.id],chosen=s===selected,current=s===playing && wanted;
+b.setAttribute("aria-pressed",chosen?"true":"false");
+b.classList.toggle("is-playing",current);
+b.querySelector(".rp-station-detail").textContent=[s.origin,s.q].filter(Boolean).join(" · ")+(current?" · "+(s===selected?label:"reserva"):"");
+});
+audio.volume=volume;audio.muted=muted;
+$("radioVolume").value=String(Math.round(volume*100));
+$("radioVolume").setAttribute("aria-valuetext",Math.round(volume*100)+"%");
+$("radioVolumeOut").textContent=(muted?0:Math.round(volume*100))+"%";
+$("radioMute").setAttribute("aria-pressed",muted?"true":"false");
+$("radioMute").setAttribute("aria-label",muted?"Reativar som do rádio":"Silenciar rádio");
+$("radioMute").title=muted?"Reativar som do rádio":"Silenciar rádio";
+}
+function message(t){$("radioMsg").textContent=t;}
+function release(){
+gen++;tokenStream=null;clearInterval(watch);watch=null;
+try{audio.pause();if(audio.getAttribute("src")){audio.removeAttribute("src");audio.load();}}catch(e){}
+}
+var watch=null;
+function mediaState(){
+if(!("mediaSession" in navigator))return;
+try{
+navigator.mediaSession.playbackState=wanted?(status==="playing"?"playing":"paused"):"paused";
+if(window.MediaMetadata) navigator.mediaSession.metadata=new MediaMetadata({title:playing.name,artist:playing.group.label,album:"Propus · Cockpit Mestre"});
+}catch(e){}
+}
+function stop(){
+wanted=false;release();status="paused";playing=selected;
+message("Pausada · "+selected.group.label);
+render();mediaState();
+}
+function fail(token){
+if(!wanted || token!==gen || !tokenStream)return;
+attempt++;
+if(attempt<queue.length){connect();return;}
+wanted=false;release();status="paused";playing=selected;
+message("Esta rádio e as reservas estão indisponíveis agora. Tente novamente ou escolha outra.");
+render();mediaState();
+}
+function connect(){
+release();
+var token=gen,item=queue[attempt];
+playing=item.s;status="loading";tokenStream=item;
+message(attempt>0?"Conectando à transmissão reserva: "+item.s.name+"…":"Conectando a "+item.s.name+"…");
+render();
+lastTime=0;lastProgress=Date.now();
+audio.src=item.url;
+watch=setInterval(function(){
+if(token!==gen || !wanted)return;
+if(audio.currentTime>lastTime+.05 && !audio.paused){
+lastTime=audio.currentTime;lastProgress=Date.now();
+}else if(Date.now()-lastProgress>(status==="playing"?15000:10000)){
+fail(token);
+}
+},1000);
+try{
+var p=audio.play();
+if(p && p.catch)p.catch(function(e){
+if(token!==gen || !wanted)return;
+if(e && e.name==="NotAllowedError"){
+stop();message("Toque em Ouvir para iniciar a rádio.");return;
+}
+fail(token);
+});
+}catch(e){fail(token);}
+}
+function start(){
+queue=[];
+selected.urls.forEach(function(u,i){queue.push({s:selected,url:u,q:selected.q});});
+var g=selected.group,idx=g.stations.indexOf(selected);
+for(var n=1;n<g.stations.length;n++){
+var s=g.stations[(idx+n)%g.stations.length];
+queue.push({s:s,url:s.urls[0],q:s.q});
+}
+g.stations.forEach(function(s){(s.extra||[]).forEach(function(u){queue.push({s:{id:"reserve-"+g.id,name:g.extraName||"Rádio reserva",short:g.extraName||"Rádio reserva",q:g.extraQ||"",origin:g.extraOrigin||"",group:g},url:u});});});
+attempt=0;wanted=true;connect();
+}
+function select(s){
+if(!s)return;
+if(s===selected && wanted && (status==="playing"||status==="loading"))return;
+selected=s;save();start();
+}
+function toggle(){if(wanted)stop();else start();}
+function step(n){
+var base=wanted?playing:selected;
+var i=stations.findIndex(function(s){return s.id===base.id;});
+if(i<0)i=stations.indexOf(selected);
+var s=stations[(i+n+stations.length)%stations.length];
+if(wanted)select(s);
+else{selected=playing=s;save();message("Selecionada · "+s.group.label+". Toque em Ouvir.");render();}
+showGenre(s.group.id);
+}
+audio.addEventListener("error",function(){if(wanted && tokenStream && audio.error)fail(gen);});
+audio.addEventListener("ended",function(){if(wanted && tokenStream)fail(gen);});
+audio.addEventListener("playing",function(){
+if(!wanted || !tokenStream)return;
+status="playing";lastProgress=Date.now();
+var item=queue[attempt];
+var q=playing.q;
+if(playing===selected && attempt>0 && playing.altQ && playing.altQ[attempt])q=playing.altQ[attempt];
+message((attempt>0?"Transmissão reserva no ar":"Ao vivo")+" · "+playing.group.label+(q?" · "+q:""));
+render();mediaState();
+});
+audio.addEventListener("waiting",function(){
+if(!wanted || !tokenStream)return;
+status="loading";render();
+});
+audio.addEventListener("pause",function(){
+// Pausas externas, como controles do sistema, também encerram a transmissão.
+if(wanted && tokenStream && audio.paused && audio.getAttribute("src") && !audio.error && audio.readyState>0){
+var token=gen;
+setTimeout(function(){if(token===gen && wanted && audio.paused && !audio.error)stop();},0);
+}
+});
+function position(){
+if(panel.hidden)return;
+var vw=document.documentElement.clientWidth,vh=window.innerHeight;
+var rect=dock.getBoundingClientRect();
+var width=Math.min(900,vw-24);
+panel.style.width=width+"px";
+var left=Math.max(12,Math.min(rect.right-width,vw-width-12));
+var header=document.querySelector("header");
+var bottom=header?header.getBoundingClientRect().bottom:rect.bottom;
+var top=Math.max(rect.bottom,bottom)+8;
+if(top>vh*.55)top=12;
+panel.style.left=Math.round(left)+"px";
+panel.style.top=Math.round(top)+"px";
+panel.style.maxHeight=Math.max(200,Math.floor(vh-top-12))+"px";
+}
+function close(returnFocus){
+if(panel.hidden)return;
+panel.hidden=true;btn.setAttribute("aria-expanded","false");
+if(returnFocus)btn.focus({preventScroll:true});
+}
+function open(){
+panel.hidden=false;btn.setAttribute("aria-expanded","true");showGenre(selected.group.id);position();
+var b=buttons[selected.id];
+if(b){
+b.focus({preventScroll:true});
+var lr=list.getBoundingClientRect(),br=b.getBoundingClientRect();
+if(br.top<lr.top)list.scrollTop-=lr.top-br.top+8;
+else if(br.bottom>lr.bottom)list.scrollTop+=br.bottom-lr.bottom+8;
+}
+}
+btn.addEventListener("click",function(){if(panel.hidden)open();else close(true);});
+$("radioClose").addEventListener("click",function(){close(true);});
+$("radioQuick").addEventListener("click",toggle);
+$("radioPlay").addEventListener("click",toggle);
+$("radioPrev").addEventListener("click",function(){step(-1);});
+$("radioNext").addEventListener("click",function(){step(1);});
+$("radioVolume").addEventListener("input",function(){
+volume=Number(this.value)/100;muted=false;audio.volume=volume;audio.muted=false;save();render();
+});
+$("radioMute").addEventListener("click",function(){muted=!muted;save();render();});
+document.addEventListener("click",function(e){
+if(!panel.hidden && !panel.contains(e.target) && !dock.contains(e.target))close(false);
+});
+document.addEventListener("keydown",function(e){
+if(panel.hidden)return;
+if(e.key==="Escape"){e.preventDefault();close(true);return;}
+if(e.key==="Tab"){
+var f=Array.from(panel.querySelectorAll("button,input")).filter(function(el){return !el.disabled && el.getClientRects().length;});
+if(!e.shiftKey && document.activeElement===f[f.length-1]){close(true);e.preventDefault();}
+else if(e.shiftKey && document.activeElement===f[0]){close(true);e.preventDefault();}
+}
+});
+document.addEventListener("focusin",function(e){
+if(!panel.hidden && !panel.contains(e.target) && !dock.contains(e.target))close(false);
+});
+list.addEventListener("keydown",function(e){
+var all=stations.map(function(s){return buttons[s.id];}).filter(function(b){return b.getClientRects().length;});
+var i=all.indexOf(document.activeElement),n=null;
+if(i<0)return;
+if(e.key==="ArrowDown"||e.key==="ArrowRight")n=(i+1)%all.length;
+else if(e.key==="ArrowUp"||e.key==="ArrowLeft")n=(i-1+all.length)%all.length;
+else if(e.key==="Home")n=0;
+else if(e.key==="End")n=all.length-1;
+if(n!==null){e.preventDefault();all[n].focus();}
+});
+window.addEventListener("resize",position);
+window.addEventListener("scroll",function(e){if(!panel.hidden && e.target!==list)position();},{passive:true,capture:true});
+if("mediaSession" in navigator){
+var actions={play:function(){if(!wanted)start();},pause:function(){if(wanted)stop();},stop:function(){if(wanted)stop();},previoustrack:function(){step(-1);},nexttrack:function(){step(1);}};
+Object.keys(actions).forEach(function(k){try{navigator.mediaSession.setActionHandler(k,actions[k]);}catch(e){}});
+}
+message("Selecionada · "+selected.group.label+". Toque em Ouvir.");
+render();
 })();
 </script>
-
-  <script src="app.js?v=20261231media1" defer></script>
+  <script src="app.js?v=20261231radios1" defer></script>
 <script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
-<script>
-(function(){var b=document.getElementById("radioBtn"),m=document.getElementById("radioMsg"),hd=document.querySelector("header .hd");if(!b||!hd)return;var home=b.parentNode,next=b.nextSibling;var mq=window.matchMedia("(max-width:640px)");function place(){if(true){hd.appendChild(b);if(m)hd.insertAdjacentElement("afterend",m);}else{home.insertBefore(b,next);if(m)home.insertBefore(m,next);}}place();if(mq.addEventListener)mq.addEventListener("change",place);})();
-</script>
 </body>
 </html>
