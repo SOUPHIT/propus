@@ -1,3 +1,5 @@
+/* propus-acesso-v1: somente executa depois da validação do acesso. */
+if (window.propusAcesso && window.propusAcesso.liberado()) {
 (() => {
   const STAGE_LABELS = {
     all: "Todas",
@@ -2660,3 +2662,5 @@
   pmRender();
   pmLoad();
 })();
+
+}
