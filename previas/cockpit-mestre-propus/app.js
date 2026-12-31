@@ -1948,4 +1948,715 @@
   if ($("btnRefresh")) $("btnRefresh").addEventListener("click", () => estLoad());
   estRefreshAll();
   estLoad();
+  // ===== Plano de metas 2027: estudo de estratégia de vendas =====
+  const PM_VERSION = "20261231planometas1";
+  const PM_CHECK_KEY = "propus_plano_semana_20270104_v1";
+  const PM_FU_KEY = "propus_followups_cadencia_v1";
+  const PM_HIST_KEY = "propus_plano_metas_2027_mrr_v1";
+  const PM_MONTHS = [
+    { m: 1, nome: "Janeiro", curto: "Jan", cons: [2, 4, 2400], alvo: [4, 6, 5200], agr: [6, 10, 8500], motor: "Primeway, Sankyu, 15 propostas prontas e 23 retornos." },
+    { m: 2, nome: "Fevereiro", curto: "Fev", cons: [3, 5, 5100], alvo: [5, 8, 10800], agr: [9, 12, 19200], motor: "Cadência de 24 envios por dia no Tier A e evolução de site para cockpit." },
+    { m: 3, nome: "Março", curto: "Mar", cons: [4, 6, 8600], alvo: [7, 10, 18500], agr: [14, 18, 36000], motor: "Checkout de autoatendimento do plano Entrada e indicações." },
+    { m: 4, nome: "Abril", curto: "Abr", cons: [5, 6, 13000], alvo: [9, 12, 28500], agr: [20, 25, 59000], motor: "Primeiros 2 a 3 parceiros e indicadores comissionados." },
+    { m: 5, nome: "Maio", curto: "Mai", cons: [6, 8, 18400], alvo: [12, 15, 41500], agr: [28, 35, 91000], motor: "Tráfego pago validado no nicho de obra e primeiro SDR comissionado." },
+    { m: 6, nome: "Junho", curto: "Jun", cons: [7, 8, 24500], alvo: [15, 18, 58000], agr: [38, 45, 135000], motor: "Operação híbrida: consultiva de alto valor e escala padronizada." }
+  ];
+  const PM_CADENCE = {
+    2: { canal: "WhatsApp", acao: "Enviar o link da prévia com um contexto útil." },
+    5: { canal: "E-mail ou áudio de 25 s", acao: "Mostrar um ganho concreto e propor uma conversa." },
+    9: { canal: "WhatsApp", acao: "Oferecer uma alternativa mais enxuta." },
+    14: { canal: "WhatsApp", acao: "Fazer o encerramento elegante do acompanhamento." },
+    30: { canal: "E-mail ou WhatsApp", acao: "Reativação leve, somente para quem respondeu ou pediu para falar depois." }
+  };
+  const PM_HOLIDAYS = new Set(["2027-01-01", "2027-03-26", "2027-04-21", "2027-05-01", "2027-09-07", "2027-10-12", "2027-11-02", "2027-11-15", "2027-11-20", "2027-12-25"]);
+  const pmRead = (key) => {
+    try {
+      const v = JSON.parse(localStorage.getItem(key) || "{}");
+      return v && typeof v === "object" && !Array.isArray(v) ? Object.assign(Object.create(null), v) : Object.create(null);
+    } catch (e) { return Object.create(null); }
+  };
+  let pmChecks = pmRead(PM_CHECK_KEY);
+  let pmFu = pmRead(PM_FU_KEY);
+  let pmHist = pmRead(PM_HIST_KEY);
+  const pmSave = (key, val) => {
+    try { localStorage.setItem(key, JSON.stringify(val)); return true; }
+    catch (e) { showToast("Não foi possível salvar neste aparelho."); return false; }
+  };
+  let pmTiers = Object.create(null);
+  let pmPlan = null;
+  let pmTierStatus = "loading";
+  let pmPlanStatus = "loading";
+  let pmFilter = "";
+  let pmLoading = null;
+  let pmCache = new WeakMap();
+  let pmIndex = null;
+  let pmIndexState = null;
+  let pmIndexLen = -1;
+  let pmFollowCount = 10;
+  const pmOpen = new Set();
+
+  const pmNum = (v) => Number(v || 0).toLocaleString("pt-BR");
+  const pmMoney = (v) => "R$ " + Number(v || 0).toLocaleString("pt-BR", { maximumFractionDigits: 2 });
+  const pmDay = (v) => {
+    if (!v) return null;
+    if (typeof v !== "string") return null;
+    let s = v.trim();
+    if (/^\d{4}-\d{2}-\d{2}[ T]\d{2}(:|h)\d{2}$/.test(s)) s = s.slice(0, 10) + "T" + s.slice(11, 13) + ":" + s.slice(14, 16) + ":00-03:00";
+    const br = s.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+    if (br) s = br[3] + "-" + br[2] + "-" + br[1];
+    if (!/^\d{4}-\d{2}-\d{2}/.test(s)) return null;
+    return brtDayNum(s);
+  };
+  const pmIso = (d) => new Date(d * 86400000).toISOString().slice(0, 10);
+  const pmDate = (d) => { if (d === null || d === undefined) return "sem data"; const s = pmIso(d); return s.slice(8, 10) + "/" + s.slice(5, 7) + "/" + s.slice(0, 4); };
+  const pmToday = () => brtDayNum(new Date());
+  const pmHas = (v) => typeof v === "string" && !["", "pendente", "none", "null", "nao encontrado", "não encontrado", "-", "—"].includes(v.trim().toLowerCase());
+  const pmReal = (v) => pmHas(v) && !kzNorm(v).startsWith("pendente");
+  const pmContact = (c) => pmHas(c.whatsapp) || /^[a-z0-9._%+\-]+@[a-z0-9\-]+(\.[a-z0-9\-]+)*\.[a-z]{2,}$/i.test(String(c.email || "").trim());
+
+  // Mesmo cálculo usado para gerar data/tiers.json; classifica empresas novas sem alterar o state.
+  const PM_FIT1 = new RegExp("\\bobra|constru|arquitet|engenharia|incorpor|logistic|transport|\\bporto|portuari|naveg|armazen|comercio exterior|industria|siderurg|metalurg|metal|usinagem|fabric|energia|solar|eletric|seguranca|incendio|extintor|saneamento|\\baco\\b|estrutur");
+  const PM_FIT2 = new RegExp("hotel|hoteis|pousada|hotelaria|hosped|turismo|saude|clinic|farma|droga|odonto|hospital|medic|laboratorio|comercio|loja|mercado|supermerc|varejo|atacad|distrib|padaria|panific|restaur|oficina|autopec|auto pecas|automov|concession|academia|condicionamento fisico|interiores|pizzaria|lanchonete|mecanic|imove|imobili");
+  function pmScore(c) {
+    const sec = kzNorm(c.sector || c.nicho || c.segmento);
+    let fit = PM_FIT1.test(sec) ? 20 : PM_FIT2.test(sec) ? 14 : 8;
+    if (sec.startsWith("comercio") || sec.startsWith("distribuicao atacadista")) fit = /construcao|industrial|seguranca|madeira|ferrag/.test(sec) ? 20 : 14;
+    const ct = pmContact(c);
+    const generic = String(c.cockpitUrl || "").includes("cockpit-fornecedores-obra");
+    const ents = (Array.isArray(c.entregas) ? c.entregas : []).filter((e) => e && typeof e === "object").map((e) => kzNorm(e.tipo));
+    const stage = c.stage || "";
+    const preview = (pmReal(c.cockpitUrl) && !generic) || pmReal(c.siteUrl) || pmReal(c.previewUrl) || ents.some((e) => ["site", "cockpit", "previa"].some((t) => e.includes(t))) || ["previa_pronta", "cockpit_pronto"].includes(stage);
+    const fee = typeof c.mensalidade_proposta === "number";
+    const proposal = fee || pmReal(c.propostaUrl) || pmReal(c.proposalUrl) || ents.some((e) => e.includes("proposta"));
+    const draft = ["rascunho_pronto", "aguardando_executa"].includes(stage);
+    const dor = preview || proposal ? 20 : draft && ct ? 18 : ct ? 12 : 4;
+    const pr = kzNorm(c.priority || c.prioridade || c.prioridade_letra);
+    const fat = kzNorm(c.faixa_faturamento);
+    const high = ["alta", "a"].includes(pr) || /acima de r\$ (10|71) mi|420.{1,3}580 mi|receita (brasil|consolidada).*bilh/.test(fat);
+    const porte = high ? 20 : pr === "media" || pr === "b" ? 12 : 5;
+    const site = pmReal(c.site_oficial);
+    const sw = preview || (!site && c.site_vale === true) ? 15 : !site ? 11 : (Array.isArray(c.falhas_digitais) ? c.falhas_digitais.length : c.falhas_digitais) ? 7 : 6;
+    const approached = !!(c.enviado_em || c.material_enviado || ["enviada", "fechada"].includes(c.status_proposta) || c.retorno_cliente || (Array.isArray(c.retornos) ? c.retornos.length : c.retornos) || ["enviado", "negociando", "fechado"].includes(stage));
+    const ret = approached ? 15 : preview || proposal || draft ? 10 : 0;
+    const city = kzNorm(c.city || c.cidade);
+    const reg = /sao francisco do sul|\bsfs\b|joinville|araquari|itapoa|itajai|jaragua|blumenau/.test(city) ? 10 :
+      /curitiba|maringa|londrina/.test(city) ? 8 : /\bsc\b|santa catarina/.test(city) ? 8 : /\bpr\b|parana/.test(city) ? 6 : 3;
+    const score = fit + dor + porte + sw + ret + reg;
+    const why = [
+      { 20: "Nicho prioritário", 14: "Nicho de aderência média", 8: "Nicho de aderência geral" }[fit],
+      { 20: "Material ou proposta pronta", 18: "Rascunho e contato direto", 12: "Contato direto", 4: "Sem contato direto" }[dor],
+      { 20: "Porte ou prioridade alta", 12: "Prioridade média", 5: "Prioridade baixa" }[porte]
+    ];
+    if (ret === 15) why.push("Já abordada");
+    if (!ct && dor !== 4) why.push("Sem contato direto");
+    return { tier: score >= 72 ? "A" : score >= 55 ? "B" : "C", score, motivo: why.join(" · "), novo: true };
+  }
+  function pmTier(c) {
+    if (!c || !kzApta(c)) return null;
+    const t = pmTiers[String(c.id)];
+    if (t && ["A", "B", "C"].includes(t.tier)) return t;
+    if (pmTierStatus === "loading") return null;
+    if (!pmCache.has(c)) pmCache.set(c, pmScore(c));
+    return pmCache.get(c);
+  }
+  function pmBadge(c) {
+    const t = pmTier(c);
+    if (!t) {
+      if (!kzApta(c)) return '<div class="pm-tier-line"><span class="pm-tier pm-tier-none">Fora dos tiers · não conforme ou evitada</span></div>';
+      return '<div class="pm-tier-line"><span class="pm-tier pm-tier-none">Tier: carregando…</span></div>';
+    }
+    return '<div class="pm-tier-line"><span class="pm-tier pm-tier-' + esc(t.tier) + '">Tier ' + esc(t.tier) + ' · ' + esc(t.score) + '/100</span><span class="pm-tier-why">' + esc(t.motivo || "") + (t.novo ? ' · calculado nesta leitura' : '') + '</span></div>';
+  }
+  function pmCompanies() {
+    if (pmIndexState !== STATE || !STATE || pmIndexLen !== STATE.companies.length) {
+      pmIndex = new Map((STATE ? STATE.companies : []).map((c) => [String(c.id), c]));
+      pmIndexState = STATE;
+      pmIndexLen = STATE ? STATE.companies.length : -1;
+    }
+    return pmIndex;
+  }
+  function pmDecorate() {
+    if (!STATE) return;
+    const map = pmCompanies();
+    const put = (host, c, after) => {
+      if (!host || !c) return;
+      const html = pmBadge(c);
+      let old = Array.from(host.children).find((x) => x.classList.contains("pm-tier-line"));
+      if (old && old._pmHtml === html) return;
+      const tpl = document.createElement("template");
+      tpl.innerHTML = html;
+      const node = tpl.content.firstElementChild;
+      node._pmHtml = html;
+      if (old) old.replaceWith(node);
+      else if (after) after.insertAdjacentElement("afterend", node);
+      else host.insertAdjacentElement("beforeend", node);
+    };
+    const grid = $("pipeGrid");
+    if (grid) grid.querySelectorAll(".co-card").forEach((el) => {
+      if (!el.id.startsWith("co-")) return;
+      const host = el.firstElementChild;
+      const head = host && host.querySelector(":scope > h3");
+      put(host, map.get(el.id.slice(3)), head);
+    });
+    const body = $("clientsBody");
+    if (body) body.querySelectorAll("[data-goto]").forEach((b) => put(b.closest("td"), map.get(String(b.dataset.goto)), b));
+  }
+
+  function pmLink(e) {
+    const id = String(e.id ?? e);
+    const c = pmCompanies().get(id);
+    const name = c ? String(c.name || "").split(" · ")[0] : (e && e.nome) || id;
+    if (!c) return '<span class="pm-missing">' + esc(name) + ' (ficha indisponível)</span>';
+    return '<a class="pm-link" href="#co-' + esc(encodeURIComponent(id)) + '" data-pm-goto="' + esc(id) + '">' + esc(name) + '</a>';
+  }
+
+  function pmStart(c) {
+    const candidates = [
+      [c.enviado_em, false],
+      [c.material_enviado_em, false],
+      [MARKS[c.id] && MARKS[c.id].status_proposta === "enviada" ? MARKS[c.id].lancado_em : null, true],
+      [c.followup_desde, true],
+      [c.enviado_em_registrado, true]
+    ];
+    for (const [v, approx] of candidates) {
+      const d = pmDay(v);
+      if (d !== null) return { d, approx };
+    }
+    return { d: null, approx: false };
+  }
+  function pmWasSent(c) {
+    const m = MARKS[c.id];
+    if (m && m.status_proposta === "nao_enviada" && !c.enviado_em && !c.material_enviado) return false;
+    return !!(c.enviado_em || c.material_enviado === true || c.material_enviado_em || statusOf(c) === "enviada" || (m && m.status_proposta === "enviada"));
+  }
+  function pmHistory(c) {
+    const h = retHist(c).slice();
+    const l = retLocalOf(c);
+    if (l) h.push(l);
+    return h.sort((a, b) => String(a.em || a.data || "").localeCompare(String(b.em || b.data || "")));
+  }
+  const pmEntryText = (r) => kzNorm([r.tipo, r.resumo, r.texto, r.descricao].filter(Boolean).join(" "));
+  const pmIsOutgoing = (r) => /^(follow.?up|acompanhamento|envio|mensagem enviada)/.test(kzNorm(r.tipo || "")) || r.direcao === "saida";
+
+  function pmFollow(c, today) {
+    const start = pmStart(c);
+    if (!pmWasSent(c) && !(statusOf(c) === "fechada")) return null;
+    if (!kzApta(c)) return null;
+    const hist = pmHistory(c);
+    const incoming = hist.filter((r) => !pmIsOutgoing(r));
+    const replied = c.retorno_cliente === true || retState(c) === "ok" || incoming.length > 0;
+    const latest = incoming.length ? pmEntryText(incoming[incoming.length - 1]) : kzNorm(c.retorno_resumo || "");
+    const refused = c.nao_contatar === true || c.opt_out === true ||
+      ["recusada", "recusado", "perdida", "perdido", "sem_interesse", "encerrada", "encerrado"].includes(kzNorm(c.status_proposta)) ||
+      ["perdido", "recusado", "encerrado"].includes(kzNorm(c.stage)) ||
+      /nao (tenho|temos|ha|tem) interesse|sem interesse|nao (me )?(contate|chame|mande|envie)|pare de|parar de|descadast|remover meu|remova meu|nao quero (receber|continuar)/.test(latest);
+    if (refused) return { kind: "ended", c, reason: "Contato recusou ou pediu para encerrar." };
+    if (statusOf(c) === "fechada" || c.stage === "fechado") return null;
+    if (start.d === null) return pmWasSent(c) ? { kind: "nodate", c } : null;
+    const age = today - start.d;
+    if (age < 0) return null;
+    const fuKey = (step) => String(c.id) + "|" + pmIso(start.d) + "|D" + step;
+    const outgoing = hist.filter(pmIsOutgoing);
+    const done = (step) => {
+      if (pmFu[fuKey(step)]) return true;
+      if (outgoing.some((r) => {
+        const m = String(r.cadencia || r.etapa || "").toUpperCase().replace(/^D/, "");
+        if (m && Number(m) === step) return true;
+        const d = pmDay(r.em || r.data);
+        return d !== null && d >= start.d + step && d < start.d + (step === 30 ? 10000 : [5, 9, 14, 30, 10000][[2, 5, 9, 14, 30].indexOf(step)]);
+      })) return true;
+      return false;
+    };
+    const later = /falar depois|mais adiante|mais tarde|no mes que vem|mes que vem|proximo mes|daqui a|retomar depois|voltar depois|outro momento/.test(latest);
+    if (replied) {
+      if (later && age >= 30) {
+        // Reativação D30 para quem pediu para falar depois.
+      } else if (age >= 30 && later) {
+        // Mantém o mesmo tratamento.
+      } else {
+        return { kind: "replied", c, age, start };
+      }
+      if (done(30)) return { kind: "replied", c, age, start };
+    }
+    const steps = replied || later ? [2, 5, 9, 14, 30] : [2, 5, 9, 14];
+    if (age > 14 && !replied && !later && age >= 30) {
+      return { kind: "ended", c, age, reason: "Mais de 30 dias sem resposta. Encerrar a cadência, sem nova mensagem." };
+    }
+    const passed = steps.filter((s) => age >= s);
+    const next = steps.find((s) => age < s);
+    if (!passed.length) return { kind: "next", c, age, start, step: next || 2, due: start.d + (next || 2) };
+    const step = passed[passed.length - 1];
+    const due = start.d + step;
+    if (done(step)) {
+      if (next) return { kind: "next", c, age, start, step: next, due: start.d + next };
+      return { kind: "ended", c, age, reason: "Cadência concluída." };
+    }
+    return { kind: "due", c, age, start, step, due, late: today - due, key: fuKey(step) };
+  }
+
+  function pmShift(d) {
+    const anchor = pmDay("2027-01-03");
+    const i = (((d - anchor) % 8) + 8) % 8;
+    const iso = pmIso(d);
+    const wd = new Date(d * 86400000).getUTCDay();
+    const name = TURNO_NOME[i];
+    let goal = 0, reason = "", blocks = "";
+    if (i <= 1) { reason = "Turno diurno protegido."; blocks = "Sem blocos comerciais. Apenas responder cliente que possa fechar imediatamente."; }
+    else if (i === 4) { reason = "Primeira folga: descanso protegido."; blocks = "Descanso obrigatório. Opcional: até 30 minutos leves se houver fechamento pendente."; }
+    else if (PM_HOLIDAYS.has(iso)) { reason = "Feriado."; blocks = i >= 5 ? "Reuniões somente se confirmadas." : "Sem meta de novos envios."; }
+    else if (wd === 0 || wd === 6) { reason = "Fim de semana: sem meta de novos envios."; blocks = i >= 5 ? "Reuniões possíveis às 08h30, 10h00, 15h00 e 17h00." : "Sem meta de novos envios."; }
+    else {
+      goal = 24;
+      reason = i <= 3 ? "Turno noturno: envios antes do trabalho." : "Folga de atendimento a clientes.";
+      blocks = i <= 3 ? "Um bloco de 90 min: 09h00–10h30 ou 13h30–15h00. Até 24 envios e follow-ups vencidos." :
+        "Reuniões às 08h30, 10h00, 15h00 e 17h00. Dois blocos de 60 min nos intervalos: 12 envios de manhã e 12 à tarde.";
+    }
+    const before = d < pmDay("2027-01-05");
+    return { name, goal, reason, blocks, before, i };
+  }
+
+  function pmChart(mrr, ref) {
+    const small = window.matchMedia("(max-width: 640px)").matches;
+    const W = small ? 340 : 760, H = small ? 220 : 260;
+    const L = small ? 43 : 62, R = 14, T = 14, B = 32;
+    const max = Math.max(135000, mrr);
+    const x = (i) => L + (W - L - R) * i / 5;
+    const y = (v) => T + (H - T - B) * (1 - v / max);
+    let s = '<svg class="pm-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="pmChartTitle"><title id="pmChartTitle">Evolução do MRR de janeiro a junho de 2027 nas três trilhas e MRR contratado atual</title>';
+    [0, 45000, 90000, 135000].forEach((v) => {
+      s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v).toFixed(1) + '" y2="' + y(v).toFixed(1) + '" stroke="#344465" stroke-width="1"/><text x="' + (L - 7) + '" y="' + (y(v) + 4).toFixed(1) + '" text-anchor="end">' + (v / 1000) + ' mil</text>';
+    });
+    PM_MONTHS.forEach((m, i) => { s += '<text x="' + x(i).toFixed(1) + '" y="' + (H - 9) + '" text-anchor="middle">' + m.curto + '</text>'; });
+    const lines = [["agr", "#f7d788", "6 4"], ["cons", "#c4b5fd", "2 4"], ["alvo", "#38bdf8", ""]];
+    lines.forEach(([k, color, dash]) => {
+      const pts = PM_MONTHS.map((m, i) => x(i).toFixed(1) + "," + y(m[k][2]).toFixed(1)).join(" ");
+      s += '<polyline points="' + pts + '" fill="none" stroke="' + color + '" stroke-width="' + (k === "alvo" ? 3 : 2) + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+    });
+    const today = pmIso(pmToday());
+    PM_MONTHS.forEach((m, i) => {
+      const key = "2027-" + String(m.m).padStart(2, "0");
+      let val = null;
+      if (today.slice(0, 7) === key) val = mrr;
+      else if (today.slice(0, 7) > key && pmHist[key] && typeof pmHist[key].mrr === "number") val = pmHist[key].mrr;
+      else if (today < "2027-01-01" && i === 0) val = mrr;
+      if (val !== null) s += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(val).toFixed(1) + '" r="6" fill="#6ee7b7" stroke="#070b14" stroke-width="2"><title>' + esc(m.nome + ": MRR contratado " + pmMoney(val)) + '</title></circle>';
+    });
+    s += "</svg>";
+    return s + '<div class="pm-legend"><span><i style="background:#c4b5fd"></i>Conservadora</span><span><i style="background:#38bdf8"></i>Alvo</span><span><i style="background:#f7d788"></i>Agressiva</span><span><i class="pm-dot" style="background:#6ee7b7"></i>' + (today < "2027-01-01" ? "MRR real de hoje (mostrado em janeiro)" : "MRR real contratado") + '</span></div>';
+  }
+
+  function pmGoalsHtml() {
+    const cs = STATE.companies;
+    const contracted = cs.filter(mrrContracted);
+    const mrr = contracted.reduce((a, c) => a + c.mensalidade, 0);
+    const today = pmIso(pmToday());
+    const ym = today.slice(0, 7);
+    const idx = ym < "2027-01" ? 0 : ym > "2027-06" ? 5 : Number(ym.slice(5, 7)) - 1;
+    const ref = PM_MONTHS[idx];
+    if (ym >= "2027-01" && ym <= "2027-06") {
+      const old = pmHist[ym];
+      if (!old || old.mrr !== mrr || old.data !== today) {
+        pmHist[ym] = { mrr, data: today };
+        try { localStorage.setItem(PM_HIST_KEY, JSON.stringify(pmHist)); } catch (e) {}
+      }
+    }
+    const pct = (v) => ref && v > 0 ? mrr / v * 100 : 0;
+    const p = pct(ref.alvo[2]);
+    const apt = cs.filter(kzApta);
+    const target = STATE.meta_6m && typeof STATE.meta_6m.alvo_aptas === "number" ? STATE.meta_6m.alvo_aptas : 7200;
+    const cell = (a, cls) => '<td' + (cls ? ' class="' + cls + '"' : '') + '><b>' + pmMoney(a[2]) + '</b><small>' + a[0] + ' rec. + ' + a[1] + ' sites</small></td>';
+    const rows = PM_MONTHS.map((m, i) => {
+      const key = "2027-" + String(m.m).padStart(2, "0");
+      let real = null, label = "";
+      if (key === ym || (ym < "2027-01" && i === 0)) { real = mrr; label = ym < "2027-01" ? "posição atual" : "mês atual"; }
+      else if (key < ym && pmHist[key] && typeof pmHist[key].mrr === "number") { real = pmHist[key].mrr; label = "registrado em " + pmDate(pmDay(pmHist[key].data)); }
+      const gap = Math.max(0, m.alvo[2] - (real !== null ? real : mrr));
+      return '<tr' + (i === idx ? ' class="pm-current"' : '') + '><th scope="row">' + m.nome + (i === idx ? '<small>' + (ym < "2027-01" ? "primeira meta" : ym > "2027-06" ? "meta final" : "mês atual") + '</small>' : '') + '</th>' +
+        cell(m.cons) + cell(m.alvo, "pm-target") + cell(m.agr) +
+        '<td>' + (real !== null ? '<b>' + pmMoney(real) + '</b><small>' + esc(label) + '</small>' : '<span class="pm-muted">' + (key < ym ? "Sem registro" : "—") + '</span>') + '</td>' +
+        '<td><b>' + (gap === 0 ? "Alcançada" : pmMoney(gap)) + '</b><small>' + (real !== null ? "diferença registrada" : key > ym ? "com o MRR de hoje" : "com o MRR atual") + '</small></td></tr>';
+    }).join("");
+    const counts = { A: 0, B: 0, C: 0 };
+    apt.forEach((c) => { const t = pmTier(c); if (t) counts[t.tier]++; });
+    return '<div class="pm-head"><div><span class="kicker">Receita recorrente · janeiro a junho de 2027</span><h3 id="pmGoalsTitle">Plano de metas 2027</h3></div><span class="pm-tag">' + (ym < "2027-01" ? "Começa em 04/01/2027" : ym > "2027-06" ? "Semestre encerrado" : esc(ref.nome) + " de 2027") + '</span></div>' +
+      '<div class="pm-summary">' +
+      '<div><span>MRR contratado real</span><strong>' + pmMoney(mrr) + '</strong><small>' + pmNum(contracted.length) + (contracted.length === 1 ? ' contrato mensal confirmado' : ' contratos mensais confirmados') + '</small></div>' +
+      '<div><span>Alvo de ' + esc(ref.nome.toLowerCase()) + '</span><strong>' + pmMoney(ref.alvo[2]) + '</strong><small>Motor: ' + esc(ref.motor) + '</small></div>' +
+      '<div><span>' + (mrr >= ref.alvo[2] ? "Acima da meta" : "Falta para o alvo") + '</span><strong>' + pmMoney(Math.abs(ref.alvo[2] - mrr)) + '</strong><small>' + p.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + '% do alvo alcançado</small></div>' +
+      '</div><div class="pm-progress" role="progressbar" aria-label="MRR contratado em relação ao alvo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.min(100, p).toFixed(1) + '"><span style="width:' + Math.min(100, p).toFixed(2) + '%"></span></div>' +
+      '<p class="pm-base"><b>Meta de base separada:</b> ' + pmNum(apt.length) + ' de exatamente ' + pmNum(target) + ' empresas aptas, de 04/01 a 04/07/2027. Esse número mede o tamanho da base; a base pesquisada pode ser maior. As três trilhas abaixo são metas de receita contratada.</p>' +
+      pmChart(mrr, ref) +
+      '<div class="pm-table-wrap" tabindex="0" role="region" aria-label="Tabela de metas mensais"><table class="pm-table"><caption>MRR acumulado no fim de cada mês. Valores em reais por mês.</caption><thead><tr><th scope="col">Mês de 2027</th><th scope="col">Conservadora</th><th scope="col" class="pm-target">Alvo</th><th scope="col">Agressiva</th><th scope="col">MRR real</th><th scope="col">Falta para o alvo</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<details class="pm-details" data-pm-detail="motors"><summary>Ver foco de cada mês</summary><ul class="pm-motors">' + PM_MONTHS.map((m) => '<li><b>' + m.nome + ':</b> ' + esc(m.motor) + '</li>').join("") + '</ul><p class="pm-note">As colunas de cada trilha mostram os novos contratos recorrentes e os sites previstos para o mês.</p></details>' +
+      '<p class="pm-note">Trilhas são estimativas do estudo de estratégia de vendas, sem garantia de resultado. O MRR real soma somente mensalidades com status contratada; propostas, valores em fechamento e vendas avulsas de sites ficam de fora.</p>' +
+      '<div class="pm-tier-summary"><b>Prioridade das empresas aptas</b>' + (pmTierStatus === "loading" ? '<span>Carregando…</span>' : ["A", "B", "C"].map((t) => '<button type="button" class="pm-tier pm-tier-' + t + ' pm-tier-btn" data-pm-filter="' + t + '">Tier ' + t + ' · ' + pmNum(counts[t]) + '</button>').join("")) + '</div>';
+  }
+
+  function pmAuto(a, e) {
+    const c = pmCompanies().get(String(e.id));
+    if (!c) return false;
+    if (a.tipo === "envio") return pmWasSent(c) || statusOf(c) === "fechada";
+    if (a.tipo === "contrato") return mrrContracted(c);
+    if (a.tipo === "followup") {
+      const f = pmFollow(c, pmToday());
+      if (statusOf(c) === "fechada" || c.retorno_cliente === true || retState(c) === "ok") return true;
+      return !!f && (f.kind === "ended" && /recusou/.test(f.reason || ""));
+    }
+    return false;
+  }
+  function pmSubKey(a, e) { return a.id + "|" + String(e.id); }
+  function pmActionDone(a) {
+    if (pmChecks[a.id]) return true;
+    const list = Array.isArray(a.empresas) ? a.empresas : [];
+    if (["envio", "followup", "contrato"].includes(a.tipo) && list.length) {
+      return list.every((e) => pmChecks[pmSubKey(a, e)] || pmAuto(a, e));
+    }
+    return false;
+  }
+
+  function pmWeekHtml() {
+    const head = '<div class="pm-head"><div><span class="kicker">Semana 1 · janeiro de 2027</span><h2 id="pmWeekTitle">Semana 04–10/01</h2></div>';
+    if (!pmPlan) return head + '</div><p class="pm-note" role="status">' + (pmPlanStatus === "error" ? 'Não foi possível carregar o plano da semana. <button type="button" class="btn btn-sm" data-pm-retry>Tentar novamente</button>' : 'Carregando o plano da semana…') + '</p>';
+    const acts = pmPlan.acoes;
+    const done = acts.filter(pmActionDone).length;
+    const props = acts.filter((a) => a.tipo === "envio").flatMap((a) => a.empresas || []);
+    const pendingProps = props.filter((e) => { const c = pmCompanies().get(String(e.id)); return c && !pmWasSent(c) && statusOf(c) !== "fechada"; });
+    const pendingSum = pendingProps.reduce((s, e) => { const c = pmCompanies().get(String(e.id)); return s + (c && typeof c.mensalidade_proposta === "number" ? c.mensalidade_proposta : 0); }, 0);
+    const follow = acts.filter((a) => a.tipo === "followup").flatMap((a) => a.empresas || []);
+    const weekStart = pmDay(pmPlan.inicio), weekEnd = pmDay(pmPlan.fim);
+    const sentWeek = STATE.companies.filter((c) => { const s = pmStart(c).d; return pmWasSent(c) && s !== null && s >= weekStart && s <= weekEnd; }).length;
+    let h = head + '<span class="pm-tag" aria-live="polite">' + done + ' de ' + acts.length + ' ações concluídas</span></div>';
+    h += '<div class="pm-progress" role="progressbar" aria-label="Progresso da semana" aria-valuemin="0" aria-valuemax="' + acts.length + '" aria-valuenow="' + done + '"><span style="width:' + (acts.length ? done / acts.length * 100 : 0).toFixed(1) + '%"></span></div>';
+    h += '<p class="pm-note">' + props.length + ' propostas prontas no estudo · ' + pendingProps.length + ' ainda não enviadas (' + pmMoney(pendingSum) + '/mês) · ' + follow.length + ' empresas para follow-up. Meta da semana: 48 novos envios ao Tier A e 1 a 2 fechamentos.</p>';
+    h += '<ol class="pm-week-days">' + Array.from({ length: 7 }, (_, i) => {
+      const d = weekStart + i, sh = pmShift(d);
+      const wd = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"][new Date(d * 86400000).getUTCDay()];
+      return '<li' + (d === pmToday() ? ' class="pm-now" aria-current="date"' : '') + '><b>' + wd + ' ' + pmIso(d).slice(8, 10) + '</b><span>' + sh.name + '</span></li>';
+    }).join("") + '</ol><ul class="pm-checks">';
+    acts.forEach((a) => {
+      const list = Array.isArray(a.empresas) ? a.empresas : [];
+      const ad = pmActionDone(a);
+      const sub = ["envio", "followup"].includes(a.tipo);
+      const id = "pm-check-" + a.id;
+      const subDone = sub ? list.filter((e) => pmChecks[a.id] || pmChecks[pmSubKey(a, e)] || pmAuto(a, e)).length : 0;
+      const d = pmDay(a.dia);
+      h += '<li class="pm-check' + (ad ? ' pm-done' : '') + '"><div class="pm-check-row"><input type="checkbox" id="' + esc(id) + '" data-pm-check="' + esc(a.id) + '"' + (ad ? ' checked' : '') + '><div class="pm-check-body"><label for="' + esc(id) + '"><b>' + esc(a.titulo) + '</b></label><span class="pm-when">' + (d !== null ? esc(pmDate(d).slice(0, 5)) : '') + '</span><p>' + esc(a.descricao || "") + '</p>';
+      if (a.tipo === "tier") h += '<div class="pm-actions"><button type="button" class="btn btn-sm" data-pm-filter="A">Ver empresas Tier A</button><span class="pm-note">' + sentWeek + ' empresas com envio registrado nesta semana.</span></div>';
+      else if (sub) {
+        h += '<details class="pm-details" data-pm-detail="' + esc(a.id) + '"><summary>' + subDone + ' de ' + list.length + ' empresas · ver lista</summary><ul class="pm-sublist">';
+        list.forEach((e, j) => {
+          const c = pmCompanies().get(String(e.id));
+          const auto = pmAuto(a, e);
+          const checked = !!pmChecks[a.id] || !!pmChecks[pmSubKey(a, e)] || auto;
+          const sid = "pm-sub-" + a.id + "-" + j;
+          let extra = "";
+          if (c && a.tipo === "envio" && typeof c.mensalidade_proposta === "number") extra += '<span>' + pmMoney(c.mensalidade_proposta) + '/mês</span>';
+          if (c && a.tipo === "followup") {
+            const f = pmFollow(c, pmToday());
+            if (f && f.kind === "due") extra += '<span>D' + f.step + (f.late ? ' · ' + f.late + (f.late === 1 ? ' dia' : ' dias') + ' de atraso' : ' · hoje') + '</span>';
+            else if (f && f.kind === "next") extra += '<span>D' + f.step + ' em ' + esc(pmDate(f.due).slice(0, 5)) + '</span>';
+          }
+          if (auto) extra += '<span class="pm-ok">Registrado nos dados</span>';
+          if (estBlocked.has(String(e.id))) extra += '<span class="pm-warn">Aguardar política interna da Sankyu</span>';
+          h += '<li><input type="checkbox" id="' + esc(sid) + '" data-pm-sub="' + esc(a.id) + '" data-pm-id="' + esc(e.id) + '" aria-label="' + esc("Concluído: " + (c ? c.name : e.nome || e.id)) + '"' + (checked ? ' checked' : '') + (auto ? ' disabled' : '') + '>' + pmLink(e) + extra + '</li>';
+        });
+        h += '</ul></details>';
+      } else if (list.length) h += '<div class="pm-links">' + list.map(pmLink).join("") + (list.length && list.every((e) => pmAuto(a, e)) ? '<span class="pm-ok">Registrado nos dados</span>' : '') + '</div>';
+      h += '</div></div></li>';
+    });
+    return h + '</ul><p class="pm-note">Marcações salvas somente neste navegador. Concluir um item não envia mensagem a nenhum cliente.</p>';
+  }
+
+  function pmTodayHtml() {
+    const today = pmToday(), iso = pmIso(today), sh = pmShift(today);
+    const sent = [];
+    const follow = [];
+    STATE.companies.forEach((c) => {
+      const st = pmStart(c);
+      if (pmWasSent(c) && st.d === today) sent.push(c);
+      const f = pmFollow(c, today);
+      if (f) follow.push(f);
+    });
+    const due = follow.filter((f) => f.kind === "due").sort((a, b) => (b.late - a.late) || String(a.c.name).localeCompare(String(b.c.name), "pt-BR"));
+    const next = follow.filter((f) => f.kind === "next").sort((a, b) => a.due - b.due || String(a.c.name).localeCompare(String(b.c.name), "pt-BR"));
+    const replied = follow.filter((f) => f.kind === "replied");
+    const nodate = follow.filter((f) => f.kind === "nodate");
+    const ended = follow.filter((f) => f.kind === "ended");
+    const finishedFollow = Object.entries(pmFu).filter(([k, v]) => pmDay(v) === today);
+    const goal = sh.before ? 0 : sh.goal;
+    let nextDay = null;
+    for (let i = 1; i <= 20; i++) {
+      const d = today + i, n = pmShift(d);
+      if (!n.before && n.goal > 0) { nextDay = d; break; }
+    }
+    const tierOrder = (c) => { const t = pmTier(c); return t ? t.tier : "Z"; };
+    const candidates = STATE.companies.filter((c) => kzApta(c) && tierOrder(c) === "A" && !pmWasSent(c) && statusOf(c) !== "fechada" && pmContact(c) && kzNorm(c.risco) !== "pendente" && !estBlocked.has(String(c.id)) && c.nao_contatar !== true)
+      .sort((a, b) => (Number(typeof b.mensalidade_proposta === "number") - Number(typeof a.mensalidade_proposta === "number")) || pmTier(b).score - pmTier(a).score);
+    const late = due.filter((f) => f.late > 0).length;
+    const blocked = (c) => estBlocked.has(String(c.id)) ? '<span class="pm-warn">Aguardar política interna da Sankyu</span>' : kzNorm(c.risco) === "pendente" ? '<span class="pm-warn">Pré-filtro de risco pendente</span>' : '';
+    const dueRow = (f) => {
+      const cd = PM_CADENCE[f.step];
+      const block = estBlocked.has(String(f.c.id));
+      return '<li><div class="pm-fu-main"><div>' + pmLink(f.c) + ' <span class="pm-step">D' + f.step + '</span> <span class="' + (f.late ? 'pm-late' : 'pm-warn') + '">' + (f.late ? f.late + (f.late === 1 ? ' dia de atraso' : ' dias de atraso') : 'Vence hoje') + '</span></div>' +
+        '<p>' + esc(cd.canal + " · " + cd.acao) + '</p><small>D0 em ' + esc(pmDate(f.start.d)) + (f.start.approx ? ' (data de referência do acompanhamento)' : '') + ' · previsto para ' + esc(pmDate(f.due)) + '</small>' + blocked(f.c) + '</div>' +
+        '<button type="button" class="btn btn-sm" data-pm-fu="' + esc(f.key) + '" aria-label="' + esc("Marcar D" + f.step + " como feito: " + f.c.name) + '"' + (block ? ' disabled' : '') + '>Marcar como feito</button></li>';
+    };
+    let h = '<div class="pm-head"><div><span class="kicker">' + esc(pmDate(today)) + ' · horário de Brasília</span><h2 id="pmTodayTitle">Hoje</h2></div><span class="pm-tag">' + esc(sh.name + " · " + (sh.before ? "Início dos envios em 05/01/2027" : sh.reason)) + '</span></div>';
+    h += '<div class="pm-summary"><div><span>Envios manuais de hoje</span><strong><span id="pmSentCount">' + sent.length + '</span> / ' + goal + '</strong><small>' + (goal ? (sent.length >= goal ? 'Meta diária atingida. Não ultrapassar 24 envios.' : 'Faltam ' + (goal - sent.length) + ' envios.') : sh.before ? 'Antes do início: 24 envios em cada dia de trabalho com clientes.' : esc(sh.reason)) + '</small><div class="pm-progress" role="progressbar" aria-label="Envios de hoje" aria-valuemin="0" aria-valuemax="' + Math.max(1, goal) + '" aria-valuenow="' + Math.min(sent.length, Math.max(1, goal)) + '"><span style="width:' + (goal ? Math.min(100, sent.length / goal * 100) : 0).toFixed(1) + '%"></span></div></div>' +
+      '<div><span>Follow-ups vencidos</span><strong>' + due.length + '</strong><small>' + late + ' em atraso · ' + (due.length - late) + ' vencem hoje · ' + finishedFollow.length + ' concluídos hoje neste aparelho</small></div>' +
+      '<div><span>Rotina em blocos</span><p class="pm-routine">' + esc(sh.before ? "Em 05/01 começam os envios manuais, com limite de 24 por dia." : sh.blocks) + '</p>' + (nextDay !== null ? '<small>Próximo dia de envio: ' + esc(pmDate(nextDay)) + ' · 24 envios</small>' : '') + '</div></div>';
+    h += '<div class="pm-cadence" aria-label="Cadência de follow-up"><b>Cadência</b><span>D0 primeiro envio</span>' + [2, 5, 9, 14, 30].map((s) => '<span>D' + s + ' · ' + due.filter((f) => f.step === s).length + ' vencidos</span>').join("") + '</div>';
+    h += '<h3 class="pm-subhead">Follow-ups vencidos</h3>';
+    if (due.length) {
+      h += '<ul class="pm-fu-list">' + due.slice(0, pmFollowCount).map(dueRow).join("") + '</ul>';
+      if (due.length > pmFollowCount) h += '<button type="button" class="btn btn-sm" data-pm-more>Mostrar mais ' + Math.min(20, due.length - pmFollowCount) + ' de ' + (due.length - pmFollowCount) + '</button>';
+    } else h += '<p class="pm-empty">Nenhum follow-up vencido hoje.' + (next.length ? ' O próximo vence em ' + esc(pmDate(next[0].due)) + '.' : '') + '</p>';
+    if (finishedFollow.length) {
+      h += '<details class="pm-details" data-pm-detail="fu-done"><summary>Follow-ups concluídos hoje (' + finishedFollow.length + ')</summary><ul class="pm-sublist">' + finishedFollow.map(([k]) => {
+        const parts = k.split("|");
+        return '<li>' + pmLink(parts[0]) + '<span>' + esc(parts[2] || "") + '</span><button type="button" class="btn btn-sm" data-pm-fu-undo="' + esc(k) + '">Desfazer</button></li>';
+      }).join("") + '</ul></details>';
+    }
+    if (replied.length) h += '<details class="pm-details" data-pm-detail="replied"><summary>Clientes que responderam · continuar a conversa (' + replied.length + ')</summary><ul class="pm-sublist">' + replied.map((f) => '<li>' + pmLink(f.c) + '<span>' + esc(f.c.proxima_acao || "Responder de forma personalizada; cadência automática pausada.") + '</span>' + blocked(f.c) + '</li>').join("") + '</ul></details>';
+    if (next.length) h += '<details class="pm-details" data-pm-detail="next"><summary>Próximos follow-ups (' + next.length + ')</summary><ul class="pm-sublist">' + next.slice(0, 50).map((f) => '<li>' + pmLink(f.c) + '<span>D' + f.step + ' em ' + esc(pmDate(f.due)) + '</span>' + (f.start.approx ? '<small>data de referência</small>' : '') + '</li>').join("") + '</ul>' + (next.length > 50 ? '<p class="pm-note">Mostrando os 50 mais próximos.</p>' : '') + '</details>';
+    if (nodate.length) h += '<details class="pm-details" data-pm-detail="nodate"><summary>Enviados sem data registrada (' + nodate.length + ')</summary><div class="pm-links">' + nodate.map((f) => pmLink(f.c)).join("") + '</div></details>';
+    if (ended.length) h += '<details class="pm-details" data-pm-detail="ended"><summary>Cadências encerradas (' + ended.length + ')</summary><ul class="pm-sublist">' + ended.map((f) => '<li>' + pmLink(f.c) + '<span>' + esc(f.reason) + '</span></li>').join("") + '</ul></details>';
+    h += '<details class="pm-details" data-pm-detail="suggest"><summary>Sugestões de primeiros envios · Tier A (' + pmNum(candidates.length) + ' aptas com contato e sem risco pendente)</summary><p class="pm-note">Propostas prontas primeiro, depois maior pontuação. Intercale WhatsApp e e-mail. Todo envio depende da autorização do Ricardo.</p><ol class="pm-suggest">' + candidates.slice(0, 24).map((c) => '<li>' + pmLink(c) + '<small>' + pmTier(c).score + '/100 · ' + esc(canalLabelSafe(c)) + '</small></li>').join("") + '</ol></details>';
+    if (sent.length) h += '<details class="pm-details" data-pm-detail="sent"><summary>Enviados hoje (' + sent.length + ')</summary><div class="pm-links">' + sent.map((c) => pmLink(c)).join("") + '</div></details>';
+    h += '<p class="pm-note">O contador considera um primeiro envio por empresa registrado hoje. Follow-ups aparecem a partir de D2; se mais de uma etapa atrasar, mostramos apenas a etapa atual. D30 vale somente para quem respondeu ou pediu para falar depois. Marcações de follow-up ficam neste navegador.</p>';
+    return h;
+  }
+  function canalLabelSafe(c) {
+    const k = canalDe(c);
+    if (k === "ambos") return "WhatsApp e e-mail";
+    if (k === "wa") return "WhatsApp";
+    if (k === "em") return "e-mail";
+    return pmContact(c) ? "contato registrado; conferir canal" : "sem contato";
+  }
+
+  function pmSet(host, html) {
+    if (!host || host._pmHtml === html) return;
+    const active = document.activeElement;
+    let focus = null;
+    if (active && host.contains(active)) {
+      if (active.id) focus = { id: active.id };
+      else {
+        const attrs = ["data-pm-goto", "data-pm-fu", "data-pm-filter", "data-pm-fu-undo", "data-pm-more"];
+        for (const a of attrs) if (active.hasAttribute(a)) { focus = { a, v: active.getAttribute(a) }; break; }
+        if (!focus && active.matches("details > summary")) focus = { detail: active.parentElement.dataset.pmDetail };
+      }
+    }
+    host.querySelectorAll("details[data-pm-detail]").forEach((d) => { if (d.open) pmOpen.add(d.dataset.pmDetail); else pmOpen.delete(d.dataset.pmDetail); });
+    host.innerHTML = html;
+    host._pmHtml = html;
+    host.querySelectorAll("details[data-pm-detail]").forEach((d) => { d.open = pmOpen.has(d.dataset.pmDetail); });
+    if (focus) {
+      let el = null;
+      if (focus.id) el = document.getElementById(focus.id);
+      else if (focus.a) el = Array.from(host.querySelectorAll("[" + focus.a + "]")).find((x) => x.getAttribute(focus.a) === focus.v);
+      else if (focus.detail) { const d = Array.from(host.querySelectorAll("details[data-pm-detail]")).find((x) => x.dataset.pmDetail === focus.detail); el = d && d.querySelector("summary"); }
+      if (el) el.focus({ preventScroll: true });
+    }
+  }
+
+  function pmEnsure() {
+    const rev = $("mrrPanel");
+    if (rev) {
+      let g = $("pmGoals");
+      if (!g || g.parentElement !== rev) {
+        if (g) g.remove();
+        g = document.createElement("div");
+        g.id = "pmGoals"; g.className = "pm-goals";
+        g.setAttribute("role", "region"); g.setAttribute("aria-labelledby", "pmGoalsTitle");
+        rev.appendChild(g);
+      }
+      const nav = document.querySelector("header nav");
+      if (nav && !$("pmNav")) {
+        const a = document.createElement("a"); a.id = "pmNav"; a.href = "#pmToday"; a.textContent = "Hoje";
+        nav.insertBefore(a, nav.firstChild);
+      }
+    }
+    if (!$("pmToday") && rev) {
+      const today = document.createElement("section");
+      today.id = "pmToday"; today.className = "ret-panel pm-panel"; today.setAttribute("aria-labelledby", "pmTodayTitle");
+      const week = document.createElement("section");
+      week.id = "pmWeek"; week.className = "ret-panel pm-panel"; week.setAttribute("aria-labelledby", "pmWeekTitle");
+      rev.insertAdjacentElement("afterend", week);
+      rev.insertAdjacentElement("afterend", today);
+    }
+    if (!$("pmTierFilter") && $("kzFilters")) {
+      const label = document.createElement("label");
+      label.htmlFor = "pmTierFilter";
+      label.innerHTML = 'Tier de prioridade<select id="pmTierFilter"><option value="">Todos</option><option value="A">Tier A · 72 a 100</option><option value="B">Tier B · 55 a 71</option><option value="C">Tier C · abaixo de 55</option></select>';
+      $("kzFilters").appendChild(label);
+    }
+  }
+
+  function pmFillFilter() {
+    const sel = $("pmTierFilter"); if (!sel || !STATE) return;
+    const n = { A: 0, B: 0, C: 0 };
+    STATE.companies.forEach((c) => { const t = pmTier(c); if (t) n[t.tier]++; });
+    const html = '<option value="">Todos</option>' + [["A", "72 a 100"], ["B", "55 a 71"], ["C", "abaixo de 55"]].map(([t, r]) => '<option value="' + t + '">Tier ' + t + ' · ' + r + ' (' + pmNum(n[t]) + ')</option>').join("");
+    if (sel._pmHtml !== html) { sel.innerHTML = html; sel._pmHtml = html; }
+    sel.value = pmFilter;
+  }
+
+  let pmRendering = false;
+  function pmRender() {
+    if (!STATE || !Array.isArray(STATE.companies) || pmRendering) return;
+    pmRendering = true;
+    try {
+      pmEnsure();
+      pmIndexState = null;
+      pmSet($("pmGoals"), pmGoalsHtml());
+      pmSet($("pmWeek"), pmWeekHtml());
+      pmSet($("pmToday"), pmTodayHtml());
+      pmFillFilter();
+      pmDecorate();
+    } finally { pmRendering = false; }
+  }
+
+  const pmOldMatch = kzMatch;
+  kzMatch = function (c) {
+    if (!pmOldMatch(c)) return false;
+    if (pmFilter) { const t = pmTier(c); return !!t && t.tier === pmFilter; }
+    return true;
+  };
+  const pmOldPipeline = renderPipeline;
+  renderPipeline = function () {
+    const r = pmOldPipeline.apply(this, arguments);
+    pmDecorate();
+    if ($("pmTierFilter")) $("pmTierFilter").value = pmFilter;
+    return r;
+  };
+  const pmOldClients = renderClients;
+  renderClients = function () { const r = pmOldClients.apply(this, arguments); pmDecorate(); return r; };
+  const pmOldGoto = gotoCompany;
+  gotoCompany = function (id) {
+    pmFilter = "";
+    if ($("pmTierFilter")) $("pmTierFilter").value = "";
+    return pmOldGoto.apply(this, arguments);
+  };
+  let pmTimer = null;
+  function pmSchedule() {
+    clearTimeout(pmTimer);
+    pmTimer = setTimeout(pmRender, 0);
+  }
+  const pmOldReceita = renderReceita;
+  renderReceita = function () {
+    const r = pmOldReceita.apply(this, arguments);
+    pmRender();
+    return r;
+  };
+
+  function pmLoad() {
+    if (pmLoading) return pmLoading;
+    const get = async (file) => {
+      const res = await fetch("data/" + file + "?v=" + PM_VERSION + "&t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    };
+    pmLoading = Promise.all([
+      get("tiers.json").then((d) => {
+        if (!d || typeof d !== "object" || Array.isArray(d)) throw new Error("Formato inválido");
+        pmTiers = Object.assign(Object.create(null), d); pmTierStatus = "ready"; pmCache = new WeakMap();
+      }).catch(() => { if (pmTierStatus !== "ready") pmTierStatus = "error"; }),
+      get("plano-semana.json").then((d) => {
+        if (!d || !Array.isArray(d.acoes)) throw new Error("Formato inválido");
+        pmPlan = d; pmPlanStatus = "ready";
+      }).catch(() => { if (pmPlanStatus !== "ready") pmPlanStatus = "error"; })
+    ]).then(() => {
+      pmLoading = null;
+      if (STATE) {
+        if (pmFilter) renderPipeline();
+        pmRender();
+        if (location.hash.startsWith("#co-")) {
+          const raw = location.hash.slice(4);
+          let id = raw; try { id = decodeURIComponent(raw); } catch (e) {}
+          if (!pmHashDone && pmCompanies().has(id)) { pmHashDone = true; gotoCompany(id); }
+        }
+      }
+    });
+    return pmLoading;
+  }
+  let pmHashDone = false;
+
+  pmEnsure();
+  document.addEventListener("change", (e) => {
+    const el = e.target;
+    if (!el || !STATE) return;
+    if (el.id === "pmTierFilter") {
+      pmFilter = el.value; kzPipePage = 1; renderPipeline(); return;
+    }
+    if (el.hasAttribute("data-pm-check")) {
+      const id = el.dataset.pmCheck;
+      const a = pmPlan && pmPlan.acoes.find((x) => x.id === id);
+      pmChecks[id] = el.checked;
+      if (!el.checked && a) {
+        (a.empresas || []).forEach((x) => { delete pmChecks[pmSubKey(a, x)]; });
+        if (pmActionDone(a)) showToast("Os dados atuais já registram esta ação como concluída.");
+      }
+      pmSave(PM_CHECK_KEY, pmChecks); pmRender(); return;
+    }
+    if (el.hasAttribute("data-pm-sub")) {
+      const a = pmPlan && pmPlan.acoes.find((x) => x.id === el.dataset.pmSub);
+      if (!a) return;
+      if (pmChecks[a.id]) {
+        (a.empresas || []).forEach((x) => { pmChecks[pmSubKey(a, x)] = true; });
+        delete pmChecks[a.id];
+      }
+      pmChecks[a.id + "|" + el.dataset.pmId] = el.checked;
+      pmSave(PM_CHECK_KEY, pmChecks); pmRender();
+    }
+  });
+  document.addEventListener("click", (e) => {
+    const target = e.target;
+    if (!target || !target.closest || !STATE) return;
+    const go = target.closest("[data-pm-goto]");
+    if (go) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault(); pmHashDone = true; gotoCompany(go.dataset.pmGoto); return;
+    }
+    const filter = target.closest("[data-pm-filter]");
+    if (filter) {
+      pmFilter = filter.dataset.pmFilter;
+      activeStage = "all"; activeStatus = "all"; retFilter = "all";
+      $("pipeSearch").value = ""; $("onlyCockpit").checked = false;
+      Object.keys(kzF).forEach((k) => { kzF[k] = ""; });
+      ["kzCity", "kzSector", "kzVerdict", "kzPrio", "kzProd", "kzStat"].forEach((s) => { if ($(s)) $(s).value = ""; });
+      kzPipePage = 1; renderPipeline(); pmFillFilter();
+      $("pipeline").scrollIntoView({ block: "start" });
+      return;
+    }
+    const fu = target.closest("[data-pm-fu]");
+    if (fu) { pmFu[fu.dataset.pmFu] = new Date().toISOString(); pmSave(PM_FU_KEY, pmFu); pmRender(); return; }
+    const undo = target.closest("[data-pm-fu-undo]");
+    if (undo) { delete pmFu[undo.dataset.pmFuUndo]; pmSave(PM_FU_KEY, pmFu); pmRender(); return; }
+    if (target.closest("[data-pm-more]")) { pmFollowCount += 20; pmRender(); return; }
+    if (target.closest("[data-pm-retry]")) { pmLoad(); return; }
+    if (target.closest("#btnRefresh")) pmLoad();
+    if (target.closest("[data-lancado], [data-desfazer], [data-kz-sent], [data-kz-undo], [data-ret-save], [data-ret-undo], #btnImportMarks")) pmSchedule();
+  });
+  window.addEventListener("storage", (e) => {
+    if ([PM_CHECK_KEY, PM_FU_KEY].includes(e.key) || e.key === null) {
+      pmChecks = pmRead(PM_CHECK_KEY); pmFu = pmRead(PM_FU_KEY); pmRender();
+    } else if (e.key === MARKS_KEY || e.key === RET_LOCAL_KEY) {
+      try {
+        if (e.key === MARKS_KEY) MARKS = JSON.parse(e.newValue || "{}") || {};
+        if (e.key === RET_LOCAL_KEY) RET_LOCAL = JSON.parse(e.newValue || "{}") || {};
+      } catch (err) {}
+      pmRender();
+    }
+  });
+  let pmLastDay = pmToday();
+  setInterval(() => { if (pmToday() !== pmLastDay) { pmLastDay = pmToday(); pmRender(); } }, 30000);
+  const pmMobile = window.matchMedia("(max-width: 640px)");
+  if (pmMobile.addEventListener) pmMobile.addEventListener("change", pmRender);
+  window.__planoMetas = () => {
+    const counts = { A: 0, B: 0, C: 0 }, contact = { A: 0, B: 0, C: 0 };
+    if (STATE) STATE.companies.forEach((c) => { const t = pmTier(c); if (t) { counts[t.tier]++; if (pmContact(c)) contact[t.tier]++; } });
+    return { counts, contact, tiers: pmTierStatus, plano: pmPlanStatus, mrr: STATE ? STATE.companies.filter(mrrContracted).reduce((a, c) => a + c.mensalidade, 0) : null };
+  };
+  pmRender();
+  pmLoad();
 })();
