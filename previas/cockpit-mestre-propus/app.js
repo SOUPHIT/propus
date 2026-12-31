@@ -846,7 +846,7 @@
   function entregasHtml(c) {
     const list = Array.isArray(c.entregas) ? c.entregas : [];
     if (!list.length) return "<span style=\"color:var(--dim)\">" + (c.stage === "evitada" ? "Evitada · sem entrega" : "Sem prévia publicada") + "</span>";
-    return "<div class=\"cl-links\">" + list.map((e) => "<a class=\"btn btn-sm\" href=\"" + esc(e.url) + "\" target=\"_blank\" rel=\"noopener\">" + esc(e.tipo) + "</a>").join("") + "</div>";
+    return "<div class=\"cl-links\">" + list.map((e) => e.url ? "<a class=\"btn btn-sm\" href=\"" + esc(e.url) + "\" target=\"_blank\" rel=\"noopener\">" + esc(e.tipo) + "</a>" : "<span class=\"btn btn-sm\" style=\"cursor:default;opacity:.85\" title=\"Arquivo guardado na pasta interna da Propus\">" + esc(e.tipo) + "</span>").join("") + "</div>";
   }
 
   // ===== v1.6: veredito =====
