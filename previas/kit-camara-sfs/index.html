@@ -148,6 +148,178 @@ header.nav .logo{background:linear-gradient(120deg,#0b2540,#1f7a72)}
 .chart{overflow-x:auto}
 @media (max-width:700px){.chart svg.ch{min-width:640px}}
 </style>
+<style id="v3-diferenciais">
+/* ===== v3 diferenciais ===== */
+#diferenciais{scroll-margin-top:12px}
+#diferenciais .dif{border:1px solid rgba(15,61,82,.14);border-radius:28px;padding:clamp(18px,4vw,48px);background:radial-gradient(rgba(15,61,82,.055) 1px,transparent 1px) 0 0/18px 18px,radial-gradient(700px 420px at 100% 0%,rgba(95,189,176,.25),transparent 70%),radial-gradient(600px 400px at 0% 45%,rgba(217,164,65,.15),transparent 70%),linear-gradient(155deg,#f4f1e6,#e5f0ed 55%,#e4edf1);box-shadow:0 18px 50px rgba(11,37,64,.08)}
+#diferenciais .dif-head{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:end;margin-bottom:30px}
+#diferenciais h2{margin-bottom:.35em}
+#diferenciais .lead{margin:0;max-width:62ch}
+#diferenciais .dif-save{background:linear-gradient(125deg,#0b2540,#0f3d52 65%,#155c5b);color:#fffdf8;border-radius:20px;padding:22px 24px;border-bottom:3px solid var(--gold)}
+#diferenciais .dif-save b{display:block;font-family:Lora,Georgia,serif;font-size:clamp(1.65rem,1.3rem + 1vw,2.15rem);line-height:1.15;color:#f6d99f;font-weight:600}
+#diferenciais .dif-save p{margin:8px 0 0;font-size:.95rem;line-height:1.5;color:#fffdf8}
+#diferenciais .dif-sub{font-size:clamp(1.4rem,1.15rem + .8vw,1.9rem);line-height:1.2;margin:0 0 10px;color:var(--navy)}
+#diferenciais .dif-intro{max-width:68ch;color:#33495b;margin:0 0 20px}
+#diferenciais .dif-block{margin-top:48px}
+#diferenciais .dif-pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+#diferenciais .dif-pills button,#diferenciais .dif-options button{font:inherit;font-size:.95rem;font-weight:600;min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid rgba(15,61,82,.3);background:#fffdf8;color:var(--petrol);cursor:pointer;transition:background-color .2s,color .2s,transform .2s}
+#diferenciais .dif-pills button:hover,#diferenciais .dif-options button:hover{border-color:var(--petrol);transform:translateY(-1px)}
+#diferenciais .dif-pills button[aria-pressed=true],#diferenciais .dif-options button[aria-pressed=true]{background:#0f3d52;border-color:#0f3d52;color:#fffdf8;box-shadow:inset 0 -3px 0 var(--gold)}
+#diferenciais table.dif-table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;border:1px solid rgba(15,61,82,.18);border-radius:18px;overflow:hidden;background:#fffdf8;font-size:.95rem;line-height:1.45}
+#diferenciais .dif-table col.c1{width:25%}
+#diferenciais .dif-table col.c2{width:34%}
+#diferenciais .dif-table col.c3{width:41%}
+#diferenciais .dif-table th,#diferenciais .dif-table td{padding:15px 16px;vertical-align:top;border-bottom:1px solid rgba(11,37,64,.1);overflow-wrap:anywhere}
+#diferenciais .dif-table thead th{background:#e6eeed;color:var(--navy);vertical-align:middle;font-size:1rem}
+#diferenciais .dif-table thead th.dif-kit{background:linear-gradient(120deg,#0b2540,#0f3d52);color:#fffdf8;font-family:Lora,Georgia,serif;font-size:1.15rem}
+#diferenciais .dif-table tbody th{background:#fffdf8;color:var(--navy);font-weight:650}
+#diferenciais .dif-table tbody td{background:#fffdf8;color:#263c4e}
+#diferenciais .dif-table tbody tr:nth-child(even) th,#diferenciais .dif-table tbody tr:nth-child(even) td{background:#f6f4ec}
+#diferenciais .dif-table tbody td.dif-kit{background:#e6f3f0!important;color:#102d36}
+#diferenciais .dif-table tbody tr:last-child>*{border-bottom:0}
+#diferenciais .dif-table tr[hidden]{display:none!important}
+#diferenciais .dif-line{display:flex;gap:9px;align-items:flex-start}
+#diferenciais .dif-note{font-size:.88rem}
+#diferenciais .dif-extra{display:block;margin-top:4px;font-size:.88rem;color:#3d5160}
+#diferenciais .sym{flex:0 0 23px;width:23px;height:23px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:800;line-height:1;margin-top:-1px}
+#diferenciais .sym.y{background:#d3ece5;color:#0b5148}
+#diferenciais .sym.n{background:#ece9e1;color:#465a6b}
+#diferenciais .sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#diferenciais .dif-foot{font-size:.88rem;line-height:1.6;color:#3d5160;margin:12px 0 0;max-width:none}
+#diferenciais .dif-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+#diferenciais .dif-card{position:relative;background:linear-gradient(170deg,#fffdf8,#f3f0e6);border:1px solid rgba(15,61,82,.13);border-radius:18px;padding:20px 18px;transition:transform .2s,box-shadow .2s}
+#diferenciais .dif-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(11,37,64,.1)}
+#diferenciais .dif-num{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+#diferenciais .dif-num span{font-family:Lora,Georgia,serif;font-weight:600;color:#fffdf8;background:#0f3d52;border-radius:12px;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center}
+#diferenciais .dif-num small{color:#754a0c;font-size:.88rem;font-weight:700;text-align:right;margin-left:8px}
+#diferenciais .dif-card h4{font-family:Lora,Georgia,serif;font-size:1.15rem;line-height:1.25;margin:0 0 10px;color:var(--petrol);font-weight:600}
+#diferenciais .dif-card p{font-size:.95rem;line-height:1.55;margin:0;color:#263c4e}
+#diferenciais .dif-plan{background:linear-gradient(135deg,#0b2540 0%,#0f3d52 62%,#155956 100%);background-color:#0f3d52;color:#fffdf8;border-radius:24px;padding:clamp(18px,3.5vw,36px);position:relative;overflow:hidden}
+#diferenciais .dif-plan::before{content:"";position:absolute;width:360px;height:360px;border-radius:50%;border:1px solid rgba(246,217,159,.22);box-shadow:0 0 0 45px rgba(95,189,176,.05),0 0 0 90px rgba(95,189,176,.04);right:-150px;top:-180px;pointer-events:none;animation:difDrift 18s ease-in-out infinite alternate}
+@keyframes difDrift{from{transform:translate(0,0)}to{transform:translate(-40px,30px)}}
+#diferenciais .dif-plan>*{position:relative}
+#diferenciais .dif-plan h3{color:#fffdf8}
+#diferenciais .dif-plan .dif-intro{color:#e5eeee}
+#diferenciais .dif-controls{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px;margin:22px 0}
+#diferenciais .dif-ctrl{border:0;padding:0;margin:0;min-width:0}
+#diferenciais .dif-ctrl legend{font-weight:700;margin-bottom:10px;padding:0;color:#f6d99f;font-size:1rem}
+#diferenciais .dif-options{display:flex;flex-wrap:wrap;gap:8px}
+#diferenciais .dif-plan :focus-visible{outline-color:#f6d99f}
+#diferenciais .dif-plan .dif-options button{background:rgba(255,253,248,.06);color:#fffdf8;border-color:rgba(255,253,248,.45)}
+#diferenciais .dif-plan .dif-options button[aria-pressed=true]{background:linear-gradient(120deg,#e2b25a,#d29a3a);border-color:#e2b25a;color:#1d2a1f;box-shadow:none}
+#diferenciais .dif-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+#diferenciais .dif-stats div{background:rgba(255,253,248,.09);border:1px solid rgba(255,253,248,.18);border-radius:14px;padding:13px 15px}
+#diferenciais .dif-stats b{display:block;font-family:Lora,Georgia,serif;font-size:1.65rem;line-height:1.2;color:#f6d99f;font-variant-numeric:tabular-nums}
+#diferenciais .dif-stats span{font-size:.88rem;line-height:1.4;display:block;color:#eef4f2;margin-top:3px}
+#diferenciais .dif-result{display:grid;grid-template-columns:1.45fr 1fr;gap:16px}
+#diferenciais .dif-paper{background:#fffdf8;color:var(--ink);border-radius:18px;padding:20px;min-width:0}
+#diferenciais .dif-paper h4{margin:0 0 14px;font-family:Lora,Georgia,serif;font-size:1.15rem;color:var(--navy);font-weight:600}
+#diferenciais .dif-areas{list-style:none;margin:0;padding:0}
+#diferenciais .dif-areas li{padding:11px 0;border-bottom:1px solid rgba(11,37,64,.1)}
+#diferenciais .dif-areas li:first-child{padding-top:0}
+#diferenciais .dif-areas li:last-child{border:0;padding-bottom:0}
+#diferenciais .dif-area-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-weight:600;font-size:.95rem;line-height:1.4}
+#diferenciais .dif-area-top strong{white-space:nowrap;color:var(--petrol);font-variant-numeric:tabular-nums}
+#diferenciais .dif-track{height:9px;background:#e8e8df;border-radius:99px;overflow:hidden;margin:7px 0 5px}
+#diferenciais .dif-track i{display:block;height:100%;border-radius:99px;background:#0f3d52;transform-origin:left center}
+#diferenciais .dif-areas li:nth-child(2) .dif-track i{background:#1f7a72}
+#diferenciais .dif-areas li:nth-child(3) .dif-track i{background:#8a5a12}
+#diferenciais .dif-areas li:nth-child(4) .dif-track i{background:#3d6286}
+#diferenciais .dif-meta{display:block;font-size:.88rem;color:#3d5160;line-height:1.45}
+#diferenciais .dif-steps{margin:0;padding:0;list-style:none;counter-reset:difstep}
+#diferenciais .dif-steps li{counter-increment:difstep;display:grid;grid-template-columns:28px 1fr;gap:10px;margin:0 0 15px;font-size:.95rem;line-height:1.5}
+#diferenciais .dif-steps li:last-child{margin-bottom:0}
+#diferenciais .dif-steps li::before{content:counter(difstep);width:28px;height:28px;border-radius:50%;background:#e6f1ef;color:#0f3d52;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.88rem}
+#diferenciais .dif-plan-note{font-size:.88rem;line-height:1.6;color:#e5eeee;margin:16px 0 0}
+#diferenciais .dif-choice{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#diferenciais .dif-choice div{padding:20px;border-radius:18px;background:rgba(255,253,248,.9);border:1px solid rgba(15,61,82,.13)}
+#diferenciais .dif-choice div:last-child{background:linear-gradient(145deg,#fffaf0,#f5e8cc);border-color:rgba(138,90,18,.28)}
+#diferenciais .dif-choice h4{font-family:Lora,Georgia,serif;margin:0 0 8px;font-size:1.15rem;color:var(--petrol);font-weight:600}
+#diferenciais .dif-choice p{margin:0;font-size:.95rem;color:#263c4e;line-height:1.6}
+#diferenciais .dif-end{margin-top:20px}
+#diferenciais .dif-end .cta{margin-top:0}
+#diferenciais .dif-end p{font-size:.88rem;color:#3d5160;margin:12px 0 0}
+#diferenciais .dif-anim{animation:difIn .28s ease-out both}
+@keyframes difIn{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(max-width:1000px){#diferenciais .dif-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){
+#diferenciais .dif{border-radius:20px;padding:22px 12px}
+#diferenciais .dif h2,#diferenciais .dif-sub{padding:0 4px}
+#diferenciais .dif-head,#diferenciais .dif-result,#diferenciais .dif-choice{grid-template-columns:1fr}
+#diferenciais .dif-head{gap:18px}
+#diferenciais .lead,#diferenciais .dif-intro{max-width:100%}
+#diferenciais .dif-block{margin-top:38px}
+#diferenciais .dif-pills button{padding:8px 12px;font-size:.9rem}
+#diferenciais table.dif-table{display:block;border:0;background:transparent;overflow:visible;border-radius:0}
+#diferenciais .dif-table colgroup{display:none}
+#diferenciais .dif-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+#diferenciais .dif-table tbody{display:block}
+#diferenciais .dif-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);margin-bottom:10px;border:1px solid rgba(15,61,82,.16);border-radius:14px;overflow:hidden;background:#fffdf8}
+#diferenciais .dif-table th,#diferenciais .dif-table td{display:block;padding:11px 10px;border:0;overflow-wrap:normal;font-size:.9rem}
+#diferenciais .dif-table tbody th{grid-column:1/-1;border-bottom:1px solid rgba(11,37,64,.1);font-size:.96rem}
+#diferenciais .dif-table tbody td::before{content:attr(data-label);display:block;font-size:.88rem;font-weight:700;color:#3d5160;margin-bottom:7px}
+#diferenciais .dif-table tbody td.dif-kit::before{color:#0f3d52}
+#diferenciais .dif-line{gap:6px}
+#diferenciais .sym{flex-basis:20px;width:20px;height:20px;font-size:.78rem}
+#diferenciais .dif-cards{grid-template-columns:1fr}
+#diferenciais .dif-card{padding:17px}
+#diferenciais .dif-num{justify-content:flex-start;margin-bottom:8px}
+#diferenciais .dif-plan{padding:20px 12px;border-radius:18px}
+#diferenciais .dif-controls{grid-template-columns:1fr;gap:16px}
+#diferenciais .dif-options button{flex:1 1 auto;padding:8px 10px}
+#diferenciais .dif-stats{gap:6px}
+#diferenciais .dif-stats div{padding:10px 8px}
+#diferenciais .dif-stats b{font-size:1.3rem}
+#diferenciais .dif-paper{padding:16px 12px}
+#diferenciais .dif-end .btn{width:100%}
+}
+@media(max-width:360px){
+#diferenciais .dif-table tbody tr{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+#diferenciais *,#diferenciais *::before,#diferenciais *::after{animation:none!important;transition:none!important}
+#diferenciais .dif-card:hover,#diferenciais button:hover{transform:none!important}
+}
+</style>
+<style id="v3-kaizen">
+#diferenciais a.dif-link{color:#0b5148;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#diferenciais .dif-track i{min-width:0}
+#diferenciais .dif-controls{gap:14px 26px}
+@media(max-width:760px){
+ #diferenciais .dif-save{padding:17px 18px}
+ #diferenciais .dif-save b{font-size:1.55rem}
+ #diferenciais .dif-pills{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ #diferenciais .dif-pills button{border-radius:14px;padding:7px 8px;line-height:1.25;font-size:.88rem}
+ #diferenciais .dif-table tbody tr{display:block;margin-bottom:8px}
+ #diferenciais .dif-table th,#diferenciais .dif-table td{display:block;padding:8px 12px;line-height:1.45}
+ #diferenciais .dif-table tbody th{padding-top:9px;padding-bottom:7px;border-bottom:0}
+ #diferenciais .dif-table tbody td::before{display:inline;content:attr(data-label) ": ";margin:0 4px 0 0}
+ #diferenciais .dif-table .dif-line{display:inline}
+ #diferenciais .dif-table .sym{display:inline-flex;vertical-align:-3px;margin:0 4px 0 0}
+ #diferenciais .dif-table .dif-extra{display:inline;margin:0}
+ #diferenciais .dif-table .dif-extra::before{content:" — "}
+ #diferenciais .dif-plan{padding:20px 12px}
+ #diferenciais .dif-plan h3,#diferenciais .dif-plan{padding-left:12px;padding-right:12px}
+ #diferenciais .dif-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #diferenciais .dif-stats span{font-size:.88rem}
+ #diferenciais .dif-card{padding:15px}
+}
+@media(max-width:360px){
+ #diferenciais .dif-stats{grid-template-columns:1fr}
+ #diferenciais .dif-stats div{display:flex;align-items:center;gap:10px}
+}
+</style>
+<style id="v3-polish">
+#dif-more{display:none}
+@media(max-width:760px){
+ #diferenciais.dif-collapsed .dif-table tbody tr:nth-child(n+10){display:none!important}
+ #diferenciais #dif-more{display:flex;width:100%;margin-top:2px}
+ #diferenciais .dif-options[data-dif-group=mode],#diferenciais .dif-options[data-dif-group=phase]{display:grid;grid-template-columns:1fr 1fr}
+ #diferenciais .dif-options button{padding:8px 6px;line-height:1.3}
+ #diferenciais .dif-stats{grid-template-columns:1fr 1.25fr 1fr}
+ #diferenciais .dif-stats b{font-size:1.25rem;white-space:nowrap}
+}
+</style>
 <style id="propus-shield-v1-css">body{-webkit-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable]{-webkit-user-select:text;user-select:text}img{-webkit-user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EPROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important}@media print{body>*{display:none!important}body::before{content:"MATERIAL PROTEGIDO · © 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida."!important;display:block!important;padding:48px;font:600 16px/1.6 system-ui,sans-serif;color:#111;text-align:center}}</style>
 </head>
 <body>
@@ -155,7 +327,7 @@ header.nav .logo{background:linear-gradient(120deg,#0b2540,#1f7a72)}
 <div class="propus-shield-wm" aria-hidden="true"></div>
 <header class="nav">
   <a class="logo" href="#topo" aria-label="Propus"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAwIiBoZWlnaHQ9IjEwMDAiIHZpZXdCb3g9IjAgMCAzMjAwIDEwMDAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZ2giIHgxPSIxMjAiIHkxPSI0NDAiIHgyPSI0NDAiIHkyPSI4MCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzI1NjNFQiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzIyRDNFRSIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0ib2giIGN4PSIwLjM1IiBjeT0iMC4zMiIgcj0iMC43NSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRjRDRTdBIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRTJCMDRBIi8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTQxLjU3LDIzMy4xOSkgc2NhbGUoMS4wNDIyNSkiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwLjU1LDApIHNrZXdYKC05KSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTI2LjAwLDAuMDApIj4KPHBhdGggZD0iTTE0Niw0MTQgVjk4IEgzMTYgQTEwMiwxMDIgMCAwIDEgMzE2LDMwMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2doKSIgc3Ryb2tlLXdpZHRoPSI3NiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjwvZz48L2c+PGNpcmNsZSBjeD0iMTk3LjcxIiBjeT0iMzAyLjAwIiByPSIzMCIgZmlsbD0idXJsKCNvaCkiLz48L2c+PHBhdGggZD0iTTExNzcuMDM0ODAwMDAwMDAwMSA1NjAuNjMwMDAwMDAwMDAwMVY1MDcuNzRIMTIzNy44Nzk4MDAwMDAwMDAyUTEyNTYuMzY5OCA1MDcuNzQgMTI2OS4wNTQ4IDUwMC40MzAwMDAwMDAwMDAwNlExMjgxLjczOTggNDkzLjEyMDAwMDAwMDAwMDA2IDEyODguNTEyMyA0ODAuMjJRMTI5NS4yODQ4MDAwMDAwMDAxIDQ2Ny4zMjAwMDAwMDAwMDAwNSAxMjk1LjI4NDgwMDAwMDAwMDEgNDUwLjc2NTAwMDAwMDAwMDA0UTEyOTUuMjg0ODAwMDAwMDAwMSA0MzMuNzgwMDAwMDAwMDAwMSAxMjg4LjUxMjMgNDIwLjg4MDAwMDAwMDAwMDA1UTEyODEuNzM5OCA0MDcuOTggMTI2OS4wNTQ4IDQwMC44ODUwMDAwMDAwMDAwNVExMjU2LjM2OTggMzkzLjc5MDAwMDAwMDAwMDEgMTIzNy44Nzk4MDAwMDAwMDAyIDM5My43OTAwMDAwMDAwMDAxSDExNzcuMDM0ODAwMDAwMDAwMVYzNDAuOTAwMDAwMDAwMDAwMDNIMTIzMi45MzQ4UTEyNzIuNDk0OCAzNDAuOTAwMDAwMDAwMDAwMDMgMTMwMC4yMjk4IDM1My44MDAwMDAwMDAwMDAwN1ExMzI3Ljk2NDggMzY2LjcwMDAwMDAwMDAwMDA1IDEzNDIuNTg0OCAzOTAuNTY1MDAwMDAwMDAwMDVRMTM1Ny4yMDQ4IDQxNC40MzAwMDAwMDAwMDAwNiAxMzU3LjIwNDggNDQ3LjMyNTAwMDAwMDAwMDA1VjQ1NC4yMDUwMDAwMDAwMDAwNFExMzU3LjIwNDggNDg2LjY3MDAwMDAwMDAwMDEgMTM0Mi41ODQ4IDUxMC42NDI1MDAwMDAwMDAwNFExMzI3Ljk2NDggNTM0LjYxNSAxMzAwLjIyOTggNTQ3LjYyMjUwMDAwMDAwMDFRMTI3Mi40OTQ4IDU2MC42MzAwMDAwMDAwMDAxIDEyMzIuOTM0OCA1NjAuNjMwMDAwMDAwMDAwMVpNMTEyNC41NzQ4IDY1Ni45NVYzNDAuOTAwMDAwMDAwMDAwMDNIMTE4NS42MzQ4VjY1Ni45NVpNMTM4OS44ODQ4IDY1Ni45NVY0MjMuNDYwMDAwMDAwMDAwMDRIMTQzNy4xODQ4VjUyMi4zNkgxNDM1Ljg5NDhRMTQzNS44OTQ4IDQ3Mi4yNjUwMDAwMDAwMDAwNCAxNDU3LjM5NDggNDQ2LjM1NzUwMDAwMDAwMDFRMTQ3OC44OTQ4IDQyMC40NTAwMDAwMDAwMDAwNSAxNTIwLjYwNDggNDIwLjQ1MDAwMDAwMDAwMDA1SDE1MjkuMjA0OFY0NzIuNDhIMTUxMi44NjQ4UTE0ODIuNTQ5OCA0NzIuNDggMTQ2Ni4xMDIzIDQ4OC43MTI1MDAwMDAwMDAwM1ExNDQ5LjY1NDggNTA0Ljk0NTAwMDAwMDAwMDA1IDE0NDkuNjU0OCA1MzUuNDc1VjY1Ni45NVpNMTY3MS43NDk3OTk5OTk5OTk4IDY2NS4xMlExNjQxLjAwNDggNjY1LjEyIDE2MTcuMzU0OCA2NTUuMjNRMTU5My43MDQ4IDY0NS4zNCAxNTc3LjM2NDc5OTk5OTk5OTggNjI4LjQ2MjUwMDAwMDAwMDFRMTU2MS4wMjQ4IDYxMS41ODUgMTU1Mi42Mzk4IDU5MC4wODVRMTU0NC4yNTQ4IDU2OC41ODUgMTU0NC4yNTQ4IDU0NS4xNTAwMDAwMDAwMDAxVjUzNi4xMlExNTQ0LjI1NDggNTEyLjI1NTAwMDAwMDAwMDEgMTU1Mi45NjIzIDQ5MC40MzI1MDAwMDAwMDAwNlExNTYxLjY2OTggNDY4LjYxIDE1NzguMjI0OCA0NTEuNzMyNVExNTk0Ljc3OTggNDM0Ljg1NSAxNjE4LjQyOTggNDI1LjA3MjUwMDAwMDAwMDA1UTE2NDIuMDc5OCA0MTUuMjkwMDAwMDAwMDAwMSAxNjcxLjc0OTc5OTk5OTk5OTggNDE1LjI5MDAwMDAwMDAwMDFRMTcwMS42MzQ3OTk5OTk5OTk4IDQxNS4yOTAwMDAwMDAwMDAxIDE3MjUuMTc3Mjk5OTk5OTk5OCA0MjUuMDcyNTAwMDAwMDAwMDVRMTc0OC43MTk3OTk5OTk5OTk5IDQzNC44NTUgMTc2NS4yNzQ4IDQ1MS43MzI1UTE3ODEuODI5OCA0NjguNjEgMTc5MC41MzczIDQ5MC40MzI1MDAwMDAwMDAwNlExNzk5LjI0NDggNTEyLjI1NTAwMDAwMDAwMDEgMTc5OS4yNDQ4IDUzNi4xMlY1NDUuMTUwMDAwMDAwMDAwMVExNzk5LjI0NDggNTY4LjU4NSAxNzkwLjg1OTggNTkwLjA4NVExNzgyLjQ3NDggNjExLjU4NSAxNzY2LjEzNDc5OTk5OTk5OTggNjI4LjQ2MjUwMDAwMDAwMDFRMTc0OS43OTQ4IDY0NS4zNCAxNzI2LjE0NDggNjU1LjIzUTE3MDIuNDk0OCA2NjUuMTIgMTY3MS43NDk3OTk5OTk5OTk4IDY2NS4xMlpNMTY3MS43NDk3OTk5OTk5OTk4IDYxMy45NVExNjkzLjY3OTggNjEzLjk1IDE3MDguNzI5Nzk5OTk5OTk5OCA2MDQuMzgyNVExNzIzLjc3OTc5OTk5OTk5OTggNTk0LjgxNSAxNzMxLjYyNzI5OTk5OTk5OTkgNTc4LjE1MjVRMTczOS40NzQ4IDU2MS40OSAxNzM5LjQ3NDggNTQwLjYzNVExNzM5LjQ3NDggNTE5LjEzNSAxNzMxLjQxMjMgNTAyLjQ3MjVRMTcyMy4zNDk4IDQ4NS44MTAwMDAwMDAwMDAwNiAxNzA4LjE5MjMgNDc2LjEzNTAwMDAwMDAwMDA1UTE2OTMuMDM0OCA0NjYuNDYwMDAwMDAwMDAwMDQgMTY3MS43NDk3OTk5OTk5OTk4IDQ2Ni40NjAwMDAwMDAwMDAwNFExNjUwLjY3OTggNDY2LjQ2MDAwMDAwMDAwMDA0IDE2MzUuNDE0OCA0NzYuMTM1MDAwMDAwMDAwMDVRMTYyMC4xNDk4IDQ4NS44MTAwMDAwMDAwMDAwNiAxNjEyLjA4NzMgNTAyLjQ3MjVRMTYwNC4wMjQ4IDUxOS4xMzUgMTYwNC4wMjQ4IDU0MC42MzVRMTYwNC4wMjQ4IDU2MS40OSAxNjExLjg3MjMgNTc4LjE1MjVRMTYxOS43MTk3OTk5OTk5OTk5IDU5NC44MTUgMTYzNC44NzcyOTk5OTk5OTk5IDYwNC4zODI1UTE2NTAuMDM0OCA2MTMuOTUgMTY3MS43NDk3OTk5OTk5OTk4IDYxMy45NVpNMTg0My4xMDQ4IDc0Mi45NVY0MjMuNDYwMDAwMDAwMDAwMDRIMTg5MC40MDQ4VjUyNC4yOTUwMDAwMDAwMDAxTDE4ODMuMDk0OCA1MjMuODY1UTE4ODQuODE0OCA0ODcuOTYwMDAwMDAwMDAwMDQgMTg5Ny45Mjk4MDAwMDAwMDAxIDQ2My45ODc1MDAwMDAwMDAwN1ExOTExLjA0NDgwMDAwMDAwMDEgNDQwLjAxNTAwMDAwMDAwMDA0IDE5MzIuOTc0OCA0MjguMDgyNTAwMDAwMDAwMVExOTU0LjkwNDggNDE2LjE1MDAwMDAwMDAwMDEgMTk4MS45OTQ4IDQxNi4xNTAwMDAwMDAwMDAxUTIwMDYuNzE5OCA0MTYuMTUwMDAwMDAwMDAwMSAyMDI2LjgyMjMgNDI1LjI4NzUwMDAwMDAwMDFRMjA0Ni45MjQ4IDQzNC40MjUwMDAwMDAwMDAwNyAyMDYxLjMyOTggNDUwLjY1NzVRMjA3NS43MzQ4IDQ2Ni44OTAwMDAwMDAwMDAwNCAyMDgzLjM2NzMgNDg4LjYwNVEyMDkwLjk5OTggNTEwLjMyMDAwMDAwMDAwMDA1IDIwOTAuOTk5OCA1MzUuNDc1VjU0NC41MDUwMDAwMDAwMDAxUTIwOTAuOTk5OCA1NjkuNjYwMDAwMDAwMDAwMSAyMDgzLjQ3NDggNTkxLjQ4MjUwMDAwMDAwMDFRMjA3NS45NDk4IDYxMy4zMDUwMDAwMDAwMDAxIDIwNjEuNjUyMjk5OTk5OTk5NyA2MjkuNzUyNVEyMDQ3LjM1NDggNjQ2LjIgMjAyNy4xNDQ4IDY1NS40NDVRMjAwNi45MzQ4IDY2NC42OSAxOTgxLjc3OTggNjY0LjY5UTE5NTUuNzY0OCA2NjQuNjkgMTkzNC4wNDk4IDY1My44MzI1UTE5MTIuMzM0OCA2NDIuOTc1IDE4OTguODk3MyA2MTkuODYyNVExODg1LjQ1OTggNTk2Ljc1IDE4ODMuOTU0OCA1NjAuNDE1MDAwMDAwMDAwMUwxOTAyLjg3NDggNTg5LjIyNVY3NDIuOTVaTTE5NjYuNzI5OCA2MTQuMzhRMTk4Ni4wNzk4IDYxNC4zOCAyMDAwLjU5MjMgNjA0LjkyMDAwMDAwMDAwMDFRMjAxNS4xMDQ4IDU5NS40NiAyMDIzLjE2NzMgNTc4LjU4MjVRMjAzMS4yMjk4IDU2MS43MDUgMjAzMS4yMjk4IDUzOS45OVEyMDMxLjIyOTggNTE3Ljg0NSAyMDIzLjE2NzMgNTAxLjM5NzUwMDAwMDAwMDA0UTIwMTUuMTA0OCA0ODQuOTUwMDAwMDAwMDAwMDUgMjAwMC42OTk4IDQ3NS43MDUwMDAwMDAwMDAwNFExOTg2LjI5NDgwMDAwMDAwMDEgNDY2LjQ2MDAwMDAwMDAwMDA0IDE5NjYuNzI5OCA0NjYuNDYwMDAwMDAwMDAwMDRRMTk0OS4zMTQ4IDQ2Ni40NjAwMDAwMDAwMDAwNCAxOTM0LjM3MjMgNDc0LjMwNzUwMDAwMDAwMDA2UTE5MTkuNDI5ODAwMDAwMDAwMSA0ODIuMTU1MDAwMDAwMDAwMSAxOTEwLjI5MjMgNDk3LjA5NzUwMDAwMDAwMDFRMTkwMS4xNTQ4IDUxMi4wNDAwMDAwMDAwMDAxIDE5MDEuMTU0OCA1MzMuMTFWNTUwLjMxMDAwMDAwMDAwMDFRMTkwMS4xNTQ4IDU3MC41MjAwMDAwMDAwMDAxIDE5MTAuNjE0OCA1ODQuODE3NTAwMDAwMDAwMVExOTIwLjA3NDggNTk5LjExNSAxOTM1LjEyNDggNjA2Ljc0NzVRMTk1MC4xNzQ4IDYxNC4zOCAxOTY2LjcyOTggNjE0LjM4Wk0yMjE1LjQ4NDggNjY0LjI2UTIxNzQuODQ5ODAwMDAwMDAwNCA2NjQuMjYgMjE1Mi44MTIzMDAwMDAwMDA1IDYzNy43MDc1UTIxMzAuNzc0OCA2MTEuMTU1MDAwMDAwMDAwMSAyMTMwLjc3NDggNTU4LjY5NVY0MjMuMjQ1MDAwMDAwMDAwMDZIMjE5MC41NDQ4VjU2My44NTVRMjE5MC41NDQ4IDU4NS4zNTUgMjIwMi41ODQ4IDU5Ny45MzI1UTIyMTQuNjI0OCA2MTAuNTEgMjIzNS4wNDk4MDAwMDAwMDAyIDYxMC41MVEyMjU1LjkwNDgwMDAwMDAwMDMgNjEwLjUxIDIyNjkuMDE5OCA1OTcuMjg3NVEyMjgyLjEzNDgwMDAwMDAwMDMgNTg0LjA2NSAyMjgyLjEzNDgwMDAwMDAwMDMgNTYxLjI3NTAwMDAwMDAwMDFWNDIzLjI0NTAwMDAwMDAwMDA2SDIzNDEuOTA0ODAwMDAwMDAwM1Y2NTYuOTVIMjI5NC42MDQ4VjU1Ny44MzVIMjI5OS4zMzQ4UTIyOTkuMzM0OCA1OTMuMDk1IDIyOTAuMTk3MyA2MTYuNzQ1MDAwMDAwMDAwMVEyMjgxLjA1OTggNjQwLjM5NTAwMDAwMDAwMDEgMjI2My4xMDczIDY1Mi4zMjc1MDAwMDAwMDAxUTIyNDUuMTU0ODAwMDAwMDAwMyA2NjQuMjYgMjIxOC4wNjQ4IDY2NC4yNlpNMjQ4Ny42NzQ4MDAwMDAwMDAyIDY2NC4yNlEyNDM5LjI5OTgwMDAwMDAwMDIgNjY0LjI2IDI0MTIuMTAyMzAwMDAwMDAwNSA2NDMuOTQyNVEyMzg0LjkwNDgwMDAwMDAwMDMgNjIzLjYyNSAyMzgzLjM5OTgwMDAwMDAwMDYgNTg3LjUwNTAwMDAwMDAwMDFIMjQzNy4xNDk4MDAwMDAwMDA2UTI0MzguNDM5ODAwMDAwMDAwNiA1OTkuNTQ1MDAwMDAwMDAwMSAyNDUwLjU4NzMgNjA5LjMyNzUwMDAwMDAwMDFRMjQ2Mi43MzQ4IDYxOS4xMSAyNDg4LjUzNDgwMDAwMDAwMDQgNjE5LjExUTI1MDkuODE5OCA2MTkuMTEgMjUyMi42MTIzMDAwMDAwMDAyIDYxMS4zN1EyNTM1LjQwNDgwMDAwMDAwMDMgNjAzLjYzIDI1MzUuNDA0ODAwMDAwMDAwMyA1OTAuNTE1MDAwMDAwMDAwMVEyNTM1LjQwNDgwMDAwMDAwMDMgNTc4LjkwNTAwMDAwMDAwMDEgMjUyNS43Mjk4IDU3Mi4wMjUwMDAwMDAwMDAxUTI1MTYuMDU0ODAwMDAwMDAwMyA1NjUuMTQ1MDAwMDAwMDAwMSAyNDkyLjYxOTgwMDAwMDAwMDQgNTYyLjc4MDAwMDAwMDAwMDFMMjQ3MS45Nzk4MDAwMDAwMDA1IDU2MC42MzAwMDAwMDAwMDAxUTI0MzIuODQ5ODAwMDAwMDAwNCA1NTYuNTQ1MDAwMDAwMDAwMSAyNDExLjc3OTgwMDAwMDAwMDMgNTM4LjM3NzVRMjM5MC43MDk4MDAwMDAwMDA1IDUyMC4yMSAyMzkwLjcwOTgwMDAwMDAwMDUgNDkwLjMyNTAwMDAwMDAwMDA1UTIzOTAuNzA5ODAwMDAwMDAwNSA0NjYuMjQ1MDAwMDAwMDAwMDYgMjQwMi43NDk4MDAwMDAwMDA1IDQ0OS45MDUwMDAwMDAwMDAxUTI0MTQuNzg5ODAwMDAwMDAwNSA0MzMuNTY1MDAwMDAwMDAwMDUgMjQzNi4wNzQ4MDAwMDAwMDAzIDQyNS4wNzI1MDAwMDAwMDAwNVEyNDU3LjM1OTggNDE2LjU4MDAwMDAwMDAwMDA0IDI0ODQuODc5ODAwMDAwMDAwNiA0MTYuNTgwMDAwMDAwMDAwMDRRMjUyOC4wOTQ4MDAwMDAwMDAzIDQxNi41ODAwMDAwMDAwMDAwNCAyNTU0Ljc1NDgwMDAwMDAwMDYgNDM1LjYwNzUwMDAwMDAwMDFRMjU4MS40MTQ4MDAwMDAwMDA1IDQ1NC42MzUwMDAwMDAwMDAwNSAyNTgyLjcwNDgwMDAwMDAwMDQgNDkxLjE4NTAwMDAwMDAwMDA2SDI1MjguOTU0ODAwMDAwMDAwNFEyNTI3Ljg3OTgwMDAwMDAwMDYgNDc4LjkzMDAwMDAwMDAwMDA2IDI1MTYuODA3MzAwMDAwMDAwNCA0NzAuMzMwMDAwMDAwMDAwMDRRMjUwNS43MzQ4IDQ2MS43MyAyNDg0LjQ0OTgwMDAwMDAwMDMgNDYxLjczUTI0NjUuNzQ0ODAwMDAwMDAwNCA0NjEuNzMgMjQ1NS4zMTczMDAwMDAwMDA2IDQ2OS4wNFEyNDQ0Ljg4OTgwMDAwMDAwMDQgNDc2LjM1IDI0NDQuODg5ODAwMDAwMDAwNCA0ODguMTc1MDAwMDAwMDAwMDdRMjQ0NC44ODk4MDAwMDAwMDA0IDQ5OS4xNDAwMDAwMDAwMDAwNCAyNDUzLjI3NDggNTA1LjE2MDAwMDAwMDAwMDFRMjQ2MS42NTk4MDAwMDAwMDA0IDUxMS4xODAwMDAwMDAwMDAwNiAyNDgwLjU3OTgwMDAwMDAwMDQgNTEzLjMzTDI1MDEuMjE5ODAwMDAwMDAwMyA1MTUuNDhRMjU0Mi40OTk4MDAwMDAwMDA1IDUxOS43ODAwMDAwMDAwMDAxIDI1NjYuMDQyMzAwMDAwMDAwNSA1MzguMjdRMjU4OS41ODQ4MDAwMDAwMDA1IDU1Ni43NiAyNTg5LjU4NDgwMDAwMDAwMDUgNTg4LjM2NVEyNTg5LjU4NDgwMDAwMDAwMDUgNjExLjM3IDI1NzYuODk5OCA2MjguNDYyNTAwMDAwMDAwMVEyNTY0LjIxNDggNjQ1LjU1NTAwMDAwMDAwMDEgMjU0MS4zMTczMDAwMDAwMDA2IDY1NC45MDc1UTI1MTguNDE5ODAwMDAwMDAwNiA2NjQuMjYgMjQ4Ny42NzQ4MDAwMDAwMDAyIDY2NC4yNloiIGZpbGw9IiNGRkZGRkYiLz48L3N2Zz4=" alt="Propus"></a>
-  <ul><li><a href="#quiz">Teste grátis</a></li><li><a href="#conteudo">O que inclui</a></li><li><a href="#preco">Preço</a></li><li><a href="#avisos">Outros concursos</a></li></ul>
+  <ul><li><a href="#quiz">Teste grátis</a></li><li><a href="#conteudo">O que inclui</a></li><li><a href="#diferenciais">Diferenciais</a></li><li><a href="#preco">Preço</a></li><li><a href="#avisos">Outros concursos</a></li></ul>
 </header>
 <main id="topo">
 <section class="wrap hero">
@@ -196,16 +368,110 @@ header.nav .logo{background:linear-gradient(120deg,#0b2540,#1f7a72)}
   <p class="muted" style="margin-top:14px">O núcleo comum (Português, Raciocínio Lógico e Matemático e Legislação Municipal) vale para todos os cargos. Os módulos de Conhecimentos Específicos são focados em Assistente Administrativo, Assistente Legislativo e Analista Legislativo.</p>
 </section>
 
-<section class="wrap">
-  <h2>Comparação com cursos por cargo</h2>
-  <p>Cursos para esse concurso custam de R$ 297 a R$ 397. O Kit Aprovação custa R$ 47, cerca de 84% abaixo do curso de R$ 297.</p>
-  <div class="tw"><table><thead><tr><th>Item</th><th>Outros cursos para esse concurso*</th><th>Kit Aprovação</th></tr></thead><tbody>
-  <tr><td>Preço à vista</td><td>R$ 297 a R$ 397 por cargo</td><td><b>R$ 47</b>, preço único</td></tr>
-  <tr><td>Formato</td><td>Videoaulas, PDF, questões e simulados</td><td>PDF + aplicativo interativo offline</td></tr>
-  <tr><td>Prioridade por pontuação</td><td>Não informado na página</td><td>Mapa do edital e pontos por hora</td></tr>
-  <tr><td>Revisão de erros</td><td>Não informado na página</td><td>Caderno de Erros automático</td></tr>
-  </tbody></table></div>
-  <p class="muted" style="font-size:.88rem">*Preços e itens conforme páginas públicas de cursos para esse concurso, consultadas em 30/12/2026. Os valores podem mudar, e os formatos são diferentes. "Não informado" significa que a página consultada não menciona o item.</p>
+<section class="wrap" id="diferenciais" aria-labelledby="dif-title">
+<div class="dif">
+  <div class="dif-head">
+    <div>
+      <span class="kicker">Compare antes de escolher</span>
+      <h2 id="dif-title">O que o Kit tem a mais</h2>
+      <p class="lead">Um plano objetivo para usar melhor o tempo que você tem: saber o que vale mais pontos, praticar, revisar os próprios erros e acompanhar o progresso até 24/01/2027.</p>
+    </div>
+    <div class="dif-save"><b>Economia de R$ 250 a R$ 350</b><p>É a diferença entre o Kit Aprovação, a R$ 47, e os cursos por cargo consultados*, de R$ 297 a R$ 397 à vista. Os formatos são diferentes: veja o que cada um oferece.</p></div>
+  </div>
+
+  <div class="dif-pills" role="group" aria-label="Filtrar comparação">
+    <button type="button" data-dif-filter="all" aria-pressed="true">Comparação completa</button>
+    <button type="button" data-dif-filter="dif" aria-pressed="false">Destaques do Kit</button>
+    <button type="button" data-dif-filter="common" aria-pressed="false">O que ambos oferecem</button>
+    <button type="button" data-dif-filter="course" aria-pressed="false">Vantagens do curso</button>
+  </div>
+  <table class="dif-table" role="table" aria-labelledby="dif-title">
+    <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">O que você compara</th><th role="columnheader" scope="col">Curso tradicional*</th><th role="columnheader" scope="col" class="dif-kit">Kit Aprovação</th></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row" data-cat="dif"><th role="rowheader" scope="row">Preço</th><td role="cell" class="" data-label="Curso tradicional"><b>R$ 297 a R$ 397</b> à vista<span class="dif-extra">Cursos vendidos por cargo; parcelamento em até 12x. No Pix, 5% de desconto adicional.</span></td><td role="cell" class="dif-kit" data-label="Kit Aprovação"><b>R$ 47</b>, preço único<span class="dif-extra">Ou em até 9x de cerca de R$ 5,22 no cartão pela Kiwify.</span></td></tr>
+      <tr role="row" data-cat="dif"><th role="rowheader" scope="row">Foco pelo peso da pontuação do edital</th><td role="cell" class="" data-label="Curso tradicional"><div class="dif-line"><span class="sym n" aria-hidden="true">—</span><span>Não informado</span></div></td><td role="cell" class="dif-kit" data-label="Kit Aprovação"><div class="dif-line"><span class="sym y" aria-hidden="true">✓</span><span>Mapa do edital por pontos<span class="dif-extra">Mostra o valor de cada área. Os Conhecimentos Específicos representam 62,5% da nota.</span></span></div></td></tr>
+      <tr role="row" data-cat="common dif"><th role="rowheader" scope="row">Simulados com correção na hora e cronômetro</th><td role="cell" class="" data-label="Curso tradicional"><div class="dif-line"><span class="sym y" aria-hidden="true">✓</span><span>Questões e simulados<span class="dif-extra">Correção na hora e cronômetro não informados.</span></span></div></td><td role="cell" class="dif-kit" data-label="Kit Aprovação"><div class="dif-line"><span class="sym y" aria-hidden="true">✓</span><span>2 simulados de 50 questões<span class="dif-extra">Correção automática no aplicativo e modo cronometrado.</span></span></div></td></tr>
+      <tr role="row" data-cat="dif"><th role="rowheader" scope="row">Caderno de erros automático</th><td role="cell" class="" data-label="Curso tradicional"><div class="dif-line"><span class="sym n" aria-hidden="true">—</span><span>Não informado</span></div></td><td role="cell" class="dif-kit" data-label="Kit Aprovação"><div class="dif-line"><span class="sym y" aria-hidden="true">✓</span><span>Caderno de Erros<span class="dif-extra">Cada questão errada volta até você acertar duas vezes seguidas.</span></span></div></td></tr>
+      <tr role="row" data-cat="dif"><th role="rowheader" scope="row">Plano dia a dia até 24/01/2027</th><td role="cell" class="" data-label="Curso tradicional"><div class="dif-line"><span class="sym n" aria-hidden="true">—</span><span>Não informado</span></div></td><td role="cell" class="dif-kit" data-label="Kit Aprovação"><div class="dif-line"><span class="sym y" aria-hidden="true">✓</span><span>Plano diário até a prova<span class="dif-extra">Você abre o aplicativo e sabe o que estudar naquele dia.</span></span></div></td></tr>
+      <tr role="row" data-cat="dif"><th role="rowheader" scope="row">Radar de temas</th><td role="cell" class="" data-label="Curso tradicional"><div class="dif-line"><span class="sym n" aria-hidden="true">—</span><span>Não informado</span></div></td><td role="cell" class="dif-kit" data-label="Kit Aprovação"><div class="dif-line"><span class="sym y" aria-hidden="true">✓</span><span>Boletim a cada 12 horas<span class="dif-extra">Aponta temas com maior índice estimado de cobrança. É uma estimativa.</span></span></div></td></tr>
+      <tr role="row" data-cat="dif"><th role="rowheader" scope="row">Estudo no celular sem internet</th><td role="cell" class="" data-label="Curso tradicional"><div class="dif-line"><span class="sym n" aria-hidden="true">—</span><span>Não informado</span></div></td><td role="cell" class="dif-kit" data-label="Kit Aprovação"><div class="dif-line"><span class="sym y" aria-hidden="true">✓</span><span>Aplicativo de arquivo único<span class="dif-extra">Depois de aberto, funciona no celular sem internet e salva o progresso no aparelho.</span></span></div></td></tr>
+      <tr role="row" data-cat="dif"><th role="rowheader" scope="row">Tempo de estudo e rotina de quem tem pouco tempo</th><td role="cell" class="" data-label="Curso tradicional">Tempo de estudo não informado<span class="dif-extra">Inclui videoaulas online, que podem ser revistas durante o período de acesso.</span></td><td role="cell" class="dif-kit" data-label="Kit Aprovação"><div class="dif-line"><span class="sym y" aria-hidden="true">✓</span><span>Feito para sessões curtas<span class="dif-extra">Resumos diretos, flashcards e plano diário. Você pode começar com 30 minutos por dia.</span></span></div></td></tr>
+      <tr role="row" data-cat="dif"><th role="rowheader" scope="row">Teste grátis de 5 questões</th><td role="cell" class="" data-label="Curso tradicional"><div class="dif-line"><span class="sym n" aria-hidden="true">—</span><span>Não informado</span></div></td><td role="cell" class="dif-kit" data-label="Kit Aprovação"><div class="dif-line"><span class="sym y" aria-hidden="true">✓</span><span><a href="#quiz" class="dif-link" data-ev="dif_tabela_quiz">Faça o teste nesta página</a><span class="dif-extra">Grátis, sem cadastro, com estimativa de desempenho.</span></span></div></td></tr>
+      <tr role="row" data-cat="common"><th role="rowheader" scope="row">Material em PDF</th><td role="cell" class="" data-label="Curso tradicional"><div class="dif-line"><span class="sym y" aria-hidden="true">✓</span><span>Material de apoio em PDF</span></div></td><td role="cell" class="dif-kit" data-label="Kit Aprovação"><div class="dif-line"><span class="sym y" aria-hidden="true">✓</span><span>PDF de 59 páginas<span class="dif-extra">Resumos, quadros da Lei Orgânica, técnicas de prova e 152 questões autorais comentadas.</span></span></div></td></tr>
+      <tr role="row" data-cat="dif"><th role="rowheader" scope="row">Flashcards e acompanhamento do progresso</th><td role="cell" class="" data-label="Curso tradicional"><div class="dif-line"><span class="sym n" aria-hidden="true">—</span><span>Não informado</span></div></td><td role="cell" class="dif-kit" data-label="Kit Aprovação"><div class="dif-line"><span class="sym y" aria-hidden="true">✓</span><span>Flashcards e painel por área<span class="dif-extra">Revisão espaçada, progresso por área e calculadora de nota estimada.</span></span></div></td></tr>
+      <tr role="row" data-cat="course"><th role="rowheader" scope="row">Videoaulas</th><td role="cell" class="" data-label="Curso tradicional"><div class="dif-line"><span class="sym y" aria-hidden="true">✓</span><span>Videoaulas online<span class="dif-extra">Com acesso até a data da prova.</span></span></div></td><td role="cell" class="dif-kit" data-label="Kit Aprovação"><div class="dif-line"><span class="sym n" aria-hidden="true">—</span><span>Não inclui<span class="dif-extra">O Kit usa leitura dirigida e prática no aplicativo.</span></span></div></td></tr>
+      <tr role="row" data-cat="course"><th role="rowheader" scope="row">Dúvidas sobre as aulas</th><td role="cell" class="" data-label="Curso tradicional"><div class="dif-line"><span class="sym y" aria-hidden="true">✓</span><span>Professor Virtual<span class="dif-extra">Assistente de inteligência artificial para dúvidas sobre as aulas.</span></span></div></td><td role="cell" class="dif-kit" data-label="Kit Aprovação"><div class="dif-line"><span class="sym n" aria-hidden="true">—</span><span>Não inclui<span class="dif-extra">As respostas comentadas explicam cada questão.</span></span></div></td></tr>
+      <tr role="row" data-cat="common"><th role="rowheader" scope="row">Abrangência por cargo</th><td role="cell" class="" data-label="Curso tradicional"><div class="dif-line"><span class="sym y" aria-hidden="true">✓</span><span>Cursos organizados por cargo<span class="dif-extra">Cada curso segue a grade do cargo escolhido.</span></span></div></td><td role="cell" class="dif-kit" data-label="Kit Aprovação"><div class="dif-line"><span class="sym y" aria-hidden="true">✓</span><span>Núcleo comum para todos os cargos<span class="dif-extra">Os módulos específicos são focados em Assistente Administrativo, Assistente Legislativo e Analista Legislativo.</span></span></div></td></tr>
+      <tr role="row" data-cat="common"><th role="rowheader" scope="row">Garantia</th><td role="cell" class="" data-label="Curso tradicional"><div class="dif-line"><span class="sym y" aria-hidden="true">✓</span><span>Garantia de 7 dias</span></div></td><td role="cell" class="dif-kit" data-label="Kit Aprovação"><div class="dif-line"><span class="sym y" aria-hidden="true">✓</span><span>Garantia de 7 dias</span></div></td></tr>
+    </tbody>
+  </table>
+  <button type="button" id="dif-more" class="btn s" aria-expanded="false">Ver mais 6 comparações</button>
+  <p class="sr" id="dif-filter-status" role="status" aria-live="polite"></p>
+  <p class="dif-foot">✓ = oferecido. — = não informado nas páginas consultadas ou, quando indicado, não incluído. *Comparação com as páginas públicas dos 11 cursos por cargo de um serviço preparatório para este concurso, consultadas em 31/12/2026. Preços e recursos podem mudar. "Não informado" não significa que o curso não tenha o recurso. Os produtos têm formatos diferentes e não há vínculo entre eles. Confira também o valor final das parcelas e eventuais juros no checkout.</p>
+
+  <div class="dif-block">
+    <h3 class="dif-sub">Por que você aprende mais rápido</h3>
+    <p class="dif-intro">Em vez de passar o mesmo tempo em todos os assuntos e depender só da releitura, você segue um ciclo curto: priorizar, praticar, corrigir e revisar. Isso ajuda a aproveitar melhor cada sessão. O ritmo de cada pessoa varia, e nenhum método garante aprovação.</p>
+    <div class="dif-cards">
+      <article class="dif-card"><div class="dif-num"><span aria-hidden="true">1</span><small>6,25 de 10 pontos</small></div><h4>Estude pelo peso dos pontos</h4><p>Na prova da FURB, são 25 questões específicas de 0,25 ponto. O mapa do edital ajuda você a começar pelos assuntos que mais pesam, sem abandonar as outras áreas.</p></article>
+      <article class="dif-card"><div class="dif-num"><span aria-hidden="true">2</span><small>Prática ativa</small></div><h4>Responda e confira na hora</h4><p>Tentar lembrar a resposta antes de consultar o material exercita a memória. Nos simulados, a correção automática mostra onde você errou, e as questões comentadas explicam o motivo.</p></article>
+      <article class="dif-card"><div class="dif-num"><span aria-hidden="true">3</span><small>Revisão espaçada</small></div><h4>Volte ao que ainda não fixou</h4><p>O Caderno de Erros e os flashcards trazem de volta o conteúdo que você precisa revisar. Assim, você não perde tempo organizando uma lista de erros por conta própria.</p></article>
+      <article class="dif-card"><div class="dif-num"><span aria-hidden="true">4</span><small>Rotina possível</small></div><h4>Saiba o que fazer em cada dia</h4><p>O plano dia a dia divide a preparação até 24/01/2027. Com uma tarefa definida, fica mais fácil encaixar o estudo entre o trabalho e os compromissos.</p></article>
+    </div>
+  </div>
+
+  <div class="dif-block dif-plan" id="dif-plano">
+    <h3 class="dif-sub">Quanto tempo você tem por dia?</h3>
+    <p class="dif-intro">Experimente montar uma rotina. A divisão segue a pontuação do Edital nº 001/2026: Específicos 62,5%, Português 15%, Legislação Municipal 15% e Raciocínio Lógico e Matemático 7,5%.</p>
+    <div class="dif-controls">
+      <fieldset class="dif-ctrl"><legend>Tempo disponível por dia</legend><div class="dif-options" data-dif-group="time">
+        <button type="button" data-v="30" aria-pressed="true">30 min</button><button type="button" data-v="60" aria-pressed="false">1h</button><button type="button" data-v="120" aria-pressed="false">2h</button>
+      </div></fieldset>
+      <fieldset class="dif-ctrl"><legend>Dias de estudo por semana</legend><div class="dif-options" data-dif-group="freq">
+        <button type="button" data-v="5" aria-pressed="false">5 dias</button><button type="button" data-v="6" aria-pressed="true">6 dias</button><button type="button" data-v="7" aria-pressed="false">7 dias</button>
+      </div></fieldset>
+      <fieldset class="dif-ctrl"><legend>Como prefere organizar</legend><div class="dif-options" data-dif-group="mode">
+        <button type="button" data-v="daily" aria-pressed="true">Todas as áreas no dia</button><button type="button" data-v="cycle" aria-pressed="false">Alternar as áreas</button>
+      </div></fieldset>
+      <fieldset class="dif-ctrl"><legend>Momento da preparação</legend><div class="dif-options" data-dif-group="phase">
+        <button type="button" data-v="study" aria-pressed="true">Estudar e praticar</button><button type="button" data-v="final" aria-pressed="false">Revisão da reta final</button>
+      </div></fieldset>
+    </div>
+    <div id="dif-live" aria-live="polite" aria-atomic="true">
+      <div class="dif-stats">
+        <div><b id="dif-days">21</b><span id="dif-days-label">dias de estudo até a prova</span></div>
+        <div><b id="dif-total">12 h</b><span>de estudo no total até a prova</span></div>
+        <div><b id="dif-cost">3 h</b><span>de estudo por semana completa</span></div>
+      </div>
+      <div class="dif-result" id="dif-result">
+        <div class="dif-paper">
+          <h4 id="dif-area-title">Sua sessão de 30 minutos</h4>
+          <ul class="dif-areas" id="dif-areas"></ul>
+        </div>
+        <div class="dif-paper">
+          <h4 id="dif-step-title">Como usar cada sessão</h4>
+          <ol class="dif-steps" id="dif-steps"></ol>
+        </div>
+      </div>
+    </div>
+    <div id="dif-cycle-wrap" hidden style="margin-top:14px"></div>
+    <p class="dif-plan-note" id="dif-advice"></p>
+    <p class="dif-plan-note">Simulação ilustrativa, com minutos arredondados. A contagem começa hoje (horário de Brasília) e termina em 23/01/2027. Considere os minutos como tempo efetivo de estudo, sem contar pausas. No aplicativo, você encontra o plano dia a dia completo. Adapte a rotina às suas dificuldades e ao conteúdo do seu cargo.</p>
+  </div>
+
+  <div class="dif-block">
+    <h3 class="dif-sub">Qual formato combina com você?</h3>
+    <div class="dif-choice" style="margin-top:18px">
+      <div><h4>Prefiro aprender assistindo a aulas</h4><p>Um curso com videoaulas pode ser mais adequado se você gosta de explicações em vídeo, quer tirar dúvidas com um assistente virtual ou procura um curso dedicado ao seu cargo.</p></div>
+      <div><h4>Prefiro estudar de forma direta e prática</h4><p>O Kit Aprovação é para quem quer resumos, questões comentadas e revisão organizada em um só material, estudando no celular mesmo sem internet e investindo R$ 47.</p></div>
+    </div>
+    <div class="dif-end">
+      <div class="cta"><a class="btn p" href="#preco" data-ev="dif_preco">Quero estudar com o Kit Aprovação</a><a class="btn s" href="#quiz" data-ev="dif_quiz">Experimentar 5 questões grátis</a></div>
+      <p>Garantia de 7 dias. A prova tem 50 questões com 5 alternativas e não desconta pontos por erro. O Kit ajuda a organizar e treinar, mas não garante aprovação.</p>
+    </div>
+  </div>
+</div>
 </section>
 
 <section class="wrap" id="preco">
@@ -278,6 +544,136 @@ var f=document.getElementById('lead');f.addEventListener('submit',function(e){e.
  if(!f.lgpd.checked){m.textContent='Para continuar, marque a autorização de contato.';return}
  m.textContent='Cadastro de demonstração: nesta versão de rascunho os dados não são enviados nem armazenados.';});
 document.addEventListener('click',function(e){var a=e.target.closest('[data-ev]');if(a){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'propus_click',alvo:a.dataset.ev})}});
+})();
+</script>
+<script id="dif-js">
+(function(){
+var root=document.getElementById('diferenciais');if(!root)return;
+var $=function(id){return document.getElementById(id)};
+var rows=root.querySelectorAll('.dif-table tbody tr');
+var filters=root.querySelectorAll('[data-dif-filter]');
+function press(list,btn){Array.prototype.forEach.call(list,function(b){b.setAttribute('aria-pressed',b===btn?'true':'false')})}
+Array.prototype.forEach.call(filters,function(b){b.addEventListener('click',function(){
+ var f=b.getAttribute('data-dif-filter'),n=0;press(filters,b);
+ Array.prototype.forEach.call(rows,function(r){var c=r.getAttribute('data-cat');var show=f==='all'||c.split(' ').indexOf(f)!==-1;r.hidden=!show;if(show)n++});
+ $('dif-filter-status').textContent=n+' itens exibidos na comparação.';
+})});
+var state={time:30,freq:6,mode:'daily',phase:'study'};
+var areas=[
+ {name:'Conhecimentos Específicos',w:.625,pct:'62,5%',pts:'6,25'},
+ {name:'Língua Portuguesa',w:.15,pct:'15%',pts:'1,50'},
+ {name:'Legislação Municipal',w:.15,pct:'15%',pts:'1,50'},
+ {name:'Raciocínio Lógico e Matemático',w:.075,pct:'7,5%',pts:'0,75'}
+];
+function split(total,weights){
+ var raw=weights.map(function(w){return total*w}),out=raw.map(Math.floor),left=total-out.reduce(function(a,b){return a+b},0);
+ var order=raw.map(function(v,i){return {i:i,f:v-Math.floor(v)}}).sort(function(a,b){return b.f-a.f||a.i-b.i});
+ for(var k=0;k<left;k++)out[order[k%order.length].i]++;
+ return out;
+}
+function dur(m){m=Math.round(m);if(m<60)return m+' min';var h=Math.floor(m/60),r=m%60;return h+' h'+(r?' '+r+' min':'')}
+function days(){
+ var now=new Date(Date.now()-3*3600000);
+ var today=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate());
+ var end=Date.UTC(2027,0,24);
+ return Math.max(0,Math.round((end-today)/86400000));
+}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function render(animate){
+ var t=state.time,d=days(),count=Math.round(d*state.freq/7);
+ var mins=t===30?[18,5,5,2]:split(t,areas.map(function(a){return a.w}));
+ $('dif-days').textContent=String(count);
+ $('dif-days-label').textContent=d>0?(count===1?'dia de estudo até a prova':'dias de estudo até a prova'):'A data da prova chegou ou já passou';
+ $('dif-total').textContent=count*t<60?dur(count*t):String(Math.round(count*t/6)/10).replace('.',',')+' h';
+ $('dif-cost').textContent=dur(state.freq*t);
+ var list=$('dif-areas');list.textContent='';
+ var cycle=state.mode==='cycle';
+ $('dif-area-title').textContent=cycle?'Total em um ciclo de 4 dias de estudo':('Sua sessão de '+dur(t));
+ var cyc=cycleData(t);
+ list.textContent='';
+ areas.forEach(function(a,i){
+   var li=el('li'),top=el('div','dif-area-top');
+   top.appendChild(el('span','',a.name));
+   top.appendChild(el('strong','',cycle?dur(cyc.all[i]):(mins[i]+' min')));li.appendChild(top);
+   var tr=el('div','dif-track'),bar=el('i');tr.setAttribute('aria-hidden','true');bar.style.width=(a.w*100)+'%';tr.appendChild(bar);li.appendChild(tr);
+   var meta=a.pct+' da nota ('+a.pts+' pontos)';
+   if(d>0)meta+=' · cerca de '+dur(a.w*count*t)+' até a prova';
+   li.appendChild(el('span','dif-meta',meta));list.appendChild(li);
+ });
+ var cw=$('dif-cycle-wrap');cw.textContent='';cw.hidden=!cycle;
+ if(cycle){
+   var p=el('div','dif-paper');p.appendChild(el('h4','','Sequência que se repete'));
+   var ol=el('ol','dif-steps');
+   cyc.days.forEach(function(x){var li=el('li');li.appendChild(el('span','',x));ol.appendChild(li)});
+   p.appendChild(ol);cw.appendChild(p);
+ }
+ var steps;
+ if(state.phase==='final'){
+   var m=split(t,[.3,.4,.3]);
+   $('dif-step-title').textContent='Sessão de revisão';
+   steps=[
+    [m[0],'Revise os resumos, os quadros da Lei Orgânica e os flashcards.'],
+    [m[1],'Resolva questões e releia as Técnicas de Prova.'],
+    [m[2],'Retome o Caderno de Erros e confira seu progresso por área.']
+   ];
+ }else{
+   var m2=split(t,[.4,.4,.2]);
+   $('dif-step-title').textContent='Como usar cada sessão';
+   steps=[
+    [m2[0],'Leia um trecho dos resumos usando o mapa do edital como guia.'],
+    [m2[1],'Resolva questões sem consultar o material e leia os comentários.'],
+    [m2[2],'Revise erros e flashcards. Dê uma olhada no Radar de Probabilidade.']
+   ];
+ }
+ var st=$('dif-steps');st.textContent='';
+ steps.forEach(function(s){var li=el('li'),sp=el('span');sp.appendChild(el('b','',s[0]+' min: '));sp.appendChild(document.createTextNode(s[1]));li.appendChild(sp);st.appendChild(li)});
+ var advice;
+ if(t===30)advice='Com 30 minutos, o modo "Alternar as áreas" evita trocar de assunto a cada poucos minutos. Se começar uma sessão com pouco tempo, priorize Específicos e guarde alguns minutos para revisar erros.';
+ else if(t===60)advice='Com 1 hora, dá para estudar em uma sessão só ou dividir em dois blocos de 30 minutos, respeitando a proporção entre as áreas.';
+ else advice='Com 2 horas, faça pausas curtas entre os blocos. Essas pausas não estão incluídas nos 120 minutos de estudo.';
+ advice+=' A prova dura 4 horas. Para fazer um simulado completo com o tempo oficial, reserve separadamente um período maior; nos dias curtos, treine com blocos menores de questões.';
+ if(d===0)advice='Não há dias de preparação restantes antes de 24/01/2027. A divisão acima serve apenas como referência.';
+ $('dif-advice').textContent=advice;
+ var res=$('dif-result');res.classList.remove('dif-anim');
+ if(animate){void res.offsetWidth;res.classList.add('dif-anim')}
+}
+function cycleData(t){
+ // Four sessions preserving the exam weights: 62.5%, 15%, 15%, 7.5%.
+ var pattern=[
+  [.7,.3,0,0],
+  [.7,0,.3,0],
+  [.7,0,0,.3],
+  [.4,.3,.3,0]
+ ];
+ var all=[0,0,0,0],blocks=[],daysOut=[];
+ pattern.forEach(function(w){
+   var b=w.map(function(v){return Math.round(v*t)});
+   var sum=b.reduce(function(x,y){return x+y},0);
+   b[0]+=t-sum;
+   b.forEach(function(v,i){all[i]+=v});
+   blocks.push(b);
+   daysOut.push(b.map(function(v,i){return v?v+' min de '+areas[i].name:''}).filter(Boolean).join(' + '));
+ });
+ return {all:all,blocks:blocks,days:daysOut};
+}
+Array.prototype.forEach.call(root.querySelectorAll('[data-dif-group]'),function(g){
+ var buttons=g.querySelectorAll('button'),key=g.getAttribute('data-dif-group');
+ Array.prototype.forEach.call(buttons,function(b){b.addEventListener('click',function(){
+   var v=b.getAttribute('data-v');state[key]=(key==='time'||key==='freq')?Number(v):v;
+   press(buttons,b);render(true);
+   window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'propus_click',alvo:'dif_'+key+'_'+v});
+ })});
+});
+var more=$('dif-more');
+function setCollapsed(c){root.classList.toggle('dif-collapsed',c);more.setAttribute('aria-expanded',c?'false':'true');more.textContent=c?'Ver mais 6 comparações':'Mostrar apenas as 9 principais';}
+setCollapsed(true);
+more.addEventListener('click',function(){
+ var c=!root.classList.contains('dif-collapsed');
+ setCollapsed(c);
+ if(c){Array.prototype.forEach.call(filters,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-dif-filter')==='all'?'true':'false')});Array.prototype.forEach.call(rows,function(r){r.hidden=false});}
+});
+Array.prototype.forEach.call(filters,function(b){b.addEventListener('click',function(){setCollapsed(false)})});
+render(false);
 })();
 </script>
 <script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
