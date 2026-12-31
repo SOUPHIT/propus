@@ -1149,12 +1149,12 @@
     const semValor = abertas.filter((c) => !kzValue(c)).length;
     const cards = [
       ["", "Total de empresas", cs.length.toLocaleString("pt-BR"), kzExtra.length ? "inclui base ampliada" : "base do Cockpit Mestre"],
-      ["ok", "Aptas", aptas.length.toLocaleString("pt-BR"), "sem restrição no pré-filtro"],
+      ["apt", "Aptas", aptas.length.toLocaleString("pt-BR"), "sem restrição no pré-filtro"],
       ["nc", "Não conformes", nc.toLocaleString("pt-BR"), "evitadas ou com restrição"],
       ["sent", "Enviadas", env.toLocaleString("pt-BR"), "inclui marcações deste aparelho"],
       ["sent", "Material enviado", matEnv.length.toLocaleString("pt-BR"), matEnv.length ? matEnv.map((c) => c.name).slice(0, 3).join(", ") + " · proposta de valores pendente" : "sem material enviado aguardando proposta"],
-      ["gold", "Fechadas", fec.toLocaleString("pt-BR"), "propostas fechadas"],
-      ["gold", "Valor potencial do funil", kzBrl(valor), "estimativa · " + abertas.length.toLocaleString("pt-BR") + " aptas não fechadas" + (semValor ? " · " + semValor.toLocaleString("pt-BR") + " sem valor de implantação" : "")],
+      ["win", "Fechadas", fec.toLocaleString("pt-BR"), "propostas fechadas"],
+      ["win", "Valor potencial do funil", kzBrl(valor), "estimativa · " + abertas.length.toLocaleString("pt-BR") + " aptas não fechadas" + (semValor ? " · " + semValor.toLocaleString("pt-BR") + " sem valor de implantação" : "")],
     ];
     el.innerHTML = cards.map(([cls, l, v, s]) => "<div class=\"kz-kpi " + cls + "\"><span class=\"l\">" + esc(l) + "</span><span class=\"v\">" + esc(v) + "</span><span class=\"s\">" + esc(s) + "</span></div>").join("");
     const f = $("kzFontes");
