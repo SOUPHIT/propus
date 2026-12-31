@@ -234,6 +234,93 @@ footer.foot p{margin:.2rem 0}
 #matrixTable{min-width:720px}
 @media (min-width:1180px){.tabs{flex-wrap:wrap;overflow-x:visible}}
 @media (max-width:640px){.brand-txt{display:none}.top-actions #summaryBtn{display:none}.demo-strip{font-size:.72rem}}
+
+/* ===== Kaizen visual 31/12/2026: identidade, paleta industrial, gráficos e movimento ===== */
+:root{--bg:#070d16;--s1:rgba(14,24,38,.80);--s2:rgba(20,33,50,.90);--s3:rgba(27,43,63,.94);--bd:rgba(214,228,238,.12);--bd2:rgba(126,176,206,.32);--steel:#86b6d1;--navy:#0b1a2e}
+body{background:var(--bg);letter-spacing:.002em}
+h1,h2,h3{letter-spacing:-.018em}
+.ambient-bg{background:#070d16}
+.ambient-grad{background:
+ radial-gradient(ellipse 75% 55% at 4% 0%,rgba(0,128,203,.22),transparent 62%),
+ radial-gradient(ellipse 55% 45% at 96% 6%,rgba(244,125,48,.10),transparent 62%),
+ radial-gradient(ellipse 60% 50% at 92% 30%,rgba(232,176,84,.13),transparent 64%),
+ radial-gradient(ellipse 80% 60% at 50% 108%,rgba(38,92,128,.30),transparent 66%),
+ radial-gradient(ellipse 45% 40% at 22% 70%,rgba(79,199,154,.05),transparent 70%),
+ linear-gradient(165deg,#070d16 0%,#0c1828 38%,#0a1420 70%,#08101a 100%)}
+.ambient-texture{opacity:.42;background-image:radial-gradient(rgba(226,236,242,.065) 1px,transparent 1px),repeating-linear-gradient(118deg,rgba(134,182,209,.03) 0 1px,transparent 1px 9px),repeating-linear-gradient(28deg,rgba(232,176,84,.018) 0 1px,transparent 1px 14px);background-size:24px 24px,auto,auto}
+.ambient-motion{opacity:.55}
+.ambient-motion *{will-change:transform}
+html.motion-paused .ambient-motion *{animation-play-state:paused!important}
+.fork{opacity:.30}.fork .fk{animation:fork 52s linear infinite}
+@keyframes fork{0%{transform:translateX(1600px)}100%{transform:translateX(-320px)}}
+.fork .wheel{transform-box:fill-box;transform-origin:center;animation:spin 3s linear infinite}
+.crane .coilhang{opacity:.9}
+.coil{opacity:.26}
+
+/* Faixa de identificação */
+.demo-strip{background:linear-gradient(90deg,rgba(232,176,84,.18),rgba(0,128,203,.14) 55%,rgba(134,182,209,.12));color:#f8e6c2;font-weight:500}
+.id-band{background:linear-gradient(180deg,rgba(9,18,30,.72),rgba(9,18,30,.35));border-bottom:1px solid var(--bd)}
+.id-inner{max-width:1280px;margin:0 auto;padding:.55rem 1rem;display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
+.id-label{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--steel);font-weight:700}
+.logo-plate{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#ffffff,#eef3f7);border-radius:10px;padding:.38rem .7rem;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 18px rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.7)}
+.logo-plate img{display:block;width:auto;height:auto}
+.logo-plate .lg-sankyu{width:150px}
+.logo-plate .lg-arcelor{width:92px}
+.id-unit{font-size:.84rem;color:var(--txt);font-weight:600}
+.id-badge{margin-left:auto;display:inline-flex;align-items:center;gap:.4rem;font-size:.74rem;font-weight:700;color:#f8e2b6;border:1px solid rgba(232,176,84,.55);background:rgba(232,176,84,.12);border-radius:999px;padding:.22rem .7rem;white-space:nowrap}
+.id-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc-hi)}
+.topbar{background:rgba(7,13,22,.82)}
+.topbar::after{content:"";display:block;height:2px;background:linear-gradient(90deg,transparent,rgba(0,128,203,.55),rgba(232,176,84,.7),rgba(244,125,48,.45),transparent)}
+
+/* Superfícies */
+.card,.kpi{background:linear-gradient(160deg,rgba(20,33,50,.84),rgba(11,20,33,.80));box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px rgba(0,0,0,.22);transition:border-color .2s ease,transform .2s ease}
+.card:hover{border-color:rgba(134,182,209,.34)}
+.hero-main{background:linear-gradient(135deg,rgba(18,38,60,.92),rgba(12,24,38,.88) 60%,rgba(30,34,30,.80));box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 14px 40px rgba(0,0,0,.28);position:relative;overflow:hidden}
+.hero-main::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(232,176,84,.16),transparent 68%);pointer-events:none}
+.item,.dock,.qtruck,.pdca .col,.bi .box{transition:border-color .2s ease,transform .2s ease}
+.item:hover,.dock:hover{border-color:rgba(134,182,209,.4)}
+.btn{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.tab{transition:background .18s ease,color .18s ease}
+.kpi{padding-bottom:.55rem}
+.kpi .spark{display:block;width:100%;height:26px;margin-top:.3rem;opacity:.95}
+.kpi .spark-note{font-size:.66rem;color:var(--mut);display:block;margin-top:.05rem}
+
+.gauge-arc{stroke-dashoffset:var(--off);animation:gaugeIn 1.3s cubic-bezier(.16,1,.3,1) both}
+@keyframes gaugeIn{from{stroke-dashoffset:var(--arc)}to{stroke-dashoffset:var(--off)}}
+.ambient-motion{opacity:.72}
+/* Gráficos */
+.charts{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:.9rem;margin-bottom:.9rem}
+.charts .card{margin-top:0}
+.ch-3{grid-column:span 3}.ch-4{grid-column:span 4}.ch-5{grid-column:span 5}.ch-6{grid-column:span 6}.ch-7{grid-column:span 7}.ch-8{grid-column:span 8}
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart text{font-family:inherit;font-variant-numeric:tabular-nums}
+.chart-legend{display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:.78rem;color:var(--mut);margin-top:.45rem}
+.chart-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:.3rem;vertical-align:-1px}
+.gauge-wrap{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
+.donut-wrap{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:.6rem;align-items:center}
+.donut-wrap .chart-legend{flex-direction:column;margin-top:0}
+.chart-note{font-size:.74rem;color:var(--mut);margin:.45rem 0 0}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.4s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.grow-y{transform-box:fill-box;transform-origin:bottom;animation:growY .9s cubic-bezier(.16,1,.3,1) both}
+@keyframes growY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.fade-in{animation:fadeIn 1s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.draw{stroke-dashoffset:0}}
+
+@media (max-width:1024px){.ch-3,.ch-4,.ch-5{grid-column:span 6}.ch-6,.ch-7,.ch-8{grid-column:span 12}}
+@media (max-width:640px){
+ .ch-3,.ch-4,.ch-5,.ch-6,.ch-7,.ch-8{grid-column:span 12}
+ .id-inner{gap:.5rem;padding:.5rem .75rem}
+ .id-label{flex:1 0 100%}
+ .logo-plate{padding:.3rem .55rem}
+ .logo-plate .lg-sankyu{width:118px}
+ .logo-plate .lg-arcelor{width:72px}
+ .id-unit{flex:1 0 100%;font-size:.8rem}
+ .id-badge{margin-left:0;font-size:.7rem}
+ .donut-wrap{grid-template-columns:minmax(0,130px) minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
@@ -263,11 +350,22 @@ footer.foot p{margin:.2rem 0}
     <g class="crane" stroke="#9fc4d6" fill="none" stroke-width="3">
       <path d="M760 40 H1400"/><path d="M780 40 V10 M1360 40 V10"/>
       <path d="M760 52 H1400" stroke-width="1.5"/>
-      <g class="hook"><path d="M1120 52 V150"/><path d="M1106 150 h28 v16 h-28 z"/><path d="M1120 166 v22 q0 12 12 10"/></g>
+      <g class="hook"><path d="M1120 52 V150"/><path d="M1106 150 h28 v16 h-28 z"/><path d="M1120 166 v22 q0 12 12 10"/><g class="coilhang" transform="translate(1120 206)"><circle r="30" stroke="#cfe2ec" stroke-width="4"/><circle r="20" stroke="#7fb3cc" stroke-width="4"/><circle r="9" stroke="#cfe2ec" stroke-width="3"/></g></g>
     </g>
     <g class="coil c1" transform="translate(170 210)"><g class="spin"><use href="#coilG"/></g></g>
     <g class="coil c2" transform="translate(1290 470) scale(.8)"><g class="spin"><use href="#coilG"/></g></g>
     <g class="coil c3" transform="translate(330 640) scale(.62)"><g class="spin"><use href="#coilG"/></g></g>
+    <g class="fork"><g class="fk" transform="translate(0 786)">
+      <g stroke="#9fc4d6" fill="none" stroke-width="3" stroke-linejoin="round">
+        <path d="M0 30 h62 v-26 h26 l14 22 v18 h-102 z"/>
+        <path d="M66 8 v40 M96 8 v40"/>
+        <path d="M96 44 h44 v-16" />
+        <circle cx="58" cy="20" r="15" stroke="#cfe2ec"/>
+        <circle cx="58" cy="20" r="6" stroke="#cfe2ec"/>
+      </g>
+      <g class="wheel"><circle cx="18" cy="52" r="9" fill="none" stroke="#e3b25c" stroke-width="3"/><path d="M18 45 v14 M11 52 h14" stroke="#e3b25c" stroke-width="2"/></g>
+      <g class="wheel"><circle cx="84" cy="52" r="9" fill="none" stroke="#e3b25c" stroke-width="3"/><path d="M84 45 v14 M77 52 h14" stroke="#e3b25c" stroke-width="2"/></g>
+    </g></g>
     <path class="road" d="M-40 830 H1480"/>
     <g class="truck t1" transform="translate(0 752)"><use href="#truckG"/></g>
     <g class="truck t2" transform="translate(0 752) scale(.8)"><use href="#truckG"/></g>
@@ -292,6 +390,15 @@ footer.foot p{margin:.2rem 0}
 
 <div class="app-shell" id="appShell">
   <div class="demo-strip" role="note">Demonstração Propus para a operação da Sankyu · <strong>todos os dados são de exemplo</strong> · nenhum dado interno foi utilizado</div>
+  <div class="id-band" role="region" aria-label="Identificação da demonstração">
+    <div class="id-inner">
+      <span class="id-label">Preparado para</span>
+      <span class="logo-plate"><img class="lg-sankyu" src="assets/logo-sankyu.svg" alt="Sankyu" width="150" height="18"></span>
+      <span class="logo-plate"><img class="lg-arcelor" src="assets/logo-arcelormittal.svg" alt="ArcelorMittal" width="92" height="38"></span>
+      <span class="id-unit">Sankyu · Unidade ArcelorMittal Vega</span>
+      <span class="id-badge">Demonstração Propus · dados de exemplo</span>
+    </div>
+  </div>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
@@ -340,6 +447,13 @@ footer.foot p{margin:.2rem 0}
         </div>
       </div>
       <div class="kpis" id="kpiGeral"></div>
+      <div class="charts" id="chartsGeral" aria-label="Gráficos da visão geral · dados de exemplo">
+        <div class="card ch-3"><div class="card-title"><h2>Cargas liberadas</h2><span class="tag ex">exemplo</span></div><div class="gauge-wrap" id="gaugeLib"></div><p class="chart-note">Participação das cargas do dia já liberadas.</p></div>
+        <div class="card ch-3"><div class="card-title"><h2>Dentro do prazo</h2><span class="tag ex">exemplo</span></div><div class="gauge-wrap" id="gaugePrazo"></div><p class="chart-note">Cargas com espera de até 45 min (referência ilustrativa).</p></div>
+        <div class="card ch-6"><div class="card-title"><h2>Bobinas por turno</h2><span class="tag ex">exemplo</span></div><div id="chartBobinas"></div><div class="chart-legend"><span><i style="background:#86b6d1"></i>Previstas</span><span><i style="background:#e8b45a"></i>Já liberadas</span></div><p class="chart-note">Soma das bobinas das cargas de exemplo de cada turno.</p></div>
+        <div class="card ch-7"><div class="card-title"><h2>Tempo de permanência dos caminhões</h2><span class="tag ex">exemplo</span></div><div id="chartEspera"></div><div class="chart-legend"><span><i style="background:#f2cb82"></i>Espera por ordem de chegada (min)</span><span><i style="background:#f08a7a"></i>Limite de 45 min</span></div></div>
+        <div class="card ch-5"><div class="card-title"><h2>Quase-acidentes por gravidade</h2><span class="tag ex">exemplo</span></div><div class="donut-wrap" id="chartSeg"></div></div>
+      </div>
       <div class="grid g-7-5">
         <div class="card">
           <div class="card-title"><h2>Alertas que pedem ação</h2><span class="tag ex">dados de exemplo</span></div>
@@ -363,6 +477,10 @@ footer.foot p{margin:.2rem 0}
     <section class="panel" id="panel-expedicao" role="tabpanel" hidden>
       <div class="panel-head"><div><p class="kicker">Expedição de bobinas · dados de exemplo</p><h1>Fila, docas, carregamento e atrasos</h1><p class="muted">Acompanhe os caminhões do dia, a ocupação das docas e o tempo de carregamento. Toque em um caminhão para avançar a etapa.</p></div></div>
       <div class="kpis" id="kpiExp"></div>
+      <div class="charts" aria-label="Gráficos da expedição · dados de exemplo">
+        <div class="card ch-6"><div class="card-title"><h2>Cargas por etapa</h2><span class="tag ex">dados de exemplo</span></div><div id="chartEtapas"></div><p class="chart-note">Quantidade de caminhões em cada etapa do fluxo de expedição.</p></div>
+        <div class="card ch-6"><div class="card-title"><h2>Bobinas por caminhão</h2><span class="tag ex">dados de exemplo</span></div><div id="chartBobCam"></div><p class="chart-note">Bobinas previstas em cada carga, na ordem de chegada.</p></div>
+      </div>
       <div class="card" style="margin-bottom:.9rem">
         <div class="card-title"><h2>Ocupação das docas</h2><span class="tag ex">dados de exemplo</span></div>
         <div class="docks" id="docks"></div>
@@ -632,6 +750,6 @@ footer.foot p{margin:.2rem 0}
 <div class="toast" id="toast" role="status" hidden></div>
 <div id="printArea" hidden></div>
 <script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||(k==='p'&&!window.__allowPrint)||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
-<script src="cockpit.js?v=20261231aberto"></script>
+<script src="cockpit.js?v=20261231kaizen"></script>
 </body>
 </html>
