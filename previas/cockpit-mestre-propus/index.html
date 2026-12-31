@@ -337,7 +337,7 @@
     .kz-kpi .l{display:block;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
     .kz-kpi .v{display:block;font-size:clamp(1.35rem,1.1rem + .9vw,1.9rem);font-weight:800;line-height:1.15;margin-top:4px;color:var(--txt);overflow-wrap:anywhere}
     .kz-kpi .s{display:block;font-size:.74rem;color:var(--dim);margin-top:3px;line-height:1.35}
-    .kz-kpi.ok .v{color:var(--ok-soft)} .kz-kpi.nc .v{color:var(--risk-soft)} .kz-kpi.gold .v{color:var(--gold-soft)} .kz-kpi.sent .v{color:var(--accent)}
+    .kz-kpi.ok .v{color:var(--ok-soft)} .kz-kpi.nc .v{color:var(--risk-soft)} .kz-kpi.gold .v{color:var(--gold-soft)} .kz-kpi.sent .v{color:var(--accent)} .kz-kpi.apt .v{color:#3fe0c5} .kz-kpi.apt{border-color:rgba(63,224,197,.35)} .kz-kpi.win .v{color:#2ff07f;text-shadow:0 0 18px rgba(47,240,127,.35)} .kz-kpi.win{border-color:rgba(47,240,127,.55);background:linear-gradient(160deg,rgba(18,58,40,.92),rgba(13,30,26,.92))}
     .kz-note{font-size:.76rem;color:var(--dim);margin:4px 0 0}
     .kz-filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 12px}
     .kz-filters label{display:flex;flex-direction:column;gap:3px;font-size:.74rem;font-weight:700;color:var(--mut);min-width:0}
@@ -811,7 +811,7 @@
 })();
 </script>
 
-  <script src="app.js?v=20261230mat1" defer></script>
+  <script src="app.js?v=20261230cor1" defer></script>
 <script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
 <script>
 (function(){var b=document.getElementById("radioBtn"),m=document.getElementById("radioMsg"),hd=document.querySelector("header .hd");if(!b||!hd)return;var home=b.parentNode,next=b.nextSibling;var mq=window.matchMedia("(max-width:640px)");function place(){if(true){hd.appendChild(b);if(m)hd.insertAdjacentElement("afterend",m);}else{home.insertBefore(b,next);if(m)home.insertBefore(m,next);}}place();if(mq.addEventListener)mq.addEventListener("change",place);})();
