@@ -201,7 +201,7 @@ function updateCredit() {
     msg = "Olá João Adolfo! Simulei uma operação de Factoring no site: borderô de " + fmtBRL(valor) + ", prazo médio " + prazo + " dias. Gostaria de avaliar as condições com a Modulus Capital.";
   } else if (creditMode === "refin") {
     const parcAtual = pmt(taxaAtual / 100, prazo, valor);
-    const taxaEstrut = Math.max(1.19, taxaAtual * 0.68);
+    const taxaEstrut = Math.min(taxaAtual, Math.max(1.19, taxaAtual * 0.68));
     const parcNova = pmt(taxaEstrut / 100, prazo, valor);
     const econTotal = Math.max(0, (parcAtual - parcNova) * prazo);
     badge.textContent = "Refinanciamento / Revisional";
@@ -306,7 +306,264 @@ if (modal && openTerms && closeTerms) {
       ctx.stroke();
     });
     t += 1;
-    requestAnimationFrame(draw);
+    requestAnimationFrame(frame);
   }
-  requestAnimationFrame(draw);
+  let last = 0;
+  function frame(now) {
+    if (!document.hidden && now - last >= 32) { last = now; draw(); }
+    else requestAnimationFrame(frame);
+  }
+  draw();
+})();
+
+
+// --- Rede de indicações, compartilhamento e mercado digital ---
+(function () {
+  const $ = id => document.getElementById(id);
+  const clean = v => (v || "").replace(/\s+/g, " ").trim().slice(0, 80);
+  const baseURL = "https://propus.ia.br/previas/joao-adolfo/";
+  const params = new URLSearchParams(location.search);
+  const initialRef = clean(params.get("ind"));
+  const origin = $("ct-origin"), ref = $("ct-ref"), topic = $("ct-topic");
+
+  if (initialRef) {
+    ref.value = initialRef;
+    origin.value = "Indicação pessoal";
+    const b = $("ref-banner");
+    b.textContent = "Você recebeu uma indicação de " + initialRef + ". Seja bem-vindo(a). O nome já foi incluído no formulário de contato.";
+    b.hidden = false;
+  }
+  const src = (params.get("origem") || "").toLowerCase();
+  const sources = { instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube", pnm: "Grupo PNM" };
+  if (!initialRef && sources[src]) origin.value = sources[src];
+
+  function withRef(msg) {
+    const r = clean(ref.value);
+    return r ? msg + "\nFui indicado por: " + r : msg;
+  }
+  function refreshLinks() {
+    document.querySelectorAll('a[href^="https://wa.me/' + WHATSAPP + '"]').forEach(a => {
+      // Simulator links are regenerated from their own current state.
+      a.dataset.base = a.getAttribute("href");
+    });
+  }
+  const generators = { "d-cta": updateDiag, "v-cta": updateVal, "c-cta": updateCredit, "a-cta": updateAgenda };
+
+  function referralLink(href) {
+    const u = new URL(href);
+    const r = clean(ref.value);
+    let msg = u.searchParams.get("text") || "Olá João Adolfo! Vim pelo seu site e gostaria de conversar.";
+    msg = msg.replace(/\nFui indicado por: [^\n]*/g, "");
+    if (r) msg = withRef(msg);
+    return waLink(msg);
+  }
+  function syncReferrals() {
+    Object.values(generators).forEach(fn => fn());
+    updateDigital();
+    document.querySelectorAll('a[href^="https://wa.me/' + WHATSAPP + '"]').forEach(a => {
+      a.href = referralLink(a.getAttribute("href"));
+    });
+  }
+
+  document.querySelectorAll("[data-origin]").forEach(a => a.addEventListener("click", () => {
+    origin.value = a.dataset.origin;
+    if (a.dataset.origin === "Grupo PNM") topic.value = "Grupo PNM";
+    else if (a.dataset.origin === "Indicação pessoal" && topic.value === "Grupo PNM") topic.value = "Consultoria econômico-financeira";
+    setTimeout(() => {
+      const target = a.dataset.origin === "Indicação pessoal" && !ref.value ? ref : $("ct-name");
+      target.focus({ preventScroll: true });
+    }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 550);
+  }));
+
+  // Compartilhamento: o nome do indicador é opcional
+  function shareData() {
+    const name = clean($("share-name").value).slice(0, 40);
+    const url = baseURL + (name ? "?ind=" + encodeURIComponent(name) : "");
+    const text = "Conheça o trabalho de João Adolfo Stadler Colombo, economista e consultor econômico-financeiro.";
+    return { url, text };
+  }
+  function updateShare() {
+    const { url, text } = shareData();
+    $("share-wa").href = "https://wa.me/?text=" + encodeURIComponent(text + " " + url);
+    $("share-url").value = url;
+    $("share-preview").textContent = text;
+    $("share-status").textContent = "";
+  }
+  $("share-name").addEventListener("input", updateShare);
+  updateShare();
+  $("share-copy").addEventListener("click", async () => {
+    const { url } = shareData();
+    try {
+      if (!navigator.clipboard || !window.isSecureContext) throw new Error("clipboard");
+      await navigator.clipboard.writeText(url);
+      $("share-status").textContent = "Link copiado. Agora é só enviar para quem você quiser indicar.";
+    } catch (_) {
+      $("share-fallback").hidden = false;
+      $("share-url").value = url;
+      $("share-url").focus();
+      $("share-url").select();
+      $("share-status").textContent = "Selecione e copie o link exibido abaixo.";
+    }
+  });
+  if (navigator.share) {
+    $("share-native").hidden = false;
+    $("share-native").addEventListener("click", async () => {
+      const { url, text } = shareData();
+      try { await navigator.share({ title: "João Adolfo Stadler Colombo · Economista", text, url }); }
+      catch (e) { if (e && e.name !== "AbortError") $("share-status").textContent = "Não foi possível abrir o compartilhamento. Use a opção Copiar link."; }
+    });
+  }
+
+  // Simulador educativo do mercado digital
+  let digitalType = "Cursos e infoprodutos";
+  const descriptions = {
+    "Cursos e infoprodutos": "Analise preço, taxas de plataforma, comissões de afiliados, reembolsos e custos de cada lançamento, separando as vendas de cada turma.",
+    "Mentorias e especialidades": "Avalie quanto custa entregar cada mentoria, o tempo da equipe, a precificação por pacote e a previsão de caixa entre uma turma e outra.",
+    "Assinaturas e comunidades": "Organize a receita recorrente, os cancelamentos, as taxas de cobrança e o custo mensal para manter a entrega aos assinantes."
+  };
+  const cents = v => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(v);
+  function updateDigital() {
+    const ids = ["dg-preco", "dg-vendas", "dg-taxas", "dg-variavel", "dg-fixo"];
+    const cta = $("dg-cta");
+    const vals = ids.map(id => $(id).value.trim() === "" ? NaN : Number($(id).value));
+    const valid = ids.every((id, i) => {
+      const el = $(id), v = vals[i];
+      return Number.isFinite(v) && v >= Number(el.min) && v <= Number(el.max);
+    }) && Number.isInteger(vals[1]);
+    $("dg-taxas-val").textContent = $("dg-taxas").value + "%";
+    const res = $("dg-result");
+    if (!valid) {
+      res.textContent = "—";
+      ["dg-gross", "dg-var", "dg-unit", "dg-be"].forEach(id => $(id).textContent = "—");
+      $("dg-note").textContent = "Preencha todos os campos com valores válidos e dentro dos limites. O preço deve ser de pelo menos R$ 1, e as vendas devem ser um número inteiro.";
+      $("dg-bar").style.transform = "scaleX(0)";
+      cta.href = waLink("Olá João Adolfo! Trabalho com " + digitalType + " e gostaria de conversar sobre consultoria econômico-financeira.");
+      return;
+    }
+    const [preco, vendas, taxas, variavel, fixo] = vals;
+    const gross = preco * vendas;
+    const unit = preco * (1 - taxas / 100) - variavel;
+    const result = unit * vendas - fixo;
+    const be = unit > 0 ? Math.ceil(fixo / unit) : null;
+    res.textContent = fmtBRL(result);
+    res.classList.toggle("negative", result < 0);
+    $("dg-gross").textContent = fmtBRL(gross);
+    $("dg-var").textContent = fmtBRL(gross - unit * vendas);
+    $("dg-unit").textContent = cents(unit);
+    $("dg-be").textContent = be === null ? "Não atingido" : be.toLocaleString("pt-BR") + (be === 1 ? " venda" : " vendas");
+    $("dg-bar").style.transform = "scaleX(" + Math.max(0, Math.min(1, gross ? result / gross : 0)) + ")";
+    $("dg-note").textContent = unit <= 0
+      ? "Neste cenário, cada venda não cobre seus custos variáveis. Aumentar as vendas, sem mudar preço ou custos, não leva ao equilíbrio."
+      : result < 0
+        ? "Neste cenário, a contribuição das vendas ainda não cobre os custos fixos informados."
+        : "Neste cenário, a contribuição das vendas cobre os custos fixos informados. A barra mostra a proporção desse resultado sobre a receita bruta.";
+    cta.href = waLink("Olá João Adolfo! Trabalho com " + digitalType + " e fiz a simulação educativa no seu site.\n" +
+      "- Preço por venda: " + cents(preco) + "\n- Vendas no mês: " + vendas +
+      "\n- Taxas e tributos: " + taxas + "%\n- Outros custos por venda: " + cents(variavel) +
+      "\n- Custos fixos: " + cents(fixo) + "\n- Resultado simulado: " + fmtBRL(result) +
+      "\nGostaria de conversar sobre meu negócio digital.");
+  }
+  ["dg-preco", "dg-vendas", "dg-taxas", "dg-variavel", "dg-fixo"].forEach(id => $(id).addEventListener("input", () => {
+    updateDigital();
+    const c = $("dg-cta"); c.href = referralLink(c.href);
+  }));
+  document.querySelectorAll("[data-digital]").forEach(b => b.addEventListener("click", () => {
+    digitalType = b.dataset.digital;
+    document.querySelectorAll("[data-digital]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    $("dg-title").textContent = digitalType;
+    $("dg-text").textContent = descriptions[digitalType];
+    updateDigital();
+    syncReferrals();
+    window.propusTrack("digital_select", { label: digitalType });
+  }));
+  ref.addEventListener("input", () => {
+    if (clean(ref.value)) origin.value = "Indicação pessoal";
+    syncReferrals();
+  });
+
+  // Todos os links de contato levam a indicação informada no momento do clique
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="https://wa.me/' + WHATSAPP + '"]');
+    if (!a) return;
+    if (generators[a.id]) generators[a.id]();
+    if (a.id === "dg-cta") updateDigital();
+    a.href = referralLink(a.getAttribute("href"));
+  }, true);
+
+  $("contact-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const name = clean($("ct-name").value);
+    if (!name) {
+      $("ct-error").textContent = "Informe seu nome para preparar a mensagem.";
+      $("ct-name").focus();
+      return;
+    }
+    $("ct-error").textContent = "";
+    const r = clean(ref.value), message = $("ct-message").value.trim();
+    let msg = "Olá João Adolfo! Meu nome é " + name + ".\n- Assunto: " + topic.value + "\n- Como conheci seu trabalho: " + origin.value;
+    if (message) msg += "\n- Mensagem: " + message;
+    if (r) msg += "\nFui indicado por: " + r;
+    const url = waLink(msg);
+    window.propusTrack("form_submit", { label: "contact_form", assunto: topic.value });
+    const status = $("ct-status");
+    status.textContent = "Mensagem preparada. Revise e confirme o envio no WhatsApp. ";
+    const fallback = document.createElement("a");
+    fallback.href = url; fallback.target = "_blank"; fallback.rel = "noopener";
+    fallback.className = "text-link"; fallback.textContent = "Abrir WhatsApp";
+    fallback.dataset.track = "whatsapp_click"; fallback.dataset.label = "contact_fallback";
+    status.appendChild(fallback);
+    const win = window.open(url, "_blank", "noopener,noreferrer");
+    if (win) win.opener = null;
+  });
+
+  // Teclado e acessibilidade
+  const tabs = Array.from(hubTabs);
+  function syncTabs() {
+    tabs.forEach((t, i) => {
+      const selected = t.getAttribute("aria-selected") === "true";
+      t.id = "tab-" + t.dataset.panel;
+      t.tabIndex = selected ? 0 : -1;
+      const panel = $(t.getAttribute("aria-controls"));
+      if (panel) panel.setAttribute("aria-labelledby", t.id);
+    });
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", syncTabs);
+    t.addEventListener("keydown", e => {
+      let n = null;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") n = (i + 1) % tabs.length;
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") n = (i - 1 + tabs.length) % tabs.length;
+      if (e.key === "Home") n = 0;
+      if (e.key === "End") n = tabs.length - 1;
+      if (n !== null) { e.preventDefault(); tabs[n].focus(); tabs[n].click(); }
+    });
+  });
+  syncTabs();
+  function syncCredit() {
+    document.querySelectorAll(".sub-tab").forEach(b => b.setAttribute("aria-pressed", String(b.classList.contains("active"))));
+    const c = $("c-cta"); c.href = referralLink(c.href);
+  }
+  document.querySelectorAll(".sub-tab").forEach(b => b.addEventListener("click", syncCredit));
+  syncCredit();
+  document.querySelectorAll(".sim-grid input, .sim-grid select").forEach(el => {
+    if (el.closest("#digital")) return;
+    el.addEventListener("input", () => {
+      document.querySelectorAll("#simuladores a[href^='https://wa.me/']").forEach(a => a.href = referralLink(a.href));
+    });
+  });
+
+  openTerms.addEventListener("click", () => closeTerms.focus());
+  closeTerms.addEventListener("click", () => openTerms.focus());
+  modal.addEventListener("click", e => { if (e.target === modal) openTerms.focus(); });
+  document.addEventListener("keydown", e => {
+    if (modal.classList.contains("open")) {
+      if (e.key === "Escape") { modal.classList.remove("open"); openTerms.focus(); }
+      if (e.key === "Tab") { e.preventDefault(); closeTerms.focus(); }
+    }
+    if (e.key === "Escape" && navList.classList.contains("open")) {
+      navList.classList.remove("open"); navBtn.setAttribute("aria-expanded", "false"); navBtn.focus();
+    }
+  });
+  syncReferrals();
+  refreshLinks();
 })();
