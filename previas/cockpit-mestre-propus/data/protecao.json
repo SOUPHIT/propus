@@ -14,6 +14,14 @@
       "nota": "Criação de sites (web design, CNAE 6201-5/02), design e desenvolvimento de software, em regra, não estão no Anexo XI da Resolução CGSN 140/2018 [Fonte secundária]. O limite do MEI é de R$ 140 mil a partir de 2028."
     },
     {
+      "id": "sublimite",
+      "nome": "Simples Nacional · sublimite de ICMS e ISS",
+      "valor": 3600000,
+      "fundamento": "LC 123/2006, art. 13-A",
+      "nota": "Fato: sublimite para recolhimento do ICMS e do ISS dentro do Simples Nacional, observadas as demais disposições da lei. Não se confunde com o teto geral de R$ 4,8 milhões.",
+      "fonte": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm"
+    },
+    {
       "id": "simples",
       "nome": "Simples Nacional",
       "valor": 4800000,
@@ -206,6 +214,42 @@
       "crs": [
         "Receita Federal · Troca automática de informações",
         "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2025/dezembro/receita-federal-atualiza-legislacao-para-intercambio-automatico-de-informacoes-a-partir-de-2027"
+      ],
+      "in2265": [
+        "Receita Federal · IN RFB 2.265/2025",
+        "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2025/maio/listas-de-jurisdicoes-com-tributacao-favorecida-e-de-regimes-fiscais-privilegiados-e-atualizada"
+      ],
+      "sbr": [
+        "Ministério das Finanças dos EAU · Small Business Relief até 2029",
+        "https://mof.gov.ae/en/news/ministry-of-finance-announces-extension-of-small-business-relief-for-corporate-tax-purposes-until-31-december-2029/"
+      ],
+      "sbr73": [
+        "Ministério das Finanças dos EAU · Decisão Ministerial 73/2023",
+        "https://mof.gov.ae/wp-content/uploads/2023/04/Ministerial-Decision-No.-73-of-2023-on-Small-Business-Relief-for-the-Purposes-of-Federal-Decree-Law-No.-47-of-2022.pdf"
+      ],
+      "prev": [
+        "Ministério da Previdência Social · Acordos internacionais",
+        "https://www.gov.br/previdencia/pt-br/assuntos/acordos-internacionais"
+      ],
+      "inss": [
+        "INSS · Segurado facultativo",
+        "https://www.gov.br/inss/pt-br/noticias/e-possivel-contribuir-para-a-previdencia-social-mesmo-sem-exercer-atividade-remunerada"
+      ],
+      "mreprev": [
+        "MRE · Previdência social no exterior",
+        "https://www.gov.br/mre/pt-br/embaixada-manila/setor-consular/informacoes-a-viajantes-e-residentes-brasileiros/previdencia-social-no-exterior"
+      ],
+      "bcb": [
+        "Banco Central do Brasil · Contas de residentes no exterior",
+        "https://www.bcb.gov.br/meubc/faqs/s/contas-de-brasileiros-no-exterior-ou-de-estrangeiros-no-brasil"
+      ],
+      "ftasbr": [
+        "FTA · Guia do Small Business Relief",
+        "https://tax.gov.ae/Datafolder/Files/Guides/CT/Small%20Business%20Relief%20Guide%20-%20EN%20-%2029%2008%202023.pdf"
+      ],
+      "ftasbr2026": [
+        "FTA · Declarações no Small Business Relief",
+        "https://tax.gov.ae/en/media.centre/news/fta.confirms.taxable.persons.eligible.for.the.small.business.relief.must.submit.simplified.corporate.tax.returns.within.prescribed.legal.deadline.aspx"
       ]
     },
     "grupos": [
@@ -633,6 +677,11 @@
             "tipo": "Recomendação",
             "titulo": "Documentos",
             "texto": "Preparar atos societários, pedido de desenquadramento, procurações se necessárias, aditivos com clientes, passaporte, visto ou autorização de residência, licença comercial e comprovante de moradia nos EAU."
+          },
+          {
+            "tipo": "Recomendação",
+            "titulo": "Família e dependentes",
+            "texto": "Família e dependentes: validar com advogado de família."
           }
         ]
       },
@@ -746,6 +795,159 @@
         "texto": "Quais documentos a FTA exige atualmente para cada tipo de certificado? A atividade exige licença e registro para imposto corporativo ou IVA? A empresa brasileira administrada dos EAU pode se tornar residente ou ter estabelecimento permanente nos EAU? Como são tributados dividendos recebidos do Brasil pela estrutura escolhida?"
       }
     ],
-    "rodape": "Validar com contador e advogado tributarista no Brasil e nos EAU"
+    "rodape": "Validar com contador e advogado tributarista no Brasil e nos EAU",
+    "complementos": [
+      {
+        "tipo": "Fato",
+        "titulo": "Decreto de promulgação",
+        "texto": "O acordo Brasil–EAU e seu Protocolo foram promulgados pelo Decreto 10.705/2021.",
+        "fontes": [
+          "tratado"
+        ]
+      },
+      {
+        "tipo": "Fato",
+        "titulo": "EAU e a lista de tributação favorecida",
+        "texto": "A IN RFB 2.265/2025, publicada em 13/05/2025, excluiu os Emirados Árabes Unidos da lista brasileira de jurisdições com tributação favorecida. Essa exclusão não determina, por si só, a alíquota de cada tipo de pagamento nem garante acesso ao acordo.",
+        "fontes": [
+          "in2265"
+        ]
+      },
+      {
+        "tipo": "Fato",
+        "titulo": "Saída fiscal e rendimentos brasileiros",
+        "texto": "Conforme as orientações da Receita sobre a saída definitiva, disciplinada pela IN SRF 208/2002, a Comunicação é apresentada até o último dia de fevereiro do ano seguinte e a Declaração de Saída no prazo da declaração anual do IRPF. Depois de caracterizada a não residência, rendimentos de fonte brasileira continuam sujeitos às regras brasileiras para não residentes.",
+        "fontes": [
+          "saida",
+          "dsdp",
+          "nota",
+          "trib"
+        ]
+      },
+      {
+        "tipo": "Fato",
+        "titulo": "Conta bancária após a mudança",
+        "texto": "Segundo o Banco Central, quem sai do Brasil pode manter a conta em reais se ela estiver em instituição autorizada a operar no mercado de câmbio; caso contrário, precisará encerrá-la. Consulte o banco sobre a atualização cadastral e a condição de não residente.",
+        "fontes": [
+          "bcb"
+        ]
+      },
+      {
+        "tipo": "Recomendação",
+        "titulo": "Bancos e investimentos",
+        "texto": "Incluir no checklist da saída a comunicação formal a bancos, corretoras e plataformas, guardando os comprovantes."
+      },
+      {
+        "tipo": "Fato",
+        "titulo": "Certificado dos EAU",
+        "texto": "A residência doméstica nos EAU pode resultar da permanência de 183 dias ou mais, da permanência de 90 dias ou mais com os requisitos adicionais, ou da residência habitual com centro de interesses financeiros e pessoais nos EAU. Para certificado destinado a um acordo internacional, valem os critérios desse acordo.",
+        "fontes": [
+          "cd85",
+          "min27",
+          "trc"
+        ]
+      },
+      {
+        "tipo": "Hipótese a validar",
+        "titulo": "Substância econômica",
+        "texto": "Manter moradia, presença efetiva, decisões e atividades reais nos EAU pode ser relevante para demonstrar a mudança. Validar com profissionais quais evidências serão exigidas; a lista de provas não foi tratada aqui como requisito oficial específico."
+      },
+      {
+        "tipo": "Fato",
+        "titulo": "Visto, licença e residência fiscal",
+        "texto": "O acordo define residência por critérios próprios. A saída fiscal brasileira depende do caráter da saída, das circunstâncias e dos procedimentos da Receita. Um visto ou uma licença comercial nos EAU, isoladamente, não substitui a análise dessas condições.",
+        "fontes": [
+          "tratado",
+          "residente",
+          "cd85"
+        ]
+      },
+      {
+        "tipo": "Fato",
+        "titulo": "Sócio domiciliado no exterior e Simples Nacional",
+        "texto": "A LC 123/2006, art. 17, II, impede a opção pelo Simples quando o titular ou o sócio é domiciliado no exterior. A Receita também informa que não residente não pode manter MEI e orienta solicitar desenquadramento ou baixa.",
+        "fontes": [
+          "simples",
+          "nota"
+        ]
+      },
+      {
+        "tipo": "Recomendação",
+        "titulo": "Alternativas para a empresa",
+        "texto": "Comparar, com contador e advogado: (1) manter a empresa brasileira em outro regime, como Lucro Presumido, avaliando a necessidade de procurador residente no Brasil; a procuração, por si só, não elimina a vedação do art. 17, II; (2) encerrar a empresa brasileira após quitar e regularizar suas obrigações; (3) abrir empresa nos EAU em free zone ou mainland, comparando licenças, custos, imposto corporativo, IVA e elegibilidade ao acordo. A manutenção de uma estrutura nos EAU não garante alíquota zero."
+      },
+      {
+        "tipo": "Hipótese a validar",
+        "titulo": "Condições específicas de free zone e mainland",
+        "texto": "As diferenças de custo e de incentivos entre free zone e mainland dependem da jurisdição, da atividade e do cumprimento de requisitos próprios. Validar antes de escolher."
+      },
+      {
+        "tipo": "Fato",
+        "titulo": "Estabelecimento permanente",
+        "texto": "O acordo define estabelecimento permanente como instalação fixa de negócios, incluindo sede de direção, filial e escritório. Também pode haver estabelecimento permanente quando uma pessoa atua habitualmente na conclusão de contratos por conta de uma empresa, observadas as exceções do texto. Nesse caso, os lucros atribuíveis podem ser tributados no outro país.",
+        "fontes": [
+          "tratado"
+        ]
+      },
+      {
+        "tipo": "Fato",
+        "titulo": "Cláusula antiabuso",
+        "texto": "A cláusula “Direito a Benefícios”, § 4º, permite negar benefício do acordo quando for razoável concluir que obter esse benefício foi um dos principais objetivos do arranjo ou da transação, salvo se a concessão estiver de acordo com o objeto e o propósito das disposições aplicáveis.",
+        "fontes": [
+          "tratado"
+        ]
+      },
+      {
+        "tipo": "Fato",
+        "titulo": "Imposto corporativo e IVA nos EAU",
+        "texto": "Regra geral: imposto corporativo de 0% sobre lucro tributável até AED 375.000 e 9% sobre o valor acima disso. O IVA padrão dos EAU é de 5% sobre a compra de bens e serviços.",
+        "fontes": [
+          "moffaq",
+          "uae"
+        ]
+      },
+      {
+        "tipo": "Fato",
+        "titulo": "Small Business Relief",
+        "texto": "O benefício para receita anual de até AED 3 milhões foi estendido pela Decisão Ministerial 131/2026 aos períodos fiscais encerrados até 31/12/2029. Pela Decisão Ministerial 73/2023, a receita também é considerada em períodos anteriores. Não podem optar, entre outros, grupos qualificados como empresa de zona franca (Qualifying Free Zone Person) e integrantes de grupos multinacionais abrangidos.",
+        "fontes": [
+          "sbr",
+          "sbr73"
+        ]
+      },
+      {
+        "tipo": "Fato",
+        "titulo": "Registro e declaração no Small Business Relief",
+        "texto": "Mesmo quem opta pelo Small Business Relief deve se registrar para o imposto corporativo, fazer a opção pelo benefício e apresentar a declaração de imposto corporativo simplificada dentro do prazo.",
+        "fontes": [
+          "ftasbr",
+          "ftasbr2026"
+        ]
+      },
+      {
+        "tipo": "Fato",
+        "titulo": "Previdência social",
+        "texto": "O Ministério da Previdência Social não inclui os Emirados Árabes Unidos na lista publicada de países com acordos previdenciários em vigor. O INSS cita o brasileiro residente ou domiciliado no exterior como exemplo de quem pode se filiar como segurado facultativo, conforme as condições aplicáveis.",
+        "fontes": [
+          "prev",
+          "inss",
+          "mreprev"
+        ]
+      },
+      {
+        "tipo": "Recomendação",
+        "titulo": "Avaliar contribuição previdenciária",
+        "texto": "Avaliar com profissional a contribuição facultativa ao INSS ou outra forma de contribuir, considerando se a atividade exercida gera filiação obrigatória no Brasil ou nos EAU."
+      },
+      {
+        "tipo": "Recomendação",
+        "titulo": "Família e dependentes",
+        "texto": "Família e dependentes: validar com advogado de família."
+      }
+    ]
+  },
+  "fator_r": {
+    "texto": "Nas atividades sujeitas ao Fator R, a razão entre folha de salários e receita bruta igual ou superior a 28% leva ao Anexo III; abaixo disso, ao Anexo V. Use folha e receita dos últimos 12 meses, incluindo pró-labore e encargos na folha, conforme orientação do contador.",
+    "fonte": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm"
   }
 }
