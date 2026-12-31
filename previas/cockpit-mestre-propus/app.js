@@ -2661,6 +2661,226 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
   };
   pmRender();
   pmLoad();
+
+  // --- Modulo de Nichos e Modelos Base (site + cockpit por nicho) ---
+  const NC_VERSION = "20261231nichos1";
+  let ncData = null, ncFilter = "", ncLoading = null;
+  const NC_CACHE = new WeakMap();
+
+  function ncNorm(s) {
+    return String(s || "").trim().toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/s+/g, " ");
+  }
+
+  function ncSlugOf(c) {
+    if (!c) return "outros";
+    if (NC_CACHE.has(c)) return NC_CACHE.get(c);
+    let slug = "outros";
+    if (ncData) {
+      const id = String(c.id || "");
+      if (ncData.id_to_nicho && ncData.id_to_nicho[id]) {
+        slug = ncData.id_to_nicho[id];
+      } else if (Array.isArray(ncData.rules)) {
+        const s = ncNorm(c.sector || c.setor || c.nicho || "");
+        const n = ncNorm(c.name || "");
+        let hit = null;
+        for (const r of ncData.rules) {
+          if (r.kws.some((kw) => s.includes(kw))) { hit = r.slug; break; }
+        }
+        if (!hit) {
+          for (const r of ncData.rules) {
+            if (r.kws.some((kw) => n.includes(kw))) { hit = r.slug; break; }
+          }
+        }
+        if (hit) slug = hit;
+      }
+    }
+    if (ncData) NC_CACHE.set(c, slug);
+    return slug;
+  }
+
+  function ncInfo(slug) {
+    if (!ncData || !Array.isArray(ncData.nichos)) return null;
+    return ncData.nichos.find((x) => x.slug === slug) || null;
+  }
+
+  function ncEnsureStyle() {
+    if ($("ncNichosCss")) return;
+    const st = document.createElement("style");
+    st.id = "ncNichosCss";
+    st.textContent = ".nc-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 12px;padding:10px 14px;border-radius:12px;border:1px solid rgba(56,189,248,0.28);background:rgba(56,189,248,0.08);font-size:.84rem}.nc-bar-links{display:flex;flex-wrap:wrap;gap:8px}.nc-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:8px;text-decoration:none;font-weight:700;font-size:.8rem;border:1px solid rgba(148,163,184,0.3);color:inherit;background:rgba(15,23,42,0.35)}.nc-btn.pri{background:#0284c7;color:#fff;border-color:#0284c7}.nc-card-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 4px;font-size:.76rem}.nc-tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,0.14);color:#7dd3fc;font-weight:700}.nc-mini{text-decoration:none;padding:2px 7px;border-radius:6px;border:1px solid rgba(148,163,184,0.28);color:inherit;font-weight:600}";
+    document.head.appendChild(st);
+  }
+
+  function ncEnsureUi() {
+    ncEnsureStyle();
+    if (!$("ncNichoFilter") && $("kzFilters")) {
+      const lbl = document.createElement("label");
+      lbl.htmlFor = "ncNichoFilter";
+      lbl.textContent = "Nicho Propus";
+      const sel = document.createElement("select");
+      sel.id = "ncNichoFilter";
+      const opt0 = document.createElement("option");
+      opt0.value = ""; opt0.textContent = "Todos os nichos (18)";
+      sel.appendChild(opt0);
+      lbl.appendChild(sel);
+      $("kzFilters").appendChild(lbl);
+    }
+    if (!$("ncModelBar") && $("kzFilters")) {
+      const bar = document.createElement("div");
+      bar.id = "ncModelBar";
+      bar.className = "nc-bar";
+      $("kzFilters").insertAdjacentElement("afterend", bar);
+    }
+  }
+
+  function ncFillFilter() {
+    ncEnsureUi();
+    const sel = $("ncNichoFilter");
+    if (!sel || !STATE || !ncData) return;
+    const counts = Object.create(null);
+    STATE.companies.forEach((c) => {
+      if (!kzApta(c)) return;
+      const sl = ncSlugOf(c);
+      counts[sl] = (counts[sl] || 0) + 1;
+    });
+    const prev = ncFilter;
+    sel.textContent = "";
+    const o0 = document.createElement("option");
+    o0.value = ""; o0.textContent = "Todos os nichos (" + ncData.nichos.length + ")";
+    sel.appendChild(o0);
+    ncData.nichos.forEach((n) => {
+      const o = document.createElement("option");
+      o.value = n.slug;
+      o.textContent = n.nome + " (" + (counts[n.slug] || 0) + " aptas)";
+      sel.appendChild(o);
+    });
+    sel.value = prev;
+    ncRenderBar(counts);
+  }
+
+  function ncRenderBar(counts) {
+    const bar = $("ncModelBar");
+    if (!bar || !ncData) return;
+    bar.textContent = "";
+    const left = document.createElement("div");
+    const right = document.createElement("div");
+    right.className = "nc-bar-links";
+    const info = ncFilter ? ncInfo(ncFilter) : null;
+    if (info) {
+      const strong = document.createElement("strong");
+      strong.textContent = "Modelos do nicho: " + info.nome;
+      const span = document.createElement("span");
+      span.style.marginLeft = "8px";
+      span.style.opacity = "0.85";
+      span.textContent = "(" + (counts ? (counts[info.slug] || 0) : info.aptas) + " aptas)";
+      left.appendChild(strong); left.appendChild(span);
+
+      const aSite = document.createElement("a");
+      aSite.className = "nc-btn pri"; aSite.href = info.site_url; aSite.target = "_blank"; aSite.rel = "noopener";
+      aSite.textContent = "Esqueleto de Site";
+      const aCock = document.createElement("a");
+      aCock.className = "nc-btn pri"; aCock.href = info.cockpit_url; aCock.target = "_blank"; aCock.rel = "noopener";
+      aCock.textContent = "Cockpit Base";
+      const aAll = document.createElement("a");
+      aAll.className = "nc-btn"; aAll.href = ncData.indice_modelos; aAll.target = "_blank"; aAll.rel = "noopener";
+      aAll.textContent = "Biblioteca (18 nichos)";
+      right.appendChild(aSite); right.appendChild(aCock); right.appendChild(aAll);
+    } else {
+      const strong = document.createElement("strong");
+      strong.textContent = "Modelos por Nicho prontos para clonar:";
+      const span = document.createElement("span");
+      span.style.marginLeft = "6px"; span.style.opacity = "0.85";
+      span.textContent = "selecione um nicho no filtro acima ou abra a biblioteca completa.";
+      left.appendChild(strong); left.appendChild(span);
+
+      const aAll = document.createElement("a");
+      aAll.className = "nc-btn pri"; aAll.href = ncData.indice_modelos; aAll.target = "_blank"; aAll.rel = "noopener";
+      aAll.textContent = "Abrir Biblioteca (18 sites + 18 cockpits)";
+      right.appendChild(aAll);
+    }
+    bar.appendChild(left); bar.appendChild(right);
+  }
+
+  function ncDecorate() {
+    if (!STATE || !ncData) return;
+    const grid = $("pipeGrid");
+    if (!grid) return;
+    const byId = new Map();
+    STATE.companies.forEach((c) => byId.set(String(c.id), c));
+    grid.querySelectorAll(".co-card").forEach((el) => {
+      if (!el.id.startsWith("co-")) return;
+      const c = byId.get(el.id.slice(3));
+      if (!c) return;
+      const host = el.firstElementChild;
+      if (!host) return;
+      const slug = ncSlugOf(c);
+      const info = ncInfo(slug);
+      if (!info) return;
+      let old = Array.from(host.children).find((x) => x.classList.contains("nc-card-line"));
+      if (old && old.dataset.ncSlug === slug) return;
+      const line = document.createElement("div");
+      line.className = "nc-card-line";
+      line.dataset.ncSlug = slug;
+      const tag = document.createElement("span");
+      tag.className = "nc-tag";
+      tag.textContent = "Nicho: " + info.nome;
+      const aS = document.createElement("a");
+      aS.className = "nc-mini"; aS.href = info.site_url; aS.target = "_blank"; aS.rel = "noopener"; aS.textContent = "Modelo Site";
+      const aC = document.createElement("a");
+      aC.className = "nc-mini"; aC.href = info.cockpit_url; aC.target = "_blank"; aC.rel = "noopener"; aC.textContent = "Modelo Cockpit";
+      line.appendChild(tag); line.appendChild(aS); line.appendChild(aC);
+      const head = host.querySelector(":scope > h3");
+      if (old) old.replaceWith(line);
+      else if (head) head.insertAdjacentElement("afterend", line);
+      else host.insertAdjacentElement("beforeend", line);
+    });
+  }
+
+  const ncOldMatch = kzMatch;
+  kzMatch = function (c) {
+    if (!ncOldMatch(c)) return false;
+    if (ncFilter && ncData) return ncSlugOf(c) === ncFilter;
+    return true;
+  };
+  const ncOldPipeline = renderPipeline;
+  renderPipeline = function () {
+    const r = ncOldPipeline.apply(this, arguments);
+    ncFillFilter();
+    ncDecorate();
+    return r;
+  };
+  const ncOldGoto = gotoCompany;
+  gotoCompany = function (id) {
+    ncFilter = "";
+    if ($("ncNichoFilter")) $("ncNichoFilter").value = "";
+    return ncOldGoto.apply(this, arguments);
+  };
+
+  document.addEventListener("change", (e) => {
+    const el = e.target;
+    if (el && el.id === "ncNichoFilter" && STATE) {
+      ncFilter = el.value;
+      kzPipePage = 1;
+      renderPipeline();
+    }
+  });
+
+  function ncLoad() {
+    if (ncLoading) return ncLoading;
+    ncLoading = fetch("data/nichos.json?v=" + NC_VERSION + "&t=" + Date.now(), { cache: "no-store" })
+      .then((res) => { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
+      .then((d) => {
+        if (!d || !Array.isArray(d.nichos)) throw new Error("Formato inválido");
+        ncData = d;
+        if (STATE) { ncFillFilter(); ncDecorate(); }
+      })
+      .catch(() => {})
+      .finally(() => { ncLoading = null; });
+    return ncLoading;
+  }
+  ncEnsureUi();
+  ncLoad();
+
 })();
 
 }
