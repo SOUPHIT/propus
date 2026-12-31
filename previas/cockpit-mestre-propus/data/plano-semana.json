@@ -1,0 +1,295 @@
+{
+ "versao": "20261231planometas1",
+ "inicio": "2027-01-04",
+ "fim": "2027-01-10",
+ "fonte": "Estudo Profundo de Estratégia de Vendas Propus · Meta 7.200 (31/12/2026)",
+ "acoes": [
+  {
+   "id": "primeway-pagamento",
+   "dia": "2027-01-04",
+   "titulo": "Cobrar o pagamento do site da Primeway",
+   "descricao": "Cobrar o PIX de R$ 390 do site já fechado e conferir o recebimento.",
+   "empresas": [
+    {
+     "id": "primeway-logistica",
+     "nome": "Primeway Logística"
+    }
+   ],
+   "tipo": "manual"
+  },
+  {
+   "id": "primeway-cockpit",
+   "dia": "2027-01-04",
+   "titulo": "Formalizar a mensalidade da Primeway",
+   "descricao": "Formalizar o cockpit de R$ 1.800/mês. Registrar como contratada somente após a confirmação.",
+   "empresas": [
+    {
+     "id": "primeway-logistica",
+     "nome": "Primeway Logística"
+    }
+   ],
+   "tipo": "contrato"
+  },
+  {
+   "id": "sankyu-reuniao",
+   "dia": "2027-01-04",
+   "titulo": "Confirmar a reunião da Sankyu com o gerente",
+   "descricao": "Confirmar a apresentação de janeiro e oferecer horários de F2 a F4: 08h30, 10h00, 15h00 ou 17h00. Qualquer avanço comercial depende da confirmação da política interna da Sankyu.",
+   "empresas": [
+    {
+     "id": "sankyu-sfs",
+     "nome": "Sankyu"
+    }
+   ],
+   "tipo": "manual"
+  },
+  {
+   "id": "propostas-onda-1",
+   "dia": "2027-01-05",
+   "titulo": "Enviar propostas prontas · onda 1 de 3",
+   "descricao": "Começar pela Cotracarg às 09h00. Cinco propostas personalizadas. Enviar somente após a autorização do Ricardo.",
+   "empresas": [
+    {
+     "id": "cotracarg",
+     "nome": "Cotracarg",
+     "dia": "2027-01-05",
+     "mensalidade_estudo": 1800
+    },
+    {
+     "id": "crc-do-sul",
+     "nome": "CRC do Sul",
+     "dia": "2027-01-05",
+     "mensalidade_estudo": 2700
+    },
+    {
+     "id": "dox-brasil",
+     "nome": "DOX Brasil S.A.",
+     "dia": "2027-01-05",
+     "mensalidade_estudo": 4200
+    },
+    {
+     "id": "transporte-excelsior",
+     "nome": "Transporte Excelsior",
+     "dia": "2027-01-05",
+     "mensalidade_estudo": 3000
+    },
+    {
+     "id": "tm-terra-mar",
+     "nome": "TM Terra Mar",
+     "dia": "2027-01-05",
+     "mensalidade_estudo": 1850
+    }
+   ],
+   "tipo": "envio",
+   "grupo": "propostas"
+  },
+  {
+   "id": "propostas-onda-2",
+   "dia": "2027-01-06",
+   "titulo": "Enviar propostas prontas · onda 2 de 3",
+   "descricao": "Cinco propostas personalizadas. Enviar somente após a autorização do Ricardo.",
+   "empresas": [
+    {
+     "id": "veolia-cle-brasil",
+     "nome": "Veolia Serviços Ambientais Brasil (CLE Brasil)",
+     "dia": "2027-01-06",
+     "mensalidade_estudo": 4200
+    },
+    {
+     "id": "grsa-compass",
+     "nome": "GRSA | Compass",
+     "dia": "2027-01-06",
+     "mensalidade_estudo": 3900
+    },
+    {
+     "id": "sms-group-brasil",
+     "nome": "SMS group Metalurgia do Brasil",
+     "dia": "2027-01-06",
+     "mensalidade_estudo": 4400
+    },
+    {
+     "id": "rumo-malha-sul",
+     "nome": "Rumo Malha Sul S.A.",
+     "dia": "2027-01-06",
+     "mensalidade_estudo": 4900
+    },
+    {
+     "id": "clamed-farmacia-km11",
+     "nome": "Clamed",
+     "dia": "2027-01-06",
+     "mensalidade_estudo": 1350
+    }
+   ],
+   "tipo": "envio",
+   "grupo": "propostas"
+  },
+  {
+   "id": "propostas-onda-3",
+   "dia": "2027-01-08",
+   "titulo": "Enviar propostas prontas · onda 3 de 3",
+   "descricao": "Cinco propostas personalizadas. Enviar somente após a autorização do Ricardo.",
+   "empresas": [
+    {
+     "id": "carlessi",
+     "nome": "Grupo Carlessi",
+     "dia": "2027-01-08",
+     "mensalidade_estudo": 2800
+    },
+    {
+     "id": "extinflex",
+     "nome": "Grupo Extinflex",
+     "dia": "2027-01-08",
+     "mensalidade_estudo": 1500
+    },
+    {
+     "id": "fancar",
+     "nome": "Grupo Fancar",
+     "dia": "2027-01-08",
+     "mensalidade_estudo": 4000
+    },
+    {
+     "id": "multiseg",
+     "nome": "Multiseg Equipamentos de Segurança",
+     "dia": "2027-01-08",
+     "mensalidade_estudo": 2800
+    },
+    {
+     "id": "noticego",
+     "nome": "Noticego",
+     "dia": "2027-01-08",
+     "mensalidade_estudo": 339
+    }
+   ],
+   "tipo": "envio",
+   "grupo": "propostas"
+  },
+  {
+   "id": "followup-23",
+   "dia": "2027-01-05",
+   "titulo": "Fazer follow-up das 23 empresas aguardando retorno",
+   "descricao": "Seguir a cadência D2, D5, D9 e D14, entregando sempre uma informação útil. Encerrar imediatamente se o contato recusar. Antes de abordar empresas ligadas à Vega e à Sankyu, confirmar a política interna.",
+   "empresas": [
+    {
+     "id": "arcelormittal-vega-sfs",
+     "nome": "ArcelorMittal Vega"
+    },
+    {
+     "id": "locamaq-sfs",
+     "nome": "Locamaq"
+    },
+    {
+     "id": "sanepar",
+     "nome": "Sanepar"
+    },
+    {
+     "id": "hotel-enseada",
+     "nome": "Hotel Enseada"
+    },
+    {
+     "id": "restaurante-container",
+     "nome": "Restaurante Container"
+    },
+    {
+     "id": "pousada-tia-sandra",
+     "nome": "Pousada Cantinho da Tia Sandra"
+    },
+    {
+     "id": "pousada-felicio",
+     "nome": "Pousada Felício"
+    },
+    {
+     "id": "restaurante-vo-rui",
+     "nome": "Restaurante Vô Rui"
+    },
+    {
+     "id": "porto-mediterraneo",
+     "nome": "Porto Mediterrâneo"
+    },
+    {
+     "id": "pousada-vida-simples",
+     "nome": "Pousada Vida Simples"
+    },
+    {
+     "id": "nobre-projetos",
+     "nome": "Nobre Projetos"
+    },
+    {
+     "id": "instaltech-energia-solar",
+     "nome": "Instaltech Energia Solar"
+    },
+    {
+     "id": "eleanor",
+     "nome": "Banda Eleanor"
+    },
+    {
+     "id": "bunge-alimentos",
+     "nome": "Bunge Alimentos"
+    },
+    {
+     "id": "extra-cargo",
+     "nome": "Extra Cargo"
+    },
+    {
+     "id": "ourofertil",
+     "nome": "Ourofértil"
+    },
+    {
+     "id": "ig-td",
+     "nome": "I&G Transmissão e Distribuição de Energia"
+    },
+    {
+     "id": "academia-garcia",
+     "nome": "Academia Garcia"
+    },
+    {
+     "id": "freitas",
+     "nome": "Freitas Distribuidora"
+    },
+    {
+     "id": "peixaria-aroldo",
+     "nome": "Peixaria do Aroldo"
+    },
+    {
+     "id": "pousada-mar-paz",
+     "nome": "Pousada Mar e Paz"
+    },
+    {
+     "id": "rw-produtos-automotivos",
+     "nome": "RW Produtos Automotivos"
+    },
+    {
+     "id": "joao-adolfo",
+     "nome": "João Adolfo Stadler Colombo"
+    }
+   ],
+   "tipo": "followup",
+   "grupo": "followup"
+  },
+  {
+   "id": "tier-a-48",
+   "dia": "2027-01-08",
+   "titulo": "Fazer 48 novas abordagens ao Tier A",
+   "descricao": "Priorizar empresas do Tier A com contato direto e pré-filtro de risco concluído. Limite de 24 envios manuais por dia.",
+   "empresas": [],
+   "tipo": "tier",
+   "grupo": "tier"
+  },
+  {
+   "id": "reunioes-f2",
+   "dia": "2027-01-08",
+   "titulo": "Conduzir reuniões e a revisão semanal",
+   "descricao": "Sexta, 08/01, às 08h00: revisão de 30 minutos (caixa, taxas por canal, um teste A/B e prioridade). Reuniões em 08, 09 e 10/01 às 08h30, 10h00, 15h00 e 17h00. Meta da semana: 1 a 2 fechamentos.",
+   "empresas": [
+    {
+     "id": "primeway-logistica",
+     "nome": "Primeway Logística"
+    },
+    {
+     "id": "sankyu-sfs",
+     "nome": "Sankyu"
+    }
+   ],
+   "tipo": "manual"
+  }
+ ]
+}
