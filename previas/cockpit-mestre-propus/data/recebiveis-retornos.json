@@ -1,6 +1,6 @@
 {
-  "versao": "20270101-bungev2",
-  "atualizado_em": "2027-01-01T00:34-03:00",
+  "versao": "20270101-vega12",
+  "atualizado_em": "2027-01-01T02:25-03:00",
   "descricao": "Atualizações aplicadas ao carregar o Cockpit Mestre; preservam data/propus-state.json.",
   "atualizacoes": {
     "primeway-logistica": {
@@ -215,9 +215,54 @@
       "mensalidade_status": "estimativa_opcional",
       "enviado_em": null,
       "retorno_cliente": false
+    },
+    {
+      "id": "norsul-sfs",
+      "name": "Norsul (Filial SFS · Cabotagem Vega)",
+      "razao_social": "COMPANHIA DE NAVEGACAO NORSUL",
+      "city": "São Francisco do Sul",
+      "state": "SC",
+      "sector": "Logística Marítima & Cabotagem Siderúrgica",
+      "stage": "pronto_nao_enviado",
+      "status_proposta": "previa_pronta_nao_enviada",
+      "veredito": "APROVADA (PRÉ-FILTRO LIMPO)",
+      "veredito_motivo": "Filial SFS ativa desde 30/06/2005, Lucro Real, Capital Social R$ 426,13M, parceira oficial de barcaças de bobinas no corredor Vega/SFS, sem RJ/falência ou restrições graves.",
+      "phone": "(47) 3444-0583",
+      "address": "Rua Quintino Bocaiúva, 17, Sala 6A, Centro, São Francisco do Sul/SC — CEP 89330-148",
+      "siteUrl": "https://propus.ia.br/previas/norsul-sfs/",
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-norsul-sfs/",
+      "analiseUrl": null,
+      "preco_sugerido": "Cockpit Executivo Marítimo + Site (faixa indústria/logística grande porte — calibrar antes de envio)",
+      "mensalidade": 0,
+      "mensalidade_proposta": 3600,
+      "mensalidade_status": "nao_enviado",
+      "retorno_cliente": false,
+      "enviado_em": null,
+      "note": "Onda 4 Polo Vega (empresa #10/12). Site refinado v2.1 + Cockpit Executivo 5 abas com movimento industrial não-primitivo. Pendências: horário GBP e logo oficial (norsul.com retornou 403).",
+      "proxima_acao": "Validar contato executivo da filial SFS e aprovar abordagem com Ricardo.",
+      "entregas": [
+        {
+          "tipo": "Site refinado v2.1",
+          "url": "https://propus.ia.br/previas/norsul-sfs/"
+        },
+        {
+          "tipo": "Cockpit executivo 5 abas",
+          "url": "https://propus.ia.br/previas/cockpit-norsul-sfs/"
+        }
+      ],
+      "atualizado_em": "2027-01-01T02:25:00-03:00",
+      "concluido": true
     }
   ],
   "timeline_atualizacoes": [
+    {
+      "data": "2027-01-01T02:25-03:00",
+      "resumo": "Refinamento completo das 9 terceirizadas do Vega + inclusão de 3 novas empresas (Norsul SFS, SOIN Terminal e Seatrade) fechando 12 empresas + upgrade dos 4 cockpits especiais e site ArcelorMittal."
+    },
+    {
+      "data": "2027-01-01T02:25-03:00",
+      "resumo": "Refinamento completo das 9 terceirizadas do Vega + inclusão de 3 novas empresas (Norsul SFS, SOIN Terminal e Seatrade) fechando 12 empresas + upgrade dos 4 cockpits especiais e site ArcelorMittal."
+    },
     {
       "data": "2027-01-01T00:34-03:00",
       "tipo": "cockpit_atualizado",
