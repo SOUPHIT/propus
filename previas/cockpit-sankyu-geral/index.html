@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Cockpit Geral Sankyu · Demonstração Propus</title>
-<meta name="description" content="Demonstração Propus de um cockpit geral para a operação da Sankyu: expedição de bobinas, passagem de turno, segurança, RH, treinamento, Kaizen, manutenção e comunicação PT/JP. O ritmo de referência foi informado pela operação; os demais dados são estimados ou simulados.">
+<meta name="description" content="Demonstração Propus de um cockpit geral para a operação da Sankyu: expedição de bobinas, passagem de turno, segurança, RH, treinamento, Kaizen, manutenção e comunicação PT/JP. Simulação · ajustável aos dados reais da operação. Todos os dados operacionais são simulados.">
 <meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
 <meta name="copyright" content="© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -603,7 +603,7 @@ body::before {
 </style>
 </head>
 <body>
-  <div id="propus-demo-banner-v3" style="position:relative;z-index:25;background:rgba(245,158,11,0.14);border-bottom:1px solid rgba(245,158,11,0.35);color:#fde68a;font:600 12px/1.4 system-ui,sans-serif;padding:7px 14px;text-align:center">PRÉVIA INTERATIVA PROPUS · RITMO INFORMADO PELA OPERAÇÃO · DEMAIS INDICADORES ILUSTRATIVOS</div>
+  <div id="propus-demo-banner-v3" style="position:relative;z-index:25;background:rgba(245,158,11,0.14);border-bottom:1px solid rgba(245,158,11,0.35);color:#fde68a;font:600 12px/1.4 system-ui,sans-serif;padding:7px 14px;text-align:center">PRÉVIA INTERATIVA PROPUS · SIMULAÇÃO · AJUSTÁVEL AOS DADOS REAIS DA OPERAÇÃO</div>
   <canvas id="vegaMotionCanvas" data-mode="sankyu" data-theme="dark" data-accent="#0284c7" data-accent2="#f59e0b" aria-hidden="true"></canvas>
 <div class="propus-shield-wm" aria-hidden="true"></div>
 <div class="ambient-bg" aria-hidden="true">
@@ -658,7 +658,7 @@ body::before {
     <img src="assets/logo-propus.svg" alt="Propus" width="190" height="59" class="auth-logo">
     <p class="kicker">Demonstração Propus · Acesso restrito</p>
     <h1>Cockpit Geral Sankyu</h1>
-    <p class="muted">Proposta de demonstração para a operação da Sankyu. Digite a chave de acesso para abrir os painéis. O ritmo de referência foi informado pela operação; os demais dados são estimados ou simulados.</p>
+    <p class="muted">Proposta de demonstração para a operação da Sankyu. Digite a chave de acesso para abrir os painéis. Simulação · ajustável aos dados reais da operação. Todos os dados operacionais são simulados.</p>
     <form id="authForm" class="auth-form">
       <label for="pinInput" class="sr-only">Chave de acesso</label>
       <input type="password" id="pinInput" placeholder="Digite a chave de acesso" autocomplete="off" required>
@@ -670,7 +670,7 @@ body::before {
 </section>
 
 <div class="app-shell" id="appShell">
-  <div class="demo-strip" role="note">Demonstração Propus para a operação da Sankyu · <strong>ritmo de referência informado pela operação</strong> · demais dados estimados ou simulados</div>
+  <div class="demo-strip" role="note">Demonstração Propus para a operação da Sankyu · <strong>Simulação · ajustável aos dados reais da operação</strong></div>
   <div class="id-band" role="region" aria-label="Identificação da demonstração">
     <div class="id-inner">
       <span class="id-label">Preparado para</span>
@@ -693,7 +693,7 @@ body::before {
     </div>
     
   </header>
-  <section class="pmacro" id="propusMacro" aria-labelledby="pmacroTitle" data-propus-macro="v1"><div class="pmacro-wrap"><div class="pmacro-shell"><div class="pmacro-head"><div><p class="pmacro-kicker">Painel executivo · Sankyu · visão geral da operação</p><h2 class="pmacro-title" id="pmacroTitle">Visão Macro da Operação</h2></div><p class="pmacro-status" role="status" aria-live="polite"></p></div><div class="pmacro-grid" role="group" aria-label="Indicadores macro da operação"></div><div class="pmacro-foot"><p class="pmacro-note">Dados ilustrativos e editáveis · toque em um indicador para abrir o detalhe correspondente · cores: verde no alvo, âmbar atenção, vermelho crítico.</p><button type="button" class="pmacro-edit" aria-pressed="false">Editar valores</button></div></div></div></section>
+  <section class="pmacro" id="propusMacro" aria-labelledby="pmacroTitle" data-propus-macro="v1"><div class="pmacro-wrap"><div class="pmacro-shell"><div class="pmacro-head"><div><p class="pmacro-kicker">Painel executivo · Sankyu · visão geral da operação</p><h2 class="pmacro-title" id="pmacroTitle">Visão Macro por Setor</h2></div><p class="pmacro-status" role="status" aria-live="polite"></p></div><div class="pmacro-grid" role="group" aria-label="Indicadores macro da operação"></div><div class="pmacro-foot"><p class="pmacro-note">Dados ilustrativos e editáveis · toque em um indicador para abrir o detalhe correspondente · cores: verde no alvo, âmbar atenção, vermelho crítico.</p><button type="button" class="pmacro-edit" aria-pressed="false">Editar valores</button></div></div></div></section>
 
 
   <main class="content">
@@ -763,7 +763,7 @@ body::before {
 <section id="propusRitmo" aria-labelledby="ritmoTitle" tabindex="-1">
 <p class="pr-kicker">Ritmo de carregamento · atualização de 01/01/2027</p>
 <h2 id="ritmoTitle">Portão 9 e outro pátio · noite e dia</h2>
-<p><span class="pr-tag pr-real">Informado pela operação</span> Dados relatados verbalmente sobre um turno noturno de 12 horas e sobre o turno diurno. Não há conexão em tempo real com os sistemas da empresa. Filas, distribuição entre transportadoras e registros individuais são simulados.</p>
+<p><span class="pr-tag pr-real">Simulação · ajustável aos dados reais da operação</span> Cenário de demonstração para turnos noturno e diurno de 12 horas, ajustável até corresponder aos dados reais da operação. Não há conexão em tempo real com os sistemas da empresa. Volumes, filas, distribuição entre transportadoras e registros individuais são simulados.</p>
 <div class="pr-grid">
 <div class="pr-stat"><span>Carga liberada hoje</span><b id="ritmoLib">120</b><span class="pr-tag pr-sim">Simulado</span></div>
 <div class="pr-stat"><span>Caminhões na fila</span><b id="ritmoFila">10</b><span class="pr-tag pr-sim">Simulado</span></div>
@@ -771,18 +771,18 @@ body::before {
 <div class="pr-stat"><span>Volume mensal estimado</span><b>90.000 t</b><span class="pr-tag pr-calc">Calculado / estimado</span></div>
 </div>
 <h3>Comparação entre turnos de 12 horas</h3>
-<table class="pr-stack"><thead><tr><th scope="col">Pátio</th><th scope="col">Noite · 12 h</th><th scope="col">Origem do dado noturno</th><th scope="col">Dia · 12 h (estimado)</th><th scope="col">Dia completo · 24 h</th></tr></thead><tbody><tr><td data-pr="Pátio"><span><b>Portão 9 / Estoque 9</b><br>4 baias</span></td><td data-pr="Noite · 12 h"><span><b>27 caminhões</b><br>2,25 cam./h</span></td><td data-pr="Origem do dado noturno"><span><span class="pr-tag pr-real">Informado pela operação</span></span></td><td data-pr="Dia · 12 h (estimado)"><span>28 caminhões<br>2,33 cam./h</span></td><td data-pr="Dia completo · 24 h"><span>55 caminhões</span></td></tr><tr><td data-pr="Pátio"><span><b>Outro pátio</b></span></td><td data-pr="Noite · 12 h"><span><b>≈ 32 caminhões</b><br>≈ 2,67 cam./h</span></td><td data-pr="Origem do dado noturno"><span><span class="pr-tag pr-real">Informado pela operação · aproximado</span><br>Relato: “30 e poucos”; usado 32 para cálculo.</span></td><td data-pr="Dia · 12 h (estimado)"><span>33 caminhões<br>2,75 cam./h</span></td><td data-pr="Dia completo · 24 h"><span>65 caminhões</span></td></tr></tbody><tfoot><tr><td data-pr="Pátio"><span>Total</span></td><td data-pr="Noite · 12 h"><span>≈ 59 caminhões<br>4,92 cam./h</span></td><td data-pr="Origem do dado noturno"><span><span class="pr-tag pr-calc">Calculado / estimado</span></span></td><td data-pr="Dia · 12 h (estimado)"><span>≈ 61 caminhões<br>5,08 cam./h</span></td><td data-pr="Dia completo · 24 h"><span>120 caminhões</span></td></tr></tfoot></table>
+<table class="pr-stack"><thead><tr><th scope="col">Pátio</th><th scope="col">Noite · 12 h</th><th scope="col">Origem do dado noturno</th><th scope="col">Dia · 12 h (estimado)</th><th scope="col">Dia completo · 24 h</th></tr></thead><tbody><tr><td data-pr="Pátio"><span><b>Portão 9 / Estoque 9</b><br>4 baias</span></td><td data-pr="Noite · 12 h"><span><b>27 caminhões</b><br>2,25 cam./h</span></td><td data-pr="Origem do dado noturno"><span><span class="pr-tag pr-real">Simulação · ajustável aos dados reais da operação</span></span></td><td data-pr="Dia · 12 h (estimado)"><span>28 caminhões<br>2,33 cam./h</span></td><td data-pr="Dia completo · 24 h"><span>55 caminhões</span></td></tr><tr><td data-pr="Pátio"><span><b>Outro pátio</b></span></td><td data-pr="Noite · 12 h"><span><b>≈ 32 caminhões</b><br>≈ 2,67 cam./h</span></td><td data-pr="Origem do dado noturno"><span><span class="pr-tag pr-real">Simulação · ajustável aos dados reais da operação</span><br>Valor de exemplo para a simulação.</span></td><td data-pr="Dia · 12 h (estimado)"><span>33 caminhões<br>2,75 cam./h</span></td><td data-pr="Dia completo · 24 h"><span>65 caminhões</span></td></tr></tbody><tfoot><tr><td data-pr="Pátio"><span>Total</span></td><td data-pr="Noite · 12 h"><span>≈ 59 caminhões<br>4,92 cam./h</span></td><td data-pr="Origem do dado noturno"><span><span class="pr-tag pr-calc">Calculado / estimado</span></span></td><td data-pr="Dia · 12 h (estimado)"><span>≈ 61 caminhões<br>5,08 cam./h</span></td><td data-pr="Dia completo · 24 h"><span>120 caminhões</span></td></tr></tfoot></table>
 <div class="pr-bars" role="img" aria-label="Distribuição diária estimada: Portão 9 com 55 caminhões e outro pátio com 65"><i style="width:45.833%"></i><i style="width:54.167%"></i></div>
 <p>Dia completo estimado: laranja, Portão 9 (55 caminhões, 45,8%); azul, outro pátio (65 caminhões, 54,2%).</p>
-<p><span class="pr-tag pr-real">Informado pela operação</span> O turno diurno carrega volume semelhante ou um pouco maior. <span class="pr-tag pr-calc">Calculado / estimado</span> Estimativa diurna de 60 a 65 caminhões; em 24 horas, aproximadamente 120 a 125. Para integrar os painéis, o dia simulado usa 61 caminhões e o turno noturno, a aproximação de 59, totalizando 120.</p>
+<p><span class="pr-tag pr-real">Simulação · ajustável aos dados reais da operação</span> No cenário simulado, o turno diurno carrega volume semelhante ou um pouco maior. <span class="pr-tag pr-calc">Calculado / estimado</span> Estimativa diurna de 60 a 65 caminhões; em 24 horas, aproximadamente 120 a 125. Para integrar os painéis, o dia simulado usa 61 caminhões e o turno noturno, a aproximação de 59, totalizando 120.</p>
 <h3>Ritmo por baia</h3>
-<table class="pr-stack"><thead><tr><th scope="col">Referência</th><th scope="col">Caminhões por baia</th><th scope="col">Intervalo médio</th><th scope="col">Origem</th></tr></thead><tbody><tr><td data-pr="Referência"><span>Portão 9 · noite</span></td><td data-pr="Caminhões por baia"><span>6,75 caminhões por baia em 12 h<br>0,56 caminhão/hora por baia</span></td><td data-pr="Intervalo médio"><span>≈ 1 h 47 min entre caminhões na mesma baia</span></td><td data-pr="Origem"><span><span class="pr-tag pr-calc">Calculado / estimado</span> a partir dos 27 caminhões informados</span></td></tr><tr><td data-pr="Referência"><span>Portão 9 · baias 1 a 4</span></td><td data-pr="Caminhões por baia"><span>Baia 1: 7 · Baia 2: 7<br>Baia 3: 7 · Baia 4: 6</span></td><td data-pr="Intervalo médio"><span>Distribuição individual de exemplo</span></td><td data-pr="Origem"><span><span class="pr-tag pr-sim">Simulado</span></span></td></tr><tr><td data-pr="Referência"><span>Outro pátio · noite</span></td><td data-pr="Caminhões por baia"><span>≈ 2,67 caminhões/hora no pátio</span></td><td data-pr="Intervalo médio"><span>Número de baias não informado</span></td><td data-pr="Origem"><span><span class="pr-tag pr-calc">Calculado / estimado</span></span></td></tr></tbody></table>
+<table class="pr-stack"><thead><tr><th scope="col">Referência</th><th scope="col">Caminhões por baia</th><th scope="col">Intervalo médio</th><th scope="col">Origem</th></tr></thead><tbody><tr><td data-pr="Referência"><span>Portão 9 · noite</span></td><td data-pr="Caminhões por baia"><span>6,75 caminhões por baia em 12 h<br>0,56 caminhão/hora por baia</span></td><td data-pr="Intervalo médio"><span>≈ 1 h 47 min entre caminhões na mesma baia</span></td><td data-pr="Origem"><span><span class="pr-tag pr-calc">Calculado / estimado</span> a partir dos 27 caminhões do cenário simulado</span></td></tr><tr><td data-pr="Referência"><span>Portão 9 · baias 1 a 4</span></td><td data-pr="Caminhões por baia"><span>Baia 1: 7 · Baia 2: 7<br>Baia 3: 7 · Baia 4: 6</span></td><td data-pr="Intervalo médio"><span>Distribuição individual de exemplo</span></td><td data-pr="Origem"><span><span class="pr-tag pr-sim">Simulado</span></span></td></tr><tr><td data-pr="Referência"><span>Outro pátio · noite</span></td><td data-pr="Caminhões por baia"><span>≈ 2,67 caminhões/hora no pátio</span></td><td data-pr="Intervalo médio"><span>Número de baias não informado</span></td><td data-pr="Origem"><span><span class="pr-tag pr-calc">Calculado / estimado</span></span></td></tr></tbody></table>
 <h3>Cenário diário e fila</h3>
 <p id="ritmoCenario">Simulação do fechamento de um dia de referência: 120 cargas liberadas, sendo 59 no turno noturno e 61 no diurno. Fila simulada para o ciclo seguinte: 10 caminhões, 5 no Portão 9 e 5 no outro pátio, equivalente a cerca de 2 horas no ritmo médio de 5 caminhões/hora.</p>
 <p><span class="pr-tag pr-calc">Calculado / estimado</span> Toneladas estimadas com 25 t por viagem: ≈ 1.475 t na noite, ≈ 1.525 t no dia e 3.000 t em 24 h. Em 30 dias de operação diária: 3.600 viagens e 90.000 t. Bobinas estimadas com 19 t em média. As transferências da Seka continuam separadas: 8 viagens/dia Norsul → Condomínio Vega e 16 viagens/dia internas.</p>
 <h3>Evolução Kaizen · intervalo por baia no Portão 9</h3>
 <table class="pr-stack"><thead><tr><th scope="col">Indicador</th><th scope="col">Linha de base</th><th scope="col">Meta</th><th scope="col">Atual</th><th scope="col">Variação</th></tr></thead><tbody><tr><td data-pr="Indicador"><span>Intervalo médio por caminhão em cada baia</span></td><td data-pr="Linha de base"><span>≈ 107 min</span></td><td data-pr="Meta"><span>100 min (meta proposta)</span></td><td data-pr="Atual"><span>≈ 107 min</span></td><td data-pr="Variação"><span>0 min · sem nova medição</span></td></tr></tbody></table>
-<p>Linha de base calculada a partir do turno noturno informado. A meta é uma proposta de melhoria, não um resultado obtido. Próximo ciclo: registrar o início e o fim de cada carregamento por baia, padronizar a preparação da carga e medir novamente.</p>
+<p>Linha de base calculada a partir do turno noturno simulado. A meta é uma proposta de melhoria, não um resultado obtido. Próximo ciclo: registrar o início e o fim de cada carregamento por baia, padronizar a preparação da carga e medir novamente.</p>
 </section>
 <section id="transportadorasVega" aria-labelledby="ptTitle" tabindex="-1"></section>
 
@@ -1046,7 +1046,7 @@ body::before {
   </main>
 
   <footer class="foot">
-    <p>Demonstração Propus para a operação da Sankyu. Não é sistema oficial de nenhuma empresa. O ritmo de referência foi informado pela operação; os demais dados são estimados ou simulados.</p>
+    <p>Demonstração Propus para a operação da Sankyu. Não é sistema oficial de nenhuma empresa. Simulação · ajustável aos dados reais da operação. Todos os dados operacionais são simulados.</p>
     <p>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida. <button type="button" class="btn btn-ghost btn-sm" id="termsBtn" style="min-height:32px">Termos da prévia</button></p>
     <p>Ricardo Rückert — Engenharia de Prompt e Inteligência Artificial Especializada · propus.ia.br · WhatsApp (47) 99172-2080</p>
   </footer>
@@ -1061,7 +1061,7 @@ body::before {
 <div class="toast" id="toast" role="status" hidden></div>
 <div id="printArea" hidden></div>
 <script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||(k==='p'&&!window.__allowPrint)||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
-<script src="cockpit.js?v=20270101ritmo120"></script>
+<script src="cockpit.js?v=20270101aovivo"></script>
 <script id="propus-vega-motion-v3-js">
 /* propus-vega-motion-v3-js */
 (function(){
@@ -1333,8 +1333,105 @@ body::before {
 })();
 </script>
 <script id="propus-conv-track-v3">(function(){document.querySelectorAll('a[href*="wa.me"],a[href^="tel:"],a[href^="mailto:"],.btn-primary').forEach(function(el){if(!el.hasAttribute('data-track-event'))el.setAttribute('data-track-event','cta_click');});document.addEventListener('click',function(ev){var el=ev.target.closest('[data-track-event]');if(el&&typeof window.gtag==='function'){window.gtag('event',el.getAttribute('data-track-event'),{page_location:location.href});}});})();</script>
-<script type="application/json" id="propus-macro-config">{"id":"sankyu-geral","kpis":[{"label":"Cargas liberadas hoje","value":120,"unit":"de 120","meta":"Simulado · dia de referência","rule":{"dir":"up","ok":115,"warn":100},"tab":".tab[data-tab=\"expedicao\"]","panel":"#panel-expedicao","tabName":"Expedição","dec":0,"varText":"","bind":"#pmBindLib"},{"label":"Caminhões na fila","value":10,"unit":"caminhões","meta":"Simulado · atenção acima de 12","rule":{"dir":"down","ok":12,"warn":18},"tab":".tab[data-tab=\"expedicao\"]","panel":"#panel-expedicao","tabName":"Expedição","dec":0,"varText":"","bind":"#pmBindFila"},{"label":"Espera média (liberados)","value":35,"unit":"min","meta":"Simulado · limite 45 min","rule":{"dir":"down","ok":45,"warn":60},"tab":".tab[data-tab=\"expedicao\"]","panel":"#panel-expedicao","tabName":"Expedição","dec":0,"varText":"","bind":"#pmBindEsp"},{"label":"Atrasos em aberto (>45 min)","value":2,"unit":"cargas","meta":"Simulado · meta: 0","rule":{"dir":"down","ok":0,"warn":2},"tab":".tab[data-tab=\"expedicao\"]","panel":"#panel-expedicao","tabName":"Expedição","dec":0,"varText":"","bind":"#pmBindAtr"},{"label":"Dias sem acidente","value":126,"unit":"dias","meta":"Meta ≥ 100 dias","rule":{"dir":"up","ok":100,"warn":30},"tab":".tab[data-tab=\"seguranca\"]","panel":"#panel-seguranca","tabName":"Segurança","dec":0,"varText":"","bind":"#pmBindDias"},{"label":"Quase-acidentes em tratamento","value":1,"unit":"registro","meta":"Meta: 0","rule":{"dir":"down","ok":0,"warn":2},"tab":".tab[data-tab=\"seguranca\"]","panel":"#panel-seguranca","tabName":"Segurança","dec":0,"varText":"","bind":"#pmBindQm"},{"label":"Equipamentos com restrição","value":2,"unit":"equip.","meta":"Meta: 0","rule":{"dir":"down","ok":0,"warn":2},"tab":".tab[data-tab=\"manutencao\"]","panel":"#panel-manutencao","tabName":"Manutenção","dec":0,"varText":"","bind":"#pmBindEq"},{"label":"Kaizen · ações concluídas","value":40,"unit":"%","meta":"Meta ≥ 50% no ciclo","rule":{"dir":"up","ok":50,"warn":30},"tab":".tab[data-tab=\"kaizen\"]","panel":"#panel-kaizen","tabName":"Qualidade e Kaizen","dec":0,"varText":"2 de 5","bind":"#pmBindKz","kaizen":true,"scroll":"#evolucaoKaizen"}],"kaizen":{"rows":[{"label":"Ações Kaizen concluídas/validadas (%)","base":20,"meta":80,"cur":40,"dir":"up","dec":0,"unit":"%"},{"label":"Espera média dos caminhões (min)","base":48,"meta":35,"cur":35,"dir":"down","dec":0,"unit":"min"},{"label":"Quase-acidentes em tratamento","base":3,"meta":0,"cur":1,"dir":"down","dec":0,"unit":""},{"label":"Passagens de turno completas (%)","base":70,"meta":95,"cur":86,"dir":"up","dec":0,"unit":"%"}],"series":[100,102,104,103,107,109],"seriesTarget":112,"labels":["Ago","Set","Out","Nov","Dez","Jan"],"sub":"Operação Sankyu · ciclo PDCA dos últimos 6 meses"}}</script>
-<script id="propus-macro-v1-js">
+<div id="propusSectorBindings" hidden><span id="psBind-rh"></span><span id="psBind-treinamento"></span><span id="psBind-manutencao"></span></div><script type="application/json" id="propus-macro-config">{"id":"sankyu-geral","kpis":[{"label":"Caminhões na fila","value":10,"unit":"caminhões","meta":"Meta ≤ 12 · simulação","rule":{"dir":"down","ok":12,"warn":18},"tab":".tab[data-tab=\"geral\"]","panel":"#panel-geral","tabName":"Visão geral","dec":0,"varText":"","sector":"Visão geral","sectorId":"geral","bind":"#pmBindFila"},{"label":"Cargas liberadas hoje","value":120,"unit":"de 120","meta":"Meta ≥ 115 · simulação","rule":{"dir":"up","ok":115,"warn":100},"tab":".tab[data-tab=\"expedicao\"]","panel":"#panel-expedicao","tabName":"Expedição","dec":0,"varText":"","sector":"Expedição","sectorId":"expedicao","bind":"#pmBindLib"},{"label":"Pontualidade das passagens","value":94,"unit":"%","meta":"Meta ≥ 90% · simulação","rule":{"dir":"up","ok":90,"warn":80},"tab":".tab[data-tab=\"turno\"]","panel":"#panel-turno","tabName":"Passagem de turno","dec":1,"varText":"","sector":"Passagem de turno","sectorId":"turno"},{"label":"Conformidade das rotinas de segurança","value":97.5,"unit":"%","meta":"Meta ≥ 95% · simulação","rule":{"dir":"up","ok":95,"warn":90},"tab":".tab[data-tab=\"seguranca\"]","panel":"#panel-seguranca","tabName":"Segurança","dec":1,"varText":"","sector":"Segurança","sectorId":"seguranca"},{"label":"Índice médio de clima","value":79.3,"unit":"%","meta":"Meta ≥ 78% · simulação","rule":{"dir":"up","ok":78,"warn":65},"tab":".tab[data-tab=\"rh\"]","panel":"#panel-rh","tabName":"RH","dec":1,"varText":"","sector":"RH","sectorId":"rh","bind":"#psBind-rh"},{"label":"Progresso médio das trilhas","value":66.2,"unit":"%","meta":"Meta ≥ 75% · simulação","rule":{"dir":"up","ok":75,"warn":50},"tab":".tab[data-tab=\"treinamento\"]","panel":"#panel-treinamento","tabName":"Treinamento","dec":1,"varText":"","sector":"Treinamento","sectorId":"treinamento","bind":"#psBind-treinamento"},{"label":"Ações Kaizen concluídas","value":40,"unit":"%","meta":"Meta ≥ 50% · simulação","rule":{"dir":"up","ok":50,"warn":30},"tab":".tab[data-tab=\"kaizen\"]","panel":"#panel-kaizen","tabName":"Qualidade e Kaizen","dec":1,"varText":"","sector":"Qualidade e Kaizen","sectorId":"kaizen","bind":"#pmBindKz","kaizen":true},{"label":"Disponibilidade de equipamentos","value":66.7,"unit":"%","meta":"Meta ≥ 85% · simulação","rule":{"dir":"up","ok":85,"warn":60},"tab":".tab[data-tab=\"manutencao\"]","panel":"#panel-manutencao","tabName":"Manutenção","dec":1,"varText":"","sector":"Manutenção","sectorId":"manutencao","bind":"#psBind-manutencao"},{"label":"Cobertura bilíngue das orientações","value":92,"unit":"%","meta":"Meta ≥ 90% · simulação","rule":{"dir":"up","ok":90,"warn":75},"tab":".tab[data-tab=\"comunicacao\"]","panel":"#panel-comunicacao","tabName":"Comunicação PT/JP","dec":1,"varText":"","sector":"Comunicação PT/JP","sectorId":"comunicacao"},{"label":"Relatórios atualizados no prazo","value":96,"unit":"%","meta":"Meta ≥ 95% · simulação","rule":{"dir":"up","ok":95,"warn":80},"tab":".tab[data-tab=\"relatorios\"]","panel":"#panel-relatorios","tabName":"Relatórios","dec":1,"varText":"","sector":"Relatórios","sectorId":"relatorios"}],"kaizen":{"rows":[{"label":"Ações Kaizen concluídas/validadas (%)","base":20,"meta":80,"cur":40,"dir":"up","dec":0,"unit":"%"},{"label":"Espera média dos caminhões (min)","base":48,"meta":35,"cur":35,"dir":"down","dec":0,"unit":"min"},{"label":"Quase-acidentes em tratamento","base":3,"meta":0,"cur":1,"dir":"down","dec":0,"unit":""},{"label":"Passagens de turno completas (%)","base":70,"meta":95,"cur":86,"dir":"up","dec":0,"unit":"%"}],"series":[100,102,104,103,107,109],"seriesTarget":112,"labels":["Ago","Set","Out","Nov","Dez","Jan"],"sub":"Operação Sankyu · ciclo PDCA dos últimos 6 meses"}}</script>
+<script id="propus-live-engine-js">
+(function(){
+ var id=(location.pathname.split('/').filter(Boolean).slice(-1)[0]||'').replace(/\.html$/,'');
+ var cfg=document.getElementById('propus-macro-config');
+ var ids={'sankyu-vega':'cockpit-sankyu-vega','sankyu-geral':'cockpit-sankyu-geral','arcelormittal-vega':'cockpit-arcelormittal-vega','terceirizadas-vega':'cockpit-terceirizadas-vega'};
+ try{var c=JSON.parse(cfg.textContent);id=ids[c.id]||c.id;}catch(e){}
+ var shares=[.28,.26,.20,.12,.08,.06];
+ var carriers=['Figueiredo','Seka','WOEU','ANR','Brasil Novo','outras transportadoras'];
+ var carrier=['cockpit-figueiredo-transportes','cockpit-seka-transportes','cockpit-transportes-woeu','cockpit-anr-logistica'].indexOf(id);
+ var formats={};
+ function cache(key,opt,n){if(!formats[key])formats[key]=new Intl.NumberFormat('pt-BR',opt);return formats[key].format(n);}
+ function fmt(n,d,fixed){d=d||0;return cache(d+(fixed?'f':'v'),{minimumFractionDigits:fixed?d:0,maximumFractionDigits:d},n);}
+ function fixed(n,d){if(!isFinite(n))return '—';return fmt(n,d,true);}
+ function parse(s){
+  if(typeof s==='number')return s;
+  var m=String(s==null?'':s).match(/-?[0-9][0-9.,]*/),t=m?m[0]:'';
+  if(!t)return NaN;
+  if(t.indexOf(',')>=0)t=t.split('.').join('').replace(',','.');
+  else if(/^-?[0-9]{1,3}([.][0-9]{3})+$/.test(t))t=t.split('.').join('');
+  return parseFloat(t);
+ }
+ function bound(v,min,max){return Math.max(min,Math.min(max,v));}
+ function walk(v,limit,step){
+  var n=v+(Math.random()*2-1)*step;
+  if(n>limit)n=limit-(n-limit);
+  if(n< -limit)n=-limit-(n+limit);
+  return bound(n,-limit,limit);
+ }
+ var s={tick:0,phase:0,added:0,queue:0,pace:0,bays:[0,0,0,0],time:[0,0,0,0,0,0],wave:[0,0,0,0,0,0,0,0],sector:[0,0,0,0,0,0,0,0,0,0]};
+ function advance(){
+  s.tick++;
+  for(var si=0;si<10;si++){
+   var sv=s.sector[si];
+   var direction=Math.random()<.5?-1:1;
+   var sn=+(sv+direction*(.2+Math.random()*.3)).toFixed(1);
+   if(Math.abs(sn)>=1.2)sn=+(sv-direction*(.2+Math.random()*.3)).toFixed(1);
+   if(sn===sv)sn=sv<=0?.3:-.3;
+   s.sector[si]=bound(sn,-1.2,1.2);
+  }
+  if(s.phase>=8){s.phase=0;s.added=0;}
+  else{s.phase++;s.added+=2;}
+  var dir=Math.random()<.5?-1:1;
+  var prev=s.queue;
+  var next=s.queue+dir*(Math.random()<.25?2:1);
+  if(next>2||next< -2)next=s.queue-dir;
+  if(next===prev)next=prev===0?1:0;
+  s.queue=bound(next,-2,2);
+  var old=s.pace;
+  s.pace=+walk(s.pace,.02,.012).toFixed(3);
+  if(s.pace===old)s.pace=+(old+(old>=.015?-.005:.005)).toFixed(3);
+  for(var i=0;i<4;i++)s.bays[i]=walk(s.bays[i],.025,.015);
+  for(i=0;i<6;i++)s.time[i]=walk(s.time[i],1.5,1.2);
+  for(i=0;i<8;i++){
+   var w=walk(s.wave[i],1,.9);
+   if(Math.abs(w-s.wave[i])<.08)w=s.wave[i]>0?s.wave[i]-.3:s.wave[i]+.3;
+   s.wave[i]=w;
+  }
+ }
+ function rounded(v,d){var p=Math.pow(10,d||0);return Math.round(v*p)/p;}
+ function macroValue(k,i,b){
+  if(k.sector){
+   if(!s.tick||!isFinite(b))return b;
+   if(k.sectorId==='geral')return Math.max(0,b+s.queue);
+   if(k.sectorId==='expedicao')return b+s.added;
+   if(k.sectorId==='treinamento')return rounded(Math.min(100,b+s.phase*.2),1);
+   var d=s.sector[i]||0;
+   return rounded(bound(b+d,0,100),k.dec||0);
+  }
+  if(!s.tick||!isFinite(b)||k.kaizen||b===0)return b;
+  var l=k.label,sh=carrier>=0?shares[carrier]:1,v=b,j=s.wave[i%8];
+  if(l==='Carga liberada hoje'||l==='Cargas liberadas hoje')v=b+s.added;
+  else if(l==='Caminhões na fila')v=Math.max(0,b+s.queue);
+  else if(l==='Bobinas expedidas hoje'||l==='Bobinas expedidas')v=b+Math.round(s.added*25/19);
+  else if(l==='Toneladas expedidas hoje')v=b+s.added*25;
+  else if(l==='Bobinas expedidas (mês)')v=b+Math.round(s.added*sh*25/19);
+  else if(l==='Volume transportado (mês)')v=b+s.added*sh*25;
+  else if(l==='Viagens concluídas (mês)')v=b+Math.round(s.added*sh);
+  else if(l==='Espera média (liberados)')v=Math.max(0,b+s.queue);
+  else if(l==='Tempo médio de carga no Vega')v=Math.max(0,b+(carrier>=0?s.time[carrier]:j));
+  else if(l==='Permanência média do caminhão')v=Math.max(0,b+j*1.2);
+  else if(l==='Ocupação do pátio de bobinas')v=bound(b+j,0,100);
+  else if(l==='Volume processado (cenário provável)')v=b+j*.01;
+  else if(l==='Utilização estimada')v=bound(b+j,0,100);
+  else if(l==='Bobinas na cadeia marítima Norsul')v=b+Math.round(s.added*25/19);
+  else if(l==='Bobinas em descarga no Porto SFS')v=Math.max(0,b+s.queue);
+  else if(l==='Frota disponível / ativa')v=bound(b+j*.2,0,100);
+  else if(l==='OTIF entregas siderúrgicas')v=bound(b+j*.2,0,100);
+  else if(l==='Certinhas no local')v=bound(b+s.wave[0]*.02,0,100);
+  else if(l==='Avaria + perda')v=Math.max(0,b+s.wave[1]*.01);
+  else if(l==='Custo médio por tonelada')v=Math.max(0,b+s.wave[2]*.05);
+  else if(l==='Nota média do ranking')v=bound(b+Math.round(j),0,100);
+  else return b;
+  return rounded(v,k.dec||0);
+ }
+ window.propusLiveHooks=window.propusLiveHooks||[];
+ window.propusLiveEngine={id:id,shares:shares,carriers:carriers,carrier:carrier,state:function(){return s;},advance:advance,macroValue:macroValue,shareAdded:function(i){return s.added*(shares[i]||0);},fmt:fmt,fixed:fixed,parse:parse,started:false};
+})();
+</script><script id="propus-macro-v1-js">
 (function(){
   var cfgEl = document.getElementById('propus-macro-config');
   if (!cfgEl) return;
@@ -1359,6 +1456,22 @@ body::before {
       localStorage.setItem(ritmoMig, '1');
     }
   } catch(e) {}
+
+  try {
+    var sectorMig='propus-setores-macro-v1-'+CFG.id;
+    if(!localStorage.getItem(sectorMig)){
+      localStorage.setItem(KEY+'-antes-setores',JSON.stringify(saved));
+      var sectorSaved={},sectorMap={0:1,1:0,7:6};
+      Object.keys(saved).forEach(function(key){
+        var mm=/^k(\d+)$/.exec(key);
+        if(!mm)sectorSaved[key]=saved[key];
+        else if(sectorMap[mm[1]]!=null)sectorSaved['k'+sectorMap[mm[1]]]=saved[key];
+      });
+      saved=sectorSaved;
+      localStorage.setItem(KEY,JSON.stringify(saved));
+      localStorage.setItem(sectorMig,'1');
+    }
+  }catch(e){}
 
   function parseNum(s){
     if (typeof s === 'number') return s;
@@ -1393,14 +1506,26 @@ body::before {
   }
   var TONE_TXT = { ok: 'No alvo', warn: 'Atenção', crit: 'Crítico' };
 
-  function currentValue(k, i){
+  function baseValue(k, i){
     if (saved['k' + i] != null && isFinite(saved['k' + i])) return saved['k' + i];
     if (k.bind) {
       var el = document.querySelector(k.bind);
-      if (el) { var v = parseNum(el.textContent); if (isFinite(v)) return v; }
+      if (el) { var v = parseNum(window.propusLiveBase?window.propusLiveBase(el):el.textContent); if (isFinite(v)) return v; }
     }
     return k.value;
   }
+
+
+  var liveEngine=window.propusLiveEngine;
+  function currentValue(k,i){
+    var b=baseValue(k,i);
+    return liveEngine&&!editing?liveEngine.macroValue(k,i,b):b;
+  }
+  function liveSignature(){
+    return JSON.stringify([CFG.kpis.map(function(k,i){return k.bind?baseValue(k,i):null;}),
+      document.getElementById('pmBindTotal')?document.getElementById('pmBindTotal').textContent:null]);
+  }
+  var lastLiveSignature=null;
 
   var root = document.getElementById('propusMacro');
   if (!root) return;
@@ -1413,6 +1538,7 @@ body::before {
   function render(animate){
     var counts = { ok: 0, warn: 0, crit: 0 };
     grid.innerHTML = '';
+    lastLiveSignature=liveSignature();
     CFG.kpis.forEach(function(k, i){
       var v = currentValue(k, i);
       var t = tone(k, v);
@@ -1430,13 +1556,21 @@ body::before {
         '<span class="pmacro-num"><span class="pmacro-val"></span><span class="pmacro-unit"></span></span>' +
         '<span class="pmacro-meta"><span class="pmacro-target"></span><span class="pmacro-badge"></span><span class="pmacro-go" aria-hidden="true">Ver detalhe →</span></span>';
       b.querySelector('.pmacro-label').textContent = k.label;
+      if(k.sector){
+        var sectorEl=document.createElement('span');
+        sectorEl.className='pmacro-sector';
+        sectorEl.textContent=k.sector;
+        b.insertBefore(sectorEl,b.firstChild);
+        b.setAttribute('data-sector',k.sectorId);
+        b.setAttribute('aria-label',k.sector+'. '+b.getAttribute('aria-label'));
+      }
       var valEl = b.querySelector('.pmacro-val');
       valEl.textContent = valTxt;
       if (animate && !RM && isFinite(v)) countUp(valEl, v, k);
       b.querySelector('.pmacro-unit').textContent = k.unit || '';
       if (k.bind === '#pmBindLib') {
         var dayCount = document.getElementById('pmBindTotal');
-        if (dayCount && dayCount.textContent) b.querySelector('.pmacro-unit').textContent = 'de ' + dayCount.textContent;
+        if (dayCount && dayCount.textContent) b.querySelector('.pmacro-unit').textContent = 'de ' + fmt(parseNum(dayCount.textContent)+(editing?0:liveEngine.state().added),0);
       }
       b.querySelector('.pmacro-target').textContent = k.meta || '';
       b.querySelector('.pmacro-badge').textContent = (k.varText ? k.varText + ' · ' : '') + TONE_TXT[t];
@@ -1456,6 +1590,7 @@ body::before {
         });
         valEl.replaceWith(inp);
       }
+      b._plValue=v;
       grid.appendChild(b);
     });
     var parts = [];
@@ -1475,6 +1610,7 @@ body::before {
       if (!t0) t0 = ts;
       var p = Math.min(1, (ts - t0) / dur);
       var e = 1 - Math.pow(1 - p, 3);
+      if(el._plLive||!el.isConnected)return;
       el.textContent = (k.prefix || '') + fmt(v * e, k.dec) + (k.suffix || '');
       if (p < 1) requestAnimationFrame(step);
     }
@@ -1524,10 +1660,56 @@ body::before {
     var mo = new MutationObserver(function(){
       if (pending || editing) return;
       pending = true;
-      setTimeout(function(){ pending = false; render(false); }, 120);
+      setTimeout(function(){ pending = false; if(!editing && liveSignature()!==lastLiveSignature){render(false);if(liveEngine&&liveEngine.refresh)liveEngine.refresh();} }, 120);
     });
     bound.forEach(function(el){ mo.observe(el, { childList: true, characterData: true, subtree: true }); });
   }
+
+
+  window.propusLiveMacro={
+    editing:function(){return editing;},
+    values:function(){return CFG.kpis.map(function(k,i){return {label:k.label,value:currentValue(k,i)};});},
+    update:function(animate){
+      if(editing)return;
+      var counts={ok:0,warn:0,crit:0};
+      CFG.kpis.forEach(function(k,i){
+        var b=grid.querySelector('.pmacro-kpi[data-idx="'+i+'"]');
+        if(!b)return;
+        var el=b.querySelector('.pmacro-val');if(!el)return;
+        var v=currentValue(k,i),t=tone(k,v);
+        counts[t]++;
+        var txt=(k.prefix||'')+fmt(v,k.dec)+(k.suffix||'');
+        if(b._plValue!==v||(!animate&&el.textContent!==txt)){
+          var previous=b._plValue;
+          el._plLive=true;
+          if(previous!==v)liveEngine.tween(el,previous,v,k,animate);
+          else el.textContent=txt;
+          b._plValue=v;
+          b.setAttribute('aria-label',(k.sector?k.sector+'. ':'')+k.label+': '+txt+(k.unit?' '+k.unit:'')+'. '+TONE_TXT[t]+'. '+(k.meta||'')+'. Abrir '+(k.tabName||'detalhe'));
+        }
+        if(b.getAttribute('data-tone')!==t)b.setAttribute('data-tone',t);
+        var badge=b.querySelector('.pmacro-badge');
+        var bt=(k.varText?k.varText+' · ':'')+TONE_TXT[t];
+        if(badge.textContent!==bt)badge.textContent=bt;
+        if(k.bind==='#pmBindLib'){
+          var total=document.getElementById('pmBindTotal');
+          if(total&&total.textContent){
+            var unit='de '+fmt(parseNum(total.textContent)+liveEngine.state().added,0);
+            var u=b.querySelector('.pmacro-unit');
+            if(u.textContent!==unit)u.textContent=unit;
+          }
+        }
+      });
+      var parts=[counts.crit?'Operação requer ação':'Operação estável'];
+      if(counts.crit)parts.push(counts.crit+(counts.crit>1?' alertas vermelhos':' alerta vermelho'));
+      if(counts.warn)parts.push(counts.warn+(counts.warn>1?' alertas âmbar':' alerta âmbar'));
+      if(!counts.crit&&!counts.warn)parts.push('todos os '+CFG.kpis.length+' indicadores no verde');
+      var st=parts.join(' · ');
+      if(statusEl.textContent!==st)statusEl.textContent=st;
+      var ta=counts.crit?'crit':counts.warn?'warn':'ok';
+      if(statusEl.getAttribute('data-tone')!==ta)statusEl.setAttribute('data-tone',ta);
+    }
+  };
 
   render(true);
 
@@ -1633,7 +1815,7 @@ body::before {
  if(shell){var foot=shell.querySelector('.pmacro-foot');shell.insertBefore(macro,foot||null)}
  host.innerHTML=
  '<div class="pt-head"><div><div class="pt-kicker">Expedição de bobinas · ritmo estimado</div><h2 id="ptTitle">Transportadoras da expedição</h2></div><button type="button" class="pt-btn" id="ptEdit" aria-expanded="false" aria-controls="ptEditor">Editar dados</button></div>'+
- '<p class="pt-banner"><strong>Simulação ilustrativa com base no ritmo informado pela operação.</strong> Base de cálculo inicial: 120 caminhões/dia × 25 t por viagem × 30 dias = 90.000 t/mês. A distribuição por transportadora, os tempos e os semáforos são simulados e não avaliam as empresas. Caminhões/dia por transportadora são médias diárias; as frações mantêm as participações exatas.</p>'+
+ '<p class="pt-banner"><strong>Simulação · ajustável aos dados reais da operação.</strong> Base de cálculo inicial: 120 caminhões/dia × 25 t por viagem × 30 dias = 90.000 t/mês. A distribuição por transportadora, os tempos e os semáforos são simulados e não avaliam as empresas. Caminhões/dia por transportadora são médias diárias; as frações mantêm as participações exatas.</p>'+
  '<div id="ptContent"></div>'+
  '<form class="pt-editor" id="ptEditor" hidden novalidate></form>'+
  '<div id="ptBottom"></div>'+
@@ -1690,6 +1872,9 @@ body::before {
    '</span><span class="pt-mf">Transferências Seka (ilustrativo): Norsul → Condomínio Vega, '+fn(tr.norsul)+' viagens/dia · internas no armazém, '+fn(tr.internal)+' viagens/dia</span>';
   macro.setAttribute('aria-label','Carretas por dia, média simulada: '+fn(trucks)+'. '+cs.map(function(c){return c.name+' '+fn(c.trucks)}).join(', ')+'. Seka: Norsul para Condomínio Vega '+fn(tr.norsul)+' viagens por dia; internas '+fn(tr.internal)+'. Abrir transportadoras da expedição.');
  }
+
+ var previousTransportRender=render;
+ render=function(){previousTransportRender();if(window.propusLiveEngine&&window.propusLiveEngine.refresh)window.propusLiveEngine.refresh();};
 
  function field(id,label,value,integer){
   return '<label for="'+id+'">'+label+'<input id="'+id+'" name="'+id+'" type="number" inputmode="'+(integer?'numeric':'decimal')+'" min="0" max="100000000" step="'+(integer?'1':'any')+'" required value="'+value+'" data-integer="'+(integer?'1':'0')+'"></label>';
@@ -1787,13 +1972,401 @@ if(window.ResizeObserver)headers().forEach(function(h){new ResizeObserver(update
  var shell=document.querySelector('#propusMacro .pmacro-shell'),detail=document.getElementById('propusRitmo');
  if(!shell||!detail)return;
  var b=document.createElement('button');b.type='button';b.id='ritmoMacro';
- b.innerHTML='<b>Ritmo por pátio · noite de 12 h:</b> Portão 9 (4 baias), 27 caminhões · outro pátio, ≈ 32 caminhões <small>Informado pela operação; outro pátio aproximado. Dia estimado: 60–65 caminhões. Base simulada: 120 caminhões/24 h · 5 cam./h · 90.000 t/mês. Ver detalhes →</small>';
+ b.innerHTML='<b>Ritmo por pátio · noite de 12 h:</b> Portão 9 (4 baias), 27 caminhões · outro pátio, ≈ 32 caminhões <small>Simulação · ajustável aos dados reais da operação; outro pátio aproximado. Dia estimado: 60–65 caminhões. Base simulada: 120 caminhões/24 h · 5 cam./h · 90.000 t/mês. Ver detalhes →</small>';
  shell.insertBefore(b,shell.querySelector('.pmacro-foot')||null);
  b.addEventListener('click',function(){
   var t=document.querySelector(".tab[data-tab=\"expedicao\"]");if(t){window.propusMacroClick=true;try{t.click()}finally{window.propusMacroClick=false}}
   setTimeout(function(){var off=window.propusTabOffset?window.propusTabOffset():100;window.scrollTo({top:detail.getBoundingClientRect().top+window.pageYOffset-off,behavior:'auto'});},60);
  });
 })();
+</script>
+<style id="propus-live-v1-css">
+#propusLive{margin:0 0 12px;padding:10px 12px;border:1px solid rgba(110,220,180,.3);border-radius:12px;background:linear-gradient(120deg,rgba(16,60,55,.45),rgba(15,35,55,.55));color:#e8edf3;font-variant-numeric:tabular-nums}
+#propusLive .pl-top{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;font-size:12px;line-height:1.4;color:#c5d1de}
+#propusLive .pl-status{display:inline-flex;align-items:center;gap:7px;color:#8ce8c4}
+#propusLive .pl-status b{font-weight:700}
+#propusLive .pl-status i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#6edcb4;animation:propusLivePulse 1.5s ease-in-out infinite}
+#propusLive .pl-spark{display:flex;align-items:center;gap:7px;margin-left:auto;font-size:11px;color:#c5d1de}
+#propusLive svg{width:112px;height:24px;flex:none}
+#propusLive .pl-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+#propusLive .pl-metrics>div{min-width:0;padding:5px 7px;border-radius:8px;background:rgba(255,255,255,.035)}
+#propusLive small{display:block;font-size:11px;line-height:1.3;color:#c5d1de}
+#propusLive .pl-metrics b{display:inline-block;font-size:15px;line-height:1.4;color:#fff;border-radius:4px}
+#propusLive .pl-note{margin:7px 0 0;font-size:11.5px;line-height:1.45;color:#c5d1de}
+#propusLive[data-paused="1"] .pl-status i{animation:none;background:#e8b45a}
+#propusMacro .pmacro-val{border-radius:4px}
+#propusRitmo .pr-live{display:block;margin-top:3px}
+@keyframes propusLivePulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(110,220,180,.45)}50%{opacity:.55;box-shadow:0 0 0 4px rgba(110,220,180,0)}}
+@media(max-width:600px){#propusLive .pl-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#propusLive .pl-spark{margin-left:auto}#propusLive svg{width:70px}#propusLive .pl-spark span{display:none}}
+@media(prefers-reduced-motion:reduce){#propusLive .pl-status i{animation:none;box-shadow:none}#propusMacro .pmacro-kpi,#propusMacro .pmacro-kpi *{transition:none!important}}
+</style>
+<script id="propus-live-v1-js">
+(function(){
+ 'use strict';
+ var root=document.getElementById('propusMacro'), M=window.propusLiveMacro;
+ if(!root||!M)return;
+ var E=window.propusLiveEngine;
+ function $(id){return document.getElementById(id);}
+ function all(sel,host){return [].slice.call((host||document).querySelectorAll(sel));}
+ var mq=window.matchMedia('(prefers-reduced-motion: reduce)');
+ var fmt=E.fmt,parse=E.parse,carrier=E.carrier;
+ var timer=null,frame=0,tweens=[],records=new WeakMap(),pending=false;
+ var bar=document.createElement('div');
+ bar.id='propusLive';
+ bar.innerHTML='<div class="pl-top"><span class="pl-status"><i aria-hidden="true"></i><b>Ao vivo · simulação</b></span><span id="plTime">atualizado há 0 s</span><span class="pl-spark"><span>Ritmo simulado</span><svg viewBox="0 0 120 24" aria-hidden="true" focusable="false"><polyline fill="none" stroke="#6edcb4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>'+
+ '<div class="pl-metrics" aria-label="Indicadores atualizados na simulação"><div><small>'+(carrier>=0?'Caminhões da transportadora':'Cargas liberadas hoje')+'</small><b id="plLoad"></b></div><div><small>Fila simulada</small><b id="plQueue"></b></div><div><small>Ritmo por baia</small><b id="plPace"></b></div><div><small>Toneladas hoje</small><b id="plTons"></b></div></div>'+
+ '<p class="pl-note">Dados simulados para demonstração. Ajustáveis até ficarem idênticos à operação real. <span>Demonstração em ciclos curtos: os acumulados reiniciam na base ao fim de cada ciclo.</span></p>';
+ var grid=root.querySelector('.pmacro-grid');
+ grid.parentNode.insertBefore(bar,grid);
+ var spark=bar.querySelector('polyline');
+
+ window.propusLiveBase=function(el){
+  var out='';
+  var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+  while(w.nextNode()){
+   var n=w.currentNode,r=records.get(n);
+   out+=(r&&n.nodeValue===r.shown)?r.base:n.nodeValue;
+  }
+  return out;
+ };
+ function first(el){
+  if(!el)return null;
+  if(el.childNodes.length===1&&el.firstChild.nodeType===3&&/[0-9]/.test(el.firstChild.nodeValue))return el.firstChild;
+  var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+  while(w.nextNode())if(/[0-9]/.test(w.currentNode.nodeValue))return w.currentNode;
+  return null;
+ }
+ function record(n){
+  var r=records.get(n);
+  if(!r){r={base:n.nodeValue,shown:n.nodeValue};records.set(n,r);}
+  else if(n.nodeValue!==r.shown){r.base=n.nodeValue;r.shown=n.nodeValue;}
+  return r;
+ }
+ function base(el){var n=first(el);return n?parse(record(n).base):NaN;}
+ function flash(el){
+  if(!el||mq.matches||document.hidden||!el.animate)return;
+  if(el.closest('[hidden]'))return;
+  if(el._plAnim)el._plAnim.cancel();
+  el._plAnim=el.animate([{backgroundColor:'rgba(110,220,180,.23)'},{backgroundColor:'rgba(110,220,180,0)'}],{duration:600,easing:'ease-out'});
+ }
+ function write(el,value,animate,digits){
+  var n=first(el);
+  if(!n||!isFinite(value))return;
+  if(el.closest('[contenteditable="true"]'))return;
+  var r=record(n),m=r.base.match(/-?[0-9][0-9.,]*/);
+  if(!m)return;
+  var next=r.base.slice(0,m.index)+fmt(value,digits==null?0:digits,digits===2)+r.base.slice(m.index+m[0].length);
+  if(n.nodeValue!==next){n.nodeValue=next;if(animate)flash(n.parentElement);}
+  r.shown=next;
+ }
+ function add(el,delta,digits){
+  if(!el)return;
+  var b=base(el);
+  if(isFinite(b))write(el,Math.max(0,+(b+delta).toFixed(4)),false,digits);
+ }
+ function plain(id,text,animate){
+  var el=$(id);if(el&&el.textContent!==text){el.textContent=text;if(animate)flash(el);}
+ }
+ function textMacro(k,v){return (k.prefix||'')+E.fixed(v,k.dec||0)+(k.suffix||'');}
+ E.tween=function(el,from,to,k,animate){
+  tweens=tweens.filter(function(t){return t.el!==el;});
+  if(!animate||mq.matches||document.hidden||!isFinite(from)||!isFinite(to)){
+   el.textContent=textMacro(k,to);return;
+  }
+  tweens.push({el:el,from:from,to:to,k:k,start:performance.now()});
+  flash(el);
+  if(!frame)frame=requestAnimationFrame(step);
+ };
+ function step(now){
+  frame=0;
+  tweens=tweens.filter(function(t){
+   if(!t.el.isConnected)return false;
+   var p=(mq.matches||document.hidden)?1:Math.min(1,(now-t.start)/350);
+   if(p<0)p=0;
+   var v=p>=1?t.to:t.from+(t.to-t.from)*(1-Math.pow(1-p,3));
+   var txt=textMacro(t.k,v);
+   if(t.el.textContent!==txt)t.el.textContent=txt;
+   return p<1;
+  });
+  if(tweens.length)frame=requestAnimationFrame(step);
+ }
+
+ // Add instantaneous simulated bay rates without changing the reference shift data.
+ var ritmo=$('propusRitmo'),bayEls=[],bayCard=null;
+ if(ritmo){
+  var tables=all('table',ritmo),cards=all('.pr-grid .pr-stat',ritmo);
+  bayCard=cards[2]||null;
+  if(tables[1]){
+   var bayRow=tables[1].querySelectorAll('tbody tr')[1];
+   if(bayRow&&bayRow.children[2]){
+    var target=bayRow.children[2].firstElementChild||bayRow.children[2];
+    [0,1,2,3].forEach(function(i){
+     var el=document.createElement('span');el.className='pr-live';
+     el.textContent=fmt(.56,2,true)+' cam./h simulados · baia '+(i+1);
+     target.appendChild(el);bayEls.push(el);
+    });
+    var firstChild=target.firstChild;
+    if(firstChild&&firstChild.nodeType===3)firstChild.nodeValue='Ritmo instantâneo simulado';
+   }
+  }
+ }
+
+ function rhythm(s){
+  if(!ritmo)return;
+  add($('ritmoLib'),s.added,0);
+  add($('ritmoFila'),s.queue,0);
+  var cards=all('.pr-grid .pr-stat>b',ritmo);
+  add(cards[2],s.pace*8.928571,2);
+  add(cards[3],s.added*25,0);
+  bayEls.forEach(function(el,i){write(el,+(.56+s.bays[i]).toFixed(2),false,2);});
+ }
+
+ function transports(s){
+  var macro=$('ptMacro');
+  if(macro){
+   add(macro.querySelector('.pt-mh>span'),s.added,1);
+   all('.pt-mc>span',macro).forEach(function(el,i){add(el.querySelector('b'),E.shareAdded(i),1);});
+  }
+  var host=$('transportadorasVega');
+  if(host){
+   var stats=all('#ptContent .pt-summary .pt-stat>b',host);
+   add(stats[0],s.added*25,1);
+   add(stats[1],s.added,1);
+   var weighted=0,weights=0,month=0,daily=0;
+   all('#ptContent table tbody tr',host).forEach(function(row){
+    var name=row.querySelector('.pt-name');if(!name)return;
+    var label=name.textContent.replace(/^[0-9]+[.]/,'').trim();
+    var idx=E.carriers.indexOf(label);if(idx<0)return;
+    var c=row.children;
+    var tons=base(c[1]),trucks=base(c[2]),time=base(c[4]);
+    var inc=E.shareAdded(idx);
+    var lt=Math.max(0,+(time+s.time[idx]).toFixed(1));
+    var ltrucks=+(trucks+inc).toFixed(1);
+    var ltons=+(tons+inc*25).toFixed(1);
+    write(c[1],tons+inc*25,false,1);
+    write(c[2],trucks+inc,false,1);
+    write(c[4],lt,false,1);
+    weighted+=(trucks+inc)*lt;weights+=trucks+inc;month+=tons+inc*25;daily+=trucks+inc;
+    var light=row.querySelector('.pt-light');
+    if(light){
+     var t=lt<=40?'ok':lt<=55?'warn':'crit';
+     var txt=t==='ok'?'No alvo':t==='warn'?'Atenção':'Crítico';
+     if(light.getAttribute('data-tone')!==t)light.setAttribute('data-tone',t);
+     if(light.textContent!==txt)light.textContent=txt;
+    }
+   });
+   var foot=host.querySelector('#ptContent table tfoot tr');
+   if(foot&&s.tick>0){
+    write(foot.children[1],month,false,1);
+    write(foot.children[2],daily,false,1);
+    if(weights){
+     write(foot.children[4],+(weighted/weights).toFixed(1),false,1);
+     write(stats[2],+(weighted/weights).toFixed(1),false,1);
+    }
+    write(host.querySelector('.pt-chart svg text'),+month.toFixed(1),false,1);
+   }
+  }
+  if(carrier>=0){
+   var p=$('basePeriodosVega'),inc2=E.shareAdded(carrier);
+   if(p){
+    var rows=p.querySelectorAll('tbody tr');
+    [0,2].forEach(function(j){
+     var row=rows[j];if(!row)return;
+     add(row.children[1],inc2,1);
+     add(row.children[2],inc2*25,1);
+     var coils=row.children[3],cb=base(coils);
+     if(isFinite(cb))write(coils,cb+Math.round(inc2*25/19),false,0);
+    });
+   }
+  }
+ }
+
+ function general(s){
+  if(E.id!=='cockpit-sankyu-geral')return;
+  ['kpiGeral','kpiExp'].forEach(function(id){
+   var host=$(id);if(!host)return;
+   all('.kpi',host).forEach(function(card){
+    var l=card.querySelector('.lbl'),v=card.querySelector('.val');if(!l||!v)return;
+    var name=l.textContent;
+    if(name==='Cargas liberadas hoje'){
+     var n=first(v);if(!n)return;
+     var r=record(n),m=r.base.match(/^([0-9.]+) de ([0-9.]+)$/);
+     if(m){
+      var next=fmt(parse(m[1])+s.added,0)+' de '+fmt(parse(m[2])+s.added,0);
+      if(n.nodeValue!==next)n.nodeValue=next;
+      r.shown=next;
+     }
+    }else if(name==='Liberadas'||name==='Cargas do dia')add(v,s.added,0);
+    else if(name==='Bobinas do dia')add(v,Math.round(s.added*25/19),0);
+    else if(name==='Caminhões na fila'){
+     var q=Math.max(0,base(v)+s.queue);
+     write(v,q,false,0);
+     if(card.classList.contains('warn')!==(q>12))card.classList.toggle('warn',q>12);
+    }else if(name.indexOf('Espera média')===0)add(v,s.queue,0);
+   });
+  });
+ }
+
+ function details(s){
+  if(E.id==='cockpit-sankyu-vega'){
+   add($('mCar'),s.added,0);
+   add($('mFila'),s.queue,0);
+   add($('mCam'),s.queue,0);
+   add($('kBob'),Math.round(s.added*25/19),0);
+   add($('kTon'),s.added*25,0);
+  }else if(E.id==='cockpit-terceirizadas-vega'){
+   add($('kpiExp'),Math.round(s.added*25/19),0);
+   add($('kpiAcc'),+(s.wave[0]*.02).toFixed(2),2);
+   var loss=$('kpiLoss');
+   if(loss)write(loss,Math.max(0,+(base(loss)+s.wave[1]*.01).toFixed(2)),false,2);
+   add($('kpiCostT'),+s.wave[2].toFixed(2)*.05,2);
+  }
+ }
+
+ function apply(animate){
+  var s=E.state();
+  details(s);
+  rhythm(s);transports(s);general(s);
+  M.update(animate);
+  var sh=carrier>=0?E.shares[carrier]:1;
+  var vals={
+   plLoad:fmt((120+s.added)*sh,1),
+   plQueue:fmt(Math.max(0,carrier>=0?Math.max(1,Math.round((10+s.queue)*sh)+s.queue):10+s.queue),0)+(carrier>=0?'':' caminhões'),
+   plPace:fmt(.56+s.pace,2,true)+' cam./h',
+   plTons:fmt((120+s.added)*25*sh,0)+' t'
+  };
+  M.values().forEach(function(x){
+   if(x.label==='Carga liberada hoje'||x.label==='Cargas liberadas hoje')vals.plLoad=fmt(x.value,1);
+   if(x.label==='Caminhões na fila')vals.plQueue=fmt(x.value,0);
+   if(x.label==='Toneladas expedidas hoje')vals.plTons=fmt(x.value,0)+' t';
+  });
+  if(carrier<0&&vals.plQueue.indexOf('caminhões')<0)vals.plQueue+=' caminhões';
+  else if(carrier>=0)vals.plQueue+=' caminhões';
+  Object.keys(vals).forEach(function(id){plain(id,vals[id],animate);});
+ }
+ E.refresh=function(){
+  if(!E.started||pending)return;
+  pending=true;
+  Promise.resolve().then(function(){pending=false;if(!document.hidden)apply(false);});
+ };
+
+ function isPaused(){return !!(window.propusLiveManualPause&&window.propusLiveManualPause());}
+ function status(){
+  var p=isPaused()||document.hidden;
+  var value=p?'1':'0';
+  if(bar.getAttribute('data-paused')!==value)bar.setAttribute('data-paused',value);
+  plain('plTime',isPaused()?'simulação pausada':M.editing()?'edição · simulação pausada':'atualizado há 0 s',false);
+ }
+ var history=[];
+ function draw(){
+  history.push(E.state().pace);
+  if(history.length>24)history.shift();
+  spark.setAttribute('points',history.map(function(v,i){
+   return (history.length===1?0:i*120/(history.length-1)).toFixed(1)+','+(12-v*400).toFixed(1);
+  }).join(' '));
+ }
+ function run(){
+  if(document.hidden)return;
+  (window.propusLiveHooks||[]).forEach(function(fn){fn();});
+  if(!isPaused()&&!M.editing()){
+   E.advance();
+   apply(true);
+   draw();
+   bar.setAttribute('data-tick',String(E.state().tick));
+  }
+  status();
+ }
+ function start(){if(timer===null&&!document.hidden)timer=setInterval(run,1500);}
+ function stop(){
+  if(timer!==null){clearInterval(timer);timer=null;}
+  if(frame){cancelAnimationFrame(frame);frame=0;}
+  tweens.forEach(function(t){if(t.el.isConnected)t.el.textContent=textMacro(t.k,t.to);});
+  tweens=[];
+ }
+ document.addEventListener('visibilitychange',function(){
+  if(document.hidden)stop();else{apply(false);start();}
+  status();
+ });
+ window.addEventListener('pagehide',stop);
+ window.addEventListener('pageshow',function(e){if(e.persisted)start();});
+ document.addEventListener('click',function(e){
+  var t=e.target;
+  if(!t||!t.closest)return;
+  // Refresh after user interactions such as changing scenarios or tabs.
+  if(t.closest('[role="tab"],.tab-btn,.scn,button'))E.refresh();
+ });
+ document.addEventListener('change',function(){E.refresh();});
+ document.addEventListener('submit',function(){setTimeout(E.refresh,0);});
+ E.started=true;
+ apply(false);draw();status();start();
+})();
+</script>
+<style id="propus-sector-css">
+@media(min-width:1100px){#propusMacro .pmacro-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}}
+#propusMacro .pmacro-sector{display:block;font-size:14px;line-height:1.25;font-weight:750;color:#fff;margin:0 0 1px}
+#propusMacro .pmacro-kpi[data-sector]{background:linear-gradient(145deg,rgba(34,197,94,.12),rgba(255,255,255,.025));border-color:rgba(74,222,128,.3)}
+#propusMacro .pmacro-kpi[data-sector][data-tone="warn"]{background:linear-gradient(145deg,rgba(245,158,11,.13),rgba(255,255,255,.025));border-color:rgba(251,191,36,.35)}
+#propusMacro .pmacro-kpi[data-sector][data-tone="crit"]{background:linear-gradient(145deg,rgba(248,113,113,.13),rgba(255,255,255,.025));border-color:rgba(248,113,113,.4)}
+#propusPrevious{margin-top:8px;border:1px solid var(--pm-line);border-radius:10px;color:var(--pm-ink);font-size:12px}
+#propusPrevious summary{cursor:pointer;padding:9px 12px;font-weight:600}
+.ps-previous-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0 8px 8px}
+.ps-previous-item{display:flex;flex-direction:column;text-align:left;gap:3px;padding:8px;border:1px solid var(--pm-line);border-left:3px solid var(--pm-ok);border-radius:8px;background:rgba(255,255,255,.03);color:inherit;font:inherit;cursor:pointer}
+.ps-previous-item[data-tone="warn"]{border-left-color:var(--pm-warn)}
+.ps-previous-item[data-tone="crit"]{border-left-color:var(--pm-crit)}
+@media(min-width:760px){.ps-previous-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:759px){
+#propusMacro .pmacro-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#propusMacro .pmacro-kpi[data-sector]{padding:7px 8px 7px 11px;gap:2px;border-radius:10px}
+#propusMacro .pmacro-sector{font-size:13px}
+#propusMacro .pmacro-kpi[data-sector] .pmacro-label{font-size:11px;line-height:1.2}
+#propusMacro .pmacro-kpi[data-sector] .pmacro-val{font-size:23px;line-height:1.05}
+#propusMacro .pmacro-kpi[data-sector] .pmacro-unit{font-size:11px}
+#propusMacro .pmacro-kpi[data-sector] .pmacro-meta{font-size:10.5px;gap:2px 4px}
+#propusMacro .pmacro-kpi[data-sector] .pmacro-badge{font-size:10px;padding:0 5px}
+#propusLive{padding:7px 9px;margin-bottom:8px}
+#propusLive .pl-metrics{margin-top:5px;gap:4px}
+#propusLive .pl-metrics>div{padding:3px 6px}
+}
+
+@media(max-width:759px){
+#propusLive .pl-metrics>div:nth-child(1),#propusLive .pl-metrics>div:nth-child(2),#propusLive .pl-metrics>div:nth-child(4){display:none}
+#propusLive .pl-metrics{grid-template-columns:1fr}
+#propusLive .pl-metrics>div:nth-child(3){display:flex;align-items:center;justify-content:space-between}
+}
+</style><script id="propus-sector-previous-js">
+document.addEventListener('DOMContentLoaded',function(){
+ var root=document.getElementById('propusMacro'),grid=root&&root.querySelector('.pmacro-grid');
+ if(!grid)return;
+ var data=[{"label":"Cargas liberadas hoje","value":120,"unit":"de 120","rule":{"dir":"up","ok":115,"warn":100},"dec":0,"bind":"#pmBindLib","kaizen":null,"tab":".tab[data-tab=\"expedicao\"]","panel":"#panel-expedicao"},{"label":"Caminhões na fila","value":10,"unit":"caminhões","rule":{"dir":"down","ok":12,"warn":18},"dec":0,"bind":"#pmBindFila","kaizen":null,"tab":".tab[data-tab=\"expedicao\"]","panel":"#panel-expedicao"},{"label":"Espera média (liberados)","value":35,"unit":"min","rule":{"dir":"down","ok":45,"warn":60},"dec":0,"bind":"#pmBindEsp","kaizen":null,"tab":".tab[data-tab=\"expedicao\"]","panel":"#panel-expedicao"},{"label":"Atrasos em aberto (>45 min)","value":2,"unit":"cargas","rule":{"dir":"down","ok":0,"warn":2},"dec":0,"bind":"#pmBindAtr","kaizen":null,"tab":".tab[data-tab=\"expedicao\"]","panel":"#panel-expedicao"},{"label":"Dias sem acidente","value":126,"unit":"dias","rule":{"dir":"up","ok":100,"warn":30},"dec":0,"bind":"#pmBindDias","kaizen":null,"tab":".tab[data-tab=\"seguranca\"]","panel":"#panel-seguranca"},{"label":"Quase-acidentes em tratamento","value":1,"unit":"registro","rule":{"dir":"down","ok":0,"warn":2},"dec":0,"bind":"#pmBindQm","kaizen":null,"tab":".tab[data-tab=\"seguranca\"]","panel":"#panel-seguranca"},{"label":"Equipamentos com restrição","value":2,"unit":"equip.","rule":{"dir":"down","ok":0,"warn":2},"dec":0,"bind":"#pmBindEq","kaizen":null,"tab":".tab[data-tab=\"manutencao\"]","panel":"#panel-manutencao"},{"label":"Kaizen · ações concluídas","value":40,"unit":"%","rule":{"dir":"up","ok":50,"warn":30},"dec":0,"bind":"#pmBindKz","kaizen":true,"tab":".tab[data-tab=\"kaizen\"]","panel":"#panel-kaizen"}];
+ var E=window.propusLiveEngine;
+ var d=document.createElement('details');d.id='propusPrevious';
+ var sum=document.createElement('summary');sum.textContent='Outros indicadores operacionais · simulação';d.appendChild(sum);
+ var list=document.createElement('div');list.className='ps-previous-grid';d.appendChild(list);
+ var items=data.map(function(k){
+  var b=document.createElement('button');b.type='button';b.className='ps-previous-item';
+  b.innerHTML='<span class="ps-prev-label"></span><b></b>';
+  b.firstChild.textContent=k.label;
+  b.addEventListener('click',function(){var t=document.querySelector(k.tab);if(t)t.click();});
+  list.appendChild(b);return b;
+ });
+ grid.parentNode.insertBefore(d,grid.nextSibling);
+ function update(){
+  if(!d.open)return;
+  data.forEach(function(k,i){
+   var el=k.bind&&document.querySelector(k.bind),b=k.value;
+   if(el){var n=E.parse(window.propusLiveBase?window.propusLiveBase(el):el.textContent);if(isFinite(n))b=n;}
+   var v=E.macroValue(k,i,b),r=k.rule||{},t;
+   if(r.dir==='down')t=v<=r.ok?'ok':v<=r.warn?'warn':'crit';else t=v>=r.ok?'ok':v>=r.warn?'warn':'crit';
+   var unit=k.unit||'';
+   if(k.bind==='#pmBindLib'){var total=document.getElementById('pmBindTotal');if(total)unit='de '+E.fmt(E.parse(total.textContent)+E.state().added,0);}
+   var text=E.fixed(v,k.dec||0)+' '+unit;
+   if(items[i].lastChild.textContent!==text)items[i].lastChild.textContent=text;
+   if(items[i].getAttribute('data-tone')!==t)items[i].setAttribute('data-tone',t);
+  });
+ }
+ d.addEventListener('toggle',update);
+ window.propusLiveHooks.push(function(){Promise.resolve().then(update);});
+});
 </script>
 </body>
 </html>

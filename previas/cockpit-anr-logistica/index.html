@@ -244,7 +244,7 @@ body::before {
         <div class="mini-kpi"><span>Tempo médio de carga no Vega</span><strong contenteditable="true">47 min</strong><small>Meta ≤ 40 min · atenção até 55 min</small></div>
       </div>
 <div class="card" id="basePeriodosVega" style="margin-top:16px">
-        <span class="tag">Base única · simulação a partir do ritmo informado pela operação</span>
+        <span class="tag">Simulação · ajustável aos dados reais da operação</span>
         <h3>Expedição por dia, semana e mês</h3>
         <div class="tbl-wrap"><table>
           <thead><tr><th>Período</th><th>Viagens</th><th>Toneladas</th><th>Bobinas (aprox.)</th></tr></thead>
@@ -366,7 +366,88 @@ body::before {
     })();
   </script>
   <script type="application/json" id="propus-macro-config">{"id":"cockpit-anr-logistica","kpis":[{"label":"Bobinas expedidas (mês)","value":568,"unit":"bob.","meta":"≈ 133 bob./sem · base 19 t/bobina","rule":{"dir":"up","ok":540,"warn":482},"tab":".tab[data-tab=\"p-cargas\"]","panel":"#p-cargas","tabName":"Cargas Vega","dec":0,"varText":""},{"label":"Volume transportado (mês)","value":10800,"unit":"t/mês","meta":"2.520 t/sem · 360 t/dia","rule":{"dir":"up","ok":10260,"warn":9180},"tab":".tab[data-tab=\"p-cargas\"]","panel":"#p-cargas","tabName":"Cargas Vega","dec":0,"varText":""},{"label":"Viagens concluídas (mês)","value":432,"unit":"viag.","meta":"14,4 caminhões/dia (média) · 100,8 viagens/sem","rule":{"dir":"up","ok":410,"warn":367},"tab":".tab[data-tab=\"p-frota\"]","panel":"#p-frota","tabName":"Operação & Frota","dec":0,"varText":""},{"label":"Tempo médio de carga no Vega","value":47,"unit":"min","meta":"Meta ≤ 40 min","rule":{"dir":"down","ok":40,"warn":55},"tab":".tab[data-tab=\"p-cargas\"]","panel":"#p-cargas","tabName":"Cargas Vega","dec":0,"varText":""},{"label":"Frota disponível / ativa","value":93.2,"unit":"%","meta":"Meta ≥ 93%","rule":{"dir":"up","ok":93,"warn":88},"tab":".tab[data-tab=\"p-frota\"]","panel":"#p-frota","tabName":"Operação & Frota","dec":1,"varText":""},{"label":"OTIF entregas siderúrgicas","value":96.2,"unit":"%","meta":"Meta ≥ 96%","rule":{"dir":"up","ok":96,"warn":93},"tab":".tab[data-tab=\"p-custos\"]","panel":"#p-custos","tabName":"Custos & Frete","dec":1,"varText":""},{"label":"Ocorrências SSMA (30 dias)","value":0,"unit":"ocorr.","meta":"Meta: 0","rule":{"dir":"down","ok":0,"warn":1},"tab":".tab[data-tab=\"p-ssma\"]","panel":"#p-ssma","tabName":"Segurança & SSMA","dec":0,"varText":""},{"label":"Kaizen · pendências resolvidas","value":72,"unit":"%","meta":"Meta ≥ 75% no período","rule":{"dir":"up","ok":75,"warn":60},"tab":".tab[data-tab=\"p-custos\"]","panel":"#p-custos","tabName":"Custos & Frete","dec":0,"varText":"+9 p.p.","kaizen":true,"scroll":"#evolucaoKaizen"}],"kaizen":{"rows":[{"label":"OTIF corredor SC → SP (%)","base":93.8,"meta":97,"cur":96.2,"dir":"up","dec":1,"unit":"%"},{"label":"Tempo médio de carga no Vega (min)","base":54,"meta":40,"cur":47,"dir":"down","dec":0,"unit":"min"},{"label":"Pendências Kaizen resolvidas (%)","base":54,"meta":85,"cur":72,"dir":"up","dec":0,"unit":"%"}],"series":[54,53,51,50,48,47],"seriesTarget":40,"labels":["Ago","Set","Out","Nov","Dez","Jan"],"sub":"A.N.R. Logística · filial Araquari/SC e Carga Verde","seriesLabel":"Tempo médio de carregamento (min) · ilustrativo"}}</script>
-  <script id="propus-macro-v1-js">
+  <script id="propus-live-engine-js">
+(function(){
+ var id=(location.pathname.split('/').filter(Boolean).slice(-1)[0]||'').replace(/\.html$/,'');
+ var cfg=document.getElementById('propus-macro-config');
+ var ids={'sankyu-vega':'cockpit-sankyu-vega','sankyu-geral':'cockpit-sankyu-geral','arcelormittal-vega':'cockpit-arcelormittal-vega','terceirizadas-vega':'cockpit-terceirizadas-vega'};
+ try{var c=JSON.parse(cfg.textContent);id=ids[c.id]||c.id;}catch(e){}
+ var shares=[.28,.26,.20,.12,.08,.06];
+ var carriers=['Figueiredo','Seka','WOEU','ANR','Brasil Novo','outras transportadoras'];
+ var carrier=['cockpit-figueiredo-transportes','cockpit-seka-transportes','cockpit-transportes-woeu','cockpit-anr-logistica'].indexOf(id);
+ var formats={};
+ function cache(key,opt,n){if(!formats[key])formats[key]=new Intl.NumberFormat('pt-BR',opt);return formats[key].format(n);}
+ function fmt(n,d,fixed){d=d||0;return cache(d+(fixed?'f':'v'),{minimumFractionDigits:fixed?d:0,maximumFractionDigits:d},n);}
+ function fixed(n,d){if(!isFinite(n))return '—';return fmt(n,d,true);}
+ function parse(s){
+  if(typeof s==='number')return s;
+  var m=String(s==null?'':s).match(/-?[0-9][0-9.,]*/),t=m?m[0]:'';
+  if(!t)return NaN;
+  if(t.indexOf(',')>=0)t=t.split('.').join('').replace(',','.');
+  else if(/^-?[0-9]{1,3}([.][0-9]{3})+$/.test(t))t=t.split('.').join('');
+  return parseFloat(t);
+ }
+ function bound(v,min,max){return Math.max(min,Math.min(max,v));}
+ function walk(v,limit,step){
+  var n=v+(Math.random()*2-1)*step;
+  if(n>limit)n=limit-(n-limit);
+  if(n< -limit)n=-limit-(n+limit);
+  return bound(n,-limit,limit);
+ }
+ var s={tick:0,phase:0,added:0,queue:0,pace:0,bays:[0,0,0,0],time:[0,0,0,0,0,0],wave:[0,0,0,0,0,0,0,0]};
+ function advance(){
+  s.tick++;
+  if(s.phase>=8){s.phase=0;s.added=0;}
+  else{s.phase++;s.added+=2;}
+  var dir=Math.random()<.5?-1:1;
+  var prev=s.queue;
+  var next=s.queue+dir*(Math.random()<.25?2:1);
+  if(next>2||next< -2)next=s.queue-dir;
+  if(next===prev)next=prev===0?1:0;
+  s.queue=bound(next,-2,2);
+  var old=s.pace;
+  s.pace=+walk(s.pace,.02,.012).toFixed(3);
+  if(s.pace===old)s.pace=+(old+(old>=.015?-.005:.005)).toFixed(3);
+  for(var i=0;i<4;i++)s.bays[i]=walk(s.bays[i],.025,.015);
+  for(i=0;i<6;i++)s.time[i]=walk(s.time[i],1.5,1.2);
+  for(i=0;i<8;i++){
+   var w=walk(s.wave[i],1,.9);
+   if(Math.abs(w-s.wave[i])<.08)w=s.wave[i]>0?s.wave[i]-.3:s.wave[i]+.3;
+   s.wave[i]=w;
+  }
+ }
+ function rounded(v,d){var p=Math.pow(10,d||0);return Math.round(v*p)/p;}
+ function macroValue(k,i,b){
+  if(!s.tick||!isFinite(b)||k.kaizen||b===0)return b;
+  var l=k.label,sh=carrier>=0?shares[carrier]:1,v=b,j=s.wave[i%8];
+  if(l==='Carga liberada hoje'||l==='Cargas liberadas hoje')v=b+s.added;
+  else if(l==='Caminhões na fila')v=Math.max(0,b+s.queue);
+  else if(l==='Bobinas expedidas hoje'||l==='Bobinas expedidas')v=b+Math.round(s.added*25/19);
+  else if(l==='Toneladas expedidas hoje')v=b+s.added*25;
+  else if(l==='Bobinas expedidas (mês)')v=b+Math.round(s.added*sh*25/19);
+  else if(l==='Volume transportado (mês)')v=b+s.added*sh*25;
+  else if(l==='Viagens concluídas (mês)')v=b+Math.round(s.added*sh);
+  else if(l==='Espera média (liberados)')v=Math.max(0,b+s.queue);
+  else if(l==='Tempo médio de carga no Vega')v=Math.max(0,b+(carrier>=0?s.time[carrier]:j));
+  else if(l==='Permanência média do caminhão')v=Math.max(0,b+j*1.2);
+  else if(l==='Ocupação do pátio de bobinas')v=bound(b+j,0,100);
+  else if(l==='Volume processado (cenário provável)')v=b+j*.01;
+  else if(l==='Utilização estimada')v=bound(b+j,0,100);
+  else if(l==='Bobinas na cadeia marítima Norsul')v=b+Math.round(s.added*25/19);
+  else if(l==='Bobinas em descarga no Porto SFS')v=Math.max(0,b+s.queue);
+  else if(l==='Frota disponível / ativa')v=bound(b+j*.2,0,100);
+  else if(l==='OTIF entregas siderúrgicas')v=bound(b+j*.2,0,100);
+  else if(l==='Certinhas no local')v=bound(b+s.wave[0]*.02,0,100);
+  else if(l==='Avaria + perda')v=Math.max(0,b+s.wave[1]*.01);
+  else if(l==='Custo médio por tonelada')v=Math.max(0,b+s.wave[2]*.05);
+  else if(l==='Nota média do ranking')v=bound(b+Math.round(j),0,100);
+  else return b;
+  return rounded(v,k.dec||0);
+ }
+ window.propusLiveHooks=window.propusLiveHooks||[];
+ window.propusLiveEngine={id:id,shares:shares,carriers:carriers,carrier:carrier,state:function(){return s;},advance:advance,macroValue:macroValue,shareAdded:function(i){return s.added*(shares[i]||0);},fmt:fmt,fixed:fixed,parse:parse,started:false};
+})();
+</script><script id="propus-macro-v1-js">
 (function(){
   var cfgEl = document.getElementById('propus-macro-config');
   if (!cfgEl) return;
@@ -425,14 +506,26 @@ body::before {
   }
   var TONE_TXT = { ok: 'No alvo', warn: 'Atenção', crit: 'Crítico' };
 
-  function currentValue(k, i){
+  function baseValue(k, i){
     if (saved['k' + i] != null && isFinite(saved['k' + i])) return saved['k' + i];
     if (k.bind) {
       var el = document.querySelector(k.bind);
-      if (el) { var v = parseNum(el.textContent); if (isFinite(v)) return v; }
+      if (el) { var v = parseNum(window.propusLiveBase?window.propusLiveBase(el):el.textContent); if (isFinite(v)) return v; }
     }
     return k.value;
   }
+
+
+  var liveEngine=window.propusLiveEngine;
+  function currentValue(k,i){
+    var b=baseValue(k,i);
+    return liveEngine&&!editing?liveEngine.macroValue(k,i,b):b;
+  }
+  function liveSignature(){
+    return JSON.stringify([CFG.kpis.map(function(k,i){return k.bind?baseValue(k,i):null;}),
+      document.getElementById('pmBindTotal')?document.getElementById('pmBindTotal').textContent:null]);
+  }
+  var lastLiveSignature=null;
 
   var root = document.getElementById('propusMacro');
   if (!root) return;
@@ -445,6 +538,7 @@ body::before {
   function render(animate){
     var counts = { ok: 0, warn: 0, crit: 0 };
     grid.innerHTML = '';
+    lastLiveSignature=liveSignature();
     CFG.kpis.forEach(function(k, i){
       var v = currentValue(k, i);
       var t = tone(k, v);
@@ -484,6 +578,7 @@ body::before {
         });
         valEl.replaceWith(inp);
       }
+      b._plValue=v;
       grid.appendChild(b);
     });
     var parts = [];
@@ -503,6 +598,7 @@ body::before {
       if (!t0) t0 = ts;
       var p = Math.min(1, (ts - t0) / dur);
       var e = 1 - Math.pow(1 - p, 3);
+      if(el._plLive||!el.isConnected)return;
       el.textContent = (k.prefix || '') + fmt(v * e, k.dec) + (k.suffix || '');
       if (p < 1) requestAnimationFrame(step);
     }
@@ -551,10 +647,56 @@ body::before {
     var mo = new MutationObserver(function(){
       if (pending || editing) return;
       pending = true;
-      setTimeout(function(){ pending = false; render(false); }, 120);
+      setTimeout(function(){ pending = false; if(!editing && liveSignature()!==lastLiveSignature){render(false);if(liveEngine&&liveEngine.refresh)liveEngine.refresh();} }, 120);
     });
     bound.forEach(function(el){ mo.observe(el, { childList: true, characterData: true, subtree: true }); });
   }
+
+
+  window.propusLiveMacro={
+    editing:function(){return editing;},
+    values:function(){return CFG.kpis.map(function(k,i){return {label:k.label,value:currentValue(k,i)};});},
+    update:function(animate){
+      if(editing)return;
+      var counts={ok:0,warn:0,crit:0};
+      CFG.kpis.forEach(function(k,i){
+        var b=grid.querySelector('.pmacro-kpi[data-idx="'+i+'"]');
+        if(!b)return;
+        var el=b.querySelector('.pmacro-val');if(!el)return;
+        var v=currentValue(k,i),t=tone(k,v);
+        counts[t]++;
+        var txt=(k.prefix||'')+fmt(v,k.dec)+(k.suffix||'');
+        if(b._plValue!==v||(!animate&&el.textContent!==txt)){
+          var previous=b._plValue;
+          el._plLive=true;
+          if(previous!==v)liveEngine.tween(el,previous,v,k,animate);
+          else el.textContent=txt;
+          b._plValue=v;
+          b.setAttribute('aria-label',k.label+': '+txt+(k.unit?' '+k.unit:'')+'. '+TONE_TXT[t]+'. '+(k.meta||'')+'. Abrir '+(k.tabName||'detalhe'));
+        }
+        if(b.getAttribute('data-tone')!==t)b.setAttribute('data-tone',t);
+        var badge=b.querySelector('.pmacro-badge');
+        var bt=(k.varText?k.varText+' · ':'')+TONE_TXT[t];
+        if(badge.textContent!==bt)badge.textContent=bt;
+        if(k.bind==='#pmBindLib'){
+          var total=document.getElementById('pmBindTotal');
+          if(total&&total.textContent){
+            var unit='de '+fmt(parseNum(total.textContent)+liveEngine.state().added,0);
+            var u=b.querySelector('.pmacro-unit');
+            if(u.textContent!==unit)u.textContent=unit;
+          }
+        }
+      });
+      var parts=[counts.crit?'Operação requer ação':'Operação estável'];
+      if(counts.crit)parts.push(counts.crit+(counts.crit>1?' alertas vermelhos':' alerta vermelho'));
+      if(counts.warn)parts.push(counts.warn+(counts.warn>1?' alertas âmbar':' alerta âmbar'));
+      if(!counts.crit&&!counts.warn)parts.push('todos os '+CFG.kpis.length+' indicadores no verde');
+      var st=parts.join(' · ');
+      if(statusEl.textContent!==st)statusEl.textContent=st;
+      var ta=counts.crit?'crit':counts.warn?'warn':'ok';
+      if(statusEl.getAttribute('data-tone')!==ta)statusEl.setAttribute('data-tone',ta);
+    }
+  };
 
   render(true);
 
@@ -889,6 +1031,327 @@ body::before {
     raf = requestAnimationFrame(frame);
   }
   raf = requestAnimationFrame(frame);
+})();
+</script>
+<style id="propus-live-v1-css">
+#propusLive{margin:0 0 12px;padding:10px 12px;border:1px solid rgba(110,220,180,.3);border-radius:12px;background:linear-gradient(120deg,rgba(16,60,55,.45),rgba(15,35,55,.55));color:#e8edf3;font-variant-numeric:tabular-nums}
+#propusLive .pl-top{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;font-size:12px;line-height:1.4;color:#c5d1de}
+#propusLive .pl-status{display:inline-flex;align-items:center;gap:7px;color:#8ce8c4}
+#propusLive .pl-status b{font-weight:700}
+#propusLive .pl-status i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#6edcb4;animation:propusLivePulse 1.5s ease-in-out infinite}
+#propusLive .pl-spark{display:flex;align-items:center;gap:7px;margin-left:auto;font-size:11px;color:#c5d1de}
+#propusLive svg{width:112px;height:24px;flex:none}
+#propusLive .pl-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+#propusLive .pl-metrics>div{min-width:0;padding:5px 7px;border-radius:8px;background:rgba(255,255,255,.035)}
+#propusLive small{display:block;font-size:11px;line-height:1.3;color:#c5d1de}
+#propusLive .pl-metrics b{display:inline-block;font-size:15px;line-height:1.4;color:#fff;border-radius:4px}
+#propusLive .pl-note{margin:7px 0 0;font-size:11.5px;line-height:1.45;color:#c5d1de}
+#propusLive[data-paused="1"] .pl-status i{animation:none;background:#e8b45a}
+#propusMacro .pmacro-val{border-radius:4px}
+#propusRitmo .pr-live{display:block;margin-top:3px}
+@keyframes propusLivePulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(110,220,180,.45)}50%{opacity:.55;box-shadow:0 0 0 4px rgba(110,220,180,0)}}
+@media(max-width:600px){#propusLive .pl-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#propusLive .pl-spark{margin-left:auto}#propusLive svg{width:70px}#propusLive .pl-spark span{display:none}}
+@media(prefers-reduced-motion:reduce){#propusLive .pl-status i{animation:none;box-shadow:none}#propusMacro .pmacro-kpi,#propusMacro .pmacro-kpi *{transition:none!important}}
+</style>
+<script id="propus-live-v1-js">
+(function(){
+ 'use strict';
+ var root=document.getElementById('propusMacro'), M=window.propusLiveMacro;
+ if(!root||!M)return;
+ var E=window.propusLiveEngine;
+ function $(id){return document.getElementById(id);}
+ function all(sel,host){return [].slice.call((host||document).querySelectorAll(sel));}
+ var mq=window.matchMedia('(prefers-reduced-motion: reduce)');
+ var fmt=E.fmt,parse=E.parse,carrier=E.carrier;
+ var timer=null,frame=0,tweens=[],records=new WeakMap(),pending=false;
+ var bar=document.createElement('div');
+ bar.id='propusLive';
+ bar.innerHTML='<div class="pl-top"><span class="pl-status"><i aria-hidden="true"></i><b>Ao vivo · simulação</b></span><span id="plTime">atualizado há 0 s</span><span class="pl-spark"><span>Ritmo simulado</span><svg viewBox="0 0 120 24" aria-hidden="true" focusable="false"><polyline fill="none" stroke="#6edcb4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>'+
+ '<div class="pl-metrics" aria-label="Indicadores atualizados na simulação"><div><small>'+(carrier>=0?'Caminhões da transportadora':'Cargas liberadas hoje')+'</small><b id="plLoad"></b></div><div><small>Fila simulada</small><b id="plQueue"></b></div><div><small>Ritmo por baia</small><b id="plPace"></b></div><div><small>Toneladas hoje</small><b id="plTons"></b></div></div>'+
+ '<p class="pl-note">Dados simulados para demonstração. Ajustáveis até ficarem idênticos à operação real. <span>Demonstração em ciclos curtos: os acumulados reiniciam na base ao fim de cada ciclo.</span></p>';
+ var grid=root.querySelector('.pmacro-grid');
+ grid.parentNode.insertBefore(bar,grid);
+ var spark=bar.querySelector('polyline');
+
+ window.propusLiveBase=function(el){
+  var out='';
+  var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+  while(w.nextNode()){
+   var n=w.currentNode,r=records.get(n);
+   out+=(r&&n.nodeValue===r.shown)?r.base:n.nodeValue;
+  }
+  return out;
+ };
+ function first(el){
+  if(!el)return null;
+  if(el.childNodes.length===1&&el.firstChild.nodeType===3&&/[0-9]/.test(el.firstChild.nodeValue))return el.firstChild;
+  var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+  while(w.nextNode())if(/[0-9]/.test(w.currentNode.nodeValue))return w.currentNode;
+  return null;
+ }
+ function record(n){
+  var r=records.get(n);
+  if(!r){r={base:n.nodeValue,shown:n.nodeValue};records.set(n,r);}
+  else if(n.nodeValue!==r.shown){r.base=n.nodeValue;r.shown=n.nodeValue;}
+  return r;
+ }
+ function base(el){var n=first(el);return n?parse(record(n).base):NaN;}
+ function flash(el){
+  if(!el||mq.matches||document.hidden||!el.animate)return;
+  if(el.closest('[hidden]'))return;
+  if(el._plAnim)el._plAnim.cancel();
+  el._plAnim=el.animate([{backgroundColor:'rgba(110,220,180,.23)'},{backgroundColor:'rgba(110,220,180,0)'}],{duration:600,easing:'ease-out'});
+ }
+ function write(el,value,animate,digits){
+  var n=first(el);
+  if(!n||!isFinite(value))return;
+  if(el.closest('[contenteditable="true"]'))return;
+  var r=record(n),m=r.base.match(/-?[0-9][0-9.,]*/);
+  if(!m)return;
+  var next=r.base.slice(0,m.index)+fmt(value,digits==null?0:digits,digits===2)+r.base.slice(m.index+m[0].length);
+  if(n.nodeValue!==next){n.nodeValue=next;if(animate)flash(n.parentElement);}
+  r.shown=next;
+ }
+ function add(el,delta,digits){
+  if(!el)return;
+  var b=base(el);
+  if(isFinite(b))write(el,Math.max(0,+(b+delta).toFixed(4)),false,digits);
+ }
+ function plain(id,text,animate){
+  var el=$(id);if(el&&el.textContent!==text){el.textContent=text;if(animate)flash(el);}
+ }
+ function textMacro(k,v){return (k.prefix||'')+E.fixed(v,k.dec||0)+(k.suffix||'');}
+ E.tween=function(el,from,to,k,animate){
+  tweens=tweens.filter(function(t){return t.el!==el;});
+  if(!animate||mq.matches||document.hidden||!isFinite(from)||!isFinite(to)){
+   el.textContent=textMacro(k,to);return;
+  }
+  tweens.push({el:el,from:from,to:to,k:k,start:performance.now()});
+  flash(el);
+  if(!frame)frame=requestAnimationFrame(step);
+ };
+ function step(now){
+  frame=0;
+  tweens=tweens.filter(function(t){
+   if(!t.el.isConnected)return false;
+   var p=(mq.matches||document.hidden)?1:Math.min(1,(now-t.start)/350);
+   if(p<0)p=0;
+   var v=p>=1?t.to:t.from+(t.to-t.from)*(1-Math.pow(1-p,3));
+   var txt=textMacro(t.k,v);
+   if(t.el.textContent!==txt)t.el.textContent=txt;
+   return p<1;
+  });
+  if(tweens.length)frame=requestAnimationFrame(step);
+ }
+
+ // Add instantaneous simulated bay rates without changing the reference shift data.
+ var ritmo=$('propusRitmo'),bayEls=[],bayCard=null;
+ if(ritmo){
+  var tables=all('table',ritmo),cards=all('.pr-grid .pr-stat',ritmo);
+  bayCard=cards[2]||null;
+  if(tables[1]){
+   var bayRow=tables[1].querySelectorAll('tbody tr')[1];
+   if(bayRow&&bayRow.children[2]){
+    var target=bayRow.children[2].firstElementChild||bayRow.children[2];
+    [0,1,2,3].forEach(function(i){
+     var el=document.createElement('span');el.className='pr-live';
+     el.textContent=fmt(.56,2,true)+' cam./h simulados · baia '+(i+1);
+     target.appendChild(el);bayEls.push(el);
+    });
+    var firstChild=target.firstChild;
+    if(firstChild&&firstChild.nodeType===3)firstChild.nodeValue='Ritmo instantâneo simulado';
+   }
+  }
+ }
+
+ function rhythm(s){
+  if(!ritmo)return;
+  add($('ritmoLib'),s.added,0);
+  add($('ritmoFila'),s.queue,0);
+  var cards=all('.pr-grid .pr-stat>b',ritmo);
+  add(cards[2],s.pace*8.928571,2);
+  add(cards[3],s.added*25,0);
+  bayEls.forEach(function(el,i){write(el,+(.56+s.bays[i]).toFixed(2),false,2);});
+ }
+
+ function transports(s){
+  var macro=$('ptMacro');
+  if(macro){
+   add(macro.querySelector('.pt-mh>span'),s.added,1);
+   all('.pt-mc>span',macro).forEach(function(el,i){add(el.querySelector('b'),E.shareAdded(i),1);});
+  }
+  var host=$('transportadorasVega');
+  if(host){
+   var stats=all('#ptContent .pt-summary .pt-stat>b',host);
+   add(stats[0],s.added*25,1);
+   add(stats[1],s.added,1);
+   var weighted=0,weights=0,month=0,daily=0;
+   all('#ptContent table tbody tr',host).forEach(function(row){
+    var name=row.querySelector('.pt-name');if(!name)return;
+    var label=name.textContent.replace(/^[0-9]+[.]/,'').trim();
+    var idx=E.carriers.indexOf(label);if(idx<0)return;
+    var c=row.children;
+    var tons=base(c[1]),trucks=base(c[2]),time=base(c[4]);
+    var inc=E.shareAdded(idx);
+    var lt=Math.max(0,+(time+s.time[idx]).toFixed(1));
+    var ltrucks=+(trucks+inc).toFixed(1);
+    var ltons=+(tons+inc*25).toFixed(1);
+    write(c[1],tons+inc*25,false,1);
+    write(c[2],trucks+inc,false,1);
+    write(c[4],lt,false,1);
+    weighted+=(trucks+inc)*lt;weights+=trucks+inc;month+=tons+inc*25;daily+=trucks+inc;
+    var light=row.querySelector('.pt-light');
+    if(light){
+     var t=lt<=40?'ok':lt<=55?'warn':'crit';
+     var txt=t==='ok'?'No alvo':t==='warn'?'Atenção':'Crítico';
+     if(light.getAttribute('data-tone')!==t)light.setAttribute('data-tone',t);
+     if(light.textContent!==txt)light.textContent=txt;
+    }
+   });
+   var foot=host.querySelector('#ptContent table tfoot tr');
+   if(foot&&s.tick>0){
+    write(foot.children[1],month,false,1);
+    write(foot.children[2],daily,false,1);
+    if(weights){
+     write(foot.children[4],+(weighted/weights).toFixed(1),false,1);
+     write(stats[2],+(weighted/weights).toFixed(1),false,1);
+    }
+    write(host.querySelector('.pt-chart svg text'),+month.toFixed(1),false,1);
+   }
+  }
+  if(carrier>=0){
+   var p=$('basePeriodosVega'),inc2=E.shareAdded(carrier);
+   if(p){
+    var rows=p.querySelectorAll('tbody tr');
+    [0,2].forEach(function(j){
+     var row=rows[j];if(!row)return;
+     add(row.children[1],inc2,1);
+     add(row.children[2],inc2*25,1);
+     var coils=row.children[3],cb=base(coils);
+     if(isFinite(cb))write(coils,cb+Math.round(inc2*25/19),false,0);
+    });
+   }
+  }
+ }
+
+ function general(s){
+  if(E.id!=='cockpit-sankyu-geral')return;
+  ['kpiGeral','kpiExp'].forEach(function(id){
+   var host=$(id);if(!host)return;
+   all('.kpi',host).forEach(function(card){
+    var l=card.querySelector('.lbl'),v=card.querySelector('.val');if(!l||!v)return;
+    var name=l.textContent;
+    if(name==='Cargas liberadas hoje'){
+     var n=first(v);if(!n)return;
+     var r=record(n),m=r.base.match(/^([0-9.]+) de ([0-9.]+)$/);
+     if(m){
+      var next=fmt(parse(m[1])+s.added,0)+' de '+fmt(parse(m[2])+s.added,0);
+      if(n.nodeValue!==next)n.nodeValue=next;
+      r.shown=next;
+     }
+    }else if(name==='Liberadas'||name==='Cargas do dia')add(v,s.added,0);
+    else if(name==='Bobinas do dia')add(v,Math.round(s.added*25/19),0);
+    else if(name==='Caminhões na fila'){
+     var q=Math.max(0,base(v)+s.queue);
+     write(v,q,false,0);
+     if(card.classList.contains('warn')!==(q>12))card.classList.toggle('warn',q>12);
+    }else if(name.indexOf('Espera média')===0)add(v,s.queue,0);
+   });
+  });
+ }
+
+ function details(s){
+  if(E.id==='cockpit-sankyu-vega'){
+   add($('mCar'),s.added,0);
+   add($('mFila'),s.queue,0);
+   add($('mCam'),s.queue,0);
+   add($('kBob'),Math.round(s.added*25/19),0);
+   add($('kTon'),s.added*25,0);
+  }else if(E.id==='cockpit-terceirizadas-vega'){
+   add($('kpiExp'),Math.round(s.added*25/19),0);
+   add($('kpiAcc'),+(s.wave[0]*.02).toFixed(2),2);
+   var loss=$('kpiLoss');
+   if(loss)write(loss,Math.max(0,+(base(loss)+s.wave[1]*.01).toFixed(2)),false,2);
+   add($('kpiCostT'),+s.wave[2].toFixed(2)*.05,2);
+  }
+ }
+
+ function apply(animate){
+  var s=E.state();
+  details(s);
+  rhythm(s);transports(s);general(s);
+  M.update(animate);
+  var sh=carrier>=0?E.shares[carrier]:1;
+  var vals={
+   plLoad:fmt((120+s.added)*sh,1),
+   plQueue:fmt(Math.max(0,carrier>=0?Math.max(1,Math.round((10+s.queue)*sh)+s.queue):10+s.queue),0)+(carrier>=0?'':' caminhões'),
+   plPace:fmt(.56+s.pace,2,true)+' cam./h',
+   plTons:fmt((120+s.added)*25*sh,0)+' t'
+  };
+  M.values().forEach(function(x){
+   if(x.label==='Carga liberada hoje'||x.label==='Cargas liberadas hoje')vals.plLoad=fmt(x.value,1);
+   if(x.label==='Caminhões na fila')vals.plQueue=fmt(x.value,0);
+   if(x.label==='Toneladas expedidas hoje')vals.plTons=fmt(x.value,0)+' t';
+  });
+  if(carrier<0&&vals.plQueue.indexOf('caminhões')<0)vals.plQueue+=' caminhões';
+  else if(carrier>=0)vals.plQueue+=' caminhões';
+  Object.keys(vals).forEach(function(id){plain(id,vals[id],animate);});
+ }
+ E.refresh=function(){
+  if(!E.started||pending)return;
+  pending=true;
+  Promise.resolve().then(function(){pending=false;if(!document.hidden)apply(false);});
+ };
+
+ function isPaused(){return !!(window.propusLiveManualPause&&window.propusLiveManualPause());}
+ function status(){
+  var p=isPaused()||document.hidden;
+  var value=p?'1':'0';
+  if(bar.getAttribute('data-paused')!==value)bar.setAttribute('data-paused',value);
+  plain('plTime',isPaused()?'simulação pausada':M.editing()?'edição · simulação pausada':'atualizado há 0 s',false);
+ }
+ var history=[];
+ function draw(){
+  history.push(E.state().pace);
+  if(history.length>24)history.shift();
+  spark.setAttribute('points',history.map(function(v,i){
+   return (history.length===1?0:i*120/(history.length-1)).toFixed(1)+','+(12-v*400).toFixed(1);
+  }).join(' '));
+ }
+ function run(){
+  if(document.hidden)return;
+  (window.propusLiveHooks||[]).forEach(function(fn){fn();});
+  if(!isPaused()&&!M.editing()){
+   E.advance();
+   apply(true);
+   draw();
+   bar.setAttribute('data-tick',String(E.state().tick));
+  }
+  status();
+ }
+ function start(){if(timer===null&&!document.hidden)timer=setInterval(run,1500);}
+ function stop(){
+  if(timer!==null){clearInterval(timer);timer=null;}
+  if(frame){cancelAnimationFrame(frame);frame=0;}
+  tweens.forEach(function(t){if(t.el.isConnected)t.el.textContent=textMacro(t.k,t.to);});
+  tweens=[];
+ }
+ document.addEventListener('visibilitychange',function(){
+  if(document.hidden)stop();else{apply(false);start();}
+  status();
+ });
+ window.addEventListener('pagehide',stop);
+ window.addEventListener('pageshow',function(e){if(e.persisted)start();});
+ document.addEventListener('click',function(e){
+  var t=e.target;
+  if(!t||!t.closest)return;
+  // Refresh after user interactions such as changing scenarios or tabs.
+  if(t.closest('[role="tab"],.tab-btn,.scn,button'))E.refresh();
+ });
+ document.addEventListener('change',function(){E.refresh();});
+ document.addEventListener('submit',function(){setTimeout(E.refresh,0);});
+ E.started=true;
+ apply(false);draw();status();start();
 })();
 </script>
 </body>

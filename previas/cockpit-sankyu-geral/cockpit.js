@@ -569,12 +569,21 @@ function printReport() {
   const w = window.open('', '_blank');
   if (!w) { toast('O navegador bloqueou a janela de impressão. Use “Copiar resumo”.'); return; }
   const body = execHtml();
-  w.document.write('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Relatório do turno · dados de exemplo</title><style>body{font-family:Segoe UI,Arial,sans-serif;color:#1b2430;margin:32px;background:#f4f6f7}h1{font-size:22px}h3{margin:14px 0 4px;font-size:15px;color:#2c5366}p{margin:2px 0 6px;line-height:1.5}.ex{display:inline-block;border:1px solid #b98a36;color:#7a5a1e;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}footer{margin-top:28px;font-size:11px;color:#555;border-top:1px solid #ccc;padding-top:8px}.muted-xs{font-size:12px;color:#555}</style></head><body><p class="ex">DADOS DE EXEMPLO</p><h1>Relatório do turno · Cockpit Geral Sankyu (demonstração Propus)</h1>' + body + '<footer>Demonstração Propus para a operação da Sankyu · ritmo informado pela operação; demais dados simulados · © 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98</footer></body></html>');
+  w.document.write('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Relatório do turno · dados de exemplo</title><style>body{font-family:Segoe UI,Arial,sans-serif;color:#1b2430;margin:32px;background:#f4f6f7}h1{font-size:22px}h3{margin:14px 0 4px;font-size:15px;color:#2c5366}p{margin:2px 0 6px;line-height:1.5}.ex{display:inline-block;border:1px solid #b98a36;color:#7a5a1e;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}footer{margin-top:28px;font-size:11px;color:#555;border-top:1px solid #ccc;padding-top:8px}.muted-xs{font-size:12px;color:#555}</style></head><body><p class="ex">DADOS DE EXEMPLO</p><h1>Relatório do turno · Cockpit Geral Sankyu (demonstração Propus)</h1>' + body + '<footer>Demonstração Propus para a operação da Sankyu · Simulação · ajustável aos dados reais da operação · © 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98</footer></body></html>');
   w.document.close(); w.focus(); setTimeout(() => { try { w.print(); } catch (_) {} }, 300);
 }
 function copyText(txt, ok) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => toast(ok), () => toast('Não foi possível copiar.')); else toast('Cópia não disponível neste navegador.'); }
 
-function renderAll() { renderGeral(); renderExp(); renderTurno(); renderSeg(); renderRh(); renderTreino(); renderKaizen(); renderMan(); renderCom(); renderRel(); renderCharts(); decorateKpis(); }
+function syncSectorBindings(){
+ const avg=a=>a.length?a.reduce((x,y)=>x+Number(y||0),0)/a.length:0;
+ const vals={
+  'psBind-rh':avg(state.clima.map(x=>x.v)),
+  'psBind-treinamento':avg(state.trilhas.map(x=>x.prog)),
+  'psBind-manutencao':state.equip.length?state.equip.filter(x=>x.status==='Disponível').length/state.equip.length*100:0
+ };
+ Object.keys(vals).forEach(id=>{const el=$(id),v=String(Math.round(vals[id]*10)/10).replace('.',',');if(el&&el.textContent!==v)el.textContent=v;});
+}
+function renderAll() { syncSectorBindings();  renderGeral(); renderExp(); renderTurno(); renderSeg(); renderRh(); renderTreino(); renderKaizen(); renderMan(); renderCom(); renderRel(); renderCharts(); decorateKpis(); if(window.propusLiveEngine&&window.propusLiveEngine.refresh)window.propusLiveEngine.refresh(); }
 
 /* ---------- Modal ---------- */
 function openModal(title, html) { $('modalTitle').textContent = title; $('modalBody').innerHTML = html; $('modal').hidden = false; $('modal').querySelector('[data-close]').focus(); }
@@ -647,7 +656,7 @@ function bind() {
   $('printBtn').addEventListener('click', printReport);
   $('copyReport').addEventListener('click', () => { const d = document.createElement('div'); d.innerHTML = execHtml(); copyText('RELATÓRIO DO TURNO · DADOS DE EXEMPLO\n' + d.innerText, 'Resumo copiado.'); });
   $('resetBtn').addEventListener('click', () => { if (confirm('Restaurar todos os dados de exemplo? As edições feitas neste navegador serão apagadas.')) { state = defaults(); save(); renderAll(); toast('Dados de exemplo restaurados.'); } });
-  $('termsBtn').addEventListener('click', () => openModal('Termos da prévia', '<p>Esta é uma prévia exclusiva preparada pela Propus como demonstração para a operação da Sankyu. Não é sistema oficial de nenhuma empresa e, exceto o ritmo de referência informado pela operação, os dados são estimados ou simulados.</p><p>Conteúdo protegido pela Lei 9.610/98. Reprodução, cópia ou distribuição não autorizadas.</p><p>© 2026 Propus · Ricardo Rückert · propus.ia.br</p>'));
+  $('termsBtn').addEventListener('click', () => openModal('Termos da prévia', '<p>Esta é uma prévia exclusiva preparada pela Propus como demonstração para a operação da Sankyu. Não é sistema oficial de nenhuma empresa e, os dados operacionais são simulados e ajustáveis aos dados reais da operação.</p><p>Conteúdo protegido pela Lei 9.610/98. Reprodução, cópia ou distribuição não autorizadas.</p><p>© 2026 Propus · Ricardo Rückert · propus.ia.br</p>'));
   $('modal').addEventListener('click', (e) => { if (e.target === $('modal')) closeModal(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('modal').hidden) closeModal(); });
 }
