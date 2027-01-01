@@ -252,6 +252,43 @@
       ],
       "atualizado_em": "2027-01-01T02:25:00-03:00",
       "concluido": true
+    },
+    {
+      "id": "soin-terminal-sfs",
+      "name": "SOIN Terminal de Cargas (Rod. Olívio Nóbrega 400)",
+      "razao_social": "SOIN TERMINAL DE CARGAS LTDA",
+      "city": "São Francisco do Sul",
+      "state": "SC",
+      "sector": "Armazéns Gerais & Terminal Retroportuário",
+      "stage": "pronto_nao_enviado",
+      "status_proposta": "previa_pronta_nao_enviada",
+      "veredito": "APROVADA (PRÉ-FILTRO LIMPO)",
+      "veredito_motivo": "Matriz ativa desde 27/09/2010 no CEP 89331-183 (Rod. Olívio Nóbrega 400, corredor Vega), Lucro Real, sem RJ/falência ou restrições graves.",
+      "phone": "(47) 3444-3009",
+      "address": "Rodovia Olívio Nóbrega, 400, Rocio Grande, São Francisco do Sul/SC — CEP 89331-183",
+      "siteUrl": "https://propus.ia.br/previas/soin-terminal-sfs/",
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-soin-terminal-sfs/",
+      "analiseUrl": null,
+      "preco_sugerido": "Cockpit de Armazéns & Pátio + Site (calibrar faixa com Ricardo antes de envio)",
+      "mensalidade": 0,
+      "mensalidade_proposta": 2400,
+      "mensalidade_status": "nao_enviado",
+      "retorno_cliente": false,
+      "enviado_em": null,
+      "note": "Onda 4 Polo Vega (empresa #11/12). Logo oficial de soin.com.br aplicado. Site refinado v2.1 + Cockpit Executivo 5 abas. Pendência: confirmar horário GBP.",
+      "proxima_acao": "Validar decisor comercial na Rod. Olívio Nóbrega 400 e aguardar autorização.",
+      "entregas": [
+        {
+          "tipo": "Site refinado v2.1",
+          "url": "https://propus.ia.br/previas/soin-terminal-sfs/"
+        },
+        {
+          "tipo": "Cockpit executivo 5 abas",
+          "url": "https://propus.ia.br/previas/cockpit-soin-terminal-sfs/"
+        }
+      ],
+      "atualizado_em": "2027-01-01T02:25:00-03:00",
+      "concluido": true
     }
   ],
   "timeline_atualizacoes": [
