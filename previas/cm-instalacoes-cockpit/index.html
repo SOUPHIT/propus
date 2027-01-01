@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="author" content="Propus · Ricardo Rückert — Engenharia de Prompt e Inteligência Artificial Especializada · propus.ia.br">
+  <meta name="description" content="Cockpit Operacional Demonstrativo da CM Instalações Elétricas e Hidráulicas — gestão de obras, equipes, OS, materiais, NR-10, margem por obra e funil comercial pelo celular.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2338bdf8'/%3E%3Cstop offset='1' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Cpath d='M36 10L18 35h13l-3 19 18-25H33l3-19z' fill='%230b1120'/%3E%3C/svg%3E">
+  <title>Cockpit Operacional · CM Instalações Elétricas e Hidráulicas (Exemplo)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261231a">
+  <!-- propus-shield-v1 -->
+  <style id="propus-shield-v1-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable],[contenteditable] *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EPR%C3%89VIA EXCLUSIVA %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important;display:block!important}@media print{body>*{display:none!important}body::before{content:"PRÉVIA EXCLUSIVA PROTEGIDA · © 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida."!important;display:block!important;position:static!important;padding:48px 24px!important;font:700 18px/1.5 sans-serif!important;color:#0b1120!important;text-align:center!important}}</style>
+</head>
+<body>
+  <div class="propus-shield-wm" aria-hidden="true"></div>
+  <canvas id="bgPulse" class="bg-canvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <svg viewBox="0 0 64 64" width="38" height="38" role="img" aria-label="Emblema CM Instalações">
+          <defs>
+            <radialGradient id="cmC" cx="32%" cy="28%" r="72%">
+              <stop offset="0%" stop-color="#7dd3fc"/>
+              <stop offset="45%" stop-color="#0ea5e9"/>
+              <stop offset="100%" stop-color="#1d4ed8"/>
+            </radialGradient>
+          </defs>
+          <circle cx="32" cy="32" r="30" fill="url(#cmC)" stroke="#93c5fd" stroke-width="1.5"/>
+          <circle cx="17" cy="20" r="5" fill="#e0f2fe" fill-opacity="0.52"/>
+          <circle cx="48" cy="45" r="4" fill="#bae6fd" fill-opacity="0.45"/>
+          <path d="M36.5 9.5L17.5 34.5h13.2L27.2 54.5 46.8 29.5H33.5l3-20z" fill="#0b1120" stroke="#e0f2fe" stroke-width="1" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <strong class="brand-title">CM INSTALAÇÕES · COCKPIT OPERACIONAL</strong>
+          <span class="brand-sub">Blumenau/SC · Gestão ao vivo pelo celular</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <span class="demo-pill" title="Todos os números e obras exibidos são exemplos ilustrativos">DADOS DE EXEMPLO · DEMO</span>
+        <span class="clock-pill" id="liveClock">--:--</span>
+      </div>
+    </div>
+
+    <nav class="tabbar wrap" role="tablist" aria-label="Módulos do Cockpit">
+      <button class="tab-btn is-active" role="tab" aria-selected="true" data-view="geral" type="button">Visão Geral</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-view="obras" type="button">Obras &amp; Equipes</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-view="os" type="button">OS, Materiais &amp; NR-10</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-view="margem" type="button">Margem por Obra</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-view="funil" type="button">Funil Comercial</button>
+    </nav>
+  </header>
+
+  <main class="wrap main-content">
+    <div class="demo-banner" role="note">
+      <strong>Protótipo demonstrativo com dados de EXEMPLO:</strong> todos os valores, obras, equipes e orçamentos abaixo são ilustrativos para demonstrar como o gestor da CM acompanha a operação em tempo real pelo celular.
+    </div>
+
+    <!-- TELA 1: VISÃO GERAL -->
+    <section class="view is-active" id="view-geral" role="tabpanel">
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <span class="kpi-k">Obras ativas (exemplo)</span>
+          <strong class="kpi-v" id="kpiObras">5</strong>
+          <span class="kpi-meta ok">3 no prazo · 2 em atenção</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-k">OS abertas hoje</span>
+          <strong class="kpi-v" id="kpiOs">7</strong>
+          <span class="kpi-meta">4 preventivas · 3 corretivas</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-k">Prontidão NR-10</span>
+          <strong class="kpi-v" id="kpiNr10">92%</strong>
+          <span class="kpi-meta warn">1 reciclagem vence em 18 dias</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-k">Margem média est.</span>
+          <strong class="kpi-v" id="kpiMargem">24,8%</strong>
+          <span class="kpi-meta ok">Meta interna: &ge; 22%</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-k">Orçamentos em aberto</span>
+          <strong class="kpi-v" id="kpiFunil">R$ 186 mil</strong>
+          <span class="kpi-meta">6 propostas ativas (exemplo)</span>
+        </article>
+      </div>
+
+      <div class="split-2">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Alertas prioritários para decisão</h2>
+              <p class="card-sub">Somente ocorrências que exigem ação do gestor</p>
+            </div>
+            <span class="badge-count" id="alertCount">3 pendentes</span>
+          </div>
+          <div class="alert-list" id="alertList"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Alocação regional de equipes (exemplo)</h2>
+              <p class="card-sub">Distribuição de frentes entre Vale do Itajaí e Norte SC</p>
+            </div>
+          </div>
+          <div class="region-bars" id="regionBars"></div>
+          <div class="quick-actions">
+            <button class="btn btn-primary" type="button" data-jump="obras">Abrir controle de obras</button>
+            <button class="btn btn-ghost" type="button" data-jump="funil">Revisar orçamentos</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TELA 2: OBRAS & EQUIPES -->
+    <section class="view" id="view-obras" role="tabpanel" hidden>
+      <div class="toolbar">
+        <div class="filter-group" role="group" aria-label="Filtrar obras por disciplina">
+          <button class="pill is-active" type="button" data-filter="todas">Todas</button>
+          <button class="pill" type="button" data-filter="Elétrica">Elétrica</button>
+          <button class="pill" type="button" data-filter="Hidráulica">Hidráulica</button>
+          <button class="pill" type="button" data-filter="Integrada">Integrada</button>
+        </div>
+        <span class="toolbar-note">Toque em "Avançar etapa" para simular atualização de campo</span>
+      </div>
+      <div class="obras-grid" id="obrasGrid"></div>
+    </section>
+
+    <!-- TELA 3: OS, MATERIAIS & NR-10 -->
+    <section class="view" id="view-os" role="tabpanel" hidden>
+      <div class="split-2">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Ordens de Serviço em campo (exemplo)</h2>
+              <p class="card-sub">Controle de SLA e fechamento pelo celular</p>
+            </div>
+          </div>
+          <div class="list-stack" id="osList"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Estoque crítico &amp; Conformidade NR-10</h2>
+              <p class="card-sub">Itens com reposição recomendada e validade de EPIs</p>
+            </div>
+          </div>
+          <div class="list-stack" id="matList"></div>
+          <h3 class="sub-h3">Checklist de Segurança NR-10 / Campo</h3>
+          <div class="nr10-grid" id="nr10List"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TELA 4: MARGEM POR OBRA -->
+    <section class="view" id="view-margem" role="tabpanel" hidden>
+      <div class="split-2">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Orçado &times; Realizado por Obra (exemplo)</h2>
+              <p class="card-sub">Acompanhamento de margem líquida para evitar erosão de custo</p>
+            </div>
+          </div>
+          <div class="margin-bars" id="marginBars"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Simulador de sensibilidade de margem</h2>
+              <p class="card-sub">Teste o impacto de variação de cobre/materiais ou horas extras</p>
+            </div>
+          </div>
+          <div class="sim-box">
+            <div class="range-row">
+              <div class="range-head"><label for="simValor">Valor da obra (exemplo)</label><output id="simValorOut">R$ 65.000</output></div>
+              <input id="simValor" type="range" min="15000" max="250000" step="5000" value="65000">
+            </div>
+            <div class="range-row">
+              <div class="range-head"><label for="simMat">Custo de materiais (%)</label><output id="simMatOut">42%</output></div>
+              <input id="simMat" type="range" min="20" max="65" step="1" value="42">
+            </div>
+            <div class="range-row">
+              <div class="range-head"><label for="simMo">Mão de obra + deslocamento (%)</label><output id="simMoOut">24%</output></div>
+              <input id="simMo" type="range" min="10" max="45" step="1" value="24">
+            </div>
+            <div class="range-row">
+              <div class="range-head"><label for="simImp">Impostos &amp; despesas fixas (%)</label><output id="simImpOut">11%</output></div>
+              <input id="simImp" type="range" min="6" max="22" step="1" value="11">
+            </div>
+            <div class="sim-output">
+              <div><span>Resultado líquido est.</span><strong id="simLucro">R$ 14.950</strong></div>
+              <div><span>Margem líquida</span><strong id="simPct">23,0%</strong></div>
+            </div>
+            <p class="sim-note">Simulação ilustrativa. Percentuais tributários reais devem sempre ser confirmados com o contador da empresa.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TELA 5: FUNIL COMERCIAL -->
+    <section class="view" id="view-funil" role="tabpanel" hidden>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Funil comercial &amp; orçamentos (exemplo)</h2>
+            <p class="card-sub">Acompanhe propostas sem perder follow-up e avance etapas com 1 toque</p>
+          </div>
+          <strong class="mono-total" id="funilTotal">Total: R$ 186.000</strong>
+        </div>
+        <div class="funil-grid" id="funilGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>CM Instalações Elétricas e Hidráulicas · Cockpit Demonstrativo</strong>
+        <p>Modelo de gestão operacional com dados de exemplo · Blumenau/SC</p>
+      </div>
+      <div class="footer-legal">
+        <p>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida</p>
+        <p>Propus · Ricardo Rückert — Engenharia de Prompt e Inteligência Artificial Especializada · <a href="https://propus.ia.br" target="_blank" rel="noopener noreferrer">propus.ia.br</a> · WhatsApp (47) 99172-2080 · <button type="button" class="link-btn" id="openTerms">Termos da prévia</button></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="termsModal" hidden role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="termsTitle">Termos da prévia do Cockpit</h3>
+        <button type="button" class="modal-close" id="closeTerms" aria-label="Fechar">&times;</button>
+      </div>
+      <p>Protótipo demonstrativo desenvolvido pela <strong>Propus · Ricardo Rückert</strong> (propus.ia.br) para apresentação à <strong>CM Instalações Elétricas e Hidráulicas</strong>.</p>
+      <p>Todos os números, obras, clientes, estoques e valores exibidos são <strong>dados de exemplo</strong> sem integração ativa com sistemas internos. Protegido pela <strong>Lei nº 9.610/98</strong>.</p>
+    </div>
+  </div>
+
+  <script src="app.js?v=20261231a"></script>
+  <script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
+</body>
+</html>
