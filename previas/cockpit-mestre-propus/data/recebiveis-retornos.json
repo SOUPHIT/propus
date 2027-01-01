@@ -1,6 +1,6 @@
 {
-  "versao": "20270101-vega12",
-  "atualizado_em": "2027-01-01T02:25-03:00",
+  "versao": "20270101-transportadoras-vega",
+  "atualizado_em": "2027-01-01T04:28:00-03:00",
   "descricao": "Atualizações aplicadas ao carregar o Cockpit Mestre; preservam data/propus-state.json.",
   "atualizacoes": {
     "primeway-logistica": {
@@ -326,9 +326,162 @@
       ],
       "atualizado_em": "2027-01-01T02:25:00-03:00",
       "concluido": true
+    },
+    {
+      "id": "figueiredo-transportes",
+      "name": "Grupo Figueiredo (Figueiredo Transportes)",
+      "razao_social": "FIGUEIREDO TRANSPORTES LTDA",
+      "city": "Belo Horizonte / MG (Operação SFS/SC)",
+      "state": "SC",
+      "sector": "Transporte Rodoviário Siderúrgico (Bobinas)",
+      "stage": "pronto_nao_enviado",
+      "status_proposta": "previa_pronta_nao_enviada",
+      "veredito": "APROVADA (PRÉ-FILTRO LIMPO)",
+      "veredito_motivo": "Grupo fundado em 1960, especialista em bobinas de aços planos e fio-máquina. Matriz ativa desde 1991, sem RJ/falência (distinta da homônima de Paraopeba/MG em RJ).",
+      "phone": "(31) 3448-7800",
+      "address": "Matriz Belo Horizonte / Matozinhos - MG · Operação Polo Siderúrgico São Francisco do Sul/SC",
+      "siteUrl": "https://propus.ia.br/previas/figueiredo-transportes/",
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-figueiredo-transportes/",
+      "analiseUrl": null,
+      "preco_sugerido": "Cockpit Operacional de Expedição Vega + Site Refinado (calibrar com Ricardo)",
+      "mensalidade": 0,
+      "mensalidade_proposta": 2400,
+      "mensalidade_status": "nao_enviado",
+      "retorno_cliente": false,
+      "enviado_em": null,
+      "note": "Transportadora da expedição de bobinas Vega (#1 em volume ilustrativo). Monograma provisório GF (site oficial indisponível). Pendência: confirmar logo oficial e horário GBP.",
+      "proxima_acao": "Validar contato operacional em SC e aguardar autorização de Ricardo.",
+      "entregas": [
+        {
+          "tipo": "Site refinado v2.1",
+          "url": "https://propus.ia.br/previas/figueiredo-transportes/"
+        },
+        {
+          "tipo": "Cockpit executivo 5 abas + Macro + Kaizen",
+          "url": "https://propus.ia.br/previas/cockpit-figueiredo-transportes/"
+        }
+      ],
+      "atualizado_em": "2027-01-01T04:28:00-03:00",
+      "concluido": true
+    },
+    {
+      "id": "seka-transportes",
+      "name": "Seka Transportes (BR-280 Km 34)",
+      "razao_social": "SEKALOG TRANSPORTES LTDA",
+      "city": "Araquari",
+      "state": "SC",
+      "sector": "Transporte Siderúrgico, In House & Intermodal",
+      "stage": "pronto_nao_enviado",
+      "status_proposta": "previa_pronta_nao_enviada",
+      "veredito": "APROVADA (PRÉ-FILTRO LIMPO)",
+      "veredito_motivo": "Fundada em 1993 em SC, ativa desde 2008, sede na BR-280 Km 34 (Araquari/SC), pré-filtro público limpo. Opera bobinas, shuttle Norsul→Vega e movimentação interna no galpão.",
+      "phone": "(47) 3644-2028",
+      "address": "Rod. BR-280 Km 34, 1920 — Corveta, Araquari/SC",
+      "siteUrl": "https://propus.ia.br/previas/seka-transportes/",
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-seka-transportes/",
+      "analiseUrl": null,
+      "preco_sugerido": "Cockpit de Expedição + Shuttle Norsul/Galpão + Site (calibrar com Ricardo)",
+      "mensalidade": 0,
+      "mensalidade_proposta": 2600,
+      "mensalidade_status": "nao_enviado",
+      "retorno_cliente": false,
+      "enviado_em": null,
+      "note": "Colíder em volume ilustrativo + bloco dedicado Transferências Norsul → Condomínio Vega e internas no galpão. Logo oficial verde de seka.com.br aplicado. Pendência: confirmar horário GBP.",
+      "proxima_acao": "Validar contato comercial em Araquari/SC e aguardar autorização de Ricardo.",
+      "entregas": [
+        {
+          "tipo": "Site refinado v2.1",
+          "url": "https://propus.ia.br/previas/seka-transportes/"
+        },
+        {
+          "tipo": "Cockpit executivo 5 abas + Macro + Kaizen",
+          "url": "https://propus.ia.br/previas/cockpit-seka-transportes/"
+        }
+      ],
+      "atualizado_em": "2027-01-01T04:28:00-03:00",
+      "concluido": true
+    },
+    {
+      "id": "transportes-woeu",
+      "name": "Transportes WOEU (SFS / Araquari)",
+      "razao_social": "TRANSPORTES WOEU LTDA",
+      "city": "São Francisco do Sul",
+      "state": "SC",
+      "sector": "Transporte Rodoviário Siderúrgico & Eletromobilidade",
+      "stage": "pronto_nao_enviado",
+      "status_proposta": "previa_pronta_nao_enviada",
+      "veredito": "APROVADA (PRÉ-FILTRO LIMPO)",
+      "veredito_motivo": "Ativa desde 08/07/2010, RNTRC ativo, ISO 9001 e PLVB, pioneira em caminhão 100% elétrico Volvo em SC para bobinas de aço. Pré-filtro público limpo.",
+      "phone": "comercial@woeu.com.br",
+      "address": "São Francisco do Sul / Araquari - SC (5 min do polo industrial)",
+      "siteUrl": "https://propus.ia.br/previas/transportes-woeu/",
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-transportes-woeu/",
+      "analiseUrl": null,
+      "preco_sugerido": "Cockpit de Frota 24h & ESG Elétrico + Site (calibrar com Ricardo)",
+      "mensalidade": 0,
+      "mensalidade_proposta": 2200,
+      "mensalidade_status": "nao_enviado",
+      "retorno_cliente": false,
+      "enviado_em": null,
+      "note": "3º volume ilustrativo na expedição Vega. Logo oficial de transporteswoeu.com.br aplicado. Horário do site oficial: 24h / comercial seg–sex 8h–18h (GBP a confirmar).",
+      "proxima_acao": "Validar contato comercial e aguardar autorização de Ricardo.",
+      "entregas": [
+        {
+          "tipo": "Site refinado v2.1",
+          "url": "https://propus.ia.br/previas/transportes-woeu/"
+        },
+        {
+          "tipo": "Cockpit executivo 5 abas + Macro + Kaizen",
+          "url": "https://propus.ia.br/previas/cockpit-transportes-woeu/"
+        }
+      ],
+      "atualizado_em": "2027-01-01T04:28:00-03:00",
+      "concluido": true
+    },
+    {
+      "id": "anr-logistica",
+      "name": "A.N.R. Logística (Filial Araquari/SC)",
+      "razao_social": "A.N.R. TRANSPORTES RODOVIARIOS LTDA",
+      "city": "Araquari",
+      "state": "SC",
+      "sector": "Transporte Rodoviário Siderúrgico & Carga Verde",
+      "stage": "pronto_nao_enviado",
+      "status_proposta": "previa_pronta_nao_enviada",
+      "veredito": "APROVADA (PRÉ-FILTRO LIMPO)",
+      "veredito_motivo": "Filial Araquari/SC ativa desde 14/07/2004, matriz SP, frota 12 a 52 t, Programa Carga Verde, pré-filtro público limpo.",
+      "phone": "(47) 3422-1346",
+      "address": "Rua Nelson Lopes, 202, Sala 7 — Volta Redonda, Araquari/SC",
+      "siteUrl": "https://propus.ia.br/previas/anr-logistica/",
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-anr-logistica/",
+      "analiseUrl": null,
+      "preco_sugerido": "Cockpit Corredor Sul-Sudeste + Site (calibrar com Ricardo)",
+      "mensalidade": 0,
+      "mensalidade_proposta": 2200,
+      "mensalidade_status": "nao_enviado",
+      "retorno_cliente": false,
+      "enviado_em": null,
+      "note": "4º volume ilustrativo na expedição Vega. Logo oficial azul de anr.com.br aplicado. Pendência: confirmar horário GBP.",
+      "proxima_acao": "Validar contato da filial Araquari/SC e aguardar autorização de Ricardo.",
+      "entregas": [
+        {
+          "tipo": "Site refinado v2.1",
+          "url": "https://propus.ia.br/previas/anr-logistica/"
+        },
+        {
+          "tipo": "Cockpit executivo 5 abas + Macro + Kaizen",
+          "url": "https://propus.ia.br/previas/cockpit-anr-logistica/"
+        }
+      ],
+      "atualizado_em": "2027-01-01T04:28:00-03:00",
+      "concluido": true
     }
   ],
   "timeline_atualizacoes": [
+    {
+      "data": "2027-01-01T04:28:00-03:00",
+      "titulo": "Transportadoras da expedição de bobinas Vega: 4 sites + 4 cockpits publicados (1 evitada no pré-filtro)",
+      "resumo": "Aprovadas e publicadas: Grupo Figueiredo, Seka Transportes (com bloco Norsul→Vega e galpão), Transportes WOEU e A.N.R. Logística. Grupo Brasil Novo evitada no pré-filtro (Recuperação Judicial ativa no TJSC)."
+    },
     {
       "data": "2027-01-01T02:25-03:00",
       "resumo": "Refinamento completo das 9 terceirizadas do Vega + inclusão de 3 novas empresas (Norsul SFS, SOIN Terminal e Seatrade) fechando 12 empresas + upgrade dos 4 cockpits especiais e site ArcelorMittal."

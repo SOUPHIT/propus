@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
+  <title>A.N.R. Logística · Transporte Siderúrgico de Bobinas em SC</title>
+  <meta name="description" content="A.N.R. Logística (Araquari / SC · Filial Polo Siderúrgico (Matriz São Paulo / SP)): Logística sustentável e transporte rodoviário de 12 a 52 toneladas. Prévia editorial e simulador de carga siderúrgica.">
+  <meta property="og:title" content="A.N.R. Logística · Transporte Siderúrgico de Bobinas">
+  <meta property="og:description" content="Logística sustentável e transporte rodoviário de 12 a 52 toneladas">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B111C'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-size='15' font-weight='800'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style id="propus-shield-v1-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable],[contenteditable] *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EPR%C3%89VIA EXCLUSIVA %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important}@media print{body *{display:none!important}body::before{content:"Prévia exclusiva protegida — Propus (propus.ia.br) · Lei 9.610/98 · Reprodução e impressão não autorizadas.";display:block!important;padding:40px;font-family:sans-serif;font-size:16px;color:#111}}</style>
+  <style id="propus-vega-motion-v3-css">
+/* propus-vega-motion-v3-css */
+:root { --vega-grain-opacity: 0.032; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--vega-grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+#vegaMotionCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.92;
+  transition: opacity 0.4s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  body, body::before { animation: none !important; }
+  #vegaMotionCanvas, #nicheBgCanvas { display: none !important; }
+}
+@media print {
+  #vegaMotionCanvas, #nicheBgCanvas { display: none !important; }
+}
+</style>
+  <style>
+    :root{
+      --bg:#071122;--s1:#0E1F3B;--s2:#162C52;
+      --ac:#0088CC;--ac2:#38BDF8;--ac-tx:#FFFFFF;
+      --tx:#F4F6FA;--tx2:#C5CEDD;--line:rgba(255,255,255,.11);
+      --r:16px;--ease:cubic-bezier(0.16,1,0.3,1);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;overflow-x:clip}
+    body{
+      font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+      background:radial-gradient(1100px 680px at 12% 8%,#0088CC24,transparent 62%),
+                 radial-gradient(900px 560px at 88% 18%,#38BDF81a,transparent 60%),
+                 linear-gradient(180deg,var(--bg) 0%,#06090F 100%);
+      color:var(--tx);line-height:1.6;min-height:100vh;overflow-x:hidden;position:relative;
+    }
+    header,main,footer{position:relative;z-index:2}
+    .wrap{width:min(1160px,92vw);margin-inline:auto}
+    .topbar{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);background:#071122d9;border-bottom:1px solid var(--line)}
+    .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;flex-wrap:wrap}
+    .nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+    .nav a{color:var(--tx2);text-decoration:none;font-size:.9rem;font-weight:500;transition:color .2s}
+    .nav a:hover,.nav a:focus-visible{color:#fff}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:700;font-size:.92rem;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .2s var(--ease),opacity .2s}
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{background:var(--ac);color:var(--ac-tx)}
+    .btn-ghost{background:rgba(255,255,255,.06);color:var(--tx);border-color:var(--line)}
+    .hero{padding:clamp(3.2rem,6vw,5.5rem) 0 clamp(2.8rem,5vw,4.5rem)}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,4vw,48px);align-items:center}
+    .kicker{font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ac2);margin-bottom:12px;display:inline-block}
+    h1{font-size:clamp(2.05rem,1.3rem + 3vw,3.45rem);line-height:1.08;letter-spacing:-.03em;text-wrap:balance;margin-bottom:16px}
+    h2{font-size:clamp(1.55rem,1.1rem + 1.8vw,2.35rem);line-height:1.15;letter-spacing:-.02em;text-wrap:balance;margin-bottom:12px}
+    .sub{color:var(--tx2);font-size:clamp(.97rem,.94rem + .15vw,1.06rem);max-width:60ch;margin-bottom:24px}
+    .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+    .badges{display:flex;gap:10px;flex-wrap:wrap}
+    .badge{font-size:.8rem;color:var(--tx2);background:rgba(255,255,255,.05);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+    .hero-card{background:linear-gradient(160deg,var(--s1),var(--s2));border:1px solid var(--line);border-radius:var(--r);padding:24px}
+    .hero-card h3{font-size:1rem;margin-bottom:14px;color:#fff}
+    .stat-list{display:grid;gap:12px}
+    .stat-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 12px;background:rgba(0,0,0,.22);border-radius:10px;border:1px solid rgba(255,255,255,.06)}
+    .stat-row span{font-size:.84rem;color:var(--tx2)}
+    .stat-row strong{font-family:'JetBrains Mono',monospace;font-size:1.02rem;color:#fff;font-variant-numeric:tabular-nums}
+    .sec{padding:clamp(2.8rem,5vw,4.5rem) 0}
+    .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+    .card-tag{font-family:'JetBrains Mono',monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ac2);margin-bottom:8px;display:block}
+    .card h3{font-size:1.1rem;margin-bottom:8px}
+    .card p{font-size:.93rem;color:var(--tx2)}
+    .special-card{background:linear-gradient(135deg,var(--s1),var(--s2));border:1px solid #38BDF844;border-radius:var(--r);padding:28px}
+    .special-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+    .sp-item{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px}
+    .sp-k{font-size:.8rem;color:var(--tx2)}.sp-v{font-family:'JetBrains Mono',monospace;font-size:1.2rem;color:#fff}.sp-n{font-size:.78rem;color:var(--ac2)}
+    .sim-box{background:linear-gradient(155deg,var(--s1),var(--s2));border:1px solid var(--line);border-radius:var(--r);padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+    .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+    .field label{font-size:.84rem;font-weight:600;color:var(--tx2)}
+    .field select,.field input{background:#090E18;color:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:.95rem;width:100%;max-width:100%;min-width:0}
+    .hero-grid>*,.sim-box>*,.contact-grid>*,.grid-2>*,.special-grid>*,.card{min-width:0}
+    .sim-out{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:12px}
+    .sim-kpi{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.07);padding-bottom:8px}
+    .sim-kpi:last-of-type{border-bottom:0;padding-bottom:0}
+    .sim-kpi strong{font-family:'JetBrains Mono',monospace;font-size:1.08rem;color:var(--ac2);font-variant-numeric:tabular-nums}
+    .note-ilust{font-size:.76rem;color:var(--tx2);opacity:.88}
+    .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+    footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--tx2);font-size:.84rem}
+    .foot-in{display:flex;flex-direction:column;gap:8px}
+    .foot-links{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+    .foot-links a,.foot-links button{color:var(--ac2);background:none;border:0;font:inherit;cursor:pointer;text-decoration:underline;padding:0}
+    dialog{background:var(--s1);color:var(--tx);border:1px solid var(--line);border-radius:14px;padding:24px;max-width:520px;width:92vw;margin:auto}
+    dialog::backdrop{background:rgba(0,0,0,.72)}
+    @media(max-width:860px){
+      .topbar{position:static}
+      .hero-grid,.grid-2,.grid-3,.special-grid,.sim-box,.contact-grid{grid-template-columns:1fr}
+      .nav{display:none}
+    }
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <div class="propus-shield-wm" aria-hidden="true"></div>
+  <canvas id="vegaMotionCanvas" data-mode="transport" data-theme="dark" data-accent="#0088CC" data-accent2="#38BDF8" aria-hidden="true"></canvas>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a href="#topo" style="text-decoration:none;display:inline-flex;align-items:center;gap:10px"><span class="brand-logo-wrap" style="background:rgba(255,255,255,0.95);padding:4px 10px;border-radius:10px;display:inline-flex;align-items:center;"><img src="assets/logo-anr.svg" alt="Logo oficial A.N.R. Logística" width="120" height="44" style="height:40px;width:auto;object-fit:contain;display:block"></span></a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#servicos">Operações</a>
+        <a href="#simulador">Simulador de Carga</a>
+        <a href="../cockpit-anr-logistica/">Cockpit Ao Vivo</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a class="btn btn-primary" href="#simulador" data-track-event="cta_hero_simulador">Simular Operação</a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="kicker">45+ anos de estrada · Logística sustentável e transporte rodoviário de 12 a 52 toneladas</span>
+          <h1>Transporte siderúrgico Sul–Sudeste com Programa Carga Verde</h1>
+          <p class="sub">Filial estratégica em Araquari/SC conectada à matriz em São Paulo, com veículos especializados de 12 a 52 toneladas, gerenciamento de risco 24h e foco em sustentabilidade.</p>
+          <div class="ctas">
+            <a class="btn btn-primary" href="https://wa.me/5547974001118" target="_blank" rel="noopener" data-track-event="whatsapp_hero">Solicitar Cotação</a>
+            <a class="btn btn-ghost" href="../cockpit-anr-logistica/" data-track-event="open_cockpit">Abrir Cockpit Operacional</a>
+          </div>
+          <div class="badges"><span class="badge">Filial Araquari/SC · BR-280</span><span class="badge">Frota 12 a 52 toneladas</span><span class="badge">Programa Carga Verde</span></div>
+        </div>
+        <aside class="hero-card" aria-label="Resumo operacional">
+          <h3>Resumo da operação · ANR</h3>
+          <div class="stat-list">
+            <div class="stat-row"><span>Capacidade de carga</span><strong>12 a 52 t</strong></div><div class="stat-row"><span>Presença local</span><strong>Araquari / SC</strong></div><div class="stat-row"><span>Sustentabilidade</span><strong>Carga Verde</strong></div>
+            <div class="stat-row"><span>Atendimento</span><strong style="font-size:.82rem;text-align:right">Araquari / SC</strong></div>
+          </div>
+          <p class="note-ilust" style="margin-top:12px">Prévia editorial Propus · dados comerciais e horários sujeitos à confirmação oficial da empresa.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="sec" id="servicos">
+      <div class="wrap">
+        <span class="kicker">Capacidade operacional</span>
+        <h2>Especialidades no transporte de aço e cargas industriais</h2>
+        <p class="sub">Estrutura voltada à previsibilidade de janela, segurança de amarração e redução de tempo em pátio.</p>
+        <div class="grid-2">
+          <article class="card"><span class="card-tag">Capacidade Modular</span><h3>Frota Especializada de 12 a 52 Tons</h3><p>Veículos dimensionados para cada perfil de carga seca e siderúrgica, otimizando ocupação e custo por tonelada.</p></article><article class="card"><span class="card-tag">Corredor Sul–Sudeste</span><h3>Integração Araquari/SC ↔ São Paulo/SP</h3><p>Atuação consolidada no eixo industrial Sul–Sudeste com pontos de apoio e central própria de gerenciamento de risco.</p></article><article class="card"><span class="card-tag">Sustentabilidade</span><h3>Programa Carga Verde</h3><p>Controle de emissões, condução eficiente e renovação de frota alinhados às metas ambientais da cadeia do aço.</p></article><article class="card"><span class="card-tag">Conformidade</span><h3>Segurança & Gerenciamento de Risco</h3><p>Central dedicada de monitoramento, documentação regulatória em dia e atendimento direto na filial de Araquari.</p></article>
+        </div>
+      </div>
+    </section>
+
+    
+
+    <section class="sec" id="simulador">
+      <div class="wrap">
+        <span class="kicker">Interação por nicho · Simulador de carga siderúrgica</span>
+        <h2>Simule sua operação de bobinas por tonelada</h2>
+        <p class="sub">Configure o perfil da carga e o tipo de conjunto para estimar viagens, janela de carregamento e gerar um pedido pronto.</p>
+        <div class="sim-box">
+          <div>
+            <div class="field">
+              <label for="simCarga">Tipo de carga siderúrgica</label>
+              <select id="simCarga">
+                <option value="bobina-quente">Bobina de aço a quente (18–26 t/unid.)</option>
+                <option value="bobina-frio">Bobina a frio / galvanizada (14–22 t/unid.)</option>
+                <option value="fio-maquina">Fio-máquina / chapas industriais</option>
+                
+              </select>
+            </div>
+            <div class="field">
+              <label for="simConjunto">Tipo de conjunto rodoviário</label>
+              <select id="simConjunto">
+                <option value="32">Carreta bobineira (até 32 t úteis)</option>
+                <option value="38">Bitrem siderúrgico (até 38 t úteis)</option>
+                <option value="48">Rodotrem / alta capacidade (até 48 t úteis)</option>
+                
+              </select>
+            </div>
+            <div class="field">
+              <label for="simTons">Volume total do lote (toneladas): <strong id="simTonsVal">180 t</strong></label>
+              <input id="simTons" type="range" min="30" max="900" step="15" value="180">
+            </div>
+            <div class="field">
+              <label for="simKm">Distância estimada da rota (km): <strong id="simKmVal">140 km</strong></label>
+              <input id="simKm" type="range" min="10" max="950" step="10" value="140">
+            </div>
+          </div>
+          <div class="sim-out">
+            <div class="sim-kpi"><span>Viagens estimadas</span><strong id="outViagens">6 viagens</strong></div>
+            <div class="sim-kpi"><span>Ocupação média do conjunto</span><strong id="outOcup">93,8%</strong></div>
+            <div class="sim-kpi"><span>Tempo estimado de carga/ciclo</span><strong id="outTempo">63 min/viagem</strong></div>
+            <div class="sim-kpi"><span>Estimativa referencial de frete*</span><strong id="outFrete">R$ 21.240</strong></div>
+            <p class="note-ilust">*Cálculo estritamente ilustrativo para apoio comercial; tarifa oficial depende de cotação formal, pedágio, seguro e janela de coleta.</p>
+            <a id="simWaBtn" class="btn btn-primary" href="https://wa.me/5547974001118" target="_blank" rel="noopener" data-track-event="simulador_whatsapp">Enviar simulação no WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="contato">
+      <div class="wrap contact-grid">
+        <div class="card">
+          <span class="kicker">Canais oficiais</span>
+          <h2>Fale com a A.N.R. Logística</h2>
+          <p style="margin-bottom:14px;color:var(--tx2)">Rua Nelson Lopes, 202, Sala 7 — Volta Redonda, Araquari - SC</p>
+          <p style="margin-bottom:8px"><strong>Telefone / Contato:</strong> <a href="tel:+554734221346" style="color:var(--ac2)" data-track-event="tel_click">(47) 3422-1346</a></p>
+          <p style="margin-bottom:8px"><strong>E-mail:</strong> <a href="mailto:contato@anr.com.br" style="color:var(--ac2)" data-track-event="email_click">contato@anr.com.br</a></p>
+          <p style="margin-bottom:14px"><strong>Horário de atendimento:</strong> Horário a confirmar (Google Business Profile pendente)</p>
+          <div class="ctas" style="margin-bottom:0">
+            <a class="btn btn-primary" href="https://wa.me/5547974001118" target="_blank" rel="noopener" data-track-event="whatsapp_footer">Falar pelo WhatsApp</a>
+            <a class="btn btn-ghost" href="../cockpit-anr-logistica/" data-track-event="cockpit_footer">Ver Cockpit Gerencial</a>
+          </div>
+        </div>
+        <div class="card">
+          <span class="kicker">Conformidade & Transparência</span>
+          <h3>Prévia demonstrativa</h3>
+          <p style="margin-bottom:10px">Esta página é uma prévia visual e funcional preparada para demonstração de posicionamento digital e gestão operacional.</p>
+          <p>Nenhum dado sensível, CPF/CNPJ, tarifa contratual ou depoimento não verificado é exibido. Rastreamento GA4/Google Ads pronto para ativação com ID oficial.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-in">
+      <p><strong>A.N.R. Logística</strong> · A.N.R. Transportes Rodoviários · Logística e Negócios Sustentáveis · Araquari / SC · Filial Polo Siderúrgico (Matriz São Paulo / SP)</p>
+      <p>Propus · Ricardo Rückert — Engenharia de Prompt e Inteligência Artificial Especializada · <a href="https://propus.ia.br" style="color:var(--ac2)">propus.ia.br</a> · WhatsApp (47) 99172-2080</p>
+      <div class="foot-links">
+        <span>© 2027 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida</span>
+        <button type="button" id="btnTermos">Termos da prévia</button>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="dlgTermos" aria-labelledby="dlgTitle">
+    <h3 id="dlgTitle" style="margin-bottom:10px">Termos da prévia demonstrativa</h3>
+    <p style="font-size:.9rem;color:var(--tx2);margin-bottom:14px">Material autoral protegido pela Lei 9.610/98, desenvolvido por Propus · Ricardo Rückert (propus.ia.br) exclusivamente para apresentação comercial. Reprodução, cópia ou uso sem autorização expressa são proibidos. Valores do simulador são ilustrativos.</p>
+    <button type="button" class="btn btn-primary" onclick="document.getElementById('dlgTermos').close()">Fechar</button>
+  </dialog>
+
+  <script>
+    (function(){
+      var carga=document.getElementById('simCarga'),conj=document.getElementById('simConjunto'),tons=document.getElementById('simTons'),km=document.getElementById('simKm');
+      var baseRate=126,baseMin=63;
+      function calc(){
+        var t=+tons.value,d=+km.value,cap=+conj.value;
+        document.getElementById('simTonsVal').textContent=t+' t';
+        document.getElementById('simKmVal').textContent=d+' km';
+        var viagens=Math.max(1,Math.ceil(t/cap));
+        var ocup=Math.min(100,(t/(viagens*cap))*100);
+        var mult=carga.value==='shuttle'?0.48:(0.65+d/260);
+        var frete=Math.round(t*baseRate*mult);
+        var tempo=carga.value==='shuttle'?38:baseMin;
+        document.getElementById('outViagens').textContent=viagens+(viagens===1?' viagem':' viagens');
+        document.getElementById('outOcup').textContent=ocup.toFixed(1).replace('.',',')+'%';
+        document.getElementById('outTempo').textContent=tempo+' min/viagem';
+        document.getElementById('outFrete').textContent='R$ '+frete.toLocaleString('pt-BR');
+        var msg='Olá! Simulei uma operação com a A.N.R. Logística: '+t+' t ('+carga.options[carga.selectedIndex].text+'), '+viagens+' viagens em conjunto de '+cap+' t, rota de '+d+' km.';
+        var baseWa='https://wa.me/5547974001118';
+        document.getElementById('simWaBtn').href=baseWa+(baseWa.indexOf('?')>=0?'&':'?')+'text='+encodeURIComponent(msg);
+      }
+      [carga,conj,tons,km].forEach(function(el){el.addEventListener('input',calc);el.addEventListener('change',calc);});
+      calc();
+      document.getElementById('btnTermos').addEventListener('click',function(){document.getElementById('dlgTermos').showModal();});
+    })();
+  </script>
+  <script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);window.propusTrack=function(ev,lbl){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:ev,label:lbl,ts:Date.now()});};d.addEventListener('click',function(e){var el=e.target&&e.target.closest&&e.target.closest('[data-track]');if(el)window.propusTrack(el.getAttribute('data-track'),el.getAttribute('data-label')||el.textContent.trim().slice(0,40));});})();</script>
+  <script id="propus-conv-track-v3">(function(){document.querySelectorAll('a[href*="wa.me"],a[href^="tel:"],a[href^="mailto:"],.btn-primary').forEach(function(el){if(!el.hasAttribute('data-track-event'))el.setAttribute('data-track-event','cta_click');});document.addEventListener('click',function(ev){var el=ev.target.closest('[data-track-event]');if(el&&typeof window.gtag==='function'){window.gtag('event',el.getAttribute('data-track-event'),{page_location:location.href});}});})();</script>
+  <script id="propus-vega-motion-v3-js">
+/* propus-vega-motion-v3-js */
+(function(){
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c = document.getElementById('vegaMotionCanvas');
+  if (!c) {
+    c = document.createElement('canvas');
+    c.id = 'vegaMotionCanvas';
+    c.setAttribute('aria-hidden', 'true');
+    document.body.insertBefore(c, document.body.firstChild);
+  }
+  var old = document.getElementById('nicheBgCanvas');
+  if (old && old !== c) old.style.display = 'none';
+
+  var mode = (c.getAttribute('data-mode') || 'steel').toLowerCase();
+  var theme = (c.getAttribute('data-theme') || 'dark').toLowerCase();
+  var accent = c.getAttribute('data-accent') || '#f97316';
+  var accent2 = c.getAttribute('data-accent2') || '#38bdf8';
+  var ctx = c.getContext('2d');
+  if (!ctx) return;
+
+  function hexRgb(hex) {
+    var h = (hex || '#f97316').replace('#','');
+    if (h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+    var n = parseInt(h, 16);
+    if (isNaN(n)) return [249,115,22];
+    return [(n>>16)&255, (n>>8)&255, n&255];
+  }
+  var a1 = hexRgb(accent), a2 = hexRgb(accent2);
+  var isLight = theme === 'light';
+  var alphaScale = isLight ? 0.55 : 1.0;
+
+  var w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), t = 0, raf = 0;
+  function resize() {
+    w = window.innerWidth;
+    h = window.innerHeight;
+    c.width = Math.floor(w * dpr);
+    c.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+
+  // Fine directional thermal sparks / ambient light-motes
+  var motes = [];
+  for (var i = 0; i < 34; i++) {
+    motes.push({
+      x: Math.random(), y: Math.random(),
+      vx: 0.00025 + Math.random() * 0.00065,
+      vy: -0.00015 - Math.random() * 0.00035,
+      len: 8 + Math.random() * 18,
+      r: 0.9 + Math.random() * 1.6,
+      ph: Math.random() * Math.PI * 2,
+      warm: i % 3 !== 0
+    });
+  }
+
+  // Helper: Draw a shaded metallic brushed-steel coil (non-primitive!)
+  function drawShadedCoil(cx, cy, rad, rot, alpha) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    // Soft ambient shadow
+    var sh = ctx.createRadialGradient(0, rad*0.18, rad*0.2, 0, rad*0.18, rad*1.28);
+    sh.addColorStop(0, 'rgba(0,0,0,' + (0.16 * alpha) + ')');
+    sh.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = sh;
+    ctx.beginPath(); ctx.arc(0, rad*0.18, rad*1.28, 0, Math.PI*2); ctx.fill();
+
+    // Brushed metallic body gradient
+    var g = ctx.createRadialGradient(-rad*0.28, -rad*0.28, rad*0.12, 0, 0, rad);
+    g.addColorStop(0, 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.18 * alpha) + ')');
+    g.addColorStop(0.42, 'rgba(148,163,184,' + (0.13 * alpha) + ')');
+    g.addColorStop(0.78, 'rgba(' + a2[0] + ',' + a2[1] + ',' + a2[2] + ',' + (0.11 * alpha) + ')');
+    g.addColorStop(1, 'rgba(15,23,42,' + (0.04 * alpha) + ')');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(0, 0, rad, 0, Math.PI*2); ctx.fill();
+
+    // Concentric fine steel-sheet wrap lines
+    for (var k = 0; k < 7; k++) {
+      var rr = rad * (0.36 + k * 0.095);
+      ctx.strokeStyle = 'rgba(226,232,240,' + ((0.06 + (k%2)*0.04) * alpha) + ')';
+      ctx.lineWidth = k === 6 ? 1.4 : 0.75;
+      ctx.beginPath();
+      ctx.arc(0, 0, rr, rot + k*0.35, rot + k*0.35 + Math.PI * 1.65);
+      ctx.stroke();
+    }
+
+    // Rotating specular light sheen
+    ctx.rotate(rot);
+    var sp = ctx.createLinearGradient(-rad, -rad*0.2, rad, rad*0.2);
+    sp.addColorStop(0, 'rgba(255,255,255,0)');
+    sp.addColorStop(0.5, 'rgba(255,255,255,' + (0.11 * alpha) + ')');
+    sp.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = sp;
+    ctx.beginPath(); ctx.arc(0, 0, rad, -0.35, 0.35); ctx.lineTo(0,0); ctx.closePath(); ctx.fill();
+
+    // Inner mandrel eye
+    ctx.fillStyle = isLight ? 'rgba(245,244,240,' + (0.45 * alpha) + ')' : 'rgba(9,13,20,' + (0.55 * alpha) + ')';
+    ctx.beginPath(); ctx.arc(0, 0, rad * 0.28, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.28 * alpha) + ')';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Helper: Architectural overhead bridge crane beam + trolley + C-hook/tong carrying coil
+  function drawOverheadCrane(yBeam, progress, alpha) {
+    var tx = w * (0.12 + 0.76 * (0.5 + 0.5 * Math.sin(progress)));
+    var sway = Math.sin(progress * 2.2) * 3.5;
+    ctx.save();
+    // Girder beam
+    var bg = ctx.createLinearGradient(0, yBeam, 0, yBeam + 14);
+    bg.addColorStop(0, 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.14 * alpha) + ')');
+    bg.addColorStop(1, 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.03 * alpha) + ')');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, yBeam, w, 12);
+    ctx.strokeStyle = 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.18 * alpha) + ')';
+    ctx.lineWidth = 0.8;
+    ctx.beginPath(); ctx.moveTo(0, yBeam + 12); ctx.lineTo(w, yBeam + 12); ctx.stroke();
+
+    // Trolley carriage
+    ctx.fillStyle = 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.22 * alpha) + ')';
+    ctx.fillRect(tx - 24, yBeam + 10, 48, 9);
+
+    // Twin hoist cables
+    ctx.strokeStyle = 'rgba(203,213,225,' + (0.22 * alpha) + ')';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(tx - 9, yBeam + 19); ctx.lineTo(tx - 7 + sway, yBeam + 68);
+    ctx.moveTo(tx + 9, yBeam + 19); ctx.lineTo(tx + 7 + sway, yBeam + 68);
+    ctx.stroke();
+
+    // Coil-tong crossbar & jaws
+    ctx.fillStyle = 'rgba(245,158,11,' + (0.28 * alpha) + ')';
+    ctx.fillRect(tx - 26 + sway, yBeam + 68, 52, 7);
+    ctx.fillRect(tx - 26 + sway, yBeam + 75, 5, 22);
+    ctx.fillRect(tx + 21 + sway, yBeam + 75, 5, 22);
+
+    // Suspended shaded mini-coil
+    drawShadedCoil(tx + sway, yBeam + 90, 17, progress * 1.4, alpha * 0.9);
+    ctx.restore();
+  }
+
+  // Helper: Subtle perspective industrial flow lines (highway / rail / rolling strip)
+  function drawFlowRibbon(yBase, amp, freq, col, alpha) {
+    ctx.save();
+    ctx.beginPath();
+    for (var x = 0; x <= w; x += 24) {
+      var y = yBase + Math.sin(x * freq + t * 0.85) * amp + Math.cos(x * freq * 0.5 - t * 0.4) * (amp * 0.45);
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    var lg = ctx.createLinearGradient(0, yBase - amp, w, yBase + amp);
+    lg.addColorStop(0, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0)');
+    lg.addColorStop(0.5, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (0.16 * alpha) + ')');
+    lg.addColorStop(1, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0)');
+    ctx.strokeStyle = lg;
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Helper: Subtle perspective flatbed truck / barge / wagon silhouette
+  function drawCarrier(xPos, yPos, kind, alpha) {
+    ctx.save();
+    ctx.translate(xPos, yPos);
+    ctx.fillStyle = 'rgba(' + a2[0] + ',' + a2[1] + ',' + a2[2] + ',' + (0.11 * alpha) + ')';
+    ctx.strokeStyle = 'rgba(' + a2[0] + ',' + a2[1] + ',' + a2[2] + ',' + (0.20 * alpha) + ')';
+    ctx.lineWidth = 1;
+    if (kind === 'barge') {
+      ctx.beginPath();
+      ctx.moveTo(-78, 0); ctx.lineTo(66, 0); ctx.lineTo(84, -14); ctx.lineTo(-70, -14); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      drawShadedCoil(-30, -24, 13, t * 0.3, alpha * 0.85);
+      drawShadedCoil(5, -24, 13, -t * 0.25, alpha * 0.85);
+      drawShadedCoil(40, -24, 13, t * 0.2, alpha * 0.85);
+    } else if (kind === 'truck') {
+      ctx.fillRect(-75, -10, 108, 7);
+      ctx.fillRect(36, -24, 24, 21);
+      ctx.strokeRect(-75, -10, 108, 7);
+      ctx.strokeRect(36, -24, 24, 21);
+      drawShadedCoil(-38, -22, 13, t * 0.4, alpha * 0.85);
+      drawShadedCoil(2, -22, 13, t * 0.4, alpha * 0.85);
+    } else if (kind === 'rail') {
+      ctx.fillRect(-90, -8, 180, 7);
+      ctx.strokeRect(-90, -8, 180, 7);
+      for (var j = -58; j <= 58; j += 38) drawShadedCoil(j, -21, 13, t * 0.3, alpha * 0.8);
+    }
+    ctx.restore();
+  }
+
+  function frame() {
+    if (document.hidden) { raf = requestAnimationFrame(frame); return; }
+    t += 0.008;
+    ctx.clearRect(0, 0, w, h);
+
+    // 1. Subtle architectural blueprint grid horizon
+    ctx.strokeStyle = isLight ? 'rgba(15,23,42,0.025)' : 'rgba(148,163,184,0.032)';
+    ctx.lineWidth = 0.7;
+    var step = 96;
+    var ox = (t * 8) % step;
+    for (var gx = -step + ox; gx < w + step; gx += step) {
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+    }
+
+    // 2. Mode-specific precision industrial choreography
+    if (mode === 'crc' || mode === 'sms') {
+      drawShadedCoil(w * 0.84, h * 0.28, Math.min(w, h) * 0.14, t * 0.32, alphaScale);
+      drawShadedCoil(w * 0.14, h * 0.76, Math.min(w, h) * 0.11, -t * 0.26, alphaScale * 0.85);
+      drawFlowRibbon(h * 0.52, 14, 0.005, a1, alphaScale);
+      drawFlowRibbon(h * 0.56, 10, 0.007, a2, alphaScale * 0.8);
+    } else if (mode === 'dox' || mode === 'arcelor' || mode === 'sankyu' || mode === 'terceirizadas') {
+      drawOverheadCrane(h * 0.11, t * 0.55, alphaScale * 0.9);
+      drawShadedCoil(w * 0.86, h * 0.68, Math.min(w, h) * 0.15, t * 0.24, alphaScale);
+      drawShadedCoil(w * 0.12, h * 0.38, Math.min(w, h) * 0.09, -t * 0.3, alphaScale * 0.8);
+      drawFlowRibbon(h * 0.82, 12, 0.0045, a1, alphaScale * 0.85);
+    } else if (mode === 'excelsior') {
+      drawFlowRibbon(h * 0.74, 8, 0.004, a1, alphaScale);
+      drawFlowRibbon(h * 0.78, 6, 0.005, a2, alphaScale);
+      drawCarrier(((t * 48) % (w + 260)) - 130, h * 0.76, 'truck', alphaScale);
+      drawShadedCoil(w * 0.85, h * 0.26, Math.min(w, h) * 0.11, t * 0.28, alphaScale * 0.8);
+    } else if (mode === 'rumo') {
+      drawFlowRibbon(h * 0.78, 4, 0.003, a1, alphaScale);
+      drawFlowRibbon(h * 0.81, 4, 0.003, a2, alphaScale);
+      drawCarrier(((t * 42) % (w + 320)) - 160, h * 0.79, 'rail', alphaScale);
+      drawShadedCoil(w * 0.84, h * 0.25, Math.min(w, h) * 0.10, t * 0.22, alphaScale * 0.75);
+    } else if (mode === 'norsul' || mode === 'tm' || mode === 'seatrade' || mode === 'soin') {
+      drawFlowRibbon(h * 0.72, 14, 0.006, a2, alphaScale);
+      drawFlowRibbon(h * 0.77, 11, 0.008, a1, alphaScale * 0.85);
+      drawFlowRibbon(h * 0.82, 9, 0.005, a2, alphaScale * 0.7);
+      if (mode === 'soin') {
+        drawOverheadCrane(h * 0.12, t * 0.45, alphaScale * 0.85);
+        drawShadedCoil(w * 0.84, h * 0.56, Math.min(w, h) * 0.12, t * 0.2, alphaScale * 0.85);
+      } else {
+        drawCarrier(((t * 34) % (w + 280)) - 140, h * 0.75, 'barge', alphaScale);
+        drawShadedCoil(w * 0.86, h * 0.26, Math.min(w, h) * 0.10, t * 0.2, alphaScale * 0.7);
+      }
+    } else if (mode === 'veolia' || mode === 'grsa' || mode === 'clamed') {
+      for (var r = 0; r < 3; r++) {
+        var rcx = w * (0.2 + r * 0.32), rcy = h * (0.3 + (r % 2) * 0.4);
+        var rrad = 70 + ((t * 22 + r * 45) % 130);
+        var ra = Math.max(0, 1 - (rrad - 70) / 130) * 0.16 * alphaScale;
+        ctx.strokeStyle = 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + ra + ')';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(rcx, rcy, rrad, 0, Math.PI * 2); ctx.stroke();
+      }
+      drawFlowRibbon(h * 0.65, 18, 0.005, a1, alphaScale * 0.9);
+      drawFlowRibbon(h * 0.70, 14, 0.006, a2, alphaScale * 0.75);
+    }
+
+    // 3. Fine directional spark/light motes
+    for (var m = 0; m < motes.length; m++) {
+      var p = motes[m];
+      p.x = (p.x + p.vx + 1) % 1;
+      p.y = (p.y + p.vy + 1) % 1;
+      var px = p.x * w, py = p.y * h;
+      var pulse = 0.45 + 0.55 * Math.sin(t * 2.4 + p.ph);
+      var col = p.warm ? a1 : a2;
+      ctx.strokeStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (0.20 * pulse * alphaScale) + ')';
+      ctx.lineWidth = p.r;
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(px - p.len * 0.85, py + p.len * 0.42);
+      ctx.stroke();
+    }
+
+    raf = requestAnimationFrame(frame);
+  }
+  raf = requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

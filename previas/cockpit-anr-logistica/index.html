@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
+  <title>Cockpit Operacional · A.N.R. Logística · Expedição Vega</title>
+  <meta name="description" content="Cockpit operacional ao vivo (dados ilustrativos editáveis) da A.N.R. Logística na expedição de bobinas do Condomínio Vega em São Francisco do Sul/SC.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B111C'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-size='15' font-weight='800'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style id="propus-shield-v1-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable],[contenteditable] *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EPR%C3%89VIA EXCLUSIVA %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important}@media print{body *{display:none!important}body::before{content:"Prévia exclusiva protegida — Propus (propus.ia.br) · Lei 9.610/98 · Reprodução e impressão não autorizadas.";display:block!important;padding:40px;font-family:sans-serif;font-size:16px;color:#111}}</style>
+  <style id="propus-vega-motion-v3-css">
+/* propus-vega-motion-v3-css */
+:root { --vega-grain-opacity: 0.032; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--vega-grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+#vegaMotionCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.92;
+  transition: opacity 0.4s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  body, body::before { animation: none !important; }
+  #vegaMotionCanvas, #nicheBgCanvas { display: none !important; }
+}
+@media print {
+  #vegaMotionCanvas, #nicheBgCanvas { display: none !important; }
+}
+</style>
+  <style id="propus-macro-v1-css">
+/* propus-macro-v1 */
+.pmacro{--pm-ok:#4ade80;--pm-ok-bg:rgba(34,197,94,.12);--pm-warn:#fbbf24;--pm-warn-bg:rgba(245,158,11,.12);--pm-crit:#f87171;--pm-crit-bg:rgba(239,68,68,.12);--pm-ink:#f1f5f9;--pm-muted:#b6c3d4;--pm-line:rgba(214,228,238,.14);position:relative;z-index:3;margin:14px auto 6px;padding:0;color:var(--pm-ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-sizing:border-box}
+.pmacro *,.pkaizen *{box-sizing:border-box}
+.pmacro-shell{position:relative;border:1px solid var(--pm-line);border-radius:18px;padding:16px 16px 14px;background:linear-gradient(160deg,rgba(17,27,42,.86),rgba(9,15,24,.82));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 18px 40px -28px rgba(0,0,0,.8);overflow:hidden}
+.pmacro-shell::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent)}
+.pmacro-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.pmacro-kicker{margin:0 0 3px;font:600 11px/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--pm-muted)}
+.pmacro h2.pmacro-title{margin:0;font-size:clamp(1.15rem,1rem + .6vw,1.5rem);line-height:1.15;letter-spacing:-.02em;color:var(--pm-ink);font-weight:700}
+.pmacro-status{display:inline-flex;align-items:center;gap:8px;margin:0;padding:6px 12px;border-radius:999px;border:1px solid var(--pm-line);font-size:13.5px;font-weight:600;line-height:1.3;background:rgba(255,255,255,.03)}
+.pmacro-status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--pm-ok);box-shadow:0 0 0 3px var(--pm-ok-bg)}
+.pmacro-status[data-tone="warn"]::before{background:var(--pm-warn);box-shadow:0 0 0 3px var(--pm-warn-bg)}
+.pmacro-status[data-tone="crit"]::before{background:var(--pm-crit);box-shadow:0 0 0 3px var(--pm-crit-bg)}
+.pmacro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:760px){.pmacro-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
+.pmacro-kpi{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;width:100%;text-align:left;padding:11px 12px 10px 14px;border-radius:14px;border:1px solid var(--pm-line);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));color:var(--pm-ink);cursor:pointer;font:inherit;overflow:hidden;transition:transform .18s cubic-bezier(.16,1,.3,1),border-color .18s ease,background-color .18s ease}
+.pmacro-kpi::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--pm-ok)}
+.pmacro-kpi[data-tone="warn"]::before{background:var(--pm-warn)}
+.pmacro-kpi[data-tone="crit"]::before{background:var(--pm-crit)}
+.pmacro-kpi[data-kaizen="1"]{background:linear-gradient(180deg,rgba(125,211,252,.08),rgba(255,255,255,.015))}
+.pmacro-kpi:hover{transform:translateY(-2px);border-color:rgba(214,228,238,.32)}
+.pmacro-kpi:focus-visible,.pkaizen input:focus-visible,.pmacro-edit:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px}
+.pmacro-top{display:flex;align-items:center;gap:6px;width:100%;min-width:0}
+.pmacro-label{font-size:12.5px;line-height:1.25;font-weight:600;color:var(--pm-muted);letter-spacing:.01em;overflow-wrap:anywhere}
+.pmacro-num{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;min-width:0;margin-top:2px}
+.pmacro-val{font-size:clamp(1.45rem,1.1rem + 1.1vw,2.05rem);line-height:1.02;font-weight:750;letter-spacing:-.025em;font-variant-numeric:tabular-nums;color:#fff}
+.pmacro-unit{font-size:12.5px;color:var(--pm-muted);font-weight:600}
+.pmacro-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;width:100%;font-size:12px;line-height:1.3;color:var(--pm-muted)}
+.pmacro-badge{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.01em;color:var(--pm-ok);background:var(--pm-ok-bg);border:1px solid rgba(74,222,128,.28)}
+.pmacro-kpi[data-tone="warn"] .pmacro-badge{color:var(--pm-warn);background:var(--pm-warn-bg);border-color:rgba(251,191,36,.3)}
+.pmacro-kpi[data-tone="crit"] .pmacro-badge{color:var(--pm-crit);background:var(--pm-crit-bg);border-color:rgba(248,113,113,.32)}
+.pmacro-go{display:none;margin-left:auto;font-size:11.5px;color:var(--pm-muted);opacity:.85;white-space:nowrap}
+.pmacro-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.pmacro-note{margin:0;font-size:12px;line-height:1.4;color:var(--pm-muted)}
+.pmacro-edit{appearance:none;border:1px solid var(--pm-line);background:rgba(255,255,255,.04);color:var(--pm-ink);border-radius:999px;padding:5px 12px;font:600 12px/1.2 inherit;cursor:pointer}
+.pmacro-edit[aria-pressed="true"]{border-color:#7dd3fc;color:#bae6fd}
+.pmacro-input{width:100%;max-width:150px;font:700 1.35rem/1.1 inherit;font-variant-numeric:tabular-nums;color:#fff;background:rgba(0,0,0,.28);border:1px solid rgba(125,211,252,.5);border-radius:8px;padding:2px 6px}
+.pmacro.pmacro-in{margin-left:auto;margin-right:auto}
+.pmacro-wrap{width:100%;max-width:var(--pmacro-max,1240px);margin:0 auto;padding:0 var(--pmacro-px,16px)}
+.pkaizen{position:relative;margin:16px 0;padding:16px;border-radius:16px;border:1px solid rgba(214,228,238,.14);background:linear-gradient(160deg,rgba(17,27,42,.82),rgba(9,15,24,.78));color:#f1f5f9;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.pkaizen h3{margin:0 0 4px;font-size:1.05rem;letter-spacing:-.01em;color:#f8fafc}
+.pkaizen .pk-sub{margin:0 0 12px;font-size:12.5px;color:#b6c3d4;line-height:1.45}
+.pk-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media (min-width:900px){.pk-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.pk-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.pk-table{width:100%;border-collapse:collapse;font-size:13px;min-width:440px}
+.pk-table th,.pk-table td{padding:8px 8px;border-bottom:1px solid rgba(214,228,238,.1);text-align:right;font-variant-numeric:tabular-nums;color:#e2e8f0;white-space:nowrap}
+.pk-table th{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:#b6c3d4;font-weight:600}
+.pk-table th:first-child,.pk-table td:first-child{text-align:left;white-space:normal}
+.pk-var[data-tone="ok"]{color:#4ade80;font-weight:700}
+.pk-var[data-tone="warn"]{color:#fbbf24;font-weight:700}
+.pk-var[data-tone="crit"]{color:#f87171;font-weight:700}
+.pk-chart{margin:0;padding:10px 10px 6px;border-radius:12px;border:1px solid rgba(214,228,238,.1);background:rgba(0,0,0,.18)}
+.pk-chart svg{display:block;width:100%;height:auto}
+.pk-legend{display:flex;gap:12px;flex-wrap:wrap;margin:6px 2px 0;font-size:11.5px;color:#b6c3d4}
+.pk-legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.pk-cards{display:none}
+@media (max-width:560px){.pk-tablewrap{display:none}.pk-cards{display:grid;gap:8px}.pk-card{border:1px solid rgba(214,228,238,.1);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.025)}.pk-card b{display:block;font-size:13.5px;margin-bottom:6px;color:#f8fafc}.pk-card dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0}.pk-card dt{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#b6c3d4}.pk-card dd{margin:1px 0 0;font-size:13px;font-variant-numeric:tabular-nums;color:#e2e8f0}}
+@media (prefers-reduced-motion:reduce){.pmacro-kpi{transition:none}.pmacro-kpi:hover{transform:none}}
+.pmacro-kpi[data-kaizen="1"] .pmacro-label::before{content:"↗ ";color:#7dd3fc;font-weight:700}
+</style>
+  <style>
+    :root{
+      --bg:#071122;--s1:#0E1F3B;--s2:#162C52;
+      --ac:#0088CC;--ac2:#38BDF8;--ac-tx:#FFFFFF;
+      --tx:#F4F6FA;--tx2:#C5CEDD;--line:rgba(255,255,255,.11);
+      --ok:#22C55E;--warn:#F59E0B;--crit:#EF4444;--r:14px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;overflow-x:clip}
+    body{
+      font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+      background:radial-gradient(1000px 640px at 10% 6%,#0088CC26,transparent 60%),
+                 radial-gradient(850px 520px at 90% 14%,#38BDF81a,transparent 58%),
+                 linear-gradient(180deg,var(--bg) 0%,#05080E 100%);
+      color:var(--tx);line-height:1.55;min-height:100vh;overflow-x:hidden;position:relative;
+    }
+    header,section,main,footer{position:relative;z-index:2}
+    .wrap{width:min(1180px,93vw);margin-inline:auto}
+    .banner-ilust{background:#0088CC2b;border-bottom:1px solid #38BDF844;color:#F8FAFC;font-size:.8rem;padding:8px 0;text-align:center}
+    .topbar{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);background:#071122e0;border-bottom:1px solid var(--line)}
+    .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;flex-wrap:wrap}
+    .top-meta{display:flex;flex-direction:column;gap:2px}
+    .top-meta h1{font-size:clamp(1.02rem,.92rem + .45vw,1.28rem);line-height:1.2}
+    .top-meta span{font-size:.76rem;color:var(--tx2)}
+    .top-acts{display:flex;gap:8px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9px;font-weight:700;font-size:.83rem;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff}
+    .btn-ac{background:var(--ac);border-color:transparent;color:var(--ac-tx)}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 16px;scroll-margin-top:74px}
+    .tab{padding:10px 15px;border-radius:10px;border:1px solid var(--line);background:var(--s1);color:var(--tx2);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+    .tab.active,.tab:hover{background:var(--ac);color:var(--ac-tx);border-color:transparent}
+    .panel{display:none;animation:fadeIn .25s ease}
+    .panel.active{display:block}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+    .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+    .tag{font-family:'JetBrains Mono',monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ac2);display:block;margin-bottom:6px}
+    .card h3{font-size:1.05rem;margin-bottom:8px}
+    .muted{color:var(--tx2);font-size:.88rem}
+    .mini-kpi{background:rgba(0,0,0,.24);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px}
+    .mini-kpi span{font-size:.78rem;color:var(--tx2)}
+    .mini-kpi strong{font-family:'JetBrains Mono',monospace;font-size:1.18rem;color:#fff;font-variant-numeric:tabular-nums}
+    .mini-kpi small{font-size:.74rem;color:var(--ac2)}
+    .tbl-wrap{overflow-x:auto;margin-top:10px}
+    table{width:100%;border-collapse:collapse;font-size:.86rem}
+    th,td{padding:10px 10px;border-bottom:1px solid var(--line);text-align:left}
+    th{color:var(--tx2);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+    td[contenteditable="true"],strong[contenteditable="true"]{outline:none;border-radius:6px}
+    td[contenteditable="true"]:focus,strong[contenteditable="true"]:focus{box-shadow:0 0 0 2px var(--ac2);background:rgba(255,255,255,.06)}
+    .pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:.74rem;font-weight:700}
+    .pill.ok{background:rgba(34,197,94,.16);color:#86EFAC}
+    .pill.warn{background:rgba(245,158,11,.18);color:#FCD34D}
+    .sim-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+    .sim-row label{display:flex;flex-direction:column;gap:5px;font-size:.8rem;color:var(--tx2)}
+    .sim-row input{background:#090E18;color:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit}
+    footer{border-top:1px solid var(--line);margin-top:34px;padding:22px 0 32px;color:var(--tx2);font-size:.82rem}
+    @media(max-width:860px){.topbar{position:static}.grid-2,.grid-3,.sim-row{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <div class="propus-shield-wm" aria-hidden="true"></div>
+  <canvas id="vegaMotionCanvas" data-mode="transport" data-theme="dark" data-accent="#0088CC" data-accent2="#38BDF8" aria-hidden="true"></canvas>
+  <div class="banner-ilust">DADOS ILUSTRATIVOS E EDITÁVEIS · Prévia demonstrativa de cockpit gerencial · 4º volume + corredor Sul–Sudeste (simulação ilustrativa)</div>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span class="brand-logo-wrap" style="background:rgba(255,255,255,0.95);padding:4px 10px;border-radius:10px;display:inline-flex;align-items:center;"><img src="assets/logo-anr.svg" alt="Logo oficial A.N.R. Logística" width="120" height="44" style="height:36px;width:auto;object-fit:contain;display:block"></span>
+        <div class="top-meta">
+          <h1>Cockpit Operacional · A.N.R. Logística</h1>
+          <span>Expedição de bobinas · Polo São Francisco do Sul / Vega · clique em qualquer número para editar</span>
+        </div>
+      </div>
+      <div class="top-acts">
+        <a class="btn" href="../anr-logistica/">Ver Site</a>
+        <a class="btn btn-ac" href="https://wa.me/5547974001118" target="_blank" rel="noopener" data-track-event="cockpit_whatsapp">Falar com Operação</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="propusMacro" class="pmacro" aria-labelledby="pmacroTitle">
+    <div class="wrap">
+      <div class="pmacro-shell">
+        <div class="pmacro-head">
+          <div>
+            <p class="pmacro-kicker">Painel executivo · Expedição de Bobinas Vega · São Francisco do Sul</p>
+            <h2 class="pmacro-title" id="pmacroTitle">Visão Macro da Operação</h2>
+          </div>
+          <p class="pmacro-status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="pmacro-grid" role="group" aria-label="Indicadores macro da operação"></div>
+        <div class="pmacro-foot">
+          <p class="pmacro-note">Dados ilustrativos e editáveis · toque em um indicador para abrir o detalhe correspondente · cores: verde no alvo, âmbar atenção, vermelho crítico.</p>
+          <button type="button" class="pmacro-edit" aria-pressed="false">Editar valores</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="tabs" role="tablist" aria-label="Abas do cockpit">
+      <button type="button" class="tab active" data-tab="p-frota" role="tab" aria-selected="true">1. Operação & Frota</button>
+      <button type="button" class="tab" data-tab="p-cargas" role="tab" aria-selected="false">2. Cargas Vega</button>
+      <button type="button" class="tab" data-tab="p-ssma" role="tab" aria-selected="false">3. Segurança & SSMA</button>
+      <button type="button" class="tab" data-tab="p-custos" role="tab" aria-selected="false">4. Custos, Frete & Kaizen</button>
+      <button type="button" class="tab" data-tab="p-erp" role="tab" aria-selected="false">5. Integração ERP & Governança</button>
+    </div>
+
+    <section class="panel active" id="p-frota" role="tabpanel">
+      <div class="grid-3">
+        <div class="mini-kpi"><span>Disponibilidade de frota</span><strong contenteditable="true">93,2%</strong><small>Meta ≥ 93% · editável</small></div>
+        <div class="mini-kpi"><span>Ocupação média das carretas</span><strong contenteditable="true">92,4%</strong><small>Meta ≥ 90% · peso útil</small></div>
+        <div class="mini-kpi"><span>Eficiência energética (km/L)</span><strong contenteditable="true">2,28 km/L</strong><small>Meta ≥ 2,30 km/L</small></div>
+      </div>
+      
+      <div class="card" style="margin-top:16px">
+        <span class="tag">Gestão de pátio e disponibilidade · dados ilustrativos</span>
+        <h3>Resumo da frota alocada na expedição</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Frente operacional</th><th>Conjuntos ativos</th><th>Ocupação</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Carretas bobineiras principais</td><td contenteditable="true">11</td><td contenteditable="true">92,4%</td><td><span class="pill ok">Operando</span></td></tr>
+              <tr><td>Conjuntos bitrem / alta capacidade</td><td contenteditable="true">6</td><td contenteditable="true">94,1%</td><td><span class="pill ok">No alvo</span></td></tr>
+              <tr><td>Reserva técnica / manutenção preventiva</td><td contenteditable="true">2</td><td contenteditable="true">—</td><td><span class="pill warn">Em revisão</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="p-cargas" role="tabpanel">
+      <div class="grid-3">
+        <div class="mini-kpi"><span>Bobinas expedidas / semana</span><strong contenteditable="true">180 bobinas</strong><small>Dados ilustrativos editáveis</small></div>
+        <div class="mini-kpi"><span>Toneladas / semana</span><strong contenteditable="true">3.420 t</strong><small>Média ~19 t por bobina</small></div>
+        <div class="mini-kpi"><span>Tempo médio de carga no Vega</span><strong contenteditable="true">63 min</strong><small>Portaria + doca + amarração</small></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <span class="tag">Expedição Vega · Programação semanal ilustrativa</span>
+        <h3>Distribuição de viagens e tempos de ciclo</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Rota / destino</th><th>Viagens/sem</th><th>Toneladas</th><th>Tempo médio carga</th><th>OTIF</th></tr></thead>
+            <tbody>
+              <tr><td>Polo SFS → Joinville / Norte SC</td><td contenteditable="true">43</td><td contenteditable="true">1.436 t</td><td contenteditable="true">60 min</td><td><span class="pill ok">96,2%</span></td></tr>
+              <tr><td>Polo SFS → Curitiba / PR e Sul</td><td contenteditable="true">34</td><td contenteditable="true">1.129 t</td><td contenteditable="true">63 min</td><td><span class="pill ok">96,9%</span></td></tr>
+              <tr><td>Polo SFS → São Paulo / Sudeste</td><td contenteditable="true">26</td><td contenteditable="true">855 t</td><td contenteditable="true">67 min</td><td><span class="pill warn">95,4%</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="p-ssma" role="tabpanel">
+      <div class="grid-3">
+        <div class="mini-kpi"><span>Ocorrências SSMA (30 dias)</span><strong contenteditable="true">0</strong><small>Meta: zero incidentes</small></div>
+        <div class="mini-kpi"><span>Checklists de amarração aprovados</span><strong contenteditable="true">100%</strong><small>Berço, cintas e travamento</small></div>
+        <div class="mini-kpi"><span>Aderência telemetria de velocidade</span><strong contenteditable="true">98,6%</strong><small>BR-280 e acessos internos</small></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <span class="tag">Prevenção de acidentes & conformidade</span>
+        <h3>Controles obrigatórios na expedição de bobinas</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Item crítico SSMA</th><th>Frequência</th><th>Conformidade</th></tr></thead>
+            <tbody>
+              <tr><td>Inspeção de berço metálico e cintas de amarração</td><td>A cada carregamento</td><td><span class="pill ok">100%</span></td></tr>
+              <tr><td>Verificação de distribuição de peso por eixo</td><td>Saída de balança</td><td><span class="pill ok">99,4%</span></td></tr>
+              <tr><td>EPI completo e zona segura na ponte rolante / tenaz</td><td>Contínuo em doca</td><td><span class="pill ok">100%</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="p-custos" role="tabpanel">
+      <div class="card">
+        <span class="tag">Simulador gerencial · dados ilustrativos</span>
+        <h3>Simulador de Receita, Frete por Tonelada e Ganho de Fila</h3>
+        <p class="muted">Ajuste o volume semanal, a tarifa ilustrativa por tonelada e o ganho de minutos no pátio para projetar o impacto mensal.</p>
+        <div class="sim-row">
+          <label>Toneladas/semana<input type="number" id="cTons" value="3420" min="100" step="50"></label>
+          <label>Frete ilustrativo (R$/t)<input type="number" id="cRate" value="126" min="40" step="2"></label>
+          <label>Margem operacional (%)<input type="number" id="cMarg" value="14" min="3" max="40" step="1"></label>
+        </div>
+        <div class="grid-3">
+          <div class="mini-kpi"><span>Receita mensal estimada*</span><strong id="cRec">R$ 0</strong><small>4,33 semanas · ilustrativo</small></div>
+          <div class="mini-kpi"><span>Margem bruta estimada*</span><strong id="cLuc">R$ 0</strong><small>Antes de investimentos</small></div>
+          <div class="mini-kpi"><span>Economia por -10 min de fila*</span><strong id="cFila">R$ 0</strong><small>Estimativa de giro adicional</small></div>
+        </div>
+      </div>
+
+      <div id="evolucaoKaizen" style="margin-top:18px"></div>
+    </section>
+
+    <section class="panel" id="p-erp" role="tabpanel">
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag">Arquitetura de integração</span>
+          <h3>Conexão segura com TMS / ERP</h3>
+          <p class="muted" style="margin-bottom:10px">Ordem recomendada: API oficial → conector autorizado → exportação estruturada CSV/XLSX. Nenhuma alteração automática de preço, contrato ou pagamento sem confirmação humana.</p>
+          <p class="muted">Perfis sugeridos: Diretoria, Gerência de Operações, Torre de Controle, SSMA e Financeiro (menor privilégio + log de auditoria).</p>
+        </div>
+        <div class="card">
+          <span class="tag">Governança & LGPD</span>
+          <h3>Status desta prévia</h3>
+          <p class="muted" style="margin-bottom:8px"><strong>Classificação:</strong> Protótipo demonstrativo interativo (dados ilustrativos editáveis salvos apenas no navegador local).</p>
+          <p class="muted"><strong>Horário oficial:</strong> Horário a confirmar (Google Business Profile pendente).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>Cockpit A.N.R. Logística</strong> · Dados ilustrativos editáveis para demonstração gerencial.</p>
+      <p style="margin-top:4px">Propus · Ricardo Rückert — Engenharia de Prompt e Inteligência Artificial Especializada · <a href="https://propus.ia.br" style="color:var(--ac2)">propus.ia.br</a> · WhatsApp (47) 99172-2080</p>
+      <p style="margin-top:4px;opacity:.85">© 2027 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida</p>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      var tabs=document.querySelectorAll('.tab[data-tab]');
+      var panels=document.querySelectorAll('.panel');
+      tabs.forEach(function(btn){
+        btn.addEventListener('click',function(){
+          var id=btn.getAttribute('data-tab');
+          tabs.forEach(function(b){b.classList.toggle('active',b===btn);b.setAttribute('aria-selected',b===btn?'true':'false');});
+          panels.forEach(function(p){p.classList.toggle('active',p.id===id);});
+        });
+      });
+      var cTons=document.getElementById('cTons'),cRate=document.getElementById('cRate'),cMarg=document.getElementById('cMarg');
+      function calcFin(){
+        var rec=Math.round((+cTons.value||0)*(+cRate.value||0)*4.33);
+        var luc=Math.round(rec*((+cMarg.value||0)/100));
+        var fila=Math.round(rec*0.028);
+        document.getElementById('cRec').textContent='R$ '+rec.toLocaleString('pt-BR');
+        document.getElementById('cLuc').textContent='R$ '+luc.toLocaleString('pt-BR');
+        document.getElementById('cFila').textContent='R$ '+fila.toLocaleString('pt-BR');
+      }
+      [cTons,cRate,cMarg].forEach(function(el){el.addEventListener('input',calcFin);});
+      calcFin();
+    })();
+  </script>
+  <script type="application/json" id="propus-macro-config">{"id":"cockpit-anr-logistica","kpis":[{"label":"Bobinas expedidas (semana)","value":180,"unit":"bob.","meta":"Meta ≥ 180 bob./sem","rule":{"dir":"up","ok":180,"warn":120},"tab":".tab[data-tab=\"p-cargas\"]","panel":"#p-cargas","tabName":"Cargas Vega","dec":0,"varText":"+4,2%"},{"label":"Volume transportado","value":3420,"unit":"t/sem","meta":"Expedição siderúrgica","rule":{"dir":"up","ok":3000,"warn":2000},"tab":".tab[data-tab=\"p-cargas\"]","panel":"#p-cargas","tabName":"Cargas Vega","dec":0,"varText":""},{"label":"Viagens concluídas","value":102,"unit":"viag.","meta":"Ciclo semanal","rule":{"dir":"up","ok":95,"warn":70},"tab":".tab[data-tab=\"p-frota\"]","panel":"#p-frota","tabName":"Operação & Frota","dec":0,"varText":""},{"label":"Tempo médio de carga no Vega","value":63,"unit":"min","meta":"Meta ≤ 58 min","rule":{"dir":"down","ok":58,"warn":68},"tab":".tab[data-tab=\"p-cargas\"]","panel":"#p-cargas","tabName":"Cargas Vega","dec":0,"varText":""},{"label":"Frota disponível / ativa","value":93.2,"unit":"%","meta":"Meta ≥ 93%","rule":{"dir":"up","ok":93,"warn":88},"tab":".tab[data-tab=\"p-frota\"]","panel":"#p-frota","tabName":"Operação & Frota","dec":1,"varText":""},{"label":"OTIF entregas siderúrgicas","value":96.2,"unit":"%","meta":"Meta ≥ 96%","rule":{"dir":"up","ok":96,"warn":93},"tab":".tab[data-tab=\"p-custos\"]","panel":"#p-custos","tabName":"Custos & Frete","dec":1,"varText":""},{"label":"Ocorrências SSMA (30 dias)","value":0,"unit":"ocorr.","meta":"Meta: 0","rule":{"dir":"down","ok":0,"warn":1},"tab":".tab[data-tab=\"p-ssma\"]","panel":"#p-ssma","tabName":"Segurança & SSMA","dec":0,"varText":""},{"label":"Kaizen · pendências resolvidas","value":72,"unit":"%","meta":"Meta ≥ 75% no período","rule":{"dir":"up","ok":75,"warn":60},"tab":".tab[data-tab=\"p-custos\"]","panel":"#p-custos","tabName":"Custos & Frete","dec":0,"varText":"+9 p.p.","kaizen":true,"scroll":"#evolucaoKaizen"}],"kaizen":{"rows":[{"label":"OTIF corredor SC → SP (%)","base":93.8,"meta":97,"cur":96.2,"dir":"up","dec":1,"unit":"%"},{"label":"Tempo médio de carga no Vega (min)","base":74,"meta":58,"cur":63,"dir":"down","dec":0,"unit":"min"},{"label":"Pendências Kaizen resolvidas (%)","base":54,"meta":85,"cur":72,"dir":"up","dec":0,"unit":"%"}],"series":[100,102,104,106,108,110],"seriesTarget":118,"labels":["Ago","Set","Out","Nov","Dez","Jan"],"sub":"A.N.R. Logística · filial Araquari/SC e Carga Verde"}}</script>
+  <script id="propus-macro-v1-js">
+(function(){
+  var cfgEl = document.getElementById('propus-macro-config');
+  if (!cfgEl) return;
+  var CFG = JSON.parse(cfgEl.textContent);
+  var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var KEY = 'propus-macro-v1-' + CFG.id;
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e) { saved = {}; }
+
+  function parseNum(s){
+    if (typeof s === 'number') return s;
+    if (s == null) return NaN;
+    var m0 = String(s).match(/-?\d[\d.,]*/); var t = m0 ? m0[0] : '';
+    if (!t) return NaN;
+    if (t.indexOf(',') >= 0) t = t.replace(/\./g, '').replace(',', '.');
+    else if (/^\-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+    return parseFloat(t);
+  }
+  function fmt(n, dec){
+    if (!isFinite(n)) return '—';
+    return n.toLocaleString('pt-BR', { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 });
+  }
+  function tone(k, v){
+    if (!isFinite(v)) return 'warn';
+    var r = k.rule || {};
+    if (r.dir === 'down') {
+      if (v <= r.ok) return 'ok';
+      if (v <= r.warn) return 'warn';
+      return 'crit';
+    }
+    if (r.dir === 'range') {
+      if (v >= r.min && v <= r.max) return 'ok';
+      var tol = r.tol || 5;
+      if (v >= r.min - tol && v <= r.max + tol) return 'warn';
+      return 'crit';
+    }
+    if (v >= r.ok) return 'ok';
+    if (v >= r.warn) return 'warn';
+    return 'crit';
+  }
+  var TONE_TXT = { ok: 'No alvo', warn: 'Atenção', crit: 'Crítico' };
+
+  function currentValue(k, i){
+    if (saved['k' + i] != null && isFinite(saved['k' + i])) return saved['k' + i];
+    if (k.bind) {
+      var el = document.querySelector(k.bind);
+      if (el) { var v = parseNum(el.textContent); if (isFinite(v)) return v; }
+    }
+    return k.value;
+  }
+
+  var root = document.getElementById('propusMacro');
+  if (!root) return;
+  var grid = root.querySelector('.pmacro-grid');
+  var statusEl = root.querySelector('.pmacro-status');
+  var editBtn = root.querySelector('.pmacro-edit');
+  var editing = false;
+  var animated = false;
+
+  function render(animate){
+    var counts = { ok: 0, warn: 0, crit: 0 };
+    grid.innerHTML = '';
+    CFG.kpis.forEach(function(k, i){
+      var v = currentValue(k, i);
+      var t = tone(k, v);
+      counts[t]++;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pmacro-kpi';
+      b.setAttribute('data-tone', t);
+      b.setAttribute('data-idx', i);
+      if (k.kaizen) b.setAttribute('data-kaizen', '1');
+      b.setAttribute('data-macro-tab', k.tab || '');
+      var valTxt = (k.prefix || '') + fmt(v, k.dec) + (k.suffix || '');
+      b.setAttribute('aria-label', k.label + ': ' + valTxt + (k.unit ? ' ' + k.unit : '') + '. ' + TONE_TXT[t] + '. ' + (k.meta || '') + '. Abrir ' + (k.tabName || 'detalhe'));
+      b.innerHTML = '<span class="pmacro-top"><span class="pmacro-label"></span></span>' +
+        '<span class="pmacro-num"><span class="pmacro-val"></span><span class="pmacro-unit"></span></span>' +
+        '<span class="pmacro-meta"><span class="pmacro-target"></span><span class="pmacro-badge"></span><span class="pmacro-go" aria-hidden="true">Ver detalhe →</span></span>';
+      b.querySelector('.pmacro-label').textContent = k.label;
+      var valEl = b.querySelector('.pmacro-val');
+      valEl.textContent = valTxt;
+      if (animate && !RM && isFinite(v)) countUp(valEl, v, k);
+      b.querySelector('.pmacro-unit').textContent = k.unit || '';
+      b.querySelector('.pmacro-target').textContent = k.meta || '';
+      b.querySelector('.pmacro-badge').textContent = (k.varText ? k.varText + ' · ' : '') + TONE_TXT[t];
+      if (editing) {
+        var inp = document.createElement('input');
+        inp.className = 'pmacro-input';
+        inp.type = 'text';
+        inp.inputMode = 'decimal';
+        inp.value = fmt(v, k.dec);
+        inp.setAttribute('aria-label', 'Editar ' + k.label + ' (valor ilustrativo)');
+        inp.addEventListener('click', function(e){ e.stopPropagation(); });
+        inp.addEventListener('keydown', function(e){ e.stopPropagation(); if (e.key === 'Enter') inp.blur(); });
+        inp.addEventListener('change', function(){
+          var nv = parseNum(inp.value);
+          if (isFinite(nv)) { saved['k' + i] = nv; persist(); }
+          render(false);
+        });
+        valEl.replaceWith(inp);
+      }
+      grid.appendChild(b);
+    });
+    var parts = [];
+    var toneAll = counts.crit ? 'crit' : (counts.warn ? 'warn' : 'ok');
+    var head = counts.crit ? 'Operação requer ação' : (counts.warn ? 'Operação estável' : 'Operação estável');
+    parts.push(head);
+    if (counts.crit) parts.push(counts.crit + (counts.crit > 1 ? ' alertas vermelhos' : ' alerta vermelho'));
+    if (counts.warn) parts.push(counts.warn + (counts.warn > 1 ? ' alertas âmbar' : ' alerta âmbar'));
+    if (!counts.crit && !counts.warn) parts.push('todos os ' + CFG.kpis.length + ' indicadores no verde');
+    statusEl.textContent = parts.join(' · ');
+    statusEl.setAttribute('data-tone', toneAll);
+  }
+  function persist(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e){} }
+  function countUp(el, v, k){
+    var t0 = null, dur = 700;
+    function step(ts){
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = (k.prefix || '') + fmt(v * e, k.dec) + (k.suffix || '');
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function activate(k){
+    var target = null;
+    if (k.click) {
+      var c = document.querySelector(k.click);
+      if (c) c.click();
+    } else if (k.tab) {
+      var btn = document.querySelector(k.tab);
+      if (btn) btn.click();
+    }
+    if (k.panel) target = document.querySelector(k.panel);
+    if (k.scroll) { var s = document.querySelector(k.scroll); if (s) target = s; }
+    if (!target && k.tab) target = document.querySelector(k.tab);
+    if (target) {
+      var nav = document.querySelector(k.nav || 'nav[role="tablist"], .tabs-nav, .tab-bar');
+      var anchor = nav && nav.getBoundingClientRect().height ? nav : target;
+      setTimeout(function(){
+        var y = anchor.getBoundingClientRect().top + window.pageYOffset - (k.offset || 8);
+        if (k.scroll && target !== anchor) y = target.getBoundingClientRect().top + window.pageYOffset - 90;
+        window.scrollTo({ top: Math.max(0, y), behavior: RM ? 'auto' : 'smooth' });
+        if (k.scroll && target.focus) { try { target.focus({ preventScroll: true }); } catch(e){} }
+      }, 40);
+    }
+  }
+  grid.addEventListener('click', function(e){
+    var b = e.target.closest('.pmacro-kpi');
+    if (!b || editing) return;
+    activate(CFG.kpis[+b.getAttribute('data-idx')]);
+  });
+  if (editBtn) editBtn.addEventListener('click', function(){
+    editing = !editing;
+    editBtn.setAttribute('aria-pressed', editing ? 'true' : 'false');
+    editBtn.textContent = editing ? 'Concluir edição' : 'Editar valores';
+    render(false);
+  });
+
+  // live binding: refresh when bound values change
+  var bound = CFG.kpis.filter(function(k){ return k.bind; }).map(function(k){ return document.querySelector(k.bind); }).filter(Boolean);
+  if (bound.length && window.MutationObserver) {
+    var pending = false;
+    var mo = new MutationObserver(function(){
+      if (pending || editing) return;
+      pending = true;
+      setTimeout(function(){ pending = false; render(false); }, 120);
+    });
+    bound.forEach(function(el){ mo.observe(el, { childList: true, characterData: true, subtree: true }); });
+  }
+
+  render(true);
+
+  // Evolução Kaizen
+  var kz = document.getElementById('evolucaoKaizen');
+  if (kz && CFG.kaizen) renderKaizen(kz, CFG.kaizen);
+
+  function renderKaizen(host, K){
+    var rows = K.rows.map(function(r, i){
+      var base = saved['kb' + i] != null ? saved['kb' + i] : r.base;
+      var meta = r.meta, cur = saved['kc' + i] != null ? saved['kc' + i] : r.cur;
+      var diff = cur - base;
+      var pct = base !== 0 ? diff / Math.abs(base) * 100 : 0;
+      var improved = r.dir === 'down' ? diff < 0 : diff > 0;
+      var reached = r.dir === 'down' ? cur <= meta : cur >= meta;
+      var t = reached ? 'ok' : (improved ? 'warn' : 'crit');
+      var sign = diff > 0 ? '+' : (diff < 0 ? '−' : '');
+      var varTxt = sign + fmt(Math.abs(diff), r.dec) + (r.unit === '%' || r.unit === 'p.p.' ? ' p.p.' : '') + ' (' + sign + fmt(Math.abs(pct), 1) + '%)';
+      return { r: r, base: base, meta: meta, cur: cur, t: t, varTxt: varTxt, i: i };
+    });
+    var f = function(x, d){ return fmt(x, d.dec) + (d.unit && d.unit !== 'p.p.' ? ' ' + d.unit : (d.unit === 'p.p.' ? '%' : '')); };
+    var html = '<h3 id="evolucaoKaizenT">Evolução Kaizen</h3><p class="pk-sub">' + (K.sub || 'Melhoria contínua dos indicadores principais') + ' · linha de base, meta, valor atual e variação · <strong>premissas ilustrativas e editáveis</strong>, não representam medições reais.</p><div class="pk-grid"><div>';
+    html += '<div class="pk-tablewrap"><table class="pk-table"><caption class="sr-only" style="position:absolute;left:-9999px">Evolução Kaizen: linha de base, meta, atual e variação</caption><thead><tr><th scope="col">Indicador</th><th scope="col">Linha de base</th><th scope="col">Meta</th><th scope="col">Atual</th><th scope="col">Variação</th></tr></thead><tbody>';
+    rows.forEach(function(x){
+      html += '<tr><td>' + x.r.label + '</td><td>' + f(x.base, x.r) + '</td><td>' + f(x.meta, x.r) + '</td><td>' + f(x.cur, x.r) + '</td><td class="pk-var" data-tone="' + x.t + '">' + x.varTxt + '</td></tr>';
+    });
+    html += '</tbody></table></div><div class="pk-cards">';
+    rows.forEach(function(x){
+      html += '<div class="pk-card"><b>' + x.r.label + '</b><dl><div><dt>Base</dt><dd>' + f(x.base, x.r) + '</dd></div><div><dt>Meta</dt><dd>' + f(x.meta, x.r) + '</dd></div><div><dt>Atual</dt><dd>' + f(x.cur, x.r) + '</dd></div><div><dt>Variação</dt><dd class="pk-var" data-tone="' + x.t + '">' + x.varTxt + '</dd></div></dl></div>';
+    });
+    html += '</div></div>';
+    html += '<figure class="pk-chart">' + chart(K) + '<figcaption class="pk-legend"><span><i style="background:#7dd3fc"></i>' + (K.seriesLabel || 'Índice de melhoria (base = 100)') + '</span><span><i style="background:#fbbf24"></i>Meta</span></figcaption></figure></div>';
+    host.innerHTML = html;
+    host.setAttribute('aria-labelledby', 'evolucaoKaizenT');
+  }
+  function chart(K){
+    var s = K.series || [], labels = K.labels || [];
+    var W = 360, H = 170, pl = 34, pr = 12, pt = 14, pb = 26;
+    var all = s.concat([K.seriesTarget || 0]);
+    var mn = Math.min.apply(null, all), mx = Math.max.apply(null, all);
+    var pad = Math.max(2, (mx - mn) * 0.25); mn -= pad; mx += pad;
+    var X = function(i){ return pl + (s.length < 2 ? 0 : i * (W - pl - pr) / (s.length - 1)); };
+    var Y = function(v){ return pt + (mx - v) / (mx - mn) * (H - pt - pb); };
+    var pts = s.map(function(v, i){ return X(i).toFixed(1) + ',' + Y(v).toFixed(1); });
+    var area = 'M' + X(0).toFixed(1) + ',' + (H - pb) + ' L' + pts.join(' L') + ' L' + X(s.length - 1).toFixed(1) + ',' + (H - pb) + ' Z';
+    var g = '';
+    for (var j = 0; j <= 3; j++) {
+      var vv = mn + (mx - mn) * j / 3, yy = Y(vv).toFixed(1);
+      g += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + yy + '" y2="' + yy + '" stroke="rgba(214,228,238,.10)"/>';
+      g += '<text x="' + (pl - 6) + '" y="' + yy + '" text-anchor="end" dominant-baseline="middle" font-size="9.5" fill="#b6c3d4">' + fmt(vv, 0) + '</text>';
+    }
+    var tgt = '';
+    if (K.seriesTarget != null) {
+      var ty = Y(K.seriesTarget).toFixed(1);
+      tgt = '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + ty + '" y2="' + ty + '" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="5 4"/>';
+    }
+    var dots = s.map(function(v, i){ return '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="3.2" fill="#0b1220" stroke="#7dd3fc" stroke-width="2"/>'; }).join('');
+    var lx = labels.map(function(l, i){ return '<text x="' + X(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="9.5" fill="#b6c3d4">' + l + '</text>'; }).join('');
+    var desc = s.map(function(v, i){ return (labels[i] || ('ponto ' + (i + 1))) + ': ' + fmt(v, 0); }).join('; ');
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Tendência Kaizen ilustrativa. ' + desc + (K.seriesTarget != null ? '. Meta: ' + fmt(K.seriesTarget, 0) : '') + '"><defs><linearGradient id="pkGrad' + CFG.id.replace(/[^a-z0-9]/gi,'') + '" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7dd3fc" stop-opacity=".28"/><stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/></linearGradient></defs>' + g + '<path d="' + area + '" fill="url(#pkGrad' + CFG.id.replace(/[^a-z0-9]/gi,'') + ')"/>' + tgt + '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#7dd3fc" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>' + dots + lx + '</svg>';
+  }
+})();
+</script>
+  <script id="propus-tabscroll-v1">(function(){var RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;document.addEventListener('click',function(ev){var btn=ev.target&&ev.target.closest&&ev.target.closest('.tab[data-tab]');if(!btn)return;var tabs=btn.closest('.tabs');if(!tabs)return;setTimeout(function(){var r=tabs.getBoundingClientRect();if(r.top<12||r.top>window.innerHeight*0.45){tabs.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});}},40);});})();</script>
+  <script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
+  <script id="propus-conv-track-v3">(function(){document.querySelectorAll('a[href*="wa.me"],a[href^="tel:"],a[href^="mailto:"],.btn-primary').forEach(function(el){if(!el.hasAttribute('data-track-event'))el.setAttribute('data-track-event','cta_click');});document.addEventListener('click',function(ev){var el=ev.target.closest('[data-track-event]');if(el&&typeof window.gtag==='function'){window.gtag('event',el.getAttribute('data-track-event'),{page_location:location.href});}});})();</script>
+  <script id="propus-vega-motion-v3-js">
+/* propus-vega-motion-v3-js */
+(function(){
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c = document.getElementById('vegaMotionCanvas');
+  if (!c) {
+    c = document.createElement('canvas');
+    c.id = 'vegaMotionCanvas';
+    c.setAttribute('aria-hidden', 'true');
+    document.body.insertBefore(c, document.body.firstChild);
+  }
+  var old = document.getElementById('nicheBgCanvas');
+  if (old && old !== c) old.style.display = 'none';
+
+  var mode = (c.getAttribute('data-mode') || 'steel').toLowerCase();
+  var theme = (c.getAttribute('data-theme') || 'dark').toLowerCase();
+  var accent = c.getAttribute('data-accent') || '#f97316';
+  var accent2 = c.getAttribute('data-accent2') || '#38bdf8';
+  var ctx = c.getContext('2d');
+  if (!ctx) return;
+
+  function hexRgb(hex) {
+    var h = (hex || '#f97316').replace('#','');
+    if (h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+    var n = parseInt(h, 16);
+    if (isNaN(n)) return [249,115,22];
+    return [(n>>16)&255, (n>>8)&255, n&255];
+  }
+  var a1 = hexRgb(accent), a2 = hexRgb(accent2);
+  var isLight = theme === 'light';
+  var alphaScale = isLight ? 0.55 : 1.0;
+
+  var w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), t = 0, raf = 0;
+  function resize() {
+    w = window.innerWidth;
+    h = window.innerHeight;
+    c.width = Math.floor(w * dpr);
+    c.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+
+  // Fine directional thermal sparks / ambient light-motes
+  var motes = [];
+  for (var i = 0; i < 34; i++) {
+    motes.push({
+      x: Math.random(), y: Math.random(),
+      vx: 0.00025 + Math.random() * 0.00065,
+      vy: -0.00015 - Math.random() * 0.00035,
+      len: 8 + Math.random() * 18,
+      r: 0.9 + Math.random() * 1.6,
+      ph: Math.random() * Math.PI * 2,
+      warm: i % 3 !== 0
+    });
+  }
+
+  // Helper: Draw a shaded metallic brushed-steel coil (non-primitive!)
+  function drawShadedCoil(cx, cy, rad, rot, alpha) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    // Soft ambient shadow
+    var sh = ctx.createRadialGradient(0, rad*0.18, rad*0.2, 0, rad*0.18, rad*1.28);
+    sh.addColorStop(0, 'rgba(0,0,0,' + (0.16 * alpha) + ')');
+    sh.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = sh;
+    ctx.beginPath(); ctx.arc(0, rad*0.18, rad*1.28, 0, Math.PI*2); ctx.fill();
+
+    // Brushed metallic body gradient
+    var g = ctx.createRadialGradient(-rad*0.28, -rad*0.28, rad*0.12, 0, 0, rad);
+    g.addColorStop(0, 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.18 * alpha) + ')');
+    g.addColorStop(0.42, 'rgba(148,163,184,' + (0.13 * alpha) + ')');
+    g.addColorStop(0.78, 'rgba(' + a2[0] + ',' + a2[1] + ',' + a2[2] + ',' + (0.11 * alpha) + ')');
+    g.addColorStop(1, 'rgba(15,23,42,' + (0.04 * alpha) + ')');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(0, 0, rad, 0, Math.PI*2); ctx.fill();
+
+    // Concentric fine steel-sheet wrap lines
+    for (var k = 0; k < 7; k++) {
+      var rr = rad * (0.36 + k * 0.095);
+      ctx.strokeStyle = 'rgba(226,232,240,' + ((0.06 + (k%2)*0.04) * alpha) + ')';
+      ctx.lineWidth = k === 6 ? 1.4 : 0.75;
+      ctx.beginPath();
+      ctx.arc(0, 0, rr, rot + k*0.35, rot + k*0.35 + Math.PI * 1.65);
+      ctx.stroke();
+    }
+
+    // Rotating specular light sheen
+    ctx.rotate(rot);
+    var sp = ctx.createLinearGradient(-rad, -rad*0.2, rad, rad*0.2);
+    sp.addColorStop(0, 'rgba(255,255,255,0)');
+    sp.addColorStop(0.5, 'rgba(255,255,255,' + (0.11 * alpha) + ')');
+    sp.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = sp;
+    ctx.beginPath(); ctx.arc(0, 0, rad, -0.35, 0.35); ctx.lineTo(0,0); ctx.closePath(); ctx.fill();
+
+    // Inner mandrel eye
+    ctx.fillStyle = isLight ? 'rgba(245,244,240,' + (0.45 * alpha) + ')' : 'rgba(9,13,20,' + (0.55 * alpha) + ')';
+    ctx.beginPath(); ctx.arc(0, 0, rad * 0.28, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.28 * alpha) + ')';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Helper: Architectural overhead bridge crane beam + trolley + C-hook/tong carrying coil
+  function drawOverheadCrane(yBeam, progress, alpha) {
+    var tx = w * (0.12 + 0.76 * (0.5 + 0.5 * Math.sin(progress)));
+    var sway = Math.sin(progress * 2.2) * 3.5;
+    ctx.save();
+    // Girder beam
+    var bg = ctx.createLinearGradient(0, yBeam, 0, yBeam + 14);
+    bg.addColorStop(0, 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.14 * alpha) + ')');
+    bg.addColorStop(1, 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.03 * alpha) + ')');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, yBeam, w, 12);
+    ctx.strokeStyle = 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.18 * alpha) + ')';
+    ctx.lineWidth = 0.8;
+    ctx.beginPath(); ctx.moveTo(0, yBeam + 12); ctx.lineTo(w, yBeam + 12); ctx.stroke();
+
+    // Trolley carriage
+    ctx.fillStyle = 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.22 * alpha) + ')';
+    ctx.fillRect(tx - 24, yBeam + 10, 48, 9);
+
+    // Twin hoist cables
+    ctx.strokeStyle = 'rgba(203,213,225,' + (0.22 * alpha) + ')';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(tx - 9, yBeam + 19); ctx.lineTo(tx - 7 + sway, yBeam + 68);
+    ctx.moveTo(tx + 9, yBeam + 19); ctx.lineTo(tx + 7 + sway, yBeam + 68);
+    ctx.stroke();
+
+    // Coil-tong crossbar & jaws
+    ctx.fillStyle = 'rgba(245,158,11,' + (0.28 * alpha) + ')';
+    ctx.fillRect(tx - 26 + sway, yBeam + 68, 52, 7);
+    ctx.fillRect(tx - 26 + sway, yBeam + 75, 5, 22);
+    ctx.fillRect(tx + 21 + sway, yBeam + 75, 5, 22);
+
+    // Suspended shaded mini-coil
+    drawShadedCoil(tx + sway, yBeam + 90, 17, progress * 1.4, alpha * 0.9);
+    ctx.restore();
+  }
+
+  // Helper: Subtle perspective industrial flow lines (highway / rail / rolling strip)
+  function drawFlowRibbon(yBase, amp, freq, col, alpha) {
+    ctx.save();
+    ctx.beginPath();
+    for (var x = 0; x <= w; x += 24) {
+      var y = yBase + Math.sin(x * freq + t * 0.85) * amp + Math.cos(x * freq * 0.5 - t * 0.4) * (amp * 0.45);
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    var lg = ctx.createLinearGradient(0, yBase - amp, w, yBase + amp);
+    lg.addColorStop(0, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0)');
+    lg.addColorStop(0.5, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (0.16 * alpha) + ')');
+    lg.addColorStop(1, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0)');
+    ctx.strokeStyle = lg;
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Helper: Subtle perspective flatbed truck / barge / wagon silhouette
+  function drawCarrier(xPos, yPos, kind, alpha) {
+    ctx.save();
+    ctx.translate(xPos, yPos);
+    ctx.fillStyle = 'rgba(' + a2[0] + ',' + a2[1] + ',' + a2[2] + ',' + (0.11 * alpha) + ')';
+    ctx.strokeStyle = 'rgba(' + a2[0] + ',' + a2[1] + ',' + a2[2] + ',' + (0.20 * alpha) + ')';
+    ctx.lineWidth = 1;
+    if (kind === 'barge') {
+      ctx.beginPath();
+      ctx.moveTo(-78, 0); ctx.lineTo(66, 0); ctx.lineTo(84, -14); ctx.lineTo(-70, -14); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      drawShadedCoil(-30, -24, 13, t * 0.3, alpha * 0.85);
+      drawShadedCoil(5, -24, 13, -t * 0.25, alpha * 0.85);
+      drawShadedCoil(40, -24, 13, t * 0.2, alpha * 0.85);
+    } else if (kind === 'truck') {
+      ctx.fillRect(-75, -10, 108, 7);
+      ctx.fillRect(36, -24, 24, 21);
+      ctx.strokeRect(-75, -10, 108, 7);
+      ctx.strokeRect(36, -24, 24, 21);
+      drawShadedCoil(-38, -22, 13, t * 0.4, alpha * 0.85);
+      drawShadedCoil(2, -22, 13, t * 0.4, alpha * 0.85);
+    } else if (kind === 'rail') {
+      ctx.fillRect(-90, -8, 180, 7);
+      ctx.strokeRect(-90, -8, 180, 7);
+      for (var j = -58; j <= 58; j += 38) drawShadedCoil(j, -21, 13, t * 0.3, alpha * 0.8);
+    }
+    ctx.restore();
+  }
+
+  function frame() {
+    if (document.hidden) { raf = requestAnimationFrame(frame); return; }
+    t += 0.008;
+    ctx.clearRect(0, 0, w, h);
+
+    // 1. Subtle architectural blueprint grid horizon
+    ctx.strokeStyle = isLight ? 'rgba(15,23,42,0.025)' : 'rgba(148,163,184,0.032)';
+    ctx.lineWidth = 0.7;
+    var step = 96;
+    var ox = (t * 8) % step;
+    for (var gx = -step + ox; gx < w + step; gx += step) {
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+    }
+
+    // 2. Mode-specific precision industrial choreography
+    if (mode === 'crc' || mode === 'sms') {
+      drawShadedCoil(w * 0.84, h * 0.28, Math.min(w, h) * 0.14, t * 0.32, alphaScale);
+      drawShadedCoil(w * 0.14, h * 0.76, Math.min(w, h) * 0.11, -t * 0.26, alphaScale * 0.85);
+      drawFlowRibbon(h * 0.52, 14, 0.005, a1, alphaScale);
+      drawFlowRibbon(h * 0.56, 10, 0.007, a2, alphaScale * 0.8);
+    } else if (mode === 'dox' || mode === 'arcelor' || mode === 'sankyu' || mode === 'terceirizadas') {
+      drawOverheadCrane(h * 0.11, t * 0.55, alphaScale * 0.9);
+      drawShadedCoil(w * 0.86, h * 0.68, Math.min(w, h) * 0.15, t * 0.24, alphaScale);
+      drawShadedCoil(w * 0.12, h * 0.38, Math.min(w, h) * 0.09, -t * 0.3, alphaScale * 0.8);
+      drawFlowRibbon(h * 0.82, 12, 0.0045, a1, alphaScale * 0.85);
+    } else if (mode === 'excelsior') {
+      drawFlowRibbon(h * 0.74, 8, 0.004, a1, alphaScale);
+      drawFlowRibbon(h * 0.78, 6, 0.005, a2, alphaScale);
+      drawCarrier(((t * 48) % (w + 260)) - 130, h * 0.76, 'truck', alphaScale);
+      drawShadedCoil(w * 0.85, h * 0.26, Math.min(w, h) * 0.11, t * 0.28, alphaScale * 0.8);
+    } else if (mode === 'rumo') {
+      drawFlowRibbon(h * 0.78, 4, 0.003, a1, alphaScale);
+      drawFlowRibbon(h * 0.81, 4, 0.003, a2, alphaScale);
+      drawCarrier(((t * 42) % (w + 320)) - 160, h * 0.79, 'rail', alphaScale);
+      drawShadedCoil(w * 0.84, h * 0.25, Math.min(w, h) * 0.10, t * 0.22, alphaScale * 0.75);
+    } else if (mode === 'norsul' || mode === 'tm' || mode === 'seatrade' || mode === 'soin') {
+      drawFlowRibbon(h * 0.72, 14, 0.006, a2, alphaScale);
+      drawFlowRibbon(h * 0.77, 11, 0.008, a1, alphaScale * 0.85);
+      drawFlowRibbon(h * 0.82, 9, 0.005, a2, alphaScale * 0.7);
+      if (mode === 'soin') {
+        drawOverheadCrane(h * 0.12, t * 0.45, alphaScale * 0.85);
+        drawShadedCoil(w * 0.84, h * 0.56, Math.min(w, h) * 0.12, t * 0.2, alphaScale * 0.85);
+      } else {
+        drawCarrier(((t * 34) % (w + 280)) - 140, h * 0.75, 'barge', alphaScale);
+        drawShadedCoil(w * 0.86, h * 0.26, Math.min(w, h) * 0.10, t * 0.2, alphaScale * 0.7);
+      }
+    } else if (mode === 'veolia' || mode === 'grsa' || mode === 'clamed') {
+      for (var r = 0; r < 3; r++) {
+        var rcx = w * (0.2 + r * 0.32), rcy = h * (0.3 + (r % 2) * 0.4);
+        var rrad = 70 + ((t * 22 + r * 45) % 130);
+        var ra = Math.max(0, 1 - (rrad - 70) / 130) * 0.16 * alphaScale;
+        ctx.strokeStyle = 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + ra + ')';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(rcx, rcy, rrad, 0, Math.PI * 2); ctx.stroke();
+      }
+      drawFlowRibbon(h * 0.65, 18, 0.005, a1, alphaScale * 0.9);
+      drawFlowRibbon(h * 0.70, 14, 0.006, a2, alphaScale * 0.75);
+    }
+
+    // 3. Fine directional spark/light motes
+    for (var m = 0; m < motes.length; m++) {
+      var p = motes[m];
+      p.x = (p.x + p.vx + 1) % 1;
+      p.y = (p.y + p.vy + 1) % 1;
+      var px = p.x * w, py = p.y * h;
+      var pulse = 0.45 + 0.55 * Math.sin(t * 2.4 + p.ph);
+      var col = p.warm ? a1 : a2;
+      ctx.strokeStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (0.20 * pulse * alphaScale) + ')';
+      ctx.lineWidth = p.r;
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(px - p.len * 0.85, py + p.len * 0.42);
+      ctx.stroke();
+    }
+
+    raf = requestAnimationFrame(frame);
+  }
+  raf = requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
