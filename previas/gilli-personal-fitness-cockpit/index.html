@@ -130,7 +130,25 @@
 
     @media (max-width:900px){.kpi-grid,.grid-2,.slot-grid,.sim-row{grid-template-columns:1fr}}
     @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
-  </style>
+  
+.kaizen-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:1rem;margin-bottom:1.15rem}
+.mini-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:.4rem 0 1rem}
+.mini{padding:.8rem;border-radius:var(--rs);background:var(--bg-deep);border:1px solid var(--border)}
+.mini small{display:block;font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;color:var(--dim)}
+.mini strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.25rem;margin-top:.2rem;font-variant-numeric:tabular-nums}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.35rem}
+.cal span,.cal button{min-height:42px;border-radius:8px;border:1px solid var(--border);background:var(--s2);color:var(--muted);font-size:.78rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.cal .dow{min-height:24px;border:0;background:transparent;font-family:'JetBrains Mono',monospace;font-size:.68rem}
+.cal .has{border-color:rgba(245,158,11,.55);color:var(--text);background:rgba(245,158,11,.12);cursor:pointer}
+.cal .today{outline:1px solid var(--bright)}
+.msg-box{white-space:pre-wrap;background:var(--bg-deep);border:1px solid var(--border);border-radius:var(--rs);padding:.8rem .9rem;font-size:.88rem;color:var(--text);margin:.6rem 0}
+.occ{display:grid;gap:.45rem}
+.occ-row{display:grid;grid-template-columns:52px 1fr 64px;gap:.55rem;align-items:center;font-size:.84rem}
+.occ-track{height:12px;border-radius:999px;background:var(--bg-deep);border:1px solid var(--border);overflow:hidden}
+.occ-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--bright))}
+.occ-fill.low{background:linear-gradient(90deg,#D97706,var(--amber-s))}
+@media (max-width:900px){.kaizen-grid,.mini-kpis{grid-template-columns:1fr}}
+</style>
 <!-- propus-shield-v1 -->
 <style id="propus-shield-v1-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable],[contenteditable] *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EPR%C3%89VIA EXCLUSIVA %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important;display:block!important}@media print{body>*{display:none!important}body::before{content:"PRÉVIA EXCLUSIVA PROTEGIDA · © 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida."!important;display:block!important;position:static!important;inset:auto!important;opacity:1!important;background:none!important;padding:48px;font:600 16px/1.6 system-ui,sans-serif;color:#111;text-align:center}}</style>
 </head>
@@ -198,6 +216,35 @@
       </div>
     </div>
 
+
+    <div class="kaizen-grid">
+      <div class="card card-hl">
+        <h2>Meta mensal e projeção (Exemplo)</h2>
+        <p style="color:var(--muted);margin:0 0 .7rem;font-size:.9rem">Premissa demonstrativa: mês de exemplo com 22 dias corridos de 31, receita acumulada de R$ 26.490 e meta de R$ 30.000.</p>
+        <div class="mini-kpis">
+          <div class="mini"><small>Realizado (exemplo)</small><strong>R$ 26.490</strong></div>
+          <div class="mini"><small>Meta do mês (exemplo)</small><strong>R$ 30.000</strong></div>
+          <div class="mini"><small>Projeção no ritmo atual</small><strong id="projVal">R$ 37.327</strong></div>
+        </div>
+        <div class="bar-row" style="margin-bottom:.4rem">
+          <div class="bar-head"><span>Avanço sobre a meta</span><strong>88%</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="width:88%"></div></div>
+        </div>
+        <p style="color:var(--muted);font-size:.84rem;margin:0">Fórmula da projeção: realizado ÷ dias corridos × dias do mês. É estimativa de exemplo, não resultado real da academia.</p>
+      </div>
+      <div class="card">
+        <h2>Ticket médio por aluno (Exemplo)</h2>
+        <p style="color:var(--muted);margin:0 0 .7rem;font-size:.9rem">Soma planos, personal, Wellhub, lanchonete/sucos e artigos, dividida pelos 118 alunos ativos de exemplo.</p>
+        <div class="kpi-val" id="ticketVal">R$ 224,49</div>
+        <div class="kpi-sub">R$ 26.490 ÷ 118 alunos · inclui sucos e artigos</div>
+        <div class="mini-kpis" style="margin-top:.9rem;margin-bottom:0">
+          <div class="mini"><small>Planos + personal</small><strong>R$ 193,64</strong></div>
+          <div class="mini"><small>Sucos e artigos</small><strong>R$ 30,85</strong></div>
+          <div class="mini"><small>Participação sucos</small><strong>14%</strong></div>
+        </div>
+      </div>
+    </div>
+
     <div class="grid-2">
       <div class="card">
         <h2>Alertas Prioritários do Dia (Exemplo)</h2>
@@ -240,6 +287,29 @@
       </div>
       <div class="member-list" id="memberList"></div>
     </div>
+
+    <div class="card" style="margin-top:1rem">
+      <h2>Alunos sumidos e mensagem pronta (Exemplo)</h2>
+      <p style="color:var(--muted);font-size:.9rem;margin:0 0 .8rem">Regra demonstrativa: sem check-in há 8 dias ou mais. A mensagem é só rascunho para a Gilli revisar e enviar manualmente. Nada é disparado pelo cockpit.</p>
+      <div class="filter-bar">
+        <label class="field-label" for="diasSumido" style="margin:0">Dias sem treino</label>
+        <select id="diasSumido" class="search-in" style="flex:0 0 140px">
+          <option value="8">8 dias ou mais</option>
+          <option value="10">10 dias ou mais</option>
+          <option value="14">14 dias ou mais</option>
+        </select>
+      </div>
+      <div class="member-list" id="sumidosList"></div>
+      <div class="msg-box" id="msgPronta" aria-live="polite">Selecione um aluno de exemplo para montar a mensagem.</div>
+      <button type="button" class="btn" id="copiarMsg">Copiar rascunho</button>
+    </div>
+    <div class="card" style="margin-top:1rem">
+      <h2>Calendário de renovações · janeiro/2027 (Exemplo)</h2>
+      <p style="color:var(--muted);font-size:.9rem">Toque em um dia marcado para ver os planos de exemplo que vencem nele.</p>
+      <div class="cal" id="renewCal" aria-label="Calendário de renovações de exemplo"></div>
+      <div id="renewDetail" style="margin-top:.8rem;color:var(--muted);font-size:.9rem">Nenhum dia selecionado.</div>
+    </div>
+
   </section>
 
   <!-- VIEW 3: AGENDA PERSONAL -->
@@ -259,6 +329,13 @@
       </div>
       <div class="slot-grid" id="slotGrid"></div>
     </div>
+
+    <div class="card" style="margin-top:1rem">
+      <h2>Ocupação da agenda por horário (Exemplo)</h2>
+      <p style="color:var(--muted);font-size:.9rem;margin-top:0">Percentual de horários ocupados na semana de exemplo. Horários mais vazios aparecem em âmbar para sugerir encaixe.</p>
+      <div class="occ" id="occList"></div>
+    </div>
+
   </section>
 
   <!-- VIEW 4: FINANCEIRO & LANCHONETE -->
@@ -481,6 +558,100 @@
   document.getElementById("simRet").addEventListener("input", renderSim);
   document.getElementById("simSuc").addEventListener("input", renderSim);
   renderSim();
+
+  const SUMIDOS = [
+    { name: "Camila S. (Exemplo)", dias: 11, plan: "Mensal Direto" },
+    { name: "Patrícia L. (Exemplo)", dias: 9, plan: "Mensal Direto" },
+    { name: "Bruno A. (Exemplo)", dias: 14, plan: "Trimestral" },
+    { name: "Helena P. (Exemplo)", dias: 8, plan: "Wellhub" }
+  ];
+  let msgAtual = "";
+  function renderSumidos(){
+    const min = Number(document.getElementById("diasSumido").value);
+    const box = document.getElementById("sumidosList");
+    box.innerHTML = "";
+    const list = SUMIDOS.filter(function(s){ return s.dias >= min; });
+    if (!list.length) { box.innerHTML = "<p style='color:var(--muted)'>Nenhum aluno de exemplo neste corte.</p>"; return; }
+    list.forEach(function(s){
+      const row = document.createElement("div");
+      row.className = "member-row";
+      row.innerHTML = "<div><strong>" + s.name + "</strong><div style='font-size:.82rem;color:var(--muted)'>" + s.plan + " · " + s.dias + " dias sem check-in (exemplo)</div></div>";
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn";
+      b.textContent = "Montar mensagem";
+      b.addEventListener("click", function(){
+        const primeiro = s.name.split(" ")[0];
+        msgAtual = "Oi, " + primeiro + "! Aqui é a Gilli, da Gilli Personal Fitness. Senti sua falta nos treinos — já são " + s.dias + " dias sem aparecer. Quer que eu te ajude a retomar no seu ritmo, sem cobrança? Se preferir, me conta o melhor horário para você.";
+        document.getElementById("msgPronta").textContent = msgAtual;
+        showToast("Rascunho pronto para revisão. Nada foi enviado.");
+      });
+      row.appendChild(b);
+      box.appendChild(row);
+    });
+  }
+  document.getElementById("diasSumido").addEventListener("change", renderSumidos);
+  document.getElementById("copiarMsg").addEventListener("click", function(){
+    if (!msgAtual) { showToast("Monte a mensagem de um aluno antes de copiar."); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(msgAtual).then(function(){ showToast("Rascunho copiado. O envio continua manual."); }).catch(function(){ showToast("Não foi possível copiar automaticamente."); });
+    } else showToast("Cópia automática indisponível neste navegador.");
+  });
+  renderSumidos();
+
+  const RENEW = {
+    3: ["Juliana R. (Exemplo) · Trimestral · R$ 420"],
+    5: ["Diego F. (Exemplo) · Personal · R$ 280"],
+    8: ["2 planos mensais (Exemplo) · R$ 320"],
+    12: ["1 plano mensal (Exemplo) · R$ 160"],
+    19: ["3 planos mensais (Exemplo) · R$ 480"],
+    26: ["1 trimestral (Exemplo) · R$ 420"]
+  };
+  function renderCal(){
+    const cal = document.getElementById("renewCal");
+    cal.innerHTML = "";
+    ["D","S","T","Q","Q","S","S"].forEach(function(d){
+      const s = document.createElement("span");
+      s.className = "dow";
+      s.textContent = d;
+      cal.appendChild(s);
+    });
+    // 1 Jan 2027 is Friday. Sunday-start calendar: 5 blanks.
+    for (let i = 0; i < 5; i++) {
+      const blank = document.createElement("span");
+      blank.style.visibility = "hidden";
+      cal.appendChild(blank);
+    }
+    for (let day = 1; day <= 31; day++) {
+      const b = document.createElement(RENEW[day] ? "button" : "span");
+      if (RENEW[day]) b.type = "button";
+      b.textContent = String(day);
+      if (RENEW[day]) {
+        b.className = "has";
+        const mark = document.createElement("small");
+        mark.textContent = RENEW[day].length + " venc.";
+        b.appendChild(mark);
+        b.addEventListener("click", function(){
+          document.getElementById("renewDetail").textContent = "Dia " + day + "/01/2027 (exemplo): " + RENEW[day].join(" · ");
+        });
+      }
+      if (day === 1) b.classList.add("today");
+      cal.appendChild(b);
+    }
+  }
+  renderCal();
+
+  const OCC = [
+    { h: "07h", pct: 92 }, { h: "08h", pct: 75 }, { h: "10h", pct: 58 },
+    { h: "15h", pct: 67 }, { h: "17h", pct: 42 }, { h: "18h", pct: 88 }, { h: "19h", pct: 96 }
+  ];
+  const occBox = document.getElementById("occList");
+  OCC.forEach(function(o){
+    const row = document.createElement("div");
+    row.className = "occ-row";
+    row.innerHTML = "<strong>" + o.h + "</strong><div class='occ-track'><div class='occ-fill" + (o.pct < 50 ? " low" : "") + "' style='width:" + o.pct + "%'></div></div><span>" + o.pct + "%</span>";
+    occBox.appendChild(row);
+  });
 
   document.querySelectorAll("[data-toast]").forEach(function(b){
     b.addEventListener("click", function(){ showToast(b.getAttribute("data-toast")); });
