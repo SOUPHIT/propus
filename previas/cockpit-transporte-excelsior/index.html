@@ -178,6 +178,25 @@ body::before {
 @media (prefers-reduced-motion:reduce){.pmacro-kpi{transition:none}.pmacro-kpi:hover{transform:none}}
 .pmacro-kpi[data-kaizen="1"] .pmacro-label::before{content:"↗ ";color:#7dd3fc;font-weight:700}
 </style>
+<style id="propus-tabscroll-v1-css">
+.pmacro-tabbar{position:sticky!important;top:var(--ptab-top,0px);z-index:18;box-sizing:border-box;padding-top:8px!important;padding-bottom:8px!important;margin-bottom:10px;background:rgba(9,14,22,.94)!important;border:1px solid rgba(214,228,238,.12);border-radius:14px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 20px -16px rgba(0,0,0,.9)}
+.pmacro-tabbar.pmacro-tabbar-moved{padding-left:10px!important;padding-right:10px!important}
+@media (max-width:640px){
+ .pmacro-tabbar{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;gap:6px}
+ .pmacro-tabbar::-webkit-scrollbar{display:none}
+ .pmacro-tabbar>button,.pmacro-tabbar>a{flex:0 0 auto!important;white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+
+.pmacro-tabpanel{min-height:calc(100vh - var(--ptab-off,120px));min-height:calc(100svh - var(--ptab-off,120px));box-sizing:border-box;align-content:start}
+@media(max-width:760px){
+ header.pmacro-header-unpinned,.topbar.pmacro-header-unpinned{position:relative!important;top:auto!important}
+}
+
+@media(max-width:640px){
+ .pmacro-tabbar>.tab,.pmacro-tabbar>.tab-btn,.pmacro-tabbar>[role=tab]{width:auto!important;min-width:0!important;max-width:85%;padding-left:12px!important;padding-right:12px!important}
+}
+</style>
 </head>
 <body>
   <canvas id="vegaMotionCanvas" data-mode="excelsior" data-theme="dark" data-accent="#ea580c" data-accent2="#38bdf8" aria-hidden="true"></canvas>
@@ -205,7 +224,7 @@ body::before {
 
 
   <main class="wrap">
-    <div class="tabs" role="tablist" aria-label="Telas do cockpit">
+    <div class="pmacro-tabbar tabs" role="tablist" aria-label="Telas do cockpit">
       <button type="button" class="tab active" data-tab="p-home">1. Visão Geral & Alertas</button>
       <button type="button" class="tab" data-tab="p-ops">2. Operação Editável</button>
       <button type="button" class="tab" data-tab="p-sim">3. Simulador de Decisão</button>
@@ -744,7 +763,7 @@ body::before {
       if (c) c.click();
     } else if (k.tab) {
       var btn = document.querySelector(k.tab);
-      if (btn) btn.click();
+      if (btn) { window.propusMacroClick = true; try { btn.click(); } finally { window.propusMacroClick = false; } }
     }
     if (k.panel) target = document.querySelector(k.panel);
     if (k.scroll) { var s = document.querySelector(k.scroll); if (s) target = s; }
@@ -753,8 +772,9 @@ body::before {
       var nav = document.querySelector(k.nav || 'nav[role="tablist"], .tabs-nav, .tab-bar');
       var anchor = nav && nav.getBoundingClientRect().height ? nav : target;
       setTimeout(function(){
-        var y = anchor.getBoundingClientRect().top + window.pageYOffset - (k.offset || 8);
-        if (k.scroll && target !== anchor) y = target.getBoundingClientRect().top + window.pageYOffset - 90;
+        var off2 = window.propusTabOffset ? window.propusTabOffset() : 100;
+        var dest = k.scroll ? target : (k.panel && document.querySelector(k.panel) ? document.querySelector(k.panel) : target);
+        var y = dest.getBoundingClientRect().top + window.pageYOffset - off2;
         window.scrollTo({ top: Math.max(0, y), behavior: RM ? 'auto' : 'smooth' });
         if (k.scroll && target.focus) { try { target.focus({ preventScroll: true }); } catch(e){} }
       }, 40);
@@ -846,5 +866,50 @@ body::before {
   }
 })();
 </script>
+<script id="propus-tabscroll-v1">(function(){
+var TAB='[role=tab],.tab,.tab-btn';
+var first=[].slice.call(document.querySelectorAll(TAB)).filter(function(x){return !x.closest('#propusMacro')})[0];
+var nav=first&&first.closest('[role=tablist],nav,.tabs,.tabs-nav,.tab-bar');
+function byId(id){if(!id)return null;id=id.trim();if(id.charAt(0)==='#')id=id.slice(1);return id?document.getElementById(id):null}
+function visible(p){return !!p&&!p.hidden&&p.getClientRects().length>0&&getComputedStyle(p).visibility!=='hidden'}
+function resolve(t){
+ var ids=[t.getAttribute('aria-controls'),t.getAttribute('data-target'),t.getAttribute('href')];
+ var v=t.getAttribute('data-tab');
+ if(v)ids.push(v,'panel-'+v,'tab-'+v,'p-'+v);
+ for(var i=0;i<ids.length;i++){var p=byId(ids[i]);if(p)return p}
+ var c=[].slice.call(document.querySelectorAll('[role=tabpanel],.panel,.tab-panel')).filter(visible);
+ return c.filter(function(x){return x.classList.contains('active')})[0]||c[0]||null;
+}
+var mobile=window.matchMedia?matchMedia('(max-width: 760px)'):null;
+var pinned=[].slice.call(document.querySelectorAll('body header,.topbar')).filter(function(h){var c=getComputedStyle(h);return (c.position==='sticky'||c.position==='fixed')&&!(nav&&(h===nav||nav.contains(h)))});
+function syncHeaders(){pinned.forEach(function(h){h.classList.toggle('pmacro-header-unpinned',!!(mobile&&mobile.matches))})}
+function headers(){syncHeaders();return [].slice.call(document.querySelectorAll('body header,.topbar')).filter(function(h){var c=getComputedStyle(h);return (c.position==='sticky'||c.position==='fixed')&&h.getBoundingClientRect().height>0&&!(nav&&(h===nav||nav.contains(h)))})}
+function headerBottom(){var b=0;headers().forEach(function(h){if(nav&&h.contains(nav))return;var c=getComputedStyle(h);var top=parseFloat(c.top)||0;b=Math.max(b,top+h.getBoundingClientRect().height)});return b}
+function update(){if(nav)nav.style.setProperty('--ptab-top',Math.round(headerBottom())+'px');document.documentElement.style.setProperty('--ptab-off',Math.round(offset())+'px')}
+function offset(){var o=headerBottom();if(nav){var c=getComputedStyle(nav);if(c.position==='sticky'||c.position==='fixed')o+=nav.getBoundingClientRect().height}return o+12}
+function go(p){if(!p)return;update();var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;var r=p.getBoundingClientRect();window.scrollTo({top:Math.max(0,scrollY+r.top-offset()),behavior:rm?'auto':'smooth'});try{p.focus({preventScroll:true})}catch(_){}}
+window.propusTabOffset=offset;
+document.addEventListener('click',function(e){
+ if(window.propusMacroClick)return;
+ var el=e.target&&e.target.closest?e.target:null;if(!el)return;
+ var t=el.closest(TAB);if(!t||t.closest('#propusMacro'))return;
+ setTimeout(function(){var p=resolve(t);go(p);
+   if(nav&&nav.contains(t)&&nav.scrollWidth>nav.clientWidth){var nr=nav.getBoundingClientRect(),tr=t.getBoundingClientRect();if(tr.left<nr.left||tr.right>nr.right)nav.scrollLeft+=tr.left-nr.left-(nav.clientWidth-tr.width)/2;}
+ },60);
+},false);
+if(nav)[].slice.call(nav.querySelectorAll(TAB)).forEach(function(t){var p=resolve(t);if(p)p.classList.add('pmacro-tabpanel')});
+var lastActive=null;
+function revealActive(){
+ if(!nav||nav.scrollWidth<=nav.clientWidth+1)return;
+ var a=nav.querySelector('[role=tab][aria-selected=true]')||nav.querySelector('.tab.active,.tab-btn.active');
+ if(!a)return;
+ var nr=nav.getBoundingClientRect(),ar=a.getBoundingClientRect();
+ if(ar.left<nr.left+2||ar.right>nr.right-2)nav.scrollLeft+=ar.left-nr.left-(nav.clientWidth-ar.width)/2;
+ lastActive=a;
+}
+if(nav&&window.MutationObserver){new MutationObserver(function(){revealActive()}).observe(nav,{subtree:true,attributes:true,attributeFilter:['class','aria-selected']})}
+update();window.addEventListener('resize',update);window.addEventListener('load',update);
+if(window.ResizeObserver)headers().forEach(function(h){new ResizeObserver(update).observe(h)});
+})();</script>
 </body>
 </html>

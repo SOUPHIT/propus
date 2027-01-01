@@ -199,6 +199,141 @@ body::before {
 @media (prefers-reduced-motion:reduce){.pmacro-kpi{transition:none}.pmacro-kpi:hover{transform:none}}
 .pmacro-kpi[data-kaizen="1"] .pmacro-label::before{content:"↗ ";color:#7dd3fc;font-weight:700}
 </style>
+<style id="propus-tabscroll-v1-css">
+.pmacro-tabbar{position:sticky!important;top:var(--ptab-top,0px);z-index:18;box-sizing:border-box;padding-top:8px!important;padding-bottom:8px!important;margin-bottom:10px;background:rgba(9,14,22,.94)!important;border:1px solid rgba(214,228,238,.12);border-radius:14px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 20px -16px rgba(0,0,0,.9)}
+.pmacro-tabbar.pmacro-tabbar-moved{padding-left:10px!important;padding-right:10px!important}
+@media (max-width:640px){
+ .pmacro-tabbar{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;gap:6px}
+ .pmacro-tabbar::-webkit-scrollbar{display:none}
+ .pmacro-tabbar>button,.pmacro-tabbar>a{flex:0 0 auto!important;white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+
+.pmacro-tabpanel{min-height:calc(100vh - var(--ptab-off,120px));min-height:calc(100svh - var(--ptab-off,120px));box-sizing:border-box;align-content:start}
+@media(max-width:760px){
+ header.pmacro-header-unpinned,.topbar.pmacro-header-unpinned{position:relative!important;top:auto!important}
+}
+
+@media(max-width:640px){
+ .pmacro-tabbar>.tab,.pmacro-tabbar>.tab-btn,.pmacro-tabbar>[role=tab]{width:auto!important;min-width:0!important;max-width:85%;padding-left:12px!important;padding-right:12px!important}
+}
+</style>
+<style id="propus-transp-v1-css">
+#transportadorasVega,#ptMacro{--pt-ink:#f1f5f9;--pt-muted:#c0ccda;--pt-line:rgba(214,228,238,.16);color:var(--pt-ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-sizing:border-box;text-align:left}
+#transportadorasVega *,#ptMacro *{box-sizing:border-box}
+#transportadorasVega{position:relative;grid-column:1/-1;margin:14px 0 18px;padding:18px;border:1px solid var(--pt-line);border-radius:18px;background:radial-gradient(ellipse at 0% 0%,rgba(56,189,248,.10),transparent 48%),radial-gradient(ellipse at 100% 100%,rgba(45,212,191,.08),transparent 45%),linear-gradient(155deg,rgba(17,27,42,.97),rgba(9,15,24,.97));min-width:0;line-height:1.45}
+#transportadorasVega h2{margin:3px 0 0;color:#fff;font-size:clamp(1.15rem,1rem + .6vw,1.5rem);line-height:1.2;letter-spacing:-.02em}
+#transportadorasVega h3{margin:0 0 10px;color:#f8fafc;font-size:1rem;line-height:1.3}
+#transportadorasVega p{margin:0;color:var(--pt-muted);font-size:13px;line-height:1.5}
+#transportadorasVega .pt-kicker,#ptMacro .pt-kicker{font:600 11px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#bae6fd}
+.pt-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#transportadorasVega button,#ptMacro{font-family:inherit}
+#transportadorasVega button.pt-btn{appearance:none;border:1px solid rgba(125,211,252,.45);background:rgba(125,211,252,.09);color:#e0f2fe;border-radius:999px;min-height:40px;padding:8px 14px;font:600 13px/1.2 Inter,system-ui,sans-serif;cursor:pointer}
+#transportadorasVega button:focus-visible,#transportadorasVega input:focus-visible,#ptMacro:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px}
+#transportadorasVega .pt-banner{margin:12px 0;padding:10px 12px;border:1px solid rgba(251,191,36,.35);border-radius:12px;background:rgba(245,158,11,.09);color:#fde68a;font-size:13px}
+#transportadorasVega .pt-banner strong{color:#fef3c7}
+.pt-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.pt-stat{padding:11px 12px;border:1px solid var(--pt-line);border-radius:12px;background:rgba(255,255,255,.035);min-width:0}
+.pt-stat span{display:block;color:#c0ccda;font-size:12px}
+#transportadorasVega .pt-stat b{display:block;color:#fff;font-size:1.45rem;line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#transportadorasVega .pt-stat b small{font-size:12px;color:#c0ccda;font-weight:600;margin-left:3px}
+.pt-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.pt-box{min-width:0;padding:14px;border:1px solid var(--pt-line);border-radius:14px;background:rgba(2,8,18,.32)}
+.pt-tablewrap{overflow-x:auto;max-width:100%}
+#transportadorasVega table{width:100%;border-collapse:collapse;font-size:13px;margin:0;color:#f1f5f9}
+#transportadorasVega th,#transportadorasVega td{padding:11px 7px;border:0;border-bottom:1px solid rgba(214,228,238,.12);text-align:right;vertical-align:middle;background:transparent;color:#f1f5f9;font-size:13px;font-variant-numeric:tabular-nums}
+#transportadorasVega th{color:#c0ccda;font-size:11px;font-weight:650;text-transform:none;letter-spacing:0;line-height:1.25}
+#transportadorasVega th:first-child,#transportadorasVega td:first-child{text-align:left}
+#transportadorasVega tfoot td{font-weight:750;border-bottom:0;color:#fff}
+.pt-name{display:inline-flex;align-items:center;gap:7px;font-weight:650;white-space:nowrap}
+.pt-dot{display:inline-block;flex:0 0 9px;width:9px;height:9px;border-radius:50%;background:var(--c)}
+.pt-rank{color:#c0ccda;font-size:12px;font-weight:500}
+#transportadorasVega .pt-light{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;border-radius:999px;padding:3px 8px;font-size:12px;font-weight:700;border:1px solid currentColor}
+#transportadorasVega .pt-light::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+#transportadorasVega .pt-light[data-tone=ok]{color:#86efac;background:rgba(34,197,94,.10)}
+#transportadorasVega .pt-light[data-tone=warn]{color:#fcd34d;background:rgba(245,158,11,.10)}
+#transportadorasVega .pt-light[data-tone=crit]{color:#fca5a5;background:rgba(239,68,68,.12)}
+.pt-chart{display:flex;align-items:center;justify-content:center;margin:2px 0 12px}
+.pt-chart svg{width:164px;height:164px;display:block}
+.pt-bars{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+.pt-bar-label{display:flex;justify-content:space-between;gap:8px;color:#f1f5f9;font-size:12.5px;margin-bottom:3px}
+.pt-track{height:7px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.pt-fill{height:100%;border-radius:99px;background:var(--c);transform-origin:left center;animation:ptGrow .8s cubic-bezier(.16,1,.3,1) both}
+#transportadorasVega .pt-note{margin-top:10px;font-size:12px}
+#transportadorasVega .pt-seka{margin-top:12px}
+.pt-flows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pt-flow{border:1px solid rgba(94,234,212,.22);border-radius:12px;padding:12px;background:linear-gradient(120deg,rgba(45,212,191,.07),rgba(56,189,248,.04))}
+.pt-flow-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;color:#fff;font-size:13px;font-weight:650}
+.pt-flow-top b{font-size:1.2rem;white-space:nowrap}
+.pt-route{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.pt-node{flex:0 1 auto;padding:7px 10px;border-radius:9px;background:rgba(15,30,45,.95);border:1px solid rgba(214,228,238,.2);color:#f8fafc;font-size:12.5px;font-weight:650;text-align:center}
+.pt-arrow{position:relative;flex:1 1 30px;min-width:24px;height:2px;background:repeating-linear-gradient(90deg,#5eead4 0 6px,transparent 6px 11px);background-size:22px 2px;animation:ptFlow 1.4s linear infinite}
+.pt-arrow::after{content:"";position:absolute;right:-2px;top:-4px;border-left:7px solid #5eead4;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.pt-editor{margin-top:12px;padding:14px;border:1px solid rgba(125,211,252,.4);border-radius:14px;background:rgba(2,8,18,.65)}
+.pt-editor[hidden]{display:none!important}
+.pt-editgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.pt-editgroup{margin:0;padding:10px;border:1px solid var(--pt-line);border-radius:10px;min-width:0}
+.pt-editgroup legend{padding:0 5px;color:#fff;font-size:13px;font-weight:650}
+.pt-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#transportadorasVega label{display:block;color:#dbe4ef;font-size:12px;font-weight:500;margin:0;text-align:left}
+#transportadorasVega input{display:block;width:100%;min-width:0;min-height:42px;margin-top:4px;padding:7px 8px;border:1px solid #64748b;border-radius:8px;background:#08111e;color:#fff;font:500 16px/1.2 Inter,system-ui,sans-serif}
+.pt-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#transportadorasVega .pt-error{color:#fca5a5;margin-top:8px}
+#transportadorasVega .pt-kz{margin-top:12px}
+.pt-kzgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#ptMacro{display:block;width:100%;appearance:none;margin-top:10px;padding:11px 12px;border:1px solid rgba(125,211,252,.3);border-radius:14px;background:linear-gradient(120deg,rgba(14,116,144,.16),rgba(15,118,110,.10));cursor:pointer;font-size:13px;line-height:1.35;transition:border-color .18s ease}
+#ptMacro:hover{border-color:rgba(125,211,252,.65)}
+.pt-mh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;color:#f8fafc;font-weight:650}
+.pt-mh small{font-size:12px;color:#bae6fd;font-weight:600}
+.pt-mc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.pt-mc>span{display:block;min-width:0;padding:5px 7px;border-radius:8px;background:rgba(2,8,18,.35);border-top:2px solid var(--c);font-size:12px;color:#dbe4ef;overflow-wrap:anywhere}
+.pt-mc b{display:block;font-size:16px;color:#fff;font-variant-numeric:tabular-nums}
+.pt-mf{display:block;margin-top:7px;color:#c0ccda;font-size:12px}
+@keyframes ptGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes ptFlow{to{background-position:22px 0}}
+@media(max-width:1050px){.pt-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:680px){
+ #transportadorasVega{padding:12px;border-radius:14px}
+ .pt-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #transportadorasVega .pt-stat b{font-size:1.2rem}
+ .pt-box{padding:10px}
+ .pt-flows,.pt-editgrid{grid-template-columns:minmax(0,1fr)}
+ #transportadorasVega table,#transportadorasVega tbody,#transportadorasVega tfoot{display:block;width:100%}
+ #transportadorasVega thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ #transportadorasVega tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:10px 8px;margin-bottom:7px;border:1px solid rgba(214,228,238,.13);border-radius:10px;background:rgba(255,255,255,.025)}
+ #transportadorasVega td,#transportadorasVega tfoot td{display:block;padding:0;border:0;text-align:left;min-width:0;overflow-wrap:anywhere;font-size:12.5px}
+ #transportadorasVega td:first-child{grid-column:1 / span 2;align-self:center;text-align:left}
+ .pt-name{white-space:normal}
+ #transportadorasVega td[data-label]::before{content:attr(data-label);display:block;color:#c0ccda;font-size:10.5px;line-height:1.3;margin-bottom:2px;font-weight:500}
+ #transportadorasVega td.pt-status{grid-column:3 / span 2;grid-row:1;justify-self:end;align-self:center}
+ #transportadorasVega td.pt-status::before{display:none}
+ #transportadorasVega tr{grid-auto-flow:row}
+ .pt-kzgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pt-mc{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .pt-node{padding:6px 8px;font-size:12px}
+ .pt-fields{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+}
+@media(prefers-reduced-motion:reduce){#transportadorasVega *,#ptMacro{animation:none!important;transition:none!important}}
+@media print{#transportadorasVega .pt-editor{display:none!important}}
+
+#transportadorasVega table{min-width:0!important;max-width:100%}
+
+#transportadorasVega h3{text-transform:none;letter-spacing:-.01em}
+#transportadorasVega:focus{outline:none}
+@media(max-width:680px){
+ #transportadorasVega table,#transportadorasVega tbody,#transportadorasVega tfoot{width:100%!important;min-width:0!important}
+ #transportadorasVega tr{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;width:100%!important;min-width:0!important}
+ #transportadorasVega td[data-label]::before{overflow-wrap:normal;font-size:11px}
+ #transportadorasVega td{white-space:normal!important}
+ .pt-head{flex-wrap:wrap}
+ .pt-head>div{flex:1 1 190px}
+ #transportadorasVega button.pt-btn{min-height:36px;padding:6px 11px}
+ #transportadorasVega .pt-banner{padding:8px 10px;margin:9px 0}
+}
+
+.pt-mc>span{overflow-wrap:normal;word-break:normal;padding:5px 6px}
+#ptMacro .pt-mh small{white-space:nowrap}
+</style>
 </head>
 <body>
   <div id="propus-demo-banner-v3" style="position:relative;z-index:25;background:rgba(245,158,11,0.14);border-bottom:1px solid rgba(245,158,11,0.35);color:#fde68a;font:600 12px/1.4 system-ui,sans-serif;padding:7px 14px;text-align:center">PRÉVIA INTERATIVA PROPUS · TODOS OS INDICADORES OPERACIONAIS SÃO ILUSTRATIVOS DE EXEMPLO</div>
@@ -253,7 +388,7 @@ body::before {
 </div>
 <p class="scn-desc" id="scnDesc" aria-live="polite"></p>
 </section>
-<div class="tabs" role="tablist" aria-label="Frentes da expedição">
+<div class="pmacro-tabbar tabs" role="tablist" aria-label="Frentes da expedição">
 <button type="button" class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true"><span class="n">01</span>Consolidado Vega</button>
 <button type="button" class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><span class="n">02</span>Embalagem & Etiquetagem</button>
 <button type="button" class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><span class="n">03</span>Pátio & Pontes Rolantes</button>
@@ -353,6 +488,8 @@ body::before {
 </div>
 </section>
 <section class="panel" role="tabpanel" id="p4" aria-labelledby="t4" tabindex="0" hidden>
+<section id="transportadorasVega" aria-labelledby="ptTitle" tabindex="-1"></section>
+
 <div class="grid-2">
 <section class="card" aria-labelledby="d1">
 <header class="card-h"><span class="tag">Frente 04</span><h2 id="d1">Docas e baias de caminhões</h2><span class="cap">Toque para inspecionar</span></header>
@@ -1015,7 +1152,7 @@ tickBrasilia();setInterval(tickBrasilia,1000);
       if (c) c.click();
     } else if (k.tab) {
       var btn = document.querySelector(k.tab);
-      if (btn) btn.click();
+      if (btn) { window.propusMacroClick = true; try { btn.click(); } finally { window.propusMacroClick = false; } }
     }
     if (k.panel) target = document.querySelector(k.panel);
     if (k.scroll) { var s = document.querySelector(k.scroll); if (s) target = s; }
@@ -1024,8 +1161,9 @@ tickBrasilia();setInterval(tickBrasilia,1000);
       var nav = document.querySelector(k.nav || 'nav[role="tablist"], .tabs-nav, .tab-bar');
       var anchor = nav && nav.getBoundingClientRect().height ? nav : target;
       setTimeout(function(){
-        var y = anchor.getBoundingClientRect().top + window.pageYOffset - (k.offset || 8);
-        if (k.scroll && target !== anchor) y = target.getBoundingClientRect().top + window.pageYOffset - 90;
+        var off2 = window.propusTabOffset ? window.propusTabOffset() : 100;
+        var dest = k.scroll ? target : (k.panel && document.querySelector(k.panel) ? document.querySelector(k.panel) : target);
+        var y = dest.getBoundingClientRect().top + window.pageYOffset - off2;
         window.scrollTo({ top: Math.max(0, y), behavior: RM ? 'auto' : 'smooth' });
         if (k.scroll && target.focus) { try { target.focus({ preventScroll: true }); } catch(e){} }
       }, 40);
@@ -1117,5 +1255,174 @@ tickBrasilia();setInterval(tickBrasilia,1000);
   }
 })();
 </script>
+<script type="application/json" id="propus-transp-data">{"id": "cockpit-sankyu-vega", "tab": "#t4", "defaults": {"carriers": [{"name": "Figueiredo", "tons": 10500, "trucks": 14, "time": 34, "color": "#38bdf8"}, {"name": "Seka", "tons": 9750, "trucks": 13, "time": 31, "color": "#2dd4bf"}, {"name": "WOEU", "tons": 7500, "trucks": 10, "time": 39, "color": "#a78bfa"}, {"name": "ANR", "tons": 4500, "trucks": 6, "time": 47, "color": "#fbbf24"}, {"name": "Brasil Novo", "tons": 3000, "trucks": 4, "time": 43, "color": "#fb923c"}, {"name": "outras transportadoras", "tons": 2250, "trucks": 3, "time": 58, "color": "#f472b6"}], "transfers": {"norsul": 8, "internal": 16, "tonsPerTrip": 30}}}</script>
+<script id="propus-transp-v1-js">
+(function(){
+ var host=document.getElementById('transportadorasVega');
+ var cfgEl=document.getElementById('propus-transp-data');
+ if(!host||!cfgEl)return;
+ var cfg=JSON.parse(cfgEl.textContent);
+ var KEY='propus-transp-v1-'+cfg.id;
+ function copy(x){return JSON.parse(JSON.stringify(x))}
+ function valid(d){
+  if(!d||!Array.isArray(d.carriers)||d.carriers.length!==cfg.defaults.carriers.length)return false;
+  var ok=function(n){return typeof n==='number'&&isFinite(n)&&n>=0&&n<=100000000};
+  return d.carriers.every(function(c){return ok(c.tons)&&ok(c.trucks)&&ok(c.time)})&&d.transfers&&ok(d.transfers.norsul)&&ok(d.transfers.internal)&&ok(d.transfers.tonsPerTrip);
+ }
+ var data=copy(cfg.defaults);
+ try{var raw=JSON.parse(localStorage.getItem(KEY)||'null');if(valid(raw)){data.transfers=raw.transfers;data.carriers.forEach(function(c,i){c.tons=raw.carriers[i].tons;c.trucks=raw.carriers[i].trucks;c.time=raw.carriers[i].time})}}catch(e){}
+ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function f(n,d){return Number(n).toLocaleString('pt-BR',{minimumFractionDigits:d||0,maximumFractionDigits:d==null?0:d})}
+ function fn(n){return Number(n).toLocaleString('pt-BR',{maximumFractionDigits:1})}
+ function light(t){if(t<=40)return ['ok','No alvo'];if(t<=55)return ['warn','Atenção'];return ['crit','Crítico']}
+ var macro=document.createElement('button');
+ macro.type='button';macro.id='ptMacro';
+ var shell=document.querySelector('#propusMacro .pmacro-shell');
+ if(shell){var foot=shell.querySelector('.pmacro-foot');shell.insertBefore(macro,foot||null)}
+ host.innerHTML=
+ '<div class="pt-head"><div><div class="pt-kicker">Expedição de bobinas · ilustrativo</div><h2 id="ptTitle">Transportadoras da expedição</h2></div><button type="button" class="pt-btn" id="ptEdit" aria-expanded="false" aria-controls="ptEditor">Editar dados</button></div>'+
+ '<p class="pt-banner"><strong>Simulação ilustrativa.</strong> Volumes, caminhões, tempos e semáforos são fictícios e independentes dos demais indicadores deste painel; não avaliam as empresas.</p>'+
+ '<div id="ptContent"></div>'+
+ '<form class="pt-editor" id="ptEditor" hidden novalidate></form>'+
+ '<div id="ptBottom"></div>'+
+ '<p id="ptLive" class="pt-note" role="status" aria-live="polite"></p>';
+ var content=host.querySelector('#ptContent'),bottom=host.querySelector('#ptBottom'),form=host.querySelector('#ptEditor'),edit=host.querySelector('#ptEdit'),live=host.querySelector('#ptLive');
+
+ function render(){
+  var cs=data.carriers;
+  var tons=cs.reduce(function(a,c){return a+c.tons},0);
+  var trucks=cs.reduce(function(a,c){return a+c.trucks},0);
+  // Tempo médio ponderado pelos caminhões/dia.
+  var avg=trucks?cs.reduce(function(a,c){return a+c.time*c.trucks},0)/trucks:0;
+  var rows=cs.map(function(c,i){return {c:c,i:i,share:tons?c.tons/tons*100:0}}).sort(function(a,b){return b.c.tons-a.c.tons||a.i-b.i});
+  var h='<div class="pt-summary">'+
+   '<div class="pt-stat"><span>Volume mensal</span><b>'+fn(tons)+'<small>t</small></b></div>'+
+   '<div class="pt-stat"><span>Caminhões por dia</span><b>'+fn(trucks)+'</b></div>'+
+   '<div class="pt-stat"><span>Carregamento médio</span><b>'+(trucks?fn(avg):'—')+'<small>min</small></b></div>'+
+   '<div class="pt-stat"><span>Transferências Seka</span><b>'+fn(data.transfers.norsul+data.transfers.internal)+'<small>viagens/dia</small></b></div></div>';
+  h+='<div class="pt-layout"><div class="pt-box"><h3>Ranking por toneladas/mês</h3><div class="pt-tablewrap"><table role="table"><caption class="sr-only-pt" style="text-align:left;color:#c0ccda;font-size:12px;padding-bottom:6px">Dados ilustrativos · participação calculada sobre as toneladas</caption><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Transportadora</th><th role="columnheader" scope="col">Toneladas/mês</th><th role="columnheader" scope="col">Caminhões/dia</th><th role="columnheader" scope="col">Participação</th><th role="columnheader" scope="col">Carregamento médio</th><th role="columnheader" scope="col">Semáforo ilustrativo</th></tr></thead><tbody role="rowgroup">';
+  rows.forEach(function(r,n){var c=r.c,l=light(c.time);
+   h+='<tr role="row"><td role="cell"><span class="pt-name" style="--c:'+c.color+'"><span class="pt-rank">'+(n+1)+'.</span><i class="pt-dot" aria-hidden="true"></i>'+esc(c.name)+'</span></td>'+
+   '<td role="cell" data-label="t/mês">'+fn(c.tons)+'</td><td role="cell" data-label="Cam./dia">'+fn(c.trucks)+'</td><td role="cell" data-label="% total">'+f(r.share,1)+'%</td><td role="cell" data-label="Carga">'+fn(c.time)+' min</td><td role="cell" class="pt-status"><span class="pt-light" data-tone="'+l[0]+'">'+l[1]+'</span></td></tr>';
+  });
+  h+='</tbody><tfoot role="rowgroup"><tr role="row"><td role="cell">Total da expedição</td><td role="cell" data-label="t/mês">'+fn(tons)+'</td><td role="cell" data-label="Cam./dia">'+fn(trucks)+'</td><td role="cell" data-label="% total">'+(tons?'100':'0')+'%</td><td role="cell" data-label="Carga">'+(trucks?fn(avg)+' min':'—')+'</td><td role="cell" class="pt-status"></td></tr></tfoot></table></div><p class="pt-note">Semáforo ilustrativo pelo tempo médio de carregamento: até 40 min, no alvo; acima de 40 até 55 min, atenção; acima de 55 min, crítico. Média total ponderada pelos caminhões/dia.</p></div>';
+  var acc=0,segments='';
+  rows.forEach(function(r){if(r.share>0){segments+='<circle cx="60" cy="60" r="44" fill="none" stroke="'+r.c.color+'" stroke-width="17" pathLength="100" stroke-dasharray="'+r.share+' '+(100-r.share)+'" stroke-dashoffset="'+(-acc)+'" transform="rotate(-90 60 60)"><title>'+esc(r.c.name)+': '+f(r.share,1)+'%</title></circle>'}acc+=r.share});
+  h+='<div class="pt-box"><h3>Participação no volume expedido</h3><div class="pt-chart"><svg viewBox="0 0 120 120" role="img" aria-label="'+esc('Gráfico ilustrativo de participação: '+rows.map(function(r){return r.c.name+' '+f(r.share,1)+'%'}).join('; '))+'"><circle cx="60" cy="60" r="44" fill="none" stroke="#263445" stroke-width="17"/>'+segments+'<text x="60" y="59" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">'+fn(tons)+'</text><text x="60" y="72" text-anchor="middle" fill="#c0ccda" font-size="8">toneladas/mês</text></svg></div><ul class="pt-bars">';
+  rows.forEach(function(r){h+='<li><div class="pt-bar-label"><span><i class="pt-dot" style="--c:'+r.c.color+';margin-right:6px" aria-hidden="true"></i>'+esc(r.c.name)+'</span><b>'+f(r.share,1)+'%</b></div><div class="pt-track" aria-hidden="true"><div class="pt-fill" style="--c:'+r.c.color+';width:'+r.share+'%"></div></div></li>'});
+  h+='</ul></div></div>';
+  content.innerHTML=h;
+
+  var tr=data.transfers;
+  var b='<div class="pt-box pt-seka" id="transferenciasSeka"><h3>Transferências Seka</h3><div class="pt-flows">'+
+   '<div class="pt-flow"><div class="pt-flow-top"><span>Transferência externa</span><b>'+fn(tr.norsul)+' viagens/dia</b></div><div class="pt-route"><span class="pt-node">Norsul</span><span class="pt-arrow" role="img" aria-label="para"></span><span class="pt-node">Condomínio Vega</span></div><p>Estimativa ilustrativa: '+fn(tr.norsul*tr.tonsPerTrip)+' t/dia, com '+fn(tr.tonsPerTrip)+' t por viagem.</p></div>'+
+   '<div class="pt-flow"><div class="pt-flow-top"><span>Transferência interna</span><b>'+fn(tr.internal)+' viagens/dia</b></div><div class="pt-route"><span class="pt-node">Setor de origem</span><span class="pt-arrow" role="img" aria-label="para"></span><span class="pt-node">Outro setor do armazém</span></div><p>Movimentações da Seka dentro do armazém do Condomínio Vega.</p></div></div>'+
+   '<p class="pt-note">Simulação ilustrativa. As transferências da Seka são contabilizadas separadamente e não entram no ranking de expedição, para evitar contagem duplicada.</p></div>';
+  var base=45,goal=35,delta=avg-base;
+  b+='<div class="pt-box pt-kz"><h3>Evolução Kaizen · carregamento</h3><div class="pt-kzgrid">'+
+   '<div class="pt-stat"><span>Linha de base ilustrativa</span><b>'+base+'<small>min</small></b></div>'+
+   '<div class="pt-stat"><span>Média simulada atual</span><b>'+(trucks?fn(avg):'—')+'<small>min</small></b></div>'+
+   '<div class="pt-stat"><span>Meta ilustrativa</span><b>'+goal+'<small>min</small></b></div>'+
+   '<div class="pt-stat"><span>Variação sobre a base</span><b>'+(trucks?(delta>0?'+':'')+fn(delta):'—')+'<small>min</small></b></div></div>'+
+   '<p class="pt-note">Próximo ciclo sugerido: medir o tempo de espera e de amarração em cada doca, padronizar a preparação da carga e comparar os resultados semanalmente. Priorize as rotas com semáforo âmbar ou vermelho.</p></div>';
+  bottom.innerHTML=b;
+
+  macro.innerHTML='<span class="pt-mh"><span>Carretas carregadas hoje · '+fn(trucks)+' <small>· ilustrativo</small></span><small>Ver transportadoras →</small></span><span class="pt-mc">'+
+   cs.map(function(c){return '<span style="--c:'+c.color+'">'+esc(c.name)+'<b>'+fn(c.trucks)+'</b></span>'}).join('')+
+   '</span><span class="pt-mf">Transferências Seka (ilustrativo): Norsul → Condomínio Vega, '+fn(tr.norsul)+' viagens/dia · internas no armazém, '+fn(tr.internal)+' viagens/dia</span>';
+  macro.setAttribute('aria-label','Carretas carregadas hoje, dados ilustrativos: '+fn(trucks)+'. '+cs.map(function(c){return c.name+' '+fn(c.trucks)}).join(', ')+'. Seka: Norsul para Condomínio Vega '+fn(tr.norsul)+' viagens por dia; internas '+fn(tr.internal)+'. Abrir transportadoras da expedição.');
+ }
+
+ function field(id,label,value,integer){
+  return '<label for="'+id+'">'+label+'<input id="'+id+'" name="'+id+'" type="number" inputmode="'+(integer?'numeric':'decimal')+'" min="0" max="100000000" step="'+(integer?'1':'any')+'" required value="'+value+'" data-integer="'+(integer?'1':'0')+'"></label>';
+ }
+ function openEditor(){
+  var h='<h3>Editar simulação</h3><p>Os valores ficam salvos apenas neste navegador e neste cockpit.</p><div class="pt-editgrid">';
+  data.carriers.forEach(function(c,i){h+='<fieldset class="pt-editgroup"><legend>'+esc(c.name)+'</legend><div class="pt-fields">'+field('pt-t-'+i,'Toneladas/mês',c.tons,false)+field('pt-c-'+i,'Caminhões/dia',c.trucks,true)+field('pt-m-'+i,'Carregamento (min)',c.time,false)+'</div></fieldset>'});
+  h+='<fieldset class="pt-editgroup"><legend>Transferências Seka</legend><div class="pt-fields">'+field('pt-norsul','Norsul → Condomínio Vega (viagens/dia)',data.transfers.norsul,true)+field('pt-internal','Internas no armazém (viagens/dia)',data.transfers.internal,true)+field('pt-load','Toneladas por viagem Norsul',data.transfers.tonsPerTrip,false)+'</div></fieldset></div>';
+  h+='<p class="pt-error" id="ptError" role="alert"></p><div class="pt-actions"><button type="submit" class="pt-btn">Salvar alterações</button><button type="button" class="pt-btn" id="ptCancel">Cancelar</button><button type="button" class="pt-btn" id="ptReset">Restaurar simulação inicial</button></div>';
+  form.innerHTML=h;form.hidden=false;edit.setAttribute('aria-expanded','true');
+  form.querySelector('#ptCancel').addEventListener('click',function(){closeEditor()});
+  form.querySelector('#ptReset').addEventListener('click',function(){data=copy(cfg.defaults);try{localStorage.removeItem(KEY)}catch(e){}render();closeEditor();live.textContent='Simulação inicial restaurada.'});
+  var first=form.querySelector('input');if(first)first.focus({preventScroll:true});
+  form.scrollIntoView({block:'start',behavior:'auto'});
+  var off=window.propusTabOffset?window.propusTabOffset():100;
+  window.scrollTo({top:Math.max(0,scrollY+form.getBoundingClientRect().top-off),behavior:'auto'});
+ }
+ function closeEditor(){form.hidden=true;edit.setAttribute('aria-expanded','false');edit.focus({preventScroll:true})}
+ edit.addEventListener('click',function(){if(form.hidden)openEditor();else closeEditor()});
+ form.addEventListener('input',function(e){e.stopPropagation()});
+ form.addEventListener('change',function(e){e.stopPropagation()});
+ form.addEventListener('submit',function(e){
+  e.preventDefault();
+  var inputs=[].slice.call(form.querySelectorAll('input')),bad=null;
+  inputs.forEach(function(inp){var v=Number(inp.value);var invalid=inp.value.trim()===''||!isFinite(v)||v<0||v>100000000||(inp.getAttribute('data-integer')==='1'&&Math.floor(v)!==v);inp.setAttribute('aria-invalid',invalid?'true':'false');if(invalid&&!bad)bad=inp});
+  if(bad){form.querySelector('#ptError').textContent='Informe valores entre 0 e 100.000.000. Para caminhões e viagens, use números inteiros.';bad.focus();return}
+  var get=function(id){return Number(form.querySelector('#'+id).value)};
+  var next=copy(data);
+  next.carriers.forEach(function(c,i){c.tons=get('pt-t-'+i);c.trucks=get('pt-c-'+i);c.time=get('pt-m-'+i)});
+  next.transfers={norsul:get('pt-norsul'),internal:get('pt-internal'),tonsPerTrip:get('pt-load')};
+  data=next;
+  var saved=true;try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){saved=false}
+  render();closeEditor();live.textContent=saved?'Alterações salvas neste navegador.':'Dados atualizados, mas não foi possível salvá-los neste navegador.';
+ });
+ macro.addEventListener('click',function(){
+  var btn=document.querySelector(cfg.tab);
+  if(btn){window.propusMacroClick=true;try{btn.click()}finally{window.propusMacroClick=false}}
+  setTimeout(function(){
+   var off=window.propusTabOffset?window.propusTabOffset():100;
+   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+   window.scrollTo({top:Math.max(0,scrollY+host.getBoundingClientRect().top-off),behavior:rm?'auto':'smooth'});
+   host.focus({preventScroll:true});
+  },60);
+ });
+ render();
+})();
+</script>
+<script id="propus-tabscroll-v1">(function(){
+var TAB='[role=tab],.tab,.tab-btn';
+var first=[].slice.call(document.querySelectorAll(TAB)).filter(function(x){return !x.closest('#propusMacro')})[0];
+var nav=first&&first.closest('[role=tablist],nav,.tabs,.tabs-nav,.tab-bar');
+function byId(id){if(!id)return null;id=id.trim();if(id.charAt(0)==='#')id=id.slice(1);return id?document.getElementById(id):null}
+function visible(p){return !!p&&!p.hidden&&p.getClientRects().length>0&&getComputedStyle(p).visibility!=='hidden'}
+function resolve(t){
+ var ids=[t.getAttribute('aria-controls'),t.getAttribute('data-target'),t.getAttribute('href')];
+ var v=t.getAttribute('data-tab');
+ if(v)ids.push(v,'panel-'+v,'tab-'+v,'p-'+v);
+ for(var i=0;i<ids.length;i++){var p=byId(ids[i]);if(p)return p}
+ var c=[].slice.call(document.querySelectorAll('[role=tabpanel],.panel,.tab-panel')).filter(visible);
+ return c.filter(function(x){return x.classList.contains('active')})[0]||c[0]||null;
+}
+var mobile=window.matchMedia?matchMedia('(max-width: 760px)'):null;
+var pinned=[].slice.call(document.querySelectorAll('body header,.topbar')).filter(function(h){var c=getComputedStyle(h);return (c.position==='sticky'||c.position==='fixed')&&!(nav&&(h===nav||nav.contains(h)))});
+function syncHeaders(){pinned.forEach(function(h){h.classList.toggle('pmacro-header-unpinned',!!(mobile&&mobile.matches))})}
+function headers(){syncHeaders();return [].slice.call(document.querySelectorAll('body header,.topbar')).filter(function(h){var c=getComputedStyle(h);return (c.position==='sticky'||c.position==='fixed')&&h.getBoundingClientRect().height>0&&!(nav&&(h===nav||nav.contains(h)))})}
+function headerBottom(){var b=0;headers().forEach(function(h){if(nav&&h.contains(nav))return;var c=getComputedStyle(h);var top=parseFloat(c.top)||0;b=Math.max(b,top+h.getBoundingClientRect().height)});return b}
+function update(){if(nav)nav.style.setProperty('--ptab-top',Math.round(headerBottom())+'px');document.documentElement.style.setProperty('--ptab-off',Math.round(offset())+'px')}
+function offset(){var o=headerBottom();if(nav){var c=getComputedStyle(nav);if(c.position==='sticky'||c.position==='fixed')o+=nav.getBoundingClientRect().height}return o+12}
+function go(p){if(!p)return;update();var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;var r=p.getBoundingClientRect();window.scrollTo({top:Math.max(0,scrollY+r.top-offset()),behavior:rm?'auto':'smooth'});try{p.focus({preventScroll:true})}catch(_){}}
+window.propusTabOffset=offset;
+document.addEventListener('click',function(e){
+ if(window.propusMacroClick)return;
+ var el=e.target&&e.target.closest?e.target:null;if(!el)return;
+ var t=el.closest(TAB);if(!t||t.closest('#propusMacro'))return;
+ setTimeout(function(){var p=resolve(t);go(p);
+   if(nav&&nav.contains(t)&&nav.scrollWidth>nav.clientWidth){var nr=nav.getBoundingClientRect(),tr=t.getBoundingClientRect();if(tr.left<nr.left||tr.right>nr.right)nav.scrollLeft+=tr.left-nr.left-(nav.clientWidth-tr.width)/2;}
+ },60);
+},false);
+if(nav)[].slice.call(nav.querySelectorAll(TAB)).forEach(function(t){var p=resolve(t);if(p)p.classList.add('pmacro-tabpanel')});
+var lastActive=null;
+function revealActive(){
+ if(!nav||nav.scrollWidth<=nav.clientWidth+1)return;
+ var a=nav.querySelector('[role=tab][aria-selected=true]')||nav.querySelector('.tab.active,.tab-btn.active');
+ if(!a)return;
+ var nr=nav.getBoundingClientRect(),ar=a.getBoundingClientRect();
+ if(ar.left<nr.left+2||ar.right>nr.right-2)nav.scrollLeft+=ar.left-nr.left-(nav.clientWidth-ar.width)/2;
+ lastActive=a;
+}
+if(nav&&window.MutationObserver){new MutationObserver(function(){revealActive()}).observe(nav,{subtree:true,attributes:true,attributeFilter:['class','aria-selected']})}
+update();window.addEventListener('resize',update);window.addEventListener('load',update);
+if(window.ResizeObserver)headers().forEach(function(h){new ResizeObserver(update).observe(h)});
+})();</script>
 </body>
 </html>
