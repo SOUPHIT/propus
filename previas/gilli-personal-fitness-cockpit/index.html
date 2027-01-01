@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
+  <meta name="copyright" content="© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98">
+  <title>Cockpit de Gestão · Gilli Personal Fitness (Protótipo Demonstrativo)</title>
+  <meta name="description" content="Cockpit operacional mobile-first para gestão de academia: alunos ativos, frequência, evasão, renovações, agenda de personal e receitas de planos, lanchonete e sucos (dados de exemplo).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/logo-gilli.svg" type="image/svg+xml">
+  <style>
+    :root{
+      --bg:#060B0A;--bg-deep:#040807;--s1:#0D1715;--s2:#13221F;--s3:#1A2D29;
+      --border:rgba(155,181,172,.16);--border-s:rgba(52,211,153,.36);
+      --text:#F2F7F5;--muted:#A9C0B8;--dim:#7A948B;
+      --accent:#10B981;--bright:#34D399;--amber:#F59E0B;--amber-s:#FCD34D;--coral:#FB7185;--sky:#38BDF8;
+      --r:16px;--rs:11px;--max:1240px;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+    body{margin:0;background:var(--bg);color:var(--text);font-size:15px;line-height:1.55;overflow-x:clip;position:relative}
+    button,input,select{font:inherit;color:inherit}
+    a{color:inherit;text-decoration:none}
+    :focus-visible{outline:2px solid var(--bright);outline-offset:2px;border-radius:6px}
+    body::before{
+      content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+      background-image:radial-gradient(circle at 1px 1px,rgba(155,181,172,.07) 1px,transparent 0),linear-gradient(180deg,#050908 0%,#0A1513 55%,#060B0A 100%);
+      background-size:22px 22px,100% 100%;
+    }
+    .aura{
+      position:fixed;inset:-20%;z-index:-1;pointer-events:none;opacity:.5;
+      background:radial-gradient(38% 36% at 15% 15%,rgba(16,185,129,.22),transparent 70%),radial-gradient(34% 34% at 86% 24%,rgba(245,158,11,.13),transparent 72%);
+      animation:auraMove 24s ease-in-out infinite alternate;will-change:transform,opacity;
+    }
+    @keyframes auraMove{0%{transform:translate3d(-2%,-1%,0)}100%{transform:translate3d(2%,2%,0)}}
+    .demo-banner{
+      background:linear-gradient(90deg,rgba(245,158,11,.18),rgba(16,185,129,.16));
+      border-bottom:1px solid rgba(245,158,11,.35);padding:.55rem 1rem;text-align:center;
+      font-size:.82rem;color:var(--amber-s);font-weight:600;
+    }
+    .topbar{
+      position:sticky;top:0;z-index:80;background:rgba(6,11,10,.88);backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--border);
+    }
+    .wrap{width:min(var(--max),calc(100% - 1.5rem));margin-inline:auto}
+    .top-inner{display:flex;align-items:center;justify-content:space-between;gap:.85rem;padding:.65rem 0;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:.65rem}
+    .brand img{height:38px;width:auto}
+    .badge{display:inline-flex;align-items:center;gap:.35rem;padding:.24rem .62rem;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:600;letter-spacing:.04em}
+    .b-green{background:rgba(16,185,129,.16);color:var(--bright);border:1px solid rgba(52,211,153,.32)}
+    .b-amber{background:rgba(245,158,11,.16);color:var(--amber-s);border:1px solid rgba(245,158,11,.35)}
+    .b-coral{background:rgba(251,113,133,.15);color:#FDA4AF;border:1px solid rgba(251,113,133,.35)}
+    .b-sky{background:rgba(56,189,248,.14);color:#7DD3FC;border:1px solid rgba(56,189,248,.3)}
+
+    .tabs{display:flex;gap:.45rem;overflow-x:auto;padding:.5rem 0 .75rem;scrollbar-width:none}
+    .tabs::-webkit-scrollbar{display:none}
+    .tab{
+      padding:.58rem 1rem;border-radius:999px;background:var(--s1);border:1px solid var(--border);
+      font-size:.86rem;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .18s;
+    }
+    .tab:hover{border-color:var(--bright);color:var(--text)}
+    .tab.active{background:linear-gradient(135deg,var(--accent),#059669);color:#03150E;border-color:transparent}
+
+    main{padding:1.25rem 0 3rem}
+    .view{display:none}
+    .view.active{display:block}
+
+    .kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.95rem;margin-bottom:1.25rem}
+    .card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:1.15rem;min-width:0;overflow-wrap:anywhere}
+    .card-hl{border-color:var(--border-s);background:linear-gradient(180deg,rgba(16,32,28,.9),rgba(13,23,21,.96))}
+    .kpi-label{font-family:'JetBrains Mono',monospace;font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);display:flex;justify-content:space-between;gap:.4rem}
+    .kpi-val{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.45rem,2.2vw,2rem);font-weight:700;font-variant-numeric:tabular-nums;margin:.35rem 0 .2rem}
+    .kpi-sub{font-size:.83rem;color:var(--muted)}
+
+    .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-bottom:1.15rem}
+    h2{font-family:'Space Grotesk',sans-serif;font-size:1.25rem;margin:0 0 .8rem;letter-spacing:-.01em}
+    h3{font-family:'Space Grotesk',sans-serif;font-size:1.02rem;margin:0 0 .45rem}
+
+    .alert-list{display:grid;gap:.75rem}
+    .alert-item{
+      padding:.9rem 1rem;border-radius:var(--rs);background:var(--s2);border:1px solid var(--border);
+      display:flex;justify-content:space-between;align-items:center;gap:.85rem;flex-wrap:wrap;
+    }
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.55rem .95rem;
+      border-radius:999px;font-weight:600;font-size:.84rem;border:1px solid var(--border-s);
+      background:rgba(16,185,129,.16);color:var(--bright);cursor:pointer;transition:all .18s;
+    }
+    .btn:hover{background:var(--accent);color:#03150E}
+    .btn-ghost{background:var(--s2);color:var(--text);border-color:var(--border)}
+    .btn-ghost:hover{border-color:var(--bright);background:var(--s3);color:var(--text)}
+
+    .filter-bar{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-bottom:1rem}
+    .search-in{
+      flex:1 1 220px;padding:.6rem .9rem;border-radius:999px;background:var(--bg-deep);
+      border:1px solid var(--border);color:var(--text);font-size:.9rem;
+    }
+    .chip{padding:.45rem .85rem;border-radius:999px;background:var(--s2);border:1px solid var(--border);font-size:.82rem;color:var(--muted);cursor:pointer}
+    .chip.active{background:rgba(16,185,129,.2);border-color:var(--accent);color:var(--text);font-weight:600}
+
+    .member-list{display:grid;gap:.7rem}
+    .member-row{
+      padding:.9rem 1rem;border-radius:var(--rs);background:var(--s2);border:1px solid var(--border);
+      display:flex;justify-content:space-between;align-items:center;gap:.85rem;flex-wrap:wrap;
+    }
+    .slot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
+    .slot-card{padding:.95rem;border-radius:var(--rs);background:var(--s2);border:1px solid var(--border);display:flex;flex-direction:column;gap:.45rem}
+    .bar-row{margin-bottom:.85rem}
+    .bar-head{display:flex;justify-content:space-between;font-size:.88rem;margin-bottom:.3rem}
+    .bar-track{height:10px;border-radius:999px;background:var(--bg-deep);overflow:hidden;border:1px solid var(--border)}
+    .bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--bright))}
+    .bar-fill.amber{background:linear-gradient(90deg,#D97706,var(--amber-s))}
+    .bar-fill.sky{background:linear-gradient(90deg,#0284C7,var(--sky))}
+
+    .sim-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:.85rem 0}
+    input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
+    .toast{
+      position:fixed;bottom:1rem;right:1rem;z-index:150;background:var(--s3);border:1px solid var(--border-s);
+      color:var(--text);padding:.8rem 1.1rem;border-radius:var(--rs);box-shadow:0 16px 36px rgba(0,0,0,.5);
+      display:none;max-width:340px;font-size:.88rem;
+    }
+    .toast.show{display:block}
+
+    footer{border-top:1px solid var(--border);background:var(--bg-deep);padding:1.6rem 0;font-size:.8rem;color:var(--dim)}
+    .f-flex{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem}
+
+    @media (max-width:900px){.kpi-grid,.grid-2,.slot-grid,.sim-row{grid-template-columns:1fr}}
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+  </style>
+<!-- propus-shield-v1 -->
+<style id="propus-shield-v1-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable],[contenteditable] *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EPR%C3%89VIA EXCLUSIVA %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important;display:block!important}@media print{body>*{display:none!important}body::before{content:"PRÉVIA EXCLUSIVA PROTEGIDA · © 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida."!important;display:block!important;position:static!important;inset:auto!important;opacity:1!important;background:none!important;padding:48px;font:600 16px/1.6 system-ui,sans-serif;color:#111;text-align:center}}</style>
+</head>
+<body>
+<div class="propus-shield-wm" aria-hidden="true"></div>
+<div class="aura" aria-hidden="true"></div>
+
+<div class="demo-banner">PROTÓTIPO DEMONSTRATIVO · TODOS OS NÚMEROS, NOMES DE ALUNOS E RECEITAS ABAIXO SÃO DADOS DE EXEMPLO PARA VALIDAÇÃO VISUAL</div>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="top-inner">
+      <div class="brand">
+        <img src="assets/logo-gilli.svg" alt="Gilli Personal Fitness" width="160" height="38">
+        <span class="badge b-amber">COCKPIT EXEMPLO</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:.55rem;flex-wrap:wrap">
+        <span class="badge b-green">Celular Primeiro · 1 Tela</span>
+        <a class="btn btn-ghost" href="../gilli-personal-fitness/">Ver Site da Academia</a>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Telas do Cockpit">
+      <button type="button" class="tab active" data-view="home" role="tab" aria-selected="true">1. Visão Geral</button>
+      <button type="button" class="tab" data-view="alunos" role="tab" aria-selected="false">2. Alunos &amp; Retenção</button>
+      <button type="button" class="tab" data-view="agenda" role="tab" aria-selected="false">3. Agenda Personal</button>
+      <button type="button" class="tab" data-view="financeiro" role="tab" aria-selected="false">4. Receitas &amp; Lanchonete</button>
+      <button type="button" class="tab" data-view="acoes" role="tab" aria-selected="false">5. Ações &amp; Integração</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- VIEW 1: VISAO GERAL -->
+  <section class="view active" id="view-home">
+    <div class="kpi-grid">
+      <div class="card card-hl">
+        <div class="kpi-label"><span>Alunos Ativos (Exemplo)</span><span class="badge b-green">+6 no mês</span></div>
+        <div class="kpi-val" id="kpiAtivos">118</div>
+        <div class="kpi-sub">84 planos diretos · 22 Wellhub · 12 Personal</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label"><span>Frequência Média (Exemplo)</span><span class="badge b-sky">Meta 3,2x</span></div>
+        <div class="kpi-val">3,4x/sem</div>
+        <div class="kpi-sub">Pico nos turnos 07h–09h e 18h–20h</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label"><span>Risco de Evasão (Exemplo)</span><span class="badge b-coral">Ação hoje</span></div>
+        <div class="kpi-val" id="kpiRisco">7 alunos</div>
+        <div class="kpi-sub">Mais de 8 dias sem check-in registrado</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label"><span>Renovações · 7 dias (Exemplo)</span><span class="badge b-amber">R$ 2.340</span></div>
+        <div class="kpi-val">11 planos</div>
+        <div class="kpi-sub">7 mensais · 4 trimestrais vencendo</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label"><span>Receita Planos + Personal (Exemplo)</span><span class="badge b-green">89% meta</span></div>
+        <div class="kpi-val">R$ 22.850</div>
+        <div class="kpi-sub">Inclui repasse estimado Wellhub</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label"><span>Lanchonete, Sucos &amp; Artigos (Exemplo)</span><span class="badge b-amber">Margem alta</span></div>
+        <div class="kpi-val">R$ 3.640</div>
+        <div class="kpi-sub">Sucos naturais, shakes pós-treino e acessórios</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Alertas Prioritários do Dia (Exemplo)</h2>
+        <div class="alert-list" id="alertList"></div>
+      </div>
+      <div class="card">
+        <h2>Pulso Rápido da Operação (Exemplo)</h2>
+        <p style="color:var(--muted);margin:0 0 1rem;font-size:.9rem">Indicadores desenhados para a gestora bater o olho pelo celular em 20 segundos e decidir o que fazer primeiro:</p>
+        <div class="bar-row">
+          <div class="bar-head"><span>Ocupação Agenda Personal (Hoje)</span><strong>83% (10/12 horários)</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="width:83%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>Retenção 90 dias (Exemplo)</span><strong>86% (Meta 85%)</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="width:86%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>Conversão Aula Experimental → Matrícula</span><strong>64% (9 de 14)</strong></div>
+          <div class="bar-track"><div class="bar-fill amber" style="width:64%"></div></div>
+        </div>
+        <div class="bar-row" style="margin-bottom:0">
+          <div class="bar-head"><span>Meta Lanchonete &amp; Sucos (Mês)</span><strong>76% (R$ 3.640 / R$ 4.800)</strong></div>
+          <div class="bar-track"><div class="bar-fill sky" style="width:76%"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: ALUNOS & RETENCAO -->
+  <section class="view" id="view-alunos">
+    <div class="card">
+      <h2>Gestão de Alunos, Frequência &amp; Risco de Evasão (Dados de Exemplo)</h2>
+      <div class="filter-bar">
+        <input type="search" class="search-in" id="memberSearch" placeholder="Buscar aluno fictício por nome ou plano...">
+        <button type="button" class="chip active" data-mf="todos">Todos</button>
+        <button type="button" class="chip" data-mf="risco">Risco de evasão</button>
+        <button type="button" class="chip" data-mf="renovacao">Renovação 7d</button>
+        <button type="button" class="chip" data-mf="personal">Personal</button>
+        <button type="button" class="chip" data-mf="wellhub">Wellhub</button>
+      </div>
+      <div class="member-list" id="memberList"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: AGENDA PERSONAL -->
+  <section class="view" id="view-agenda">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:1rem">
+        <div>
+          <h2 style="margin-bottom:.2rem">Agenda de Personal Trainer · Hoje (Exemplo)</h2>
+          <span style="font-size:.85rem;color:var(--muted)">Toque em um horário para confirmar presença ou simular encaixe de aluno.</span>
+        </div>
+        <div style="display:flex;gap:.45rem">
+          <button type="button" class="chip active" data-tf="Todos">Todos turnos</button>
+          <button type="button" class="chip" data-tf="Manhã">Manhã</button>
+          <button type="button" class="chip" data-tf="Tarde">Tarde</button>
+          <button type="button" class="chip" data-tf="Noite">Noite</button>
+        </div>
+      </div>
+      <div class="slot-grid" id="slotGrid"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: FINANCEIRO & LANCHONETE -->
+  <section class="view" id="view-financeiro">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Composição da Receita Mensal (Exemplo)</h2>
+        <p style="color:var(--muted);font-size:.88rem;margin:0 0 1rem">Total demonstrativo: <strong>R$ 26.490/mês</strong> somando musculação, personal, Wellhub, lanchonete/sucos e artigos esportivos.</p>
+        <div class="bar-row"><div class="bar-head"><span>Planos Recorrentes (Direto)</span><strong>R$ 13.440 (50,7%)</strong></div><div class="bar-track"><div class="bar-fill" style="width:51%"></div></div></div>
+        <div class="bar-row"><div class="bar-head"><span>Pacotes Personal Trainer</span><strong>R$ 6.850 (25,9%)</strong></div><div class="bar-track"><div class="bar-fill" style="width:26%"></div></div></div>
+        <div class="bar-row"><div class="bar-head"><span>Repasse Wellhub</span><strong>R$ 2.560 (9,7%)</strong></div><div class="bar-track"><div class="bar-fill sky" style="width:10%"></div></div></div>
+        <div class="bar-row"><div class="bar-head"><span>Lanchonete &amp; Sucos Naturais</span><strong>R$ 2.490 (9,4%)</strong></div><div class="bar-track"><div class="bar-fill amber" style="width:9.5%"></div></div></div>
+        <div class="bar-row" style="margin-bottom:0"><div class="bar-head"><span>Artigos Esportivos &amp; Acessórios</span><strong>R$ 1.150 (4,3%)</strong></div><div class="bar-track"><div class="bar-fill amber" style="width:4.5%"></div></div></div>
+      </div>
+
+      <div class="card card-hl">
+        <h2>Simulador de Ganho por Retenção + Sucos (Exemplo)</h2>
+        <p style="color:var(--muted);font-size:.88rem;margin:0 0 .9rem">Simule o impacto mensal de recuperar alunos em risco e aumentar o consumo na lanchonete/sucos:</p>
+        <div class="sim-row">
+          <div>
+            <label style="font-size:.84rem;display:block;margin-bottom:.35rem">Alunos retidos a mais/mês: <strong id="simRetVal">4</strong></label>
+            <input type="range" id="simRet" min="0" max="15" value="4">
+          </div>
+          <div>
+            <label style="font-size:.84rem;display:block;margin-bottom:.35rem">Sucos/shakes extras por dia: <strong id="simSucVal">8</strong></label>
+            <input type="range" id="simSuc" min="0" max="25" value="8">
+          </div>
+        </div>
+        <div style="padding:1rem;border-radius:var(--rs);background:var(--bg-deep);border:1px solid var(--border-s);margin-top:.5rem">
+          <div style="font-size:.8rem;color:var(--dim);font-family:'JetBrains Mono',monospace;text-transform:uppercase">Incremento mensal estimado (exemplo)</div>
+          <div id="simTotal" style="font-family:'Space Grotesk',sans-serif;font-size:1.85rem;font-weight:700;color:var(--bright);font-variant-numeric:tabular-nums;margin:.2rem 0">+ R$ 3.440 / mês</div>
+          <div style="font-size:.82rem;color:var(--muted)">Premissa demonstrativa: ticket médio plano R$ 160 + R$ 14/suco em 25 dias úteis. Valores reais são ajustados com a proprietária.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 5: ACOES & INTEGRACAO -->
+  <section class="view" id="view-acoes">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Fluxo de Implantação Real (Sem Invenção)</h2>
+        <ol style="color:var(--muted);padding-left:1.15rem;display:grid;gap:.55rem;font-size:.92rem;margin:0">
+          <li><strong>Diagnóstico de dados atuais:</strong> conectar planilha de alunos, sistema de catraca/check-in ou exportação CSV autorizada.</li>
+          <li><strong>Regras de alerta sob medida:</strong> definir quantos dias sem treino disparam aviso de acolhimento (ex.: 7 ou 10 dias).</li>
+          <li><strong>Segurança &amp; LGPD:</strong> acesso com senha por função (proprietária vs. recepção), sem expor dados sensíveis em tela pública.</li>
+          <li><strong>Supervisão humana:</strong> nenhuma cobrança ou mensagem sai automaticamente sem confirmação da gestora.</li>
+        </ol>
+      </div>
+      <div class="card card-hl">
+        <h2>Ações Rápidas Simuladas (Exemplo)</h2>
+        <div class="alert-list">
+          <div class="alert-item">
+            <div><strong>Gerar lista de alunos sem treino (8+ dias)</strong><div style="font-size:.82rem;color:var(--muted)">Prepara rascunho de mensagem acolhedora — envio sempre manual</div></div>
+            <button type="button" class="btn" data-toast="Lista demonstrativa de 7 alunos preparada para revisão manual.">Preparar lista</button>
+          </div>
+          <div class="alert-item">
+            <div><strong>Conferir estoque mínimo de polpas e whey</strong><div style="font-size:.82rem;color:var(--muted)">Sinaliza itens críticos da lanchonete antes do pico da noite</div></div>
+            <button type="button" class="btn" data-toast="Checklist demonstrativo de estoque aberto (2 itens em atenção).">Abrir checklist</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer>
+  <div class="wrap f-flex">
+    <span>Propus · Ricardo Rückert — Engenharia de Prompt e Inteligência Artificial Especializada · propus.ia.br · WhatsApp (47) 99172-2080</span>
+    <span>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida · Protótipo com dados de exemplo</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const ALERTS = [
+    { id: 1, tag: "EVASÃO", cls: "b-coral", title: "3 alunos de plano mensal há 10+ dias sem check-in (Exemplo)", sub: "Ação sugerida: mensagem curta de acolhimento pelo WhatsApp.", done: false },
+    { id: 2, tag: "RENOVAÇÃO", cls: "b-amber", title: "4 planos vencem nos próximos 3 dias · R$ 890 (Exemplo)", sub: "Lembrete amigável reduz atraso e churn involuntário.", done: false },
+    { id: 3, tag: "LANCHONETE", cls: "b-sky", title: "Estoque baixo de suco verde e whey sachê (Exemplo)", sub: "Repor antes do pico das 18h para não perder venda pós-treino.", done: false }
+  ];
+  const MEMBERS = [
+    { name: "Camila S. (Exemplo)", plan: "Mensal Direto", freq: "0x últimos 11d", tag: "risco", status: "Risco de evasão", cls: "b-coral" },
+    { name: "Marcos T. (Exemplo)", plan: "Personal 3x/sem", freq: "3x/sem", tag: "personal", status: "Ativo · Em dia", cls: "b-green" },
+    { name: "Juliana R. (Exemplo)", plan: "Trimestral", freq: "4x/sem", tag: "renovacao", status: "Vence em 3 dias", cls: "b-amber" },
+    { name: "Rafael M. (Exemplo)", plan: "Wellhub", freq: "3x/sem", tag: "wellhub", status: "Check-in regular", cls: "b-sky" },
+    { name: "Patrícia L. (Exemplo)", plan: "Mensal Direto", freq: "0x últimos 9d", tag: "risco", status: "Risco de evasão", cls: "b-coral" },
+    { name: "Diego F. (Exemplo)", plan: "Personal 2x/sem", freq: "2x/sem", tag: "personal", status: "Vence em 5 dias", cls: "b-amber" }
+  ];
+  const SLOTS = [
+    { time: "07:00", shift: "Manhã", student: "Marcos T. (Exemplo)", focus: "Força Superiores", ok: true },
+    { time: "08:00", shift: "Manhã", student: "Horário livre (Exemplo)", focus: "Disponível para encaixe", ok: false },
+    { time: "10:00", shift: "Manhã", student: "Beatriz N. (Exemplo)", focus: "Mobilidade + Core", ok: true },
+    { time: "15:00", shift: "Tarde", student: "Diego F. (Exemplo)", focus: "Inferiores", ok: true },
+    { time: "17:00", shift: "Tarde", student: "Horário livre (Exemplo)", focus: "Aula experimental", ok: false },
+    { time: "19:00", shift: "Noite", student: "Aline C. (Exemplo)", focus: "Condicionamento", ok: true }
+  ];
+
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 3200);
+  }
+
+  // Tabs
+  document.querySelectorAll(".tab").forEach(function(t){
+    t.addEventListener("click", function(){
+      const v = t.getAttribute("data-view");
+      document.querySelectorAll(".tab").forEach(function(x){ x.classList.remove("active"); x.setAttribute("aria-selected","false"); });
+      t.classList.add("active"); t.setAttribute("aria-selected","true");
+      document.querySelectorAll(".view").forEach(function(sec){ sec.classList.toggle("active", sec.id === "view-" + v); });
+    });
+  });
+
+  // Render Alerts
+  function renderAlerts(){
+    const box = document.getElementById("alertList");
+    box.innerHTML = "";
+    ALERTS.forEach(function(a){
+      const d = document.createElement("div");
+      d.className = "alert-item";
+      d.innerHTML = "<div><span class='badge " + a.cls + "'>" + a.tag + "</span><strong style='display:block;margin-top:.35rem'>" + a.title + "</strong><span style='font-size:.82rem;color:var(--muted)'>" + a.sub + "</span></div>";
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = a.done ? "btn btn-ghost" : "btn";
+      b.textContent = a.done ? "Tratado" : "Marcar ação";
+      b.addEventListener("click", function(){
+        a.done = !a.done;
+        renderAlerts();
+        showToast(a.done ? "Ação registrada no protótipo." : "Alerta reaberto no protótipo.");
+      });
+      d.appendChild(b);
+      box.appendChild(d);
+    });
+  }
+  renderAlerts();
+
+  // Render Members
+  let mFilter = "todos";
+  function renderMembers(){
+    const q = (document.getElementById("memberSearch").value || "").toLowerCase();
+    const box = document.getElementById("memberList");
+    box.innerHTML = "";
+    const filtered = MEMBERS.filter(function(m){
+      const okF = mFilter === "todos" || m.tag === mFilter || (mFilter === "renovacao" && m.status.indexOf("Vence") >= 0);
+      const okQ = !q || m.name.toLowerCase().indexOf(q) >= 0 || m.plan.toLowerCase().indexOf(q) >= 0;
+      return okF && okQ;
+    });
+    if (!filtered.length) { box.innerHTML = "<p style='color:var(--muted)'>Nenhum aluno de exemplo encontrado para esse filtro.</p>"; return; }
+    filtered.forEach(function(m){
+      const r = document.createElement("div");
+      r.className = "member-row";
+      r.innerHTML = "<div><strong>" + m.name + "</strong><div style='font-size:.82rem;color:var(--muted)'>" + m.plan + " · Frequência: " + m.freq + "</div></div><div style='display:flex;align-items:center;gap:.55rem;flex-wrap:wrap'><span class='badge " + m.cls + "'>" + m.status + "</span></div>";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn-ghost";
+      btn.textContent = "Registrar check-in";
+      btn.addEventListener("click", function(){ showToast("Check-in demonstrativo registrado para " + m.name + "."); });
+      r.lastChild.appendChild(btn);
+      box.appendChild(r);
+    });
+  }
+  document.querySelectorAll("[data-mf]").forEach(function(c){
+    c.addEventListener("click", function(){
+      document.querySelectorAll("[data-mf]").forEach(function(x){ x.classList.remove("active"); });
+      c.classList.add("active");
+      mFilter = c.getAttribute("data-mf");
+      renderMembers();
+    });
+  });
+  document.getElementById("memberSearch").addEventListener("input", renderMembers);
+  renderMembers();
+
+  // Render Agenda
+  let tFilter = "Todos";
+  function renderSlots(){
+    const box = document.getElementById("slotGrid");
+    box.innerHTML = "";
+    SLOTS.filter(function(s){ return tFilter === "Todos" || s.shift === tFilter; }).forEach(function(s){
+      const c = document.createElement("div");
+      c.className = "slot-card";
+      c.innerHTML = "<div style='display:flex;justify-content:space-between;align-items:center'><strong>" + s.time + " · " + s.shift + "</strong><span class='badge " + (s.ok ? "b-green" : "b-amber") + "'>" + (s.ok ? "Confirmado" : "Livre") + "</span></div><div>" + s.student + "</div><div style='font-size:.82rem;color:var(--muted)'>" + s.focus + "</div>";
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn btn-ghost";
+      b.textContent = s.ok ? "Concluir sessão" : "Simular encaixe";
+      b.addEventListener("click", function(){
+        s.ok = !s.ok;
+        s.student = s.ok ? "Aluno Encaixe (Exemplo)" : "Horário livre (Exemplo)";
+        renderSlots();
+        showToast("Agenda demonstrativa atualizada às " + s.time + ".");
+      });
+      c.appendChild(b);
+      box.appendChild(c);
+    });
+  }
+  document.querySelectorAll("[data-tf]").forEach(function(c){
+    c.addEventListener("click", function(){
+      document.querySelectorAll("[data-tf]").forEach(function(x){ x.classList.remove("active"); });
+      c.classList.add("active");
+      tFilter = c.getAttribute("data-tf");
+      renderSlots();
+    });
+  });
+  renderSlots();
+
+  // Simulador Financeiro
+  function renderSim(){
+    const ret = Number(document.getElementById("simRet").value);
+    const suc = Number(document.getElementById("simSuc").value);
+    document.getElementById("simRetVal").textContent = ret;
+    document.getElementById("simSucVal").textContent = suc;
+    const total = (ret * 160) + (suc * 14 * 25);
+    document.getElementById("simTotal").textContent = "+ R$ " + total.toLocaleString("pt-BR") + " / mês";
+  }
+  document.getElementById("simRet").addEventListener("input", renderSim);
+  document.getElementById("simSuc").addEventListener("input", renderSim);
+  renderSim();
+
+  document.querySelectorAll("[data-toast]").forEach(function(b){
+    b.addEventListener("click", function(){ showToast(b.getAttribute("data-toast")); });
+  });
+})();
+</script>
+<script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
+</body>
+</html>
