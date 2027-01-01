@@ -68,7 +68,44 @@ footer{border-top:1px solid var(--bdr);padding:26px 0 42px;margin-top:24px;color
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:9999;padding:18px}
 .modal{background:#0f1826;border:1px solid var(--bdr);border-radius:16px;max-width:520px;width:100%;padding:22px;color:#fff}
 @media(max-width:900px){.hero,.kpis,.grid2,.sim-grid{grid-template-columns:1fr}.hero-img img{height:240px}.links{display:none}}
-</style></head><body>
+</style><!-- propus-shield-v1 -->
+<style id="propus-shield-v1-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable],[contenteditable] *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EPR%C3%89VIA EXCLUSIVA %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important;display:block!important}@media print{body>*{display:none!important}body::before{content:"PRÉVIA EXCLUSIVA PROTEGIDA · © 2027 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida."!important;display:block!important;position:static!important;inset:auto!important;opacity:1!important;background:none!important;padding:48px;font:600 16px/1.6 system-ui,sans-serif;color:#111;text-align:center}}</style>
+
+<style id="propus-vega-motion-v3-css">
+/* propus-vega-motion-v3-css */
+:root { --vega-grain-opacity: 0.032; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--vega-grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+#vegaMotionCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.92;
+  transition: opacity 0.4s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  body, body::before { animation: none !important; }
+  #vegaMotionCanvas, #nicheBgCanvas { display: none !important; }
+}
+@media print {
+  #vegaMotionCanvas, #nicheBgCanvas { display: none !important; }
+}
+</style>
+</head><body>
+  <canvas id="vegaMotionCanvas" data-mode="grsa" data-theme="dark" data-accent="#d97706" data-accent2="#22c55e" aria-hidden="true"></canvas>
+  <div class="propus-shield-wm" aria-hidden="true"></div>
+  
 <canvas id="nicheBgCanvas" aria-hidden="true"></canvas>
 <div class="propus-wm" aria-hidden="true"></div>
 <div class="print-block"><h2>Prévia protegida — Propus</h2><p>Material exclusivo de demonstração comercial · propus.ia.br · Lei 9.610/98.</p></div>
@@ -201,55 +238,279 @@ footer{border-top:1px solid var(--bdr);padding:26px 0 42px;margin-top:24px;color
   document.getElementById('closeTerms').onclick=function(){m.style.display='none'};
 })();
 </script>
-<script id="propus-v23-js">(function(){
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var c=document.getElementById('nicheBgCanvas');if(!c)return;
-    var ctx=c.getContext('2d'),w=0,h=0,t=0,mode="grsa";
-    function rz(){w=c.width=window.innerWidth;h=c.height=window.innerHeight;}
-    rz();window.addEventListener('resize',rz,{passive:true});
-    var pts=Array.from({length:26},function(_,i){return{x:Math.random(),y:Math.random(),r:1.2+Math.random()*2.8,vx:(Math.random()-.5)*.0004,vy:-.00025-Math.random()*.00055,p:i*0.6};});
-    function draw(){
-      t+=0.012;ctx.clearRect(0,0,w,h);
-      if(mode==='tm'){
-        // Ondas portuárias + blocos de contêineres/rotas marítimo-rodoviárias
-        for(var wv=0;wv<3;wv++){
-          ctx.strokeStyle='rgba(56,189,248,'+(0.11-wv*0.02)+')';ctx.lineWidth=1.3;ctx.beginPath();
-          for(var x=0;x<=w;x+=28){var y=h*(0.28+wv*0.24)+Math.sin(x*0.008+t*(1.1+wv*0.3))*16;if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}
-          ctx.stroke();
-        }
-        for(var b=0;b<5;b++){
-          var bx=((t*28*(b%2?1:-0.7)+b*280)%(w+240)+w+240)%(w+240)-120, by=h*(0.18+b*0.16);
-          ctx.fillStyle='rgba(14,165,233,0.08)';ctx.fillRect(bx,by,64,22);
-          ctx.strokeStyle='rgba(125,211,252,0.16)';ctx.strokeRect(bx,by,64,22);
-        }
-      } else if(mode==='veolia'){
-        // Correntes fluidas de tratamento hídrico + anéis de reúso circular
-        for(var k=0;k<3;k++){
-          var cx=w*(0.18+k*0.32),cy=h*(0.24+k*0.25),rad=58+k*34;
-          ctx.strokeStyle='rgba(20,184,166,0.13)';ctx.lineWidth=1.3;
-          ctx.beginPath();ctx.arc(cx,cy,rad+Math.sin(t+k)*10,0,Math.PI*2);ctx.stroke();
-          ctx.beginPath();ctx.arc(cx,cy,(rad*0.58)+Math.cos(t+k)*6,0,Math.PI*1.6);ctx.stroke();
-        }
-        pts.forEach(function(p){
-          p.y=(p.y+p.vy+1)%1;p.x=(p.x+Math.sin(t+p.p)*0.0003+1)%1;
-          ctx.strokeStyle='rgba(94,234,212,0.22)';ctx.beginPath();ctx.arc(p.x*w,p.y*h,p.r*1.8,0,Math.PI*2);ctx.stroke();
-        });
-      } else if(mode==='grsa'){
-        // Ondas suaves de vapor culinário + partículas douradas sutis
-        for(var s=0;s<4;s++){
-          ctx.strokeStyle='rgba(245,158,11,0.11)';ctx.lineWidth=1.4;ctx.beginPath();
-          var sx=w*(0.15+s*0.23);
-          for(var y=h;y>=0;y-=24){var x=sx+Math.sin(y*0.012-t*1.2+s)*22;if(y===h)ctx.moveTo(x,y);else ctx.lineTo(x,y);}
-          ctx.stroke();
-        }
-        pts.forEach(function(p){
-          p.y=(p.y+p.vy+1)%1;
-          ctx.fillStyle='rgba(251,191,36,0.19)';ctx.beginPath();ctx.arc(p.x*w,p.y*h,p.r,0,Math.PI*2);ctx.fill();
-        });
-      }
-      requestAnimationFrame(draw);
-    }
-    requestAnimationFrame(draw);
-  })();</script>
+
 <script>(function(){document.addEventListener('contextmenu',function(e){e.preventDefault()});document.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase();if((e.ctrlKey||e.metaKey)&&['c','u','s','p','a'].includes(k)){if(!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))e.preventDefault()}if(e.key==='F12')e.preventDefault()});document.querySelectorAll('img').forEach(function(i){i.addEventListener('dragstart',function(e){e.preventDefault()})});})();</script>
+<script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
+<script id="propus-conv-track-v3">(function(){document.querySelectorAll('a[href*="wa.me"],a[href^="tel:"],a[href^="mailto:"],.btn-primary').forEach(function(el){if(!el.hasAttribute('data-track-event'))el.setAttribute('data-track-event','cta_click');});document.addEventListener('click',function(ev){var el=ev.target.closest('[data-track-event]');if(el&&typeof window.gtag==='function'){window.gtag('event',el.getAttribute('data-track-event'),{page_location:location.href});}});})();</script>
+
+<script id="propus-vega-motion-v3-js">
+/* propus-vega-motion-v3-js */
+(function(){
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c = document.getElementById('vegaMotionCanvas');
+  if (!c) {
+    c = document.createElement('canvas');
+    c.id = 'vegaMotionCanvas';
+    c.setAttribute('aria-hidden', 'true');
+    document.body.insertBefore(c, document.body.firstChild);
+  }
+  var old = document.getElementById('nicheBgCanvas');
+  if (old && old !== c) old.style.display = 'none';
+
+  var mode = (c.getAttribute('data-mode') || 'steel').toLowerCase();
+  var theme = (c.getAttribute('data-theme') || 'dark').toLowerCase();
+  var accent = c.getAttribute('data-accent') || '#f97316';
+  var accent2 = c.getAttribute('data-accent2') || '#38bdf8';
+  var ctx = c.getContext('2d');
+  if (!ctx) return;
+
+  function hexRgb(hex) {
+    var h = (hex || '#f97316').replace('#','');
+    if (h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+    var n = parseInt(h, 16);
+    if (isNaN(n)) return [249,115,22];
+    return [(n>>16)&255, (n>>8)&255, n&255];
+  }
+  var a1 = hexRgb(accent), a2 = hexRgb(accent2);
+  var isLight = theme === 'light';
+  var alphaScale = isLight ? 0.55 : 1.0;
+
+  var w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), t = 0, raf = 0;
+  function resize() {
+    w = window.innerWidth;
+    h = window.innerHeight;
+    c.width = Math.floor(w * dpr);
+    c.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+
+  // Fine directional thermal sparks / ambient light-motes
+  var motes = [];
+  for (var i = 0; i < 34; i++) {
+    motes.push({
+      x: Math.random(), y: Math.random(),
+      vx: 0.00025 + Math.random() * 0.00065,
+      vy: -0.00015 - Math.random() * 0.00035,
+      len: 8 + Math.random() * 18,
+      r: 0.9 + Math.random() * 1.6,
+      ph: Math.random() * Math.PI * 2,
+      warm: i % 3 !== 0
+    });
+  }
+
+  // Helper: Draw a shaded metallic brushed-steel coil (non-primitive!)
+  function drawShadedCoil(cx, cy, rad, rot, alpha) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    // Soft ambient shadow
+    var sh = ctx.createRadialGradient(0, rad*0.18, rad*0.2, 0, rad*0.18, rad*1.28);
+    sh.addColorStop(0, 'rgba(0,0,0,' + (0.16 * alpha) + ')');
+    sh.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = sh;
+    ctx.beginPath(); ctx.arc(0, rad*0.18, rad*1.28, 0, Math.PI*2); ctx.fill();
+
+    // Brushed metallic body gradient
+    var g = ctx.createRadialGradient(-rad*0.28, -rad*0.28, rad*0.12, 0, 0, rad);
+    g.addColorStop(0, 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.18 * alpha) + ')');
+    g.addColorStop(0.42, 'rgba(148,163,184,' + (0.13 * alpha) + ')');
+    g.addColorStop(0.78, 'rgba(' + a2[0] + ',' + a2[1] + ',' + a2[2] + ',' + (0.11 * alpha) + ')');
+    g.addColorStop(1, 'rgba(15,23,42,' + (0.04 * alpha) + ')');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(0, 0, rad, 0, Math.PI*2); ctx.fill();
+
+    // Concentric fine steel-sheet wrap lines
+    for (var k = 0; k < 7; k++) {
+      var rr = rad * (0.36 + k * 0.095);
+      ctx.strokeStyle = 'rgba(226,232,240,' + ((0.06 + (k%2)*0.04) * alpha) + ')';
+      ctx.lineWidth = k === 6 ? 1.4 : 0.75;
+      ctx.beginPath();
+      ctx.arc(0, 0, rr, rot + k*0.35, rot + k*0.35 + Math.PI * 1.65);
+      ctx.stroke();
+    }
+
+    // Rotating specular light sheen
+    ctx.rotate(rot);
+    var sp = ctx.createLinearGradient(-rad, -rad*0.2, rad, rad*0.2);
+    sp.addColorStop(0, 'rgba(255,255,255,0)');
+    sp.addColorStop(0.5, 'rgba(255,255,255,' + (0.11 * alpha) + ')');
+    sp.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = sp;
+    ctx.beginPath(); ctx.arc(0, 0, rad, -0.35, 0.35); ctx.lineTo(0,0); ctx.closePath(); ctx.fill();
+
+    // Inner mandrel eye
+    ctx.fillStyle = isLight ? 'rgba(245,244,240,' + (0.45 * alpha) + ')' : 'rgba(9,13,20,' + (0.55 * alpha) + ')';
+    ctx.beginPath(); ctx.arc(0, 0, rad * 0.28, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.28 * alpha) + ')';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Helper: Architectural overhead bridge crane beam + trolley + C-hook/tong carrying coil
+  function drawOverheadCrane(yBeam, progress, alpha) {
+    var tx = w * (0.12 + 0.76 * (0.5 + 0.5 * Math.sin(progress)));
+    var sway = Math.sin(progress * 2.2) * 3.5;
+    ctx.save();
+    // Girder beam
+    var bg = ctx.createLinearGradient(0, yBeam, 0, yBeam + 14);
+    bg.addColorStop(0, 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.14 * alpha) + ')');
+    bg.addColorStop(1, 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.03 * alpha) + ')');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, yBeam, w, 12);
+    ctx.strokeStyle = 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.18 * alpha) + ')';
+    ctx.lineWidth = 0.8;
+    ctx.beginPath(); ctx.moveTo(0, yBeam + 12); ctx.lineTo(w, yBeam + 12); ctx.stroke();
+
+    // Trolley carriage
+    ctx.fillStyle = 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.22 * alpha) + ')';
+    ctx.fillRect(tx - 24, yBeam + 10, 48, 9);
+
+    // Twin hoist cables
+    ctx.strokeStyle = 'rgba(203,213,225,' + (0.22 * alpha) + ')';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(tx - 9, yBeam + 19); ctx.lineTo(tx - 7 + sway, yBeam + 68);
+    ctx.moveTo(tx + 9, yBeam + 19); ctx.lineTo(tx + 7 + sway, yBeam + 68);
+    ctx.stroke();
+
+    // Coil-tong crossbar & jaws
+    ctx.fillStyle = 'rgba(245,158,11,' + (0.28 * alpha) + ')';
+    ctx.fillRect(tx - 26 + sway, yBeam + 68, 52, 7);
+    ctx.fillRect(tx - 26 + sway, yBeam + 75, 5, 22);
+    ctx.fillRect(tx + 21 + sway, yBeam + 75, 5, 22);
+
+    // Suspended shaded mini-coil
+    drawShadedCoil(tx + sway, yBeam + 90, 17, progress * 1.4, alpha * 0.9);
+    ctx.restore();
+  }
+
+  // Helper: Subtle perspective industrial flow lines (highway / rail / rolling strip)
+  function drawFlowRibbon(yBase, amp, freq, col, alpha) {
+    ctx.save();
+    ctx.beginPath();
+    for (var x = 0; x <= w; x += 24) {
+      var y = yBase + Math.sin(x * freq + t * 0.85) * amp + Math.cos(x * freq * 0.5 - t * 0.4) * (amp * 0.45);
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    var lg = ctx.createLinearGradient(0, yBase - amp, w, yBase + amp);
+    lg.addColorStop(0, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0)');
+    lg.addColorStop(0.5, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (0.16 * alpha) + ')');
+    lg.addColorStop(1, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0)');
+    ctx.strokeStyle = lg;
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Helper: Subtle perspective flatbed truck / barge / wagon silhouette
+  function drawCarrier(xPos, yPos, kind, alpha) {
+    ctx.save();
+    ctx.translate(xPos, yPos);
+    ctx.fillStyle = 'rgba(' + a2[0] + ',' + a2[1] + ',' + a2[2] + ',' + (0.11 * alpha) + ')';
+    ctx.strokeStyle = 'rgba(' + a2[0] + ',' + a2[1] + ',' + a2[2] + ',' + (0.20 * alpha) + ')';
+    ctx.lineWidth = 1;
+    if (kind === 'barge') {
+      ctx.beginPath();
+      ctx.moveTo(-78, 0); ctx.lineTo(66, 0); ctx.lineTo(84, -14); ctx.lineTo(-70, -14); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      drawShadedCoil(-30, -24, 13, t * 0.3, alpha * 0.85);
+      drawShadedCoil(5, -24, 13, -t * 0.25, alpha * 0.85);
+      drawShadedCoil(40, -24, 13, t * 0.2, alpha * 0.85);
+    } else if (kind === 'truck') {
+      ctx.fillRect(-75, -10, 108, 7);
+      ctx.fillRect(36, -24, 24, 21);
+      ctx.strokeRect(-75, -10, 108, 7);
+      ctx.strokeRect(36, -24, 24, 21);
+      drawShadedCoil(-38, -22, 13, t * 0.4, alpha * 0.85);
+      drawShadedCoil(2, -22, 13, t * 0.4, alpha * 0.85);
+    } else if (kind === 'rail') {
+      ctx.fillRect(-90, -8, 180, 7);
+      ctx.strokeRect(-90, -8, 180, 7);
+      for (var j = -58; j <= 58; j += 38) drawShadedCoil(j, -21, 13, t * 0.3, alpha * 0.8);
+    }
+    ctx.restore();
+  }
+
+  function frame() {
+    if (document.hidden) { raf = requestAnimationFrame(frame); return; }
+    t += 0.008;
+    ctx.clearRect(0, 0, w, h);
+
+    // 1. Subtle architectural blueprint grid horizon
+    ctx.strokeStyle = isLight ? 'rgba(15,23,42,0.025)' : 'rgba(148,163,184,0.032)';
+    ctx.lineWidth = 0.7;
+    var step = 96;
+    var ox = (t * 8) % step;
+    for (var gx = -step + ox; gx < w + step; gx += step) {
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+    }
+
+    // 2. Mode-specific precision industrial choreography
+    if (mode === 'crc' || mode === 'sms') {
+      drawShadedCoil(w * 0.84, h * 0.28, Math.min(w, h) * 0.14, t * 0.32, alphaScale);
+      drawShadedCoil(w * 0.14, h * 0.76, Math.min(w, h) * 0.11, -t * 0.26, alphaScale * 0.85);
+      drawFlowRibbon(h * 0.52, 14, 0.005, a1, alphaScale);
+      drawFlowRibbon(h * 0.56, 10, 0.007, a2, alphaScale * 0.8);
+    } else if (mode === 'dox' || mode === 'arcelor' || mode === 'sankyu' || mode === 'terceirizadas') {
+      drawOverheadCrane(h * 0.11, t * 0.55, alphaScale * 0.9);
+      drawShadedCoil(w * 0.86, h * 0.68, Math.min(w, h) * 0.15, t * 0.24, alphaScale);
+      drawShadedCoil(w * 0.12, h * 0.38, Math.min(w, h) * 0.09, -t * 0.3, alphaScale * 0.8);
+      drawFlowRibbon(h * 0.82, 12, 0.0045, a1, alphaScale * 0.85);
+    } else if (mode === 'excelsior') {
+      drawFlowRibbon(h * 0.74, 8, 0.004, a1, alphaScale);
+      drawFlowRibbon(h * 0.78, 6, 0.005, a2, alphaScale);
+      drawCarrier(((t * 48) % (w + 260)) - 130, h * 0.76, 'truck', alphaScale);
+      drawShadedCoil(w * 0.85, h * 0.26, Math.min(w, h) * 0.11, t * 0.28, alphaScale * 0.8);
+    } else if (mode === 'rumo') {
+      drawFlowRibbon(h * 0.78, 4, 0.003, a1, alphaScale);
+      drawFlowRibbon(h * 0.81, 4, 0.003, a2, alphaScale);
+      drawCarrier(((t * 42) % (w + 320)) - 160, h * 0.79, 'rail', alphaScale);
+      drawShadedCoil(w * 0.84, h * 0.25, Math.min(w, h) * 0.10, t * 0.22, alphaScale * 0.75);
+    } else if (mode === 'norsul' || mode === 'tm' || mode === 'seatrade' || mode === 'soin') {
+      drawFlowRibbon(h * 0.72, 14, 0.006, a2, alphaScale);
+      drawFlowRibbon(h * 0.77, 11, 0.008, a1, alphaScale * 0.85);
+      drawFlowRibbon(h * 0.82, 9, 0.005, a2, alphaScale * 0.7);
+      if (mode === 'soin') {
+        drawOverheadCrane(h * 0.12, t * 0.45, alphaScale * 0.85);
+        drawShadedCoil(w * 0.84, h * 0.56, Math.min(w, h) * 0.12, t * 0.2, alphaScale * 0.85);
+      } else {
+        drawCarrier(((t * 34) % (w + 280)) - 140, h * 0.75, 'barge', alphaScale);
+        drawShadedCoil(w * 0.86, h * 0.26, Math.min(w, h) * 0.10, t * 0.2, alphaScale * 0.7);
+      }
+    } else if (mode === 'veolia' || mode === 'grsa' || mode === 'clamed') {
+      for (var r = 0; r < 3; r++) {
+        var rcx = w * (0.2 + r * 0.32), rcy = h * (0.3 + (r % 2) * 0.4);
+        var rrad = 70 + ((t * 22 + r * 45) % 130);
+        var ra = Math.max(0, 1 - (rrad - 70) / 130) * 0.16 * alphaScale;
+        ctx.strokeStyle = 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + ra + ')';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(rcx, rcy, rrad, 0, Math.PI * 2); ctx.stroke();
+      }
+      drawFlowRibbon(h * 0.65, 18, 0.005, a1, alphaScale * 0.9);
+      drawFlowRibbon(h * 0.70, 14, 0.006, a2, alphaScale * 0.75);
+    }
+
+    // 3. Fine directional spark/light motes
+    for (var m = 0; m < motes.length; m++) {
+      var p = motes[m];
+      p.x = (p.x + p.vx + 1) % 1;
+      p.y = (p.y + p.vy + 1) % 1;
+      var px = p.x * w, py = p.y * h;
+      var pulse = 0.45 + 0.55 * Math.sin(t * 2.4 + p.ph);
+      var col = p.warm ? a1 : a2;
+      ctx.strokeStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (0.20 * pulse * alphaScale) + ')';
+      ctx.lineWidth = p.r;
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(px - p.len * 0.85, py + p.len * 0.42);
+      ctx.stroke();
+    }
+
+    raf = requestAnimationFrame(frame);
+  }
+  raf = requestAnimationFrame(frame);
+})();
+</script>
 </body></html>
