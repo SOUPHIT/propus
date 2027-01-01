@@ -223,13 +223,13 @@ body::before {
       
       <div class="card" style="margin-top:16px">
         <span class="tag">Gestão de pátio e disponibilidade · dados ilustrativos</span>
-        <h3>Resumo da frota alocada na expedição</h3>
+        <h3>Resumo da frota alocada na expedição · 10 caminhões/dia</h3>
         <div class="tbl-wrap">
           <table>
-            <thead><tr><th>Frente operacional</th><th>Conjuntos ativos</th><th>Ocupação</th><th>Status</th></tr></thead>
+            <thead><tr><th>Frente operacional</th><th>Caminhões/dia</th><th>Ocupação</th><th>Status</th></tr></thead>
             <tbody>
-              <tr><td>Carretas bobineiras principais</td><td contenteditable="true">15</td><td contenteditable="true">93,6%</td><td><span class="pill ok">Operando</span></td></tr>
-              <tr><td>Conjuntos bitrem / alta capacidade</td><td contenteditable="true">8</td><td contenteditable="true">94,1%</td><td><span class="pill ok">No alvo</span></td></tr>
+              <tr><td>Carretas bobineiras principais</td><td contenteditable="true">7</td><td contenteditable="true">93,6%</td><td><span class="pill ok">Operando</span></td></tr>
+              <tr><td>Conjuntos bitrem / alta capacidade</td><td contenteditable="true">3</td><td contenteditable="true">94,1%</td><td><span class="pill ok">No alvo</span></td></tr>
               <tr><td>Reserva técnica / manutenção preventiva</td><td contenteditable="true">2</td><td contenteditable="true">—</td><td><span class="pill warn">Em revisão</span></td></tr>
             </tbody>
           </table>
@@ -239,20 +239,34 @@ body::before {
 
     <section class="panel" id="p-cargas" role="tabpanel">
       <div class="grid-3">
-        <div class="mini-kpi"><span>Bobinas expedidas / semana</span><strong contenteditable="true">245 bobinas</strong><small>Dados ilustrativos editáveis</small></div>
-        <div class="mini-kpi"><span>Toneladas / semana</span><strong contenteditable="true">4.655 t</strong><small>Média ~19 t por bobina</small></div>
-        <div class="mini-kpi"><span>Tempo médio de carga no Vega</span><strong contenteditable="true">59 min</strong><small>Portaria + doca + amarração</small></div>
+        <div class="mini-kpi"><span>Bobinas expedidas / mês</span><strong contenteditable="true">395 bobinas</strong><small>≈ 92 bobinas/semana · dados ilustrativos</small></div>
+        <div class="mini-kpi"><span>Toneladas / mês</span><strong contenteditable="true">7.500 t</strong><small>1.750 t/semana · base 19 t por bobina</small></div>
+        <div class="mini-kpi"><span>Tempo médio de carga no Vega</span><strong contenteditable="true">39 min</strong><small>Meta ≤ 40 min · atenção até 55 min</small></div>
       </div>
+<div class="card" id="basePeriodosVega" style="margin-top:16px">
+        <span class="tag">Base única · mesmos dados ilustrativos do cockpit geral Vega</span>
+        <h3>Expedição por dia, semana e mês</h3>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Período</th><th>Viagens</th><th>Toneladas</th><th>Bobinas (aprox.)</th></tr></thead>
+          <tbody>
+            <tr><td>Dia</td><td>10</td><td>250 t</td><td>≈ 13</td></tr>
+            <tr><td>Semana (7 dias)</td><td>70</td><td>1.750 t</td><td>≈ 92</td></tr>
+            <tr><td>Mês (30 dias)</td><td>300</td><td>7.500 t</td><td>≈ 395</td></tr>
+          </tbody>
+        </table></div>
+        <p class="muted" style="margin-top:10px">Premissas: mês de 30 dias com operação diária, 1 viagem/dia por caminhão, 25 t por viagem e 19 t por bobina. Bobinas arredondadas para o inteiro mais próximo. Transferências da Seka ficam fora destes totais.</p>
+      </div>
+
       <div class="card" style="margin-top:16px">
-        <span class="tag">Expedição Vega · Programação semanal ilustrativa</span>
-        <h3>Distribuição de viagens e tempos de ciclo</h3>
+        <span class="tag">Expedição Vega · Programação mensal ilustrativa</span>
+        <h3>Distribuição mensal de viagens e tempos de ciclo</h3>
         <div class="tbl-wrap">
           <table>
-            <thead><tr><th>Rota / destino</th><th>Viagens/sem</th><th>Toneladas</th><th>Tempo médio carga</th><th>OTIF</th></tr></thead>
+            <thead><tr><th>Rota / destino</th><th>Viagens/mês</th><th>Toneladas/mês</th><th>Tempo médio carga</th><th>OTIF</th></tr></thead>
             <tbody>
-              <tr><td>Polo SFS → Joinville / Norte SC</td><td contenteditable="true">58</td><td contenteditable="true">1.955 t</td><td contenteditable="true">56 min</td><td><span class="pill ok">96,8%</span></td></tr>
-              <tr><td>Polo SFS → Curitiba / PR e Sul</td><td contenteditable="true">46</td><td contenteditable="true">1.536 t</td><td contenteditable="true">59 min</td><td><span class="pill ok">96,9%</span></td></tr>
-              <tr><td>Polo SFS → São Paulo / Sudeste</td><td contenteditable="true">35</td><td contenteditable="true">1.164 t</td><td contenteditable="true">63 min</td><td><span class="pill warn">95,4%</span></td></tr>
+              <tr><td>Polo SFS → Joinville / Norte SC</td><td contenteditable="true">126</td><td contenteditable="true">3.150 t</td><td contenteditable="true">39 min</td><td><span class="pill ok">96,8%</span></td></tr>
+              <tr><td>Polo SFS → Curitiba / PR e Sul</td><td contenteditable="true">99</td><td contenteditable="true">2.475 t</td><td contenteditable="true">39 min</td><td><span class="pill ok">96,9%</span></td></tr>
+              <tr><td>Polo SFS → São Paulo / Sudeste</td><td contenteditable="true">75</td><td contenteditable="true">1.875 t</td><td contenteditable="true">39 min</td><td><span class="pill warn">95,4%</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -285,14 +299,14 @@ body::before {
       <div class="card">
         <span class="tag">Simulador gerencial · dados ilustrativos</span>
         <h3>Simulador de Receita, Frete por Tonelada e Ganho de Fila</h3>
-        <p class="muted">Ajuste o volume semanal, a tarifa ilustrativa por tonelada e o ganho de minutos no pátio para projetar o impacto mensal.</p>
+        <p class="muted">Ajuste o volume mensal, a tarifa ilustrativa por tonelada e o ganho de minutos no pátio para projetar o impacto mensal.</p>
         <div class="sim-row">
-          <label>Toneladas/semana<input type="number" id="cTons" value="4655" min="100" step="50"></label>
+          <label>Toneladas/mês<input type="number" id="cTons" value="7500" min="100" step="50"></label>
           <label>Frete ilustrativo (R$/t)<input type="number" id="cRate" value="122" min="40" step="2"></label>
           <label>Margem operacional (%)<input type="number" id="cMarg" value="14" min="3" max="40" step="1"></label>
         </div>
         <div class="grid-3">
-          <div class="mini-kpi"><span>Receita mensal estimada*</span><strong id="cRec">R$ 0</strong><small>4,33 semanas · ilustrativo</small></div>
+          <div class="mini-kpi"><span>Receita mensal estimada*</span><strong id="cRec">R$ 0</strong><small>Toneladas do mês × frete · ilustrativo</small></div>
           <div class="mini-kpi"><span>Margem bruta estimada*</span><strong id="cLuc">R$ 0</strong><small>Antes de investimentos</small></div>
           <div class="mini-kpi"><span>Economia por -10 min de fila*</span><strong id="cFila">R$ 0</strong><small>Estimativa de giro adicional</small></div>
         </div>
@@ -340,7 +354,7 @@ body::before {
       });
       var cTons=document.getElementById('cTons'),cRate=document.getElementById('cRate'),cMarg=document.getElementById('cMarg');
       function calcFin(){
-        var rec=Math.round((+cTons.value||0)*(+cRate.value||0)*4.33);
+        var rec=Math.round((+cTons.value||0)*(+cRate.value||0)*1);
         var luc=Math.round(rec*((+cMarg.value||0)/100));
         var fila=Math.round(rec*0.028);
         document.getElementById('cRec').textContent='R$ '+rec.toLocaleString('pt-BR');
@@ -351,14 +365,14 @@ body::before {
       calcFin();
     })();
   </script>
-  <script type="application/json" id="propus-macro-config">{"id":"cockpit-transportes-woeu","kpis":[{"label":"Bobinas expedidas (semana)","value":245,"unit":"bob.","meta":"Meta ≥ 180 bob./sem","rule":{"dir":"up","ok":180,"warn":120},"tab":".tab[data-tab=\"p-cargas\"]","panel":"#p-cargas","tabName":"Cargas Vega","dec":0,"varText":"+4,2%"},{"label":"Volume transportado","value":4655,"unit":"t/sem","meta":"Expedição siderúrgica","rule":{"dir":"up","ok":3000,"warn":2000},"tab":".tab[data-tab=\"p-cargas\"]","panel":"#p-cargas","tabName":"Cargas Vega","dec":0,"varText":""},{"label":"Viagens concluídas","value":138,"unit":"viag.","meta":"Ciclo semanal","rule":{"dir":"up","ok":95,"warn":70},"tab":".tab[data-tab=\"p-frota\"]","panel":"#p-frota","tabName":"Operação & Frota","dec":0,"varText":""},{"label":"Tempo médio de carga no Vega","value":59,"unit":"min","meta":"Meta ≤ 58 min","rule":{"dir":"down","ok":58,"warn":68},"tab":".tab[data-tab=\"p-cargas\"]","panel":"#p-cargas","tabName":"Cargas Vega","dec":0,"varText":""},{"label":"Frota disponível / ativa","value":94.5,"unit":"%","meta":"Meta ≥ 93%","rule":{"dir":"up","ok":93,"warn":88},"tab":".tab[data-tab=\"p-frota\"]","panel":"#p-frota","tabName":"Operação & Frota","dec":1,"varText":""},{"label":"OTIF entregas siderúrgicas","value":96.8,"unit":"%","meta":"Meta ≥ 96%","rule":{"dir":"up","ok":96,"warn":93},"tab":".tab[data-tab=\"p-custos\"]","panel":"#p-custos","tabName":"Custos & Frete","dec":1,"varText":""},{"label":"Ocorrências SSMA (30 dias)","value":0,"unit":"ocorr.","meta":"Meta: 0","rule":{"dir":"down","ok":0,"warn":1},"tab":".tab[data-tab=\"p-ssma\"]","panel":"#p-ssma","tabName":"Segurança & SSMA","dec":0,"varText":""},{"label":"Kaizen · pendências resolvidas","value":76,"unit":"%","meta":"Meta ≥ 75% no período","rule":{"dir":"up","ok":75,"warn":60},"tab":".tab[data-tab=\"p-custos\"]","panel":"#p-custos","tabName":"Custos & Frete","dec":0,"varText":"+11 p.p.","kaizen":true,"scroll":"#evolucaoKaizen"}],"kaizen":{"rows":[{"label":"Participação da rota elétrica (%)","base":14,"meta":30,"cur":24.5,"dir":"up","dec":1,"unit":"%"},{"label":"Tempo médio de carga no Vega (min)","base":70,"meta":55,"cur":59,"dir":"down","dec":0,"unit":"min"},{"label":"Pendências Kaizen resolvidas (%)","base":56,"meta":85,"cur":76,"dir":"up","dec":0,"unit":"%"}],"series":[100,102,105,108,110,113],"seriesTarget":118,"labels":["Ago","Set","Out","Nov","Dez","Jan"],"sub":"Transportes WOEU · frota 24h e eletromobilidade"}}</script>
+  <script type="application/json" id="propus-macro-config">{"id":"cockpit-transportes-woeu","kpis":[{"label":"Bobinas expedidas (mês)","value":395,"unit":"bob.","meta":"≈ 92 bob./sem · base 19 t/bobina","rule":{"dir":"up","ok":375,"warn":336},"tab":".tab[data-tab=\"p-cargas\"]","panel":"#p-cargas","tabName":"Cargas Vega","dec":0,"varText":""},{"label":"Volume transportado (mês)","value":7500,"unit":"t/mês","meta":"1.750 t/sem · 250 t/dia","rule":{"dir":"up","ok":7125,"warn":6375},"tab":".tab[data-tab=\"p-cargas\"]","panel":"#p-cargas","tabName":"Cargas Vega","dec":0,"varText":""},{"label":"Viagens concluídas (mês)","value":300,"unit":"viag.","meta":"10 caminhões/dia · 70 viagens/sem","rule":{"dir":"up","ok":285,"warn":255},"tab":".tab[data-tab=\"p-frota\"]","panel":"#p-frota","tabName":"Operação & Frota","dec":0,"varText":""},{"label":"Tempo médio de carga no Vega","value":39,"unit":"min","meta":"Meta ≤ 40 min","rule":{"dir":"down","ok":40,"warn":55},"tab":".tab[data-tab=\"p-cargas\"]","panel":"#p-cargas","tabName":"Cargas Vega","dec":0,"varText":""},{"label":"Frota disponível / ativa","value":94.5,"unit":"%","meta":"Meta ≥ 93%","rule":{"dir":"up","ok":93,"warn":88},"tab":".tab[data-tab=\"p-frota\"]","panel":"#p-frota","tabName":"Operação & Frota","dec":1,"varText":""},{"label":"OTIF entregas siderúrgicas","value":96.8,"unit":"%","meta":"Meta ≥ 96%","rule":{"dir":"up","ok":96,"warn":93},"tab":".tab[data-tab=\"p-custos\"]","panel":"#p-custos","tabName":"Custos & Frete","dec":1,"varText":""},{"label":"Ocorrências SSMA (30 dias)","value":0,"unit":"ocorr.","meta":"Meta: 0","rule":{"dir":"down","ok":0,"warn":1},"tab":".tab[data-tab=\"p-ssma\"]","panel":"#p-ssma","tabName":"Segurança & SSMA","dec":0,"varText":""},{"label":"Kaizen · pendências resolvidas","value":76,"unit":"%","meta":"Meta ≥ 75% no período","rule":{"dir":"up","ok":75,"warn":60},"tab":".tab[data-tab=\"p-custos\"]","panel":"#p-custos","tabName":"Custos & Frete","dec":0,"varText":"+11 p.p.","kaizen":true,"scroll":"#evolucaoKaizen"}],"kaizen":{"rows":[{"label":"Participação da rota elétrica (%)","base":14,"meta":30,"cur":24.5,"dir":"up","dec":1,"unit":"%"},{"label":"Tempo médio de carga no Vega (min)","base":45,"meta":40,"cur":39,"dir":"down","dec":0,"unit":"min"},{"label":"Pendências Kaizen resolvidas (%)","base":56,"meta":85,"cur":76,"dir":"up","dec":0,"unit":"%"}],"series":[45,44,43,41,40,39],"seriesTarget":40,"labels":["Ago","Set","Out","Nov","Dez","Jan"],"sub":"Transportes WOEU · frota 24h e eletromobilidade","seriesLabel":"Tempo médio de carregamento (min) · ilustrativo"}}</script>
   <script id="propus-macro-v1-js">
 (function(){
   var cfgEl = document.getElementById('propus-macro-config');
   if (!cfgEl) return;
   var CFG = JSON.parse(cfgEl.textContent);
   var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var KEY = 'propus-macro-v1-' + CFG.id;
+  var KEY = 'propus-macro-v2-' + CFG.id;
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e) { saved = {}; }
 

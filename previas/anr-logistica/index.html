@@ -213,7 +213,7 @@ body::before {
           <div class="sim-out">
             <div class="sim-kpi"><span>Viagens estimadas</span><strong id="outViagens">6 viagens</strong></div>
             <div class="sim-kpi"><span>Ocupação média do conjunto</span><strong id="outOcup">93,8%</strong></div>
-            <div class="sim-kpi"><span>Tempo estimado de carga/ciclo</span><strong id="outTempo">63 min/viagem</strong></div>
+            <div class="sim-kpi"><span>Tempo estimado de carga/ciclo</span><strong id="outTempo">47 min/viagem</strong></div>
             <div class="sim-kpi"><span>Estimativa referencial de frete*</span><strong id="outFrete">R$ 21.240</strong></div>
             <p class="note-ilust">*Cálculo estritamente ilustrativo para apoio comercial; tarifa oficial depende de cotação formal, pedágio, seguro e janela de coleta.</p>
             <a id="simWaBtn" class="btn btn-primary" href="https://wa.me/5547974001118" target="_blank" rel="noopener" data-track-event="simulador_whatsapp">Enviar simulação no WhatsApp</a>
@@ -266,7 +266,7 @@ body::before {
   <script>
     (function(){
       var carga=document.getElementById('simCarga'),conj=document.getElementById('simConjunto'),tons=document.getElementById('simTons'),km=document.getElementById('simKm');
-      var baseRate=126,baseMin=63;
+      var baseRate=126,baseMin=47;
       function calc(){
         var t=+tons.value,d=+km.value,cap=+conj.value;
         document.getElementById('simTonsVal').textContent=t+' t';

@@ -181,7 +181,7 @@ body::before {
           <h2>Transferências Norsul → Condomínio Vega e internas no galpão</h2>
           <p class="sub">Controle dedicado de ciclo curto (shuttle portuário e logística in house) — dados ilustrativos editáveis.</p>
           <div class="special-grid">
-            <div class="sp-item"><span class="sp-k">Shuttle Norsul → Condomínio Vega</span><strong class="sp-v">136 viagens/sem</strong><span class="sp-n">Ciclo médio 38 min · janela sincronizada com barcaças</span></div><div class="sp-item"><span class="sp-k">Movimentações internas no galpão</span><strong class="sp-v">94 transfers/sem</strong><span class="sp-n">Transferência entre baias, inspeção e doca de expedição</span></div><div class="sp-item"><span class="sp-k">Tempo médio de ciclo interno</span><strong class="sp-v">19 min</strong><span class="sp-n">Meta ≤ 22 min · zero parada de linha por falta de bobina</span></div><div class="sp-item"><span class="sp-k">Aderência à janela portuária</span><strong class="sp-v">96,8%</strong><span class="sp-n">Integração direta com programação de descarga</span></div>
+            <div class="sp-item"><span class="sp-k">Shuttle Norsul → Condomínio Vega</span><strong class="sp-v">8 viagens/dia</strong><span class="sp-n">240 t/dia · 56 viagens/sem · ciclo médio 38 min</span></div><div class="sp-item"><span class="sp-k">Movimentações internas no galpão</span><strong class="sp-v">16 viagens/dia</strong><span class="sp-n">112 viagens/sem · transferência entre baias, inspeção e doca de expedição</span></div><div class="sp-item"><span class="sp-k">Tempo médio de ciclo interno</span><strong class="sp-v">19 min</strong><span class="sp-n">Meta ≤ 22 min · zero parada de linha por falta de bobina</span></div><div class="sp-item"><span class="sp-k">Aderência à janela portuária</span><strong class="sp-v">96,8%</strong><span class="sp-n">Integração direta com programação de descarga</span></div>
           </div>
         </div>
       </div>
@@ -224,7 +224,7 @@ body::before {
           <div class="sim-out">
             <div class="sim-kpi"><span>Viagens estimadas</span><strong id="outViagens">6 viagens</strong></div>
             <div class="sim-kpi"><span>Ocupação média do conjunto</span><strong id="outOcup">93,8%</strong></div>
-            <div class="sim-kpi"><span>Tempo estimado de carga/ciclo</span><strong id="outTempo">52 min/viagem</strong></div>
+            <div class="sim-kpi"><span>Tempo estimado de carga/ciclo</span><strong id="outTempo">31 min/viagem</strong></div>
             <div class="sim-kpi"><span>Estimativa referencial de frete*</span><strong id="outFrete">R$ 21.240</strong></div>
             <p class="note-ilust">*Cálculo estritamente ilustrativo para apoio comercial; tarifa oficial depende de cotação formal, pedágio, seguro e janela de coleta.</p>
             <a id="simWaBtn" class="btn btn-primary" href="https://wa.me/554736442028" target="_blank" rel="noopener" data-track-event="simulador_whatsapp">Enviar simulação no WhatsApp</a>
@@ -277,7 +277,7 @@ body::before {
   <script>
     (function(){
       var carga=document.getElementById('simCarga'),conj=document.getElementById('simConjunto'),tons=document.getElementById('simTons'),km=document.getElementById('simKm');
-      var baseRate=112,baseMin=52;
+      var baseRate=112,baseMin=31;
       function calc(){
         var t=+tons.value,d=+km.value,cap=+conj.value;
         document.getElementById('simTonsVal').textContent=t+' t';
