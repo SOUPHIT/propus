@@ -289,6 +289,43 @@
       ],
       "atualizado_em": "2027-01-01T02:25:00-03:00",
       "concluido": true
+    },
+    {
+      "id": "seatrade-sfs",
+      "name": "Seatrade Serviços Portuários (Rod. Olívio Nóbrega 61)",
+      "razao_social": "SEATRADE SERVICOS PORTUARIOS E LOGISTICOS LTDA",
+      "city": "São Francisco do Sul",
+      "state": "SC",
+      "sector": "Agenciamento Marítimo & Operações Portuárias",
+      "stage": "pronto_nao_enviado",
+      "status_proposta": "previa_pronta_nao_enviada",
+      "veredito": "APROVADA (PRÉ-FILTRO LIMPO)",
+      "veredito_motivo": "Fundada em SFS em 1988; filial ativa desde 09/06/2015 no CEP 89331-183 (Rod. Olívio Nóbrega 61, Galpão 02), Lucro Real, pré-filtro público limpo.",
+      "phone": "(47) 3444-2037",
+      "address": "Rodovia Olívio Nóbrega, 61, Galpão 02, Rocio Grande, São Francisco do Sul/SC — CEP 89331-183",
+      "siteUrl": "https://propus.ia.br/previas/seatrade-sfs/",
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-seatrade-sfs/",
+      "analiseUrl": null,
+      "preco_sugerido": "Cockpit de Agenciamento & Escalas + Site (calibrar faixa com Ricardo antes de envio)",
+      "mensalidade": 0,
+      "mensalidade_proposta": 2400,
+      "mensalidade_status": "nao_enviado",
+      "retorno_cliente": false,
+      "enviado_em": null,
+      "note": "Onda 4 Polo Vega (empresa #12/12). Logo oficial de seatrade.com.br aplicado. Site refinado v2.1 + Cockpit Executivo 5 abas. Pendência: confirmar horário GBP.",
+      "proxima_acao": "Validar contato executivo da filial SFS e aguardar autorização.",
+      "entregas": [
+        {
+          "tipo": "Site refinado v2.1",
+          "url": "https://propus.ia.br/previas/seatrade-sfs/"
+        },
+        {
+          "tipo": "Cockpit executivo 5 abas",
+          "url": "https://propus.ia.br/previas/cockpit-seatrade-sfs/"
+        }
+      ],
+      "atualizado_em": "2027-01-01T02:25:00-03:00",
+      "concluido": true
     }
   ],
   "timeline_atualizacoes": [
