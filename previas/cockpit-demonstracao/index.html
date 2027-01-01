@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
+<meta name="copyright" content="© 2027 Propus · Ricardo Rückert · Lei 9.610/98">
+<title>Cockpit em Modo Demonstração · Metalúrgica Horizonte (fictícia) · Propus</title>
+<meta name="description" content="Modo demonstração de um cockpit empresarial Propus com a empresa fictícia Metalúrgica Horizonte. Todos os dados são fictícios e servem apenas para mostrar o funcionamento.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B111C'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23F2B36B' font-family='sans-serif' font-size='14' font-weight='800'%3EMH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style id="propus-shield-v1-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable],[contenteditable] *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none;user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EDEMONSTRA%C3%87%C3%83O %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important}@media print{body *{display:none!important}body::before{content:"Demonstração protegida — Propus (propus.ia.br) · Lei 9.610/98 · Reprodução e impressão não autorizadas.";display:block!important;padding:40px;font-family:sans-serif;font-size:16px;color:#111}}</style>
+<style>
+:root{
+  --bg:#0B111C;--s1:rgba(18,27,43,.88);--s2:rgba(24,36,58,.9);
+  --ac:#C2762E;--ac2:#2DD4BF;--ac-tx:#0B111C;
+  --tx:#F4F6FA;--tx2:#C5CEDD;--line:rgba(255,255,255,.12);
+  --ok:#4ade80;--warn:#fbbf24;--crit:#f87171;--r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:
+    radial-gradient(1100px 680px at 8% 4%,rgba(194,118,46,.20),transparent 62%),
+    radial-gradient(900px 560px at 92% 10%,rgba(45,212,191,.14),transparent 60%),
+    radial-gradient(800px 600px at 50% 100%,rgba(99,102,241,.10),transparent 62%),
+    linear-gradient(180deg,#0B111C 0%,#0d1422 55%,#06090F 100%);
+  color:var(--tx);line-height:1.55;min-height:100vh;overflow-x:hidden;position:relative;
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")}
+#motionBg{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0;opacity:.9}
+header,section,main,footer,nav{position:relative;z-index:2}
+.wrap{width:min(1180px,93vw);margin-inline:auto}
+.demo-banner{background:linear-gradient(90deg,rgba(194,118,46,.28),rgba(45,212,191,.16));border-bottom:1px solid rgba(242,179,107,.35);color:#FFF7ED;font-size:.82rem;font-weight:600;padding:8px 12px;text-align:center}
+.topbar{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(11,17,28,.9);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.mono{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,#C2762E,#2DD4BF);color:#0B111C;font-weight:800;font-size:.95rem;display:grid;place-items:center;flex:0 0 auto}
+.top-meta{display:flex;flex-direction:column;gap:2px;min-width:0}
+.top-meta h1{font-size:clamp(1.02rem,.92rem + .45vw,1.3rem);line-height:1.2}
+.top-meta span{font-size:.76rem;color:var(--tx2)}
+.top-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge-demo{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid rgba(242,179,107,.55);background:rgba(194,118,46,.18);color:#FDE7CF;font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.badge-demo::before{content:"";width:8px;height:8px;border-radius:50%;background:#F2B36B}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:10px;font-weight:700;font-size:.85rem;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-family:inherit}
+.btn-ac{background:linear-gradient(135deg,#E39A52,#C2762E);border-color:transparent;color:#1a0f05}
+.btn:focus-visible,.tab:focus-visible,.pmacro-kpi:focus-visible,.chip:focus-visible,input:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px}
+
+/* macro */
+.pmacro{--pm-line:rgba(214,228,238,.14);position:relative;z-index:3;margin:14px auto 10px;color:#f1f5f9}
+.pmacro-shell{position:relative;border:1px solid var(--pm-line);border-radius:18px;padding:16px 16px 14px;background:linear-gradient(160deg,rgba(17,27,42,.86),rgba(9,15,24,.82));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 18px 40px -28px rgba(0,0,0,.8);overflow:hidden}
+.pmacro-shell::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent)}
+.pmacro-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.kicker{margin:0 0 3px;font:600 11px/1.3 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#b6c3d4}
+.pmacro h2{margin:0;font-size:clamp(1.15rem,1rem + .6vw,1.5rem);line-height:1.15;letter-spacing:-.02em;font-weight:700}
+.pmacro-status{display:inline-flex;align-items:center;gap:8px;margin:0;padding:6px 12px;border-radius:999px;border:1px solid var(--pm-line);font-size:13.5px;font-weight:600;background:rgba(255,255,255,.03)}
+.pmacro-status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ok)}
+.pmacro-status[data-tone="warn"]::before{background:var(--warn)}
+.pmacro-status[data-tone="crit"]::before{background:var(--crit)}
+.pmacro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:760px){.pmacro-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
+.pmacro-kpi{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;width:100%;text-align:left;padding:11px 12px 10px 14px;border-radius:14px;border:1px solid var(--pm-line);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));color:#f1f5f9;cursor:pointer;font:inherit;overflow:hidden;transition:transform .18s cubic-bezier(.16,1,.3,1),border-color .18s ease}
+.pmacro-kpi::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--ok)}
+.pmacro-kpi[data-tone="warn"]::before{background:var(--warn)}
+.pmacro-kpi[data-tone="crit"]::before{background:var(--crit)}
+.pmacro-kpi[data-kaizen="1"]{background:linear-gradient(180deg,rgba(125,211,252,.08),rgba(255,255,255,.015))}
+.pmacro-kpi[data-kaizen="1"] .pmacro-label::before{content:"↗ ";color:#7dd3fc;font-weight:700}
+.pmacro-kpi:hover{transform:translateY(-2px);border-color:rgba(214,228,238,.32)}
+.pmacro-label{font-size:12.5px;line-height:1.25;font-weight:600;color:#b6c3d4;overflow-wrap:anywhere}
+.pmacro-num{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;margin-top:2px}
+.pmacro-val{font-size:clamp(1.45rem,1.1rem + 1.1vw,2.05rem);line-height:1.02;font-weight:800;letter-spacing:-.025em;font-variant-numeric:tabular-nums;color:#fff}
+.pmacro-unit{font-size:12.5px;color:#b6c3d4;font-weight:600}
+.pmacro-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;width:100%;font-size:12px;line-height:1.3;color:#b6c3d4}
+.pmacro-badge{display:inline-flex;padding:1px 7px;border-radius:999px;font-size:11.5px;font-weight:700;color:var(--ok);background:rgba(34,197,94,.12);border:1px solid rgba(74,222,128,.28)}
+.pmacro-kpi[data-tone="warn"] .pmacro-badge{color:var(--warn);background:rgba(245,158,11,.12);border-color:rgba(251,191,36,.3)}
+.pmacro-kpi[data-tone="crit"] .pmacro-badge{color:var(--crit);background:rgba(239,68,68,.12);border-color:rgba(248,113,113,.32)}
+.pmacro-note{margin:10px 0 0;font-size:12px;line-height:1.4;color:#b6c3d4}
+
+/* tabs: sticky below macro (padrão b7cbd4e) */
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.pmacro-tabbar{position:sticky!important;top:var(--ptab-top,0px);z-index:18;padding:8px 10px!important;margin:6px 0 12px;background:rgba(9,14,22,.94)!important;border:1px solid rgba(214,228,238,.12);border-radius:14px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+@media (max-width:640px){.pmacro-tabbar{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;gap:6px}.pmacro-tabbar::-webkit-scrollbar{display:none}.pmacro-tabbar>button{flex:0 0 auto!important;white-space:nowrap}}
+@media(max-width:760px){header.pmacro-header-unpinned,.topbar.pmacro-header-unpinned{position:relative!important;top:auto!important}}
+.tab{padding:10px 15px;border-radius:10px;border:1px solid var(--line);background:#121B2B;color:var(--tx2);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;min-height:42px;transition:background .2s,color .2s}
+.tab.active,.tab:hover{background:linear-gradient(135deg,#E39A52,#C2762E);color:#1a0f05;border-color:transparent}
+.panel{display:none;animation:fadeIn .25s ease;scroll-margin-top:120px}
+.panel.active{display:block}
+.panel:focus{outline:none}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.pmacro-tabpanel{min-height:calc(100svh - var(--ptab-off,120px))}
+
+.grid-2{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.grid-3{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media (min-width:760px){.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:18px;min-width:0;margin-bottom:16px}
+.card h2{font-size:clamp(1.15rem,1rem + .5vw,1.4rem);margin-bottom:6px;letter-spacing:-.015em}
+.card h3{font-size:1.02rem;margin-bottom:8px}
+.tag{font-family:'JetBrains Mono',monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:#F2B36B;display:block;margin-bottom:6px}
+.muted{color:var(--tx2);font-size:.9rem}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+@media (min-width:900px){.kpis.k4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mini{background:rgba(0,0,0,.24);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.mini span{font-size:.78rem;color:var(--tx2)}
+.mini strong{font-family:'JetBrains Mono',monospace;font-size:1.15rem;color:#fff;font-variant-numeric:tabular-nums}
+.mini small{font-size:.74rem;color:#F2B36B}
+.tbl-wrap{overflow-x:auto;margin-top:10px;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--tx2);font-weight:600;font-size:.76rem;text-transform:uppercase;letter-spacing:.04em}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.74rem;font-weight:700;white-space:nowrap}
+.pill.ok{background:rgba(34,197,94,.16);color:#86EFAC}
+.pill.warn{background:rgba(245,158,11,.16);color:#FCD34D}
+.pill.crit{background:rgba(239,68,68,.16);color:#FCA5A5}
+.pill.sim{background:rgba(125,211,252,.14);color:#BAE6FD}
+.pill.pend{background:rgba(148,163,184,.18);color:#E2E8F0}
+.alerts{display:grid;gap:8px;margin-top:8px}
+.alert{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.2);font-size:.88rem}
+.alert i{flex:0 0 auto;width:10px;height:10px;border-radius:50%;margin-top:6px;background:var(--warn)}
+.alert[data-tone="crit"] i{background:var(--crit)}
+.alert[data-tone="ok"] i{background:var(--ok)}
+.alert button{margin-left:auto;flex:0 0 auto}
+
+/* question box */
+.ask{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ask input{flex:1 1 220px;min-width:0;min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:#fff;font:inherit;font-size:1rem}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--tx);font:inherit;font-size:.82rem;cursor:pointer;min-height:36px}
+.chip:hover{border-color:#F2B36B}
+.answer{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px solid rgba(45,212,191,.3);background:rgba(45,212,191,.07);font-size:.92rem}
+.answer ul{margin:6px 0 0 18px}
+.answer .src{display:block;margin-top:8px;font-size:.76rem;color:var(--tx2)}
+
+/* kaizen */
+.pkaizen{position:relative;margin:0 0 16px;padding:16px;border-radius:16px;border:1px solid rgba(214,228,238,.14);background:linear-gradient(160deg,rgba(17,27,42,.82),rgba(9,15,24,.78))}
+.pkaizen h3{margin:0 0 4px;font-size:1.05rem}
+.pk-sub{margin:0 0 12px;font-size:12.5px;color:#b6c3d4}
+.pk-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media (min-width:900px){.pk-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.pk-tablewrap{overflow-x:auto}
+.pk-table{width:100%;border-collapse:collapse;font-size:13px;min-width:440px}
+.pk-table th,.pk-table td{padding:8px;border-bottom:1px solid rgba(214,228,238,.1);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pk-table th{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:#b6c3d4}
+.pk-table th:first-child,.pk-table td:first-child{text-align:left;white-space:normal}
+.pk-var[data-tone="ok"]{color:#4ade80;font-weight:700}
+.pk-var[data-tone="warn"]{color:#fbbf24;font-weight:700}
+.pk-var[data-tone="crit"]{color:#f87171;font-weight:700}
+.pk-chart{margin:0;padding:10px;border-radius:12px;border:1px solid rgba(214,228,238,.1);background:rgba(0,0,0,.18)}
+.pk-chart svg{display:block;width:100%;height:auto}
+.pk-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:11.5px;color:#b6c3d4}
+.pk-legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.pk-cards{display:none}
+@media (max-width:560px){.pk-tablewrap{display:none}.pk-cards{display:grid;gap:8px}.pk-card{border:1px solid rgba(214,228,238,.1);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.025)}.pk-card b{display:block;font-size:13.5px;margin-bottom:6px}.pk-card dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.pk-card dt{font-size:10.5px;text-transform:uppercase;color:#b6c3d4}.pk-card dd{margin:1px 0 0;font-size:13px;font-variant-numeric:tabular-nums}}
+.bars{display:grid;gap:8px;margin-top:10px}
+.bar-row{display:grid;grid-template-columns:minmax(90px,130px) minmax(0,1fr) 52px;gap:8px;align-items:center;font-size:.84rem}
+.bar{height:10px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#C2762E,#F2B36B)}
+.bar span[data-tone="ok"]{background:linear-gradient(90deg,#16a34a,#4ade80)}
+.bar span[data-tone="warn"]{background:linear-gradient(90deg,#d97706,#fbbf24)}
+.bar span[data-tone="crit"]{background:linear-gradient(90deg,#dc2626,#f87171)}
+@media (max-width:640px){.tbl-wrap table,.tbl-wrap tbody,.tbl-wrap tr,.tbl-wrap td{display:block;width:100%}.tbl-wrap thead{display:none}.tbl-wrap tr{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:8px;background:rgba(0,0,0,.18)}.tbl-wrap td{border:0;padding:2px 0;display:flex;justify-content:space-between;gap:10px;align-items:baseline}.tbl-wrap td.num{text-align:right}.tbl-wrap td[data-l]::before{content:attr(data-l);color:var(--tx2);font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;flex:0 0 auto}.tbl-wrap td:first-child{font-weight:700;color:#fff;padding-bottom:4px}}
+.mini strong{white-space:nowrap}
+footer{padding:22px 0 30px;color:var(--tx2);font-size:.8rem;text-align:center}
+footer a{color:#F2B36B}
+.sr{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto!important}#motionBg{display:none!important}.pmacro-kpi:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="propus-shield-wm" aria-hidden="true"></div>
+<canvas id="motionBg" aria-hidden="true"></canvas>
+<p class="demo-banner" role="note">Modo demonstração · Demonstração · dados fictícios · empresa, pessoas, clientes e números são 100% inventados</p>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">
+      <span class="mono" aria-hidden="true">MH</span>
+      <div class="top-meta">
+        <h1>Cockpit Empresarial · Metalúrgica Horizonte (fictícia)</h1>
+        <span>Indústria e logística · Produção, Expedição, Financeiro, RH, Qualidade e Comercial</span>
+      </div>
+    </div>
+    <div class="top-acts">
+      <span class="badge-demo">Modo demonstração</span>
+      <a class="btn btn-ac" href="https://wa.me/5547991722080" target="_blank" rel="noopener" data-track-event="cockpit_demo_whatsapp">Quero um cockpit assim</a>
+    </div>
+  </div>
+</header>
+
+<section id="propusMacro" class="pmacro" aria-labelledby="pmacroTitle">
+  <div class="wrap">
+    <div class="pmacro-shell">
+      <div class="pmacro-head">
+        <div>
+          <p class="kicker">Painel executivo · Metalúrgica Horizonte (fictícia) · dados fictícios</p>
+          <h2 id="pmacroTitle">Visão Macro da Operação</h2>
+        </div>
+        <p class="pmacro-status" id="macroStatus" role="status" aria-live="polite"></p>
+      </div>
+      <div class="pmacro-grid" id="macroGrid" role="group" aria-label="Indicadores macro da operação"></div>
+      <p class="pmacro-note">Demonstração · dados fictícios · toque em um indicador para abrir a aba de detalhe · verde: no alvo · âmbar: atenção · vermelho: crítico.</p>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <nav class="pmacro-tabbar tabs" role="tablist" aria-label="Setores do cockpit">
+    <button type="button" role="tab" class="tab active" data-tab="geral" aria-selected="true" aria-controls="p-geral" id="t-geral">Visão geral</button>
+    <button type="button" role="tab" class="tab" data-tab="producao" aria-selected="false" aria-controls="p-producao" id="t-producao">Produção</button>
+    <button type="button" role="tab" class="tab" data-tab="expedicao" aria-selected="false" aria-controls="p-expedicao" id="t-expedicao">Expedição</button>
+    <button type="button" role="tab" class="tab" data-tab="financeiro" aria-selected="false" aria-controls="p-financeiro" id="t-financeiro">Financeiro</button>
+    <button type="button" role="tab" class="tab" data-tab="rh" aria-selected="false" aria-controls="p-rh" id="t-rh">RH</button>
+    <button type="button" role="tab" class="tab" data-tab="qualidade" aria-selected="false" aria-controls="p-qualidade" id="t-qualidade">Qualidade e Segurança</button>
+    <button type="button" role="tab" class="tab" data-tab="comercial" aria-selected="false" aria-controls="p-comercial" id="t-comercial">Comercial</button>
+    <button type="button" role="tab" class="tab" data-tab="integracoes" aria-selected="false" aria-controls="p-integracoes" id="t-integracoes">Integrações e Perguntas</button>
+  </nav>
+
+  <section class="panel active" id="p-geral" role="tabpanel" aria-labelledby="t-geral" tabindex="-1">
+    <div class="card">
+      <span class="tag">Visão geral · dezembro fictício</span>
+      <h2>Uma tela para saber o que está acontecendo e o que fazer primeiro.</h2>
+      <p class="muted">Este cockpit mostra, com dados fictícios, como a direção de uma indústria acompanha produção, entregas, caixa, pessoas, qualidade e vendas pelo celular. Os alertas abaixo são calculados a partir dos mesmos dados das abas.</p>
+      <div class="alerts" id="alertasGerais"></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <span class="tag">Semáforo por setor</span>
+        <h3>Situação de cada setor</h3>
+        <div class="tbl-wrap"><table><thead><tr><th>Setor</th><th>Indicador principal</th><th>Situação</th></tr></thead><tbody id="tblSetores"></tbody></table></div>
+      </div>
+      <div class="card">
+        <span class="tag">Pergunte ao cockpit</span>
+        <h3>Faça uma pergunta sobre os dados</h3>
+        <p class="muted">As respostas são calculadas na hora a partir dos dados fictícios desta demonstração.</p>
+        <form class="ask" id="askForm"><label class="sr" for="askInput">Pergunta</label><input id="askInput" type="text" placeholder="Ex.: Quem ainda não pagou?" autocomplete="off"><button class="btn btn-ac" type="submit">Perguntar</button></form>
+        <div class="chips" id="askChips"></div>
+        <div class="answer" id="askAnswer" role="status" aria-live="polite" hidden></div>
+      </div>
+    </div>
+    <div class="pkaizen" id="kzGeral"></div>
+  </section>
+
+  <section class="panel" id="p-producao" role="tabpanel" aria-labelledby="t-producao" tabindex="-1">
+    <div class="card"><span class="tag">Produção · dados fictícios</span><h2>Produção</h2>
+      <div class="kpis k4" id="kpiProducao"></div>
+      <h3 style="margin-top:16px">Ordens de produção</h3>
+      <div class="tbl-wrap"><table><thead><tr><th>Ordem</th><th>Produto</th><th class="num">Planejado</th><th class="num">Produzido</th><th>Situação</th></tr></thead><tbody id="tblOrdens"></tbody></table></div>
+    </div>
+    <div class="pkaizen" id="kzProducao"></div>
+  </section>
+
+  <section class="panel" id="p-expedicao" role="tabpanel" aria-labelledby="t-expedicao" tabindex="-1">
+    <div class="card"><span class="tag">Expedição · dados fictícios</span><h2>Expedição</h2>
+      <div class="kpis k4" id="kpiExpedicao"></div>
+      <h3 style="margin-top:16px">Entregas do período</h3>
+      <div class="tbl-wrap"><table><thead><tr><th>Pedido</th><th>Cliente (fictício)</th><th>Prazo</th><th>Situação</th></tr></thead><tbody id="tblEntregas"></tbody></table></div>
+    </div>
+    <div class="pkaizen" id="kzExpedicao"></div>
+  </section>
+
+  <section class="panel" id="p-financeiro" role="tabpanel" aria-labelledby="t-financeiro" tabindex="-1">
+    <div class="card"><span class="tag">Financeiro · dados fictícios</span><h2>Financeiro</h2>
+      <div class="kpis k4" id="kpiFinanceiro"></div>
+      <h3 style="margin-top:16px">Contas a receber</h3>
+      <div class="tbl-wrap"><table><thead><tr><th>Cliente (fictício)</th><th class="num">Valor</th><th>Vencimento</th><th>Situação</th></tr></thead><tbody id="tblReceber"></tbody></table></div>
+    </div>
+    <div class="pkaizen" id="kzFinanceiro"></div>
+  </section>
+
+  <section class="panel" id="p-rh" role="tabpanel" aria-labelledby="t-rh" tabindex="-1">
+    <div class="card"><span class="tag">RH · dados fictícios</span><h2>Recursos Humanos</h2>
+      <div class="kpis k4" id="kpiRH"></div>
+      <h3 style="margin-top:16px">Equipe por setor</h3>
+      <div class="bars" id="barsRH"></div>
+    </div>
+    <div class="pkaizen" id="kzRH"></div>
+  </section>
+
+  <section class="panel" id="p-qualidade" role="tabpanel" aria-labelledby="t-qualidade" tabindex="-1">
+    <div class="card"><span class="tag">Qualidade e Segurança · dados fictícios</span><h2>Qualidade e Segurança</h2>
+      <div class="kpis k4" id="kpiQualidade"></div>
+      <h3 style="margin-top:16px">Não conformidades abertas</h3>
+      <div class="tbl-wrap"><table><thead><tr><th>Registro</th><th>Setor</th><th>Descrição</th><th>Situação</th></tr></thead><tbody id="tblNC"></tbody></table></div>
+    </div>
+    <div class="pkaizen" id="kzQualidade"></div>
+  </section>
+
+  <section class="panel" id="p-comercial" role="tabpanel" aria-labelledby="t-comercial" tabindex="-1">
+    <div class="card"><span class="tag">Comercial · dados fictícios</span><h2>Comercial</h2>
+      <div class="kpis k4" id="kpiComercial"></div>
+      <h3 style="margin-top:16px">Propostas em andamento</h3>
+      <div class="tbl-wrap"><table><thead><tr><th>Proposta</th><th>Cliente (fictício)</th><th class="num">Valor</th><th>Etapa</th></tr></thead><tbody id="tblPropostas"></tbody></table></div>
+    </div>
+    <div class="pkaizen" id="kzComercial"></div>
+  </section>
+
+  <section class="panel" id="p-integracoes" role="tabpanel" aria-labelledby="t-integracoes" tabindex="-1">
+    <div class="card"><span class="tag">Status das integrações</span><h2>De onde vêm os dados</h2>
+      <p class="muted">Cada fonte aparece como <strong>Conectado</strong> (integração real ativa), <strong>Simulado</strong> (dados de exemplo gerados para a demonstração) ou <strong>Pendente</strong> (ainda não integrada). Nesta demonstração nenhuma fonte está conectada.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Fonte de dados</th><th>Alimenta</th><th>Status</th></tr></thead><tbody id="tblInteg"></tbody></table></div>
+    </div>
+    <div class="card">
+      <span class="tag">Pergunte ao cockpit</span>
+      <h3>Perguntas rápidas sobre a operação</h3>
+      <form class="ask" id="askForm2"><label class="sr" for="askInput2">Pergunta</label><input id="askInput2" type="text" placeholder="Ex.: Qual setor está no vermelho?" autocomplete="off"><button class="btn btn-ac" type="submit">Perguntar</button></form>
+      <div class="chips" id="askChips2"></div>
+      <div class="answer" id="askAnswer2" role="status" aria-live="polite" hidden></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Modo demonstração · Demonstração · dados fictícios. Metalúrgica Horizonte é uma empresa fictícia; nenhum dado de cliente real é exibido.</p>
+    <p style="margin-top:6px">Propus · Ricardo Rückert — Engenharia de Prompt e Inteligência Artificial Especializada · <a href="https://propus.ia.br">propus.ia.br</a> · WhatsApp <a href="https://wa.me/5547991722080" data-track-event="cockpit_demo_whatsapp_rodape">(47) 99172-2080</a></p>
+    <p style="margin-top:4px;opacity:.85">© 2027 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida</p>
+  </div>
+</footer>
+
+<script id="demo-data">
+window.DEMO = {
+  producao: { realizado: 1842, meta: 1900, refugo: 1.8, refugoMeta: 1.5, oee: 81.4, oeeMeta: 82, paradas: 6.5,
+    ordens: [
+      {id:"OP-1041", produto:"Chapas laminadas", plan: 620, prod: 612, st:"Concluída"},
+      {id:"OP-1042", produto:"Perfis estruturais", plan: 540, prod: 498, st:"Em andamento"},
+      {id:"OP-1043", produto:"Tubos industriais", plan: 480, prod: 455, st:"Em andamento"},
+      {id:"OP-1044", produto:"Peças usinadas", plan: 260, prod: 277, st:"Concluída"}
+    ]},
+  expedicao: { otif: 91.2, meta: 96, entregas: 148, atrasadas: 13, tempoCarga: 38,
+    lista: [
+      {id:"PED-2201", cliente:"Cliente Aurora Peças (fictício)", prazo:"18/12", st:"Entregue no prazo", tone:"ok"},
+      {id:"PED-2202", cliente:"Cliente Serra Azul Montagens (fictício)", prazo:"19/12", st:"Atrasada 2 dias", tone:"crit"},
+      {id:"PED-2203", cliente:"Cliente Vale Claro Estruturas (fictício)", prazo:"21/12", st:"Entregue no prazo", tone:"ok"},
+      {id:"PED-2204", cliente:"Cliente Porto Norte Equipamentos (fictício)", prazo:"22/12", st:"Atrasada 1 dia", tone:"warn"},
+      {id:"PED-2205", cliente:"Cliente Campo Belo Implementos (fictício)", prazo:"23/12", st:"Em separação", tone:"sim"}
+    ]},
+  financeiro: { faturamento: 4860000, recebido: 4310000,
+    receber: [
+      {cliente:"Cliente Aurora Peças (fictício)", valor: 18400, venc:"05/12", dias: 21, pago:false},
+      {cliente:"Cliente Serra Azul Montagens (fictício)", valor: 42750, venc:"10/12", dias: 16, pago:false},
+      {cliente:"Cliente Vale Claro Estruturas (fictício)", valor: 25250, venc:"15/12", dias: 11, pago:false},
+      {cliente:"Cliente Porto Norte Equipamentos (fictício)", valor: 31900, venc:"28/12", dias: 0, pago:false},
+      {cliente:"Cliente Campo Belo Implementos (fictício)", valor: 27600, venc:"02/12", dias: 0, pago:true},
+      {cliente:"Cliente Rio Manso Caldeiraria (fictício)", valor: 15300, venc:"20/12", dias: 6, pago:false}
+    ]},
+  rh: { colaboradores: 186, absenteismo: 2.1, metaAbs: 3, turnover: 1.6, treinamentos: 92,
+    equipe: [ {setor:"Produção", n: 94}, {setor:"Expedição", n: 28}, {setor:"Qualidade", n: 14}, {setor:"Comercial", n: 12}, {setor:"Financeiro", n: 9}, {setor:"RH e apoio", n: 29} ]},
+  qualidade: { diasSemAcidente: 47, ncAbertas: 4, auditorias: 100,
+    nc: [
+      {id:"NC-311", setor:"Produção", desc:"Medida fora da tolerância em lote de perfis", st:"Em tratativa", tone:"warn"},
+      {id:"NC-312", setor:"Expedição", desc:"Etiqueta divergente na conferência", st:"Aberta", tone:"crit"},
+      {id:"NC-313", setor:"Produção", desc:"Registro de inspeção incompleto", st:"Em tratativa", tone:"warn"},
+      {id:"NC-314", setor:"Qualidade", desc:"Calibração de instrumento próxima do vencimento", st:"Programada", tone:"sim"}
+    ]},
+  comercial: { propostas: 11, conversao: 27, metaConversao: 30, pipeline: 1920000,
+    lista: [
+      {id:"PROP-501", cliente:"Cliente Lagoa Verde Máquinas (fictício)", valor: 310000, etapa:"Negociação"},
+      {id:"PROP-502", cliente:"Cliente Monte Claro Obras (fictício)", valor: 185000, etapa:"Proposta enviada"},
+      {id:"PROP-503", cliente:"Cliente Estrela do Sul Peças (fictício)", valor: 96000, etapa:"Follow-up"},
+      {id:"PROP-504", cliente:"Cliente Pedra Alta Estruturas (fictício)", valor: 240000, etapa:"Negociação"}
+    ]},
+  kaizen: { concluidas: 72, meta: 80, total: 25 },
+  integracoes: [
+    {fonte:"ERP de produção", alimenta:"Produção", st:"Simulado"},
+    {fonte:"Planilha de expedição", alimenta:"Expedição", st:"Simulado"},
+    {fonte:"Sistema financeiro", alimenta:"Financeiro", st:"Simulado"},
+    {fonte:"Controle de ponto (RH)", alimenta:"RH", st:"Pendente"},
+    {fonte:"Registros de qualidade", alimenta:"Qualidade e Segurança", st:"Simulado"},
+    {fonte:"CRM comercial", alimenta:"Comercial", st:"Pendente"},
+    {fonte:"Sensores do chão de fábrica", alimenta:"Produção", st:"Pendente"}
+  ]
+};
+</script>
+<script id="demo-app">
+(function(){
+var D = window.DEMO;
+var fmt = function(n, d){ return Number(n).toLocaleString('pt-BR', {minimumFractionDigits: d||0, maximumFractionDigits: d||0}); };
+var brl = function(n){ return 'R$ ' + fmt(n, 0); };
+var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+var toneUp = function(v, ok, warn){ return v >= ok ? 'ok' : (v >= warn ? 'warn' : 'crit'); };
+var toneDown = function(v, ok, warn){ return v <= ok ? 'ok' : (v <= warn ? 'warn' : 'crit'); };
+var TONE = {ok:'No alvo', warn:'Atenção', crit:'Crítico'};
+var vencidos = D.financeiro.receber.filter(function(r){ return !r.pago && r.dias > 0; });
+var totalVencido = vencidos.reduce(function(s, r){ return s + r.valor; }, 0);
+var aReceber = D.financeiro.receber.filter(function(r){ return !r.pago; });
+var totalAberto = aReceber.reduce(function(s, r){ return s + r.valor; }, 0);
+
+var KPIS = [
+  {label:'Produção realizada', val:fmt(D.producao.realizado), unit:'t', meta:'Meta ' + fmt(D.producao.meta) + ' t', tone:toneUp(D.producao.realizado, D.producao.meta, D.producao.meta*0.92), tab:'producao'},
+  {label:'OTIF da expedição', val:fmt(D.expedicao.otif,1), unit:'%', meta:'Meta ≥ ' + fmt(D.expedicao.meta) + '%', tone:toneUp(D.expedicao.otif, D.expedicao.meta, 92), tab:'expedicao'},
+  {label:'Títulos vencidos', val:brl(totalVencido), unit:'', meta:vencidos.length + ' clientes em atraso', tone: totalVencido > 60000 ? 'crit' : (totalVencido > 0 ? 'warn' : 'ok'), tab:'financeiro'},
+  {label:'Absenteísmo', val:fmt(D.rh.absenteismo,1), unit:'%', meta:'Meta ≤ ' + fmt(D.rh.metaAbs) + '%', tone:toneDown(D.rh.absenteismo, D.rh.metaAbs, 4.5), tab:'rh'},
+  {label:'Dias sem acidente', val:fmt(D.qualidade.diasSemAcidente), unit:'dias', meta:'Meta ≥ 30 dias', tone:toneUp(D.qualidade.diasSemAcidente, 30, 15), tab:'qualidade'},
+  {label:'Conversão comercial', val:fmt(D.comercial.conversao), unit:'%', meta:'Meta ≥ ' + D.comercial.metaConversao + '%', tone:toneUp(D.comercial.conversao, D.comercial.metaConversao, 24), tab:'comercial'},
+  {label:'Refugo', val:fmt(D.producao.refugo,1), unit:'%', meta:'Meta ≤ ' + fmt(D.producao.refugoMeta,1) + '%', tone:toneDown(D.producao.refugo, D.producao.refugoMeta, 2.2), tab:'producao'},
+  {label:'Kaizen · ações concluídas', val:fmt(D.kaizen.concluidas), unit:'%', meta:'Meta ≥ ' + D.kaizen.meta + '%', tone:toneUp(D.kaizen.concluidas, D.kaizen.meta, 60), tab:'geral', scroll:'kzGeral', kaizen:true}
+];
+
+var grid = document.getElementById('macroGrid');
+KPIS.forEach(function(k, i){
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'pmacro-kpi'; b.setAttribute('data-tone', k.tone); b.setAttribute('data-idx', i);
+  if (k.kaizen) b.setAttribute('data-kaizen', '1');
+  b.setAttribute('aria-label', k.label + ': ' + k.val + ' ' + k.unit + '. ' + TONE[k.tone] + '. Abrir detalhe.');
+  b.innerHTML = '<span class="pmacro-label">' + esc(k.label) + '</span><span class="pmacro-num"><span class="pmacro-val">' + esc(k.val) + '</span><span class="pmacro-unit">' + esc(k.unit) + '</span></span><span class="pmacro-meta"><span>' + esc(k.meta) + '</span><span class="pmacro-badge">' + TONE[k.tone] + '</span></span>';
+  grid.appendChild(b);
+});
+var crit = KPIS.filter(function(k){ return k.tone === 'crit'; }).length;
+var warn = KPIS.filter(function(k){ return k.tone === 'warn'; }).length;
+var st = document.getElementById('macroStatus');
+st.setAttribute('data-tone', crit ? 'crit' : (warn ? 'warn' : 'ok'));
+st.textContent = crit ? 'Operação com ' + crit + (crit > 1 ? ' pontos críticos' : ' ponto crítico') + ' e ' + warn + ' em atenção' : (warn ? 'Operação em atenção · ' + warn + ' indicadores' : 'Operação no alvo');
+
+/* tabs */
+var tabs = [].slice.call(document.querySelectorAll('.tab[data-tab]'));
+function openTab(name){
+  tabs.forEach(function(t){ var on = t.getAttribute('data-tab') === name; t.classList.toggle('active', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  [].slice.call(document.querySelectorAll('.panel')).forEach(function(p){ p.classList.toggle('active', p.id === 'p-' + name); });
+}
+tabs.forEach(function(t){ t.addEventListener('click', function(){ openTab(t.getAttribute('data-tab')); }); });
+
+/* sticky tab offset (padrão b7cbd4e) */
+var nav = document.querySelector('.pmacro-tabbar');
+var mobile = window.matchMedia ? matchMedia('(max-width: 760px)') : null;
+var header = document.querySelector('.topbar');
+function syncHeader(){ if (header) header.classList.toggle('pmacro-header-unpinned', !!(mobile && mobile.matches)); }
+function headerBottom(){ syncHeader(); if (!header) return 0; var c = getComputedStyle(header); if (c.position !== 'sticky' && c.position !== 'fixed') return 0; return (parseFloat(c.top)||0) + header.getBoundingClientRect().height; }
+function update(){ nav.style.setProperty('--ptab-top', Math.round(headerBottom()) + 'px'); document.documentElement.style.setProperty('--ptab-off', Math.round(offset()) + 'px'); }
+function offset(){ var o = headerBottom(); o += nav.getBoundingClientRect().height; return o + 12; }
+function go(p){ if (!p) return; update(); var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; var r = p.getBoundingClientRect(); window.scrollTo({top: Math.max(0, scrollY + r.top - offset()), behavior: rm ? 'auto' : 'smooth'}); try { p.focus({preventScroll:true}); } catch(_){} }
+document.addEventListener('click', function(e){
+  var t = e.target && e.target.closest ? e.target.closest('.tab[data-tab]') : null;
+  if (!t) return;
+  setTimeout(function(){
+    var p = document.getElementById('p-' + t.getAttribute('data-tab'));
+    go(p);
+    if (nav.scrollWidth > nav.clientWidth) { var nr = nav.getBoundingClientRect(), tr = t.getBoundingClientRect(); if (tr.left < nr.left || tr.right > nr.right) nav.scrollLeft += tr.left - nr.left - (nav.clientWidth - tr.width) / 2; }
+  }, 60);
+}, false);
+grid.addEventListener('click', function(e){
+  var b = e.target.closest('.pmacro-kpi'); if (!b) return;
+  var k = KPIS[+b.getAttribute('data-idx')];
+  openTab(k.tab);
+  setTimeout(function(){
+    var target = k.scroll ? document.getElementById(k.scroll) : document.getElementById('p-' + k.tab);
+    if (k.scroll) { update(); var rm = matchMedia('(prefers-reduced-motion: reduce)').matches; var r = target.getBoundingClientRect(); window.scrollTo({top: Math.max(0, scrollY + r.top - offset()), behavior: rm ? 'auto' : 'smooth'}); }
+    else go(target);
+    var tb = document.getElementById('t-' + k.tab);
+    if (nav.scrollWidth > nav.clientWidth && tb) { var nr = nav.getBoundingClientRect(), tr = tb.getBoundingClientRect(); if (tr.left < nr.left || tr.right > nr.right) nav.scrollLeft += tr.left - nr.left - (nav.clientWidth - tr.width) / 2; }
+  }, 60);
+});
+update(); window.addEventListener('resize', update); window.addEventListener('load', update);
+
+/* helpers de render */
+function mini(label, value, note){ return '<div class="mini"><span>' + esc(label) + '</span><strong>' + esc(value) + '</strong><small>' + esc(note) + '</small></div>'; }
+function labelTables(){ document.querySelectorAll('.tbl-wrap table').forEach(function(tb){ var hs = [].slice.call(tb.querySelectorAll('thead th')).map(function(h){ return h.textContent.trim(); }); tb.querySelectorAll('tbody tr').forEach(function(tr){ [].slice.call(tr.children).forEach(function(td, i){ if (i > 0 && hs[i]) td.setAttribute('data-l', hs[i]); }); }); }); }
+function pill(text, tone){ return '<span class="pill ' + tone + '">' + esc(text) + '</span>'; }
+function set(id, html){ var el = document.getElementById(id); if (el) el.innerHTML = html; }
+
+set('kpiProducao', mini('Realizado no mês', fmt(D.producao.realizado) + ' t', 'Meta ' + fmt(D.producao.meta) + ' t') + mini('OEE', fmt(D.producao.oee,1) + '%', 'Meta ≥ ' + fmt(D.producao.oeeMeta) + '%') + mini('Refugo', fmt(D.producao.refugo,1) + '%', 'Meta ≤ ' + fmt(D.producao.refugoMeta,1) + '%') + mini('Paradas', fmt(D.producao.paradas,1) + ' h', 'No mês'));
+set('tblOrdens', D.producao.ordens.map(function(o){ var pct = o.prod / o.plan * 100; return '<tr><td>' + o.id + '</td><td>' + esc(o.produto) + '</td><td class="num">' + fmt(o.plan) + ' t</td><td class="num">' + fmt(o.prod) + ' t</td><td>' + pill(o.st, o.st === 'Concluída' ? 'ok' : (pct >= 92 ? 'sim' : 'warn')) + '</td></tr>'; }).join(''));
+
+set('kpiExpedicao', mini('OTIF', fmt(D.expedicao.otif,1) + '%', 'Meta ≥ ' + D.expedicao.meta + '%') + mini('Entregas no mês', fmt(D.expedicao.entregas), 'Pedidos expedidos') + mini('Entregas atrasadas', fmt(D.expedicao.atrasadas), 'No mês') + mini('Tempo médio de carga', fmt(D.expedicao.tempoCarga) + ' min', 'Meta ≤ 40 min'));
+set('tblEntregas', D.expedicao.lista.map(function(e){ return '<tr><td>' + e.id + '</td><td>' + esc(e.cliente) + '</td><td>' + e.prazo + '</td><td>' + pill(e.st, e.tone) + '</td></tr>'; }).join(''));
+
+set('kpiFinanceiro', mini('Faturamento do mês', brl(D.financeiro.faturamento), 'Fictício') + mini('Recebido', brl(D.financeiro.recebido), fmt(D.financeiro.recebido / D.financeiro.faturamento * 100, 1) + '% do faturado') + mini('Em aberto', brl(totalAberto), aReceber.length + ' títulos') + mini('Vencido', brl(totalVencido), vencidos.length + ' clientes em atraso'));
+set('tblReceber', D.financeiro.receber.map(function(r){ var s = r.pago ? pill('Pago', 'ok') : (r.dias > 0 ? pill('Vencido há ' + r.dias + ' dias', r.dias > 15 ? 'crit' : 'warn') : pill('A vencer', 'sim')); return '<tr><td>' + esc(r.cliente) + '</td><td class="num">' + brl(r.valor) + '</td><td>' + r.venc + '</td><td>' + s + '</td></tr>'; }).join(''));
+
+set('kpiRH', mini('Colaboradores', fmt(D.rh.colaboradores), 'Quadro fictício') + mini('Absenteísmo', fmt(D.rh.absenteismo,1) + '%', 'Meta ≤ ' + fmt(D.rh.metaAbs) + '%') + mini('Rotatividade', fmt(D.rh.turnover,1) + '%', 'No mês') + mini('Treinamentos em dia', fmt(D.rh.treinamentos) + '%', 'Meta ≥ 90%'));
+var maxEq = Math.max.apply(null, D.rh.equipe.map(function(e){ return e.n; }));
+set('barsRH', D.rh.equipe.map(function(e){ return '<div class="bar-row"><span>' + esc(e.setor) + '</span><div class="bar"><span style="width:' + (e.n / maxEq * 100).toFixed(1) + '%"></span></div><span>' + e.n + '</span></div>'; }).join(''));
+
+set('kpiQualidade', mini('Dias sem acidente', fmt(D.qualidade.diasSemAcidente), 'Meta ≥ 30') + mini('Não conformidades abertas', fmt(D.qualidade.ncAbertas), 'Em aberto') + mini('Refugo', fmt(D.producao.refugo,1) + '%', 'Meta ≤ ' + fmt(D.producao.refugoMeta,1) + '%') + mini('Auditorias realizadas', fmt(D.qualidade.auditorias) + '%', 'Do plano do mês'));
+set('tblNC', D.qualidade.nc.map(function(n){ return '<tr><td>' + n.id + '</td><td>' + esc(n.setor) + '</td><td>' + esc(n.desc) + '</td><td>' + pill(n.st, n.tone) + '</td></tr>'; }).join(''));
+
+set('kpiComercial', mini('Propostas em aberto', fmt(D.comercial.propostas), 'Em andamento') + mini('Conversão', fmt(D.comercial.conversao) + '%', 'Meta ≥ ' + D.comercial.metaConversao + '%') + mini('Pipeline', brl(D.comercial.pipeline), 'Valor em negociação') + mini('Follow-ups pendentes', '3', 'Propostas sem retorno'));
+set('tblPropostas', D.comercial.lista.map(function(p){ return '<tr><td>' + p.id + '</td><td>' + esc(p.cliente) + '</td><td class="num">' + brl(p.valor) + '</td><td>' + pill(p.etapa, p.etapa === 'Negociação' ? 'ok' : 'sim') + '</td></tr>'; }).join(''));
+
+set('tblInteg', D.integracoes.map(function(i){ return '<tr><td>' + esc(i.fonte) + '</td><td>' + esc(i.alimenta) + '</td><td>' + pill(i.st, i.st === 'Conectado' ? 'ok' : (i.st === 'Simulado' ? 'sim' : 'pend')) + '</td></tr>'; }).join(''));
+
+/* setores */
+var setores = [
+  {nome:'Produção', ind:'Produção ' + fmt(D.producao.realizado) + ' t de ' + fmt(D.producao.meta) + ' t', tone: KPIS[0].tone, tab:'producao'},
+  {nome:'Expedição', ind:'OTIF ' + fmt(D.expedicao.otif,1) + '%', tone: KPIS[1].tone, tab:'expedicao'},
+  {nome:'Financeiro', ind:brl(totalVencido) + ' vencidos', tone: KPIS[2].tone, tab:'financeiro'},
+  {nome:'RH', ind:'Absenteísmo ' + fmt(D.rh.absenteismo,1) + '%', tone: KPIS[3].tone, tab:'rh'},
+  {nome:'Qualidade e Segurança', ind: D.qualidade.diasSemAcidente + ' dias sem acidente · refugo ' + fmt(D.producao.refugo,1) + '%', tone: KPIS[6].tone === 'ok' ? KPIS[4].tone : KPIS[6].tone, tab:'qualidade'},
+  {nome:'Comercial', ind:'Conversão ' + D.comercial.conversao + '%', tone: KPIS[5].tone, tab:'comercial'}
+];
+set('tblSetores', setores.map(function(s){ return '<tr><td><button type="button" class="chip" data-goto="' + s.tab + '">' + esc(s.nome) + '</button></td><td>' + esc(s.ind) + '</td><td>' + pill(TONE[s.tone], s.tone) + '</td></tr>'; }).join(''));
+
+var alertas = [];
+if (totalVencido > 0) alertas.push({tone:'crit', txt:'Financeiro: ' + brl(totalVencido) + ' vencidos de ' + vencidos.length + ' clientes. Prioridade: cobrança.', tab:'financeiro'});
+if (D.expedicao.otif < D.expedicao.meta) alertas.push({tone: KPIS[1].tone, txt:'Expedição: OTIF de ' + fmt(D.expedicao.otif,1) + '%, abaixo da meta de ' + D.expedicao.meta + '%. ' + D.expedicao.atrasadas + ' entregas atrasadas no mês.', tab:'expedicao'});
+if (D.producao.refugo > D.producao.refugoMeta) alertas.push({tone:'warn', txt:'Qualidade: refugo de ' + fmt(D.producao.refugo,1) + '%, acima da meta de ' + fmt(D.producao.refugoMeta,1) + '%.', tab:'qualidade'});
+alertas.push({tone:'ok', txt:'Segurança: ' + D.qualidade.diasSemAcidente + ' dias sem acidente com afastamento.', tab:'qualidade'});
+set('alertasGerais', alertas.map(function(a){ return '<div class="alert" data-tone="' + a.tone + '"><i aria-hidden="true"></i><span>' + esc(a.txt) + '</span><button type="button" class="chip" data-goto="' + a.tab + '">Ver</button></div>'; }).join(''));
+document.addEventListener('click', function(e){
+  var g = e.target.closest && e.target.closest('[data-goto]'); if (!g) return;
+  var name = g.getAttribute('data-goto'); openTab(name);
+  setTimeout(function(){ go(document.getElementById('p-' + name)); }, 60);
+});
+
+/* Kaizen */
+var KZ = {
+  kzGeral: {sub:'Visão consolidada da melhoria contínua', rows:[
+    {label:'OTIF da expedição (%)', base:88.5, meta:96, cur:D.expedicao.otif, dir:'up', dec:1, unit:'%'},
+    {label:'Refugo (%)', base:2.6, meta:1.5, cur:D.producao.refugo, dir:'down', dec:1, unit:'%'},
+    {label:'Ações Kaizen concluídas (%)', base:48, meta:80, cur:D.kaizen.concluidas, dir:'up', dec:0, unit:'%'}],
+    series:[88.5,89.1,89.8,90.2,90.9,91.2], target:96, labels:['Jul','Ago','Set','Out','Nov','Dez'], seriesLabel:'OTIF (%)'},
+  kzProducao: {sub:'Produção', rows:[
+    {label:'OEE (%)', base:76.2, meta:82, cur:D.producao.oee, dir:'up', dec:1, unit:'%'},
+    {label:'Paradas não planejadas (h)', base:11.0, meta:6, cur:D.producao.paradas, dir:'down', dec:1, unit:'h'},
+    {label:'Produção mensal (t)', base:1690, meta:1900, cur:D.producao.realizado, dir:'up', dec:0, unit:'t'}],
+    series:[76.2,77.5,78.1,79.4,80.6,81.4], target:82, labels:['Jul','Ago','Set','Out','Nov','Dez'], seriesLabel:'OEE (%)'},
+  kzExpedicao: {sub:'Expedição', rows:[
+    {label:'OTIF (%)', base:88.5, meta:96, cur:D.expedicao.otif, dir:'up', dec:1, unit:'%'},
+    {label:'Tempo médio de carga (min)', base:52, meta:40, cur:D.expedicao.tempoCarga, dir:'down', dec:0, unit:'min'},
+    {label:'Entregas atrasadas (mês)', base:24, meta:6, cur:D.expedicao.atrasadas, dir:'down', dec:0, unit:''}],
+    series:[52,49,46,43,40,38], target:40, labels:['Jul','Ago','Set','Out','Nov','Dez'], seriesLabel:'Tempo médio de carga (min)'},
+  kzFinanceiro: {sub:'Financeiro', rows:[
+    {label:'Títulos vencidos (R$ mil)', base:142, meta:40, cur:Math.round(totalVencido/1000), dir:'down', dec:0, unit:''},
+    {label:'Prazo médio de recebimento (dias)', base:41, meta:32, cur:35, dir:'down', dec:0, unit:'dias'},
+    {label:'Recebido sobre faturado (%)', base:81.0, meta:92, cur:D.financeiro.recebido / D.financeiro.faturamento * 100, dir:'up', dec:1, unit:'%'}],
+    series:[142,131,120,112,104,Math.round(totalVencido/1000)], target:40, labels:['Jul','Ago','Set','Out','Nov','Dez'], seriesLabel:'Títulos vencidos (R$ mil)'},
+  kzRH: {sub:'Recursos Humanos', rows:[
+    {label:'Absenteísmo (%)', base:3.4, meta:3, cur:D.rh.absenteismo, dir:'down', dec:1, unit:'%'},
+    {label:'Treinamentos em dia (%)', base:78, meta:90, cur:D.rh.treinamentos, dir:'up', dec:0, unit:'%'},
+    {label:'Rotatividade (%)', base:2.4, meta:1.5, cur:D.rh.turnover, dir:'down', dec:1, unit:'%'}],
+    series:[3.4,3.1,2.9,2.6,2.3,2.1], target:3, labels:['Jul','Ago','Set','Out','Nov','Dez'], seriesLabel:'Absenteísmo (%)'},
+  kzQualidade: {sub:'Qualidade e Segurança', rows:[
+    {label:'Refugo (%)', base:2.6, meta:1.5, cur:D.producao.refugo, dir:'down', dec:1, unit:'%'},
+    {label:'Não conformidades abertas', base:9, meta:2, cur:D.qualidade.ncAbertas, dir:'down', dec:0, unit:''},
+    {label:'Dias sem acidente', base:12, meta:30, cur:D.qualidade.diasSemAcidente, dir:'up', dec:0, unit:'dias'}],
+    series:[2.6,2.4,2.3,2.1,1.9,1.8], target:1.5, labels:['Jul','Ago','Set','Out','Nov','Dez'], seriesLabel:'Refugo (%)'},
+  kzComercial: {sub:'Comercial', rows:[
+    {label:'Conversão de propostas (%)', base:21, meta:30, cur:D.comercial.conversao, dir:'up', dec:0, unit:'%'},
+    {label:'Tempo de resposta a propostas (h)', base:46, meta:24, cur:28, dir:'down', dec:0, unit:'h'},
+    {label:'Follow-ups no prazo (%)', base:62, meta:90, cur:81, dir:'up', dec:0, unit:'%'}],
+    series:[21,22,23,25,26,27], target:30, labels:['Jul','Ago','Set','Out','Nov','Dez'], seriesLabel:'Conversão (%)'}
+};
+function chart(K){
+  var W = 320, H = 150, pl = 34, pr = 10, pt = 12, pb = 24;
+  var all = K.series.concat([K.target]);
+  var mn = Math.min.apply(null, all), mx = Math.max.apply(null, all);
+  var pad = (mx - mn) * 0.2 || 1; mn -= pad; mx += pad;
+  var x = function(i){ return pl + (W - pl - pr) * i / (K.series.length - 1); };
+  var y = function(v){ return pt + (H - pt - pb) * (1 - (v - mn) / (mx - mn)); };
+  var pts = K.series.map(function(v, i){ return x(i).toFixed(1) + ',' + y(v).toFixed(1); }).join(' ');
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(K.seriesLabel) + ' de julho a dezembro, dados fictícios">';
+  s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y(K.target).toFixed(1) + '" y2="' + y(K.target).toFixed(1) + '" stroke="#fbbf24" stroke-dasharray="4 4" stroke-width="1.5"/>';
+  s += '<polyline fill="none" stroke="#7dd3fc" stroke-width="2.5" stroke-linejoin="round" points="' + pts + '"/>';
+  K.series.forEach(function(v, i){ s += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="3" fill="#7dd3fc"/>'; s += '<text x="' + x(i).toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle" font-size="10" fill="#b6c3d4">' + K.labels[i] + '</text>'; });
+  s += '<text x="' + (pl - 4) + '" y="' + (y(mx - pad) + 3).toFixed(1) + '" text-anchor="end" font-size="9" fill="#b6c3d4">' + fmt(mx - pad, 0) + '</text>';
+  s += '</svg>';
+  return s;
+}
+function renderKaizen(host, K){
+  var html = '<h3>Evolução Kaizen</h3><p class="pk-sub">' + esc(K.sub) + ' · linha de base, meta, valor atual e variação · <strong>Demonstração · dados fictícios</strong>.</p><div class="pk-grid"><div>';
+  html += '<div class="pk-tablewrap"><table class="pk-table"><thead><tr><th scope="col">Indicador</th><th scope="col">Linha de base</th><th scope="col">Meta</th><th scope="col">Atual</th><th scope="col">Variação</th></tr></thead><tbody>';
+  var cards = '';
+  K.rows.forEach(function(r){
+    var diff = r.cur - r.base, pct = r.base ? diff / Math.abs(r.base) * 100 : 0;
+    var improved = r.dir === 'down' ? diff < 0 : diff > 0;
+    var reached = r.dir === 'down' ? r.cur <= r.meta : r.cur >= r.meta;
+    var t = reached ? 'ok' : (improved ? 'warn' : 'crit');
+    var sign = diff > 0 ? '+' : (diff < 0 ? '−' : '');
+    var vt = sign + fmt(Math.abs(diff), r.dec) + (r.unit === '%' ? ' p.p.' : (r.unit ? ' ' + r.unit : '')) + ' (' + sign + fmt(Math.abs(pct), 1) + '%)';
+    var f = function(v){ return fmt(v, r.dec) + (r.unit ? ' ' + r.unit : ''); };
+    html += '<tr><td>' + esc(r.label) + '</td><td>' + f(r.base) + '</td><td>' + f(r.meta) + '</td><td>' + f(r.cur) + '</td><td class="pk-var" data-tone="' + t + '">' + vt + '</td></tr>';
+    cards += '<div class="pk-card"><b>' + esc(r.label) + '</b><dl><div><dt>Base</dt><dd>' + f(r.base) + '</dd></div><div><dt>Meta</dt><dd>' + f(r.meta) + '</dd></div><div><dt>Atual</dt><dd>' + f(r.cur) + '</dd></div><div><dt>Variação</dt><dd class="pk-var" data-tone="' + t + '">' + vt + '</dd></div></dl></div>';
+  });
+  html += '</tbody></table></div><div class="pk-cards">' + cards + '</div></div>';
+  html += '<figure class="pk-chart">' + chart(K) + '<figcaption class="pk-legend"><span><i style="background:#7dd3fc"></i>' + esc(K.seriesLabel) + '</span><span><i style="background:#fbbf24"></i>Meta</span></figcaption></figure></div>';
+  host.innerHTML = html;
+}
+labelTables();
+Object.keys(KZ).forEach(function(id){ var h = document.getElementById(id); if (h) renderKaizen(h, KZ[id]); });
+
+/* Perguntas */
+var norm = function(s){ return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+var QUESTIONS = [
+  {q:'Quem ainda não pagou?', keys:['nao pagou','quem deve','inadimpl','devendo','atraso de pagamento','vencid'], a:function(){
+    if (!vencidos.length) return '<p>Nenhum cliente com título vencido.</p>';
+    return '<p><strong>' + vencidos.length + ' clientes</strong> estão com títulos vencidos, somando <strong>' + brl(totalVencido) + '</strong>:</p><ul>' + vencidos.map(function(r){ return '<li>' + esc(r.cliente) + ' · ' + brl(r.valor) + ' · vencido há ' + r.dias + ' dias</li>'; }).join('') + '</ul><p style="margin-top:6px">A vencer: ' + brl(totalAberto - totalVencido) + '.</p>'; }},
+  {q:'Qual setor está no vermelho?', keys:['vermelho','critico','pior setor','setor'], a:function(){
+    var red = setores.filter(function(s){ return s.tone === 'crit'; });
+    var yel = setores.filter(function(s){ return s.tone === 'warn'; });
+    var out = red.length ? '<p>No vermelho: <strong>' + red.map(function(s){ return esc(s.nome) + ' (' + esc(s.ind) + ')'; }).join('; ') + '</strong>.</p>' : '<p>Nenhum setor está no vermelho.</p>';
+    if (yel.length) out += '<p style="margin-top:6px">Em atenção (âmbar): ' + yel.map(function(s){ return esc(s.nome); }).join(', ') + '.</p>';
+    return out; }},
+  {q:'Como está a produção?', keys:['producao','produziu','tonelada'], a:function(){ return '<p>Produção realizada: <strong>' + fmt(D.producao.realizado) + ' t</strong> de uma meta de ' + fmt(D.producao.meta) + ' t (' + fmt(D.producao.realizado / D.producao.meta * 100, 1) + '%). OEE ' + fmt(D.producao.oee,1) + '%, refugo ' + fmt(D.producao.refugo,1) + '%.</p>'; }},
+  {q:'Quais entregas atrasaram?', keys:['entrega','atrasad','otif','expedicao'], a:function(){
+    var at = D.expedicao.lista.filter(function(e){ return /Atrasada/.test(e.st); });
+    return '<p>OTIF de <strong>' + fmt(D.expedicao.otif,1) + '%</strong> (meta ' + D.expedicao.meta + '%), com ' + D.expedicao.atrasadas + ' entregas atrasadas no mês. Na amostra da aba Expedição:</p><ul>' + at.map(function(e){ return '<li>' + e.id + ' · ' + esc(e.cliente) + ' · ' + esc(e.st) + '</li>'; }).join('') + '</ul>'; }},
+  {q:'Como está o Kaizen?', keys:['kaizen','melhoria'], a:function(){ return '<p>Ações Kaizen concluídas: <strong>' + D.kaizen.concluidas + '%</strong> (meta ' + D.kaizen.meta + '%), partindo de 48% na linha de base. O refugo caiu de 2,6% para ' + fmt(D.producao.refugo,1) + '%.</p>'; }},
+  {q:'Quais integrações estão ativas?', keys:['integra','conectad','fonte','dados vem','de onde'], a:function(){
+    var c = function(s){ return D.integracoes.filter(function(i){ return i.st === s; }).map(function(i){ return esc(i.fonte); }); };
+    return '<p>Conectadas: <strong>' + (c('Conectado').length || 'nenhuma') + '</strong>. Simuladas: ' + c('Simulado').join(', ') + '. Pendentes: ' + c('Pendente').join(', ') + '.</p>'; }},
+  {q:'Como está o absenteísmo?', keys:['absente','falta','rh','equipe'], a:function(){ return '<p>Absenteísmo de <strong>' + fmt(D.rh.absenteismo,1) + '%</strong> (meta ≤ ' + fmt(D.rh.metaAbs) + '%), com ' + D.rh.colaboradores + ' colaboradores. Rotatividade de ' + fmt(D.rh.turnover,1) + '%.</p>'; }}
+];
+function answer(text){
+  var n = norm(text);
+  if (!n.trim()) return '<p>Digite uma pergunta ou toque em uma das sugestões.</p>';
+  for (var i = 0; i < QUESTIONS.length; i++) { if (QUESTIONS[i].keys.some(function(k){ return n.indexOf(k) >= 0; })) return QUESTIONS[i].a(); }
+  return '<p>Não encontrei essa pergunta na demonstração. Experimente: ' + QUESTIONS.map(function(q){ return esc(q.q); }).join(' · ') + '</p>';
+}
+[['askForm','askInput','askChips','askAnswer'], ['askForm2','askInput2','askChips2','askAnswer2']].forEach(function(ids){
+  var form = document.getElementById(ids[0]), inp = document.getElementById(ids[1]), chips = document.getElementById(ids[2]), out = document.getElementById(ids[3]);
+  if (!form) return;
+  chips.innerHTML = QUESTIONS.slice(0, 5).map(function(q){ return '<button type="button" class="chip">' + esc(q.q) + '</button>'; }).join('');
+  var show = function(t){ out.hidden = false; out.innerHTML = answer(t) + '<span class="src">Resposta calculada a partir dos dados fictícios desta demonstração.</span>'; };
+  form.addEventListener('submit', function(e){ e.preventDefault(); show(inp.value); });
+  chips.addEventListener('click', function(e){ var c = e.target.closest('.chip'); if (!c) return; inp.value = c.textContent; show(c.textContent); });
+});
+})();
+</script>
+<script id="motion-bg">
+(function(){
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c = document.getElementById('motionBg'); if (!c) return;
+  var ctx = c.getContext('2d'); if (!ctx) return;
+  var w, h, dpr = Math.min(devicePixelRatio || 1, 1.5), coils = [], sparks = [], trucks = [];
+  function resize(){ w = innerWidth; h = innerHeight; c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  function init(){
+    coils = []; sparks = []; trucks = [];
+    for (var i = 0; i < 5; i++) coils.push({x: Math.random() * w, y: h * (0.15 + Math.random() * 0.75), r: 26 + Math.random() * 34, v: 0.08 + Math.random() * 0.12, a: Math.random() * 6});
+    for (var j = 0; j < 26; j++) sparks.push({x: Math.random() * w, y: Math.random() * h, v: 0.15 + Math.random() * 0.35, s: 0.8 + Math.random() * 1.4});
+    for (var k = 0; k < 2; k++) trucks.push({x: Math.random() * w, y: h * (0.35 + k * 0.4), v: 0.25 + k * 0.15});
+  }
+  var last = 0;
+  function frame(ts){
+    if (document.hidden) { requestAnimationFrame(frame); return; }
+    if (ts - last < 33) { requestAnimationFrame(frame); return; }
+    last = ts;
+    ctx.clearRect(0, 0, w, h);
+    coils.forEach(function(o){
+      o.a += 0.002; o.x += o.v; if (o.x - o.r > w) o.x = -o.r;
+      ctx.save(); ctx.translate(o.x, o.y); ctx.rotate(o.a);
+      for (var r = o.r; r > 6; r -= 7) { ctx.beginPath(); ctx.ellipse(0, 0, r, r * 0.62, 0, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(242,179,107,' + (0.05 + (o.r - r) / o.r * 0.05) + ')'; ctx.lineWidth = 1.2; ctx.stroke(); }
+      ctx.restore();
+    });
+    trucks.forEach(function(t){
+      t.x += t.v; if (t.x > w + 80) t.x = -80;
+      ctx.fillStyle = 'rgba(45,212,191,0.06)';
+      ctx.fillRect(t.x, t.y, 46, 14); ctx.fillRect(t.x + 48, t.y + 4, 14, 10);
+      ctx.strokeStyle = 'rgba(45,212,191,0.05)'; ctx.beginPath(); ctx.moveTo(0, t.y + 18); ctx.lineTo(w, t.y + 18); ctx.stroke();
+    });
+    sparks.forEach(function(s){
+      s.y -= s.v; s.x += Math.sin(s.y / 40) * 0.2; if (s.y < -4) { s.y = h + 4; s.x = Math.random() * w; }
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.s, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,190,120,0.16)'; ctx.fill();
+    });
+    requestAnimationFrame(frame);
+  }
+  resize(); init();
+  addEventListener('resize', function(){ resize(); init(); });
+  requestAnimationFrame(frame);
+})();
+</script>
+<script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
+<script id="propus-conv-track">(function(){document.addEventListener('click',function(ev){var el=ev.target.closest('[data-track-event]');if(el&&typeof window.gtag==='function'){window.gtag('event',el.getAttribute('data-track-event'),{page_location:location.href});}});})();</script>
+</body>
+</html>
