@@ -1,91 +1,756 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Cockpit Executivo · SMS group Brasil — Propus</title>
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17805777832"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','AW-17805777832');</script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<style>
-:root{--acc:#38BDF8;--txt:#F3F6FA;--mut:#B2C0D4;--card:rgba(15,24,36,0.82);--bdr:rgba(255,255,255,0.12)}
-*{box-sizing:border-box}
-body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--txt);background:radial-gradient(920px 540px at 85% 6%, rgba(56,189,248,0.22), transparent 58%), radial-gradient(760px 480px at 12% 44%, rgba(99,102,241,0.15), transparent 60%), radial-gradient(700px 460px at 78% 88%, rgba(14,165,233,0.12), transparent 62%), linear-gradient(165deg, #070F1C 0%, #0D1B2E 52%, #050912 100%);min-height:100vh;overflow-x:hidden}
-
-.propus-wm{position:fixed;inset:0;pointer-events:none;z-index:9990;opacity:.042;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='220'><text x='18' y='125' fill='%23ffffff' font-family='Arial' font-size='15' font-weight='700' transform='rotate(-26 180 110)'>PRÉVIA EXCLUSIVA · PROPUS · propus.ia.br</text></svg>");background-repeat:repeat}
-body{-webkit-user-select:none;user-select:none}
-input,textarea,select,button{-webkit-user-select:text;user-select:text}
-img{-webkit-user-drag:none;user-drag:none}
-.print-block{display:none}
-@media print{body>*:not(.print-block){display:none!important}.print-block{display:block!important;padding:48px;font-family:Inter,Arial,sans-serif;color:#111;text-align:center}}
-
-.wrap{max-width:1120px;margin:0 auto;padding:18px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--bdr)}
-.logo-box{background:#fff;padding:5px 10px;border-radius:9px;display:inline-flex}.logo-box img{height:28px;width:auto;max-width:140px;object-fit:contain}
-.tag{display:inline-block;padding:5px 10px;border-radius:999px;background:rgba(245,158,11,0.15);color:#FCD34D;border:1px solid rgba(245,158,11,0.35);font-size:12px;font-weight:700}
-.btn{padding:9px 14px;border-radius:9px;border:1px solid var(--bdr);background:rgba(255,255,255,0.07);color:#fff;font-weight:600;font-size:13px;cursor:pointer;text-decoration:none}
-.btn-p{background:var(--acc);color:#041016;border-color:transparent}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
-.card{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:16px}
-.kpi-val{font-family:'Space Grotesk',Inter,sans-serif;font-size:28px;font-weight:700;color:var(--acc);background:transparent;border:1px dashed rgba(255,255,255,0.18);border-radius:8px;width:100%;padding:4px 8px;margin:6px 0}
-.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:16px}
-.al{padding:12px;border-radius:10px;background:rgba(255,255,255,0.04);border-left:3px solid var(--acc);margin-bottom:10px}
-.al strong{display:block;font-size:14px;margin-bottom:4px}.al p{margin:0;font-size:13px;color:var(--mut)}
-footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--bdr);font-size:12px;color:var(--mut);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-@media(max-width:860px){.grid4,.grid2{grid-template-columns:1fr}}
-</style></head><body>
-<div class="propus-wm" aria-hidden="true"></div>
-<div class="print-block"><h2>Cockpit protegido — Propus</h2><p>propus.ia.br · Lei 9.610/98</p></div>
-<div class="wrap">
-  <div class="top">
-    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-      <div class="logo-box"><img src="data:image/png;base64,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" alt="Logo SMS group Brasil"></div>
-      <div><h1 style="margin:0;font-size:19px">Cockpit Executivo · SMS group Brasil</h1><span class="tag">EXEMPLO EDITÁVEL (salvo no seu navegador · sem dados reais da planta)</span></div>
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn btn-p" id="btnCsv">Exportar CSV</button>
-      <button class="btn" id="btnReset">Restaurar exemplo</button>
-      <a class="btn" href="../sms-group-brasil/">Voltar ao site</a>
-    </div>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
+  <meta name="copyright" content="© 2027 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98">
+  <title>Cockpit Executivo · SMS group do Brasil (Suporte Vega) — Polo Vega (SFS/SC)</title>
+  <link rel="icon" href="data:,">
+  <!-- propus-shield-v1 -->
+<style id="propus-shield-v1-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable],[contenteditable] *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EPR%C3%89VIA EXCLUSIVA %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important;display:block!important}@media print{body>*{display:none!important}body::before{content:"PRÉVIA EXCLUSIVA PROTEGIDA · © 2027 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida."!important;display:block!important;position:static!important;inset:auto!important;opacity:1!important;background:none!important;padding:48px;font:600 16px/1.6 system-ui,sans-serif;color:#111;text-align:center}}</style>
+  <style>
+    :root {
+      --bg-0: #080c14;
+      --bg-1: #0f172a;
+      --surface-1: rgba(15, 23, 42, 0.84);
+      --surface-2: rgba(30, 41, 59, 0.72);
+      --border: rgba(148, 163, 184, 0.16);
+      --ink: #f1f5f9;
+      --ink-muted: #94a3b8;
+      --accent: #2563eb;
+      --accent2: #f97316;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --crit: #ef4444;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; }
+    body {
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg-0);
+      background-image:
+        radial-gradient(ellipse 68% 52% at 14% 12%, #2563eb24, transparent 62%),
+        radial-gradient(ellipse 60% 48% at 86% 24%, #f9731620, transparent 60%),
+        radial-gradient(ellipse 70% 55% at 50% 92%, #2563eb18, transparent 65%),
+        linear-gradient(160deg, #070b12 0%, #0d1526 52%, #09101d 100%);
+      background-attachment: fixed;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    /* propus-vega-motion-v3-css */
+:root { --vega-grain-opacity: 0.032; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--vega-grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+#vegaMotionCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.92;
+  transition: opacity 0.4s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  body, body::before { animation: none !important; }
+  #vegaMotionCanvas, #nicheBgCanvas { display: none !important; }
+}
+@media print {
+  #vegaMotionCanvas, #nicheBgCanvas { display: none !important; }
+}
+    header, main, footer { position: relative; z-index: 2; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+    .demo-banner {
+      background: rgba(245, 158, 11, 0.14);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.32);
+      color: #fde68a;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 16px;
+      text-align: center;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(8, 12, 20, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 12px 0; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-logo {
+      max-height: 36px; width: auto; max-width: 140px; object-fit: contain;
+      background: rgba(255,255,255,0.94); padding: 4px 8px; border-radius: 8px;
+    }
+    .brand-mono {
+      width: 38px; height: 38px; border-radius: 10px; display: inline-flex;
+      align-items: center; justify-content: center; font-weight: 800; font-size: 14px; flex-shrink: 0;
+    }
+    .brand-meta h1 { font-size: clamp(1rem, 2vw, 1.28rem); margin: 0; line-height: 1.2; }
+    .brand-meta p { margin: 2px 0 0; font-size: 12px; color: var(--ink-muted); }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px;
+      border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2);
+      font-size: 12px; color: var(--ink); font-weight: 600;
+    }
+    .dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+    .btn {
+      appearance: none; border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--ink); padding: 8px 13px; border-radius: 10px; font-size: 13px;
+      font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex;
+      align-items: center; gap: 6px; min-height: 38px; transition: transform .15s ease, border-color .15s ease;
+    }
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn:focus-visible, .tab-btn:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent2); outline-offset: 2px;
+    }
+    .tabs {
+      display: flex; gap: 6px; overflow-x: auto; padding: 10px 0 12px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface-1);
+      color: var(--ink-muted); padding: 9px 14px; border-radius: 10px; font-size: 13px;
+      font-weight: 600; cursor: pointer; min-height: 40px; white-space: nowrap;
+      transition: background .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .controls {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; margin: 16px 0 14px;
+    }
+    .filter-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    select, input[type="range"] {
+      background: var(--surface-1); color: var(--ink); border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px 10px; font-size: 13px; min-height: 38px;
+    }
+    .panel { display: none; animation: fadeIn .2s ease; }
+    .panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    .grid-kpi {
+      display: grid; gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      margin-bottom: 16px;
+    }
+    .card {
+      background: var(--surface-1); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; backdrop-filter: blur(8px);
+    }
+    .kpi-label { font-size: 12px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 700; }
+    .kpi-val { font-size: clamp(1.45rem, 2.5vw, 2rem); font-weight: 800; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+    .kpi-meta { font-size: 12px; color: var(--ink-muted); display: flex; justify-content: space-between; gap: 8px; }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .b-ok { background: rgba(34,197,94,.16); color: #86efac; }
+    .b-warn { background: rgba(245,158,11,.18); color: #fde68a; }
+    .b-crit { background: rgba(239,68,68,.18); color: #fca5a5; }
+    .grid-2 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-bottom: 16px; }
+    .table-wrap { overflow-x: auto; width: 100%; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--ink-muted); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+    .bar-row { margin: 10px 0; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+    .bar-track { height: 9px; border-radius: 999px; background: rgba(148,163,184,0.16); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+    .alert-item {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+      padding: 12px; border-radius: 12px; background: var(--surface-2);
+      border: 1px solid var(--border); margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .alert-item.resolved { opacity: 0.55; }
+    .sim-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .sim-out {
+      margin-top: 14px; padding: 14px; border-radius: 12px;
+      background: rgba(15, 23, 42, 0.92); border: 1px solid var(--accent);
+      display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between;
+    }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(2,6,14,0.74); z-index: 50;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      background: #0f172a; border: 1px solid var(--border); border-radius: 16px;
+      max-width: 440px; width: 100%; padding: 20px;
+    }
+    footer {
+      margin-top: 28px; padding: 20px 0 36px; border-top: 1px solid var(--border);
+      color: var(--ink-muted); font-size: 12px; text-align: center;
+    }
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 10px 0; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="vegaMotionCanvas" data-mode="sms" data-theme="dark" data-accent="#2563eb" data-accent2="#f97316" aria-hidden="true"></canvas>
+  <div class="propus-shield-wm" aria-hidden="true"></div>
+  <div class="demo-banner">
+    PRÉVIA INTERATIVA PROPUS · TODOS OS INDICADORES, ORDENS E VALORES SÃO ILUSTRATIVOS DE EXEMPLO PARA DEMONSTRAÇÃO DE GESTÃO PELO CELULAR
   </div>
-  <div class="grid4" id="kpiGrid">
-    <div class="card"><div style="font-size:12px;color:var(--mut)">Disponibilidade Linha (ex.)</div><input class="kpi-val" data-id="disp" value="96,8" aria-label="Disponibilidade Linha (ex.)"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mut)"><span>%</span><strong style="color:#e2eaf4">Meta: ≥ 96%</strong></div></div><div class="card"><div style="font-size:12px;color:var(--mut)">MTBF Equip. Críticos (ex.)</div><input class="kpi-val" data-id="mtbf" value="412" aria-label="MTBF Equip. Críticos (ex.)"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mut)"><span>h</span><strong style="color:#e2eaf4">Meta: ≥ 400 h</strong></div></div><div class="card"><div style="font-size:12px;color:var(--mut)">OS Preventivas em Dia (ex.)</div><input class="kpi-val" data-id="os" value="94,5" aria-label="OS Preventivas em Dia (ex.)"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mut)"><span>%</span><strong style="color:#e2eaf4">Meta: ≥ 95%</strong></div></div><div class="card"><div style="font-size:12px;color:var(--mut)">Sobressalentes Críticos (ex.)</div><input class="kpi-val" data-id="pec" value="98,0" aria-label="Sobressalentes Críticos (ex.)"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mut)"><span>%</span><strong style="color:#e2eaf4">Meta: 100%</strong></div></div>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <h2 style="margin:0 0 12px;font-size:17px">Alertas inteligentes acionáveis (exemplo do ramo)</h2>
-      <div class="al"><strong>Lead-time de componente importado</strong><p>2 itens da parada trimestral com prazo de 45 dias (exemplo editável). Antecipar requisição de compra.</p></div><div class="al"><strong>Vibração em conjunto de rolos</strong><p>Tendência leve de alta detectada no sensor #4 — programar inspeção na próxima janela.</p></div><div class="al"><strong>Ramp-up pós-manutenção</strong><p>Meta de retomada de velocidade nominal dentro de 35 minutos após liberação.</p></div>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="topbar-inner">
+        <div class="brand">
+          <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAxNC4wLjAsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDQzMzYzKSAgLS0+DQo8IURPQ1RZUEUgc3ZnIFBVQkxJQyAiLS8vVzNDLy9EVEQgU1ZHIDEuMS8vRU4iICJodHRwOi8vd3d3LnczLm9yZy9HcmFwaGljcy9TVkcvMS4xL0RURC9zdmcxMS5kdGQiPg0KPHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJFYmVuZV8xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4PSIwcHgiIHk9IjBweCINCgkgd2lkdGg9IjEwMjRweCIgaGVpZ2h0PSIxNDFweCIgdmlld0JveD0iMCAwIDEwMjQgMTQxIiBlbmFibGUtYmFja2dyb3VuZD0ibmV3IDAgMCAxMDI0IDE0MSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+DQo8Zz4NCgk8Zz4NCgkJPHBhdGggZD0iTTY5LjE4Niw1NS4zNzVMNjkuMTg2LDU1LjM3NWwtMjcuNDk4LTMuODYyYy00LjA5Ny0wLjU2Ni03LjI4OS0xLjYwMy05LjI4Ni0zLjEzYy0xLjk3Ni0xLjU0Ny0zLjAwNi0zLjQxMy0zLjA0Ny02LjY4OA0KCQkJYzAuMDIxLTMuNjM0LDEuOTQyLTYuMjczLDUuMTQxLTguMjc3YzMuMTcxLTEuOTY5LDcuNTY1LTMuMDMzLDExLjcwNC0zLjAyNmM3LjI2MS0wLjAwNywxMi44MDIsMS4xNCwxNi40MTYsMy41MjQNCgkJCWMzLjU5MywyLjM5LDUuNjE3LDUuODkzLDYuMDM5LDExLjczOGwwLjExLDEuNzU1aDI1LjE5N0w5My45LDQ1LjQ2N2MtMC4zMjUtMTAuMTYzLTQuNTg4LTE4LjYzNC0xMi40MjMtMjQuMzEzDQoJCQljLTcuODIxLTUuNjkzLTE5LjAwNy04LjY4NS0zMy4yNzQtOC42OTJjLTExLjQsMC4wMDctMjIuNDY4LDIuMjUyLTMwLjg3Nyw3LjUxQzguOTE4LDI1LjE5NSwzLjI3MywzMy43MTQsMy4zMDgsNDUuNDA1DQoJCQljLTAuMDIxLDYuNzA4LDIuMzAxLDEzLjIwMyw3Ljk3MywxOC4yNDdjNS42NjYsNS4wNSwxNC40NjgsOC42NzcsMjcuMzY3LDEwLjQzMmwxOS43ODgsMi42Ng0KCQkJYzUuMTc1LDAuNjkxLDguODAyLDEuODUyLDEwLjkxNywzLjM5M2MyLjA4NiwxLjU2MiwyLjk1OCwzLjI4MiwzLjAwNSw2LjI5NGMtMC4wMjEsMi44NjctMS4yOTIsNS44OTQtNC43MDUsOC4zODENCgkJCWMtMy40MDYsMi40OC05LjA5Miw0LjM2Ny0xNy43MzYsNC4zNjdjLTguMjUsMC0xNC4xODQtMS42OTMtMTguMDk1LTQuNTMzYy0zLjkxMS0yLjg1My02LjAxMS02LjgxOS02LjU3OC0xMi4xMjVsLTAuMTczLTEuNjc5DQoJCQlILTAuMDE2djEuODc5Yy0wLjAyNywxMC44MTksNC42NzgsMTkuNjU2LDEyLjk1NSwyNS41MDljOC4yNzEsNS44NjUsMTkuOTI2LDguODg1LDM0LjA3Niw4Ljg5Mg0KCQkJYzE2LjQ3OS0wLjAwNywyOS4yMDUtMi45MzcsMzcuOTkzLTguNjE1YzguNzk2LTUuNjU5LDEzLjQ2Ni0xNC4yOTUsMTMuNDI1LTI0LjczNGMwLTUuMjY2LTEuMjc4LTExLjU2Ni01LjY4LTE2Ljk4Mw0KCQkJQzg4LjM1OSw2MS4zNTgsODAuOTI1LDU2Ljk5OCw2OS4xODYsNTUuMzc1Ii8+DQoJPC9nPg0KCTxwb2x5Z29uIHBvaW50cz0iMTg3LjE3Myw5MC40NDUgMTUyLjE0NCwxNC45ODQgMTEzLjE5NywxNC45ODQgMTEzLjE5NywxMTQuNjA2IDEzNi4zNSwxMTQuNjA2IDEzNi4zNSwzOC4zMTYgMTcxLjkxMSwxMTQuNjA2IA0KCQkyMDAuNjExLDExNC42MDYgMjM1LjI0NywzOC40ODIgMjM1LjI0NywxMTQuNjA2IDI2MC40NzksMTE0LjYwNiAyNjAuNDc5LDE0Ljk4NCAyMjEuNTczLDE0Ljk4NCAJIi8+DQoJPHBhdGggZD0iTTM0NC40NzMsNTUuMzc1TDM0NC40NzMsNTUuMzc1bC0yNy40OTEtMy44NjJjLTQuMDktMC41NjYtNy4yOTYtMS42MDMtOS4zLTMuMTNjLTEuOTc2LTEuNTQ3LTMuMDEyLTMuNDItMy4wNTQtNi42ODgNCgkJYzAuMDIxLTMuNjI3LDEuOTQ4LTYuMjczLDUuMTQxLTguMjc3YzMuMTg1LTEuOTY5LDcuNTg2LTMuMDMzLDExLjczMS0zLjAyYzcuMjU1LTAuMDE0LDEyLjc5NiwxLjEzMywxNi40MDIsMy41MTcNCgkJYzMuNTkzLDIuMzksNS42MTcsNS44OTMsNi4wMTgsMTEuNzM4bDAuMTE4LDEuNzU1aDI1LjIxOGwtMC4wNjktMS45NDFjLTAuMzE3LTEwLjE2My00LjU4Ny0xOC42MzQtMTIuNDE1LTI0LjMxMw0KCQljLTcuODI4LTUuNjkzLTE5LjAxNS04LjY4NS0zMy4yNzQtOC42OTJjLTExLjQsMC4wMDctMjIuNDc2LDIuMjUyLTMwLjg5MSw3LjUxYy04LjQxNSw1LjIyMy0xNC4wNjcsMTMuNzM1LTE0LjAyNSwyNS40MzMNCgkJYy0wLjAyOCw2LjcwOCwyLjI5NCwxMy4yMSw3Ljk3OSwxOC4yNDdjNS42NjYsNS4wNSwxNC40NzUsOC42NzcsMjcuMzgxLDEwLjQzMmwxOS43OTUsMi42NmM1LjE2OCwwLjY5MSw4Ljc5NSwxLjg1MiwxMC45MDIsMy4zOTMNCgkJYzIuMDg3LDEuNTYyLDIuOTUsMy4yODIsMi45OTksNi4yOTRjLTAuMDE1LDIuODY3LTEuMjg1LDUuODk0LTQuNjkxLDguMzg4Yy0zLjQyLDIuNDc0LTkuMDkzLDQuMzYtMTcuNzI5LDQuMzYNCgkJYy04LjI0OSwwLTE0LjE4NC0xLjY5My0xOC4xMDgtNC41MzNjLTMuOTAzLTIuODUzLTYuMDA0LTYuODE5LTYuNTc3LTEyLjEyNWwtMC4xNjYtMS42NzloLTI1LjA5NHYxLjg3OQ0KCQljLTAuMDI4LDEwLjgxOSw0LjY3OCwxOS42NTYsMTIuOTU0LDI1LjUwOWM4LjI1Nyw1Ljg2NSwxOS45MjYsOC44ODUsMzQuMDY5LDguODkyYzE2LjQ5Mi0wLjAwNywyOS4yMTItMi45MzcsMzcuOTkzLTguNjE1DQoJCWM4Ljc5NS01LjY1OSwxMy40NTktMTQuMjk1LDEzLjQxLTI0LjczNGMwLTUuMjY2LTEuMjY0LTExLjU2LTUuNjU4LTE2Ljk4M0MzNjMuNjQ2LDYxLjM1OCwzNTYuMjE5LDU2Ljk5OCwzNDQuNDczLDU1LjM3NSIvPg0KCTxwYXRoIGQ9Ik02MzYuNjE4LDUxLjAyMmMtNi4yOTQtNS43MjgtMTQuODA3LTkuMzktMjYuMzcyLTkuMzYyYy0xMC45NDQtMC4wMDctMjAuNTM0LDMuNDYxLTI3LjM4OCw5LjgyNQ0KCQljLTYuODU0LDYuMzU2LTEwLjg4MiwxNS41OTQtMTAuODY4LDI2LjcwNGMwLDkuMzU0LDMuNDY4LDE4LjI2MSwxMC4wNiwyNC44MDRjNi42MDQsNi41NTcsMTYuMjkyLDEwLjY4OCwyOC40NjYsMTAuNjgyDQoJCWM4LjAzNS0wLjAzNSwxOC4wOTUtMi42ODEsMjQuOTQ4LTkuMDF2NC40NjNjLTAuMDI3LDUuNjM5LTEuODM4LDkuNDc5LTUuMjI5LDEyLjE3NWMtMy40MjgsMi42NzQtOC43NDcsNC4xOC0xNS44NjMsNC4xNzMNCgkJYy00LjQ4NCwwLjAwNy04LjQwMi0wLjg1LTExLjAxNC0yLjMxNGMtMi42MTgtMS41MDctMy45MDMtMy4zMTYtMy45NzktNS44MTdsLTAuMDI4LTEuODM4aC0yNC4wMDJsMC4wOTcsMS45NjkNCgkJYzAuMzY2LDguODUxLDUuMDkzLDE1LjEyNCwxMi4yMTYsMTguNzFjNy4xMDMsMy42MjcsMTYuNTIsNC45NzUsMjcuMTExLDQuOTgxYzEzLjYwNC0wLjAwNywyNC42MzEtMi4xNDgsMzIuNDY2LTcuMzUyDQoJCWM3Ljg2OS01LjE4OCwxMi4yMDEtMTMuNjA0LDEyLjE2LTI0LjkzNVY2Mi41MzJjMC00LjU2NywwLjI0OS0xMi42OTksMC41MTgtMTYuMzE5bDAuMTUyLTIuMDFoLTIyLjg0Mkw2MzYuNjE4LDUxLjAyMnoNCgkJIE02MjAuMTI2LDk2Ljg5OGMtMS4xODgsMC4xNzMtMi40MzMsMC4yOS0zLjc2NiwwLjI5Yy0yLjEyMSwwLTQuMDI4LTAuMjU2LTUuNzc2LTAuNjk4Yy0wLjMzOC0wLjA4Mi0wLjY3Ny0wLjE1OC0xLjAwMi0wLjI1NQ0KCQljLTMuMDQ3LTAuOTQtNS41MTMtMi41MDktNy40NC00LjU2MWMtMi4zMTQtMi40OC0zLjg0OS01Ljc0MS00LjUxOS05LjU0OGMtMC4yNTYtMS40MTctMC4zOC0yLjkwMi0wLjM4Ny00LjQ2NA0KCQljMC4wMDctNS43MzQsMS43NC0xMC41NzEsNC45MDUtMTMuOTg0YzEuMzYxLTEuNDU4LDMuMDItMi42NTMsNC45MzktMy41NjVjMi4wOTQtMC45OTUsNC41MTktMS42NTEsNy4zMjQtMS44NTINCgkJYzAuNjI5LTAuMDQ4LDEuMjcxLTAuMDksMS45NTUtMC4wOWMwLjU3MywwLDEuMTE5LDAuMDQyLDEuNjcyLDAuMDc2YzMuODc2LDAuMjQ5LDcuMDc1LDEuMzEzLDkuNjM5LDMuMDA2DQoJCWMwLjA2MiwwLjA0OCwwLjE0NSwwLjA4MywwLjIyMSwwLjEzMWMwLjA0OSwwLjAzNSwwLjA4MywwLjA3NiwwLjEzOSwwLjExMWMwLjkxOSwwLjY0OSwxLjc2OSwxLjM3NSwyLjUyOCwyLjE4Mw0KCQljMC4yMDcsMC4yMzUsMC40LDAuNDg0LDAuNjAyLDAuNzI2YzEuMDM2LDEuMjU3LDEuOTA2LDIuNjg4LDIuNTc2LDQuMjU2YzAuMDY5LDAuMTUyLDAuMTE4LDAuMzA0LDAuMTgsMC40NTYNCgkJYzAuMTUyLDAuMzg3LDAuMzA1LDAuNzY3LDAuNDM2LDEuMTc0YzAuMDI3LDAuMDY5LDAuMDQ5LDAuMTUyLDAuMDY5LDAuMjI5YzAuNjg0LDIuMTY5LDEuMDQzLDQuNTYsMS4wNDMsNy4xNDQNCgkJYzAsMi43NS0wLjQwNyw1LjMtMS4xNzUsNy41NzJjLTAuODIxLDIuNDk0LTIuMDc5LDQuNjY0LTMuNzM3LDYuNDM5Yy0wLjc2NywwLjgyMi0xLjYyNCwxLjU2Mi0yLjU3LDIuMjI1DQoJCWMtMC4wMjcsMC4wMjgtMC4wNjMsMC4wNTYtMC4wOSwwLjA3NmMtMC4wNjMsMC4wNDItMC4xMzEsMC4wNjktMC4xODcsMC4xMDRDNjI1LjYxMSw5NS40ODIsNjIzLjA5LDk2LjQ0Miw2MjAuMTI2LDk2Ljg5OCIvPg0KCTxwYXRoIGQ9Ik03MTcuMDEzLDQyLjg2MmMtOC4xMjYtMC4wMTQtMTMuNjU5LDIuNDA0LTE3LjMyMSw1LjUyYy0xLjMyNywxLjE0LTIuNDExLDIuMzQ5LTMuMzAzLDMuNTQ0DQoJCWMtMC4wOS0xLjk5LTAuMjIxLTMuOTY2LTAuMzUzLTUuOTc2bC0wLjEyNC0xLjc0OGgtMjMuMTI1bDAuMTE3LDEuOTgzYzAuMjQyLDQuNDg0LDAuNTI1LDEwLjI5NCwwLjUyNSwxNi42MDlWMTE0LjZoMjMuOTQ3Vjg1Ljc2OA0KCQljMC4wMDctOC44OTIsMi4xMTQtMTQuNjI3LDUuODM4LTE4LjE5OGMzLjczLTMuNTcyLDkuNDUxLTUuMjg2LDE3LjM3Ny01LjI4NmMxLjg5OSwwLDMuNTcxLDAuMTMxLDUuMDA5LDAuMjYzDQoJCWMxLjYwMywwLjExNywyLjk5MSwwLjI2OSw0LjA0MiwwLjQ5bDIuMjUyLDAuNDU2VjQ0LjUyN2wtMS41Mi0wLjI5MUM3MjUuNTExLDQzLjI4NCw3MjEuMzY1LDQyLjg2Miw3MTcuMDEzLDQyLjg2MiIvPg0KCTxwYXRoIGQ9Ik03ODIuMDksNDEuNjZjLTE3LjIzMS0wLjAxNC0yOC42NTIsNC40ODQtMzUuNzI4LDExLjYyMWMtNy4wNjgsNy4xMy05LjU1NiwxNi42NTgtOS41NDksMjYuMTMNCgkJYy0wLjAwNyw5LjQ2NiwyLjQ4LDE4Ljk4Niw5LjU0OSwyNi4xMDljNy4wNzUsNy4xMjQsMTguNDk2LDExLjYwNywzNS43MjgsMTEuNjAxaDAuMDI3YzE3LjIxNywwLDI4LjY0NS00LjQ3NywzNS43Mi0xMS42MDENCgkJYzcuMDgyLTcuMTIzLDkuNTc2LTE2LjY0NCw5LjU2OS0yNi4xMDljMC4wMDctOS40NzItMi40ODctMTktOS41NjktMjYuMTNDODEwLjc1NSw0Ni4xNDQsNzk5LjMxMyw0MS42NDYsNzgyLjA5LDQxLjY2DQoJCSBNNzYxLjUyNyw3OS40MTFjMC0zLjQ3NiwwLjU2MS02LjY2LDEuNjMxLTkuNDU4YzAuODA5LTIuMTc2LDEuOTM1LTQuMTE4LDMuMzkzLTUuNzQxYzEuNDk5LTEuNjc5LDMuMzcxLTMuMDQ3LDUuNjEtNC4wNzcNCgkJYzAuNjc3LTAuMzExLDEuMzg5LTAuNTg3LDIuMTM1LTAuODI5YzAuNjI5LTAuMiwxLjMwNi0wLjM2NiwxLjk4Mi0wLjUxMWMwLjEzMi0wLjAzNSwwLjI0OS0wLjA3NiwwLjM3NC0wLjEwNA0KCQljMC42NDMtMC4xMjUsMS4zNC0wLjIyMSwyLjAzOC0wLjI5N2MwLjE5My0wLjAyNywwLjM1OC0wLjA2MiwwLjU1My0wLjA4M2MwLjkwNC0wLjA4MywxLjg1Mi0wLjEzOCwyLjg0Ny0wLjEzOA0KCQljMi42MzIsMC4wMDcsNC45NiwwLjMzMiw3LjAyNiwwLjg5MWMwLjA2MiwwLjAyMSwwLjEzOCwwLjAzNSwwLjIsMC4wNTVjMC4yOTcsMC4wODMsMC41NiwwLjE4NywwLjg0MywwLjI5MQ0KCQljMy4xMDksMS4wMzYsNS41ODMsMi42ODEsNy40ODksNC44MDJjMC4yMjksMC4yNjIsMC40MzYsMC41NDYsMC42NTYsMC44MjJjMC4xNjYsMC4yMDcsMC4zNTMsMC40MTUsMC41MTIsMC42NDINCgkJYzAuMDI3LDAuMDQyLDAuMDQ4LDAuMDc2LDAuMDgzLDAuMTE4YzEuNDA5LDIuMDI0LDIuNDM4LDQuNDAxLDMuMDU0LDcuMDY4YzAuNDc3LDIuMDM4LDAuNzE5LDQuMjM1LDAuNzE5LDYuNTUNCgkJYzAsNi4xNy0xLjcsMTEuNDYzLTUuMDIzLDE1LjE4Yy0zLjMyMywzLjcxLTguMzE4LDYuMDMxLTE1LjU1OSw2LjA0NWMtMC41MTksMC0wLjk5NS0wLjA0MS0xLjQ3OS0wLjA2Mg0KCQljLTAuMzgtMC4wMjEtMC43NzMtMC4wMTQtMS4xMjYtMC4wNDljLTAuMTgtMC4wMTQtMC4zMTctMC4wNDgtMC40ODMtMC4wNjJjLTUuNTktMC41ODgtOS42MzItMi43MTYtMTIuNDUtNS44NzMNCgkJYy0wLjU3My0wLjYzNi0xLjA4NS0xLjM0MS0xLjU1NS0yLjA2NkM3NjIuNzE2LDg5LjAxNSw3NjEuNTI3LDg0LjUyNCw3NjEuNTI3LDc5LjQxMSIvPg0KCTxnPg0KCQk8cGF0aCBkPSJNOTIxLjM4NCw0NC4yMDNoLTEuODcyaC0yMi4wNDd2MzMuOTg2Yy0wLjAxNCw3LjczMS0yLjQxMSwxMy4wNTItNS44OTQsMTYuNTJjLTMuNDc2LDMuNDY5LTguMTUzLDUuMTM0LTEyLjk2Miw1LjEzNA0KCQkJYy00LjYzNiwwLTguMzc0LTAuOTE5LTEwLjk2NS0zLjQ1NWMtMi42MDQtMi41MjgtNC40MjktNy4wMjYtNC40MzYtMTUuMDA2VjQ0LjIwM2gtMjMuOTMzdjQyLjg5OQ0KCQkJYy0wLjAyOCwxMS4zNTgsNS4wMDksMTkuMTE3LDExLjU4NiwyMy43MTljNi41NzEsNC42MjIsMTQuNTIzLDYuMjk0LDIwLjgyNCw2LjMwMWgwLjIxNGMxMC44MTMsMCwxOS43MDUtMy4zMywyNi40NTUtMTAuNTk5DQoJCQljMC4xMTgsMi4xMjEsMC4yNjMsNC4yMjIsMC40MjIsNi4zMzZsMC4xMTcsMS43NDhoMjMuMDE1di0xLjg3OWMtMC4wMDctNC40MDEtMC41MjUtMTAuMDYxLTAuNTI1LTE1Ljc5NVY0NC4yMDN6Ii8+DQoJCTxwYXRoIGQ9Ik0xMDE0LjM1NCw1Mi44NDZjLTYuNDgxLTYuODg4LTE2LjI1OC0xMS4yLTI5LjAxOS0xMS4xODZjLTkuMzc2LDAtMTkuMjA4LDIuMjg3LTI1Ljc4NSw4Ljg2NA0KCQkJYy0wLjExLTEuNTQ4LTAuMjQxLTMuMDg4LTAuMzgtNC42MTVsLTAuMTU5LTEuNzA3aC0yMy4wOTdsMC4xMzgsMi4wMWMwLjI3LDMuNjQ4LDAuNTQ2LDEwLjE0MywwLjU0NiwxNS41MzJ2NzguMzU2aDIzLjkxMg0KCQkJdi0zMS44NTdjNy4wOTYsNi44MzMsMTYuNzY5LDguODg1LDI1LjYxMiw4Ljg3OGM2LjgxMy0wLjAwNywxNi4xNjEtMS42NjUsMjMuOTg5LTcuMzQ0YzcuODQyLTUuNjY2LDEzLjkwNy0xNS40OTgsMTMuODczLTMwLjg5OA0KCQkJQzEwMjMuOTkxLDY5LjA0OCwxMDIwLjg0MSw1OS43MjcsMTAxNC4zNTQsNTIuODQ2IE05OTcuOTcyLDg3LjI0NmMtMi4yMDQsNi41NzgtNy4xNjUsMTEuNTE4LTEzLjkzNiwxMi45NjINCgkJCWMtMS4zMjcsMC4yODMtMi43MDksMC40MjgtNC4xNTksMC40MjhjLTQuMzQ3LTAuMDA3LTguMTQ2LTEuMzMzLTExLjE5My0zLjYxM2MtMC42MzYtMC40Ny0xLjI1LTAuOTg3LTEuODE2LTEuNTQNCgkJCWMtMC4xMDQtMC4wOTgtMC4xODgtMC4yMTUtMC4yODQtMC4zMThjLTEuMDE2LTEuMDM2LTEuOTQxLTIuMTc3LTIuNzIyLTMuNDRjLTAuMjktMC40ODMtMC41Ni0xLjAwMi0wLjgxNS0xLjUyMQ0KCQkJYy0wLjExNy0wLjIyMS0wLjI0Mi0wLjQyMS0wLjM0Ni0wLjY0M2MtMC42MzYtMS4zNi0xLjExMi0yLjgyNS0xLjQ3OS00LjMzOWMtMC4wNDEtMC4xNTktMC4wOS0wLjMxNy0wLjEzMS0wLjQ3Nw0KCQkJYy0wLjM2Ni0xLjY5OS0wLjU2Ni0zLjQ4Mi0wLjU4MS01LjMzNGMwLjA2OS0xMS44NDIsNy43OC0yMS4yMjUsMTkuMzY3LTIxLjIzOGMxMS42MTMsMC4wMTQsMTkuMzA0LDkuMzk2LDE5LjM3MywyMS4yMzgNCgkJCUM5OTkuMjM2LDgyLjE4OCw5OTguNzg3LDg0LjgyOCw5OTcuOTcyLDg3LjI0NiIvPg0KCTwvZz4NCgk8cGF0aCBkPSJNNDcyLjUyNiw4OC41MDRjMC4wNDIsMCwwLjA3NiwwLjAwNywwLjExLDAuMDA3YzUuNDAzLDAsMTAuMjQ2LTIuMzU2LDEzLjU5OC02LjA3M2MyLjkzLTMuMjQ3LDQuNzI2LTcuNTM4LDQuNzI2LTEyLjI1Nw0KCQljMC00LjQyOS0xLjU2Mi04LjQ5MS00LjE3My0xMS42NDhjLTMuMzM3LTQuMDU2LTguMzgxLTYuNjQtMTQuMDMyLTYuNjc0Yy0wLjAzNSwwLTAuMDYzLTAuMDA3LTAuMDk3LTAuMDA3DQoJCWMtMC4wMDgsMC0wLjAxNSwwLTAuMDIxLDBjLTQuMjIxLDAtOC4xMDQsMS40NDQtMTEuMTkyLDMuODM0Yy00LjMzOSwzLjM1MS03LjEzOCw4LjU4OC03LjEzOCwxNC40OTUNCgkJQzQ1NC4zMDcsODAuMjYxLDQ2Mi40NTMsODguNDQxLDQ3Mi41MjYsODguNTA0Ii8+DQoJPHBhdGggZmlsbD0iI0UyMDAxQSIgZD0iTTUxMS44MDUsMjMuMDI2bC0yLjYwNCwzLjEzN2M5Ljg3Myw4LjE4MSwxNy4wNTksMTkuNzEyLDE5LjY0OSwzMy4yODhjMC4wNDgsMC4yNywwLjA4MywwLjUzOSwwLjEzMSwwLjgwMg0KCQljMC4wMjgsMC4xNzMsMC4wNTYsMC4zNTIsMC4wODMsMC41MjVjMi4zNDMsMTQuMDEyLTAuNjI5LDI3LjcyNy03LjQ4OSwzOS4wNTFjLTguMTExLDEzLjM3Ni0yMS42MzMsMjMuMzk0LTM4LjIwNywyNi41NTkNCgkJYy0wLjExMSwwLjAyMS0wLjIyMiwwLjAzNC0wLjMzOSwwLjA1NWMtMTYuODcyLDMuMTIzLTMzLjM5OC0xLjUyLTQ1Ljg5Ny0xMS4zOTljLTAuNzI2LTAuNTgxLTEuNDM3LTEuMTY4LTIuMTQyLTEuNzgzDQoJCWMtMi4yNDUtMS45NTUtNC4zNDYtNC4wOTctNi4yOC02LjM5N2MtMS43OTctMi4xNTUtMy40NTUtNC40NDItNC45MzQtNi44NjhjLTMuNDg4LTUuNzA2LTYuMDI0LTEyLjEyNS03LjM1Ny0xOS4wODMNCgkJYy0zLjEzLTE2LjQwMiwxLjA4NC0zMi41MDcsMTAuMzI5LTQ0LjkyM2MwLjk2Ny0xLjI3OCwxLjk4Mi0yLjUyMSwzLjA0Ny0zLjcyNGM4LjA5Ny05LjE2OCwxOS4xNzMtMTUuODIyLDMyLjExMy0xOC4yOTUNCgkJYzAuMDI3LTAuMDA3LDAuMDQ4LTAuMDA3LDAuMDc2LTAuMDE0bC0wLjItMS4wMzdsLTIuMDMxLTEwLjcwMmMtMC4wMjgsMC4wMDctMC4wNTYsMC4wMDctMC4wOSwwLjAxNA0KCQljLTE2LjQ3OSwzLjE0NC0zMC40NjMsMTEuOTA0LTQwLjM3LDIzLjkxM2MtMS4yNTEsMS41Mi0yLjQzOSwzLjA5NS0zLjU1OSw0LjcyNmMtMTAuMTcsMTQuNzA5LTE0LjY2MSwzMy4zMy0xMS4wNDgsNTIuMjgyDQoJCWM1LjU4MywyOS4yMjYsMjguNzgzLDUwLjYxNiw1Ni41MSw1NS4yNjZjNy43MzgsMS4yOTksMTUuODQzLDEuMjkyLDI0LjAxLTAuMjIxYzAuMTMxLTAuMDIxLDAuMjctMC4wNDIsMC40MDctMC4wNjMNCgkJYzIwLjAyOS0zLjgyNywzNi4zNzctMTUuOTQ2LDQ2LjE4MS0zMi4xMTNjNS43NjktOS41MjgsOS4yNjUtMjAuNDU4LDkuOTA3LTMxLjkzNWMwLjMwNS01LjUyNy0wLjAzNC0xMS4xODYtMS4xMjYtMTYuODc4DQoJCWMtMy4xMjMtMTYuNDA5LTExLjgxNC0zMC4zNDUtMjMuNzM5LTQwLjIzMkw1MTEuODA1LDIzLjAyNnoiLz4NCgk8cGF0aCBmaWxsPSIjMDA3NkJEIiBkPSJNNDcyLjE3NCwxNy4wODRjLTEyLjIyMiwwLjEwNC0yMy40MzYsNC4zNDYtMzIuMzU1LDExLjM2NmMtMi45NDMsMi4zMTQtNS42MzEsNC45NC04LjAzNSw3LjgxNA0KCQljLTcuNzQ1LDkuMzI4LTEyLjM2NywyMS4zMTUtMTIuMjUsMzQuMzg3YzAuMDM1LDQuMjAxLDAuNTc0LDguMjc3LDEuNTI3LDEyLjE4OGMyLjMxNCw5LjQ0NSw3LjE0NCwxNy44OTUsMTMuNzQ5LDI0LjU5Nw0KCQljOS42NjYsOS44MTgsMjMuMTI1LDE1Ljg4NCwzNy45ODYsMTUuODQzbC0wLjAyNy03LjEwM2wtMC4wMTQtNS44ODdjLTIyLjA0OCwwLjA2My00MC4wMjQtMTcuNjgxLTQwLjIyNi0zOS43NTUNCgkJYy0wLjExLTEyLjkxMyw1LjktMjQuNDU4LDE1LjMxNy0zMS44NzJjNi43MzctNS4zMDYsMTUuMjA3LTguNTEyLDI0LjQ0NS04LjU4OGgwLjA1NWMwLjA2OSwwLDAuMTM5LDAsMC4yMTQsMA0KCQljMTIuMzU0LTAuMDI3LDIzLjQzNyw1LjU0OCwzMC44MTUsMTQuMzQzYzUuNzgyLDYuODgyLDkuMjkyLDE1LjczMiw5LjM3NSwyNS40MTljMC4wODMsMTAuMzIyLTMuNzM3LDE5Ljc2Ny0xMC4wOCwyNi45MzENCgkJbDEuNDMxLDEuMjY1bDguMjk3LDcuMzUyYzcuMTcyLTguMTExLDExLjg5MS0xOC40MDYsMTMuMDQ1LTI5Ljc0NGMwLjIwNy0xLjk0OCwwLjMxMS0zLjkxNywwLjI5LTUuOTE0DQoJCWMtMC4wMTQtMS41NjgtMC4xMDQtMy4xMDktMC4yNTYtNC42MzZjLTEuMDQzLTExLTUuNDMxLTIxLjAxOC0xMi4xNDYtMjkuMDI1Yy02LjM5OC03LjYxNC0xNC44OS0xMy4zOTYtMjQuNTgzLTE2LjQ3OA0KCQljLTUuMTItMS42MzEtMTAuNTY0LTIuNTA4LTE2LjIxNi0yLjUwMWMtMC4wOTcsMC0wLjE4NywwLTAuMjgzLDBDNDcyLjIyOSwxNy4wODQsNDcyLjIwMiwxNy4wODQsNDcyLjE3NCwxNy4wODQiLz4NCgk8cGF0aCBmaWxsPSIjRTIwMDFBIiBkPSJNNDM2LjY4OCw3MC4xODFjMCwxOS43NzQsMTUuOTc1LDM1LjgyNCwzNS43MzQsMzUuOTM1YzAuMDY5LDAsMC4xMzgsMC4wMDcsMC4yMDcsMC4wMDcNCgkJYzEwLjYwNSwwLDIwLjEyNi00LjU4OCwyNi43MDQtMTEuODg0YzUuNzQxLTYuMzcsOS4yNDQtMTQuNzk5LDkuMjQ0LTI0LjA1OGMwLTguNjc4LTMuMDgxLTE2LjY0NC04LjIwMS0yMi44NTUNCgkJYy02LjU0My03LjkzOC0xNi40My0xMy4wMTctMjcuNDk4LTEzLjA5M2wtMC4wOTcsMTMuNTE1YzYuOTA5LDAuMDQ4LDEzLjA3OSwzLjIxMiwxNy4xNjksOC4xNjcNCgkJYzMuMTk5LDMuODc2LDUuMTIsOC44NTEsNS4xMiwxNC4yNjdjMCw1Ljc3Ni0yLjIwNCwxMS4wMjEtNS43OTcsMTQuOTkzYy00LjA5OCw0LjU2LTEwLjAzMiw3LjQzNC0xNi42NDUsNy40MzQNCgkJYy0wLjAzNCwwLTAuMDc2LDAtMC4xMjQsMGMtMTIuMzMzLTAuMDc2LTIyLjMxLTEwLjA4Ny0yMi4zMS0yMi40MjdjMC03LjIyNywzLjQzNC0xMy42MzksOC43NC0xNy43NDNsLTguMjcxLTEwLjcwMg0KCQlDNDQyLjE2OCw0OC4zMTMsNDM2LjY4OCw1OC42MDEsNDM2LjY4OCw3MC4xODEiLz4NCgk8cGF0aCBmaWxsPSIjRTIwMDFBIiBkPSJNNTE5Ljk0MywzMS4yMTNsLTMuMTM3LDIuNTg0YzguMTUzLDkuODg3LDEzLjA1MiwyMi41NjUsMTMuMDUyLDM2LjM4M2MwLDAuMjc2LTAuMDE0LDAuNTQ2LTAuMDIxLDAuODE1DQoJCWMwLDAuMTgtMC4wMDcsMC4zNTMtMC4wMDcsMC41MzJjLTAuMzMyLDE0LjE5OC01LjgxNywyNy4xMjUtMTQuNjg5LDM2Ljk0OWMtMTAuNDY3LDExLjYxNC0yNS42MzMsMTguOTI1LTQyLjUwNSwxOC45MjUNCgkJYy0wLjExLDAtMC4yMjgtMC4wMDctMC4zMzgtMC4wMTRjLTE3LjE2Mi0wLjA5OC0zMi41MjgtNy43NTMtNDIuOTQ3LTE5LjgwMmMtMC42MTUtMC42OTgtMS4yMDItMS40MTctMS43NjktMi4xNDINCgkJYy0xLjg0NS0yLjM1LTMuNTEtNC44NTEtNC45NzUtNy40NzdjLTEuMzYxLTIuNDQ1LTIuNTUtNS4wMDktMy41NTItNy42NjljLTIuMzYyLTYuMjYtMy42NTQtMTMuMDM3LTMuNjU0LTIwLjExOQ0KCQljMC0xNi43MDYsNy4xNTctMzEuNzIsMTguNTcxLTQyLjE4N2MxLjE4Mi0xLjA4NCwyLjQxMS0yLjExNCwzLjY4My0zLjA4OGM5LjY3My03LjQ4OSwyMS43OTgtMTEuOTUzLDM0Ljk4LTExLjk1Mw0KCQljMC4wMjgsMCwwLjA0OSwwLjAwNywwLjA3NiwwLjAwN3YtMS4wNjRMNDcyLjcyNywxYy0wLjAyNywwLTAuMDYyLDAtMC4wOSwwYy0xNi43ODIsMC0zMi4xNjIsNS45ODMtNDQuMTQyLDE1LjkxMg0KCQljLTEuNTE0LDEuMjY0LTIuOTc5LDIuNTkxLTQuMzg4LDMuOTc5Yy0xMi43NCwxMi41NDctMjAuNjQ1LDI5Ljk5My0yMC42NDUsNDkuMjljMCwyOS43NTEsMTguNzc5LDU1LjEwNyw0NS4xMzEsNjQuODc3DQoJCWM3LjM2NCwyLjczNSwxNS4zMjQsNC4yNDIsMjMuNjM2LDQuMjljMC4xMzEsMCwwLjI2MywwLjAwNywwLjQwNywwLjAwN2MyMC4zOTYsMCwzOC43MTktOC44MzcsNTEuMzg0LTIyLjg4Mw0KCQljNy40NjItOC4yNzEsMTIuOTQtMTguMzUxLDE1LjcyNS0yOS41MDJjMS4zNDEtNS4zNzUsMi4wNTktMTAuOTk5LDIuMDU5LTE2Ljc4OWMwLTE2LjcwNi01LjkxNC0zMi4wMjMtMTUuNzgtNDMuOTc3DQoJCUw1MTkuOTQzLDMxLjIxM3oiLz4NCjwvZz4NCjwvc3ZnPg0K" alt="Logo SMS group do Brasil (Suporte Vega)" class="brand-logo" width="132" height="40">
+          <div class="brand-meta">
+            <h1>SMS group do Brasil (Suporte Vega) · Cockpit Executivo</h1>
+            <p>Engenharia, Equipamentos &amp; Suporte Técnico de Linha CMC · São Francisco do Sul/SC</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <span class="pill"><span class="dot-live"></span><span id="clockBr">--:-- BRT</span></span>
+          <a class="btn" href="https://propus.ia.br/previas/sms-group-brasil/" data-track-event="cockpit_to_site">Ver Site</a>
+          <button type="button" class="btn btn-primary" id="btnExportCsv" data-track-event="cockpit_export_csv">Exportar CSV</button>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="Telas do Cockpit">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="overview">1. Visão Geral &amp; Metas</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="ops">2. Operação ao Vivo</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="analysis">3. Análise &amp; Simulador</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="alerts">4. Alertas &amp; Ações <span class="badge b-warn" id="alertBadge">3</span></button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="erp">5. Integração ERP &amp; Governança</button>
+      </nav>
     </div>
-    <div class="card">
-      <h2 style="margin:0 0 10px;font-size:17px">Simulador de Decisão no Celular</h2>
-      <p style="font-size:13px;color:var(--mut);margin:0 0 12px">Simule ganho de eficiência operacional (%) para projetar impacto mensal estimado.</p>
-      <label style="font-size:13px;display:block;margin-bottom:6px">Ganho de eficiência simulado: <strong id="effV">8%</strong></label>
-      <input type="range" id="effR" min="2" max="25" value="8" style="width:100%;accent-color:var(--acc)">
-      <div style="margin-top:14px;padding:14px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid var(--bdr)">
-        <div style="font-size:12px;color:var(--mut)">Status da operação simulada</div>
-        <div id="effOut" style="font-size:17px;font-weight:700;color:var(--acc);margin-top:4px">Ganho projetado de +8% em previsibilidade operacional e atendimento (exemplo ilustrativo).</div>
+  </header>
+
+  <main class="wrap">
+    <div class="controls">
+      <div class="filter-group">
+        <label for="selShift" class="kpi-label">Turno:</label>
+        <select id="selShift">
+          <option value="all">Todos os Turnos (24h)</option>
+          <option value="t1">Turno A · Manhã (06h–14h)</option>
+          <option value="t2">Turno B · Tarde (14h–22h)</option>
+          <option value="t3">Turno C · Noite (22h–06h)</option>
+        </select>
+        <label for="selPeriod" class="kpi-label">Período:</label>
+        <select id="selPeriod">
+          <option value="hoje">Hoje (Exemplo)</option>
+          <option value="7d">Últimos 7 dias (Exemplo)</option>
+          <option value="30d">Últimos 30 dias (Exemplo)</option>
+        </select>
+      </div>
+      <div class="kpi-label">Dados ilustrativos · Suporte Técnico Industrial · Complexo Vega · SFS</div>
+    </div>
+
+    <section class="panel active" id="panel-overview" role="tabpanel">
+      <div class="grid-kpi" id="kpiGrid"></div>
+      <div class="grid-2">
+        <div class="card">
+          <h2 style="margin:0 0 10px;font-size:16px">Aderência às Metas Operacionais (Exemplo)</h2>
+          <div id="goalsBars"></div>
+        </div>
+        <div class="card">
+          <h2 style="margin:0 0 10px;font-size:16px">Resumo Estratégico da Unidade SFS</h2>
+          <p style="font-size:13px;color:var(--ink-muted);margin:0 0 10px">Cockpit técnico para gestão de chamados de engenharia, peças sobressalentes críticas, comissionamento e disponibilidade de equipamentos da linha de recozimento e galvanização.</p>
+          <ul style="margin:0;padding-left:18px;font-size:13px;color:var(--ink)">
+            <li style="margin-bottom:6px">Rastreabilidade de chamados técnicos por severidade, linha e tempo de resposta.</li><li style="margin-bottom:6px">Controle de estoque de sobressalentes críticos e lead time de importação.</li><li style="margin-bottom:6px">Acompanhamento de paradas programadas, calibrações e laudos de confiabilidade.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-ops" role="tabpanel">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+          <h2 style="margin:0;font-size:16px">Ordens &amp; Fluxos Operacionais (Dados de Exemplo)</h2>
+          <span class="badge b-ok">Atualização ilustrada</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Código</th><th>Frente / Item</th><th>Responsável</th><th>Meta / SLA</th><th>Status</th></tr>
+            </thead>
+            <tbody id="opsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-analysis" role="tabpanel">
+      <div class="card">
+        <h2 style="margin:0 0 6px;font-size:16px">Simulador de Confiabilidade &amp; Redução de Paradas (Simulador Ilustrativo)</h2>
+        <p style="font-size:13px;color:var(--ink-muted);margin:0 0 14px">Avalie o ganho ilustrativo de horas produtivas ao reduzir microparadas de linha.</p>
+        <div class="sim-grid">
+          <div>
+            <label for="simA" class="kpi-label">Horas de operação/mês: <strong id="simAVal"></strong></label>
+            <input id="simA" type="range" min="300" max="720" value="640" style="width:100%">
+          </div>
+          <div>
+            <label for="simB" class="kpi-label">Ganho de disponibilidade (%): <strong id="simBVal"></strong></label>
+            <input id="simB" type="range" min="1" max="8" value="2" style="width:100%">
+          </div>
+        </div>
+        <div class="sim-out" id="simOut"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-alerts" role="tabpanel">
+      <div class="card">
+        <h2 style="margin:0 0 10px;font-size:16px">Central de Alertas Acionáveis (Exemplo)</h2>
+        <p style="font-size:13px;color:var(--ink-muted);margin:0 0 12px">Ações críticas exigem confirmação do gestor antes de registrar baixa.</p>
+        <div id="alertsList"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-erp" role="tabpanel">
+      <div class="grid-2">
+        <div class="card">
+          <h2 style="margin:0 0 10px;font-size:16px">Plano de Integração ERP / Sistemas</h2>
+          <ul style="margin:0;padding-left:18px;font-size:13px;color:var(--ink)" id="erpList"></ul>
+        </div>
+        <div class="card">
+          <h2 style="margin:0 0 10px;font-size:16px">Segurança, Perfis &amp; LGPD</h2>
+          <ul style="margin:0;padding-left:18px;font-size:13px;color:var(--ink)">
+            <li style="margin-bottom:6px">Perfis segregados por função (Diretoria, Gerência, Operação, Auditoria).</li>
+            <li style="margin-bottom:6px">Integração somente via API oficial, conector autorizado ou CSV estruturado.</li>
+            <li style="margin-bottom:6px">Trilha de auditoria e confirmação humana para ações críticas.</li>
+            <li style="margin-bottom:6px">Horário comercial Google Business Profile: <strong>Pendente de confirmação no Google Business Profile</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-bg" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h3 id="modalTitle" style="margin:0 0 8px;font-size:16px">Confirmar ação operacional</h3>
+      <p id="modalText" style="font-size:13px;color:var(--ink-muted);margin:0 0 16px"></p>
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button type="button" class="btn" id="btnCancelModal">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btnOkModal">Confirmar baixa</button>
       </div>
     </div>
   </div>
+
   <footer>
-    <span>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida</span>
-    <span><a href="../analise-sms-group-brasil/" style="color:var(--acc);text-decoration:none">Ver Análise</a> · <a href="../proposta-sms-group-brasil/" style="color:var(--mut);text-decoration:none">Ver Proposta</a></span>
+    <div class="wrap">
+      <p style="margin:0 0 4px">© 2027 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida</p>
+      <p style="margin:0">Prévia demonstrativa com dados ilustrativos de exemplo. Nenhuma informação confidencial foi utilizada.</p>
+    </div>
   </footer>
-</div>
-<script>
+
+  <script>
+  (function(){
+    var KPIS = [{"label":"Disponibilidade Linha","display":"98,6%","scale":false,"target":">= 98%","status":"ok","badge":"Confiável","pct":98},{"label":"SLA Atendimento Técnico","display":"1h 45m","scale":false,"target":"<= 2h","status":"ok","badge":"No prazo","pct":94},{"label":"Peças Críticas em Estoque","display":"93%","scale":false,"target":">= 95%","status":"warn","badge":"2 itens baixos","pct":93},{"label":"Ordens Engenharia Ativas","val":14,"scale":true,"unit":"OS","target":"100% rastreadas","status":"ok","badge":"Em dia","pct":90}];
+    var OPS = [{"code":"SMS-801","item":"Inspeção Preditiva Rolo Defletor · Linha Galvanização","owner":"Eng. Campo","sla":"Hoje 16h","status":"Concluída","level":"ok"},{"code":"SMS-802","item":"Calibração Sensor de Tensão de Tira (CMC)","owner":"Automação","sla":"Turno B","status":"Em curso","level":"warn"},{"code":"SMS-803","item":"Reposição Kit Vedação Cilindro Hidráulico","owner":"Peças","sla":"Próx. parada","status":"Programada","level":"ok"},{"code":"SMS-804","item":"Relatório Técnico de Confiabilidade Mensal","owner":"Coordenação","sla":"Dia 05","status":"Em revisão","level":"ok"}];
+    var ALERTS = [{"id":"sm1","prio":"ALTA","sev":"crit","title":"Sobressalente crítico (atuador servo) abaixo do mínimo","impact":"Lead time internacional de 21 dias","action":"Emitir ordem de reposição prioritária junto à matriz"},{"id":"sm2","prio":"MÉDIA","sev":"warn","title":"Desvio leve de temperatura em mancal de acionamento","impact":"Monitoramento preventivo necessário","action":"Agendar termografia na próxima janela de 2h"},{"id":"sm3","prio":"MÉDIA","sev":"warn","title":"Checklist de parada programada em 82%","impact":"Pendência de validação de 3 ferramentas especiais","action":"Confirmar liberação no almoxarifado técnico"}];
+    var ERP = ["Integração prevista via API/CSV com sistema de manutenção industrial (SAP PM / CMMS).","Sincronização de catálogo de peças sobressalentes, números de série e histórico de falhas.","Governança de acesso rigorosa protegendo documentação técnica proprietária."];
+    var SIM = {"title":"Simulador de Confiabilidade & Redução de Paradas","desc":"Avalie o ganho ilustrativo de horas produtivas ao reduzir microparadas de linha.","labelA":"Horas de operação/mês","minA":300,"maxA":720,"defA":640,"unitA":"h/mês","labelB":"Ganho de disponibilidade (%)","minB":1,"maxB":8,"defB":2,"unitB":"%","factor":0.12,"out1":"Horas extras disponíveis","out1Unit":"h/mês","out2":"Ciclos preventivos cobertos"};
+    var resolved = {};
+    var pendingAlertId = null;
+
+    function updateClock() {
+      var el = document.getElementById('clockBr');
+      if (!el) return;
+      try {
+        var s = new Date().toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' });
+        el.textContent = s + ' BRT';
+      } catch(e) {}
+    }
+    updateClock(); setInterval(updateClock, 30000);
+
+    var multMap = { all: 1, t1: 0.36, t2: 0.35, t3: 0.29 };
+    var perMap = { hoje: 1, '7d': 6.8, '30d': 28.5 };
+
+    function renderAll() {
+      var shift = document.getElementById('selShift').value;
+      var per = document.getElementById('selPeriod').value;
+      var f = (multMap[shift] || 1) * (perMap[per] || 1);
+
+      var kg = document.getElementById('kpiGrid');
+      kg.innerHTML = KPIS.map(function(k) {
+        var val = k.scale ? Math.round(k.val * f).toLocaleString('pt-BR') + (k.unit ? ' ' + k.unit : '') : k.display;
+        var cls = k.status === 'ok' ? 'b-ok' : (k.status === 'warn' ? 'b-warn' : 'b-crit');
+        return '<div class="card"><div class="kpi-label">' + k.label + '</div><div class="kpi-val">' + val + '</div><div class="kpi-meta"><span>Meta: ' + k.target + '</span><span class="badge ' + cls + '">' + k.badge + '</span></div></div>';
+      }).join('');
+
+      var gb = document.getElementById('goalsBars');
+      gb.innerHTML = KPIS.map(function(k) {
+        var pct = Math.max(12, Math.min(100, k.pct || 85));
+        return '<div class="bar-row"><div class="bar-head"><span>' + k.label + '</span><strong>' + pct + '%</strong></div><div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div></div>';
+      }).join('');
+
+      var tb = document.getElementById('opsTbody');
+      tb.innerHTML = OPS.map(function(o) {
+        var cls = o.level === 'ok' ? 'b-ok' : (o.level === 'warn' ? 'b-warn' : 'b-crit');
+        return '<tr><td><strong>' + o.code + '</strong></td><td>' + o.item + '</td><td>' + o.owner + '</td><td>' + o.sla + '</td><td><span class="badge ' + cls + '">' + o.status + '</span></td></tr>';
+      }).join('');
+
+      var al = document.getElementById('alertsList');
+      var openCount = 0;
+      al.innerHTML = ALERTS.map(function(a) {
+        var isRes = !!resolved[a.id];
+        if (!isRes) openCount++;
+        var cls = a.sev === 'crit' ? 'b-crit' : 'b-warn';
+        return '<div class="alert-item ' + (isRes ? 'resolved' : '') + '"><div><span class="badge ' + cls + '">' + a.prio + '</span> <strong>' + a.title + '</strong><p style="margin:4px 0 0;font-size:12px;color:var(--ink-muted)">' + a.impact + ' · Ação: ' + a.action + '</p></div><button type="button" class="btn" data-resolve="' + a.id + '" ' + (isRes ? 'disabled' : '') + '>' + (isRes ? 'Baixado' : 'Tratar alerta') + '</button></div>';
+      }).join('');
+      document.getElementById('alertBadge').textContent = String(openCount);
+
+      document.getElementById('erpList').innerHTML = ERP.map(function(e){ return '<li style="margin-bottom:6px">' + e + '</li>'; }).join('');
+    }
+
+    function updateSim() {
+      var a = Number(document.getElementById('simA').value);
+      var b = Number(document.getElementById('simB').value);
+      document.getElementById('simAVal').textContent = a.toLocaleString('pt-BR') + ' ' + SIM.unitA;
+      document.getElementById('simBVal').textContent = b.toLocaleString('pt-BR') + ' ' + SIM.unitB;
+      var gain = Math.round(a * b * SIM.factor);
+      var hours = Math.round((a * b) / 140);
+      document.getElementById('simOut').innerHTML =
+        '<div><div class="kpi-label">' + SIM.out1 + '</div><div class="kpi-val" style="font-size:1.35rem">' + gain.toLocaleString('pt-BR') + ' ' + SIM.out1Unit + '</div></div>' +
+        '<div><div class="kpi-label">' + SIM.out2 + '</div><div class="kpi-val" style="font-size:1.35rem">' + hours.toLocaleString('pt-BR') + ' h/mês</div></div>' +
+        '<div><div class="kpi-label">Observação</div><div style="font-size:12px;color:var(--ink-muted);max-width:260px">Cálculo ilustrativo para apoiar priorização. Sem promessa de resultado garantido.</div></div>';
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var t = btn.getAttribute('data-tab');
+        document.querySelectorAll('.tab-btn').forEach(function(b) {
+          var on = b === btn;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        document.querySelectorAll('.panel').forEach(function(p) {
+          p.classList.toggle('active', p.id === 'panel-' + t);
+        });
+      });
+    });
+
+    document.getElementById('selShift').addEventListener('change', renderAll);
+    document.getElementById('selPeriod').addEventListener('change', renderAll);
+    document.getElementById('simA').addEventListener('input', updateSim);
+    document.getElementById('simB').addEventListener('input', updateSim);
+
+    document.getElementById('alertsList').addEventListener('click', function(ev) {
+      var btn = ev.target.closest('[data-resolve]');
+      if (!btn) return;
+      pendingAlertId = btn.getAttribute('data-resolve');
+      var item = ALERTS.find(function(x){ return x.id === pendingAlertId; });
+      document.getElementById('modalText').textContent = 'Deseja registrar a tratativa do alerta "' + (item ? item.title : '') + '"?';
+      document.getElementById('confirmModal').classList.add('open');
+    });
+    document.getElementById('btnCancelModal').addEventListener('click', function() {
+      document.getElementById('confirmModal').classList.remove('open');
+      pendingAlertId = null;
+    });
+    document.getElementById('btnOkModal').addEventListener('click', function() {
+      if (pendingAlertId) resolved[pendingAlertId] = true;
+      document.getElementById('confirmModal').classList.remove('open');
+      pendingAlertId = null;
+      renderAll();
+    });
+
+    document.getElementById('btnExportCsv').addEventListener('click', function() {
+      var rows = [['Codigo','Item','Responsavel','SLA','Status']].concat(OPS.map(function(o){ return [o.code, o.item, o.owner, o.sla, o.status]; }));
+      var csv = rows.map(function(r){ return r.map(function(c){ return '"' + String(c).replace(/"/g,'""') + '"'; }).join(','); }).join(String.fromCharCode(10));
+      var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'cockpit-exemplo.csv';
+      a.click();
+    });
+
+    document.addEventListener('click', function(ev) {
+      var el = ev.target.closest('[data-track-event]');
+      if (el && typeof window.gtag === 'function') {
+        window.gtag('event', el.getAttribute('data-track-event'), { page_location: location.href });
+      }
+    });
+
+    renderAll();
+    updateSim();
+  })();
+  </script>
+  <script>/* propus-vega-motion-v3-js */
 (function(){
-  var KEY='propus_ck_sms-group-brasil';
-  var saved=JSON.parse(localStorage.getItem(KEY)||'{}');
-  document.querySelectorAll('.kpi-val').forEach(function(inp){
-    if(saved[inp.dataset.id]) inp.value=saved[inp.dataset.id];
-    inp.addEventListener('input',function(){saved[inp.dataset.id]=inp.value;localStorage.setItem(KEY,JSON.stringify(saved));});
-  });
-  document.getElementById('btnReset').onclick=function(){localStorage.removeItem(KEY);location.reload();};
-  document.getElementById('btnCsv').onclick=function(){
-    var rows=['Indicador,Valor'];
-    document.querySelectorAll('.kpi-val').forEach(function(i){rows.push('"'+i.getAttribute('aria-label')+'","'+i.value+'"');});
-    var a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(rows.join('
-'));a.download='cockpit-sms-group-brasil.csv';a.click();
-  };
-  var r=document.getElementById('effR');
-  r.oninput=function(){document.getElementById('effV').textContent=r.value+'%';document.getElementById('effOut').textContent='Ganho projetado de +'+r.value+'% em previsibilidade operacional e eficiência (exemplo ilustrativo).';};
-})();
-</script>
-<script>(function(){document.addEventListener('contextmenu',function(e){e.preventDefault()});document.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase();if((e.ctrlKey||e.metaKey)&&['c','u','s','p','a'].includes(k)){if(!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))e.preventDefault()}if(e.key==='F12')e.preventDefault()});document.querySelectorAll('img').forEach(function(i){i.addEventListener('dragstart',function(e){e.preventDefault()})});})();</script>
-</body></html>
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c = document.getElementById('vegaMotionCanvas');
+  if (!c) {
+    c = document.createElement('canvas');
+    c.id = 'vegaMotionCanvas';
+    c.setAttribute('aria-hidden', 'true');
+    document.body.insertBefore(c, document.body.firstChild);
+  }
+  var old = document.getElementById('nicheBgCanvas');
+  if (old && old !== c) old.style.display = 'none';
+
+  var mode = (c.getAttribute('data-mode') || 'steel').toLowerCase();
+  var theme = (c.getAttribute('data-theme') || 'dark').toLowerCase();
+  var accent = c.getAttribute('data-accent') || '#f97316';
+  var accent2 = c.getAttribute('data-accent2') || '#38bdf8';
+  var ctx = c.getContext('2d');
+  if (!ctx) return;
+
+  function hexRgb(hex) {
+    var h = (hex || '#f97316').replace('#','');
+    if (h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+    var n = parseInt(h, 16);
+    if (isNaN(n)) return [249,115,22];
+    return [(n>>16)&255, (n>>8)&255, n&255];
+  }
+  var a1 = hexRgb(accent), a2 = hexRgb(accent2);
+  var isLight = theme === 'light';
+  var alphaScale = isLight ? 0.55 : 1.0;
+
+  var w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), t = 0, raf = 0;
+  function resize() {
+    w = window.innerWidth;
+    h = window.innerHeight;
+    c.width = Math.floor(w * dpr);
+    c.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+
+  // Fine directional thermal sparks / ambient light-motes
+  var motes = [];
+  for (var i = 0; i < 34; i++) {
+    motes.push({
+      x: Math.random(), y: Math.random(),
+      vx: 0.00025 + Math.random() * 0.00065,
+      vy: -0.00015 - Math.random() * 0.00035,
+      len: 8 + Math.random() * 18,
+      r: 0.9 + Math.random() * 1.6,
+      ph: Math.random() * Math.PI * 2,
+      warm: i % 3 !== 0
+    });
+  }
+
+  // Helper: Draw a shaded metallic brushed-steel coil (non-primitive!)
+  function drawShadedCoil(cx, cy, rad, rot, alpha) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    // Soft ambient shadow
+    var sh = ctx.createRadialGradient(0, rad*0.18, rad*0.2, 0, rad*0.18, rad*1.28);
+    sh.addColorStop(0, 'rgba(0,0,0,' + (0.16 * alpha) + ')');
+    sh.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = sh;
+    ctx.beginPath(); ctx.arc(0, rad*0.18, rad*1.28, 0, Math.PI*2); ctx.fill();
+
+    // Brushed metallic body gradient
+    var g = ctx.createRadialGradient(-rad*0.28, -rad*0.28, rad*0.12, 0, 0, rad);
+    g.addColorStop(0, 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.18 * alpha) + ')');
+    g.addColorStop(0.42, 'rgba(148,163,184,' + (0.13 * alpha) + ')');
+    g.addColorStop(0.78, 'rgba(' + a2[0] + ',' + a2[1] + ',' + a2[2] + ',' + (0.11 * alpha) + ')');
+    g.addColorStop(1, 'rgba(15,23,42,' + (0.04 * alpha) + ')');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(0, 0, rad, 0, Math.PI*2); ctx.fill();
+
+    // Concentric fine steel-sheet wrap lines
+    for (var k = 0; k < 7; k++) {
+      var rr = rad * (0.36 + k * 0.095);
+      ctx.strokeStyle = 'rgba(226,232,240,' + ((0.06 + (k%2)*0.04) * alpha) + ')';
+      ctx.lineWidth = k === 6 ? 1.4 : 0.75;
+      ctx.beginPath();
+      ctx.arc(0, 0, rr, rot + k*0.35, rot + k*0.35 + Math.PI * 1.65);
+      ctx.stroke();
+    }
+
+    // Rotating specular light sheen
+    ctx.rotate(rot);
+    var sp = ctx.createLinearGradient(-rad, -rad*0.2, rad, rad*0.2);
+    sp.addColorStop(0, 'rgba(255,255,255,0)');
+    sp.addColorStop(0.5, 'rgba(255,255,255,' + (0.11 * alpha) + ')');
+    sp.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = sp;
+    ctx.beginPath(); ctx.arc(0, 0, rad, -0.35, 0.35); ctx.lineTo(0,0); ctx.closePath(); ctx.fill();
+
+    // Inner mandrel eye
+    ctx.fillStyle = isLight ? 'rgba(245,244,240,' + (0.45 * alpha) + ')' : 'rgba(9,13,20,' + (0.55 * alpha) + ')';
+    ctx.beginPath(); ctx.arc(0, 0, rad * 0.28, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.28 * alpha) + ')';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Helper: Architectural overhead bridge crane beam + trolley + C-hook/tong carrying coil
+  function drawOverheadCrane(yBeam, progress, alpha) {
+    var tx = w * (0.12 + 0.76 * (0.5 + 0.5 * Math.sin(progress)));
+    var sway = Math.sin(progress * 2.2) * 3.5;
+    ctx.save();
+    // Girder beam
+    var bg = ctx.createLinearGradient(0, yBeam, 0, yBeam + 14);
+    bg.addColorStop(0, 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.14 * alpha) + ')');
+    bg.addColorStop(1, 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.03 * alpha) + ')');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, yBeam, w, 12);
+    ctx.strokeStyle = 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.18 * alpha) + ')';
+    ctx.lineWidth = 0.8;
+    ctx.beginPath(); ctx.moveTo(0, yBeam + 12); ctx.lineTo(w, yBeam + 12); ctx.stroke();
+
+    // Trolley carriage
+    ctx.fillStyle = 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.22 * alpha) + ')';
+    ctx.fillRect(tx - 24, yBeam + 10, 48, 9);
+
+    // Twin hoist cables
+    ctx.strokeStyle = 'rgba(203,213,225,' + (0.22 * alpha) + ')';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(tx - 9, yBeam + 19); ctx.lineTo(tx - 7 + sway, yBeam + 68);
+    ctx.moveTo(tx + 9, yBeam + 19); ctx.lineTo(tx + 7 + sway, yBeam + 68);
+    ctx.stroke();
+
+    // Coil-tong crossbar & jaws
+    ctx.fillStyle = 'rgba(245,158,11,' + (0.28 * alpha) + ')';
+    ctx.fillRect(tx - 26 + sway, yBeam + 68, 52, 7);
+    ctx.fillRect(tx - 26 + sway, yBeam + 75, 5, 22);
+    ctx.fillRect(tx + 21 + sway, yBeam + 75, 5, 22);
+
+    // Suspended shaded mini-coil
+    drawShadedCoil(tx + sway, yBeam + 90, 17, progress * 1.4, alpha * 0.9);
+    ctx.restore();
+  }
+
+  // Helper: Subtle perspective industrial flow lines (highway / rail / rolling strip)
+  function drawFlowRibbon(yBase, amp, freq, col, alpha) {
+    ctx.save();
+    ctx.beginPath();
+    for (var x = 0; x <= w; x += 24) {
+      var y = yBase + Math.sin(x * freq + t * 0.85) * amp + Math.cos(x * freq * 0.5 - t * 0.4) * (amp * 0.45);
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    var lg = ctx.createLinearGradient(0, yBase - amp, w, yBase + amp);
+    lg.addColorStop(0, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0)');
+    lg.addColorStop(0.5, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (0.16 * alpha) + ')');
+    lg.addColorStop(1, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0)');
+    ctx.strokeStyle = lg;
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Helper: Subtle perspective flatbed truck / barge / wagon silhouette
+  function drawCarrier(xPos, yPos, kind, alpha) {
+    ctx.save();
+    ctx.translate(xPos, yPos);
+    ctx.fillStyle = 'rgba(' + a2[0] + ',' + a2[1] + ',' + a2[2] + ',' + (0.11 * alpha) + ')';
+    ctx.strokeStyle = 'rgba(' + a2[0] + ',' + a2[1] + ',' + a2[2] + ',' + (0.20 * alpha) + ')';
+    ctx.lineWidth = 1;
+    if (kind === 'barge') {
+      ctx.beginPath();
+      ctx.moveTo(-78, 0); ctx.lineTo(66, 0); ctx.lineTo(84, -14); ctx.lineTo(-70, -14); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      drawShadedCoil(-30, -24, 13, t * 0.3, alpha * 0.85);
+      drawShadedCoil(5, -24, 13, -t * 0.25, alpha * 0.85);
+      drawShadedCoil(40, -24, 13, t * 0.2, alpha * 0.85);
+    } else if (kind === 'truck') {
+      ctx.fillRect(-75, -10, 108, 7);
+      ctx.fillRect(36, -24, 24, 21);
+      ctx.strokeRect(-75, -10, 108, 7);
+      ctx.strokeRect(36, -24, 24, 21);
+      drawShadedCoil(-38, -22, 13, t * 0.4, alpha * 0.85);
+      drawShadedCoil(2, -22, 13, t * 0.4, alpha * 0.85);
+    } else if (kind === 'rail') {
+      ctx.fillRect(-90, -8, 180, 7);
+      ctx.strokeRect(-90, -8, 180, 7);
+      for (var j = -58; j <= 58; j += 38) drawShadedCoil(j, -21, 13, t * 0.3, alpha * 0.8);
+    }
+    ctx.restore();
+  }
+
+  function frame() {
+    if (document.hidden) { raf = requestAnimationFrame(frame); return; }
+    t += 0.008;
+    ctx.clearRect(0, 0, w, h);
+
+    // 1. Subtle architectural blueprint grid horizon
+    ctx.strokeStyle = isLight ? 'rgba(15,23,42,0.025)' : 'rgba(148,163,184,0.032)';
+    ctx.lineWidth = 0.7;
+    var step = 96;
+    var ox = (t * 8) % step;
+    for (var gx = -step + ox; gx < w + step; gx += step) {
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+    }
+
+    // 2. Mode-specific precision industrial choreography
+    if (mode === 'crc' || mode === 'sms') {
+      drawShadedCoil(w * 0.84, h * 0.28, Math.min(w, h) * 0.14, t * 0.32, alphaScale);
+      drawShadedCoil(w * 0.14, h * 0.76, Math.min(w, h) * 0.11, -t * 0.26, alphaScale * 0.85);
+      drawFlowRibbon(h * 0.52, 14, 0.005, a1, alphaScale);
+      drawFlowRibbon(h * 0.56, 10, 0.007, a2, alphaScale * 0.8);
+    } else if (mode === 'dox' || mode === 'arcelor' || mode === 'sankyu' || mode === 'terceirizadas') {
+      drawOverheadCrane(h * 0.11, t * 0.55, alphaScale * 0.9);
+      drawShadedCoil(w * 0.86, h * 0.68, Math.min(w, h) * 0.15, t * 0.24, alphaScale);
+      drawShadedCoil(w * 0.12, h * 0.38, Math.min(w, h) * 0.09, -t * 0.3, alphaScale * 0.8);
+      drawFlowRibbon(h * 0.82, 12, 0.0045, a1, alphaScale * 0.85);
+    } else if (mode === 'excelsior') {
+      drawFlowRibbon(h * 0.74, 8, 0.004, a1, alphaScale);
+      drawFlowRibbon(h * 0.78, 6, 0.005, a2, alphaScale);
+      drawCarrier(((t * 48) % (w + 260)) - 130, h * 0.76, 'truck', alphaScale);
+      drawShadedCoil(w * 0.85, h * 0.26, Math.min(w, h) * 0.11, t * 0.28, alphaScale * 0.8);
+    } else if (mode === 'rumo') {
+      drawFlowRibbon(h * 0.78, 4, 0.003, a1, alphaScale);
+      drawFlowRibbon(h * 0.81, 4, 0.003, a2, alphaScale);
+      drawCarrier(((t * 42) % (w + 320)) - 160, h * 0.79, 'rail', alphaScale);
+      drawShadedCoil(w * 0.84, h * 0.25, Math.min(w, h) * 0.10, t * 0.22, alphaScale * 0.75);
+    } else if (mode === 'norsul' || mode === 'tm' || mode === 'seatrade' || mode === 'soin') {
+      drawFlowRibbon(h * 0.72, 14, 0.006, a2, alphaScale);
+      drawFlowRibbon(h * 0.77, 11, 0.008, a1, alphaScale * 0.85);
+      drawFlowRibbon(h * 0.82, 9, 0.005, a2, alphaScale * 0.7);
+      if (mode === 'soin') {
+        drawOverheadCrane(h * 0.12, t * 0.45, alphaScale * 0.85);
+        drawShadedCoil(w * 0.84, h * 0.56, Math.min(w, h) * 0.12, t * 0.2, alphaScale * 0.85);
+      } else {
+        drawCarrier(((t * 34) % (w + 280)) - 140, h * 0.75, 'barge', alphaScale);
+        drawShadedCoil(w * 0.86, h * 0.26, Math.min(w, h) * 0.10, t * 0.2, alphaScale * 0.7);
+      }
+    } else if (mode === 'veolia' || mode === 'grsa' || mode === 'clamed') {
+      for (var r = 0; r < 3; r++) {
+        var rcx = w * (0.2 + r * 0.32), rcy = h * (0.3 + (r % 2) * 0.4);
+        var rrad = 70 + ((t * 22 + r * 45) % 130);
+        var ra = Math.max(0, 1 - (rrad - 70) / 130) * 0.16 * alphaScale;
+        ctx.strokeStyle = 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + ra + ')';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(rcx, rcy, rrad, 0, Math.PI * 2); ctx.stroke();
+      }
+      drawFlowRibbon(h * 0.65, 18, 0.005, a1, alphaScale * 0.9);
+      drawFlowRibbon(h * 0.70, 14, 0.006, a2, alphaScale * 0.75);
+    }
+
+    // 3. Fine directional spark/light motes
+    for (var m = 0; m < motes.length; m++) {
+      var p = motes[m];
+      p.x = (p.x + p.vx + 1) % 1;
+      p.y = (p.y + p.vy + 1) % 1;
+      var px = p.x * w, py = p.y * h;
+      var pulse = 0.45 + 0.55 * Math.sin(t * 2.4 + p.ph);
+      var col = p.warm ? a1 : a2;
+      ctx.strokeStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (0.20 * pulse * alphaScale) + ')';
+      ctx.lineWidth = p.r;
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(px - p.len * 0.85, py + p.len * 0.42);
+      ctx.stroke();
+    }
+
+    raf = requestAnimationFrame(frame);
+  }
+  raf = requestAnimationFrame(frame);
+})();</script>
+  <script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
+</body>
+</html>
