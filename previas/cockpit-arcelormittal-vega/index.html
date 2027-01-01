@@ -507,6 +507,67 @@ body::before {
   #vegaMotionCanvas, #nicheBgCanvas { display: none !important; }
 }
 </style>
+<style id="propus-macro-v1-css">
+/* propus-macro-v1 */
+.pmacro{--pm-ok:#4ade80;--pm-ok-bg:rgba(34,197,94,.12);--pm-warn:#fbbf24;--pm-warn-bg:rgba(245,158,11,.12);--pm-crit:#f87171;--pm-crit-bg:rgba(239,68,68,.12);--pm-ink:#f1f5f9;--pm-muted:#b6c3d4;--pm-line:rgba(214,228,238,.14);position:relative;z-index:3;margin:14px auto 6px;padding:0;color:var(--pm-ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-sizing:border-box}
+.pmacro *,.pkaizen *{box-sizing:border-box}
+.pmacro-shell{position:relative;border:1px solid var(--pm-line);border-radius:18px;padding:16px 16px 14px;background:linear-gradient(160deg,rgba(17,27,42,.86),rgba(9,15,24,.82));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 18px 40px -28px rgba(0,0,0,.8);overflow:hidden}
+.pmacro-shell::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent)}
+.pmacro-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.pmacro-kicker{margin:0 0 3px;font:600 11px/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--pm-muted)}
+.pmacro h2.pmacro-title{margin:0;font-size:clamp(1.15rem,1rem + .6vw,1.5rem);line-height:1.15;letter-spacing:-.02em;color:var(--pm-ink);font-weight:700}
+.pmacro-status{display:inline-flex;align-items:center;gap:8px;margin:0;padding:6px 12px;border-radius:999px;border:1px solid var(--pm-line);font-size:13.5px;font-weight:600;line-height:1.3;background:rgba(255,255,255,.03)}
+.pmacro-status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--pm-ok);box-shadow:0 0 0 3px var(--pm-ok-bg)}
+.pmacro-status[data-tone="warn"]::before{background:var(--pm-warn);box-shadow:0 0 0 3px var(--pm-warn-bg)}
+.pmacro-status[data-tone="crit"]::before{background:var(--pm-crit);box-shadow:0 0 0 3px var(--pm-crit-bg)}
+.pmacro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:760px){.pmacro-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
+.pmacro-kpi{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;width:100%;text-align:left;padding:11px 12px 10px 14px;border-radius:14px;border:1px solid var(--pm-line);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));color:var(--pm-ink);cursor:pointer;font:inherit;overflow:hidden;transition:transform .18s cubic-bezier(.16,1,.3,1),border-color .18s ease,background-color .18s ease}
+.pmacro-kpi::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--pm-ok)}
+.pmacro-kpi[data-tone="warn"]::before{background:var(--pm-warn)}
+.pmacro-kpi[data-tone="crit"]::before{background:var(--pm-crit)}
+.pmacro-kpi[data-kaizen="1"]{background:linear-gradient(180deg,rgba(125,211,252,.08),rgba(255,255,255,.015))}
+.pmacro-kpi:hover{transform:translateY(-2px);border-color:rgba(214,228,238,.32)}
+.pmacro-kpi:focus-visible,.pkaizen input:focus-visible,.pmacro-edit:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px}
+.pmacro-top{display:flex;align-items:center;gap:6px;width:100%;min-width:0}
+.pmacro-label{font-size:12.5px;line-height:1.25;font-weight:600;color:var(--pm-muted);letter-spacing:.01em;overflow-wrap:anywhere}
+.pmacro-num{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;min-width:0;margin-top:2px}
+.pmacro-val{font-size:clamp(1.45rem,1.1rem + 1.1vw,2.05rem);line-height:1.02;font-weight:750;letter-spacing:-.025em;font-variant-numeric:tabular-nums;color:#fff}
+.pmacro-unit{font-size:12.5px;color:var(--pm-muted);font-weight:600}
+.pmacro-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;width:100%;font-size:12px;line-height:1.3;color:var(--pm-muted)}
+.pmacro-badge{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.01em;color:var(--pm-ok);background:var(--pm-ok-bg);border:1px solid rgba(74,222,128,.28)}
+.pmacro-kpi[data-tone="warn"] .pmacro-badge{color:var(--pm-warn);background:var(--pm-warn-bg);border-color:rgba(251,191,36,.3)}
+.pmacro-kpi[data-tone="crit"] .pmacro-badge{color:var(--pm-crit);background:var(--pm-crit-bg);border-color:rgba(248,113,113,.32)}
+.pmacro-go{display:none;margin-left:auto;font-size:11.5px;color:var(--pm-muted);opacity:.85;white-space:nowrap}
+.pmacro-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.pmacro-note{margin:0;font-size:12px;line-height:1.4;color:var(--pm-muted)}
+.pmacro-edit{appearance:none;border:1px solid var(--pm-line);background:rgba(255,255,255,.04);color:var(--pm-ink);border-radius:999px;padding:5px 12px;font:600 12px/1.2 inherit;cursor:pointer}
+.pmacro-edit[aria-pressed="true"]{border-color:#7dd3fc;color:#bae6fd}
+.pmacro-input{width:100%;max-width:150px;font:700 1.35rem/1.1 inherit;font-variant-numeric:tabular-nums;color:#fff;background:rgba(0,0,0,.28);border:1px solid rgba(125,211,252,.5);border-radius:8px;padding:2px 6px}
+.pmacro.pmacro-in{margin-left:auto;margin-right:auto}
+.pmacro-wrap{width:100%;max-width:var(--pmacro-max,1240px);margin:0 auto;padding:0 var(--pmacro-px,16px)}
+.pkaizen{position:relative;margin:16px 0;padding:16px;border-radius:16px;border:1px solid rgba(214,228,238,.14);background:linear-gradient(160deg,rgba(17,27,42,.82),rgba(9,15,24,.78));color:#f1f5f9;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.pkaizen h3{margin:0 0 4px;font-size:1.05rem;letter-spacing:-.01em;color:#f8fafc}
+.pkaizen .pk-sub{margin:0 0 12px;font-size:12.5px;color:#b6c3d4;line-height:1.45}
+.pk-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media (min-width:900px){.pk-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.pk-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.pk-table{width:100%;border-collapse:collapse;font-size:13px;min-width:440px}
+.pk-table th,.pk-table td{padding:8px 8px;border-bottom:1px solid rgba(214,228,238,.1);text-align:right;font-variant-numeric:tabular-nums;color:#e2e8f0;white-space:nowrap}
+.pk-table th{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:#b6c3d4;font-weight:600}
+.pk-table th:first-child,.pk-table td:first-child{text-align:left;white-space:normal}
+.pk-var[data-tone="ok"]{color:#4ade80;font-weight:700}
+.pk-var[data-tone="warn"]{color:#fbbf24;font-weight:700}
+.pk-var[data-tone="crit"]{color:#f87171;font-weight:700}
+.pk-chart{margin:0;padding:10px 10px 6px;border-radius:12px;border:1px solid rgba(214,228,238,.1);background:rgba(0,0,0,.18)}
+.pk-chart svg{display:block;width:100%;height:auto}
+.pk-legend{display:flex;gap:12px;flex-wrap:wrap;margin:6px 2px 0;font-size:11.5px;color:#b6c3d4}
+.pk-legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.pk-cards{display:none}
+@media (max-width:560px){.pk-tablewrap{display:none}.pk-cards{display:grid;gap:8px}.pk-card{border:1px solid rgba(214,228,238,.1);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.025)}.pk-card b{display:block;font-size:13.5px;margin-bottom:6px;color:#f8fafc}.pk-card dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0}.pk-card dt{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#b6c3d4}.pk-card dd{margin:1px 0 0;font-size:13px;font-variant-numeric:tabular-nums;color:#e2e8f0}}
+@media (prefers-reduced-motion:reduce){.pmacro-kpi{transition:none}.pmacro-kpi:hover{transform:none}}
+.pmacro-kpi[data-kaizen="1"] .pmacro-label::before{content:"↗ ";color:#7dd3fc;font-weight:700}
+</style>
 </head>
 <body>
   <div id="propus-demo-banner-v3" style="position:relative;z-index:25;background:rgba(245,158,11,0.14);border-bottom:1px solid rgba(245,158,11,0.35);color:#fde68a;font:600 12px/1.4 system-ui,sans-serif;padding:7px 14px;text-align:center">PRÉVIA INTERATIVA PROPUS · TODOS OS INDICADORES OPERACIONAIS SÃO ILUSTRATIVOS DE EXEMPLO</div>
@@ -540,6 +601,8 @@ body::before {
       </div>
     </div>
   </header>
+  <section class="pmacro" id="propusMacro" aria-labelledby="pmacroTitle" data-propus-macro="v1"><div class="pmacro-wrap"><div class="pmacro-shell"><div class="pmacro-head"><div><p class="pmacro-kicker">Painel executivo · ArcelorMittal Vega · unidade São Francisco do Sul</p><h2 class="pmacro-title" id="pmacroTitle">Visão Macro da Operação</h2></div><p class="pmacro-status" role="status" aria-live="polite"></p></div><div class="pmacro-grid" role="group" aria-label="Indicadores macro da operação"></div><div class="pmacro-foot"><p class="pmacro-note">Dados ilustrativos e editáveis · toque em um indicador para abrir o detalhe correspondente · cores: verde no alvo, âmbar atenção, vermelho crítico.</p><button type="button" class="pmacro-edit" aria-pressed="false">Editar valores</button></div></div></div></section>
+
 
   <div class="wrap">
     <!-- Banner Fotográfico Cinematográfico no Topo -->
@@ -575,6 +638,7 @@ body::before {
     <main>
       <!-- ABA 1: EXECUTIVO & CENÁRIOS -->
       <section class="tab-panel active" id="panel-exec">
+      <section class="pkaizen" id="evolucaoKaizen" tabindex="-1" aria-labelledby="evolucaoKaizenT"></section>
         <div class="tab-media-strip">
           <div class="drone-card photo-sky">
             <img class="drone-img-alt" src="https://cdn.prod.website-files.com/653ed7060b01292cd4518d0e/6599e72ea5a2f97fb611a5d5_aerea-1-scaled.jpg" alt="Vista aérea oficial da Planta ArcelorMittal Vega em São Francisco do Sul">
@@ -1990,5 +2054,242 @@ body::before {
 })();
 </script>
 <script id="propus-conv-track-v3">(function(){document.querySelectorAll('a[href*="wa.me"],a[href^="tel:"],a[href^="mailto:"],.btn-primary').forEach(function(el){if(!el.hasAttribute('data-track-event'))el.setAttribute('data-track-event','cta_click');});document.addEventListener('click',function(ev){var el=ev.target.closest('[data-track-event]');if(el&&typeof window.gtag==='function'){window.gtag('event',el.getAttribute('data-track-event'),{page_location:location.href});}});})();</script>
+<script type="application/json" id="propus-macro-config">{"id": "arcelormittal-vega", "kpis": [{"label": "Capacidade instalada (pós-CMC)", "value": 2.2, "unit": "Mt/ano", "meta": "Fato público · ampliada de 1,6", "rule": {"dir": "up", "ok": 2.2, "warn": 1.6}, "tab": ".tab-btn[data-tab=\"exec\"]", "panel": "#panel-exec", "tabName": "Executivo & Cenários", "dec": 1, "varText": ""}, {"label": "Volume processado (cenário provável)", "value": 1.72, "unit": "Mt/ano", "meta": "Faixa 1,58–1,85 Mt/ano", "rule": {"dir": "range", "min": 1.58, "max": 1.85, "tol": 0.1}, "tab": ".tab-btn[data-tab=\"exec\"]", "panel": "#panel-exec", "tabName": "Executivo & Cenários", "dec": 2, "varText": ""}, {"label": "Utilização estimada", "value": 78, "unit": "%", "meta": "Cenário provável ± 6 p.p.", "rule": {"dir": "range", "min": 72, "max": 84, "tol": 4}, "tab": ".tab-btn[data-tab=\"exec\"]", "panel": "#panel-exec", "tabName": "Executivo & Cenários", "dec": 0, "varText": ""}, {"label": "Bobinas na cadeia marítima Norsul", "value": 640, "unit": "bob.", "meta": "3 embarcações · 12.800 t", "rule": {"dir": "up", "ok": 600, "warn": 450}, "tab": ".tab-btn[data-tab=\"norsul\"]", "panel": "#panel-norsul", "tabName": "Logística Marítima (Norsul) & Galva", "dec": 0, "varText": ""}, {"label": "Bobinas em descarga no Porto SFS", "value": 190, "unit": "bob.", "meta": "Alimentação da linha Galva", "rule": {"dir": "up", "ok": 150, "warn": 100}, "tab": ".tab-btn[data-tab=\"norsul\"]", "panel": "#panel-norsul", "tabName": "Logística Marítima (Norsul) & Galva", "dec": 0, "varText": ""}, {"label": "Checklist integridade de bobinas", "value": 80, "unit": "%", "meta": "Meta ilustr. ≥ 80%", "rule": {"dir": "up", "ok": 80, "warn": 60}, "tab": ".tab-btn[data-tab=\"log\"]", "panel": "#panel-log", "tabName": "Logística & Turno SFS", "dec": 0, "varText": "", "bind": "#badgeCoil"}, {"label": "Conformidade pré-acesso SSMA", "value": 98.4, "unit": "%", "meta": "Meta ≥ 98%", "rule": {"dir": "up", "ok": 98, "warn": 95}, "tab": ".tab-btn[data-tab=\"ssma\"]", "panel": "#panel-ssma", "tabName": "Segurança, SSMA & Acesso", "dec": 1, "varText": ""}, {"label": "Kaizen · prontidão de acesso", "value": 75, "unit": "%", "meta": "Meta ilustr. ≥ 80%", "rule": {"dir": "up", "ok": 80, "warn": 60}, "tab": ".tab-btn[data-tab=\"exec\"]", "panel": "#panel-exec", "tabName": "Executivo & Cenários", "dec": 0, "varText": "+9 p.p.", "bind": "#badgeAcc", "kaizen": true, "scroll": "#evolucaoKaizen"}], "kaizen": {"rows": [{"label": "Checklist de integridade de bobinas (%)", "base": 68, "meta": 90, "cur": 80, "dir": "up", "dec": 0, "unit": "%"}, {"label": "Prontidão de acesso SSMA (%)", "base": 66, "meta": 85, "cur": 75, "dir": "up", "dec": 0, "unit": "%"}, {"label": "Conformidade pré-acesso SSMA (%)", "base": 96.1, "meta": 99.0, "cur": 98.4, "dir": "up", "dec": 1, "unit": "%"}, {"label": "Registros preventivos tratados (por mês)", "base": 31, "meta": 45, "cur": 42, "dir": "up", "dec": 0, "unit": ""}], "series": [100, 102, 103, 106, 108, 111], "seriesTarget": 114, "labels": ["Ago", "Set", "Out", "Nov", "Dez", "Jan"], "sub": "Unidade Vega · cenário ilustrativo dos últimos 6 meses"}}</script>
+<script id="propus-macro-v1-js">
+(function(){
+  var cfgEl = document.getElementById('propus-macro-config');
+  if (!cfgEl) return;
+  var CFG = JSON.parse(cfgEl.textContent);
+  var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var KEY = 'propus-macro-v1-' + CFG.id;
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e) { saved = {}; }
+
+  function parseNum(s){
+    if (typeof s === 'number') return s;
+    if (s == null) return NaN;
+    var m0 = String(s).match(/-?\d[\d.,]*/); var t = m0 ? m0[0] : '';
+    if (!t) return NaN;
+    if (t.indexOf(',') >= 0) t = t.replace(/\./g, '').replace(',', '.');
+    else if (/^\-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+    return parseFloat(t);
+  }
+  function fmt(n, dec){
+    if (!isFinite(n)) return '—';
+    return n.toLocaleString('pt-BR', { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 });
+  }
+  function tone(k, v){
+    if (!isFinite(v)) return 'warn';
+    var r = k.rule || {};
+    if (r.dir === 'down') {
+      if (v <= r.ok) return 'ok';
+      if (v <= r.warn) return 'warn';
+      return 'crit';
+    }
+    if (r.dir === 'range') {
+      if (v >= r.min && v <= r.max) return 'ok';
+      var tol = r.tol || 5;
+      if (v >= r.min - tol && v <= r.max + tol) return 'warn';
+      return 'crit';
+    }
+    if (v >= r.ok) return 'ok';
+    if (v >= r.warn) return 'warn';
+    return 'crit';
+  }
+  var TONE_TXT = { ok: 'No alvo', warn: 'Atenção', crit: 'Crítico' };
+
+  function currentValue(k, i){
+    if (saved['k' + i] != null && isFinite(saved['k' + i])) return saved['k' + i];
+    if (k.bind) {
+      var el = document.querySelector(k.bind);
+      if (el) { var v = parseNum(el.textContent); if (isFinite(v)) return v; }
+    }
+    return k.value;
+  }
+
+  var root = document.getElementById('propusMacro');
+  if (!root) return;
+  var grid = root.querySelector('.pmacro-grid');
+  var statusEl = root.querySelector('.pmacro-status');
+  var editBtn = root.querySelector('.pmacro-edit');
+  var editing = false;
+  var animated = false;
+
+  function render(animate){
+    var counts = { ok: 0, warn: 0, crit: 0 };
+    grid.innerHTML = '';
+    CFG.kpis.forEach(function(k, i){
+      var v = currentValue(k, i);
+      var t = tone(k, v);
+      counts[t]++;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pmacro-kpi';
+      b.setAttribute('data-tone', t);
+      b.setAttribute('data-idx', i);
+      if (k.kaizen) b.setAttribute('data-kaizen', '1');
+      b.setAttribute('data-macro-tab', k.tab || '');
+      var valTxt = (k.prefix || '') + fmt(v, k.dec) + (k.suffix || '');
+      b.setAttribute('aria-label', k.label + ': ' + valTxt + (k.unit ? ' ' + k.unit : '') + '. ' + TONE_TXT[t] + '. ' + (k.meta || '') + '. Abrir ' + (k.tabName || 'detalhe'));
+      b.innerHTML = '<span class="pmacro-top"><span class="pmacro-label"></span></span>' +
+        '<span class="pmacro-num"><span class="pmacro-val"></span><span class="pmacro-unit"></span></span>' +
+        '<span class="pmacro-meta"><span class="pmacro-target"></span><span class="pmacro-badge"></span><span class="pmacro-go" aria-hidden="true">Ver detalhe →</span></span>';
+      b.querySelector('.pmacro-label').textContent = k.label;
+      var valEl = b.querySelector('.pmacro-val');
+      valEl.textContent = valTxt;
+      if (animate && !RM && isFinite(v)) countUp(valEl, v, k);
+      b.querySelector('.pmacro-unit').textContent = k.unit || '';
+      b.querySelector('.pmacro-target').textContent = k.meta || '';
+      b.querySelector('.pmacro-badge').textContent = (k.varText ? k.varText + ' · ' : '') + TONE_TXT[t];
+      if (editing) {
+        var inp = document.createElement('input');
+        inp.className = 'pmacro-input';
+        inp.type = 'text';
+        inp.inputMode = 'decimal';
+        inp.value = fmt(v, k.dec);
+        inp.setAttribute('aria-label', 'Editar ' + k.label + ' (valor ilustrativo)');
+        inp.addEventListener('click', function(e){ e.stopPropagation(); });
+        inp.addEventListener('keydown', function(e){ e.stopPropagation(); if (e.key === 'Enter') inp.blur(); });
+        inp.addEventListener('change', function(){
+          var nv = parseNum(inp.value);
+          if (isFinite(nv)) { saved['k' + i] = nv; persist(); }
+          render(false);
+        });
+        valEl.replaceWith(inp);
+      }
+      grid.appendChild(b);
+    });
+    var parts = [];
+    var toneAll = counts.crit ? 'crit' : (counts.warn ? 'warn' : 'ok');
+    var head = counts.crit ? 'Operação requer ação' : (counts.warn ? 'Operação estável' : 'Operação estável');
+    parts.push(head);
+    if (counts.crit) parts.push(counts.crit + (counts.crit > 1 ? ' alertas vermelhos' : ' alerta vermelho'));
+    if (counts.warn) parts.push(counts.warn + (counts.warn > 1 ? ' alertas âmbar' : ' alerta âmbar'));
+    if (!counts.crit && !counts.warn) parts.push('todos os ' + CFG.kpis.length + ' indicadores no verde');
+    statusEl.textContent = parts.join(' · ');
+    statusEl.setAttribute('data-tone', toneAll);
+  }
+  function persist(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e){} }
+  function countUp(el, v, k){
+    var t0 = null, dur = 700;
+    function step(ts){
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = (k.prefix || '') + fmt(v * e, k.dec) + (k.suffix || '');
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function activate(k){
+    var target = null;
+    if (k.click) {
+      var c = document.querySelector(k.click);
+      if (c) c.click();
+    } else if (k.tab) {
+      var btn = document.querySelector(k.tab);
+      if (btn) btn.click();
+    }
+    if (k.panel) target = document.querySelector(k.panel);
+    if (k.scroll) { var s = document.querySelector(k.scroll); if (s) target = s; }
+    if (!target && k.tab) target = document.querySelector(k.tab);
+    if (target) {
+      var nav = document.querySelector(k.nav || 'nav[role="tablist"], .tabs-nav, .tab-bar');
+      var anchor = nav && nav.getBoundingClientRect().height ? nav : target;
+      setTimeout(function(){
+        var y = anchor.getBoundingClientRect().top + window.pageYOffset - (k.offset || 8);
+        if (k.scroll && target !== anchor) y = target.getBoundingClientRect().top + window.pageYOffset - 90;
+        window.scrollTo({ top: Math.max(0, y), behavior: RM ? 'auto' : 'smooth' });
+        if (k.scroll && target.focus) { try { target.focus({ preventScroll: true }); } catch(e){} }
+      }, 40);
+    }
+  }
+  grid.addEventListener('click', function(e){
+    var b = e.target.closest('.pmacro-kpi');
+    if (!b || editing) return;
+    activate(CFG.kpis[+b.getAttribute('data-idx')]);
+  });
+  if (editBtn) editBtn.addEventListener('click', function(){
+    editing = !editing;
+    editBtn.setAttribute('aria-pressed', editing ? 'true' : 'false');
+    editBtn.textContent = editing ? 'Concluir edição' : 'Editar valores';
+    render(false);
+  });
+
+  // live binding: refresh when bound values change
+  var bound = CFG.kpis.filter(function(k){ return k.bind; }).map(function(k){ return document.querySelector(k.bind); }).filter(Boolean);
+  if (bound.length && window.MutationObserver) {
+    var pending = false;
+    var mo = new MutationObserver(function(){
+      if (pending || editing) return;
+      pending = true;
+      setTimeout(function(){ pending = false; render(false); }, 120);
+    });
+    bound.forEach(function(el){ mo.observe(el, { childList: true, characterData: true, subtree: true }); });
+  }
+
+  render(true);
+
+  // Evolução Kaizen
+  var kz = document.getElementById('evolucaoKaizen');
+  if (kz && CFG.kaizen) renderKaizen(kz, CFG.kaizen);
+
+  function renderKaizen(host, K){
+    var rows = K.rows.map(function(r, i){
+      var base = saved['kb' + i] != null ? saved['kb' + i] : r.base;
+      var meta = r.meta, cur = saved['kc' + i] != null ? saved['kc' + i] : r.cur;
+      var diff = cur - base;
+      var pct = base !== 0 ? diff / Math.abs(base) * 100 : 0;
+      var improved = r.dir === 'down' ? diff < 0 : diff > 0;
+      var reached = r.dir === 'down' ? cur <= meta : cur >= meta;
+      var t = reached ? 'ok' : (improved ? 'warn' : 'crit');
+      var sign = diff > 0 ? '+' : (diff < 0 ? '−' : '');
+      var varTxt = sign + fmt(Math.abs(diff), r.dec) + (r.unit === '%' || r.unit === 'p.p.' ? ' p.p.' : '') + ' (' + sign + fmt(Math.abs(pct), 1) + '%)';
+      return { r: r, base: base, meta: meta, cur: cur, t: t, varTxt: varTxt, i: i };
+    });
+    var f = function(x, d){ return fmt(x, d.dec) + (d.unit && d.unit !== 'p.p.' ? ' ' + d.unit : (d.unit === 'p.p.' ? '%' : '')); };
+    var html = '<h3 id="evolucaoKaizenT">Evolução Kaizen</h3><p class="pk-sub">' + (K.sub || 'Melhoria contínua dos indicadores principais') + ' · linha de base, meta, valor atual e variação · <strong>premissas ilustrativas e editáveis</strong>, não representam medições reais.</p><div class="pk-grid"><div>';
+    html += '<div class="pk-tablewrap"><table class="pk-table"><caption class="sr-only" style="position:absolute;left:-9999px">Evolução Kaizen: linha de base, meta, atual e variação</caption><thead><tr><th scope="col">Indicador</th><th scope="col">Linha de base</th><th scope="col">Meta</th><th scope="col">Atual</th><th scope="col">Variação</th></tr></thead><tbody>';
+    rows.forEach(function(x){
+      html += '<tr><td>' + x.r.label + '</td><td>' + f(x.base, x.r) + '</td><td>' + f(x.meta, x.r) + '</td><td>' + f(x.cur, x.r) + '</td><td class="pk-var" data-tone="' + x.t + '">' + x.varTxt + '</td></tr>';
+    });
+    html += '</tbody></table></div><div class="pk-cards">';
+    rows.forEach(function(x){
+      html += '<div class="pk-card"><b>' + x.r.label + '</b><dl><div><dt>Base</dt><dd>' + f(x.base, x.r) + '</dd></div><div><dt>Meta</dt><dd>' + f(x.meta, x.r) + '</dd></div><div><dt>Atual</dt><dd>' + f(x.cur, x.r) + '</dd></div><div><dt>Variação</dt><dd class="pk-var" data-tone="' + x.t + '">' + x.varTxt + '</dd></div></dl></div>';
+    });
+    html += '</div></div>';
+    html += '<figure class="pk-chart">' + chart(K) + '<figcaption class="pk-legend"><span><i style="background:#7dd3fc"></i>' + (K.seriesLabel || 'Índice de melhoria (base = 100)') + '</span><span><i style="background:#fbbf24"></i>Meta</span></figcaption></figure></div>';
+    host.innerHTML = html;
+    host.setAttribute('aria-labelledby', 'evolucaoKaizenT');
+  }
+  function chart(K){
+    var s = K.series || [], labels = K.labels || [];
+    var W = 360, H = 170, pl = 34, pr = 12, pt = 14, pb = 26;
+    var all = s.concat([K.seriesTarget || 0]);
+    var mn = Math.min.apply(null, all), mx = Math.max.apply(null, all);
+    var pad = Math.max(2, (mx - mn) * 0.25); mn -= pad; mx += pad;
+    var X = function(i){ return pl + (s.length < 2 ? 0 : i * (W - pl - pr) / (s.length - 1)); };
+    var Y = function(v){ return pt + (mx - v) / (mx - mn) * (H - pt - pb); };
+    var pts = s.map(function(v, i){ return X(i).toFixed(1) + ',' + Y(v).toFixed(1); });
+    var area = 'M' + X(0).toFixed(1) + ',' + (H - pb) + ' L' + pts.join(' L') + ' L' + X(s.length - 1).toFixed(1) + ',' + (H - pb) + ' Z';
+    var g = '';
+    for (var j = 0; j <= 3; j++) {
+      var vv = mn + (mx - mn) * j / 3, yy = Y(vv).toFixed(1);
+      g += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + yy + '" y2="' + yy + '" stroke="rgba(214,228,238,.10)"/>';
+      g += '<text x="' + (pl - 6) + '" y="' + yy + '" text-anchor="end" dominant-baseline="middle" font-size="9.5" fill="#b6c3d4">' + fmt(vv, 0) + '</text>';
+    }
+    var tgt = '';
+    if (K.seriesTarget != null) {
+      var ty = Y(K.seriesTarget).toFixed(1);
+      tgt = '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + ty + '" y2="' + ty + '" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="5 4"/>';
+    }
+    var dots = s.map(function(v, i){ return '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="3.2" fill="#0b1220" stroke="#7dd3fc" stroke-width="2"/>'; }).join('');
+    var lx = labels.map(function(l, i){ return '<text x="' + X(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="9.5" fill="#b6c3d4">' + l + '</text>'; }).join('');
+    var desc = s.map(function(v, i){ return (labels[i] || ('ponto ' + (i + 1))) + ': ' + fmt(v, 0); }).join('; ');
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Tendência Kaizen ilustrativa. ' + desc + (K.seriesTarget != null ? '. Meta: ' + fmt(K.seriesTarget, 0) : '') + '"><defs><linearGradient id="pkGrad' + CFG.id.replace(/[^a-z0-9]/gi,'') + '" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7dd3fc" stop-opacity=".28"/><stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/></linearGradient></defs>' + g + '<path d="' + area + '" fill="url(#pkGrad' + CFG.id.replace(/[^a-z0-9]/gi,'') + ')"/>' + tgt + '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#7dd3fc" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>' + dots + lx + '</svg>';
+  }
+})();
+</script>
 </body>
 </html>
