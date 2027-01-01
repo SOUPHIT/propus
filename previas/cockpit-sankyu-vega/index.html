@@ -335,6 +335,18 @@ body::before {
 #ptMacro .pt-mh small{white-space:nowrap}
 
 @media(max-width:680px){#transportadorasVega caption{display:block;width:100%;text-align:left}}
+
+#transportadorasVega .pt-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#transportadorasVega a.pt-link,#acessoTransportadorasVega a.pt-link,#vega12Directory a.pt-link{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:5px 11px;border:1px solid rgba(125,211,252,.55);border-radius:8px;background:#10243a;color:#e0f2fe;font:600 12.5px/1.2 Inter,system-ui,-apple-system,sans-serif;text-decoration:none;white-space:nowrap}
+#transportadorasVega a.pt-link:hover,#acessoTransportadorasVega a.pt-link:hover,#vega12Directory a.pt-link:hover{background:#1d3c5b;color:#fff;border-color:#7dd3fc}
+#transportadorasVega a.pt-link:focus-visible,#acessoTransportadorasVega a:focus-visible,#vega12Directory a.pt-link:focus-visible,.propus-back-vega:focus-visible{outline:2px solid #7dd3fc;outline-offset:3px}
+@media(max-width:680px){
+ #transportadorasVega td:first-child{grid-column:1 / span 2}
+ #transportadorasVega .pt-links a.pt-link{min-height:40px;padding:6px 12px}
+}
+@media(max-width:680px){
+ #transportadorasVega tr{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
@@ -1290,6 +1302,12 @@ tickBrasilia();setInterval(tickBrasilia,1000);
  '<p id="ptLive" class="pt-note" role="status" aria-live="polite"></p>';
  var content=host.querySelector('#ptContent'),bottom=host.querySelector('#ptBottom'),form=host.querySelector('#ptEditor'),edit=host.querySelector('#ptEdit'),live=host.querySelector('#ptLive');
 
+ var carrierLinks={"Figueiredo": ["figueiredo-transportes", "Grupo Figueiredo"], "Seka": ["seka-transportes", "Seka Transportes"], "WOEU": ["transportes-woeu", "Transportes WOEU"], "ANR": ["anr-logistica", "A.N.R. Logística"]};
+ function carrierAccess(name){
+   if(!Object.prototype.hasOwnProperty.call(carrierLinks,name))return '';
+   var x=carrierLinks[name],s=x[0],n=esc(x[1]);
+   return '<span class="pt-links"><a class="pt-link" data-carrier-link="'+esc(name)+'" href="../'+s+'/" aria-label="Site '+n+'" data-track-event="carrier_site_click">Site</a><a class="pt-link" data-carrier-link="'+esc(name)+'" href="../cockpit-'+s+'/" aria-label="Cockpit '+n+'" data-track-event="carrier_cockpit_click">Cockpit</a></span>';
+ }
  function render(){
   var cs=data.carriers;
   var tons=cs.reduce(function(a,c){return a+c.tons},0);
@@ -1304,7 +1322,7 @@ tickBrasilia();setInterval(tickBrasilia,1000);
    '<div class="pt-stat"><span>Transferências Seka</span><b>'+fn(data.transfers.norsul+data.transfers.internal)+'<small>viagens/dia</small></b></div></div>';
   h+='<div class="pt-layout"><div class="pt-box"><h3>Ranking por toneladas/mês</h3><div class="pt-tablewrap"><table role="table"><caption class="sr-only-pt" style="text-align:left;color:#c0ccda;font-size:12px;padding-bottom:6px">Dados ilustrativos · participação calculada sobre as toneladas</caption><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Transportadora</th><th role="columnheader" scope="col">Toneladas/mês</th><th role="columnheader" scope="col">Caminhões/dia</th><th role="columnheader" scope="col">Participação</th><th role="columnheader" scope="col">Carregamento médio</th><th role="columnheader" scope="col">Semáforo ilustrativo</th></tr></thead><tbody role="rowgroup">';
   rows.forEach(function(r,n){var c=r.c,l=light(c.time);
-   h+='<tr role="row"><td role="cell"><span class="pt-name" style="--c:'+c.color+'"><span class="pt-rank">'+(n+1)+'.</span><i class="pt-dot" aria-hidden="true"></i>'+esc(c.name)+'</span></td>'+
+   h+='<tr role="row"><td role="cell"><span class="pt-name" style="--c:'+c.color+'"><span class="pt-rank">'+(n+1)+'.</span><i class="pt-dot" aria-hidden="true"></i>'+esc(c.name)+'</span>'+carrierAccess(c.name)+'</td>'+
    '<td role="cell" data-label="t/mês">'+fn(c.tons)+'</td><td role="cell" data-label="Cam./dia">'+fn(c.trucks)+'</td><td role="cell" data-label="% total">'+f(r.share,1)+'%</td><td role="cell" data-label="Carga">'+fn(c.time)+' min</td><td role="cell" class="pt-status"><span class="pt-light" data-tone="'+l[0]+'">'+l[1]+'</span></td></tr>';
   });
   h+='</tbody><tfoot role="rowgroup"><tr role="row"><td role="cell">Total da expedição</td><td role="cell" data-label="t/mês">'+fn(tons)+'</td><td role="cell" data-label="Cam./dia">'+fn(trucks)+'</td><td role="cell" data-label="% total">'+(tons?'100':'0')+'%</td><td role="cell" data-label="Carga">'+(trucks?fn(avg)+' min':'—')+'</td><td role="cell" class="pt-status"></td></tr></tfoot></table></div><p class="pt-note">Semáforo ilustrativo pelo tempo médio de carregamento: até 40 min, no alvo; acima de 40 até 55 min, atenção; acima de 55 min, crítico. Média total ponderada pelos caminhões/dia.</p></div>';
