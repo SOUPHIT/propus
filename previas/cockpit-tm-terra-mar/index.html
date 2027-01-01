@@ -1,94 +1,756 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Cockpit Executivo · TM Terra Mar — Propus</title>
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17805777832"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','AW-17805777832');</script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<style>
-:root{--acc:#0EA5E9;--txt:#F3F6FA;--mut:#B2C0D4;--card:rgba(15,24,36,0.82);--bdr:rgba(255,255,255,0.12)}
-*{box-sizing:border-box}
-body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--txt);background:radial-gradient(920px 540px at 85% 6%, rgba(14,165,233,0.22), transparent 58%), radial-gradient(760px 480px at 12% 45%, rgba(20,184,166,0.15), transparent 60%), radial-gradient(700px 460px at 78% 88%, rgba(56,189,248,0.12), transparent 62%), linear-gradient(165deg, #06101B 0%, #0B1D2E 52%, #050A12 100%);min-height:100vh;overflow-x:hidden}
-
-.propus-wm{position:fixed;inset:0;pointer-events:none;z-index:9990;opacity:.042;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='220'><text x='18' y='125' fill='%23ffffff' font-family='Arial' font-size='15' font-weight='700' transform='rotate(-26 180 110)'>PRÉVIA EXCLUSIVA · PROPUS · propus.ia.br</text></svg>");background-repeat:repeat}
-body{-webkit-user-select:none;user-select:none}
-input,textarea,select,button{-webkit-user-select:text;user-select:text}
-img{-webkit-user-drag:none;user-drag:none}
-.print-block{display:none}
-@media print{body>*:not(.print-block){display:none!important}.print-block{display:block!important;padding:48px;font-family:Inter,Arial,sans-serif;color:#111;text-align:center}}
-
-.wrap{max-width:1120px;margin:0 auto;padding:18px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--bdr)}
-.logo-box{background:#fff;padding:5px 10px;border-radius:9px;display:inline-flex}.logo-box img{height:28px;width:auto;max-width:140px;object-fit:contain}
-.tag{display:inline-block;padding:5px 10px;border-radius:999px;background:rgba(245,158,11,0.15);color:#FCD34D;border:1px solid rgba(245,158,11,0.35);font-size:12px;font-weight:700}
-.btn{padding:9px 14px;border-radius:9px;border:1px solid var(--bdr);background:rgba(255,255,255,0.07);color:#fff;font-weight:600;font-size:13px;cursor:pointer;text-decoration:none}
-.btn-p{background:var(--acc);color:#041016;border-color:transparent}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
-.card{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:16px}
-.kpi-val{font-family:'Space Grotesk',Inter,sans-serif;font-size:28px;font-weight:700;color:var(--acc);background:transparent;border:1px dashed rgba(255,255,255,0.18);border-radius:8px;width:100%;padding:4px 8px;margin:6px 0}
-.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:16px}
-.al{padding:12px;border-radius:10px;background:rgba(255,255,255,0.04);border-left:3px solid var(--acc);margin-bottom:10px}
-.al strong{display:block;font-size:14px;margin-bottom:4px}.al p{margin:0;font-size:13px;color:var(--mut)}
-footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--bdr);font-size:12px;color:var(--mut);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-@media(max-width:860px){.grid4,.grid2{grid-template-columns:1fr}}
-</style></head><body>
-<div class="propus-wm" aria-hidden="true"></div>
-<div class="print-block"><h2>Cockpit protegido — Propus</h2><p>propus.ia.br · Lei 9.610/98</p></div>
-<div class="wrap">
-  <div class="top">
-    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-      <div class="logo-box"><img src="data:image/png;base64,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" alt="Logo TM Terra Mar"></div>
-      <div><h1 style="margin:0;font-size:19px">Cockpit Executivo · TM Terra Mar</h1><span class="tag">EXEMPLO EDITÁVEL (salvo no seu navegador · sem dados reais da planta)</span></div>
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn btn-p" id="btnCsv">Exportar CSV</button>
-      <button class="btn" id="btnReset">Restaurar exemplo</button>
-      <a class="btn" href="../tm-terra-mar/">Voltar ao site</a>
-    </div>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="author" content="Propus · Ricardo Rückert · propus.ia.br">
+  <meta name="copyright" content="© 2027 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98">
+  <title>Cockpit Executivo · T. M. Terra Mar / Terra e Mar Trading — Polo Vega (SFS/SC)</title>
+  <link rel="icon" href="data:,">
+  <!-- propus-shield-v1 -->
+<style id="propus-shield-v1-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable],[contenteditable] *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EPR%C3%89VIA EXCLUSIVA %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important;display:block!important}@media print{body>*{display:none!important}body::before{content:"PRÉVIA EXCLUSIVA PROTEGIDA · © 2027 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida."!important;display:block!important;position:static!important;inset:auto!important;opacity:1!important;background:none!important;padding:48px;font:600 16px/1.6 system-ui,sans-serif;color:#111;text-align:center}}</style>
+  <style>
+    :root {
+      --bg-0: #080c14;
+      --bg-1: #0f172a;
+      --surface-1: rgba(15, 23, 42, 0.84);
+      --surface-2: rgba(30, 41, 59, 0.72);
+      --border: rgba(148, 163, 184, 0.16);
+      --ink: #f1f5f9;
+      --ink-muted: #94a3b8;
+      --accent: #0ea5e9;
+      --accent2: #f59e0b;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --crit: #ef4444;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; }
+    body {
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg-0);
+      background-image:
+        radial-gradient(ellipse 68% 52% at 14% 12%, #0ea5e924, transparent 62%),
+        radial-gradient(ellipse 60% 48% at 86% 24%, #f59e0b20, transparent 60%),
+        radial-gradient(ellipse 70% 55% at 50% 92%, #0ea5e918, transparent 65%),
+        linear-gradient(160deg, #070b12 0%, #0d1526 52%, #09101d 100%);
+      background-attachment: fixed;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    /* propus-vega-motion-v3-css */
+:root { --vega-grain-opacity: 0.032; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--vega-grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+#vegaMotionCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.92;
+  transition: opacity 0.4s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  body, body::before { animation: none !important; }
+  #vegaMotionCanvas, #nicheBgCanvas { display: none !important; }
+}
+@media print {
+  #vegaMotionCanvas, #nicheBgCanvas { display: none !important; }
+}
+    header, main, footer { position: relative; z-index: 2; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+    .demo-banner {
+      background: rgba(245, 158, 11, 0.14);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.32);
+      color: #fde68a;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 16px;
+      text-align: center;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(8, 12, 20, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 12px 0; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-logo {
+      max-height: 36px; width: auto; max-width: 140px; object-fit: contain;
+      background: rgba(255,255,255,0.94); padding: 4px 8px; border-radius: 8px;
+    }
+    .brand-mono {
+      width: 38px; height: 38px; border-radius: 10px; display: inline-flex;
+      align-items: center; justify-content: center; font-weight: 800; font-size: 14px; flex-shrink: 0;
+    }
+    .brand-meta h1 { font-size: clamp(1rem, 2vw, 1.28rem); margin: 0; line-height: 1.2; }
+    .brand-meta p { margin: 2px 0 0; font-size: 12px; color: var(--ink-muted); }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px;
+      border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2);
+      font-size: 12px; color: var(--ink); font-weight: 600;
+    }
+    .dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+    .btn {
+      appearance: none; border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--ink); padding: 8px 13px; border-radius: 10px; font-size: 13px;
+      font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex;
+      align-items: center; gap: 6px; min-height: 38px; transition: transform .15s ease, border-color .15s ease;
+    }
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn:focus-visible, .tab-btn:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent2); outline-offset: 2px;
+    }
+    .tabs {
+      display: flex; gap: 6px; overflow-x: auto; padding: 10px 0 12px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface-1);
+      color: var(--ink-muted); padding: 9px 14px; border-radius: 10px; font-size: 13px;
+      font-weight: 600; cursor: pointer; min-height: 40px; white-space: nowrap;
+      transition: background .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .controls {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; margin: 16px 0 14px;
+    }
+    .filter-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    select, input[type="range"] {
+      background: var(--surface-1); color: var(--ink); border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px 10px; font-size: 13px; min-height: 38px;
+    }
+    .panel { display: none; animation: fadeIn .2s ease; }
+    .panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    .grid-kpi {
+      display: grid; gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      margin-bottom: 16px;
+    }
+    .card {
+      background: var(--surface-1); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; backdrop-filter: blur(8px);
+    }
+    .kpi-label { font-size: 12px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 700; }
+    .kpi-val { font-size: clamp(1.45rem, 2.5vw, 2rem); font-weight: 800; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+    .kpi-meta { font-size: 12px; color: var(--ink-muted); display: flex; justify-content: space-between; gap: 8px; }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .b-ok { background: rgba(34,197,94,.16); color: #86efac; }
+    .b-warn { background: rgba(245,158,11,.18); color: #fde68a; }
+    .b-crit { background: rgba(239,68,68,.18); color: #fca5a5; }
+    .grid-2 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-bottom: 16px; }
+    .table-wrap { overflow-x: auto; width: 100%; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--ink-muted); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+    .bar-row { margin: 10px 0; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+    .bar-track { height: 9px; border-radius: 999px; background: rgba(148,163,184,0.16); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+    .alert-item {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+      padding: 12px; border-radius: 12px; background: var(--surface-2);
+      border: 1px solid var(--border); margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .alert-item.resolved { opacity: 0.55; }
+    .sim-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .sim-out {
+      margin-top: 14px; padding: 14px; border-radius: 12px;
+      background: rgba(15, 23, 42, 0.92); border: 1px solid var(--accent);
+      display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between;
+    }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(2,6,14,0.74); z-index: 50;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      background: #0f172a; border: 1px solid var(--border); border-radius: 16px;
+      max-width: 440px; width: 100%; padding: 20px;
+    }
+    footer {
+      margin-top: 28px; padding: 20px 0 36px; border-top: 1px solid var(--border);
+      color: var(--ink-muted); font-size: 12px; text-align: center;
+    }
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 10px 0; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="vegaMotionCanvas" data-mode="tm" data-theme="dark" data-accent="#0ea5e9" data-accent2="#f59e0b" aria-hidden="true"></canvas>
+  <div class="propus-shield-wm" aria-hidden="true"></div>
+  <div class="demo-banner">
+    PRÉVIA INTERATIVA PROPUS · TODOS OS INDICADORES, ORDENS E VALORES SÃO ILUSTRATIVOS DE EXEMPLO PARA DEMONSTRAÇÃO DE GESTÃO PELO CELULAR
   </div>
-
-  <div class="grid4" id="kpiGrid">
-    <div class="card"><div style="font-size:12px;color:var(--mut)">Embarques/Dia (ex.)</div><input class="kpi-val" data-id="emb" value="18" aria-label="Embarques/Dia (ex.)"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mut)"><span>viagens</span><strong style="color:#e2eaf4">Meta: 20</strong></div></div><div class="card"><div style="font-size:12px;color:var(--mut)">Pontualidade OTIF (ex.)</div><input class="kpi-val" data-id="otif" value="95,4" aria-label="Pontualidade OTIF (ex.)"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mut)"><span>%</span><strong style="color:#e2eaf4">Meta: ≥ 96%</strong></div></div><div class="card"><div style="font-size:12px;color:var(--mut)">Estadia Média Porto (ex.)</div><input class="kpi-val" data-id="est" value="2,1" aria-label="Estadia Média Porto (ex.)"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mut)"><span>h</span><strong style="color:#e2eaf4">Teto: 3,0 h</strong></div></div><div class="card"><div style="font-size:12px;color:var(--mut)">Cotações Abertas (ex.)</div><input class="kpi-val" data-id="cot" value="11" aria-label="Cotações Abertas (ex.)"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mut)"><span>leads</span><strong style="color:#e2eaf4">SLA &lt; 2h</strong></div></div>
-  </div>
-
-  <div class="grid2">
-    <div class="card">
-      <h2 style="margin:0 0 12px;font-size:17px">Alertas inteligentes acionáveis (exemplo do ramo)</h2>
-      <div class="al"><strong>Janela Porto SFS</strong><p>2 embarques com previsão de chegada em horário de pico na BR-280. Sugerir antecipação de 40 min.</p></div><div class="al"><strong>Cotação B2B sem retorno</strong><p>3 pedidos de frete aguardando precificação há mais de 3 horas — risco de perda para operador local.</p></div><div class="al"><strong>Documentação Comex</strong><p>1 DI pendente de conferência antes da liberação de pátio.</p></div>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="topbar-inner">
+        <div class="brand">
+          <img src="data:image/png;base64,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" alt="Logo T. M. Terra Mar / Terra e Mar Trading" class="brand-logo" width="132" height="40">
+          <div class="brand-meta">
+            <h1>T. M. Terra Mar / Terra e Mar Trading · Cockpit Executivo</h1>
+            <p>Transporte Rodoviário, Comex &amp; Logística Portuária · São Francisco do Sul/SC</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <span class="pill"><span class="dot-live"></span><span id="clockBr">--:-- BRT</span></span>
+          <a class="btn" href="https://propus.ia.br/previas/tm-terra-mar/" data-track-event="cockpit_to_site">Ver Site</a>
+          <button type="button" class="btn btn-primary" id="btnExportCsv" data-track-event="cockpit_export_csv">Exportar CSV</button>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="Telas do Cockpit">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="overview">1. Visão Geral &amp; Metas</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="ops">2. Operação ao Vivo</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="analysis">3. Análise &amp; Simulador</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="alerts">4. Alertas &amp; Ações <span class="badge b-warn" id="alertBadge">3</span></button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="erp">5. Integração ERP &amp; Governança</button>
+      </nav>
     </div>
-    <div class="card">
-      <h2 style="margin:0 0 10px;font-size:17px">Simulador de Decisão no Celular</h2>
-      <p style="font-size:13px;color:var(--mut);margin:0 0 12px">Simule ganho de eficiência operacional (%) para projetar impacto mensal estimado.</p>
-      <label style="font-size:13px;display:block;margin-bottom:6px">Ganho de eficiência simulado: <strong id="effV">8%</strong></label>
-      <input type="range" id="effR" min="2" max="25" value="8" style="width:100%;accent-color:var(--acc)">
-      <div style="margin-top:14px;padding:14px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid var(--bdr)">
-        <div style="font-size:12px;color:var(--mut)">Status da operação simulada</div>
-        <div id="effOut" style="font-size:17px;font-weight:700;color:var(--acc);margin-top:4px">Ganho projetado de +8% em produtividade / redução de desvios (exemplo ilustrativo).</div>
+  </header>
+
+  <main class="wrap">
+    <div class="controls">
+      <div class="filter-group">
+        <label for="selShift" class="kpi-label">Turno:</label>
+        <select id="selShift">
+          <option value="all">Todos os Turnos (24h)</option>
+          <option value="t1">Turno A · Manhã (06h–14h)</option>
+          <option value="t2">Turno B · Tarde (14h–22h)</option>
+          <option value="t3">Turno C · Noite (22h–06h)</option>
+        </select>
+        <label for="selPeriod" class="kpi-label">Período:</label>
+        <select id="selPeriod">
+          <option value="hoje">Hoje (Exemplo)</option>
+          <option value="7d">Últimos 7 dias (Exemplo)</option>
+          <option value="30d">Últimos 30 dias (Exemplo)</option>
+        </select>
+      </div>
+      <div class="kpi-label">Dados ilustrativos · BR-280 Km 11 · Rocio Grande · Filial SFS</div>
+    </div>
+
+    <section class="panel active" id="panel-overview" role="tabpanel">
+      <div class="grid-kpi" id="kpiGrid"></div>
+      <div class="grid-2">
+        <div class="card">
+          <h2 style="margin:0 0 10px;font-size:16px">Aderência às Metas Operacionais (Exemplo)</h2>
+          <div id="goalsBars"></div>
+        </div>
+        <div class="card">
+          <h2 style="margin:0 0 10px;font-size:16px">Resumo Estratégico da Unidade SFS</h2>
+          <p style="font-size:13px;color:var(--ink-muted);margin:0 0 10px">Painel executivo mobile-first para controle de cargas siderúrgicas, janelas portuárias, despacho aduaneiro e ocupação de frota no corredor BR-280 / Porto de São Francisco do Sul.</p>
+          <ul style="margin:0;padding-left:18px;font-size:13px;color:var(--ink)">
+            <li style="margin-bottom:6px">Acompanhamento de embarques comex, DI/DU-E e janelas de pátio em uma única tela.</li><li style="margin-bottom:6px">Controle de produtividade por viagem, tempo de fila em balança e índice OTIF.</li><li style="margin-bottom:6px">Alertas automáticos de vencimento de demurrage, documentação e desvios de rota.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-ops" role="tabpanel">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+          <h2 style="margin:0;font-size:16px">Ordens &amp; Fluxos Operacionais (Dados de Exemplo)</h2>
+          <span class="badge b-ok">Atualização ilustrada</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Código</th><th>Frente / Item</th><th>Responsável</th><th>Meta / SLA</th><th>Status</th></tr>
+            </thead>
+            <tbody id="opsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-analysis" role="tabpanel">
+      <div class="card">
+        <h2 style="margin:0 0 6px;font-size:16px">Simulador de Eficiência de Pátio &amp; Frota (Simulador Ilustrativo)</h2>
+        <p style="font-size:13px;color:var(--ink-muted);margin:0 0 14px">Ajuste o volume de viagens e a redução estimada de tempo ocioso para visualizar impacto ilustrativo.</p>
+        <div class="sim-grid">
+          <div>
+            <label for="simA" class="kpi-label">Viagens/mês: <strong id="simAVal"></strong></label>
+            <input id="simA" type="range" min="100" max="60" value="480" style="width:100%">
+          </div>
+          <div>
+            <label for="simB" class="kpi-label">Minutos economizados/viagem: <strong id="simBVal"></strong></label>
+            <input id="simB" type="range" min="5" max="60" value="18" style="width:100%">
+          </div>
+        </div>
+        <div class="sim-out" id="simOut"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-alerts" role="tabpanel">
+      <div class="card">
+        <h2 style="margin:0 0 10px;font-size:16px">Central de Alertas Acionáveis (Exemplo)</h2>
+        <p style="font-size:13px;color:var(--ink-muted);margin:0 0 12px">Ações críticas exigem confirmação do gestor antes de registrar baixa.</p>
+        <div id="alertsList"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-erp" role="tabpanel">
+      <div class="grid-2">
+        <div class="card">
+          <h2 style="margin:0 0 10px;font-size:16px">Plano de Integração ERP / Sistemas</h2>
+          <ul style="margin:0;padding-left:18px;font-size:13px;color:var(--ink)" id="erpList"></ul>
+        </div>
+        <div class="card">
+          <h2 style="margin:0 0 10px;font-size:16px">Segurança, Perfis &amp; LGPD</h2>
+          <ul style="margin:0;padding-left:18px;font-size:13px;color:var(--ink)">
+            <li style="margin-bottom:6px">Perfis segregados por função (Diretoria, Gerência, Operação, Auditoria).</li>
+            <li style="margin-bottom:6px">Integração somente via API oficial, conector autorizado ou CSV estruturado.</li>
+            <li style="margin-bottom:6px">Trilha de auditoria e confirmação humana para ações críticas.</li>
+            <li style="margin-bottom:6px">Horário comercial Google Business Profile: <strong>Pendente de confirmação no Google Business Profile</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-bg" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h3 id="modalTitle" style="margin:0 0 8px;font-size:16px">Confirmar ação operacional</h3>
+      <p id="modalText" style="font-size:13px;color:var(--ink-muted);margin:0 0 16px"></p>
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button type="button" class="btn" id="btnCancelModal">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btnOkModal">Confirmar baixa</button>
       </div>
     </div>
   </div>
 
   <footer>
-    <span>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida</span>
-    <span><a href="../analise-tm-terra-mar/" style="color:var(--acc);text-decoration:none">Ver Análise</a> · <a href="../proposta-tm-terra-mar/" style="color:var(--mut);text-decoration:none">Ver Proposta</a></span>
+    <div class="wrap">
+      <p style="margin:0 0 4px">© 2027 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida</p>
+      <p style="margin:0">Prévia demonstrativa com dados ilustrativos de exemplo. Nenhuma informação confidencial foi utilizada.</p>
+    </div>
   </footer>
-</div>
-<script>
+
+  <script>
+  (function(){
+    var KPIS = [{"label":"Cargas Programadas","val":48,"scale":true,"unit":"viagens","target":"45/dia","status":"ok","badge":"No alvo","pct":94},{"label":"OTIF Entregas","display":"96,4%","scale":false,"target":">= 95%","status":"ok","badge":"+1,4 p.p.","pct":96},{"label":"Tempo Médio Balança","display":"26 min","scale":false,"target":"<= 30 min","status":"ok","badge":"Controlado","pct":88},{"label":"Processos Comex Ativos","val":19,"scale":true,"unit":"lotes","target":"0 atrasos","status":"warn","badge":"2 atenção","pct":82}];
+    var OPS = [{"code":"TM-2041","item":"Escoamento Bobinas · Corredor BR-280 → Porto SFS","owner":"Coord. Frota","sla":"Janela 14h","status":"Em rota","level":"ok"},{"code":"TM-2042","item":"Desembaraço DU-E Lote Exportação #88","owner":"Comex SFS","sla":"Hoje 18h","status":"Conferência","level":"warn"},{"code":"TM-2043","item":"Recebimento Carga Geral · Armazém Retroportuário","owner":"Pátio","sla":"Turno B","status":"Concluído","level":"ok"},{"code":"TM-2044","item":"Checklist Peação & Laudo de Amarração","owner":"SSMA","sla":"100% frota","status":"Aprovado","level":"ok"}];
+    var ALERTS = [{"id":"tm1","prio":"ALTA","sev":"crit","title":"Risco de demurrage no lote Comex #88","impact":"Possível custo extra de pátio portuário","action":"Validar liberação documental com despachante"},{"id":"tm2","prio":"MÉDIA","sev":"warn","title":"Fila acima de 35 min na portaria BR-280","impact":"Impacto na janela de retorno do Turno B","action":"Reescalonar 3 carretas para janela 16h30"},{"id":"tm3","prio":"MÉDIA","sev":"warn","title":"Preventiva de 2 cavalos mecânicos em 48h","impact":"Indisponibilidade programada","action":"Confirmar reserva de oficina credenciada"}];
+    var ERP = ["Integração prevista via API/CSV com TMS rodoviário, Siscomex/DU-E e ERP fiscal.","Padronização de códigos de carga, placa, motorista, cliente e janela portuária.","Importação inicial em ambiente de teste com validação de totais antes de produção."];
+    var SIM = {"title":"Simulador de Eficiência de Pátio & Frota","desc":"Ajuste o volume de viagens e a redução estimada de tempo ocioso para visualizar impacto ilustrativo.","labelA":"Viagens/mês","minA":100,"maxA":60,"defA":480,"unitA":"viagens","labelB":"Minutos economizados/viagem","minB":5,"maxB":60,"defB":18,"unitB":"min","factor":0.45,"out1":"Capacidade extra ilustrada","out1Unit":"ton/mês","out2":"Horas de frota liberadas"};
+    var resolved = {};
+    var pendingAlertId = null;
+
+    function updateClock() {
+      var el = document.getElementById('clockBr');
+      if (!el) return;
+      try {
+        var s = new Date().toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' });
+        el.textContent = s + ' BRT';
+      } catch(e) {}
+    }
+    updateClock(); setInterval(updateClock, 30000);
+
+    var multMap = { all: 1, t1: 0.36, t2: 0.35, t3: 0.29 };
+    var perMap = { hoje: 1, '7d': 6.8, '30d': 28.5 };
+
+    function renderAll() {
+      var shift = document.getElementById('selShift').value;
+      var per = document.getElementById('selPeriod').value;
+      var f = (multMap[shift] || 1) * (perMap[per] || 1);
+
+      var kg = document.getElementById('kpiGrid');
+      kg.innerHTML = KPIS.map(function(k) {
+        var val = k.scale ? Math.round(k.val * f).toLocaleString('pt-BR') + (k.unit ? ' ' + k.unit : '') : k.display;
+        var cls = k.status === 'ok' ? 'b-ok' : (k.status === 'warn' ? 'b-warn' : 'b-crit');
+        return '<div class="card"><div class="kpi-label">' + k.label + '</div><div class="kpi-val">' + val + '</div><div class="kpi-meta"><span>Meta: ' + k.target + '</span><span class="badge ' + cls + '">' + k.badge + '</span></div></div>';
+      }).join('');
+
+      var gb = document.getElementById('goalsBars');
+      gb.innerHTML = KPIS.map(function(k) {
+        var pct = Math.max(12, Math.min(100, k.pct || 85));
+        return '<div class="bar-row"><div class="bar-head"><span>' + k.label + '</span><strong>' + pct + '%</strong></div><div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div></div>';
+      }).join('');
+
+      var tb = document.getElementById('opsTbody');
+      tb.innerHTML = OPS.map(function(o) {
+        var cls = o.level === 'ok' ? 'b-ok' : (o.level === 'warn' ? 'b-warn' : 'b-crit');
+        return '<tr><td><strong>' + o.code + '</strong></td><td>' + o.item + '</td><td>' + o.owner + '</td><td>' + o.sla + '</td><td><span class="badge ' + cls + '">' + o.status + '</span></td></tr>';
+      }).join('');
+
+      var al = document.getElementById('alertsList');
+      var openCount = 0;
+      al.innerHTML = ALERTS.map(function(a) {
+        var isRes = !!resolved[a.id];
+        if (!isRes) openCount++;
+        var cls = a.sev === 'crit' ? 'b-crit' : 'b-warn';
+        return '<div class="alert-item ' + (isRes ? 'resolved' : '') + '"><div><span class="badge ' + cls + '">' + a.prio + '</span> <strong>' + a.title + '</strong><p style="margin:4px 0 0;font-size:12px;color:var(--ink-muted)">' + a.impact + ' · Ação: ' + a.action + '</p></div><button type="button" class="btn" data-resolve="' + a.id + '" ' + (isRes ? 'disabled' : '') + '>' + (isRes ? 'Baixado' : 'Tratar alerta') + '</button></div>';
+      }).join('');
+      document.getElementById('alertBadge').textContent = String(openCount);
+
+      document.getElementById('erpList').innerHTML = ERP.map(function(e){ return '<li style="margin-bottom:6px">' + e + '</li>'; }).join('');
+    }
+
+    function updateSim() {
+      var a = Number(document.getElementById('simA').value);
+      var b = Number(document.getElementById('simB').value);
+      document.getElementById('simAVal').textContent = a.toLocaleString('pt-BR') + ' ' + SIM.unitA;
+      document.getElementById('simBVal').textContent = b.toLocaleString('pt-BR') + ' ' + SIM.unitB;
+      var gain = Math.round(a * b * SIM.factor);
+      var hours = Math.round((a * b) / 140);
+      document.getElementById('simOut').innerHTML =
+        '<div><div class="kpi-label">' + SIM.out1 + '</div><div class="kpi-val" style="font-size:1.35rem">' + gain.toLocaleString('pt-BR') + ' ' + SIM.out1Unit + '</div></div>' +
+        '<div><div class="kpi-label">' + SIM.out2 + '</div><div class="kpi-val" style="font-size:1.35rem">' + hours.toLocaleString('pt-BR') + ' h/mês</div></div>' +
+        '<div><div class="kpi-label">Observação</div><div style="font-size:12px;color:var(--ink-muted);max-width:260px">Cálculo ilustrativo para apoiar priorização. Sem promessa de resultado garantido.</div></div>';
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var t = btn.getAttribute('data-tab');
+        document.querySelectorAll('.tab-btn').forEach(function(b) {
+          var on = b === btn;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        document.querySelectorAll('.panel').forEach(function(p) {
+          p.classList.toggle('active', p.id === 'panel-' + t);
+        });
+      });
+    });
+
+    document.getElementById('selShift').addEventListener('change', renderAll);
+    document.getElementById('selPeriod').addEventListener('change', renderAll);
+    document.getElementById('simA').addEventListener('input', updateSim);
+    document.getElementById('simB').addEventListener('input', updateSim);
+
+    document.getElementById('alertsList').addEventListener('click', function(ev) {
+      var btn = ev.target.closest('[data-resolve]');
+      if (!btn) return;
+      pendingAlertId = btn.getAttribute('data-resolve');
+      var item = ALERTS.find(function(x){ return x.id === pendingAlertId; });
+      document.getElementById('modalText').textContent = 'Deseja registrar a tratativa do alerta "' + (item ? item.title : '') + '"?';
+      document.getElementById('confirmModal').classList.add('open');
+    });
+    document.getElementById('btnCancelModal').addEventListener('click', function() {
+      document.getElementById('confirmModal').classList.remove('open');
+      pendingAlertId = null;
+    });
+    document.getElementById('btnOkModal').addEventListener('click', function() {
+      if (pendingAlertId) resolved[pendingAlertId] = true;
+      document.getElementById('confirmModal').classList.remove('open');
+      pendingAlertId = null;
+      renderAll();
+    });
+
+    document.getElementById('btnExportCsv').addEventListener('click', function() {
+      var rows = [['Codigo','Item','Responsavel','SLA','Status']].concat(OPS.map(function(o){ return [o.code, o.item, o.owner, o.sla, o.status]; }));
+      var csv = rows.map(function(r){ return r.map(function(c){ return '"' + String(c).replace(/"/g,'""') + '"'; }).join(','); }).join(String.fromCharCode(10));
+      var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'cockpit-exemplo.csv';
+      a.click();
+    });
+
+    document.addEventListener('click', function(ev) {
+      var el = ev.target.closest('[data-track-event]');
+      if (el && typeof window.gtag === 'function') {
+        window.gtag('event', el.getAttribute('data-track-event'), { page_location: location.href });
+      }
+    });
+
+    renderAll();
+    updateSim();
+  })();
+  </script>
+  <script>/* propus-vega-motion-v3-js */
 (function(){
-  var KEY='propus_ck_tm-terra-mar';
-  var saved=JSON.parse(localStorage.getItem(KEY)||'{}');
-  document.querySelectorAll('.kpi-val').forEach(function(inp){
-    if(saved[inp.dataset.id]) inp.value=saved[inp.dataset.id];
-    inp.addEventListener('input',function(){saved[inp.dataset.id]=inp.value;localStorage.setItem(KEY,JSON.stringify(saved));});
-  });
-  document.getElementById('btnReset').onclick=function(){localStorage.removeItem(KEY);location.reload();};
-  document.getElementById('btnCsv').onclick=function(){
-    var rows=['Indicador,Valor'];
-    document.querySelectorAll('.kpi-val').forEach(function(i){rows.push('"'+i.getAttribute('aria-label')+'","'+i.value+'"');});
-    var a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(rows.join('
-'));a.download='cockpit-tm-terra-mar.csv';a.click();
-  };
-  var r=document.getElementById('effR');
-  r.oninput=function(){document.getElementById('effV').textContent=r.value+'%';document.getElementById('effOut').textContent='Ganho projetado de +'+r.value+'% em previsibilidade operacional e redução de retrabalho/desperdício (exemplo ilustrativo).';};
-})();
-</script>
-<script>(function(){document.addEventListener('contextmenu',function(e){e.preventDefault()});document.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase();if((e.ctrlKey||e.metaKey)&&['c','u','s','p','a'].includes(k)){if(!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))e.preventDefault()}if(e.key==='F12')e.preventDefault()});document.querySelectorAll('img').forEach(function(i){i.addEventListener('dragstart',function(e){e.preventDefault()})});})();</script>
-</body></html>
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c = document.getElementById('vegaMotionCanvas');
+  if (!c) {
+    c = document.createElement('canvas');
+    c.id = 'vegaMotionCanvas';
+    c.setAttribute('aria-hidden', 'true');
+    document.body.insertBefore(c, document.body.firstChild);
+  }
+  var old = document.getElementById('nicheBgCanvas');
+  if (old && old !== c) old.style.display = 'none';
+
+  var mode = (c.getAttribute('data-mode') || 'steel').toLowerCase();
+  var theme = (c.getAttribute('data-theme') || 'dark').toLowerCase();
+  var accent = c.getAttribute('data-accent') || '#f97316';
+  var accent2 = c.getAttribute('data-accent2') || '#38bdf8';
+  var ctx = c.getContext('2d');
+  if (!ctx) return;
+
+  function hexRgb(hex) {
+    var h = (hex || '#f97316').replace('#','');
+    if (h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+    var n = parseInt(h, 16);
+    if (isNaN(n)) return [249,115,22];
+    return [(n>>16)&255, (n>>8)&255, n&255];
+  }
+  var a1 = hexRgb(accent), a2 = hexRgb(accent2);
+  var isLight = theme === 'light';
+  var alphaScale = isLight ? 0.55 : 1.0;
+
+  var w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), t = 0, raf = 0;
+  function resize() {
+    w = window.innerWidth;
+    h = window.innerHeight;
+    c.width = Math.floor(w * dpr);
+    c.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+
+  // Fine directional thermal sparks / ambient light-motes
+  var motes = [];
+  for (var i = 0; i < 34; i++) {
+    motes.push({
+      x: Math.random(), y: Math.random(),
+      vx: 0.00025 + Math.random() * 0.00065,
+      vy: -0.00015 - Math.random() * 0.00035,
+      len: 8 + Math.random() * 18,
+      r: 0.9 + Math.random() * 1.6,
+      ph: Math.random() * Math.PI * 2,
+      warm: i % 3 !== 0
+    });
+  }
+
+  // Helper: Draw a shaded metallic brushed-steel coil (non-primitive!)
+  function drawShadedCoil(cx, cy, rad, rot, alpha) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    // Soft ambient shadow
+    var sh = ctx.createRadialGradient(0, rad*0.18, rad*0.2, 0, rad*0.18, rad*1.28);
+    sh.addColorStop(0, 'rgba(0,0,0,' + (0.16 * alpha) + ')');
+    sh.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = sh;
+    ctx.beginPath(); ctx.arc(0, rad*0.18, rad*1.28, 0, Math.PI*2); ctx.fill();
+
+    // Brushed metallic body gradient
+    var g = ctx.createRadialGradient(-rad*0.28, -rad*0.28, rad*0.12, 0, 0, rad);
+    g.addColorStop(0, 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.18 * alpha) + ')');
+    g.addColorStop(0.42, 'rgba(148,163,184,' + (0.13 * alpha) + ')');
+    g.addColorStop(0.78, 'rgba(' + a2[0] + ',' + a2[1] + ',' + a2[2] + ',' + (0.11 * alpha) + ')');
+    g.addColorStop(1, 'rgba(15,23,42,' + (0.04 * alpha) + ')');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(0, 0, rad, 0, Math.PI*2); ctx.fill();
+
+    // Concentric fine steel-sheet wrap lines
+    for (var k = 0; k < 7; k++) {
+      var rr = rad * (0.36 + k * 0.095);
+      ctx.strokeStyle = 'rgba(226,232,240,' + ((0.06 + (k%2)*0.04) * alpha) + ')';
+      ctx.lineWidth = k === 6 ? 1.4 : 0.75;
+      ctx.beginPath();
+      ctx.arc(0, 0, rr, rot + k*0.35, rot + k*0.35 + Math.PI * 1.65);
+      ctx.stroke();
+    }
+
+    // Rotating specular light sheen
+    ctx.rotate(rot);
+    var sp = ctx.createLinearGradient(-rad, -rad*0.2, rad, rad*0.2);
+    sp.addColorStop(0, 'rgba(255,255,255,0)');
+    sp.addColorStop(0.5, 'rgba(255,255,255,' + (0.11 * alpha) + ')');
+    sp.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = sp;
+    ctx.beginPath(); ctx.arc(0, 0, rad, -0.35, 0.35); ctx.lineTo(0,0); ctx.closePath(); ctx.fill();
+
+    // Inner mandrel eye
+    ctx.fillStyle = isLight ? 'rgba(245,244,240,' + (0.45 * alpha) + ')' : 'rgba(9,13,20,' + (0.55 * alpha) + ')';
+    ctx.beginPath(); ctx.arc(0, 0, rad * 0.28, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.28 * alpha) + ')';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Helper: Architectural overhead bridge crane beam + trolley + C-hook/tong carrying coil
+  function drawOverheadCrane(yBeam, progress, alpha) {
+    var tx = w * (0.12 + 0.76 * (0.5 + 0.5 * Math.sin(progress)));
+    var sway = Math.sin(progress * 2.2) * 3.5;
+    ctx.save();
+    // Girder beam
+    var bg = ctx.createLinearGradient(0, yBeam, 0, yBeam + 14);
+    bg.addColorStop(0, 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.14 * alpha) + ')');
+    bg.addColorStop(1, 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.03 * alpha) + ')');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, yBeam, w, 12);
+    ctx.strokeStyle = 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.18 * alpha) + ')';
+    ctx.lineWidth = 0.8;
+    ctx.beginPath(); ctx.moveTo(0, yBeam + 12); ctx.lineTo(w, yBeam + 12); ctx.stroke();
+
+    // Trolley carriage
+    ctx.fillStyle = 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.22 * alpha) + ')';
+    ctx.fillRect(tx - 24, yBeam + 10, 48, 9);
+
+    // Twin hoist cables
+    ctx.strokeStyle = 'rgba(203,213,225,' + (0.22 * alpha) + ')';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(tx - 9, yBeam + 19); ctx.lineTo(tx - 7 + sway, yBeam + 68);
+    ctx.moveTo(tx + 9, yBeam + 19); ctx.lineTo(tx + 7 + sway, yBeam + 68);
+    ctx.stroke();
+
+    // Coil-tong crossbar & jaws
+    ctx.fillStyle = 'rgba(245,158,11,' + (0.28 * alpha) + ')';
+    ctx.fillRect(tx - 26 + sway, yBeam + 68, 52, 7);
+    ctx.fillRect(tx - 26 + sway, yBeam + 75, 5, 22);
+    ctx.fillRect(tx + 21 + sway, yBeam + 75, 5, 22);
+
+    // Suspended shaded mini-coil
+    drawShadedCoil(tx + sway, yBeam + 90, 17, progress * 1.4, alpha * 0.9);
+    ctx.restore();
+  }
+
+  // Helper: Subtle perspective industrial flow lines (highway / rail / rolling strip)
+  function drawFlowRibbon(yBase, amp, freq, col, alpha) {
+    ctx.save();
+    ctx.beginPath();
+    for (var x = 0; x <= w; x += 24) {
+      var y = yBase + Math.sin(x * freq + t * 0.85) * amp + Math.cos(x * freq * 0.5 - t * 0.4) * (amp * 0.45);
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    var lg = ctx.createLinearGradient(0, yBase - amp, w, yBase + amp);
+    lg.addColorStop(0, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0)');
+    lg.addColorStop(0.5, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (0.16 * alpha) + ')');
+    lg.addColorStop(1, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0)');
+    ctx.strokeStyle = lg;
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Helper: Subtle perspective flatbed truck / barge / wagon silhouette
+  function drawCarrier(xPos, yPos, kind, alpha) {
+    ctx.save();
+    ctx.translate(xPos, yPos);
+    ctx.fillStyle = 'rgba(' + a2[0] + ',' + a2[1] + ',' + a2[2] + ',' + (0.11 * alpha) + ')';
+    ctx.strokeStyle = 'rgba(' + a2[0] + ',' + a2[1] + ',' + a2[2] + ',' + (0.20 * alpha) + ')';
+    ctx.lineWidth = 1;
+    if (kind === 'barge') {
+      ctx.beginPath();
+      ctx.moveTo(-78, 0); ctx.lineTo(66, 0); ctx.lineTo(84, -14); ctx.lineTo(-70, -14); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      drawShadedCoil(-30, -24, 13, t * 0.3, alpha * 0.85);
+      drawShadedCoil(5, -24, 13, -t * 0.25, alpha * 0.85);
+      drawShadedCoil(40, -24, 13, t * 0.2, alpha * 0.85);
+    } else if (kind === 'truck') {
+      ctx.fillRect(-75, -10, 108, 7);
+      ctx.fillRect(36, -24, 24, 21);
+      ctx.strokeRect(-75, -10, 108, 7);
+      ctx.strokeRect(36, -24, 24, 21);
+      drawShadedCoil(-38, -22, 13, t * 0.4, alpha * 0.85);
+      drawShadedCoil(2, -22, 13, t * 0.4, alpha * 0.85);
+    } else if (kind === 'rail') {
+      ctx.fillRect(-90, -8, 180, 7);
+      ctx.strokeRect(-90, -8, 180, 7);
+      for (var j = -58; j <= 58; j += 38) drawShadedCoil(j, -21, 13, t * 0.3, alpha * 0.8);
+    }
+    ctx.restore();
+  }
+
+  function frame() {
+    if (document.hidden) { raf = requestAnimationFrame(frame); return; }
+    t += 0.008;
+    ctx.clearRect(0, 0, w, h);
+
+    // 1. Subtle architectural blueprint grid horizon
+    ctx.strokeStyle = isLight ? 'rgba(15,23,42,0.025)' : 'rgba(148,163,184,0.032)';
+    ctx.lineWidth = 0.7;
+    var step = 96;
+    var ox = (t * 8) % step;
+    for (var gx = -step + ox; gx < w + step; gx += step) {
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+    }
+
+    // 2. Mode-specific precision industrial choreography
+    if (mode === 'crc' || mode === 'sms') {
+      drawShadedCoil(w * 0.84, h * 0.28, Math.min(w, h) * 0.14, t * 0.32, alphaScale);
+      drawShadedCoil(w * 0.14, h * 0.76, Math.min(w, h) * 0.11, -t * 0.26, alphaScale * 0.85);
+      drawFlowRibbon(h * 0.52, 14, 0.005, a1, alphaScale);
+      drawFlowRibbon(h * 0.56, 10, 0.007, a2, alphaScale * 0.8);
+    } else if (mode === 'dox' || mode === 'arcelor' || mode === 'sankyu' || mode === 'terceirizadas') {
+      drawOverheadCrane(h * 0.11, t * 0.55, alphaScale * 0.9);
+      drawShadedCoil(w * 0.86, h * 0.68, Math.min(w, h) * 0.15, t * 0.24, alphaScale);
+      drawShadedCoil(w * 0.12, h * 0.38, Math.min(w, h) * 0.09, -t * 0.3, alphaScale * 0.8);
+      drawFlowRibbon(h * 0.82, 12, 0.0045, a1, alphaScale * 0.85);
+    } else if (mode === 'excelsior') {
+      drawFlowRibbon(h * 0.74, 8, 0.004, a1, alphaScale);
+      drawFlowRibbon(h * 0.78, 6, 0.005, a2, alphaScale);
+      drawCarrier(((t * 48) % (w + 260)) - 130, h * 0.76, 'truck', alphaScale);
+      drawShadedCoil(w * 0.85, h * 0.26, Math.min(w, h) * 0.11, t * 0.28, alphaScale * 0.8);
+    } else if (mode === 'rumo') {
+      drawFlowRibbon(h * 0.78, 4, 0.003, a1, alphaScale);
+      drawFlowRibbon(h * 0.81, 4, 0.003, a2, alphaScale);
+      drawCarrier(((t * 42) % (w + 320)) - 160, h * 0.79, 'rail', alphaScale);
+      drawShadedCoil(w * 0.84, h * 0.25, Math.min(w, h) * 0.10, t * 0.22, alphaScale * 0.75);
+    } else if (mode === 'norsul' || mode === 'tm' || mode === 'seatrade' || mode === 'soin') {
+      drawFlowRibbon(h * 0.72, 14, 0.006, a2, alphaScale);
+      drawFlowRibbon(h * 0.77, 11, 0.008, a1, alphaScale * 0.85);
+      drawFlowRibbon(h * 0.82, 9, 0.005, a2, alphaScale * 0.7);
+      if (mode === 'soin') {
+        drawOverheadCrane(h * 0.12, t * 0.45, alphaScale * 0.85);
+        drawShadedCoil(w * 0.84, h * 0.56, Math.min(w, h) * 0.12, t * 0.2, alphaScale * 0.85);
+      } else {
+        drawCarrier(((t * 34) % (w + 280)) - 140, h * 0.75, 'barge', alphaScale);
+        drawShadedCoil(w * 0.86, h * 0.26, Math.min(w, h) * 0.10, t * 0.2, alphaScale * 0.7);
+      }
+    } else if (mode === 'veolia' || mode === 'grsa' || mode === 'clamed') {
+      for (var r = 0; r < 3; r++) {
+        var rcx = w * (0.2 + r * 0.32), rcy = h * (0.3 + (r % 2) * 0.4);
+        var rrad = 70 + ((t * 22 + r * 45) % 130);
+        var ra = Math.max(0, 1 - (rrad - 70) / 130) * 0.16 * alphaScale;
+        ctx.strokeStyle = 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + ra + ')';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(rcx, rcy, rrad, 0, Math.PI * 2); ctx.stroke();
+      }
+      drawFlowRibbon(h * 0.65, 18, 0.005, a1, alphaScale * 0.9);
+      drawFlowRibbon(h * 0.70, 14, 0.006, a2, alphaScale * 0.75);
+    }
+
+    // 3. Fine directional spark/light motes
+    for (var m = 0; m < motes.length; m++) {
+      var p = motes[m];
+      p.x = (p.x + p.vx + 1) % 1;
+      p.y = (p.y + p.vy + 1) % 1;
+      var px = p.x * w, py = p.y * h;
+      var pulse = 0.45 + 0.55 * Math.sin(t * 2.4 + p.ph);
+      var col = p.warm ? a1 : a2;
+      ctx.strokeStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (0.20 * pulse * alphaScale) + ')';
+      ctx.lineWidth = p.r;
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(px - p.len * 0.85, py + p.len * 0.42);
+      ctx.stroke();
+    }
+
+    raf = requestAnimationFrame(frame);
+  }
+  raf = requestAnimationFrame(frame);
+})();</script>
+  <script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
+</body>
+</html>
