@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cockpit v5 · Gestão de Terceirizadas — Complexo Industrial Vega (SFS)</title>
+  <title>Cockpit v6 (12 Empresas) · Gestão de Terceirizadas — Complexo Industrial Vega (SFS)</title>
   <meta name="description" content="Cockpit operacional v5 para gestão dinâmica de empresas terceirizadas no Complexo Industrial Vega (São Francisco do Sul/SC): bobinas, avarias, perdas, custo/tonelada, simulador Automação & IA, tendências 7/30 dias, alertas por limiar e ranking 0-100." />
   <meta name="author" content="Propus · Ricardo Rückert · propus.ia.br" />
   <meta name="copyright" content="© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98" />
-  <meta property="og:title" content="Cockpit v5 · Gestão de Terceirizadas — Complexo Vega (SFS)" />
+  <meta property="og:title" content="Cockpit v6 (12 Empresas) · Gestão de Terceirizadas — Complexo Vega (SFS)" />
   <meta property="og:description" content="Painel mobile-first dinâmico de terceirizadas: bobinas expedidas, embaladas, avariadas, perdidas, certas no local, custo/t, ranking 0-100 e simulador Manter vs. Internalizar com Automação & IA Especializada." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C84312'/%3E%3Cpath d='M7 22L16 9l9 13h-4.2L16 14.8 11.2 22z' fill='%23fff'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -441,8 +441,41 @@
     }
   </style>
   <style id="propus-shield-v1-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable],[contenteditable] *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EPR%C3%89VIA EXCLUSIVA %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important;display:block!important}@media print{body>*{display:none!important}body::before{content:"PRÉVIA EXCLUSIVA PROTEGIDA · © 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida."!important;display:block!important;position:static!important;inset:auto!important;opacity:1!important;background:none!important;padding:48px;font:600 16px/1.6 system-ui,sans-serif;color:#111;text-align:center}}</style>
+<style id="propus-vega-motion-v3-css">
+/* propus-vega-motion-v3-css */
+:root { --vega-grain-opacity: 0.032; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--vega-grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+#vegaMotionCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.92;
+  transition: opacity 0.4s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  body, body::before { animation: none !important; }
+  #vegaMotionCanvas, #nicheBgCanvas { display: none !important; }
+}
+@media print {
+  #vegaMotionCanvas, #nicheBgCanvas { display: none !important; }
+}
+</style>
 </head>
 <body>
+  <div id="propus-demo-banner-v3" style="position:relative;z-index:25;background:rgba(245,158,11,0.14);border-bottom:1px solid rgba(245,158,11,0.35);color:#fde68a;font:600 12px/1.4 system-ui,sans-serif;padding:7px 14px;text-align:center">PRÉVIA INTERATIVA PROPUS · TODOS OS INDICADORES OPERACIONAIS SÃO ILUSTRATIVOS DE EXEMPLO</div>
+  <canvas id="vegaMotionCanvas" data-mode="terceirizadas" data-theme="dark" data-accent="#f97316" data-accent2="#38bdf8" aria-hidden="true"></canvas>
   <div class="propus-shield-wm" aria-hidden="true"></div>
 
   <header class="topbar">
@@ -450,7 +483,7 @@
       <div class="brand-row">
         <img class="brand-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAaQAAAB8CAYAAAAmVsTDAABKTUlEQVR42u2deXikVZX/v+fct6pS2Xvfu6Fplg6Q7nRVkqZpCcgioo46Y0BwwW2cGRXXmdHZDFFmxu3nuIw6Oi4DoghRcUNQQIggpJOqTncDYWubBnrfk85Sqfe95/z+qFuhCEkv0AjC/TxPnobkXe673e89555zLuDxeI4lBACrVq06oamp6ZWlv/N4PIeG/S3weI69IOXz+amqeoK/HR6PFySPx+Px/JkR+Fvg8Rx7VJXgXXUej7eQPB6Px+MFyePxeDweL0gej8fj8YLk8Xg8Ho8XJI/H4/F4QfJ4PB6PxwuSx+PxeLwgeTwej8fjBcnj8Xg8XpA8Ho/H4/GC5PF4PB4vSB6Px+PxeEHyeDwejxckj8fj8Xi8IHk8Ho/HC5LH4/F4PH9S/AJ9HgCAPofF5AhQfwc9Ho+3kDzPFVKACNBn+6MAaRtY/QqpHo/HW0ieZ2sVOVHBDa0tlYtjO44vCyUVqZ4IYAaIZinAgA5CsJVJh5nkcUu8ZYSCh3eUzT6wK3HyEH3rWyHaC1aSAoQ2ENoLYuXvssfj8YLkOaxlRIDe0dYSxB7pvyBhd72nJnewqcLmppCiPGBCjAkEwKoiLwpRKKnmIubcvqDm4KzRvZvmhHev77pkadYIPbwvUbOZrr1319PEqXgyL04ej8cLkmcyy+jud51cVfvAkx8ts7kPlCOcHogFiYVCoRE0BMSpCDGBDEAESsZUk7Ns/xSRwYUCnB0pQUDbp+b3r3/orxZmB2Pl926jijV0XXZPiSBB2sDecvJ4PF6QPKXagBtuaDUVP173oWo79K/JKBeoqiiIlArGExFIAVMiYtCikKiCo1AZIQFAgkAMzGHmOaNqL4yNRruraPDRB950/F2Rxm7dF8f6c657dA+1qwBAWxv4Si9MHo/HC9LLm7Y2ELVDsj+5/+zKaPiKpB0NRCFExDS5RVVUsqc2IaISoYIACqtKdhQ1PDojYJ4xEmFVnmJ/a6i89w+XnHKTEb1j3+zj7r+o/ZbRdjzl0vPC5PF4vCC9zFAUxOjXV1yYqNp63xunyfDMUFSInhltqYBCVQnA2N8VSmNuPCIlED1ldREKU06wCrWRqCHlcmhNWWTPrrTDZ4vy5plb19/RddnSn/+xZvHv6Rs37S/u/Mk2cHs7xD8lj8cLkudlRG3/gekAnwkRLYrIeDFigGKxgCIlhM5+YQLFmQygUBGIKCJVQCHuKERFS4oK/4iqUhQiSSECwnFKwTttbuAvqkfv7822LvnJ/uT0X553zZqt7e0qbQBfCe/K83i8IHle+rhw7Gh0uMKCFzrj5BmdvyGlQSrrH+JkVogfiYgPuHSlcgM7mxVTwDKVFDMBmj9dh7jMjsIqIKoF952SOguKQAQhIK9QDq1O4cFpzHTeQRt7BRO9p+vNS38SUHRj+rpHHmovtea8MHk8XpA8L02ufLoVNLFlRESj4B35INF+W9nSH37oB7cMjN/u8299a8Xxse2zavMj8+I0siQYjo5PEJ0mHCwj2IVxjYI4lFgsREQVpCgEPhARSBSqkWqS8ok54b5UHiZliS954K+O+3V/WdWPV/3gvrVFMWrzrjyPxwuS56WOPjOGQQE1jH6TvPF+Xvm/H/pBhy0kxj7dUqFrrx0CsMn93AUAt7SunDrFjMwB8qfGo/yZSTv6igqMLkoYOzVBSqNWoAXXnnPugRVQCkOUIURgeFmcdFliJLy4r3Xxz0ZM+TWpHz2wob1dxQc/eDxekDwvURgxS0QjAGqfJjRQKBmMcvnuDjzNbaaYwLq6sg10ah+otQNCHV37AOwD8EBbS8tPz525dUp1UJ6KS/68AOFKYttQo1E52xCqhSRbEIGISAGEViVAjqYaOmFURj8WSP6N6y9Z8t1RKfsxddz3cOl5vTB5PC9NfO2xl5NN5ATmhncun3Fa//7rZtj+V1pRcPE9UFUNYrQjVnvj1tnT3nHRV7sHjnQu51Alg3775oa5U+3Q6nLNnxOT8Hwj9vgKhGwkgoiKElExpFwVCgIRG+TJICLTOxQkf7ytbOq1538/+0TJdQAvTmFiAJJKpZqIaHkmk/kWJpmr83g8z/x4PC+zEcgDC2v2jwbxnrwpIyhUCwVSFSCBtVJtD565aOeu5cVd9Ah+AKC0ZFBbG1jbwG0AX/Cj3m3pjkduuHXOKR/eUzHzdTuT0z66L6i4a5SDAxwEbJhIFSJwYgRArdV4NKpVOtpQHg5dtWB41/W9rSf+9S2tK6cWrTZfzNXj8RaS58/ZSmoDUzuk6y2nXjBlZOD6adFALQFgcpNFRBhIVOGx+Ixv7XzdCe+7+OIO+1ytMrSB7kQLn93eaYvW0y2tdVNn25Fz4hS+3gBnV2i0IBHlABVIIUKvEDeuECJwwIQDFB8ZiFffOkrB//76lId+3d6OF+P8kreQPB4vSJ4jFggAN7/lwqp5+Y3fnGaHLoYNt6tqXyDhZhjauKVs7t4nkjOeGNDj76oYHhbgSVM2JaRZI5xEmJ8tcTahO14oMRrlYHBw5MDOsilJye2PKbDAPlBXJ+1XXmlBrIfqi798xYWJ5l2PNyU0fFMyGrmoTMIl5YhgxYIFY0m7qlAlEAcBcoJd/aay48n43O9c9KN7e0uF1guSx+MFyfMif8769B5TFcDNb1l1cmV4cEEVj+w9GEyVSEapWgeT00YGp5HYE0Y5fkJkYnMsm9kQrYxrPjCqFQBIS+p4W+JQwMNCBgqMMPRJKIYYut2o3WlNsHVXsvqJ/UFFf2Bj/cMVMwcv/nrHYGkDb2htjc9ObjwlmRu5pCoaelOFzZ1UThFCKzpWDUKhBFVD4FxQhv2cfHQ0SPzPnti0a1917b27ioL7AltLXpA8Hi9InmdYQwq6kkDteLrlcENba3z2poePq80dXBSTcEFIidPyHJxCsEuS0cjCymg0lkDEDOfKo6fKOahO3K8WwhKoGEEHBRAVNpY8BbI/Xh3mOLEnUNnIarco0UMisY2jhraOJKoeP++arq3FY2UuPe2URDTyV0ajN5Tb0XSljBbymQpqQ8WyRmyYB6hMRoLEraNB4ksDJ8+57Zz2zugFduN5QfJ4vCB5ihYC2kDcPrZ0BFpbW837yh+pEptYURsdSCfzw6mkhCcEYo8rM5jGgBMRgYqCVEqPpzSmQvS0XpWefl4UYhIAFzUHKSlLpGQK9YTIRS2QwYilPEi2DpvYkyMm+fBBU7FhGPEsm9oNr7r21qHb3r5y3ryR7Zcn8yPvSEBODEhhbfSUcaZQJWJjDAYR29Ufr/heP035Wsv1mSdfQGvJC5LH4wXpZS5CTz1QV/uUcetbGxYef3DHqRGZc8VQS6B2IdtwWg1bE9gIIgKrY3lGRKBC9VT3CzNxNYfCxkfw8mjJP8WY7tI/MYGZADEB8hzHkPKogPdC8RiANQNB2S37EnM2zh7aNiUge1FC85dV25GlMchYfT0Ui8Ay8yAnZDBWcc9QvOLLa6bO++WHvnrLaBvA4y1EL0gejxckz/MkRKVWwK8ub5w9e2RwJWt0RkyiV9RGAw1lEpUFzFAVRIXoAHFPf0xXqKTXlJKedYJzqhbP+UxziSZ4wehQYqUASAvFxZmIjctIyithX1AV5U38/spo5HcxibqJOR/kc2fHyL6emBYBT60gqIXSE2RNDAdMsj8XJK4ZiPF/tVz7yGN/YmvJC5LH4wXpZSdE5IwZ3HF5SxnnB+uTMvK6ZDRyVqXNLaukqEbFAmKLO8m45SKeZvHwEb4sxu3J9FQvOyZkJV2uFoqsQp9asmL8WkoT1tIbaxSBlBjMhDgBI5GMGGgvKe4X0DCgpyq0mUBVpUdSBYiZLBv0B8nf701O++zqa3pvBpH+iUTJC5LH8yzxpYP+jAYPJQvlKQD93uUts5fmdjVXDz52aVzsagOZV4kIavMorABbSDN1y0E8YwG+0nhsPYxVQwXByUeK/WBWCA4KaZ6JCuaWwChxpZIGKJQFqgRRwjDHyhgGagEpBDyICkR1sqADGlNNFUWkyIM0ICQTBqsiwSoV3SnQ7aT0MLGeBFB18UBMIKioiSymQM/iIT157SVLv9x/aep/6brsnhd5lQePxwuS58VNseJ1USUyb0stxOjBv8TIttdWRCNnTrNDZYEKokIgmioRTbYCbCFCDUpQMIGpJILOiQ4snhGwoKZQpfvgKMX/fSiofFBUd1NghqIwxkGMRZlioxrNFtIyBlsSmUmEaiGqZZXpBuEMVpou4NmqmFMpI7Om2KGC3eLOVhArVaCQGFuwkwrxewLoSFSo5BBnzLKgWVYRAWTdEeipihMFWeMolCkss2IafSoh+VRv64lXUcej64pWpq+J5/F4QfIcIWNzRO0QqNJtb21eWhP2X1I1tP3VZVGYrjBCkbVQVQ0LfXDRlffMQxUi5dQQDAJDoyaBnCAUoiGhYAdbrItJfoch+xcJRItVi8USCp29VSgxTQmDsiWn/nTzVyfpyx+c7FquuOKKxBnD3bVTI55CoU7D6K5ZMYqOC02wTECnMLCQYKtjYssrSIglgi1YVILitbkk2XzBDUhceH+DSW8fEauKlkc5UyH5vxqkxJJ7Ljn9339zyl/+hNrb5QUIePB4PIdyA/lb8CIWIvefd725/tTqcLg1obk3JzR/chUiSBS6lVoPOR/jassRB4YBZoxYHcpxbNOBxJQHchzLcKQ9VMZ/PGATB39WsXzkin23vb8qGvpsuc3FSt+RgpVE1B9UDO5N1HzwppP6ri5W+i496ZVXgtAOXNk27kWbsIoC4TdvPa+iEjsrmMy0MIyWV9pcU4WMLCuLcgsMsCBpkFARWOtmpJ5qFB3i/k2wnSqxoX4u3zsYr/jyfpnzX+d0dA4+D5aSn0PyeLwgvTSex1gEG4DbL2tYVC3Db0tGI5dVRqNLK2UUolpcV2hSlxwVKmYzE6DEOGDKw0FTniGgG5DsgSDedfZ1D26cqJP8zVvPmDl/5Mnvzo4GXxNZW1qIu7BkRBDQXlP14L5k7aWvuHbd+qOqBo7CkhVXAugoLlsxYRvqK6bl8yfHJFwhhAZSXVETDS2r0dEkXLBEpKqkVCzGOlkkn477mzCBB0wyGggqrz2ImrZXdGSfOMai5AXJ4/GC9OdvFRU7xXvevXJqfODAX1XYob8uk1y6QiMSkWI+D00QnAAolKFKTCwmhoOIjUbgx8B0x2BQedsfYwt6L7729sfwdIPmKZFoL+YiQdZeekpLzciB66p0eA4EUvCOFc+jEsbKeFes+vv90+e975Vf7xyU59Chj7UBoCvxzKUrQIxfXbpq8fHRtlOSUe5MAc6D4pQYouoqzcOOLfxHR5IaBXErE0qQoANc9rP+sporVv7gvi3HUJS8IHk8z+Hj8bzAQlTsDNva2uJr3lx34bR9266dHu7/yjQZaiy3o6RWlOGWAB9nAYj7IcMksTgPUnLXHi6/ZUfZ9I/uSs55zfrTzvhw6vqHfnrxtbc+phDSNnBJ2LgSoC5gYiw8++cnXXLX7rKpXx0yZVHB4HoquZWIKLCjOjU/0Fq7Z+t79DmOacbagKespbFlLdrAqkKv/eHdm069YdOvrz79r/9tsHz667YlZl2yN6j+7wHEenMcH+VYjLUQ7Te2lIZg4smh4tpPHOakUnJviIXh3733ve+N+TfR4/EW0suaYvQcAGQvOXFpoPq+smj0kinR0AySEKIkxMSY2CISJrBhxTDF0M+VG0dN4uaQYjftjVXce9EPugfGtm8D40oo0ZG51gjQOy5NTZ8Z7vnetGjwtVQo1/NU7pJCA0N0gMqeOBCvelvqhkd//3wGCLS1ga/EM+ehui87fXE8HD0HLK8qj3LnVNvc9JiGEBcMoUTEk73jqgJj+PHErMc2V86/uPW7t2WOUcVwbyF5PF6Q/rzue3Gu6BfvfW353P5HL54+2v+RpIb1EIEV0UJRU7dY3dP6UShDwQHTAOJRxMGDoQl+vEtqf9l22pfv62w/JyoKS6kVcrRWGwF6z8Wnnjk93P/9aTJ0fCRPn49RQAIm7qeyW3dUz3rnqmvWb/0ThFKPz8UCANzw3taa4/s3NCSj/EVxtX9hNFxSo3kDG6pbKn1CT4AF6Y7ymbQ7Oe3iC/7v3o4bWlvNxR3Pbf0nL0gez7PHh33/idGnXGVY8+alp1btvf9jCcldUqmj5WKtKggBP72SgvtXASAIDA0rIYLJ9CeqrjsYr/3xK67JPAkixU/OKVhDEywjfpSjlEJVgxse+MP9bzruv0Zk9PNxRPHSIAEC2IponKNzq0b6P3LH5S3/iqs7R59nUdJxLktCG4jaO/oB3Nna2nrXBxKPfyOww5fY0QNvKFNqSJLExdpC9pXLbXLHkELukg6GxIMA0FrX4UXD4/GC9LIRIyZAfn3hksTCKrk0ke//aLXkTyebh1XIRMmsRSEyrJRHgH6uzAxz7Edqgp80XP/wZgDA96no/tNjuUgdAchNnfadfXupcYY9+Da2edGnCilAQYhrxFVh7j3RyI4HCPieuoVn/0TmvaLdLWVeECbbATwG4DOdl6R/UBkbfHVMRt9chcEzazSMqyqsFkNAQPGYIaP27qFkTS+AsSXYPR7PC+Q68rfgT3Ofiy66296+ct68oW1/X2UH31OmUhlJoSjBhKHLqkLMPGQSGGXzqHJw7SBX/SB9/QN/HLMQnnqIx7wzLZlPOmXW6K5rpspQI6zV0nkZAdQw035T8cieoOZdq2544A+lc2MvxH0eEysAv33XqrkzD25/dZlEbzdilwNU6RJsQwv0jCTiH2m47rFuH2Xn8XhBerncYwWAnotPPbMy7L+yCrnzYjYPEpJi9YFSRAtLCgXG4CCCHXtj1T/aF5v23fN/cO/9xSKhpZ3u82rVuYn+P1xy6munhgPfnRYdnKGqApTk/ygEgeH9VH7Hjoq57265tvuxF7o0z1NWU0EYf926ekZVbOgVQqhXQVzY7BwNzM9fffWazT4PyePxgvSyQaF0/8UnXRK3uU/V2qETYSPVghLRuE60sE4QMx1EIj9qyn4VBrFv1F//yO0gcmlAoCOJljvmlpIqsm9e+o/TRg98KmlzgVuMbyw/iVXFBgk+wBXfHZw+ekX6W9uHXwz14g4n3r5Sg8fz4sHnIT2PYq8AffO9743d33riByvyB782NRo8EdYK4ZnhyKpQA6W8idOuoPr+/YmqD+6oWvTu+hseve1pVhG9QB0bkQ6Uzfpmf6yiQ4xhKlnKvLA6LJGxeamJ+t9atSf+kTvaWoJSQXgBR1xaDNKY6McXWPV4vCC9DKyiQme4fOCed5fZkauqNDdVRITG3fNicqsxhkY4MXDAVH7z8bJZl6RuePSb51zdeUDbCtu/kB0nAdoG8DlXdx4YDJJXDVKslw2zqlv5vLANCUAxRPEA4YfLHtzzpheT+V0UpvE//k31eLwgvdTFqJDH07psXnXY/7e1OlKpVuxEYuRWOaW9pqJ3T7zm/XsqF374oh90942N4NtfHNWo2wFpA/jM6+5/aE+8+l8OcHKbYWIaJ0pWSCpldHq1DP3TPW+tO4EKa/V517DH4/GC9EISJHRKUkYrWUSfUYJOVZiZ+mOVw/tMzTcPJmoua+jYeO05V3fmSnKVXlQj+HZXWuiM6x++ZcBU/PsQJw66pNMS/x0R2UgropGT4lZPK5onHo/H4wXpBcQmkruHTfmAJUMEFShEFSIgRRDjg5x4ck+i9h9+yys+kr7u/ofaUKgz92J3JSkI/RXzvjsQr/z2KMfgit2N5fCSQlWVVbxLzOPxeEF6QSkKyhnfWbNrf1Dx00HEbGAoYENsAuaRIEk7g5rf743XvP2M6x74+sc6OkaKteBe7GJUbN85V3fmBuIVnxnmsp9SPMYEkKoKVBEzytaYPxpO9AGFauL+rfB4PIfDV2p43qyIgqWzn6d8rTzIYxSxVqO2UsC5oaDytl1I/Nerr1+/uSQs+c9m5dKx0kLXbti19i+X/lNkYgnD4XlMVGYjtWD0hWzaG37YuxHXEbW3+1VZPR7PEfUtnj8FN77jFQuq6eBUlkT/nceVbWlv74xewIoGx1R0f/PWM2bGKXq9qi6G0u6Ikzdf8P3fP/gy9jr4PCSPx/Pi7LSP5vcvlet7GcMAkEqlmtLp9Hv9wM/jOcqPx/O8mqBPX3SuZHG8l8r1KUBtbWBtA7c9tQCgx+PxHBV+DulPLEwv2Wtrh7a7/2/3j9vj8XgLyePxeDxekDwej8fj8YLk8Xg8Hi9IHo/H4/F4QfJ4PB6PFySPx+PxeLwgeTwej8cLksfj8Xg8L5AgUWtrq2lra2O8tDLwubW11byIromeZZvI7fNSej4vtmfj8Xg8L2voGG3zNME7hHCV/v1IjuE5xCDP17LzeI6ew5YOWr169YxcLpdW1cgYs6a7u3vgpXDhzc3N9SKyMIqitb29vdte6PYsWrSobObMmU2qWquq67LZ7BNHsJsuW7ZsXhAEy4loMJ/PZzZs2DA02bY4dPmiw/39SLd5zqTT6QYimsfMPWvWrNnpP1OP5+WBOdQfV61aVRWG4edU9bPM3KqqZbW1tb/fvXu3/XO2OtLp9MkA/peIPg5A4vH4Xf39/dELNJKl1tZWE4bhe1yb3gFg2cyZMzM7duzYPUmbGICmUqk5xpj/JqJ2InpjLBYbramp6dm9e7eU7EduxF4zd+7cd86bN+81s2bN2rVjx4494/5+wrx58949b968k2bMmLF5586dufHHSKfTp82dO/c9c+fOnTdnzpxN27dvD5+nZ/NtZv4HEcmVl5ffs2/fPvkzsjIIgM6dO3ceEc3etm1b1ltIHs9RuBcm+30URa9S1cuIKCCiciJ6VzKZXHWYfV/0gmSMWQjgOCICEZ0+e/bsmhfw/uvGjRvnA3gHEU1RVWHmVwZB0OrmUXQSSwVEdB6ANxARM3Otqr4tmUwudn8f3wleTkRfNMZcGQTBValUqhwAWltb2R3rncaYzwP473g8vnKSZ/whY8y/A/iyiNQd4/eg2N7FJc+mfsqUKZXwawl5PC9rQdJUKhUTkVcRUTkAVVUQ0TQiem1pp/h8i8fzsY+qWgARACUiy8wvaIfHzLNFZImI6FNN1LN27dqVnOC6CIA6sWohIgCwIqKqOl9V504kXgBOZuakqkJVT4uiKP60G0c0192PCmvtNCdW4wVwHhEpgOkAatw2x3Sui4iUiMTdA+s/UY/n5S1I7DqgUwCsch3eFgBPuv8+s7m5+Ti3DR/m2DTO7VP6O5qg0yqNrlIcWbQVuQjAYrvpSCK0VJVVlVSVDtORPm0Sv+Rch9tv/DVOeu0iMo+Iphb6YypuVzc0NHTiZCfYsmXLNAApKjwUcsJWy8xzJxIDVf2FiDwiIoMAflBbWzsIALt27aLW1lajqkW3mBKRtra2ml27dhXbyaXbEJF1YlS6zTOef0lkpuKZwRBUcn/HP5vJ3hGPx/MSJpjMHcTMZwI42Y2oO1S1lpnfBaAhn883A9h8mGPL+FH9Iayqsb93dHSUduBS8v8TLQNNALS9vV3H7WPHjcwPaQGJCB2qTaW/bG9vn+i6MIlVMtn9KO4rACgIguNdR5xT1R3OZTVFVc8E0DtRm6MoaiCi+W6/J4hoOoBKAAtKjj3WlrVr1/4mlUpdZK2tHBwcfCiTyUQAqLOzMwKAdDodlrRruOQeovgc0ul0VBQMZh4ct834eyLt7e3jr3Wi++bdcR6PZ0JBIhTcdTWq+ipmNqq6W1VvBLBARC4xxlSo6gUrV678RVdX18hkQrF8+fKzgiBoUdW7stnsHS0tLWUHDx5sMcY0AXhCRH6WzWb7iyICIGhoaFhujDmFiI5X1Zg79xZrbff69eu3TtTxp1KpOcy8TFVPVtVpzDwE4DFm7l2zZs2jhxION08xqUCmUqlyZj4DwEkiMouIRFW3EVFfPp9f7yLannHs5ubmlIhcqKr3VVRU/Lqzs1Oam5tXWWtfoaqDQRDcUIweW7JkSRzAicwMa+0BVf0dgEuNMckoipomsSRVVZuJaKqIWGbuFJGzmLmSiE6pr68vH9+2urq6SiJaZYyZXlVVNQRgIwBNp9OriOh4ZxEXXYjnp9PpsiAIHujq6noglUqdBWAhgEWqRe8dvSGdTs93EYF/HHefqaGh4RRmbgBwPDPHAexR1Wwmk+kCIOl0+jwAZ6pqZzabvfPweu7xeF6OLjtS1aUAVrvR8INhGPYCuFNVNzmXzjlhGC6ZpCPHaaedNjMIgk8HQdBORFc2NjYuHxoaamPm6wB8SkS+o6qvLI6cU6nUKalU6kvGmOuI6PvM/CljzL8FQfAVZv5hPB6/trGx8VWl50ilUrFUKnUZEX1fVa9j5i8FQfBvRPQZVf2BtfaHTU1NH2hpaSlOih+p+6coRmcC+A6A65j560EQtBlj2o0x/wvgulgs9pVUKnV6ybHH3FvW2n81xlwF4CsHDx5clkqlPmStvZ6Z/8MY8xVr7euLJ5s5c2ZcVY93/5tT1d8AKArpKU1NTceNO4e0tLRUqmrKGMMANovILQCGiQiqOi+RSJSNfyYVFRWrAXwzFot90RjzDgBoamqaT0T/bYy5lojOFhG4ucL3BUFwXRRFn2pqamohom/HYrGrmXm5iICIjDHmE8aYHzPzPzU1NVUXlaSpqak6lUp9PAiCHzHz/wVBcBUzf5KZv8LMP0qn0+0NDQ1pAJ+Mx+NXAriysbFx2lMWVOQF6Si+3xL39OFcyU9LoD6MW5uPcLtJ21Xi2j4WEP78Er+P5Jkcql9+PlzWpe/A4aZDSqdCSvc70m3p2dwfnsDVpMz8WiKaqgVu3rBhw1A2m92pqnc5//5CY0zLpGciqgBQrapCRPNVtQ2FCK0pziLZqaoDALSxsfEMIvquMeb9xpglAGCt3SUiT4rIQWYuC4LgbFX9YH19fUVRjABcwcxfN8acS0S1ItJvrX3CWruXiAJjTFpVvzA0NPQvdXV1lQC0ra3tiMSoubn5IiL6njHmzUQ0Q0RCa+0Oa+1OFwW3kJnfRUTXOOEaE7yWlhZW1Znu2mcYY95PRP9ijJnr3IMHReRA8YSjo6OVAI5z921/LBbrBrDOWW8nWGvrS9pGADA8PHxK0aIhovsB/AHAXicWJxJR9TiXJQCcREQkheiHpXV1dXFrLQMYttbuF5GRsZdAtV9EDhBRzs21DVhr96vqaHETETkgIvtUNSrut3r16inW2v9i5k8xcz0Rxay1B0TkCWvtfiJaAOCfjTFfArDYWitEVKGq5V5bnlWHV3RPqxN0mWTwRc4dbovblOxHk7iXj2S7Sb3gzrUtx+hateTa/lwY/0yOhuI+eozfl9J3QA7xbItTIePfA5lAKCfb9lDvDE12f4LxG9XX188EcC4zs4hsU9VbizeJiH4lIm9j5ipVvbC+vv57E7mtiMhpmbKqzgGwiIiMiDysql0Abuzt7b2zqalpvoh8mpnPcHNVm0TkR0EQ/MFae4CITlLVV0RRVKeq90RRFDp31cVE1EZE1dbagwBuJKLfWmv/SESzAZwvIq0AZhDRR8vLy/cB+HzJnMakL8Ly5cvrrLX/ycwnumu4D8D3VXW9MYZEZKWqXkJEdcaY5dbaq1Kp1OWliawuSowBxFzYfMJa+zgRdanqr3O53K9LzrkQLmJNVbdGUbQVQNZa+xZjzFQRWQHgFyhE1nFHRwdUdSkRLbbWqqquzWQyW9Lp9FZ3jOooimYDeGyyUQkRmerqatPV1fVEc3Pzh6y1cwF8iJnPdVbSd1X1jiiK/rhu3boHV6xY8T4XvffPxpiUE7UvAei21vZlMpkBAJzL5f6OmS8HYKy1g0T0K1X9qbV2izFmURRFryGiNzLzmSISubaoi9zzHGWH19zcvDSKokYimk9Eo6r6SBiGd61fv/5AqfvUWa7zRaRZVRcxc7mIPAHgDyXu1rFBakNDQ7MxpklVK4nooVgsdte9996760ga1dLSUjY0NNRMRFUiMlRZWXlvZ2dn7rl0pKlU6jwADUT060wmc/+fw8NpamqqzufzTcxcJiJPrlu3bsORCExdXV28oqLiDSIy3xhzQ3d395ZjJUbpdHoxgCYAC1RVjDFPWGvvzmaz28e/L42NjdNUdZWbPqkFsEVVe7LZ7H0TvIezoihaSUQnEZEBsImZu9esWbN5kukSbW5uPi6KojpmliiKHuzt7X18QkEqKytrEZGT3VzBvdbasRc2CIINURTdT0RnqGpDLBZrBHAnJg84AIAEgEhVrxWRr65du3Zt8cJV9R1EdI7r+P8I4IPZbPbmkmPcU1dX98Py8vL5AHb09fXlGxoaljDzh4moWlWHiOhzxpj/5+azivy8sbFxnapexcwzVfU9zc3Nv1mzZs2GQz211tZWs3nz5vcCqHfXn1HVD2Sz2e6SzX7b1NR0t7X26wBOJqKziOgyAJ95Ro+hWhSlGwF8YWhoKNPX15cfN0pYDCDpzrc5m82GK1as6AWwDYUAhdTq1aun33333bs7Ojqkrq4urqrpIAgCa+1uAD1OpDe7Y5QFQXAygHsP8UzGWLNmTRZANp1Ovw7AuUQEEbk3m83+srjN2rVruwCgsbHxHUSUUlVYa+/o7e39fdHKXrZsWb2qvp2ZjYjkReRrRPSpbDY77A5z7/z5838+a9asx0TkH4go4e4RTTKP5zlEB9PU1PRWa+3HjDHLjDFQVURRNBSLxX7R0NDwyd7e3o3Fd2z58uWrRORKAOcEQRAU505VdU0qlfpyNpu9oThSbWxsfJOqfo6ZFxERrLUIw/AHzc3NH3PznpMF8hAAHR4ebgLwbQCziGjfwMDA3wK45RD7Hc51vpiIvhwEwVJr7Yr6+vp3TzZ3+yKyXNVae2kQBJ8CMEJEHwaw4TBtLva/q1X1q8aYmapa09ra+ilncTzb6y3ex/OJ6EoAZxhjCACiKLJE9LsVK1Z80n3jRaPkJBFpZ+bXGmMqi++BiPSlUqnvxGKxb3R1deUA6IoVK1ZGUfTPRHReEARJIkIYhtZa+4dUKtXm5oefJnYrV66cKiKfY+ZXq2qfiLyr2NZSl522tLQEInIuM09R1dBae4cbbTEAWrBgwQ4AtzvX0ByXmAlMEjDg/mUAN42Ojn5k7dq1xax1amxsnKWqb3J/D4nofzKZzM3j/Irc19eXz2Qym7LZ7AgAMPOriajedZy/FJGvdnV15VpaWoK2trYxv+jQ0NDVAG50zVlsrb2gRCjGh10TADz88MMnuGAOVdWD1tovODHikh/T3d39OyL6qqrmiIhF5HWpVGohAOzevZtL7oEB0AXgQ5lM5p6+vr5wAjfpCQAqnYX4KADkcrkHVPUx19aG4eHhhcWml5eXzyKile74W6y1691/P+qeQ0JVFx/p29rS0hIAYFUtrdoRA8Dub2OWlRPY8dswAEokEhcw80lOFO80xnzeiVHRn2y2bNkyMjIy8iUAf6CCGQ1vHR1150LpdPqNrtNaJiL7wzBcG0XRo0SUZOZLmfmTLvFZGxsbTwqC4KvMfD4RibW2L4qidap6wBjTTERfWrFixXkAtKGhYa6qfpyIFllrf2qt/SyALcx8WRRFbznCNr6BmZcAqGTmRcaYN0zSR9BhfoqEAEattZGqDsRiMcXkqSOY5G+HO8ehtjuaYzAANDQ0pInoX52o/KC/v//mIz2eMSYiomERyYnI0FHcs8nmorSpqWklEX2NmVepai6Kog1hGN4PIDTGnE9EVy1fvnyGG7zMiMfjnzHGvBlAZRRFj+Tz+V5V3WWMqWPmT4Vh+HYUypadysxfDoLgdQBiURQ9lM/ne4lo1BhzFhF9wVVeKU0RoiiK3qWqbwRQBuCH69evf6AoVlza8OHh4ZMBrHajp8dcZzrWEXd0dIiq/l5Vd7ph7VnpdHrBZP5Cd5ycql5933337S/pnBTAMgBznHA97KwIGucvlpLJL1x44YUJZm5i5riqDgP4iYvU087Ozqi9vb3oF5W+vr68iPxGRAaMMQEzN6VSqRpn6U1oNcTj8WYA85xgdScSiTsn8XeStfZXRPSgu856Z+mMt5AiAD/KZDJP4qkyTTLuHi3iggICwBMA0NfXtx/AOi2YD7OZub7kmKcQ0WmqChFZx8y7nVBvBhAxM5W05bCd/cyZM9W5Y3W8/9v9rdQfXtpuBSCdnZ3R6tWra621q53IjBLRTT09PXvdNRf9ydYNMPap6k/ctXmJOcqRrvMszFRVG0XRFlX9SBiG5wL4SxG5wT2Xc4noZPe+vJuIVrj8s/8Xi8UuiqLoAhH5RBRFjxtjZhpj3j9//vwkMy8HcKqqZkXk45lM5hNE9KXi2KWuri5+qLaddtppswA0u/MW3XTNzlU03kLXw/wAALLZ7BMi8ncA/k5Vr3KDnEPNKY0/Bh3uHIdp0+GOUZpnWUzojgO4UUT+Pp/Pf2Hjxo2jJf3HZOcSANrT03MPM78PwF8z83dKrKPD3TOa5HogIlPctMEAEbWr6oVRFF0I4BsiYomoORaLnQMAsVjsNQD+QlVDVf2OtfYNQ0ND54vI31hrs8xcwczvTqfTC1yifUxEcgC+GATB64aGhs4H8Blr7QgRUoC8urQ9jY2NKwG8j5kDVe0YHR29prTtwbiGn8HMS93vupxFM74T/QOADIDXAEiLSBrAkxOYlMX/3s7MGyeYZ1qqqjXOMlibz+d3TnJjxzrFPXv2zCzJvdlJRAeWLVtWG4Yhx2KxsTaGYcjJZNIS0UEi2gOgWkQWBUEwE0D/ZBaSqp5ijKlyv14Xj8f3TdAmBaC9vb1PptPpR4mogYgqiOg4AEgmk1piIYaqmsUzc5rGwsqJaCEzQ1V3AdhVco7bXWdSISKrW1pavt/Z2Rkx82pVTapqRER3ZTKZ0J1vr6puZ+aFqnpcfX19xSEKrR5ThoaGqo0xJ7pr3iMia/HM3KPS+73OtXe6iMAY4+XmyCbJAUD6+/u/V1tb+zgRwXkVAOBAU1PT90TkDURUBWBxfX39VgCvcikFvxwaGvqPvr6+Qbf9N5uamqap6qdVtXHGjBmNAKYTUUJV72fmbW6O7z5r7SCAqfF4vAbA7gm+9TF3k3N3HyCiO621K5n5VFVtAbDJzYHalStXJq21LQCmiUjWzVOkAASqut8Yc3NPT88jRQt+cHAwUNWDRBQ0NDQsYuazjTFDuVzu9xs2bNhV2p5UKrWamZeo6paKioq7Ozs7cw0NDXONMRcCmO8GbyPW2s5sNpspvqP19fUVZWVlF6lqPIqiO2Kx2Mmq2iwiN2Wz2ftcwd9XWmsriEhFZF0ikbitNPUllUrFmPks59Z+XFWjRCKxNJ1O7wDQxMzEzL/p6urat2LFipVEtAxAjzFmv6q+UUSeGBwc/I21FiiEm8ZKxa65uXmWiJwrIouJyBDRYBRF91RXV/cU8wknemcymcwtLiJ5/tDQ0I3FaYNUKvU9IvoLIjpBVU9wg51WY4yx1t4DoL23t/dJd6yfpVKpchH5OoB6Inplb2/v1U1NTe+Moug0a+1NmUzmgLMQv2OMeROA01Go6sIl81L/aIw53lr7R1X9sjNUxgYrQfFmnnzyyVUAXkdEbK3NAdjU3Nx8IoCgWFpHRCifz4fGmCdFRJg5CeBVS5Ys+bUbBfAEI49cEATPiLpQ1bISQXxiw4YNw4cY1Rdzb2oBzHDWxBwA/xuLxXLxePxpAhOPx+GqCpQDmK2FHWYAqD7UF8/MNc6qAzNv7uzsjNra2nhcMmzxOoSIthfzciaKFHMv7shkI5hYLDY3iqKpTpS3qeq+4t9GRkZ6k8nkk8x8ChE153K5aXV1dftV9QxmJpcPtaa4fT6f7w+C4EkAC1W1WlXnA3j4T+Frj8fj8WK5IQBD8Xj8yUNF2cTj8SEXtDLdu+yOHvetFYWIWlpaTGdnZ6SqFaoaENGotXYwFoudBGCW+xZ+0dfXN9ja2mpcsrm11nYy81Zmnq+qpxpj9rhvpXpwcNAUPnmpch6JvDEmf4g5ihgRrTbGVEZRlGHmzxLRVUEQnJvP51enUqnrOzo6RtyJawB8QlVXEFEPgIYgCKa4v0Wqemk6nf5oJpO5Z8eOHcnKysqPMfOrrbXvD4JgPYBPquqUeDz+bwC+VjIRP1tV/5OImlT1i52dnb9Lp9ONAD5HRGcyc8y5+kFEW1Op1Ff37Nnz5ccff3y0oqJiehiGnwMwlZl/7NJSjmPmJxobG6eo6tcBnOr6FohIfxRFHalU6pPZbHZ7fX39TBH5ZyK6lIhmFuf1rLVbAdwHoFlE1Fp7PoB9zPx2Zn6viNwmIhoEwYWqekNZWVmGiD5HRCdaa18HYAcAaWhoSIvIvwM40xhTUbwOY8y2wcHBq1Op1Gedt2jCIIJsNvuHkudlAFhjTK2IVAKIrLUHly1bNhfAYtcH/iabzW4pmT4RAHer6oNBEKwMw/AUANTd3b0ewPqS44oxpoyI4swgESqNzL2cmS8SESGiASJ6fWNj45IwDH+7bt263cU5pGKeyqlEtNL59RnAO0TkFyLy0yiKfhZF0c9E5EZjzC+I6HXuJVciOq+2tvY4AJgkrJoOM+IDEYVH0mkyc8KJDIiozBhzXBAEpxhjTh7/EwTBUmPMIiJKMDMR0e4oig4cgVukOIofcu6zSUMXiyV0SlxYmMBtN5mvGmEYzieime53W5PJ5N7iBmVlZXsBrHHHnmetXVFRUXEigCXuZexJJpPbSu7NAQBPOIGcXlZWdvwhnskxxVmYxcGF7e/vHz1iP5R32z1bxnJVOjs7o8bGxtkA3mGMCVT1sSiKeuEiOJ3bei8A6ujoGHO/EtF2ANuMMcTM0+LxeFZV96vqWZWVlW9sbGw8iYjewMwJIto4SYdHADQIguNU9QIRAYCu7u7uLgDrrbUgole6udKxga2qVjBzFRGdQ0SPqepXrLU/JqKcm9v6+JIlSxLGGAVQzswJZq4YGhp6SFXXBkEwhYhedf7551eUtOeVAFaoal5E7kylUrMA/LdLG9ljrf2/KIq+qKqdri5j+4wZM97ughBYVauYuZqILgdwnKpuYGaLQsrKqaq6IYqi/7LW3gigkoheIyIn1tXVxROJxN8HQfAhIpppre211n7TWtsBIM7MFzLzFLdP0R1QwcyGiC5g5guttXuI6MEgCMRFNyaKFlIqlTrdGPMVZr4AQCQiv7XW3uDaN5eI/hHAR51LVQ/3vgCwztq5jJlnAdjJzJ1BEBznvElAIUpXXa3KokGxnYh2uaCYOS0tLYkSIUKJG/USIjpBRIdVaR0KuaZnEtEHiShOROw8S/+kqtcEQfC/qVTqlOIcUtHFdJEzr+Bu4nEo5LqcQkQnF3+YealbqyZwteAWATgPAI4grHqyDq3a5RYdSsCgqgcB7HMKvtNa+5UwDP8+DMNPhGH48fE/URR9QlX/KYqif1DVj1RWVj7uRmGTiYeU/Pdc9wFPlkuhIpJ0HeqzzRmYo6rFe/7E3Xffvac4Z+Z85fc4gakmorS1ttFZhgDQ3dnZWax0QdlsdgBAsZpFDYDZhxHUY0YURQKgGOWYjMfjs45gN++ne47jgOK/ixYtKhORj6rqa6y1EYD/27Bhwy5mnkNESSLaG0VR//h3VFVHVDXvvidz9913bwLwC2PMNGb+CoCbiOit1tpdAH56qIGlqq4koqUiMqyqt7ngottEZICZj2Pm5nHfduQGcXeKyFu6u7s/pKqXA/gf5w1ZWl5evqi6utoCEFVVETF9fX2DxphbrbWjqpreu3dvM1xAFoCzYrFYuare7dzGf2OMaYqi6EEielsmk3lnJpP5GBH9BYAvuwHuexsbG2eLSOQGmIpCJZkPWmvfLCL3q+oSVbVEdEcmk/moqr6Vmf9aRC7ft29fd3l5+TJVvdzdx2uI6NKenp6/zefz71TVd4rIo27wHpUMxIrnygH4hqq+XkT+OwzDXLG4MDMLABhj3mKMOcNau1tE/klV3zI8PPxuZr5UVX/khO1vksnk8kP0oaWlxIiI3gngLa5dP8tmsw8Q0TQA5W5+vh8A3AAGro8J3RwxAGB0dHT8VISmUqm3A/gwEcWIcBMzd9bX11cw8weMMYvc3FSPqn5fRLqIyBpjXs/MVy5fvnxGAJd7xMznMjNba3OqepMxZpsz/50V/4yO+3gArzLGBCJy0cqVK7/rQgGPyBfu5kyGAVQR0dIwDCuKN2GyfYaHh/tdThFcjufPstnsHUfhlqKiNTP+mlybNolIWLiZdOJEJXiKx3CleE501oqo6h7naqPy8nIcynJqa2srivcCZi53bdlZEo1SnNN6QFW3G2PmRFG0gohONMaUWWv3EdF9eKoALXV0dFhV3aqqMMaUW2tP+JMN1ZmHiGizqs5V1RpmXoxCmOuEWGvnuerihxyAeA4f5DB//vzk9OnTP+Emwo0bcX6/6D51gTVlAOITWbYl83eBe5afEpEBAGcDKFPVuwB8q6en5/YJXOoEQJ0gvtrl6W1g5js6OjpsXV3d7RUVFXc5S+L1q1atuv6ee+45mEgkKAxDdt6Dm7LZ7EMtLS1BZ2fncCqVulNV309ENYlEYsHAwMDmZDJJrhMtDp5/Z6190BizHMArAPwul8vVEdHZURRZALfX1NTsHxoautCJ26PMrOl0ugWFNIwhEXmSiAYALBaR+iAI1osIO/f7d7PZ7FcBYNmyZbVBEGwmonoRuTidTpcBuCmKot8Xc7imT5++zEXUPQHg85lM5mEAxvUdN6XT6WVurq50EKYuCKhLRD7tcoGwfPnyGcXiwqoa1dfXV6hqyuXrdWQymf8pcYf3NTU1fVpVm4hoMRGlAHQfYtoDALBixYr3APg3Y0yVtfZWY8wX3BREHsCo65PLgEI1f+fiLZ4zmCxAJZVKvd2l4cxU1QyR+eyaNWsGXJmw81w/+X/M/KlcLre/vLy81lrbLiLvAPCqWCy2gp1Pf7Wq1rm5jPuiKPr77u7uD2Yymff39PSM//lAJpO5gog+TkRPuMacGobhiqO0EtYB2O/2aUwkEqeP65BLq0EXQ8B3AXjQtXM2gFWuQ+Zx+xVLlxzGfVjwXhTnyJi5T1X3uYd/ZllZ2aIJzF0DQJPJZFpVl7ocqm0ANh1pR+LmpAJmXuAEbVRVt4wfzVhrHwHQ6wRrVUmY/QPMXExQk+Iohpm3ishB99HOraurix/CwjtmetTf37/PBW+AmacQ0VklLzCX/As3cr4Ihfw0z3MQo0WLFpXNmjXrE8z8jy745ZcA2ru6uvY5wXmCiA4Q0cxiNXnngiEAxMzTAEy11ha9D+ju7n4sk8l8NAzDi1T1IlV9XSaTudZNsk/IlClTTiai1W6UFxeRD6dSqX8sLy//mKpWuGVVGoeGhpaWfIPk5mK2AyAX0Vmsdm8BsBOIZ9DV1bURwO/cd3Ge68TTRHSyqm42xtyUTCYNCsWGiZleA8jtzLiTCLcS6T3G0BeYqdp5H6aMjIwUE/mBQkFjamlpCVzay39ba7sAzGHmvyGiXxDRz9Pp9CdPP/30Ka7NSkSPquqTeKo+J7e1tbGqrnOWKJcMUItRpg9ns9ntzkNE4+egE4lEmapWuiT4TIl3gQqfG+8A8ICbr552mKkITaVS72bmq4wxs0QkC+BfShJYdwAYMsYYV9AAdXV1Y2H2qVRqGoAad4+GFixYkC/GDaTT6bcR0WfdcXuZ+cMux5EALDDGTFfVbUEQXN3d3b1lw4YNw11dXVtV9ZsA9gKoBXAyuxtxDjPXug7lzvXr1z95mJEr7dq164+qeqtT8/mqeu5h5k2eRj6ff8SNoomIZqrqh1xghcUzwyHHfpj5DhE54OaF3plKpdKlJVHwVKVpqaurq0yn0+9MpVIfdSGpMpGjruR/MgD6XPtPEJH3uPtT2qbo9NNPnwLg3W6UT0R0tzFmI/BUlN3hSKVStSgkvoKI9hpjnhynlLxu3brdqrrWzevNIKI57mVY5zK4x0cubiei3e4ZHFdZWTnz+Q5oSKVSxk2yd7rwTwXwFytXrjwTTw+VFwDy2GOPnUNEbyixlL2FdPTokiVLEjNnzvwEM/8DEZWJyM+DIPhgJpPZVBR/EXlMVfcxcwxAIwplXTSVShnXIS4joiXW2gFjzGMlnZ1dv3791mw2+8eSeaPJfa/GvMq5iMkYsyIWi7XH4/HPxmKx/wiC4GwqMD0Wi70OgI6MjEw2n1ys2nHYeWdV/aWz5NLGmPNVtZhnePfChQsf2b17t0Ehh0kB2qAq3xLRb6vKd0T02yL6DRH7VQDfiCJ+yBgTFI/v5tu0mPaQzWZvHRkZuVhE/lJEvugsrlOJqC2RSLzWuR/JWjvbBXpJUTTa29vFRQbHxn+LTpDyAFBZWTmh27+8vNy6NdvIzTerc1EWRS+pqvPcPZs06MR9q+9x9TRnRlHUo6p/l8lkeorb5HK5x1V1n6oqMzfOnz8/6frRWNGNSkQnumoujxf73VQq1QrgC8aY2SLSKyJXdHV1/aG4wGiJCOestQfcwCiGQvrMflUN3Zx6eeBGFWcTkTpf8R3FEcrEHXihs3z88cdz06dPv0dELjfGlKnq2Q0NDd/u7e3dNj7qbYL9acOGDUOpVOo7IrKamWtF5LVVVVWfbWho+B9r7R/7+/vt9OnTK12h19MBPLR27do7BwcHb0smk7cD+CsiOoGIvphKpT7PzGtEZKCyslJyuVyNtfZ0Fzb9OiIiFzBw9USdIPOIAkBPT8/edDr9PQDNbmHCdwIYXLVq1dWjo6Pb3eYLmfkKABc7k3u3iPzQlc9BZWWlDg0NHXZ0GwTBFGvtca49B0rmf8a/tGtFZB8RTXGdzGDJSOlpPlwR2eWOBTdImI7CWlaTftjPFfchURRFvw+C4HYieg0zL46i6PPLly+/ylp778DAwMjMmTMr3HIa/+zqG/45LUv+orKM6uvrKxKJxD+qalGMfsPM/7xmzZonU6lU+c6dO/WEE04IBwcHN7rSVycBuCSVSv0um83ekc1mpbGx8VQAlzNzQkT63GCsdK6BDvO+jEXnGmNewcyxKIp2i8jjxQ7IVeEQVV0YBMFsa+0rmpqaqgt9t31OFTpisdgGa223m7++QlVPEpFQVX/l3IVReXn5BlVdrqqWWb7e07NufclAqgmg2pGR4UxfX9/+ZcuWLQqC4GmDJCfeMRcosSSXy3X09fXd2NDQ8A0i+iEzp6Moaiai34rIUGEiX97e0tLyxWIYdiqVOkFVLzPGGBEJj+adt9YGM2fOPLh58+bHmPlMa21rOp3+XSaT6ens7JS6urp4GIYXM/PpqjqEp5aqedpA1YXOv4OI/oOIZkRR1Gut/Yd169ZliytHAwiz2ez+dDp9m4ikieg1c+fOfdOWLVt+0NfXl0+lUnOI6N1EtEBEtjPzvQCQTqfPI6JPu2CO+1T149ls9t5UKlW+a9cuBjDoAsTybgD/lwAe6ujoyLvIzIsBTFPVUWPMHwNVPZOIljg32MMolKI5ok6LiO4moj4AywGkgyBYAWCbiJB7uIcqLEj9/f0319TUfEFE/sUlWf2dMebsIAiy06dPz6NQi265MWaBqt6zbNmy16xfv/5AOp3+oqqe5pL/znQ5Td1EtHN4eNi60VqzMWaaK3uxGePWbyomdhZ96cVf5/P5n8bj8UYi+gAR1arqP+Xz+QtcEiy5JNjlrlCpZeavVVVVjS+NcthikCJSA2Ce264/n89vnWSuLQNgKxHVut/tIqKuiZ7R6Ojo1ng8vtsdc461dmqp1VpyzRSG4aEmPg83mT523uIoct26dbtXrFjxWVVdYow5GYUSJd8xxtw7Y8aMvao6A8BZzDzFvaCR81XLBO+V4tgV5nzJiVIikbgMwEddzlDezQ9d0djYmBARnTVrFgYHB3+ZzWZ/lk6nr7HWnsPMJ4rI11Kp1K+JaBiF5NlVUgipur67u/sxHN06VQRAKysr0yLS4OYgfhhF0edEJM7Maq3lZDI5bK39GxH5F1U9TUSajTFr3DyunWAApiJiAdiSkbW4oAJ1c7Dc3t6+P51O30hErySiRlcxZY0xpgsA+vr68o2NjT9U1YuYOS0SfCaVSv3CGLNHRGYCeBuApRUVFf8B4LOuOosFULqCtIjIacaYa5l5cXl5+erGxsa7VHWKqhYX1DygqvcQ0S+Z+c0i8omhoaEF6XR6rYuWexMRneUGYLZkHqx4TRO951IQUeaOjg7b2Nh4fRRFFzJzSkS+mU6nf0xEu1Q1DaCVmWPW2huNMWsmekaDg4PnEFE7EU0XkYiZI2a+tLGx8XLXruJc4TettT8xxrQy8wki8p+pVOoMl5O2SlXPd33JTRUVFfesWLEiBeDzKCzPE7ncyL9qbGy8FIAMDw8nGhsbHwFwvareY4w5W0SuSKVS8wE8ycwLVPUNQRCUWWvvtNZ2B0R0BjOXFScLM5nMniMIEhAAlMlkNjU2Nt4DYIWbIDvBjV6siCSYmaMoMmEY6kRW0saNG0dXrlz5xSiKREQ+yMyzjTFLASwtTrY6P/MQgM4wDIfdee9dsWLF+5i5nYiajTFTiejCcQEKsNbm3OT/ZzKZzF3F63LZyXFmwyKASLLoH6cNGzYM1dXVXekSa9/hVmFthstAd29p0ff9VWvt191oqLSDD4iIVdVMFg7u7s90N0rc6nzVzyCTyWxNpVLrieh0N2q6f8+ePU9MZnWm0+kniYhdAdxkyf0YAhAYY1hE+kdGRqJx96vovz/cIIQn2E4B0Nq1a+9Kp9MfEJH/BJAKgmA2Eb2x9L5Za9cR0c8AvI2Za0QkVrqEvAgLkcZdgA0lEgkvTCWdSyqViqlqUywWq3T5NAkXOn1O6cZhGO4D8DNVvZmZP6+qHzfGLCWipSXfxyiA/xsdHf3Ws3EbtrW18a9+9asL4vH4vHw+v19Vf9bb27tt/IbpdPpmEfmbeDw+d3R09ILR0dG+WCxWHgSBCcMwNs4qiLlq9TEiKk6gVwRBYPL5fNyJTTEPsBPAZmPMYrfvTd3d3VuL3p3y8vLbh4aG/l1VP+ESYy+01lrjOhdr7WZVfdz1WSwi1UEQGFUdm7gPgmCXqvYAWBwEwd9aa/+WmeEGug8y86+6u7v3NDQ0/KcxZhYRnWOM+YB7NnDurc3GmONUtaIk7Dvprik5PtAEQJW7NwYA9u/ff2tNTU27tfYfjTENzNwgIgiCAGEYqrX2jjAM/3P9+vUDk/TdpwdBMNe5/gMn4I3FbzIIAuRyuRoA3+zt7V3b2Nh4lbX235l5XiwW+7tibqarZ3eTtfaznZ2dUTqdfgUzL3dh4IEL5W4oCXbC6OjoNmPMF/L5/Kdd3uFp8Xj8vaV9QhRFD6rqf/b29j4eoFARoEFVt4dh+OOjfitVr7HWLnUrnPYBQH9//56qqqrbrLUBEd0UhuHOCUZdCoC6urpGWlpaPj84OHiviLxRRJajELacUNV+InoSwC8OHjz4s4cffjhf7PjXrl37u9NPP/2ReDzeKiJnE9EMANOIKO98y9uZ+XaXaf3EODfEw6p6axTZZhG6OZvN7isV2r6+vn1Lliz5RG1t7e9E5E0icjwKCbkRM+91BQF/vHbt2jsxbmXWzs5Om06nb4miqJaIeowxE7rigiDYGkXRT1V1jqpeP5E/3bVXjDHfs9ae6GL4v/3444/nDjGK/am19mRVHRCRTSUvx+9V9VZr7VxmLmZrF/NSoKq/s9amVHWPMaav6LIo7QxV9ZdRFC0SkU2uVFHpNuoGC7ctX7788SAILrPWrgIwE4XcsV1ElBWR7x48eHDzlClTKqMoei2A28MwLGZrI5fLPVhWVnabtbZBRG69++67B461m/HPmcWLF8umTZu6oiiaVWJFTzT/kHHzH2FdXd0Xy8vLH7HWvgnAfNcp7hWRW8IwvK4kW16PRhxvvPHG8lgstj+fz9+iqvdv2bKlpyT4Z6yY5o4dO+6fPXv2NVEULQfQH4vFEkT0a2vt2HvkJs8hIluMMTe4+Z8dbk72jjAMD6KQ6I1ioM7+/fs3Tpky5evW2nNVdV8QBDeXnBednZ1Ra2vrVzdt2rRORC5FYQmWcleJ/j5m/pHLl4IxZkhEfmqtrRaRPcXr7Onp2ZFKpT7oAhPOIaIprlL9RhH5jltwknt7ezc0NTW921r7Dud1qnRuvDtU9X5r7WUAAmvtXvfMunO53GwiypZ6GsrKynIi8vMwDOeJyDYA2LhxY9ja2vqNTZs2rbPWvk1V6wDEwjDsV9Xb8/n8D++7774tkxkSItIXhuEvXFkxiIgWLTNX3zChqncU34Genp5rmpqatllrLxGR450lPgjgD8z83Uwms8Xt+5CI/NjlTKkT4bH5fyIKRGRTeXm5dnV1/a6pqemtInK505sEgBFVXWutvXbdunXrARAB4FQqdRIzH+jp6dnxbD6ShoaGudbaxIYNGzYXb8iSJUuqa2pqFhljHu/u7h443Ms9JuWnnz6lrKxsLjOXWWt3ZTKZ7ZNE+JTuF2toaJjBzPOttaOxWGxnT0/PTjyzFlXpZPx0EZl78ODBh92kPE22fSqVmq6qi4goH4vFthajmCY79vz585Nz5sxZLCI7s9nsnkN0LjU1NTUVvb292w/XGdTX1x+fTCaDklVwDxVoMCefz+dKOhoAwMqVK+dZayt6enoeneB8prGx8QQiGj5Eyft4Q0PDCWEY7rv//vt3Hu55Ov/0QgDVYRhudmVe4DqgylgstiiXyz3x8MMPHxx3rTPj8fjM4eHhR0qqo/+5wG6it4mIlmcymW/hRVSZur6+fiYRxcIw3D1B5fmXNEuWLKlOJpPVyWRy4DB90oQsWrSorLa2dhoR5V1lgQnfe5cSMkVV95eUajqWgUTTiSgZBMGecascHHNOP/30KcxcHgTB/pLK/c/mfRnbZ9myZbXMXDM8PLxv/Lc/0U7PxpVwLNwRh6pae7jqvDjK/Y6mTc/HsV+Ie/yndi/Rs3jOLwW4OGmeTqff+zw+vyOtlv1cvp9j+Y7SUewz2TUc6rhH+60ei/t0NMc8mnt9NO040uMebaXwoz3/kRz/sO0fn+T0bEZJOsn+h4vSwSR/pwlUWA+zH02i3HoEH4geYZvGt0eP8ON7Lm043D0+2uMe7hh0jNo82XM50vfjubyPLxf0WW5Lz/IYz7U9ehT7PJttj+Z9fLbnmKha+bM5z7O9l8/l+Pos2/Bs79mzOmZwjF5MPQY34GhesGO5z5Fu+3wcW/8EHdBz7TSORTuO9v3wQvTiEDJ/7c//d/1if4b6pzwm++/T4/F4PC8GvCB5PB6PxwuSx+PxeDxekDwej8fjBcnj8Xg8Hi9IHo/H4/GC5PF4PB6PFySPx+PxeEHyeDwej8cLksfj8Xi8IHk8Ho/H4wXJ4/F4PF6QPB6Px+PxguTxeDweL0gej8fj8XhB8ng8Ho8XJI/H4/F4vCB5PB6P5yXB/wc3S9bfzTIiWwAAAABJRU5ErkJggg==" alt="Logo oficial ArcelorMittal" width="120" height="30" />
         <div>
-          <div class="brand-title">Cockpit v5 · Gestão de Terceirizadas — Complexo Vega</div>
+          <div class="brand-title">Cockpit v6 (12 Empresas) · Gestão de Terceirizadas — Complexo Vega</div>
           <div class="brand-sub">BR-280, km 11 · Morro Grande · São Francisco do Sul/SC</div>
         </div>
         <div class="coil-strip-mini" aria-hidden="true">
@@ -475,7 +508,7 @@
     <div class="notice-bar" role="note">
       <div>
         <strong>Aviso de Transparência &amp; Sigilo Industrial (#55 / #58):</strong>
-        Apenas <strong>5 empresas/frentes</strong> listadas abaixo possuem vínculo público verificado em diretórios oficiais no endereço <strong>BR-280, km 11 (Morro Grande, SFS)</strong> ou comunicados públicos da Unidade Vega. As demais <strong>7 frentes</strong> são <strong>Slots Exemplo Editáveis (#55)</strong> para preenchimento interno pelo gestor. <strong>Todos os números</strong> (bobinas, avarias, perdas, gastos, headcount e tendências) são <strong>premissas ilustrativas 100% editáveis</strong> e não representam medições reais nem contratos da planta.
+        Todas as <strong>12 empresas terceirizadas/corredor + Sankyu (13 fontes públicas verificadas)</strong> possuem vínculo público em diretórios oficiais no polo BR-280 / Rod. Olívio Nóbrega (SFS/SC). <strong>Todos os números</strong> (bobinas, avarias, perdas, gastos, headcount e tendências) são <strong>premissas ilustrativas 100% editáveis</strong> e não representam medições reais nem contratos da planta.
       </div>
       <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
         <button class="btn btn-ok btn-sm" id="btnSaveAll" type="button">Salvar alterações</button>
@@ -489,8 +522,8 @@
         <img class="drone-img" src="https://cdn.prod.website-files.com/653ed7060b01292cd4518d0e/6599e72ea5a2f97fb611a5d5_aerea-1-scaled.jpg" alt="Vista aérea institucional da Unidade ArcelorMittal Vega em São Francisco do Sul com céu e nuvens" width="1200" height="675" />
         <div class="scrim"></div>
         <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
-          <span class="pill pill-accent">Cockpit v5 · Terceirizadas &amp; Custo-Benefício</span>
-          <span class="pill pill-info">5 Fontes Públicas + 7 Slots Editáveis (#55)</span>
+          <span class="pill pill-accent">Cockpit v6 (12 Empresas) · Terceirizadas &amp; Custo-Benefício</span>
+          <span class="pill pill-info">12 Empresas Verificadas + Sankyu (Fontes Públicas)</span>
         </div>
         <h1>Controle Executivo de Terceirizadas, Bobinas, Perdas &amp; Decisão de Automação</h1>
         <p>Monitore expedição, embalagem, avarias, perdas, acuracidade no pátio, gasto mensal e headcount por prestadora — com alertas automáticos de limiar, ranking 0–100 e simulador Manter vs. Internalizar com Automação &amp; Inteligência Artificial Especializada.</p>
@@ -554,7 +587,7 @@
     </section>
 
     <!-- NAVEGAÇÃO POR ABAS -->
-    <nav class="tabs-nav" aria-label="Módulos do Cockpit v5">
+    <nav class="tabs-nav" aria-label="Módulos do Cockpit v6 (12 Empresas)">
       <button class="tab-btn active" data-tab="painel" type="button">1. Alertas &amp; Ranking <span class="tab-badge mono" id="badgeRanking">12</span></button>
       <button class="tab-btn" data-tab="terceirizadas" type="button">2. Painel por Terceirizada <span class="tab-badge mono" id="badgeSelected">Sankyu</span></button>
       <button class="tab-btn" data-tab="simulador" type="button">3. Manter × Automação &amp; IA <span class="tab-badge mono" id="badgeVerdict">—</span></button>
@@ -1089,7 +1122,14 @@
     </section>
   </main>
 
-  <footer>
+  <section id="vega12Directory" style="max-width:1280px;margin:24px auto;padding:18px;border-radius:16px;background:rgba(15,23,42,0.86);border:1px solid rgba(148,163,184,0.2);position:relative;z-index:2;color:#f1f5f9">
+    <h2 style="margin:0 0 8px;font-size:16px">Diretório Completo · 12 Empresas do Ecossistema Vega (Sites &amp; Cockpits)</h2>
+    <p style="margin:0 0 12px;font-size:12px;color:#94a3b8">Acesso rápido às prévias refinadas (todas com dados ilustrativos de exemplo).</p>
+    <div style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));font-size:12px">
+      <div style="padding:10px;border-radius:10px;background:rgba(30,41,59,0.7);border:1px solid rgba(148,163,184,0.16);display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>1. CRC do Sul</strong><span><a href="../crc-do-sul/" style="color:#38bdf8;text-decoration:none;font-weight:700">Site</a> · <a href="../cockpit-crc-do-sul/" style="color:#f59e0b;text-decoration:none;font-weight:700">Cockpit</a></span></div><div style="padding:10px;border-radius:10px;background:rgba(30,41,59,0.7);border:1px solid rgba(148,163,184,0.16);display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>2. DOX Brasil</strong><span><a href="../dox-brasil/" style="color:#38bdf8;text-decoration:none;font-weight:700">Site</a> · <a href="../cockpit-dox-brasil/" style="color:#f59e0b;text-decoration:none;font-weight:700">Cockpit</a></span></div><div style="padding:10px;border-radius:10px;background:rgba(30,41,59,0.7);border:1px solid rgba(148,163,184,0.16);display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>3. Transporte Excelsior</strong><span><a href="../transporte-excelsior/" style="color:#38bdf8;text-decoration:none;font-weight:700">Site</a> · <a href="../cockpit-transporte-excelsior/" style="color:#f59e0b;text-decoration:none;font-weight:700">Cockpit</a></span></div><div style="padding:10px;border-radius:10px;background:rgba(30,41,59,0.7);border:1px solid rgba(148,163,184,0.16);display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>4. TM Terra Mar</strong><span><a href="../tm-terra-mar/" style="color:#38bdf8;text-decoration:none;font-weight:700">Site</a> · <a href="../cockpit-tm-terra-mar/" style="color:#f59e0b;text-decoration:none;font-weight:700">Cockpit</a></span></div><div style="padding:10px;border-radius:10px;background:rgba(30,41,59,0.7);border:1px solid rgba(148,163,184,0.16);display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>5. Veolia / CLE Brasil</strong><span><a href="../veolia-cle-brasil/" style="color:#38bdf8;text-decoration:none;font-weight:700">Site</a> · <a href="../cockpit-veolia-cle-brasil/" style="color:#f59e0b;text-decoration:none;font-weight:700">Cockpit</a></span></div><div style="padding:10px;border-radius:10px;background:rgba(30,41,59,0.7);border:1px solid rgba(148,163,184,0.16);display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>6. GRSA | Compass</strong><span><a href="../grsa-compass/" style="color:#38bdf8;text-decoration:none;font-weight:700">Site</a> · <a href="../cockpit-grsa-compass/" style="color:#f59e0b;text-decoration:none;font-weight:700">Cockpit</a></span></div><div style="padding:10px;border-radius:10px;background:rgba(30,41,59,0.7);border:1px solid rgba(148,163,184,0.16);display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>7. SMS group Brasil</strong><span><a href="../sms-group-brasil/" style="color:#38bdf8;text-decoration:none;font-weight:700">Site</a> · <a href="../cockpit-sms-group-brasil/" style="color:#f59e0b;text-decoration:none;font-weight:700">Cockpit</a></span></div><div style="padding:10px;border-radius:10px;background:rgba(30,41,59,0.7);border:1px solid rgba(148,163,184,0.16);display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>8. Rumo Malha Sul</strong><span><a href="../rumo-malha-sul/" style="color:#38bdf8;text-decoration:none;font-weight:700">Site</a> · <a href="../cockpit-rumo-malha-sul/" style="color:#f59e0b;text-decoration:none;font-weight:700">Cockpit</a></span></div><div style="padding:10px;border-radius:10px;background:rgba(30,41,59,0.7);border:1px solid rgba(148,163,184,0.16);display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>9. Clamed Farmácia KM 11</strong><span><a href="../clamed-farmacia-km11/" style="color:#38bdf8;text-decoration:none;font-weight:700">Site</a> · <a href="../cockpit-clamed-farmacia-km11/" style="color:#f59e0b;text-decoration:none;font-weight:700">Cockpit</a></span></div><div style="padding:10px;border-radius:10px;background:rgba(30,41,59,0.7);border:1px solid rgba(148,163,184,0.16);display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>10. Norsul (Filial SFS)</strong><span><a href="../norsul-sfs/" style="color:#38bdf8;text-decoration:none;font-weight:700">Site</a> · <a href="../cockpit-norsul-sfs/" style="color:#f59e0b;text-decoration:none;font-weight:700">Cockpit</a></span></div><div style="padding:10px;border-radius:10px;background:rgba(30,41,59,0.7);border:1px solid rgba(148,163,184,0.16);display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>11. SOIN Terminal (Nº 400)</strong><span><a href="../soin-terminal-sfs/" style="color:#38bdf8;text-decoration:none;font-weight:700">Site</a> · <a href="../cockpit-soin-terminal-sfs/" style="color:#f59e0b;text-decoration:none;font-weight:700">Cockpit</a></span></div><div style="padding:10px;border-radius:10px;background:rgba(30,41,59,0.7);border:1px solid rgba(148,163,184,0.16);display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>12. Seatrade Portuária (Nº 61)</strong><span><a href="../seatrade-sfs/" style="color:#38bdf8;text-decoration:none;font-weight:700">Site</a> · <a href="../cockpit-seatrade-sfs/" style="color:#f59e0b;text-decoration:none;font-weight:700">Cockpit</a></span></div>
+    </div>
+  </section>
+<footer>
     <div class="wrap footer-inner">
       <div>© 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida</div>
       <div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;">
@@ -1115,93 +1155,22 @@
   <div class="toast" id="toast" role="status" aria-live="polite">Ação concluída</div>
 
   <script>
-    const STORAGE_KEY = 'propus_cockpit_vega_v5_state';
+    const STORAGE_KEY = 'propus_cockpit_vega_v6_state';
 
     const DEFAULT_PROVIDERS = [
-      {
-        id: 'sankyu', name: 'Sankyu S/A (Filial SFS)', scope: 'Expedição & Movimentação de Bobinas',
-        origin: 'public', sourceLabel: 'Fonte Pública · BR-280 km 11',
-        expedidas: 1850, embaladas: 1820, avariadas: 14, perdidas: 3, certasLocal: 1828, pesoMedio: 20,
-        gastoMensal: 980000, headcount: 115,
-        folhaMensal: 510000, materiaisMensal: 274000
-      },
-      {
-        id: 'veolia', name: 'Veolia / CLE Brasil', scope: 'Utilities & Multisserviços Industriais',
-        origin: 'public', sourceLabel: 'Fonte Pública · BR-280 km 11',
-        expedidas: 1600, embaladas: 1600, avariadas: 9, perdidas: 2, certasLocal: 1586, pesoMedio: 20,
-        gastoMensal: 840000, headcount: 78,
-        folhaMensal: 437000, materiaisMensal: 235000
-      },
-      {
-        id: 'grsa', name: 'GR Serviços e Alimentação (GRSA)', scope: 'Alimentação Industrial / Refeitório',
-        origin: 'public', sourceLabel: 'Fonte Pública · BR-280 km 11',
-        expedidas: 1200, embaladas: 1200, avariadas: 6, perdidas: 1, certasLocal: 1192, pesoMedio: 20,
-        gastoMensal: 460000, headcount: 54,
-        folhaMensal: 248000, materiaisMensal: 124000
-      },
-      {
-        id: 'sms', name: 'SMS group (Suporte de Linha)', scope: 'Engenharia & Assistência Técnica CMC',
-        origin: 'public', sourceLabel: 'Fonte Pública · Comunicado Vega',
-        expedidas: 1420, embaladas: 1405, avariadas: 8, perdidas: 1, certasLocal: 1408, pesoMedio: 20,
-        gastoMensal: 790000, headcount: 34,
-        folhaMensal: 395000, materiaisMensal: 221000
-      },
-      {
-        id: 'ferrovia', name: 'Operação Ferroviária Malha Sul', scope: 'Escoamento Ferroviário SFS ↔ Araucária',
-        origin: 'public', sourceLabel: 'Fonte Pública · ND+ Mai/2025',
-        expedidas: 980, embaladas: 970, avariadas: 11, perdidas: 4, certasLocal: 960, pesoMedio: 20,
-        gastoMensal: 620000, headcount: 28,
-        folhaMensal: 322000, materiaisMensal: 174000
-      },
-      {
-        id: 'slot-embalagem', name: 'Slot #55 · Embalagem & Arqueamento', scope: 'Embalagem, Filme, Aço & Etiquetagem',
-        origin: 'slot', sourceLabel: 'Slot Exemplo Editável (#55)',
-        expedidas: 1540, embaladas: 1525, avariadas: 26, perdidas: 6, certasLocal: 1495, pesoMedio: 20,
-        gastoMensal: 710000, headcount: 68,
-        folhaMensal: 369000, materiaisMensal: 199000
-      },
-      {
-        id: 'slot-patio', name: 'Slot #55 · Movimentação de Pátio', scope: 'Pontes Rolantes, Empilhadeiras & Endereçamento',
-        origin: 'slot', sourceLabel: 'Slot Exemplo Editável (#55)',
-        expedidas: 1380, embaladas: 1360, avariadas: 19, perdidas: 9, certasLocal: 1332, pesoMedio: 20,
-        gastoMensal: 740000, headcount: 62,
-        folhaMensal: 429000, materiaisMensal: 370000
-      },
-      {
-        id: 'slot-rodoviario', name: 'Slot #55 · Transporte Rodoviário', scope: 'Carregamento & Peação de Bobinas BR-280',
-        origin: 'slot', sourceLabel: 'Slot Exemplo Editável (#55)',
-        expedidas: 1720, embaladas: 1705, avariadas: 31, perdidas: 8, certasLocal: 1664, pesoMedio: 20,
-        gastoMensal: 1180000, headcount: 84,
-        folhaMensal: 732000, materiaisMensal: 590000
-      },
-      {
-        id: 'slot-mecanica', name: 'Slot #55 · Manutenção Mecânica', scope: 'Caldeiraria, Rolos & Preventiva de Linha',
-        origin: 'slot', sourceLabel: 'Slot Exemplo Editável (#55)',
-        expedidas: 1100, embaladas: 1100, avariadas: 12, perdidas: 2, certasLocal: 1084, pesoMedio: 20,
-        gastoMensal: 690000, headcount: 48,
-        folhaMensal: 359000, materiaisMensal: 193000
-      },
-      {
-        id: 'slot-eletrica', name: 'Slot #55 · Elétrica & Instrumentação', scope: 'Automação de Campo, Sensores & Painéis',
-        origin: 'slot', sourceLabel: 'Slot Exemplo Editável (#55)',
-        expedidas: 1050, embaladas: 1050, avariadas: 7, perdidas: 2, certasLocal: 1039, pesoMedio: 20,
-        gastoMensal: 580000, headcount: 36,
-        folhaMensal: 302000, materiaisMensal: 162000
-      },
-      {
-        id: 'slot-seguranca', name: 'Slot #55 · Segurança & Portaria SSMA', scope: 'Controle de Acesso, Balança & Ronda',
-        origin: 'slot', sourceLabel: 'Slot Exemplo Editável (#55)',
-        expedidas: 1250, embaladas: 1250, avariadas: 5, perdidas: 2, certasLocal: 1242, pesoMedio: 20,
-        gastoMensal: 430000, headcount: 52,
-        folhaMensal: 224000, materiaisMensal: 120000
-      },
-      {
-        id: 'slot-limpeza', name: 'Slot #55 · Limpeza Industrial', scope: 'Conservação de Galpões, Pátios & Resíduos',
-        origin: 'slot', sourceLabel: 'Slot Exemplo Editável (#55)',
-        expedidas: 960, embaladas: 960, avariadas: 8, perdidas: 3, certasLocal: 946, pesoMedio: 20,
-        gastoMensal: 340000, headcount: 44,
-        folhaMensal: 177000, materiaisMensal: 95000
-      }
+      { id: 'sankyu', name: 'Sankyu S/A (Filial SFS)', scope: 'Expedição & Movimentação de Bobinas', origin: 'public', sourceLabel: 'Fonte Pública · BR-280 km 11', expedidas: 1850, embaladas: 1820, avariadas: 14, perdidas: 3, certasLocal: 1828, pesoMedio: 20, gastoMensal: 980000, headcount: 115, folhaMensal: 510000, materiaisMensal: 274000 },
+      { id: 'crc-do-sul', name: '1. CRC do Sul (Nord Chrome)', scope: 'Oficina de Cilindros CNC, EDT & Cromagem', origin: 'public', sourceLabel: 'Fonte Pública · Cond. Vega do Sul', expedidas: 1320, embaladas: 1310, avariadas: 6, perdidas: 1, certasLocal: 1311, pesoMedio: 18, gastoMensal: 760000, headcount: 62, folhaMensal: 390000, materiaisMensal: 215000 },
+      { id: 'dox-brasil', name: '2. DOX Brasil S.A. (Mestre Aço)', scope: 'Centro de Serviços, Slitter & Chapas de Aço', origin: 'public', sourceLabel: 'Fonte Pública · CEP 89331-183', expedidas: 1940, embaladas: 1925, avariadas: 12, perdidas: 2, certasLocal: 1920, pesoMedio: 21, gastoMensal: 1120000, headcount: 94, folhaMensal: 580000, materiaisMensal: 320000 },
+      { id: 'transporte-excelsior', name: '3. Transporte Excelsior / SL', scope: 'Transporte Rodoviário Siderúrgico BR-280', origin: 'public', sourceLabel: 'Fonte Pública · Corredor Vega', expedidas: 1720, embaladas: 1705, avariadas: 16, perdidas: 3, certasLocal: 1698, pesoMedio: 22, gastoMensal: 1080000, headcount: 84, folhaMensal: 590000, materiaisMensal: 295000 },
+      { id: 'tm-terra-mar', name: '4. T. M. Terra Mar / Trading', scope: 'Transporte, Comex & Logística Retroportuária', origin: 'public', sourceLabel: 'Fonte Pública · BR-280 km 11', expedidas: 1480, embaladas: 1468, avariadas: 11, perdidas: 2, certasLocal: 1462, pesoMedio: 20, gastoMensal: 810000, headcount: 66, folhaMensal: 420000, materiaisMensal: 225000 },
+      { id: 'veolia', name: '5. Veolia / CLE Brasil', scope: 'Utilities, Reúso Hídrico & Multisserviços', origin: 'public', sourceLabel: 'Fonte Pública · BR-280 km 11', expedidas: 1600, embaladas: 1600, avariadas: 9, perdidas: 2, certasLocal: 1586, pesoMedio: 20, gastoMensal: 840000, headcount: 78, folhaMensal: 437000, materiaisMensal: 235000 },
+      { id: 'grsa', name: '6. GRSA | Compass Group', scope: 'Alimentação Industrial / Refeitório 24h', origin: 'public', sourceLabel: 'Fonte Pública · BR-280 km 11', expedidas: 1200, embaladas: 1200, avariadas: 6, perdidas: 1, certasLocal: 1192, pesoMedio: 20, gastoMensal: 460000, headcount: 54, folhaMensal: 248000, materiaisMensal: 124000 },
+      { id: 'sms', name: '7. SMS group do Brasil', scope: 'Engenharia & Assistência Técnica CMC', origin: 'public', sourceLabel: 'Fonte Pública · Projeto Vega CMC', expedidas: 1420, embaladas: 1405, avariadas: 8, perdidas: 1, certasLocal: 1408, pesoMedio: 20, gastoMensal: 790000, headcount: 34, folhaMensal: 395000, materiaisMensal: 221000 },
+      { id: 'ferrovia', name: '8. Rumo Malha Sul', scope: 'Escoamento Ferroviário SFS ↔ Araucária', origin: 'public', sourceLabel: 'Fonte Pública · Corredor SFS-PR', expedidas: 1180, embaladas: 1170, avariadas: 9, perdidas: 2, certasLocal: 1166, pesoMedio: 22, gastoMensal: 640000, headcount: 30, folhaMensal: 332000, materiaisMensal: 178000 },
+      { id: 'clamed', name: '9. Clamed (Farmácia KM 11)', scope: 'Saúde In-Company & Atendimento a Turnos', origin: 'public', sourceLabel: 'Fonte Pública · Rod. Olívio Nóbrega SN', expedidas: 960, embaladas: 960, avariadas: 3, perdidas: 1, certasLocal: 956, pesoMedio: 15, gastoMensal: 310000, headcount: 18, folhaMensal: 162000, materiaisMensal: 94000 },
+      { id: 'norsul', name: '10. Norsul (Filial SFS)', scope: 'Cabotagem & Barcaças Oceânicas de Bobinas', origin: 'public', sourceLabel: 'Fonte Pública · Filial SFS / Porto', expedidas: 1890, embaladas: 1875, avariadas: 10, perdidas: 1, certasLocal: 1874, pesoMedio: 24, gastoMensal: 1150000, headcount: 48, folhaMensal: 540000, materiaisMensal: 360000 },
+      { id: 'soin', name: '11. SOIN Terminal de Cargas', scope: 'Armazéns Gerais & Retroárea (Nº 400)', origin: 'public', sourceLabel: 'Fonte Pública · Rod. Olívio Nóbrega 400', expedidas: 1540, embaladas: 1530, avariadas: 11, perdidas: 2, certasLocal: 1522, pesoMedio: 20, gastoMensal: 720000, headcount: 58, folhaMensal: 375000, materiaisMensal: 205000 },
+      { id: 'seatrade', name: '12. Seatrade Serviços Portuários', scope: 'Agenciamento Marítimo & Escalas (Nº 61)', origin: 'public', sourceLabel: 'Fonte Pública · Rod. Olívio Nóbrega 61', expedidas: 1360, embaladas: 1350, avariadas: 7, perdidas: 1, certasLocal: 1348, pesoMedio: 20, gastoMensal: 610000, headcount: 42, folhaMensal: 315000, materiaisMensal: 168000 }
     ];
 
     let state = {
@@ -1919,5 +1888,276 @@
     renderAll();
   </script>
   <script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
+<script id="propus-vega-motion-v3-js">
+/* propus-vega-motion-v3-js */
+(function(){
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c = document.getElementById('vegaMotionCanvas');
+  if (!c) {
+    c = document.createElement('canvas');
+    c.id = 'vegaMotionCanvas';
+    c.setAttribute('aria-hidden', 'true');
+    document.body.insertBefore(c, document.body.firstChild);
+  }
+  var old = document.getElementById('nicheBgCanvas');
+  if (old && old !== c) old.style.display = 'none';
+
+  var mode = (c.getAttribute('data-mode') || 'steel').toLowerCase();
+  var theme = (c.getAttribute('data-theme') || 'dark').toLowerCase();
+  var accent = c.getAttribute('data-accent') || '#f97316';
+  var accent2 = c.getAttribute('data-accent2') || '#38bdf8';
+  var ctx = c.getContext('2d');
+  if (!ctx) return;
+
+  function hexRgb(hex) {
+    var h = (hex || '#f97316').replace('#','');
+    if (h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+    var n = parseInt(h, 16);
+    if (isNaN(n)) return [249,115,22];
+    return [(n>>16)&255, (n>>8)&255, n&255];
+  }
+  var a1 = hexRgb(accent), a2 = hexRgb(accent2);
+  var isLight = theme === 'light';
+  var alphaScale = isLight ? 0.55 : 1.0;
+
+  var w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), t = 0, raf = 0;
+  function resize() {
+    w = window.innerWidth;
+    h = window.innerHeight;
+    c.width = Math.floor(w * dpr);
+    c.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+
+  // Fine directional thermal sparks / ambient light-motes
+  var motes = [];
+  for (var i = 0; i < 34; i++) {
+    motes.push({
+      x: Math.random(), y: Math.random(),
+      vx: 0.00025 + Math.random() * 0.00065,
+      vy: -0.00015 - Math.random() * 0.00035,
+      len: 8 + Math.random() * 18,
+      r: 0.9 + Math.random() * 1.6,
+      ph: Math.random() * Math.PI * 2,
+      warm: i % 3 !== 0
+    });
+  }
+
+  // Helper: Draw a shaded metallic brushed-steel coil (non-primitive!)
+  function drawShadedCoil(cx, cy, rad, rot, alpha) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    // Soft ambient shadow
+    var sh = ctx.createRadialGradient(0, rad*0.18, rad*0.2, 0, rad*0.18, rad*1.28);
+    sh.addColorStop(0, 'rgba(0,0,0,' + (0.16 * alpha) + ')');
+    sh.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = sh;
+    ctx.beginPath(); ctx.arc(0, rad*0.18, rad*1.28, 0, Math.PI*2); ctx.fill();
+
+    // Brushed metallic body gradient
+    var g = ctx.createRadialGradient(-rad*0.28, -rad*0.28, rad*0.12, 0, 0, rad);
+    g.addColorStop(0, 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.18 * alpha) + ')');
+    g.addColorStop(0.42, 'rgba(148,163,184,' + (0.13 * alpha) + ')');
+    g.addColorStop(0.78, 'rgba(' + a2[0] + ',' + a2[1] + ',' + a2[2] + ',' + (0.11 * alpha) + ')');
+    g.addColorStop(1, 'rgba(15,23,42,' + (0.04 * alpha) + ')');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(0, 0, rad, 0, Math.PI*2); ctx.fill();
+
+    // Concentric fine steel-sheet wrap lines
+    for (var k = 0; k < 7; k++) {
+      var rr = rad * (0.36 + k * 0.095);
+      ctx.strokeStyle = 'rgba(226,232,240,' + ((0.06 + (k%2)*0.04) * alpha) + ')';
+      ctx.lineWidth = k === 6 ? 1.4 : 0.75;
+      ctx.beginPath();
+      ctx.arc(0, 0, rr, rot + k*0.35, rot + k*0.35 + Math.PI * 1.65);
+      ctx.stroke();
+    }
+
+    // Rotating specular light sheen
+    ctx.rotate(rot);
+    var sp = ctx.createLinearGradient(-rad, -rad*0.2, rad, rad*0.2);
+    sp.addColorStop(0, 'rgba(255,255,255,0)');
+    sp.addColorStop(0.5, 'rgba(255,255,255,' + (0.11 * alpha) + ')');
+    sp.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = sp;
+    ctx.beginPath(); ctx.arc(0, 0, rad, -0.35, 0.35); ctx.lineTo(0,0); ctx.closePath(); ctx.fill();
+
+    // Inner mandrel eye
+    ctx.fillStyle = isLight ? 'rgba(245,244,240,' + (0.45 * alpha) + ')' : 'rgba(9,13,20,' + (0.55 * alpha) + ')';
+    ctx.beginPath(); ctx.arc(0, 0, rad * 0.28, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.28 * alpha) + ')';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Helper: Architectural overhead bridge crane beam + trolley + C-hook/tong carrying coil
+  function drawOverheadCrane(yBeam, progress, alpha) {
+    var tx = w * (0.12 + 0.76 * (0.5 + 0.5 * Math.sin(progress)));
+    var sway = Math.sin(progress * 2.2) * 3.5;
+    ctx.save();
+    // Girder beam
+    var bg = ctx.createLinearGradient(0, yBeam, 0, yBeam + 14);
+    bg.addColorStop(0, 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.14 * alpha) + ')');
+    bg.addColorStop(1, 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.03 * alpha) + ')');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, yBeam, w, 12);
+    ctx.strokeStyle = 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.18 * alpha) + ')';
+    ctx.lineWidth = 0.8;
+    ctx.beginPath(); ctx.moveTo(0, yBeam + 12); ctx.lineTo(w, yBeam + 12); ctx.stroke();
+
+    // Trolley carriage
+    ctx.fillStyle = 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + (0.22 * alpha) + ')';
+    ctx.fillRect(tx - 24, yBeam + 10, 48, 9);
+
+    // Twin hoist cables
+    ctx.strokeStyle = 'rgba(203,213,225,' + (0.22 * alpha) + ')';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(tx - 9, yBeam + 19); ctx.lineTo(tx - 7 + sway, yBeam + 68);
+    ctx.moveTo(tx + 9, yBeam + 19); ctx.lineTo(tx + 7 + sway, yBeam + 68);
+    ctx.stroke();
+
+    // Coil-tong crossbar & jaws
+    ctx.fillStyle = 'rgba(245,158,11,' + (0.28 * alpha) + ')';
+    ctx.fillRect(tx - 26 + sway, yBeam + 68, 52, 7);
+    ctx.fillRect(tx - 26 + sway, yBeam + 75, 5, 22);
+    ctx.fillRect(tx + 21 + sway, yBeam + 75, 5, 22);
+
+    // Suspended shaded mini-coil
+    drawShadedCoil(tx + sway, yBeam + 90, 17, progress * 1.4, alpha * 0.9);
+    ctx.restore();
+  }
+
+  // Helper: Subtle perspective industrial flow lines (highway / rail / rolling strip)
+  function drawFlowRibbon(yBase, amp, freq, col, alpha) {
+    ctx.save();
+    ctx.beginPath();
+    for (var x = 0; x <= w; x += 24) {
+      var y = yBase + Math.sin(x * freq + t * 0.85) * amp + Math.cos(x * freq * 0.5 - t * 0.4) * (amp * 0.45);
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    var lg = ctx.createLinearGradient(0, yBase - amp, w, yBase + amp);
+    lg.addColorStop(0, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0)');
+    lg.addColorStop(0.5, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (0.16 * alpha) + ')');
+    lg.addColorStop(1, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0)');
+    ctx.strokeStyle = lg;
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Helper: Subtle perspective flatbed truck / barge / wagon silhouette
+  function drawCarrier(xPos, yPos, kind, alpha) {
+    ctx.save();
+    ctx.translate(xPos, yPos);
+    ctx.fillStyle = 'rgba(' + a2[0] + ',' + a2[1] + ',' + a2[2] + ',' + (0.11 * alpha) + ')';
+    ctx.strokeStyle = 'rgba(' + a2[0] + ',' + a2[1] + ',' + a2[2] + ',' + (0.20 * alpha) + ')';
+    ctx.lineWidth = 1;
+    if (kind === 'barge') {
+      ctx.beginPath();
+      ctx.moveTo(-78, 0); ctx.lineTo(66, 0); ctx.lineTo(84, -14); ctx.lineTo(-70, -14); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      drawShadedCoil(-30, -24, 13, t * 0.3, alpha * 0.85);
+      drawShadedCoil(5, -24, 13, -t * 0.25, alpha * 0.85);
+      drawShadedCoil(40, -24, 13, t * 0.2, alpha * 0.85);
+    } else if (kind === 'truck') {
+      ctx.fillRect(-75, -10, 108, 7);
+      ctx.fillRect(36, -24, 24, 21);
+      ctx.strokeRect(-75, -10, 108, 7);
+      ctx.strokeRect(36, -24, 24, 21);
+      drawShadedCoil(-38, -22, 13, t * 0.4, alpha * 0.85);
+      drawShadedCoil(2, -22, 13, t * 0.4, alpha * 0.85);
+    } else if (kind === 'rail') {
+      ctx.fillRect(-90, -8, 180, 7);
+      ctx.strokeRect(-90, -8, 180, 7);
+      for (var j = -58; j <= 58; j += 38) drawShadedCoil(j, -21, 13, t * 0.3, alpha * 0.8);
+    }
+    ctx.restore();
+  }
+
+  function frame() {
+    if (document.hidden) { raf = requestAnimationFrame(frame); return; }
+    t += 0.008;
+    ctx.clearRect(0, 0, w, h);
+
+    // 1. Subtle architectural blueprint grid horizon
+    ctx.strokeStyle = isLight ? 'rgba(15,23,42,0.025)' : 'rgba(148,163,184,0.032)';
+    ctx.lineWidth = 0.7;
+    var step = 96;
+    var ox = (t * 8) % step;
+    for (var gx = -step + ox; gx < w + step; gx += step) {
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+    }
+
+    // 2. Mode-specific precision industrial choreography
+    if (mode === 'crc' || mode === 'sms') {
+      drawShadedCoil(w * 0.84, h * 0.28, Math.min(w, h) * 0.14, t * 0.32, alphaScale);
+      drawShadedCoil(w * 0.14, h * 0.76, Math.min(w, h) * 0.11, -t * 0.26, alphaScale * 0.85);
+      drawFlowRibbon(h * 0.52, 14, 0.005, a1, alphaScale);
+      drawFlowRibbon(h * 0.56, 10, 0.007, a2, alphaScale * 0.8);
+    } else if (mode === 'dox' || mode === 'arcelor' || mode === 'sankyu' || mode === 'terceirizadas') {
+      drawOverheadCrane(h * 0.11, t * 0.55, alphaScale * 0.9);
+      drawShadedCoil(w * 0.86, h * 0.68, Math.min(w, h) * 0.15, t * 0.24, alphaScale);
+      drawShadedCoil(w * 0.12, h * 0.38, Math.min(w, h) * 0.09, -t * 0.3, alphaScale * 0.8);
+      drawFlowRibbon(h * 0.82, 12, 0.0045, a1, alphaScale * 0.85);
+    } else if (mode === 'excelsior') {
+      drawFlowRibbon(h * 0.74, 8, 0.004, a1, alphaScale);
+      drawFlowRibbon(h * 0.78, 6, 0.005, a2, alphaScale);
+      drawCarrier(((t * 48) % (w + 260)) - 130, h * 0.76, 'truck', alphaScale);
+      drawShadedCoil(w * 0.85, h * 0.26, Math.min(w, h) * 0.11, t * 0.28, alphaScale * 0.8);
+    } else if (mode === 'rumo') {
+      drawFlowRibbon(h * 0.78, 4, 0.003, a1, alphaScale);
+      drawFlowRibbon(h * 0.81, 4, 0.003, a2, alphaScale);
+      drawCarrier(((t * 42) % (w + 320)) - 160, h * 0.79, 'rail', alphaScale);
+      drawShadedCoil(w * 0.84, h * 0.25, Math.min(w, h) * 0.10, t * 0.22, alphaScale * 0.75);
+    } else if (mode === 'norsul' || mode === 'tm' || mode === 'seatrade' || mode === 'soin') {
+      drawFlowRibbon(h * 0.72, 14, 0.006, a2, alphaScale);
+      drawFlowRibbon(h * 0.77, 11, 0.008, a1, alphaScale * 0.85);
+      drawFlowRibbon(h * 0.82, 9, 0.005, a2, alphaScale * 0.7);
+      if (mode === 'soin') {
+        drawOverheadCrane(h * 0.12, t * 0.45, alphaScale * 0.85);
+        drawShadedCoil(w * 0.84, h * 0.56, Math.min(w, h) * 0.12, t * 0.2, alphaScale * 0.85);
+      } else {
+        drawCarrier(((t * 34) % (w + 280)) - 140, h * 0.75, 'barge', alphaScale);
+        drawShadedCoil(w * 0.86, h * 0.26, Math.min(w, h) * 0.10, t * 0.2, alphaScale * 0.7);
+      }
+    } else if (mode === 'veolia' || mode === 'grsa' || mode === 'clamed') {
+      for (var r = 0; r < 3; r++) {
+        var rcx = w * (0.2 + r * 0.32), rcy = h * (0.3 + (r % 2) * 0.4);
+        var rrad = 70 + ((t * 22 + r * 45) % 130);
+        var ra = Math.max(0, 1 - (rrad - 70) / 130) * 0.16 * alphaScale;
+        ctx.strokeStyle = 'rgba(' + a1[0] + ',' + a1[1] + ',' + a1[2] + ',' + ra + ')';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(rcx, rcy, rrad, 0, Math.PI * 2); ctx.stroke();
+      }
+      drawFlowRibbon(h * 0.65, 18, 0.005, a1, alphaScale * 0.9);
+      drawFlowRibbon(h * 0.70, 14, 0.006, a2, alphaScale * 0.75);
+    }
+
+    // 3. Fine directional spark/light motes
+    for (var m = 0; m < motes.length; m++) {
+      var p = motes[m];
+      p.x = (p.x + p.vx + 1) % 1;
+      p.y = (p.y + p.vy + 1) % 1;
+      var px = p.x * w, py = p.y * h;
+      var pulse = 0.45 + 0.55 * Math.sin(t * 2.4 + p.ph);
+      var col = p.warm ? a1 : a2;
+      ctx.strokeStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (0.20 * pulse * alphaScale) + ')';
+      ctx.lineWidth = p.r;
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(px - p.len * 0.85, py + p.len * 0.42);
+      ctx.stroke();
+    }
+
+    raf = requestAnimationFrame(frame);
+  }
+  raf = requestAnimationFrame(frame);
+})();
+</script>
+<script id="propus-conv-track-v3">(function(){document.querySelectorAll('a[href*="wa.me"],a[href^="tel:"],a[href^="mailto:"],.btn-primary').forEach(function(el){if(!el.hasAttribute('data-track-event'))el.setAttribute('data-track-event','cta_click');});document.addEventListener('click',function(ev){var el=ev.target.closest('[data-track-event]');if(el&&typeof window.gtag==='function'){window.gtag('event',el.getAttribute('data-track-event'),{page_location:location.href});}});})();</script>
 </body>
 </html>
