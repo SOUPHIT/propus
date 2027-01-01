@@ -1,6 +1,6 @@
 {
-  "versao": "20261231-receber1501",
-  "atualizado_em": "2026-12-31T21:59-03:00",
+  "versao": "20270101-bungev2",
+  "atualizado_em": "2027-01-01T00:34-03:00",
   "descricao": "Atualizações aplicadas ao carregar o Cockpit Mestre; preservam data/propus-state.json.",
   "atualizacoes": {
     "primeway-logistica": {
@@ -80,6 +80,19 @@
         }
       ],
       "atualizado_em": "2026-12-31T18:51-03:00"
+    },
+    "bunge-alimentos": {
+      "stage": "retorno_positivo",
+      "status_proposta": "enviada",
+      "enviado_em": "2026-12-18T20:39:00-03:00",
+      "retorno_cliente": true,
+      "retorno_em": "2026-12-18T21:00:00-03:00",
+      "retorno_resumo": "Luciano Bona (gerente geral da Bunge em SFS) respondeu à prévia em 18/12/2026 e topou reunião na 2ª quinzena de janeiro de 2027.",
+      "proxima_acao": "Apresentar cockpit v2 (Controle Gerencial · Luciano Bona) na reunião da 2ª quinzena de jan/2027",
+      "proprietario_provavel": "Luciano Bona (Gerente Geral SFS)",
+      "proprietario_fonte": "informado pelo Ricardo em 18/12/2026",
+      "note": "cockpit v2 pronto, reunião 2ª quinzena jan/2027",
+      "atualizado_em": "2027-01-01T00:34:00-03:00"
     }
   },
   "novas_empresas": [
@@ -205,6 +218,12 @@
     }
   ],
   "timeline_atualizacoes": [
+    {
+      "data": "2027-01-01T00:34-03:00",
+      "tipo": "cockpit_atualizado",
+      "empresa": "Bunge Alimentos · Terminal Graneleiro SFS",
+      "resumo": "cockpit v2 pronto, reunião 2ª quinzena jan/2027 — atualizado com logo oficial da Bunge, Controle Gerencial · Luciano Bona e animações fluidas."
+    },
     {
       "data": "2026-12-31T21:59-03:00",
       "tipo": "previa_pronta",
