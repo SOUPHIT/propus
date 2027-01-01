@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261231a">
+  <link rel="stylesheet" href="styles.css?v=20261231v2">
   <!-- propus-shield-v1 -->
   <style id="propus-shield-v1-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea,select,option,button,[contenteditable],[contenteditable] *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none}.propus-shield-wm{position:fixed!important;inset:0!important;z-index:9998!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='230' y='140' text-anchor='middle' fill='%237a7a7a' fill-opacity='0.04' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='2' transform='rotate(-28 230 140)'%3EPR%C3%89VIA EXCLUSIVA %C2%B7 PROPUS %C2%B7 propus.ia.br%3C/text%3E%3C/svg%3E")!important;background-repeat:repeat!important;display:block!important}@media print{body>*{display:none!important}body::before{content:"PRÉVIA EXCLUSIVA PROTEGIDA · © 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98 · Reprodução proibida."!important;display:block!important;position:static!important;padding:48px 24px!important;font:700 18px/1.5 sans-serif!important;color:#0b1120!important;text-align:center!important}}</style>
 </head>
@@ -91,6 +91,14 @@
         </article>
       </div>
 
+      
+      <div class="decision-strip" id="decisionStrip" aria-label="Alertas de decisão com dados de exemplo">
+        <article class="decision-card is-warn"><span>Prazo</span><strong>2 obras em atenção</strong><p>Exemplo: prumada em Indaial está 8 dias atrás do previsto.</p></article>
+        <article class="decision-card is-warn"><span>Margem</span><strong>1 obra abaixo de 22%</strong><p>Exemplo: rede hidráulica em Indaial com margem de 19%.</p></article>
+        <article class="decision-card"><span>NR-10 / ASO</span><strong>2 vencimentos em 30 dias</strong><p>Exemplo: reciclagem NR-10 em 18 dias e ASO em 26 dias.</p></article>
+        <article class="decision-card is-warn"><span>Estoque</span><strong>1 item abaixo do mínimo</strong><p>Exemplo: cabo 16 mm² com 45 m, mínimo de 200 m.</p></article>
+      </div>
+
       <div class="split-2">
         <article class="card">
           <div class="card-head">
@@ -131,6 +139,26 @@
         <span class="toolbar-note">Toque em "Avançar etapa" para simular atualização de campo</span>
       </div>
       <div class="obras-grid" id="obrasGrid"></div>
+
+      <article class="card curva-card">
+        <div class="card-head">
+          <div>
+            <h2>Curva S físico-financeira (exemplo)</h2>
+            <p class="card-sub">Avanço físico e financeiro acumulado da obra selecionada</p>
+          </div>
+          <label class="obra-pick">Obra
+            <select id="curvaObra">
+              <option value="gaspar">Galpão Industrial Gaspar (exemplo)</option>
+              <option value="indaial">Rede Hidráulica Indaial (exemplo)</option>
+              <option value="blumenau">Retrofit LED Blumenau (exemplo)</option>
+            </select>
+          </label>
+        </div>
+        <svg id="curvaS" class="curva-svg" viewBox="0 0 640 260" role="img" aria-label="Curva S de exemplo"></svg>
+        <div class="curva-legend"><span><i class="lg-plan"></i>Planejado</span><span><i class="lg-fis"></i>Físico realizado</span><span><i class="lg-fin"></i>Financeiro realizado</span></div>
+        <p class="curva-note" id="curvaNote"></p>
+      </article>
+
     </section>
 
     <!-- TELA 3: OS, MATERIAIS & NR-10 -->
@@ -156,6 +184,10 @@
           <div class="list-stack" id="matList"></div>
           <h3 class="sub-h3">Checklist de Segurança NR-10 / Campo</h3>
           <div class="nr10-grid" id="nr10List"></div>
+
+          <h3 class="sub-h3">Vencimentos NR-10 e ASO da equipe (exemplo)</h3>
+          <div class="list-stack" id="vencList"></div>
+
         </article>
       </div>
     </section>
@@ -217,6 +249,9 @@
           </div>
           <strong class="mono-total" id="funilTotal">Total: R$ 186.000</strong>
         </div>
+        
+        <div class="funil-metrics" id="funilMetrics"></div>
+
         <div class="funil-grid" id="funilGrid"></div>
       </div>
     </section>
@@ -246,7 +281,7 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261231a"></script>
+  <script src="app.js?v=20261231v2"></script>
   <script id="propus-shield-v1-js">(function(){var d=document;d.addEventListener('contextmenu',function(e){e.preventDefault()});d.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.tagName==='IMG')e.preventDefault()});d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,t=e.target;var f=!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'));if(k==='f12'||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||(c&&!e.altKey&&(k==='u'||k==='s'||k==='p'||(k==='c'&&!f)))){e.preventDefault();e.stopPropagation()}},true);})();</script>
 </body>
 </html>

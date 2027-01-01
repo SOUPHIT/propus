@@ -220,6 +220,81 @@
   updateSim();
   renderFunil();
 
+  // Kaizen v2 — dados de exemplo
+  var venc = [
+    { nome: 'Eletricista A (exemplo)', doc: 'Reciclagem NR-10', dias: 18 },
+    { nome: 'Eletricista B (exemplo)', doc: 'ASO', dias: 26 },
+    { nome: 'Encanador C (exemplo)', doc: 'ASO', dias: 74 },
+    { nome: 'Eletricista D (exemplo)', doc: 'NR-10', dias: 140 }
+  ];
+  document.getElementById('vencList').innerHTML = venc.map(function (v) {
+    var cls = v.dias <= 30 ? 'tag-med' : 'tag-ok';
+    var label = v.dias <= 30 ? 'Vence em ' + v.dias + ' dias' : 'Em dia · ' + v.dias + ' dias';
+    return '<div class="row-item"><div><strong>' + v.nome + '</strong><p class="obra-meta">' + v.doc + '</p></div><span class="alert-tag ' + cls + '">' + label + '</span></div>';
+  }).join('');
+
+  var stocks = [
+    { item: 'Cabo flexível 16mm²', atual: 45, min: 200, un: 'm' },
+    { item: 'Disjuntor DIN 63A tripolar', atual: 4, min: 6, un: 'un.' },
+    { item: 'Tubo PPR 32mm', atual: 28, min: 12, un: 'barras' }
+  ];
+  document.getElementById('matList').innerHTML = stocks.map(function (m) {
+    var pct = Math.min(100, Math.round((m.atual / m.min) * 100));
+    var low = m.atual < m.min;
+    return '<div class="row-item"><div style="flex:1"><strong>' + m.item + '</strong><p class="obra-meta">' + m.atual + ' ' + m.un + ' · mínimo ' + m.min + ' ' + m.un + '</p><div class="stock-bar ' + (low ? '' : 'ok') + '"><i style="width:' + pct + '%"></i></div></div><span class="alert-tag ' + (low ? 'tag-high' : 'tag-ok') + '">' + (low ? 'Abaixo do mínimo' : 'OK') + '</span></div>';
+  }).join('');
+
+  var curvas = {
+    gaspar: { plan: [0, 12, 28, 48, 68, 84, 100], fis: [0, 10, 24, 46, 68], fin: [0, 8, 22, 40, 61], note: 'Exemplo: físico em 68% e financeiro em 61%. Diferença pequena, obra no ritmo.' },
+    indaial: { plan: [0, 15, 34, 55, 74, 90, 100], fis: [0, 9, 20, 33, 45], fin: [0, 14, 30, 46, 58], note: 'Exemplo: físico em 45% contra planejado de 74% no mesmo ponto. Prazo em atenção e financeiro adiantado em relação ao físico.' },
+    blumenau: { plan: [0, 18, 38, 58, 76, 90, 100], fis: [0, 20, 42, 64, 85], fin: [0, 16, 36, 58, 80], note: 'Exemplo: físico em 85%, à frente do planejado.' }
+  };
+  function pathOf(arr, maxLen) {
+    var w = 560, h = 190, left = 48, top = 24;
+    return arr.map(function (v, i) {
+      var x = left + (i / (maxLen - 1)) * w;
+      var y = top + h - (v / 100) * h;
+      return (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+    }).join(' ');
+  }
+  function renderCurva() {
+    var key = document.getElementById('curvaObra').value;
+    var c = curvas[key];
+    var svg = document.getElementById('curvaS');
+    var grid = '';
+    for (var g = 0; g <= 4; g++) {
+      var y = 24 + 190 - (g * 190 / 4);
+      grid += '<line x1="48" y1="' + y + '" x2="608" y2="' + y + '" stroke="rgba(147,197,253,.16)"/>';
+      grid += '<text x="8" y="' + (y + 4) + '" fill="#9ec0e8" font-size="11">' + (g * 25) + '%</text>';
+    }
+    svg.innerHTML = grid +
+      '<path d="' + pathOf(c.plan, c.plan.length) + '" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6 5"/>' +
+      '<path d="' + pathOf(c.fis, c.plan.length) + '" fill="none" stroke="#38bdf8" stroke-width="3"/>' +
+      '<path d="' + pathOf(c.fin, c.plan.length) + '" fill="none" stroke="#f5c451" stroke-width="3"/>';
+    document.getElementById('curvaNote').textContent = c.note;
+  }
+  document.getElementById('curvaObra').addEventListener('change', renderCurva);
+  renderCurva();
+
+  function renderFunilMetrics() {
+    var counts = [0, 0, 0, 0];
+    deals.forEach(function (d) { counts[d.stageIdx] += 1; });
+    var abertos = deals.filter(function (d) { return d.stageIdx < 3; });
+    var pesos = [0.2, 0.45, 0.7, 1];
+    var previsao = deals.reduce(function (acc, d) { return acc + d.valor * pesos[d.stageIdx]; }, 0);
+    var fechados = counts[3];
+    var conv = deals.length ? Math.round((fechados / deals.length) * 100) : 0;
+    document.getElementById('funilMetrics').innerHTML =
+      '<div><span>Taxa de fechamento (exemplo)</span><strong>' + conv + '%</strong></div>' +
+      '<div><span>Propostas em aberto</span><strong>' + abertos.length + '</strong></div>' +
+      '<div><span>Previsão ponderada</span><strong>R$ ' + Math.round(previsao).toLocaleString('pt-BR') + '</strong></div>' +
+      '<div><span>Pesos usados</span><strong>20% · 45% · 70% · 100%</strong></div>';
+  }
+  var _renderFunil = renderFunil;
+  renderFunil = function () { _renderFunil(); renderFunilMetrics(); };
+  renderFunilMetrics();
+
+
   // Subtle background motion
   var cv = document.getElementById('bgPulse');
   var red = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
