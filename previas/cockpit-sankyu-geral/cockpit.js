@@ -35,21 +35,150 @@ function defaults() {
   const t = todayISO();
   return {
     trucks: [
-      { id: 'c1', ordem: 'EX-1041', placa: 'EXP-1A01', transp: 'Transportadora Exemplo A', destino: 'Cliente exemplo 1', bobinas: 4, chegada: '06:40', doca: 'Doca 1', status: 'Liberado', turno: 'Dia', espera: 22 },
-      { id: 'c2', ordem: 'EX-1042', placa: 'EXP-1A02', transp: 'Transportadora Exemplo B', destino: 'Cliente exemplo 2', bobinas: 3, chegada: '07:05', doca: 'Doca 2', status: 'Conferência', turno: 'Dia', espera: 48 },
-      { id: 'c3', ordem: 'EX-1043', placa: 'EXP-1A03', transp: 'Transportadora Exemplo A', destino: 'Porto exemplo', bobinas: 5, chegada: '07:30', doca: 'Doca 3', status: 'Carregando', turno: 'Dia', espera: 35 },
-      { id: 'c4', ordem: 'EX-1044', placa: 'EXP-1A04', transp: 'Transportadora Exemplo C', destino: 'Cliente exemplo 3', bobinas: 2, chegada: '08:10', doca: '—', status: 'Aguardando', turno: 'Dia', espera: 55 },
-      { id: 'c5', ordem: 'EX-1045', placa: 'EXP-1A05', transp: 'Transportadora Exemplo B', destino: 'Cliente exemplo 4', bobinas: 4, chegada: '08:25', doca: 'Doca 4', status: 'Na doca', turno: 'Dia', espera: 18 },
-      { id: 'c6', ordem: 'EX-1046', placa: 'EXP-1A06', transp: 'Transportadora Exemplo C', destino: 'Cliente exemplo 1', bobinas: 3, chegada: '09:00', doca: '—', status: 'Aguardando', turno: 'Dia', espera: 12 },
-      { id: 'c7', ordem: 'EX-1047', placa: 'EXP-1A07', transp: 'Transportadora Exemplo A', destino: 'Porto exemplo', bobinas: 6, chegada: '19:20', doca: '—', status: 'Aguardando', turno: 'Noite', espera: 8 },
-      { id: 'c8', ordem: 'EX-1048', placa: 'EXP-1A08', transp: 'Transportadora Exemplo B', destino: 'Cliente exemplo 2', bobinas: 3, chegada: '20:10', doca: '—', status: 'Aguardando', turno: 'Noite', espera: 5 }
+      {"id": "c1", "ordem": "EX-1041", "placa": "EXP-1001", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 2", "bobinas": 2, "chegada": "19:00", "doca": "Doca 1", "status": "Liberado", "turno": "Noite", "espera": 35, "patio": "Portão 9"},
+      {"id": "c2", "ordem": "EX-1042", "placa": "EXP-1002", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 3", "bobinas": 1, "chegada": "19:26", "doca": "Doca 2", "status": "Liberado", "turno": "Noite", "espera": 40, "patio": "Portão 9"},
+      {"id": "c3", "ordem": "EX-1043", "placa": "EXP-1003", "transp": "Transportadora Exemplo A", "destino": "Porto exemplo", "bobinas": 1, "chegada": "19:53", "doca": "Doca 3", "status": "Liberado", "turno": "Noite", "espera": 30, "patio": "Portão 9"},
+      {"id": "c4", "ordem": "EX-1044", "placa": "EXP-1004", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 1", "bobinas": 2, "chegada": "20:20", "doca": "Doca 4", "status": "Liberado", "turno": "Noite", "espera": 35, "patio": "Portão 9"},
+      {"id": "c5", "ordem": "EX-1045", "placa": "EXP-1005", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 2", "bobinas": 1, "chegada": "20:46", "doca": "Doca 1", "status": "Liberado", "turno": "Noite", "espera": 40, "patio": "Portão 9"},
+      {"id": "c6", "ordem": "EX-1046", "placa": "EXP-1006", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 3", "bobinas": 1, "chegada": "21:13", "doca": "Doca 2", "status": "Liberado", "turno": "Noite", "espera": 30, "patio": "Portão 9"},
+      {"id": "c7", "ordem": "EX-1047", "placa": "EXP-1007", "transp": "Transportadora Exemplo B", "destino": "Porto exemplo", "bobinas": 2, "chegada": "21:40", "doca": "Doca 3", "status": "Liberado", "turno": "Noite", "espera": 35, "patio": "Portão 9"},
+      {"id": "c8", "ordem": "EX-1048", "placa": "EXP-1008", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 1", "bobinas": 1, "chegada": "22:06", "doca": "Doca 4", "status": "Liberado", "turno": "Noite", "espera": 40, "patio": "Portão 9"},
+      {"id": "c9", "ordem": "EX-1049", "placa": "EXP-1009", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 2", "bobinas": 1, "chegada": "22:33", "doca": "Doca 1", "status": "Liberado", "turno": "Noite", "espera": 30, "patio": "Portão 9"},
+      {"id": "c10", "ordem": "EX-1050", "placa": "EXP-1010", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 3", "bobinas": 2, "chegada": "23:00", "doca": "Doca 2", "status": "Liberado", "turno": "Noite", "espera": 35, "patio": "Portão 9"},
+      {"id": "c11", "ordem": "EX-1051", "placa": "EXP-1011", "transp": "Transportadora Exemplo C", "destino": "Porto exemplo", "bobinas": 1, "chegada": "23:26", "doca": "Doca 3", "status": "Liberado", "turno": "Noite", "espera": 40, "patio": "Portão 9"},
+      {"id": "c12", "ordem": "EX-1052", "placa": "EXP-1012", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 1", "bobinas": 1, "chegada": "23:53", "doca": "Doca 4", "status": "Liberado", "turno": "Noite", "espera": 30, "patio": "Portão 9"},
+      {"id": "c13", "ordem": "EX-1053", "placa": "EXP-1013", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 2", "bobinas": 2, "chegada": "00:20", "doca": "Doca 1", "status": "Liberado", "turno": "Noite", "espera": 35, "patio": "Portão 9"},
+      {"id": "c14", "ordem": "EX-1054", "placa": "EXP-1014", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 3", "bobinas": 1, "chegada": "00:46", "doca": "Doca 2", "status": "Liberado", "turno": "Noite", "espera": 40, "patio": "Portão 9"},
+      {"id": "c15", "ordem": "EX-1055", "placa": "EXP-1015", "transp": "Transportadora Exemplo A", "destino": "Porto exemplo", "bobinas": 1, "chegada": "01:13", "doca": "Doca 3", "status": "Liberado", "turno": "Noite", "espera": 30, "patio": "Portão 9"},
+      {"id": "c16", "ordem": "EX-1056", "placa": "EXP-1016", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 1", "bobinas": 2, "chegada": "01:40", "doca": "Doca 4", "status": "Liberado", "turno": "Noite", "espera": 35, "patio": "Portão 9"},
+      {"id": "c17", "ordem": "EX-1057", "placa": "EXP-1017", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 2", "bobinas": 1, "chegada": "02:06", "doca": "Doca 1", "status": "Liberado", "turno": "Noite", "espera": 40, "patio": "Portão 9"},
+      {"id": "c18", "ordem": "EX-1058", "placa": "EXP-1018", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 3", "bobinas": 1, "chegada": "02:33", "doca": "Doca 2", "status": "Liberado", "turno": "Noite", "espera": 30, "patio": "Portão 9"},
+      {"id": "c19", "ordem": "EX-1059", "placa": "EXP-1019", "transp": "Transportadora Exemplo B", "destino": "Porto exemplo", "bobinas": 2, "chegada": "03:00", "doca": "Doca 3", "status": "Liberado", "turno": "Noite", "espera": 35, "patio": "Portão 9"},
+      {"id": "c20", "ordem": "EX-1060", "placa": "EXP-1020", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 1", "bobinas": 1, "chegada": "03:26", "doca": "Doca 4", "status": "Liberado", "turno": "Noite", "espera": 40, "patio": "Portão 9"},
+      {"id": "c21", "ordem": "EX-1061", "placa": "EXP-1021", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 2", "bobinas": 1, "chegada": "03:53", "doca": "Doca 1", "status": "Liberado", "turno": "Noite", "espera": 30, "patio": "Portão 9"},
+      {"id": "c22", "ordem": "EX-1062", "placa": "EXP-1022", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 3", "bobinas": 2, "chegada": "04:20", "doca": "Doca 2", "status": "Liberado", "turno": "Noite", "espera": 35, "patio": "Portão 9"},
+      {"id": "c23", "ordem": "EX-1063", "placa": "EXP-1023", "transp": "Transportadora Exemplo C", "destino": "Porto exemplo", "bobinas": 1, "chegada": "04:46", "doca": "Doca 3", "status": "Liberado", "turno": "Noite", "espera": 40, "patio": "Portão 9"},
+      {"id": "c24", "ordem": "EX-1064", "placa": "EXP-1024", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 1", "bobinas": 1, "chegada": "05:13", "doca": "Doca 4", "status": "Liberado", "turno": "Noite", "espera": 30, "patio": "Portão 9"},
+      {"id": "c25", "ordem": "EX-1065", "placa": "EXP-1025", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 2", "bobinas": 2, "chegada": "05:40", "doca": "Doca 1", "status": "Liberado", "turno": "Noite", "espera": 35, "patio": "Portão 9"},
+      {"id": "c26", "ordem": "EX-1066", "placa": "EXP-1026", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 3", "bobinas": 1, "chegada": "06:06", "doca": "Doca 2", "status": "Liberado", "turno": "Noite", "espera": 40, "patio": "Portão 9"},
+      {"id": "c27", "ordem": "EX-1067", "placa": "EXP-1027", "transp": "Transportadora Exemplo A", "destino": "Porto exemplo", "bobinas": 1, "chegada": "06:33", "doca": "Doca 3", "status": "Liberado", "turno": "Noite", "espera": 30, "patio": "Portão 9"},
+      {"id": "c28", "ordem": "EX-1068", "placa": "EXP-1028", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 1", "bobinas": 2, "chegada": "19:00", "doca": "Outro pátio 1", "status": "Liberado", "turno": "Noite", "espera": 35, "patio": "Outro pátio"},
+      {"id": "c29", "ordem": "EX-1069", "placa": "EXP-1029", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 2", "bobinas": 1, "chegada": "19:22", "doca": "Outro pátio 2", "status": "Liberado", "turno": "Noite", "espera": 40, "patio": "Outro pátio"},
+      {"id": "c30", "ordem": "EX-1070", "placa": "EXP-1030", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 3", "bobinas": 1, "chegada": "19:45", "doca": "Outro pátio 3", "status": "Liberado", "turno": "Noite", "espera": 30, "patio": "Outro pátio"},
+      {"id": "c31", "ordem": "EX-1071", "placa": "EXP-1031", "transp": "Transportadora Exemplo B", "destino": "Porto exemplo", "bobinas": 1, "chegada": "20:07", "doca": "Outro pátio 4", "status": "Liberado", "turno": "Noite", "espera": 35, "patio": "Outro pátio"},
+      {"id": "c32", "ordem": "EX-1072", "placa": "EXP-1032", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 1", "bobinas": 2, "chegada": "20:30", "doca": "Outro pátio 1", "status": "Liberado", "turno": "Noite", "espera": 40, "patio": "Outro pátio"},
+      {"id": "c33", "ordem": "EX-1073", "placa": "EXP-1033", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 2", "bobinas": 1, "chegada": "20:52", "doca": "Outro pátio 2", "status": "Liberado", "turno": "Noite", "espera": 30, "patio": "Outro pátio"},
+      {"id": "c34", "ordem": "EX-1074", "placa": "EXP-1034", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 3", "bobinas": 1, "chegada": "21:15", "doca": "Outro pátio 3", "status": "Liberado", "turno": "Noite", "espera": 35, "patio": "Outro pátio"},
+      {"id": "c35", "ordem": "EX-1075", "placa": "EXP-1035", "transp": "Transportadora Exemplo C", "destino": "Porto exemplo", "bobinas": 2, "chegada": "21:37", "doca": "Outro pátio 4", "status": "Liberado", "turno": "Noite", "espera": 40, "patio": "Outro pátio"},
+      {"id": "c36", "ordem": "EX-1076", "placa": "EXP-1036", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 1", "bobinas": 1, "chegada": "22:00", "doca": "Outro pátio 1", "status": "Liberado", "turno": "Noite", "espera": 30, "patio": "Outro pátio"},
+      {"id": "c37", "ordem": "EX-1077", "placa": "EXP-1037", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 2", "bobinas": 1, "chegada": "22:22", "doca": "Outro pátio 2", "status": "Liberado", "turno": "Noite", "espera": 35, "patio": "Outro pátio"},
+      {"id": "c38", "ordem": "EX-1078", "placa": "EXP-1038", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 3", "bobinas": 2, "chegada": "22:45", "doca": "Outro pátio 3", "status": "Liberado", "turno": "Noite", "espera": 40, "patio": "Outro pátio"},
+      {"id": "c39", "ordem": "EX-1079", "placa": "EXP-1039", "transp": "Transportadora Exemplo A", "destino": "Porto exemplo", "bobinas": 1, "chegada": "23:07", "doca": "Outro pátio 4", "status": "Liberado", "turno": "Noite", "espera": 30, "patio": "Outro pátio"},
+      {"id": "c40", "ordem": "EX-1080", "placa": "EXP-1040", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 1", "bobinas": 1, "chegada": "23:30", "doca": "Outro pátio 1", "status": "Liberado", "turno": "Noite", "espera": 35, "patio": "Outro pátio"},
+      {"id": "c41", "ordem": "EX-1081", "placa": "EXP-1041", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 2", "bobinas": 2, "chegada": "23:52", "doca": "Outro pátio 2", "status": "Liberado", "turno": "Noite", "espera": 40, "patio": "Outro pátio"},
+      {"id": "c42", "ordem": "EX-1082", "placa": "EXP-1042", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 3", "bobinas": 1, "chegada": "00:15", "doca": "Outro pátio 3", "status": "Liberado", "turno": "Noite", "espera": 30, "patio": "Outro pátio"},
+      {"id": "c43", "ordem": "EX-1083", "placa": "EXP-1043", "transp": "Transportadora Exemplo B", "destino": "Porto exemplo", "bobinas": 1, "chegada": "00:37", "doca": "Outro pátio 4", "status": "Liberado", "turno": "Noite", "espera": 35, "patio": "Outro pátio"},
+      {"id": "c44", "ordem": "EX-1084", "placa": "EXP-1044", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 1", "bobinas": 2, "chegada": "01:00", "doca": "Outro pátio 1", "status": "Liberado", "turno": "Noite", "espera": 40, "patio": "Outro pátio"},
+      {"id": "c45", "ordem": "EX-1085", "placa": "EXP-1045", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 2", "bobinas": 1, "chegada": "01:22", "doca": "Outro pátio 2", "status": "Liberado", "turno": "Noite", "espera": 30, "patio": "Outro pátio"},
+      {"id": "c46", "ordem": "EX-1086", "placa": "EXP-1046", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 3", "bobinas": 1, "chegada": "01:45", "doca": "Outro pátio 3", "status": "Liberado", "turno": "Noite", "espera": 35, "patio": "Outro pátio"},
+      {"id": "c47", "ordem": "EX-1087", "placa": "EXP-1047", "transp": "Transportadora Exemplo C", "destino": "Porto exemplo", "bobinas": 2, "chegada": "02:07", "doca": "Outro pátio 4", "status": "Liberado", "turno": "Noite", "espera": 40, "patio": "Outro pátio"},
+      {"id": "c48", "ordem": "EX-1088", "placa": "EXP-1048", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 1", "bobinas": 1, "chegada": "02:30", "doca": "Outro pátio 1", "status": "Liberado", "turno": "Noite", "espera": 30, "patio": "Outro pátio"},
+      {"id": "c49", "ordem": "EX-1089", "placa": "EXP-1049", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 2", "bobinas": 1, "chegada": "02:52", "doca": "Outro pátio 2", "status": "Liberado", "turno": "Noite", "espera": 35, "patio": "Outro pátio"},
+      {"id": "c50", "ordem": "EX-1090", "placa": "EXP-1050", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 3", "bobinas": 2, "chegada": "03:15", "doca": "Outro pátio 3", "status": "Liberado", "turno": "Noite", "espera": 40, "patio": "Outro pátio"},
+      {"id": "c51", "ordem": "EX-1091", "placa": "EXP-1051", "transp": "Transportadora Exemplo A", "destino": "Porto exemplo", "bobinas": 1, "chegada": "03:37", "doca": "Outro pátio 4", "status": "Liberado", "turno": "Noite", "espera": 30, "patio": "Outro pátio"},
+      {"id": "c52", "ordem": "EX-1092", "placa": "EXP-1052", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 1", "bobinas": 1, "chegada": "04:00", "doca": "Outro pátio 1", "status": "Liberado", "turno": "Noite", "espera": 35, "patio": "Outro pátio"},
+      {"id": "c53", "ordem": "EX-1093", "placa": "EXP-1053", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 2", "bobinas": 2, "chegada": "04:22", "doca": "Outro pátio 2", "status": "Liberado", "turno": "Noite", "espera": 40, "patio": "Outro pátio"},
+      {"id": "c54", "ordem": "EX-1094", "placa": "EXP-1054", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 3", "bobinas": 1, "chegada": "04:45", "doca": "Outro pátio 3", "status": "Liberado", "turno": "Noite", "espera": 30, "patio": "Outro pátio"},
+      {"id": "c55", "ordem": "EX-1095", "placa": "EXP-1055", "transp": "Transportadora Exemplo B", "destino": "Porto exemplo", "bobinas": 1, "chegada": "05:07", "doca": "Outro pátio 4", "status": "Liberado", "turno": "Noite", "espera": 35, "patio": "Outro pátio"},
+      {"id": "c56", "ordem": "EX-1096", "placa": "EXP-1056", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 1", "bobinas": 2, "chegada": "05:30", "doca": "Outro pátio 1", "status": "Liberado", "turno": "Noite", "espera": 40, "patio": "Outro pátio"},
+      {"id": "c57", "ordem": "EX-1097", "placa": "EXP-1057", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 2", "bobinas": 1, "chegada": "05:52", "doca": "Outro pátio 2", "status": "Liberado", "turno": "Noite", "espera": 30, "patio": "Outro pátio"},
+      {"id": "c58", "ordem": "EX-1098", "placa": "EXP-1058", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 3", "bobinas": 1, "chegada": "06:15", "doca": "Outro pátio 3", "status": "Liberado", "turno": "Noite", "espera": 35, "patio": "Outro pátio"},
+      {"id": "c59", "ordem": "EX-1099", "placa": "EXP-1059", "transp": "Transportadora Exemplo C", "destino": "Porto exemplo", "bobinas": 1, "chegada": "06:37", "doca": "Outro pátio 4", "status": "Liberado", "turno": "Noite", "espera": 40, "patio": "Outro pátio"},
+      {"id": "c60", "ordem": "EX-1100", "placa": "EXP-1060", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 1", "bobinas": 2, "chegada": "07:00", "doca": "Doca 1", "status": "Liberado", "turno": "Dia", "espera": 30, "patio": "Portão 9"},
+      {"id": "c61", "ordem": "EX-1101", "placa": "EXP-1061", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 2", "bobinas": 1, "chegada": "07:25", "doca": "Doca 2", "status": "Liberado", "turno": "Dia", "espera": 35, "patio": "Portão 9"},
+      {"id": "c62", "ordem": "EX-1102", "placa": "EXP-1062", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 3", "bobinas": 1, "chegada": "07:51", "doca": "Doca 3", "status": "Liberado", "turno": "Dia", "espera": 40, "patio": "Portão 9"},
+      {"id": "c63", "ordem": "EX-1103", "placa": "EXP-1063", "transp": "Transportadora Exemplo A", "destino": "Porto exemplo", "bobinas": 2, "chegada": "08:17", "doca": "Doca 4", "status": "Liberado", "turno": "Dia", "espera": 30, "patio": "Portão 9"},
+      {"id": "c64", "ordem": "EX-1104", "placa": "EXP-1064", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 1", "bobinas": 1, "chegada": "08:42", "doca": "Doca 1", "status": "Liberado", "turno": "Dia", "espera": 35, "patio": "Portão 9"},
+      {"id": "c65", "ordem": "EX-1105", "placa": "EXP-1065", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 2", "bobinas": 1, "chegada": "09:08", "doca": "Doca 2", "status": "Liberado", "turno": "Dia", "espera": 40, "patio": "Portão 9"},
+      {"id": "c66", "ordem": "EX-1106", "placa": "EXP-1066", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 3", "bobinas": 2, "chegada": "09:34", "doca": "Doca 3", "status": "Liberado", "turno": "Dia", "espera": 30, "patio": "Portão 9"},
+      {"id": "c67", "ordem": "EX-1107", "placa": "EXP-1067", "transp": "Transportadora Exemplo B", "destino": "Porto exemplo", "bobinas": 1, "chegada": "10:00", "doca": "Doca 4", "status": "Liberado", "turno": "Dia", "espera": 35, "patio": "Portão 9"},
+      {"id": "c68", "ordem": "EX-1108", "placa": "EXP-1068", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 1", "bobinas": 1, "chegada": "10:25", "doca": "Doca 1", "status": "Liberado", "turno": "Dia", "espera": 40, "patio": "Portão 9"},
+      {"id": "c69", "ordem": "EX-1109", "placa": "EXP-1069", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 2", "bobinas": 2, "chegada": "10:51", "doca": "Doca 2", "status": "Liberado", "turno": "Dia", "espera": 30, "patio": "Portão 9"},
+      {"id": "c70", "ordem": "EX-1110", "placa": "EXP-1070", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 3", "bobinas": 1, "chegada": "11:17", "doca": "Doca 3", "status": "Liberado", "turno": "Dia", "espera": 35, "patio": "Portão 9"},
+      {"id": "c71", "ordem": "EX-1111", "placa": "EXP-1071", "transp": "Transportadora Exemplo C", "destino": "Porto exemplo", "bobinas": 1, "chegada": "11:42", "doca": "Doca 4", "status": "Liberado", "turno": "Dia", "espera": 40, "patio": "Portão 9"},
+      {"id": "c72", "ordem": "EX-1112", "placa": "EXP-1072", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 1", "bobinas": 2, "chegada": "12:08", "doca": "Doca 1", "status": "Liberado", "turno": "Dia", "espera": 30, "patio": "Portão 9"},
+      {"id": "c73", "ordem": "EX-1113", "placa": "EXP-1073", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 2", "bobinas": 1, "chegada": "12:34", "doca": "Doca 2", "status": "Liberado", "turno": "Dia", "espera": 35, "patio": "Portão 9"},
+      {"id": "c74", "ordem": "EX-1114", "placa": "EXP-1074", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 3", "bobinas": 1, "chegada": "13:00", "doca": "Doca 3", "status": "Liberado", "turno": "Dia", "espera": 40, "patio": "Portão 9"},
+      {"id": "c75", "ordem": "EX-1115", "placa": "EXP-1075", "transp": "Transportadora Exemplo A", "destino": "Porto exemplo", "bobinas": 1, "chegada": "13:25", "doca": "Doca 4", "status": "Liberado", "turno": "Dia", "espera": 30, "patio": "Portão 9"},
+      {"id": "c76", "ordem": "EX-1116", "placa": "EXP-1076", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 1", "bobinas": 2, "chegada": "13:51", "doca": "Doca 1", "status": "Liberado", "turno": "Dia", "espera": 35, "patio": "Portão 9"},
+      {"id": "c77", "ordem": "EX-1117", "placa": "EXP-1077", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 2", "bobinas": 1, "chegada": "14:17", "doca": "Doca 2", "status": "Liberado", "turno": "Dia", "espera": 40, "patio": "Portão 9"},
+      {"id": "c78", "ordem": "EX-1118", "placa": "EXP-1078", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 3", "bobinas": 1, "chegada": "14:42", "doca": "Doca 3", "status": "Liberado", "turno": "Dia", "espera": 30, "patio": "Portão 9"},
+      {"id": "c79", "ordem": "EX-1119", "placa": "EXP-1079", "transp": "Transportadora Exemplo B", "destino": "Porto exemplo", "bobinas": 2, "chegada": "15:08", "doca": "Doca 4", "status": "Liberado", "turno": "Dia", "espera": 35, "patio": "Portão 9"},
+      {"id": "c80", "ordem": "EX-1120", "placa": "EXP-1080", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 1", "bobinas": 1, "chegada": "15:34", "doca": "Doca 1", "status": "Liberado", "turno": "Dia", "espera": 40, "patio": "Portão 9"},
+      {"id": "c81", "ordem": "EX-1121", "placa": "EXP-1081", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 2", "bobinas": 1, "chegada": "16:00", "doca": "Doca 2", "status": "Liberado", "turno": "Dia", "espera": 30, "patio": "Portão 9"},
+      {"id": "c82", "ordem": "EX-1122", "placa": "EXP-1082", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 3", "bobinas": 2, "chegada": "16:25", "doca": "Doca 3", "status": "Liberado", "turno": "Dia", "espera": 35, "patio": "Portão 9"},
+      {"id": "c83", "ordem": "EX-1123", "placa": "EXP-1083", "transp": "Transportadora Exemplo C", "destino": "Porto exemplo", "bobinas": 1, "chegada": "16:51", "doca": "Doca 4", "status": "Liberado", "turno": "Dia", "espera": 40, "patio": "Portão 9"},
+      {"id": "c84", "ordem": "EX-1124", "placa": "EXP-1084", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 1", "bobinas": 1, "chegada": "17:17", "doca": "Doca 1", "status": "Liberado", "turno": "Dia", "espera": 30, "patio": "Portão 9"},
+      {"id": "c85", "ordem": "EX-1125", "placa": "EXP-1085", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 2", "bobinas": 2, "chegada": "17:42", "doca": "Doca 2", "status": "Liberado", "turno": "Dia", "espera": 35, "patio": "Portão 9"},
+      {"id": "c86", "ordem": "EX-1126", "placa": "EXP-1086", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 3", "bobinas": 1, "chegada": "18:08", "doca": "Doca 3", "status": "Liberado", "turno": "Dia", "espera": 40, "patio": "Portão 9"},
+      {"id": "c87", "ordem": "EX-1127", "placa": "EXP-1087", "transp": "Transportadora Exemplo A", "destino": "Porto exemplo", "bobinas": 1, "chegada": "18:34", "doca": "Doca 4", "status": "Liberado", "turno": "Dia", "espera": 30, "patio": "Portão 9"},
+      {"id": "c88", "ordem": "EX-1128", "placa": "EXP-1088", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 1", "bobinas": 2, "chegada": "07:00", "doca": "Outro pátio 1", "status": "Liberado", "turno": "Dia", "espera": 35, "patio": "Outro pátio"},
+      {"id": "c89", "ordem": "EX-1129", "placa": "EXP-1089", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 2", "bobinas": 1, "chegada": "07:21", "doca": "Outro pátio 2", "status": "Liberado", "turno": "Dia", "espera": 40, "patio": "Outro pátio"},
+      {"id": "c90", "ordem": "EX-1130", "placa": "EXP-1090", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 3", "bobinas": 1, "chegada": "07:43", "doca": "Outro pátio 3", "status": "Liberado", "turno": "Dia", "espera": 30, "patio": "Outro pátio"},
+      {"id": "c91", "ordem": "EX-1131", "placa": "EXP-1091", "transp": "Transportadora Exemplo B", "destino": "Porto exemplo", "bobinas": 1, "chegada": "08:05", "doca": "Outro pátio 4", "status": "Liberado", "turno": "Dia", "espera": 35, "patio": "Outro pátio"},
+      {"id": "c92", "ordem": "EX-1132", "placa": "EXP-1092", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 1", "bobinas": 2, "chegada": "08:27", "doca": "Outro pátio 1", "status": "Liberado", "turno": "Dia", "espera": 40, "patio": "Outro pátio"},
+      {"id": "c93", "ordem": "EX-1133", "placa": "EXP-1093", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 2", "bobinas": 1, "chegada": "08:49", "doca": "Outro pátio 2", "status": "Liberado", "turno": "Dia", "espera": 30, "patio": "Outro pátio"},
+      {"id": "c94", "ordem": "EX-1134", "placa": "EXP-1094", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 3", "bobinas": 1, "chegada": "09:10", "doca": "Outro pátio 3", "status": "Liberado", "turno": "Dia", "espera": 35, "patio": "Outro pátio"},
+      {"id": "c95", "ordem": "EX-1135", "placa": "EXP-1095", "transp": "Transportadora Exemplo C", "destino": "Porto exemplo", "bobinas": 2, "chegada": "09:32", "doca": "Outro pátio 4", "status": "Liberado", "turno": "Dia", "espera": 40, "patio": "Outro pátio"},
+      {"id": "c96", "ordem": "EX-1136", "placa": "EXP-1096", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 1", "bobinas": 1, "chegada": "09:54", "doca": "Outro pátio 1", "status": "Liberado", "turno": "Dia", "espera": 30, "patio": "Outro pátio"},
+      {"id": "c97", "ordem": "EX-1137", "placa": "EXP-1097", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 2", "bobinas": 1, "chegada": "10:16", "doca": "Outro pátio 2", "status": "Liberado", "turno": "Dia", "espera": 35, "patio": "Outro pátio"},
+      {"id": "c98", "ordem": "EX-1138", "placa": "EXP-1098", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 3", "bobinas": 2, "chegada": "10:38", "doca": "Outro pátio 3", "status": "Liberado", "turno": "Dia", "espera": 40, "patio": "Outro pátio"},
+      {"id": "c99", "ordem": "EX-1139", "placa": "EXP-1099", "transp": "Transportadora Exemplo A", "destino": "Porto exemplo", "bobinas": 1, "chegada": "11:00", "doca": "Outro pátio 4", "status": "Liberado", "turno": "Dia", "espera": 30, "patio": "Outro pátio"},
+      {"id": "c100", "ordem": "EX-1140", "placa": "EXP-1100", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 1", "bobinas": 1, "chegada": "11:21", "doca": "Outro pátio 1", "status": "Liberado", "turno": "Dia", "espera": 35, "patio": "Outro pátio"},
+      {"id": "c101", "ordem": "EX-1141", "placa": "EXP-1101", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 2", "bobinas": 2, "chegada": "11:43", "doca": "Outro pátio 2", "status": "Liberado", "turno": "Dia", "espera": 40, "patio": "Outro pátio"},
+      {"id": "c102", "ordem": "EX-1142", "placa": "EXP-1102", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 3", "bobinas": 1, "chegada": "12:05", "doca": "Outro pátio 3", "status": "Liberado", "turno": "Dia", "espera": 30, "patio": "Outro pátio"},
+      {"id": "c103", "ordem": "EX-1143", "placa": "EXP-1103", "transp": "Transportadora Exemplo B", "destino": "Porto exemplo", "bobinas": 1, "chegada": "12:27", "doca": "Outro pátio 4", "status": "Liberado", "turno": "Dia", "espera": 35, "patio": "Outro pátio"},
+      {"id": "c104", "ordem": "EX-1144", "placa": "EXP-1104", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 1", "bobinas": 2, "chegada": "12:49", "doca": "Outro pátio 1", "status": "Liberado", "turno": "Dia", "espera": 40, "patio": "Outro pátio"},
+      {"id": "c105", "ordem": "EX-1145", "placa": "EXP-1105", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 2", "bobinas": 1, "chegada": "13:10", "doca": "Outro pátio 2", "status": "Liberado", "turno": "Dia", "espera": 30, "patio": "Outro pátio"},
+      {"id": "c106", "ordem": "EX-1146", "placa": "EXP-1106", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 3", "bobinas": 1, "chegada": "13:32", "doca": "Outro pátio 3", "status": "Liberado", "turno": "Dia", "espera": 35, "patio": "Outro pátio"},
+      {"id": "c107", "ordem": "EX-1147", "placa": "EXP-1107", "transp": "Transportadora Exemplo C", "destino": "Porto exemplo", "bobinas": 1, "chegada": "13:54", "doca": "Outro pátio 4", "status": "Liberado", "turno": "Dia", "espera": 40, "patio": "Outro pátio"},
+      {"id": "c108", "ordem": "EX-1148", "placa": "EXP-1108", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 1", "bobinas": 2, "chegada": "14:16", "doca": "Outro pátio 1", "status": "Liberado", "turno": "Dia", "espera": 30, "patio": "Outro pátio"},
+      {"id": "c109", "ordem": "EX-1149", "placa": "EXP-1109", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 2", "bobinas": 1, "chegada": "14:38", "doca": "Outro pátio 2", "status": "Liberado", "turno": "Dia", "espera": 35, "patio": "Outro pátio"},
+      {"id": "c110", "ordem": "EX-1150", "placa": "EXP-1110", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 3", "bobinas": 1, "chegada": "15:00", "doca": "Outro pátio 3", "status": "Liberado", "turno": "Dia", "espera": 40, "patio": "Outro pátio"},
+      {"id": "c111", "ordem": "EX-1151", "placa": "EXP-1111", "transp": "Transportadora Exemplo A", "destino": "Porto exemplo", "bobinas": 2, "chegada": "15:21", "doca": "Outro pátio 4", "status": "Liberado", "turno": "Dia", "espera": 30, "patio": "Outro pátio"},
+      {"id": "c112", "ordem": "EX-1152", "placa": "EXP-1112", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 1", "bobinas": 1, "chegada": "15:43", "doca": "Outro pátio 1", "status": "Liberado", "turno": "Dia", "espera": 35, "patio": "Outro pátio"},
+      {"id": "c113", "ordem": "EX-1153", "placa": "EXP-1113", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 2", "bobinas": 1, "chegada": "16:05", "doca": "Outro pátio 2", "status": "Liberado", "turno": "Dia", "espera": 40, "patio": "Outro pátio"},
+      {"id": "c114", "ordem": "EX-1154", "placa": "EXP-1114", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 3", "bobinas": 2, "chegada": "16:27", "doca": "Outro pátio 3", "status": "Liberado", "turno": "Dia", "espera": 30, "patio": "Outro pátio"},
+      {"id": "c115", "ordem": "EX-1155", "placa": "EXP-1115", "transp": "Transportadora Exemplo B", "destino": "Porto exemplo", "bobinas": 1, "chegada": "16:49", "doca": "Outro pátio 4", "status": "Liberado", "turno": "Dia", "espera": 35, "patio": "Outro pátio"},
+      {"id": "c116", "ordem": "EX-1156", "placa": "EXP-1116", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 1", "bobinas": 1, "chegada": "17:10", "doca": "Outro pátio 1", "status": "Liberado", "turno": "Dia", "espera": 40, "patio": "Outro pátio"},
+      {"id": "c117", "ordem": "EX-1157", "placa": "EXP-1117", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 2", "bobinas": 2, "chegada": "17:32", "doca": "Outro pátio 2", "status": "Liberado", "turno": "Dia", "espera": 30, "patio": "Outro pátio"},
+      {"id": "c118", "ordem": "EX-1158", "placa": "EXP-1118", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 3", "bobinas": 1, "chegada": "17:54", "doca": "Outro pátio 3", "status": "Liberado", "turno": "Dia", "espera": 35, "patio": "Outro pátio"},
+      {"id": "c119", "ordem": "EX-1159", "placa": "EXP-1119", "transp": "Transportadora Exemplo C", "destino": "Porto exemplo", "bobinas": 1, "chegada": "18:16", "doca": "Outro pátio 4", "status": "Liberado", "turno": "Dia", "espera": 40, "patio": "Outro pátio"},
+      {"id": "c120", "ordem": "EX-1160", "placa": "EXP-1120", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 1", "bobinas": 1, "chegada": "18:38", "doca": "Outro pátio 1", "status": "Liberado", "turno": "Dia", "espera": 30, "patio": "Outro pátio"},
+      {"id": "c121", "ordem": "EX-1161", "placa": "EXP-1121", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 1", "bobinas": 2, "chegada": "06:12", "doca": "Doca 2", "status": "Conferência", "turno": "Dia", "espera": 48, "patio": "Portão 9", "seguinte": true},
+      {"id": "c122", "ordem": "EX-1162", "placa": "EXP-1122", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 1", "bobinas": 1, "chegada": "06:25", "doca": "Doca 3", "status": "Carregando", "turno": "Dia", "espera": 35, "patio": "Portão 9", "seguinte": true},
+      {"id": "c123", "ordem": "EX-1163", "placa": "EXP-1123", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 1", "bobinas": 1, "chegada": "06:42", "doca": "Doca 4", "status": "Na doca", "turno": "Dia", "espera": 18, "patio": "Portão 9", "seguinte": true},
+      {"id": "c124", "ordem": "EX-1164", "placa": "EXP-1124", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 1", "bobinas": 2, "chegada": "06:40", "doca": "Outro pátio 1", "status": "Carregando", "turno": "Dia", "espera": 20, "patio": "Outro pátio", "seguinte": true},
+      {"id": "c125", "ordem": "EX-1165", "placa": "EXP-1125", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 1", "bobinas": 1, "chegada": "06:44", "doca": "Outro pátio 2", "status": "Carregando", "turno": "Dia", "espera": 16, "patio": "Outro pátio", "seguinte": true},
+      {"id": "c126", "ordem": "EX-1166", "placa": "EXP-1126", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 1", "bobinas": 1, "chegada": "06:48", "doca": "Outro pátio 3", "status": "Conferência", "turno": "Dia", "espera": 12, "patio": "Outro pátio", "seguinte": true},
+      {"id": "c127", "ordem": "EX-1167", "placa": "EXP-1127", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 1", "bobinas": 2, "chegada": "06:05", "doca": "—", "status": "Aguardando", "turno": "Dia", "espera": 55, "patio": "Portão 9", "seguinte": true},
+      {"id": "c128", "ordem": "EX-1168", "placa": "EXP-1128", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 1", "bobinas": 1, "chegada": "06:20", "doca": "—", "status": "Aguardando", "turno": "Dia", "espera": 40, "patio": "Outro pátio", "seguinte": true},
+      {"id": "c129", "ordem": "EX-1169", "placa": "EXP-1129", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 1", "bobinas": 1, "chegada": "06:25", "doca": "—", "status": "Aguardando", "turno": "Dia", "espera": 35, "patio": "Portão 9", "seguinte": true},
+      {"id": "c130", "ordem": "EX-1170", "placa": "EXP-1130", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 1", "bobinas": 2, "chegada": "06:30", "doca": "—", "status": "Aguardando", "turno": "Dia", "espera": 30, "patio": "Outro pátio", "seguinte": true},
+      {"id": "c131", "ordem": "EX-1171", "placa": "EXP-1131", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 1", "bobinas": 1, "chegada": "06:35", "doca": "—", "status": "Aguardando", "turno": "Dia", "espera": 25, "patio": "Portão 9", "seguinte": true},
+      {"id": "c132", "ordem": "EX-1172", "placa": "EXP-1132", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 1", "bobinas": 1, "chegada": "06:40", "doca": "—", "status": "Aguardando", "turno": "Dia", "espera": 20, "patio": "Outro pátio", "seguinte": true},
+      {"id": "c133", "ordem": "EX-1173", "placa": "EXP-1133", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 1", "bobinas": 2, "chegada": "06:44", "doca": "—", "status": "Aguardando", "turno": "Dia", "espera": 16, "patio": "Portão 9", "seguinte": true},
+      {"id": "c134", "ordem": "EX-1174", "placa": "EXP-1134", "transp": "Transportadora Exemplo C", "destino": "Cliente exemplo 1", "bobinas": 1, "chegada": "06:48", "doca": "—", "status": "Aguardando", "turno": "Dia", "espera": 12, "patio": "Outro pátio", "seguinte": true},
+      {"id": "c135", "ordem": "EX-1175", "placa": "EXP-1135", "transp": "Transportadora Exemplo A", "destino": "Cliente exemplo 1", "bobinas": 1, "chegada": "06:52", "doca": "—", "status": "Aguardando", "turno": "Dia", "espera": 8, "patio": "Portão 9", "seguinte": true},
+      {"id": "c136", "ordem": "EX-1176", "placa": "EXP-1136", "transp": "Transportadora Exemplo B", "destino": "Cliente exemplo 1", "bobinas": 2, "chegada": "06:55", "doca": "—", "status": "Aguardando", "turno": "Dia", "espera": 5, "patio": "Outro pátio", "seguinte": true}
     ],
-    hourly: [2, 3, 4, 3, 2, 4, 3, 2, 1],
+    ritmoVersao: 120,
+    hourly: [5, 5, 6, 5, 5, 5, 5, 6, 5],
     checks: { bobina: [], carga: [], emp: [], ponte: [] },
     handovers: [
-      { id: 'h1', data: addDays(t, -1), turno: 'Noite', resp: 'Líder exemplo (noite)', cargas: 14, bobinas: 'Pátio organizado; 1 bobina segregada para reinspeção.', pend: 'Documento do caminhão EX-1047 pendente de conferência.', seg: 'Sem ocorrência', equip: 'Todos disponíveis', prio: 'Conferir EX-1047 logo na abertura.', status: 'Resolvido' },
-      { id: 'h2', data: addDays(t, -1), turno: 'Dia', resp: 'Líder exemplo (dia)', cargas: 19, bobinas: 'Recebidas 22 bobinas; 2 aguardando etiqueta.', pend: 'Etiquetas de 2 bobinas; chamado da ponte PR-02 aberto.', seg: 'Quase-acidente registrado', equip: 'Equipamento com restrição', prio: 'Acompanhar restrição da PR-02 com a manutenção.', status: 'Parcialmente resolvido' },
-      { id: 'h3', data: addDays(t, -2), turno: 'Noite', resp: 'Líder exemplo (noite)', cargas: 12, bobinas: 'Sem pendências de pátio.', pend: 'Nenhuma.', seg: 'Sem ocorrência', equip: 'Todos disponíveis', prio: 'Manter ritmo de carregamento.', status: 'Resolvido' }
+      { id: 'h1', data: addDays(t, -1), turno: 'Noite', resp: 'Líder exemplo (noite)', cargas: 59, bobinas: 'Pátio organizado; 1 bobina segregada para reinspeção.', pend: 'Documento do caminhão EX-1167 pendente de conferência.', seg: 'Sem ocorrência', equip: 'Todos disponíveis', prio: 'Conferir EX-1167 logo na abertura.', status: 'Resolvido' },
+      { id: 'h2', data: addDays(t, -1), turno: 'Dia', resp: 'Líder exemplo (dia)', cargas: 61, bobinas: 'Recebidas 22 bobinas; 2 aguardando etiqueta.', pend: 'Etiquetas de 2 bobinas; chamado da ponte PR-02 aberto.', seg: 'Quase-acidente registrado', equip: 'Equipamento com restrição', prio: 'Acompanhar restrição da PR-02 com a manutenção.', status: 'Parcialmente resolvido' },
+      { id: 'h3', data: addDays(t, -2), turno: 'Noite', resp: 'Líder exemplo (noite)', cargas: 59, bobinas: 'Sem pendências de pátio.', pend: 'Nenhuma.', seg: 'Sem ocorrência', equip: 'Todos disponíveis', prio: 'Manter ritmo de carregamento.', status: 'Resolvido' }
     ],
     nearMiss: [
       { id: 'n1', data: addDays(t, -1), local: 'Doca 2', grav: 'Alta', desc: 'Pedestre cruzou a rota da empilhadeira durante manobra de ré.', barreira: 'Faixa de pedestres e espelho no cruzamento', status: 'Em tratamento' },
@@ -138,7 +267,45 @@ const QUIZ = [
 
 /* ---------- Estado ---------- */
 let state = defaults();
-function load() { try { const s = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); if (s && typeof s === 'object' && Array.isArray(s.trucks)) state = Object.assign(defaults(), s); } catch (_) { state = defaults(); } }
+function load() { try {
+ const s = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+ if (s && typeof s === 'object' && Array.isArray(s.trucks)) {
+   const fresh = defaults();
+   state = Object.assign(defaults(), s);
+   if (s.ritmoVersao !== 120) {
+     const added = s.trucks.filter((x) => !/^c[1-8]$/.test(String(x.id)));
+     state.trucks = fresh.trucks.concat(added);
+     state.hourly = fresh.hourly;
+     state.ritmoVersao = 120;
+     if (Array.isArray(s.handovers)) {
+       const old = { h1: 14, h2: 19, h3: 12 };
+       state.handovers = s.handovers.map((h) => {
+         const nw = fresh.handovers.find((x) => x.id === h.id);
+         if (nw && old[h.id] === h.cargas) return Object.assign({}, h, { cargas: nw.cargas, pend: nw.id === 'h1' && h.pend === 'Documento do caminhão EX-1047 pendente de conferência.' ? nw.pend : h.pend, prio: nw.id === 'h1' && h.prio === 'Conferir EX-1047 logo na abertura.' ? nw.prio : h.prio });
+         return h;
+       });
+     }
+   }
+ }
+ } catch (_) { state = defaults(); } }
+const diaTrucks = () => state.trucks.filter((x) => !x.seguinte);
+const DOCK_NAMES = ['Doca 1', 'Doca 2', 'Doca 3', 'Doca 4', 'Outro pátio 1', 'Outro pátio 2', 'Outro pátio 3', 'Outro pátio 4'];
+const dockLabel = (d) => /^Doca [1-4]$/.test(d) ? 'Portão 9 · Baia ' + d.slice(5) : d;
+function syncRitmo() {
+ const day = diaTrucks(), lib = day.filter((x) => x.status === 'Liberado').length;
+ const fila = state.trucks.filter((x) => x.status === 'Aguardando').length;
+ const vals = { pmBindLib: lib, pmBindFila: fila };
+ const released = state.trucks.filter((x) => x.status === 'Liberado' || x.status === 'Conferência');
+ vals.pmBindEsp = Math.round(released.reduce((a,x) => a + Number(x.espera || 0),0) / Math.max(1,released.length));
+ vals.pmBindAtr = state.trucks.filter((x) => x.espera > 45 && x.status !== 'Liberado').length;
+ Object.keys(vals).forEach((id) => { const el=$(id); if(el && el.textContent !== String(vals[id])) el.textContent=String(vals[id]); });
+ if ($('pmBindTotal') && $('pmBindTotal').textContent !== String(day.length)) $('pmBindTotal').textContent=day.length;
+ if ($('ritmoLib')) $('ritmoLib').textContent=lib;
+ if ($('ritmoFila')) $('ritmoFila').textContent=fila;
+ const q=state.trucks.filter((x)=>x.status==='Aguardando');
+ const q9=q.filter((x)=>x.patio==='Portão 9').length, qo=q.filter((x)=>x.patio==='Outro pátio').length, qx=q.length-q9-qo;
+ if($('ritmoCenario')) $('ritmoCenario').textContent='Simulação do fechamento de um dia de referência: '+lib+' de '+day.length+' cargas liberadas. Fila simulada para o ciclo seguinte: '+q.length+' caminhões, sendo '+q9+' no Portão 9 e '+qo+' no outro pátio'+(qx?' e '+qx+' adicionados sem pátio definido':'')+'.';
+}
 function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (_) { toast('Não foi possível salvar neste navegador.'); } }
 let toastT;
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 2600); }
@@ -169,15 +336,16 @@ function turnoAtual() { const h = new Date().getHours(); const c = CICLO[cicloId
 function tagStatus(s) { const m = { 'Liberado': 'ok', 'Tratado': 'ok', 'Disponível': 'ok', 'validado': 'ok', 'Carregando': 'info', 'Na doca': 'info', 'Conferência': 'warn', 'Aguardando': 'warn', 'Em tratamento': 'warn', 'Com restrição': 'warn', 'Em manutenção': 'bad', 'Parado': 'bad' }; return '<span class="tag ' + (m[s] || '') + '">' + esc(s) + '</span>'; }
 
 function renderGeral() {
+  syncRitmo();
   const ta = turnoAtual();
   $('shiftNow').textContent = 'Turma A hoje: ' + CICLO_LBL[ta.ciclo] + ' · agora é período ' + ta.hora.toLowerCase();
   const d = new Date(); $('todayLabel').textContent = d.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit' }) + ' · demonstração';
-  const tr = state.trucks, lib = tr.filter((x) => x.status === 'Liberado').length, atras = tr.filter((x) => x.espera > 45 && x.status !== 'Liberado').length;
-  const fila = tr.filter((x) => x.status === 'Aguardando').length;
+  const tr = diaTrucks(), lib = tr.filter((x) => x.status === 'Liberado').length, atras = state.trucks.filter((x) => x.espera > 45 && x.status !== 'Liberado').length;
+  const fila = state.trucks.filter((x) => x.status === 'Aguardando').length;
   const cargaMedia = Math.round(tr.filter((x) => x.status === 'Liberado' || x.status === 'Conferência').reduce((a, x) => a + x.espera, 0) / Math.max(1, tr.filter((x) => x.status === 'Liberado' || x.status === 'Conferência').length));
-  $('kpiGeral').innerHTML = kpi('Cargas liberadas hoje', lib + ' de ' + tr.length, 'dados de exemplo', 'ok') + kpi('Caminhões na fila', fila, 'dados de exemplo', fila > 2 ? 'warn' : '') + kpi('Espera média (liberados)', cargaMedia + ' min', 'dados de exemplo') + kpi('Atrasos em aberto (>45 min)', atras, 'dados de exemplo', atras ? 'bad' : 'ok') + kpi('Dias sem acidente', state.diasSemAcidente, 'contador de exemplo', 'ok') + kpi('Quase-acidentes em tratamento', state.nearMiss.filter((n) => n.status !== 'Tratado').length, 'dados de exemplo', 'warn') + kpi('Ações Kaizen abertas', state.acoes.filter((a) => !['concluído', 'validado', 'cancelado'].includes(a.status)).length, 'dados de exemplo') + kpi('Equipamentos com restrição', state.equip.filter((e) => e.status !== 'Disponível').length, 'dados de exemplo', 'warn');
+  $('kpiGeral').innerHTML = kpi('Cargas liberadas hoje', lib + ' de ' + tr.length, 'simulado · dia de referência', 'ok') + kpi('Caminhões na fila', fila, 'simulado · ciclo seguinte', fila > 12 ? 'warn' : '') + kpi('Espera média (liberados)', cargaMedia + ' min', 'dados de exemplo') + kpi('Atrasos em aberto (>45 min)', atras, 'dados de exemplo', atras ? 'bad' : 'ok') + kpi('Dias sem acidente', state.diasSemAcidente, 'contador de exemplo', 'ok') + kpi('Quase-acidentes em tratamento', state.nearMiss.filter((n) => n.status !== 'Tratado').length, 'dados de exemplo', 'warn') + kpi('Ações Kaizen abertas', state.acoes.filter((a) => !['concluído', 'validado', 'cancelado'].includes(a.status)).length, 'dados de exemplo') + kpi('Equipamentos com restrição', state.equip.filter((e) => e.status !== 'Disponível').length, 'dados de exemplo', 'warn');
   $('priorities').innerHTML = [
-    ['alta', 'Liberar doca 2', 'Caminhão EX-1042 em conferência com espera de 48 min.'],
+    ['alta', 'Liberar doca 2', 'Caminhão EX-1161 em conferência com espera de 48 min.'],
     ['media', 'Acompanhar ponte PR-02', 'Ruído no carro de translação; inspeção antecipada.'],
     ['media', 'Tratar quase-acidente da doca 2', 'Pedestre na rota da empilhadeira.'],
     ['baixa', 'Vencimentos de qualificação', state.matriz.filter((m) => daysBetween(todayISO(), m.venc) <= 60).length + ' perfis de exemplo com vencimento em até 60 dias.']
@@ -209,17 +377,18 @@ function renderAlerts() {
 
 /* Expedição */
 function renderExp() {
-  const tr = state.trucks;
-  const docks = ['Doca 1', 'Doca 2', 'Doca 3', 'Doca 4'].map((d) => ({ d, t: tr.find((x) => x.doca === d && x.status !== 'Liberado') }));
+  syncRitmo();
+  const tr = state.trucks, day = diaTrucks();
+  const docks = DOCK_NAMES.map((d) => ({ d, t: tr.find((x) => x.doca === d && x.status !== 'Liberado') }));
   const ocup = docks.filter((x) => x.t).length;
   const lib = tr.filter((x) => x.status === 'Liberado');
-  $('kpiExp').innerHTML = kpi('Cargas do dia', tr.length, 'dados de exemplo') + kpi('Liberadas', lib.length, 'dados de exemplo', 'ok') + kpi('Docas ocupadas', ocup + ' de 4', 'dados de exemplo', ocup === 4 ? 'warn' : '') + kpi('Bobinas previstas', tr.reduce((a, x) => a + Number(x.bobinas || 0), 0), 'dados de exemplo');
-  $('docks').innerHTML = docks.map((x) => '<div class="dock ' + (x.t ? 'busy' : 'free') + '"><span class="nm">' + x.d + '</span>' + (x.t ? '<span>' + esc(x.t.ordem) + ' · ' + esc(x.t.placa) + '</span><small>' + esc(x.t.status) + ' · ' + x.t.bobinas + ' bobinas</small><small>espera ' + x.t.espera + ' min</small>' : '<span class="tag ok">Livre</span><small>pronta para receber</small>') + '</div>').join('');
+  $('kpiExp').innerHTML = kpi('Cargas do dia', day.length, 'simulado') + kpi('Liberadas', day.filter((x) => x.status === 'Liberado').length, 'simulado', 'ok') + kpi('Docas ocupadas', ocup + ' de ' + DOCK_NAMES.length, 'simulado · ciclo seguinte') + kpi('Bobinas do dia', day.reduce((a, x) => a + Number(x.bobinas || 0), 0), 'estimado · 19 t/bobina');
+  $('docks').innerHTML = docks.map((x) => '<div class="dock ' + (x.t ? 'busy' : 'free') + '"><span class="nm">' + esc(dockLabel(x.d)) + '</span>' + (x.t ? '<span>' + esc(x.t.ordem) + ' · ' + esc(x.t.placa) + '</span><small>' + esc(x.t.status) + ' · ' + x.t.bobinas + ' bobinas</small><small>espera ' + x.t.espera + ' min</small>' : '<span class="tag ok">Livre</span><small>pronta para receber</small>') + '</div>').join('');
   const q = tr.filter((x) => x.status === 'Aguardando').sort((a, b) => toMin(a.chegada) - toMin(b.chegada));
   $('queueStrip').innerHTML = q.length ? q.map((x, i) => '<div class="qtruck ' + (x.espera > 45 ? 'late' : '') + '"><svg viewBox="0 0 180 76" aria-hidden="true"><use href="#truckG"/></svg><strong>' + (i + 1) + 'º · ' + esc(x.ordem) + '</strong><br>' + esc(x.chegada) + ' · ' + x.bobinas + ' bob.<br><span class="muted-xs">espera ' + x.espera + ' min</span></div>').join('') : '<p class="muted-xs">Nenhum caminhão aguardando.</p>';
   const s = ($('expSearch').value || '').toLowerCase(), st = $('expStatus').value, tu = $('expTurno').value;
   const rows = tr.filter((x) => (!s || (x.placa + ' ' + x.transp + ' ' + x.destino + ' ' + x.ordem).toLowerCase().includes(s)) && (!st || x.status === st) && (!tu || x.turno === tu));
-  $('truckTable').querySelector('tbody').innerHTML = rows.map((x) => { const i = STATUS_FLOW.indexOf(x.status); const nx = STATUS_FLOW[i + 1]; return '<tr><td data-l="Ordem">' + esc(x.ordem) + '</td><td data-l="Caminhão">' + esc(x.placa) + '</td><td data-l="Transportadora">' + esc(x.transp) + '</td><td data-l="Destino">' + esc(x.destino) + '</td><td data-l="Bobinas" class="num">' + esc(x.bobinas) + '</td><td data-l="Chegada">' + esc(x.chegada) + '</td><td data-l="Doca">' + esc(x.doca) + '</td><td data-l="Status">' + tagStatus(x.status) + '</td><td data-l="Espera" class="num">' + x.espera + ' min</td><td data-l="Ação">' + (nx ? '<button type="button" class="btn btn-sm" data-adv="' + x.id + '">→ ' + nx + '</button>' : '<span class="muted-xs">concluído</span>') + '</td></tr>'; }).join('') || '<tr><td colspan="10" class="muted">Nenhum caminhão encontrado com esses filtros.</td></tr>';
+  $('truckTable').querySelector('tbody').innerHTML = rows.map((x) => { const i = STATUS_FLOW.indexOf(x.status); const nx = STATUS_FLOW[i + 1]; return '<tr><td data-l="Ordem">' + esc(x.ordem) + '</td><td data-l="Caminhão">' + esc(x.placa) + (x.patio ? '<br><small>' + esc(x.patio) + (x.seguinte ? ' · ciclo seguinte' : '') + '</small>' : '') + '</td><td data-l="Transportadora">' + esc(x.transp) + '</td><td data-l="Destino">' + esc(x.destino) + '</td><td data-l="Bobinas" class="num">' + esc(x.bobinas) + '</td><td data-l="Chegada">' + esc(x.chegada) + '</td><td data-l="Doca">' + esc(dockLabel(x.doca)) + '</td><td data-l="Status">' + tagStatus(x.status) + '</td><td data-l="Espera" class="num">' + x.espera + ' min</td><td data-l="Ação">' + (nx ? '<button type="button" class="btn btn-sm" data-adv="' + x.id + '">→ ' + nx + '</button>' : '<span class="muted-xs">concluído</span>') + '</td></tr>'; }).join('') || '<tr><td colspan="10" class="muted">Nenhum caminhão encontrado com esses filtros.</td></tr>';
   $('expCount').textContent = rows.length + ' de ' + tr.length + ' cargas exibidas · dados de exemplo.';
   renderCheck('bobina', 'chkBobina');
   renderSim();
@@ -227,7 +396,7 @@ function renderExp() {
 function advance(id) {
   const x = state.trucks.find((t) => t.id === id); if (!x) return;
   const nx = STATUS_FLOW[STATUS_FLOW.indexOf(x.status) + 1]; if (!nx) return;
-  if (nx === 'Na doca') { const livre = ['Doca 1', 'Doca 2', 'Doca 3', 'Doca 4'].find((d) => !state.trucks.some((t) => t.doca === d && t.status !== 'Liberado')); if (!livre) { toast('Todas as docas estão ocupadas (exemplo).'); return; } x.doca = livre; }
+  if (nx === 'Na doca') { const livre = DOCK_NAMES.filter((d) => !x.patio || (x.patio === 'Portão 9' ? d.indexOf('Doca ') === 0 : d.indexOf('Outro pátio') === 0)).find((d) => !state.trucks.some((t) => t.doca === d && t.status !== 'Liberado')); if (!livre) { toast('Todas as docas estão ocupadas (exemplo).'); return; } x.doca = livre; }
   if (nx === 'Liberado') x.doca = x.doca === '—' ? '—' : x.doca;
   x.status = nx; save(); renderExp(); renderGeral(); toast(x.ordem + ' agora está: ' + nx + '.');
 }
@@ -368,12 +537,12 @@ function buildBi() {
 
 /* Relatórios */
 function execHtml() {
-  const tr = state.trucks, lib = tr.filter((x) => x.status === 'Liberado').length;
+  const tr = diaTrucks(), lib = tr.filter((x) => x.status === 'Liberado').length;
   const atras = tr.filter((x) => x.espera > 45 && x.status !== 'Liberado');
   const nm = state.nearMiss.filter((n) => n.status !== 'Tratado').length;
   const venc = state.matriz.filter((m) => daysBetween(todayISO(), m.venc) <= 60).length;
   return '<p class="muted-xs">Gerado em ' + new Date().toLocaleString('pt-BR') + ' · <strong>dados de exemplo</strong> · demonstração Propus</p>' +
-    '<h3>Situação</h3><p>' + lib + ' de ' + tr.length + ' cargas liberadas; ' + tr.filter((x) => x.status === 'Aguardando').length + ' caminhões aguardando; ' + atras.length + ' com espera acima de 45 min.</p>' +
+    '<h3>Situação</h3><p>' + lib + ' de ' + tr.length + ' cargas liberadas; ' + state.trucks.filter((x) => x.status === 'Aguardando').length + ' caminhões aguardando no ciclo seguinte; ' + atras.length + ' com espera acima de 45 min.</p>' +
     '<h3>Segurança</h3><p>' + state.diasSemAcidente + ' dias sem acidente (contador de exemplo); ' + nm + ' quase-acidente(s) em tratamento.</p>' +
     '<h3>Pessoas</h3><p>' + venc + ' perfil(is) de exemplo com qualificação vencendo em até 60 dias.</p>' +
     '<h3>Equipamentos</h3><p>' + state.equip.filter((e) => e.status !== 'Disponível').map((e) => esc(e.nome) + ' (' + esc(e.status.toLowerCase()) + ')').join(', ') + '.</p>' +
@@ -400,7 +569,7 @@ function printReport() {
   const w = window.open('', '_blank');
   if (!w) { toast('O navegador bloqueou a janela de impressão. Use “Copiar resumo”.'); return; }
   const body = execHtml();
-  w.document.write('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Relatório do turno · dados de exemplo</title><style>body{font-family:Segoe UI,Arial,sans-serif;color:#1b2430;margin:32px;background:#f4f6f7}h1{font-size:22px}h3{margin:14px 0 4px;font-size:15px;color:#2c5366}p{margin:2px 0 6px;line-height:1.5}.ex{display:inline-block;border:1px solid #b98a36;color:#7a5a1e;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}footer{margin-top:28px;font-size:11px;color:#555;border-top:1px solid #ccc;padding-top:8px}.muted-xs{font-size:12px;color:#555}</style></head><body><p class="ex">DADOS DE EXEMPLO</p><h1>Relatório do turno · Cockpit Geral Sankyu (demonstração Propus)</h1>' + body + '<footer>Demonstração Propus para a operação da Sankyu · todos os dados são de exemplo · © 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98</footer></body></html>');
+  w.document.write('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Relatório do turno · dados de exemplo</title><style>body{font-family:Segoe UI,Arial,sans-serif;color:#1b2430;margin:32px;background:#f4f6f7}h1{font-size:22px}h3{margin:14px 0 4px;font-size:15px;color:#2c5366}p{margin:2px 0 6px;line-height:1.5}.ex{display:inline-block;border:1px solid #b98a36;color:#7a5a1e;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}footer{margin-top:28px;font-size:11px;color:#555;border-top:1px solid #ccc;padding-top:8px}.muted-xs{font-size:12px;color:#555}</style></head><body><p class="ex">DADOS DE EXEMPLO</p><h1>Relatório do turno · Cockpit Geral Sankyu (demonstração Propus)</h1>' + body + '<footer>Demonstração Propus para a operação da Sankyu · ritmo informado pela operação; demais dados simulados · © 2026 Propus · Ricardo Rückert · propus.ia.br — Lei 9.610/98</footer></body></html>');
   w.document.close(); w.focus(); setTimeout(() => { try { w.print(); } catch (_) {} }, 300);
 }
 function copyText(txt, ok) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => toast(ok), () => toast('Não foi possível copiar.')); else toast('Cópia não disponível neste navegador.'); }
@@ -461,8 +630,8 @@ function bind() {
   });
   $('truckForm').addEventListener('submit', (e) => {
     e.preventDefault(); const f = Object.fromEntries(new FormData(e.target).entries());
-    const n = state.trucks.length + 41;
-    state.trucks.push({ id: uid(), ordem: 'EX-' + (1000 + n), placa: f.placa, transp: f.transp, destino: f.destino, bobinas: +f.bobinas || 1, chegada: f.chegada, doca: '—', status: 'Aguardando', turno: f.turno, espera: 0 });
+    const n = Math.max(40, ...state.trucks.map((x) => parseInt(String(x.ordem || '').replace(/^EX-/, ''),10) - 1000 || 0)) + 1;
+    state.trucks.push({ id: uid(), ordem: 'EX-' + (1000 + n), placa: f.placa, transp: f.transp, destino: f.destino, bobinas: +f.bobinas || 1, chegada: f.chegada, doca: '—', status: 'Aguardando', turno: f.turno, espera: 0, seguinte: true });
     save(); e.target.reset(); renderExp(); renderGeral(); toast('Caminhão de exemplo adicionado à fila.');
   });
   $('handoverForm').addEventListener('submit', (e) => {
@@ -478,7 +647,7 @@ function bind() {
   $('printBtn').addEventListener('click', printReport);
   $('copyReport').addEventListener('click', () => { const d = document.createElement('div'); d.innerHTML = execHtml(); copyText('RELATÓRIO DO TURNO · DADOS DE EXEMPLO\n' + d.innerText, 'Resumo copiado.'); });
   $('resetBtn').addEventListener('click', () => { if (confirm('Restaurar todos os dados de exemplo? As edições feitas neste navegador serão apagadas.')) { state = defaults(); save(); renderAll(); toast('Dados de exemplo restaurados.'); } });
-  $('termsBtn').addEventListener('click', () => openModal('Termos da prévia', '<p>Esta é uma prévia exclusiva preparada pela Propus como demonstração para a operação da Sankyu. Não é sistema oficial de nenhuma empresa e todos os dados são de exemplo.</p><p>Conteúdo protegido pela Lei 9.610/98. Reprodução, cópia ou distribuição não autorizadas.</p><p>© 2026 Propus · Ricardo Rückert · propus.ia.br</p>'));
+  $('termsBtn').addEventListener('click', () => openModal('Termos da prévia', '<p>Esta é uma prévia exclusiva preparada pela Propus como demonstração para a operação da Sankyu. Não é sistema oficial de nenhuma empresa e, exceto o ritmo de referência informado pela operação, os dados são estimados ou simulados.</p><p>Conteúdo protegido pela Lei 9.610/98. Reprodução, cópia ou distribuição não autorizadas.</p><p>© 2026 Propus · Ricardo Rückert · propus.ia.br</p>'));
   $('modal').addEventListener('click', (e) => { if (e.target === $('modal')) closeModal(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('modal').hidden) closeModal(); });
 }
@@ -565,7 +734,7 @@ function donut(el, parts, centerLabel) {
   el.innerHTML = s;
 }
 function renderCharts() {
-  const tr = state.trucks;
+  const tr = diaTrucks();
   const lib = tr.filter((x) => x.status === 'Liberado').length;
   const prazo = tr.filter((x) => x.espera <= 45).length;
   gauge($('gaugeLib'), tr.length ? lib / tr.length * 100 : 0, lib + ' de ' + tr.length + ' cargas', '#4fc79a');
@@ -573,13 +742,13 @@ function renderCharts() {
   const byT = (t, onlyLib) => tr.filter((x) => x.turno === t && (!onlyLib || x.status === 'Liberado')).reduce((a, x) => a + Number(x.bobinas || 0), 0);
   vbars($('chartBobinas'), [{ name: 'Turno dia', vals: [byT('Dia'), byT('Dia', true)] }, { name: 'Turno noite', vals: [byT('Noite'), byT('Noite', true)] }], { colors: ['#86b6d1', '#e8b45a'], label: 'Bobinas por turno' });
   const ord = tr.slice().sort((a, b) => toMin(a.chegada) - toMin(b.chegada));
-  lineChart($('chartEspera'), ord.map((x) => ({ name: x.chegada, v: Number(x.espera || 0) })), { limit: 45, label: 'Tempo de espera por ordem de chegada' });
+  lineChart($('chartEspera'), ord.filter((x,i) => ord.length <= 16 || i % Math.ceil(ord.length / 12) === 0).map((x) => ({ name: x.chegada, v: Number(x.espera || 0) })), { limit: 45, label: 'Tempo de espera por ordem de chegada' });
   const g = (k) => state.nearMiss.filter((n) => n.grav === k).length;
   donut($('chartSeg'), [{ name: 'Alta', v: g('Alta'), c: '#f08a7a' }, { name: 'Média', v: g('Média'), c: '#e8b45a' }, { name: 'Baixa', v: g('Baixa'), c: '#4fc79a' }], 'registros');
-  const etapas = STATUS_FLOW.map((st) => tr.filter((x) => x.status === st).length);
+  const etapas = STATUS_FLOW.map((st) => state.trucks.filter((x) => x.status === st).length);
   const ec = { 'Aguardando': '#e8b45a', 'Na doca': '#8fb8e8', 'Carregando': '#86b6d1', 'Conferência': '#c9a4e8', 'Liberado': '#4fc79a' };
   vbars($('chartEtapas'), STATUS_FLOW.map((st, i) => ({ name: st, vals: [etapas[i]], colors: [ec[st]] })), { label: 'Cargas por etapa' });
-  vbars($('chartBobCam'), ord.map((x) => ({ name: x.ordem.replace('EX-', ''), vals: [Number(x.bobinas || 0)] })), { colors: ['#86b6d1'], label: 'Bobinas por caminhão' });
+  vbars($('chartBobCam'), ['Portão 9', 'Outro pátio'].concat(ord.some((x)=>!x.patio)?['Outros']:[]).map((p) => ({ name: p, vals: [ord.filter((x) => (x.patio || 'Outros') === p).reduce((a,x) => a + Number(x.bobinas || 0),0)] })), { colors: ['#86b6d1'], label: 'Bobinas por pátio' });
 }
 function decorateKpis() {
   const hr = state.hourly || [];

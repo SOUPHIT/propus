@@ -2443,14 +2443,14 @@ body::before {
   }
 })();
 </script>
-<script type="application/json" id="propus-transp-data">{"id": "cockpit-arcelormittal-vega", "tab": ".tab-btn[data-tab=\"log\"]", "defaults": {"carriers": [{"name": "Figueiredo", "tons": 10500, "trucks": 14, "time": 34, "color": "#38bdf8"}, {"name": "Seka", "tons": 9750, "trucks": 13, "time": 31, "color": "#2dd4bf"}, {"name": "WOEU", "tons": 7500, "trucks": 10, "time": 39, "color": "#a78bfa"}, {"name": "ANR", "tons": 4500, "trucks": 6, "time": 47, "color": "#fbbf24"}, {"name": "Brasil Novo", "tons": 3000, "trucks": 4, "time": 43, "color": "#fb923c"}, {"name": "outras transportadoras", "tons": 2250, "trucks": 3, "time": 58, "color": "#f472b6"}], "transfers": {"norsul": 8, "internal": 16, "tonsPerTrip": 30}}}</script>
+<script type="application/json" id="propus-transp-data">{"id":"cockpit-arcelormittal-vega","tab":".tab-btn[data-tab=\"log\"]","defaults":{"carriers":[{"name":"Figueiredo","tons":25200,"trucks":33.6,"time":34,"color":"#38bdf8"},{"name":"Seka","tons":23400,"trucks":31.2,"time":31,"color":"#2dd4bf"},{"name":"WOEU","tons":18000,"trucks":24.0,"time":39,"color":"#a78bfa"},{"name":"ANR","tons":10800,"trucks":14.4,"time":47,"color":"#fbbf24"},{"name":"Brasil Novo","tons":7200,"trucks":9.6,"time":43,"color":"#fb923c"},{"name":"outras transportadoras","tons":5400,"trucks":7.2,"time":58,"color":"#f472b6"}],"transfers":{"norsul":8,"internal":16,"tonsPerTrip":30}}}</script>
 <script id="propus-transp-v1-js">
 (function(){
  var host=document.getElementById('transportadorasVega');
  var cfgEl=document.getElementById('propus-transp-data');
  if(!host||!cfgEl)return;
  var cfg=JSON.parse(cfgEl.textContent);
- var KEY='propus-transp-v1-'+cfg.id;
+ var KEY='propus-transp-v2-'+cfg.id;
  function copy(x){return JSON.parse(JSON.stringify(x))}
  function valid(d){
   if(!d||!Array.isArray(d.carriers)||d.carriers.length!==cfg.defaults.carriers.length)return false;
@@ -2458,7 +2458,23 @@ body::before {
   return d.carriers.every(function(c){return ok(c.tons)&&ok(c.trucks)&&ok(c.time)})&&d.transfers&&ok(d.transfers.norsul)&&ok(d.transfers.internal)&&ok(d.transfers.tonsPerTrip);
  }
  var data=copy(cfg.defaults);
- try{var raw=JSON.parse(localStorage.getItem(KEY)||'null');if(valid(raw)){data.transfers=raw.transfers;data.carriers.forEach(function(c,i){c.tons=raw.carriers[i].tons;c.trucks=raw.carriers[i].trucks;c.time=raw.carriers[i].time})}}catch(e){}
+ try{
+  var raw=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(valid(raw)){data.transfers=raw.transfers;data.carriers.forEach(function(c,i){c.tons=raw.carriers[i].tons;c.trucks=raw.carriers[i].trucks;c.time=raw.carriers[i].time})}
+  else {
+   var prev=JSON.parse(localStorage.getItem('propus-transp-v1-'+cfg.id)||'null');
+   if(valid(prev)){
+    data.transfers=prev.transfers;
+    var oldTr=[14,13,10,6,4,3];
+    data.carriers.forEach(function(c,i){
+     c.time=prev.carriers[i].time;
+     if(prev.carriers[i].tons!==oldTr[i]*750)c.tons=Math.round(prev.carriers[i].tons*2.4*10)/10;
+     if(prev.carriers[i].trucks!==oldTr[i])c.trucks=Math.round(prev.carriers[i].trucks*2.4*10)/10;
+    });
+    localStorage.setItem(KEY,JSON.stringify(data));
+   }
+  }
+ }catch(e){}
  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
  function f(n,d){return Number(n).toLocaleString('pt-BR',{minimumFractionDigits:d||0,maximumFractionDigits:d==null?0:d})}
  function fn(n){return Number(n).toLocaleString('pt-BR',{maximumFractionDigits:1})}
@@ -2468,8 +2484,8 @@ body::before {
  var shell=document.querySelector('#propusMacro .pmacro-shell');
  if(shell){var foot=shell.querySelector('.pmacro-foot');shell.insertBefore(macro,foot||null)}
  host.innerHTML=
- '<div class="pt-head"><div><div class="pt-kicker">Expedição de bobinas · ilustrativo</div><h2 id="ptTitle">Transportadoras da expedição</h2></div><button type="button" class="pt-btn" id="ptEdit" aria-expanded="false" aria-controls="ptEditor">Editar dados</button></div>'+
- '<p class="pt-banner"><strong>Simulação ilustrativa.</strong> Volumes, caminhões, tempos e semáforos são fictícios e independentes dos demais indicadores deste painel; não avaliam as empresas.</p>'+
+ '<div class="pt-head"><div><div class="pt-kicker">Expedição de bobinas · ritmo estimado</div><h2 id="ptTitle">Transportadoras da expedição</h2></div><button type="button" class="pt-btn" id="ptEdit" aria-expanded="false" aria-controls="ptEditor">Editar dados</button></div>'+
+ '<p class="pt-banner"><strong>Simulação ilustrativa com base no ritmo informado pela operação.</strong> Base de cálculo inicial: 120 caminhões/dia × 25 t por viagem × 30 dias = 90.000 t/mês. A distribuição por transportadora, os tempos e os semáforos são simulados e não avaliam as empresas. Caminhões/dia por transportadora são médias diárias; as frações mantêm as participações exatas.</p>'+
  '<div id="ptContent"></div>'+
  '<form class="pt-editor" id="ptEditor" hidden novalidate></form>'+
  '<div id="ptBottom"></div>'+
@@ -2521,10 +2537,10 @@ body::before {
    '<p class="pt-note">Próximo ciclo sugerido: medir o tempo de espera e de amarração em cada doca, padronizar a preparação da carga e comparar os resultados semanalmente. Priorize as rotas com semáforo âmbar ou vermelho.</p></div>';
   bottom.innerHTML=b;
 
-  macro.innerHTML='<span class="pt-mh"><span>Carretas carregadas hoje · '+fn(trucks)+' <small>· ilustrativo</small></span><small>Ver transportadoras →</small></span><span class="pt-mc">'+
+  macro.innerHTML='<span class="pt-mh"><span>Carretas por dia · '+fn(trucks)+' <small>· média simulada</small></span><small>Ver transportadoras →</small></span><span class="pt-mc">'+
    cs.map(function(c){return '<span style="--c:'+c.color+'">'+esc(c.name)+'<b>'+fn(c.trucks)+'</b></span>'}).join('')+
    '</span><span class="pt-mf">Transferências Seka (ilustrativo): Norsul → Condomínio Vega, '+fn(tr.norsul)+' viagens/dia · internas no armazém, '+fn(tr.internal)+' viagens/dia</span>';
-  macro.setAttribute('aria-label','Carretas carregadas hoje, dados ilustrativos: '+fn(trucks)+'. '+cs.map(function(c){return c.name+' '+fn(c.trucks)}).join(', ')+'. Seka: Norsul para Condomínio Vega '+fn(tr.norsul)+' viagens por dia; internas '+fn(tr.internal)+'. Abrir transportadoras da expedição.');
+  macro.setAttribute('aria-label','Carretas por dia, média simulada: '+fn(trucks)+'. '+cs.map(function(c){return c.name+' '+fn(c.trucks)}).join(', ')+'. Seka: Norsul para Condomínio Vega '+fn(tr.norsul)+' viagens por dia; internas '+fn(tr.internal)+'. Abrir transportadoras da expedição.');
  }
 
  function field(id,label,value,integer){
@@ -2532,7 +2548,7 @@ body::before {
  }
  function openEditor(){
   var h='<h3>Editar simulação</h3><p>Os valores ficam salvos apenas neste navegador e neste cockpit.</p><div class="pt-editgrid">';
-  data.carriers.forEach(function(c,i){h+='<fieldset class="pt-editgroup"><legend>'+esc(c.name)+'</legend><div class="pt-fields">'+field('pt-t-'+i,'Toneladas/mês',c.tons,false)+field('pt-c-'+i,'Caminhões/dia',c.trucks,true)+field('pt-m-'+i,'Carregamento (min)',c.time,false)+'</div></fieldset>'});
+  data.carriers.forEach(function(c,i){h+='<fieldset class="pt-editgroup"><legend>'+esc(c.name)+'</legend><div class="pt-fields">'+field('pt-t-'+i,'Toneladas/mês',c.tons,false)+field('pt-c-'+i,'Caminhões/dia (média)',c.trucks,false)+field('pt-m-'+i,'Carregamento (min)',c.time,false)+'</div></fieldset>'});
   h+='<fieldset class="pt-editgroup"><legend>Transferências Seka</legend><div class="pt-fields">'+field('pt-norsul','Norsul → Condomínio Vega (viagens/dia)',data.transfers.norsul,true)+field('pt-internal','Internas no armazém (viagens/dia)',data.transfers.internal,true)+field('pt-load','Toneladas por viagem Norsul',data.transfers.tonsPerTrip,false)+'</div></fieldset></div>';
   h+='<p class="pt-error" id="ptError" role="alert"></p><div class="pt-actions"><button type="submit" class="pt-btn">Salvar alterações</button><button type="button" class="pt-btn" id="ptCancel">Cancelar</button><button type="button" class="pt-btn" id="ptReset">Restaurar simulação inicial</button></div>';
   form.innerHTML=h;form.hidden=false;edit.setAttribute('aria-expanded','true');

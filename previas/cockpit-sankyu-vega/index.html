@@ -348,9 +348,46 @@ body::before {
  #transportadorasVega tr{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 </style>
+<style id="propus-ritmo-css">
+#propusRitmo{position:relative;grid-column:1/-1;margin:14px 0 18px;padding:18px;border:1px solid rgba(255,138,92,.3);border-radius:18px;background:radial-gradient(ellipse at 0% 0%,rgba(255,138,92,.12),transparent 55%),radial-gradient(ellipse at 100% 100%,rgba(46,139,230,.16),transparent 55%),linear-gradient(155deg,#17202e,#0b1320);color:#f1f5f9;min-width:0;box-sizing:border-box;font-family:Inter,system-ui,sans-serif;line-height:1.45}
+#propusRitmo *{box-sizing:border-box}
+#propusRitmo h2{margin:4px 0 10px;color:#fff;font-size:clamp(1.15rem,1rem + .6vw,1.45rem)}
+#propusRitmo h3{margin:18px 0 8px;color:#fff;font-size:1rem}
+#propusRitmo p{margin:8px 0;color:#d5deea;font-size:13px}
+#propusRitmo .pr-kicker{color:#ffb493;font:600 12px/1.4 ui-monospace,monospace;text-transform:uppercase}
+#propusRitmo .pr-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+#propusRitmo .pr-stat{background:rgba(255,255,255,.045);border:1px solid rgba(214,228,238,.14);border-radius:12px;padding:12px;min-width:0}
+#propusRitmo .pr-stat>span:not(.pr-tag){display:block;color:#d5deea;font-size:12.5px}
+#propusRitmo .pr-stat b{display:block;color:#fff;font-size:1.5rem;line-height:1.25;margin:4px 0;overflow-wrap:anywhere}
+#propusRitmo .pr-tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;line-height:1.5;white-space:normal}
+#propusRitmo .pr-real{background:rgba(34,197,94,.14);color:#bbf7d0;border:1px solid rgba(134,239,172,.35)}
+#propusRitmo .pr-sim{background:rgba(251,191,36,.12);color:#fde68a;border:1px solid rgba(251,191,36,.32)}
+#propusRitmo .pr-calc{background:rgba(125,211,252,.12);color:#bae6fd;border:1px solid rgba(125,211,252,.32)}
+#propusRitmo table{width:100%;border-collapse:collapse;font-size:13px;color:#f1f5f9;background:transparent}
+#propusRitmo th,#propusRitmo td{padding:10px 8px;border:0;border-bottom:1px solid rgba(214,228,238,.14);text-align:left;vertical-align:top;color:#e8edf3;background:transparent}
+#propusRitmo th{color:#c7d3e3;font-weight:600;font-size:12px}
+#propusRitmo tfoot td{font-weight:700;color:#fff}
+#propusRitmo .pr-bars{display:flex;height:14px;border-radius:99px;overflow:hidden;margin:10px 0 4px;background:#263445}
+#propusRitmo .pr-bars i{display:block;background:#f26522}
+#propusRitmo .pr-bars i+i{background:#38bdf8}
+@media(max-width:800px){#propusRitmo .pr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ #propusRitmo{padding:12px}
+ #propusRitmo table.pr-stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ #propusRitmo table.pr-stack,#propusRitmo table.pr-stack tbody,#propusRitmo table.pr-stack tfoot{display:block;width:100%}
+ #propusRitmo table.pr-stack tr{display:block;padding:8px 0;border-bottom:1px solid rgba(214,228,238,.2)}
+ #propusRitmo table.pr-stack td{display:grid;grid-template-columns:minmax(0,38%) minmax(0,62%);gap:8px;padding:5px 2px;border:0;overflow-wrap:anywhere}
+ #propusRitmo table.pr-stack td:before{content:attr(data-pr);color:#c7d3e3;font-weight:600}
+ #propusRitmo table.pr-stack td>span:only-child.pr-tag{justify-self:start}
+}
+#ritmoMacro{display:block;width:100%;text-align:left;margin:10px 0;padding:12px 14px;border:1px solid rgba(255,138,92,.3);border-radius:14px;background:linear-gradient(120deg,rgba(242,101,34,.12),rgba(46,139,230,.14));color:#f1f5f9;font:inherit;font-size:13px;line-height:1.5;cursor:pointer;box-sizing:border-box}
+#ritmoMacro b{color:#fff}
+#ritmoMacro small{display:block;color:#d5deea;font-size:12px}
+#ritmoMacro:focus-visible{outline:2px solid #7dd3fc;outline-offset:3px}
+</style>
 </head>
 <body>
-  <div id="propus-demo-banner-v3" style="position:relative;z-index:25;background:rgba(245,158,11,0.14);border-bottom:1px solid rgba(245,158,11,0.35);color:#fde68a;font:600 12px/1.4 system-ui,sans-serif;padding:7px 14px;text-align:center">PRÉVIA INTERATIVA PROPUS · TODOS OS INDICADORES OPERACIONAIS SÃO ILUSTRATIVOS DE EXEMPLO</div>
+  <div id="propus-demo-banner-v3" style="position:relative;z-index:25;background:rgba(245,158,11,0.14);border-bottom:1px solid rgba(245,158,11,0.35);color:#fde68a;font:600 12px/1.4 system-ui,sans-serif;padding:7px 14px;text-align:center">PRÉVIA INTERATIVA PROPUS · RITMO INFORMADO PELA OPERAÇÃO · DEMAIS INDICADORES ILUSTRATIVOS</div>
   <canvas id="vegaMotionCanvas" data-mode="sankyu" data-theme="dark" data-accent="#0ea5e9" data-accent2="#f97316" aria-hidden="true"></canvas>
 <div class="propus-shield-wm" aria-hidden="true"></div>
 
@@ -359,7 +396,7 @@ body::before {
 <div class="wrap">
 <span class="badge b-con"><i aria-hidden="true"></i>APRESENTAÇÃO CONCEITUAL · SANKYU · ARCELORMITTAL VEGA (SFS/SC)</span>
 <span class="badge b-sim"><i aria-hidden="true"></i>SIMULAÇÃO INTERATIVA · DADOS ILUSTRATIVOS</span>
-<p>Nenhum número desta tela vem de sistemas da Sankyu ou da ArcelorMittal. Apresentação conceitual independente, sem vínculo oficial com as duas empresas.</p>
+<p>Sem conexão com os sistemas da Sankyu ou da ArcelorMittal. O ritmo de referência foi informado verbalmente pela operação; os demais números são estimativas ou simulações. Apresentação conceitual independente, sem vínculo oficial com as duas empresas.</p>
 </div>
 </div>
 <div class="brandbar">
@@ -411,8 +448,8 @@ body::before {
 <section class="panel" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">
       <section class="pkaizen" id="evolucaoKaizen" tabindex="-1" aria-labelledby="evolucaoKaizenT"></section>
 <div class="kpis" aria-label="Indicadores consolidados da simulação">
-<article class="kpi" data-tone="or"><p class="kpi-l">Bobinas expedidas no turno</p><p class="kpi-v"><span id="kBob">—</span><small>bobinas</small></p><p class="kpi-s" id="kBobS">—</p><div class="bar o"><i id="kBobB"></i></div></article>
-<article class="kpi"><p class="kpi-l">Toneladas expedidas no turno</p><p class="kpi-v"><span id="kTon">—</span><small>t</small></p><p class="kpi-s" id="kTonS">—</p><div class="bar"><i id="kTonB"></i></div></article>
+<article class="kpi" data-tone="or"><p class="kpi-l">Bobinas expedidas hoje</p><p class="kpi-v"><span id="kBob">—</span><small>bobinas</small></p><p class="kpi-s" id="kBobS">—</p><div class="bar o"><i id="kBobB"></i></div></article>
+<article class="kpi"><p class="kpi-l">Toneladas expedidas hoje</p><p class="kpi-v"><span id="kTon">—</span><small>t</small></p><p class="kpi-s" id="kTonS">—</p><div class="bar"><i id="kTonB"></i></div></article>
 <article class="kpi"><p class="kpi-l">Permanência média do caminhão</p><p class="kpi-v"><span id="kPerm">—</span><small>min</small></p><p class="kpi-s" id="kPermS">—</p><div class="bar"><i id="kPermB"></i></div></article>
 <article class="kpi" data-tone="or"><p class="kpi-l">Ocupação do pátio de bobinas</p><p class="kpi-v"><span id="kOcup">—</span><small>%</small></p><p class="kpi-s" id="kOcupS">—</p><div class="bar o"><i id="kOcupB"></i></div></article>
 <article class="kpi"><p class="kpi-l">Índice de segurança do turno</p><p class="kpi-v"><span id="kSeg">—</span><small>%</small></p><p class="kpi-s" id="kSegS">—</p><div class="bar"><i id="kSegB"></i></div></article>
@@ -436,8 +473,8 @@ body::before {
 <header class="card-h"><span class="tag b">Gestão</span><h2 id="c2">Alertas por exceção & rotina do turno</h2></header>
 <ul class="alerts" id="alerts" aria-live="polite"></ul>
 <div class="mini">
-<div><span>Caminhões no pátio</span><b id="mCam">—</b></div>
-<div><span>Caminhões carregados</span><b id="mCar">—</b></div>
+<div><span>Caminhões no pátio · simulado</span><b id="mCam">—</b></div><div><span>Caminhões na fila · simulado</span><b id="mFila">10</b></div>
+<div><span>Carga liberada hoje · simulado</span><b id="mCar">—</b></div>
 <div><span>Bobinas em estoque</span><b id="mEst">—</b></div>
 </div>
 <h3>O que o cockpit consolida</h3>
@@ -502,6 +539,30 @@ body::before {
 </div>
 </section>
 <section class="panel" role="tabpanel" id="p4" aria-labelledby="t4" tabindex="0" hidden>
+<section id="propusRitmo" aria-labelledby="ritmoTitle" tabindex="-1">
+<p class="pr-kicker">Ritmo de carregamento · atualização de 01/01/2027</p>
+<h2 id="ritmoTitle">Portão 9 e outro pátio · noite e dia</h2>
+<p><span class="pr-tag pr-real">Informado pela operação</span> Dados relatados verbalmente sobre um turno noturno de 12 horas e sobre o turno diurno. Não há conexão em tempo real com os sistemas da empresa. Filas, distribuição entre transportadoras e registros individuais são simulados.</p>
+<div class="pr-grid">
+<div class="pr-stat"><span>Carga liberada hoje</span><b id="ritmoLib">120</b><span class="pr-tag pr-sim">Simulado</span></div>
+<div class="pr-stat"><span>Caminhões na fila</span><b id="ritmoFila">10</b><span class="pr-tag pr-sim">Simulado</span></div>
+<div class="pr-stat"><span>Ritmo médio em 24 h</span><b>5 cam./h</b><span class="pr-tag pr-calc">Calculado / estimado</span></div>
+<div class="pr-stat"><span>Volume mensal estimado</span><b>90.000 t</b><span class="pr-tag pr-calc">Calculado / estimado</span></div>
+</div>
+<h3>Comparação entre turnos de 12 horas</h3>
+<table class="pr-stack"><thead><tr><th scope="col">Pátio</th><th scope="col">Noite · 12 h</th><th scope="col">Origem do dado noturno</th><th scope="col">Dia · 12 h (estimado)</th><th scope="col">Dia completo · 24 h</th></tr></thead><tbody><tr><td data-pr="Pátio"><span><b>Portão 9 / Estoque 9</b><br>4 baias</span></td><td data-pr="Noite · 12 h"><span><b>27 caminhões</b><br>2,25 cam./h</span></td><td data-pr="Origem do dado noturno"><span><span class="pr-tag pr-real">Informado pela operação</span></span></td><td data-pr="Dia · 12 h (estimado)"><span>28 caminhões<br>2,33 cam./h</span></td><td data-pr="Dia completo · 24 h"><span>55 caminhões</span></td></tr><tr><td data-pr="Pátio"><span><b>Outro pátio</b></span></td><td data-pr="Noite · 12 h"><span><b>≈ 32 caminhões</b><br>≈ 2,67 cam./h</span></td><td data-pr="Origem do dado noturno"><span><span class="pr-tag pr-real">Informado pela operação · aproximado</span><br>Relato: “30 e poucos”; usado 32 para cálculo.</span></td><td data-pr="Dia · 12 h (estimado)"><span>33 caminhões<br>2,75 cam./h</span></td><td data-pr="Dia completo · 24 h"><span>65 caminhões</span></td></tr></tbody><tfoot><tr><td data-pr="Pátio"><span>Total</span></td><td data-pr="Noite · 12 h"><span>≈ 59 caminhões<br>4,92 cam./h</span></td><td data-pr="Origem do dado noturno"><span><span class="pr-tag pr-calc">Calculado / estimado</span></span></td><td data-pr="Dia · 12 h (estimado)"><span>≈ 61 caminhões<br>5,08 cam./h</span></td><td data-pr="Dia completo · 24 h"><span>120 caminhões</span></td></tr></tfoot></table>
+<div class="pr-bars" role="img" aria-label="Distribuição diária estimada: Portão 9 com 55 caminhões e outro pátio com 65"><i style="width:45.833%"></i><i style="width:54.167%"></i></div>
+<p>Dia completo estimado: laranja, Portão 9 (55 caminhões, 45,8%); azul, outro pátio (65 caminhões, 54,2%).</p>
+<p><span class="pr-tag pr-real">Informado pela operação</span> O turno diurno carrega volume semelhante ou um pouco maior. <span class="pr-tag pr-calc">Calculado / estimado</span> Estimativa diurna de 60 a 65 caminhões; em 24 horas, aproximadamente 120 a 125. Para integrar os painéis, o dia simulado usa 61 caminhões e o turno noturno, a aproximação de 59, totalizando 120.</p>
+<h3>Ritmo por baia</h3>
+<table class="pr-stack"><thead><tr><th scope="col">Referência</th><th scope="col">Caminhões por baia</th><th scope="col">Intervalo médio</th><th scope="col">Origem</th></tr></thead><tbody><tr><td data-pr="Referência"><span>Portão 9 · noite</span></td><td data-pr="Caminhões por baia"><span>6,75 caminhões por baia em 12 h<br>0,56 caminhão/hora por baia</span></td><td data-pr="Intervalo médio"><span>≈ 1 h 47 min entre caminhões na mesma baia</span></td><td data-pr="Origem"><span><span class="pr-tag pr-calc">Calculado / estimado</span> a partir dos 27 caminhões informados</span></td></tr><tr><td data-pr="Referência"><span>Portão 9 · baias 1 a 4</span></td><td data-pr="Caminhões por baia"><span>Baia 1: 7 · Baia 2: 7<br>Baia 3: 7 · Baia 4: 6</span></td><td data-pr="Intervalo médio"><span>Distribuição individual de exemplo</span></td><td data-pr="Origem"><span><span class="pr-tag pr-sim">Simulado</span></span></td></tr><tr><td data-pr="Referência"><span>Outro pátio · noite</span></td><td data-pr="Caminhões por baia"><span>≈ 2,67 caminhões/hora no pátio</span></td><td data-pr="Intervalo médio"><span>Número de baias não informado</span></td><td data-pr="Origem"><span><span class="pr-tag pr-calc">Calculado / estimado</span></span></td></tr></tbody></table>
+<h3>Cenário diário e fila</h3>
+<p id="ritmoCenario">Simulação do fechamento de um dia de referência: 120 cargas liberadas, sendo 59 no turno noturno e 61 no diurno. Fila simulada para o ciclo seguinte: 10 caminhões, 5 no Portão 9 e 5 no outro pátio, equivalente a cerca de 2 horas no ritmo médio de 5 caminhões/hora.</p>
+<p><span class="pr-tag pr-calc">Calculado / estimado</span> Toneladas estimadas com 25 t por viagem: ≈ 1.475 t na noite, ≈ 1.525 t no dia e 3.000 t em 24 h. Em 30 dias de operação diária: 3.600 viagens e 90.000 t. Bobinas estimadas com 19 t em média. As transferências da Seka continuam separadas: 8 viagens/dia Norsul → Condomínio Vega e 16 viagens/dia internas.</p>
+<h3>Evolução Kaizen · intervalo por baia no Portão 9</h3>
+<table class="pr-stack"><thead><tr><th scope="col">Indicador</th><th scope="col">Linha de base</th><th scope="col">Meta</th><th scope="col">Atual</th><th scope="col">Variação</th></tr></thead><tbody><tr><td data-pr="Indicador"><span>Intervalo médio por caminhão em cada baia</span></td><td data-pr="Linha de base"><span>≈ 107 min</span></td><td data-pr="Meta"><span>100 min (meta proposta)</span></td><td data-pr="Atual"><span>≈ 107 min</span></td><td data-pr="Variação"><span>0 min · sem nova medição</span></td></tr></tbody></table>
+<p>Linha de base calculada a partir do turno noturno informado. A meta é uma proposta de melhoria, não um resultado obtido. Próximo ciclo: registrar o início e o fim de cada carregamento por baia, padronizar a preparação da carga e medir novamente.</p>
+</section>
 <section id="transportadorasVega" aria-labelledby="ptTitle" tabindex="-1"></section>
 
 <div class="grid-2">
@@ -521,7 +582,7 @@ body::before {
 </section>
 </div>
 <section class="card" aria-labelledby="tn1">
-<header class="card-h"><span class="tag b">Túneis</span><h2 id="tn1">Túneis de Carregamento A, B, C e D (tempo real simulado)</h2><span class="cap">Simulação ilustrativa · sem conexão com a TI</span></header>
+<header class="card-h"><span class="tag b">Túneis</span><h2 id="tn1">Portão 9 · Baias de carregamento A, B, C e D (tempo real simulado)</h2><span class="cap">Simulação ilustrativa · sem conexão com a TI</span></header>
 <div class="tuns" id="tuns" role="group" aria-label="Túneis de carregamento A, B, C e D"></div>
 </section>
 </section>
@@ -541,13 +602,13 @@ var dec=function(n,d){return n.toLocaleString('pt-BR',{minimumFractionDigits:d,m
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var PROD=['Galvaneal','Extragal','Usibor','Galvalume','Magnélis'];
 var S={
-normal:{st:'Expedição estável',lv:'ok',desc:'Turno normal: linhas de embalagem em ritmo regular, catorze pontes rolantes disponíveis e carregamentos conferidos conforme a CONTRAN 942/2022.',bob:86,ton:1510,perm:52,ocup:71,seg:98.6,conf:99.2,cam:7,car:11,est:1240,fila:38,etiq:412,retr:0.8,mov:34,int:0,emb:24,exp:21,
+normal:{st:'Expedição estável',lv:'ok',desc:'Turno normal: linhas de embalagem em ritmo regular, catorze pontes rolantes disponíveis e carregamentos conferidos conforme a CONTRAN 942/2022.',bob:158,ton:3000,perm:52,ocup:71,seg:98.6,conf:99.2,cam:16,car:120,est:1240,fila:38,etiq:412,retr:0.8,mov:34,int:0,emb:24,exp:21,filaCam:10,q9:5,qo:5,
 al:[['ok','14:28','Carregamento da Doca 03 liberado após checklist completo.'],['info','14:11','Lote de Magnélis etiquetado e endereçado na Rua C.'],['ok','13:52','Passagem de turno anterior sem pendências de amarração.']]},
-pico:{st:'Pico de expedição',lv:'warn',desc:'Pico de expedição: mais caminhões aguardando, pátio mais ocupado e permanência maior. As linhas e pontes operam próximas do limite simulado.',bob:124,ton:2260,perm:78,ocup:88,seg:97.1,conf:98.4,cam:14,car:16,est:1390,fila:72,etiq:588,retr:1.4,mov:46,int:2,emb:33,exp:30,
-al:[['warn','14:30','Fila de 14 caminhões: priorizar docas com checklist já iniciado.'],['warn','14:17','Pátio acima de 85% de ocupação ilustrativa.'],['info','14:02','Linha 03 reforçada para atender Usibor e Galvalume.']]},
-manut:{st:'Ponte rolante NP3 em manutenção',lv:'warn',desc:'Manutenção da ponte rolante NP3, no 1º galpão: movimentações por hora reduzidas, área isolada e redistribuição das bobinas entre as demais pontes.',bob:64,ton:1090,perm:69,ocup:76,seg:98.9,conf:99.0,cam:9,car:8,est:1295,fila:55,etiq:318,retr:0.9,mov:23,int:1,emb:19,exp:15,
+pico:{st:'Pico de expedição',lv:'warn',desc:'Pico de expedição: mais caminhões aguardando, pátio mais ocupado e permanência maior. As linhas e pontes operam próximas do limite simulado.',bob:174,ton:3300,perm:78,ocup:88,seg:97.1,conf:98.4,cam:24,car:132,est:1390,fila:72,etiq:588,retr:1.4,mov:46,int:2,emb:33,exp:30,filaCam:18,q9:8,qo:10,
+al:[['warn','14:30','Fila de 18 caminhões: priorizar docas com checklist já iniciado.'],['warn','14:17','Pátio acima de 85% de ocupação ilustrativa.'],['info','14:02','Linha 03 reforçada para atender Usibor e Galvalume.']]},
+manut:{st:'Ponte rolante NP3 em manutenção',lv:'warn',desc:'Manutenção da ponte rolante NP3, no 1º galpão: movimentações por hora reduzidas, área isolada e redistribuição das bobinas entre as demais pontes.',bob:132,ton:2500,perm:69,ocup:76,seg:98.9,conf:99.0,cam:20,car:100,est:1295,fila:55,etiq:318,retr:0.9,mov:23,int:1,emb:19,exp:15,filaCam:14,q9:7,qo:7,
 al:[['warn','14:26','NP3 bloqueada para manutenção: área sinalizada e isolada.'],['info','14:09','Movimentações redistribuídas para NP1, NP2, MN1, MN2 e MN3.'],['ok','13:40','Nenhuma pessoa na zona de içamento durante a manutenção.']]},
-audit:{st:'Auditoria CONTRAN 942 em curso',lv:'crit',desc:'Auditoria CONTRAN 942: um carregamento simulado na Doca 05 ficou retido por cinta passando sobre a guarda lateral e berço ausente em bobina acima de 20 t.',bob:79,ton:1420,perm:64,ocup:73,seg:96.4,conf:94.1,cam:8,car:9,est:1252,fila:41,etiq:386,retr:1.1,mov:31,int:0,emb:22,exp:18,
+audit:{st:'Auditoria CONTRAN 942 em curso',lv:'crit',desc:'Auditoria CONTRAN 942: um carregamento simulado na Doca 05 ficou retido por cinta passando sobre a guarda lateral e berço ausente em bobina acima de 20 t.',bob:145,ton:2750,perm:64,ocup:73,seg:96.4,conf:94.1,cam:18,car:110,est:1252,fila:41,etiq:386,retr:1.1,mov:31,int:0,emb:22,exp:18,filaCam:12,q9:6,qo:6,
 al:[['crit','14:31','Doca 05 retida: cinta sobre a guarda lateral e bobina ≥ 20 t sem berço.'],['warn','14:20','Reinspeção dos dispositivos de amarração antes de liberar.'],['info','14:05','Auditoria acompanha 6 docas; 5 em conformidade.']]}
 };
 var cur='normal',paused=false,tick=0,selBay=10,selDock=0;
@@ -555,15 +616,21 @@ var jit=function(a,i){return paused?0:Math.sin(tick*0.7+a*1.3+i)*a};
 function setTxt(id,v){$(id).textContent=v}
 function setBar(id,p){$(id).style.width=Math.max(0,Math.min(100,p))+'%'}
 function renderK(){var s=S[cur];
-var bob=s.bob+jit(1.5,1),ton=s.ton+jit(18,2),perm=s.perm+jit(1.2,3),oc=s.ocup+jit(.6,4);
-setTxt('kBob',fmt(bob));setTxt('kBobS','Meta ilustrativa do turno: 120 bobinas');setBar('kBobB',bob/120*100);
-setTxt('kTon',fmt(ton));setTxt('kTonS','Peso médio ilustrativo de '+dec(ton/bob,1)+' t por bobina');setBar('kTonB',ton/2400*100);
+var bob=s.bob,ton=s.ton,perm=s.perm+jit(1.2,3),oc=s.ocup+jit(.6,4);
+setTxt('kBob',fmt(bob));setTxt('kBobS','Simulado · referência diária de 158 bobinas');setBar('kBobB',bob/158*100);
+setTxt('kTon',fmt(ton));setTxt('kTonS','Estimado · 25 t por caminhão · referência diária de 3.000 t');setBar('kTonB',ton/3000*100);
 setTxt('kPerm',fmt(perm));setTxt('kPermS',perm>70?'Acima da referência ilustrativa de 60 min':'Dentro da referência ilustrativa de 60 min');setBar('kPermB',perm/100*100);
 setTxt('kOcup',fmt(oc));setTxt('kOcupS',fmt(s.est)+' bobinas endereçadas');setBar('kOcupB',oc);
 setTxt('kSeg',dec(s.seg,1));setTxt('kSegS','Aderência a procedimentos de segurança');setBar('kSegB',s.seg);
 setTxt('kConf',dec(s.conf,1));setTxt('kConfS',cur==='audit'?'1 carregamento retido para correção':'Carregamentos conferidos sem pendência');setBar('kConfB',s.conf);
 $('kpiC').dataset.tone=cur==='audit'?'warn':'';
-setTxt('mCam',s.cam);setTxt('mCar',s.car);setTxt('mEst',fmt(s.est));
+setTxt('mCam',s.cam);setTxt('mCar',s.car);setTxt('mFila',s.filaCam);setTxt('mEst',fmt(s.est));
+setTxt('ritmoLib',fmt(s.car));setTxt('ritmoFila',fmt(s.filaCam));
+if(cur==='normal'){
+ setTxt('ritmoCenario','Simulação do fechamento de um dia de referência: 120 cargas liberadas, sendo 59 no turno noturno e 61 no diurno. Fila simulada para o ciclo seguinte: 10 caminhões, 5 no Portão 9 e 5 no outro pátio, equivalente a cerca de 2 horas no ritmo médio de 5 caminhões/hora.');
+}else{
+ setTxt('ritmoCenario','Cenário simulado — '+s.st+': '+s.car+' cargas liberadas hoje. Fila simulada: '+s.filaCam+' caminhões, '+s.q9+' no Portão 9 e '+s.qo+' no outro pátio. A tabela de ritmo acima permanece como referência.');
+}
 $('alerts').innerHTML=s.al.map(function(a){return '<li data-l="'+a[0]+'"><span>'+a[2]+'</span><time>'+a[1]+'</time></li>'}).join('');
 drawChart(s);
 }
@@ -665,12 +732,12 @@ setTxt('chkDock',d.n);
 var TUN={normal:'0312',pico:'0012',manut:'0233',audit:'0132'};
 var TST=[['Carregando','hi'],['Inspeção CONTRAN','warn'],['Fila / Aguardando','idle'],['Livre','ok']];
 var TL=[['Galvaneal',3,17.2,'bobineira'],['Extragal',2,14.6,'convencional'],['Usibor',4,21.8,'bobineira'],['Magnélis',2,11.9,'convencional'],['Galvalume',3,16.4,'convencional'],['Extragal',5,19.3,'bobineira']];
-var TQ={normal:[1,0,2,1],pico:[4,3,5,3],manut:[2,1,3,2],audit:[1,2,1,2]};
+var TQ={normal:[2,1,1,1],pico:[2,2,2,2],manut:[2,2,2,1],audit:[2,2,1,1]};
 function mmss(x){return Math.floor(x/60)+' min '+String(x%60).padStart(2,'0')+' s'}
 function renderTunnels(){
 $('tuns').innerHTML=[0,1,2,3].map(function(i){var L='ABCD'[i],cyc=Math.floor(tick/5),ph=(tick+i*2)%5;
 var k=+TUN[cur][(i+cyc)%4];if(cur==='audit'&&i===1)k=1;
-var l=TL[(cyc+i*2+(cur==='pico'))%6],fila=TQ[cur][i]+Math.round(jit(.5,i+7)),conf,tm;
+var l=TL[(cyc+i*2+(cur==='pico'))%6],fila=TQ[cur][i],conf,tm;
 if(k===0){conf=['ok','Conforme · checklist em curso'];tm=['Decorrido',mmss(240+ph*26+i*40),'Estimado p/ concluir',(12-ph*2)+' min']}
 else if(k===1){var rt=cur==='audit'&&i===1;conf=rt?['crit','Retido · cinta sobre a guarda lateral']:ph<3?['warn','Inspeção em andamento']:['ok','Liberado após inspeção'];tm=['Em inspeção há',mmss(90+ph*22+i*30),'Previsão de liberação',(6-ph)+' min']}
 else if(k===2){conf=['idle','Aguardando checklist'];tm=['Aguardando há',mmss(300+ph*30+i*50),'Previsão de entrada',(8+fila*4)+' min']}
@@ -1031,7 +1098,7 @@ tickBrasilia();setInterval(tickBrasilia,1000);
 })();
 </script>
 <script id="propus-conv-track-v3">(function(){document.querySelectorAll('a[href*="wa.me"],a[href^="tel:"],a[href^="mailto:"],.btn-primary').forEach(function(el){if(!el.hasAttribute('data-track-event'))el.setAttribute('data-track-event','cta_click');});document.addEventListener('click',function(ev){var el=ev.target.closest('[data-track-event]');if(el&&typeof window.gtag==='function'){window.gtag('event',el.getAttribute('data-track-event'),{page_location:location.href});}});})();</script>
-<script type="application/json" id="propus-macro-config">{"id": "sankyu-vega", "kpis": [{"label": "Bobinas expedidas no turno", "value": 86, "unit": "bobinas", "meta": "Meta ilustr. 120", "rule": {"dir": "up", "ok": 80, "warn": 60}, "tab": "#t1", "panel": "#p1", "tabName": "Consolidado Vega", "dec": 0, "varText": "", "bind": "#kBob"}, {"label": "Toneladas expedidas no turno", "value": 1510, "unit": "t", "meta": "Referência 2.400 t", "rule": {"dir": "up", "ok": 1500, "warn": 1100}, "tab": "#t1", "panel": "#p1", "tabName": "Consolidado Vega", "dec": 0, "varText": "", "bind": "#kTon"}, {"label": "Caminhões no pátio", "value": 7, "unit": "caminhões", "meta": "Atenção acima de 10", "rule": {"dir": "down", "ok": 10, "warn": 13}, "tab": "#t4", "panel": "#p4", "tabName": "Carregamento & CONTRAN 942/2022", "dec": 0, "varText": ""}, {"label": "Caminhões carregados", "value": 11, "unit": "caminhões", "meta": "Ritmo ilustr. ≥ 10", "rule": {"dir": "up", "ok": 10, "warn": 8}, "tab": "#t4", "panel": "#p4", "tabName": "Carregamento & CONTRAN 942/2022", "dec": 0, "varText": ""}, {"label": "Permanência média do caminhão", "value": 52, "unit": "min", "meta": "Limite ilustr. 60 min", "rule": {"dir": "down", "ok": 60, "warn": 75}, "tab": "#t4", "panel": "#p4", "tabName": "Carregamento & CONTRAN 942/2022", "dec": 0, "varText": "", "bind": "#kPerm"}, {"label": "Ocupação do pátio de bobinas", "value": 71, "unit": "%", "meta": "Faixa ideal 60–85%", "rule": {"dir": "range", "min": 60, "max": 85, "tol": 5}, "tab": "#t3", "panel": "#p3", "tabName": "Pátio & Pontes Rolantes", "dec": 0, "varText": "", "bind": "#kOcup"}, {"label": "Índice de segurança do turno", "value": 98.6, "unit": "%", "meta": "Meta ≥ 98%", "rule": {"dir": "up", "ok": 98, "warn": 96}, "tab": "#t1", "panel": "#p1", "tabName": "Consolidado Vega", "dec": 1, "varText": "", "bind": "#kSeg"}, {"label": "Kaizen · conformidade CONTRAN 942", "value": 99.2, "unit": "%", "meta": "Meta ≥ 99%", "rule": {"dir": "up", "ok": 99, "warn": 97}, "tab": "#t1", "panel": "#p1", "tabName": "Consolidado Vega", "dec": 1, "varText": "+1,1 p.p.", "bind": "#kConf", "kaizen": true, "scroll": "#evolucaoKaizen"}], "kaizen": {"rows": [{"label": "Conformidade CONTRAN 942/2022 (%)", "base": 96.8, "meta": 99.5, "cur": 99.2, "dir": "up", "dec": 1, "unit": "%"}, {"label": "Permanência média do caminhão (min)", "base": 64, "meta": 50, "cur": 52, "dir": "down", "dec": 0, "unit": "min"}, {"label": "Retrabalho de embalagem (%)", "base": 1.6, "meta": 0.5, "cur": 0.8, "dir": "down", "dec": 1, "unit": "%"}, {"label": "Índice de segurança do turno (%)", "base": 97.2, "meta": 99.0, "cur": 98.6, "dir": "up", "dec": 1, "unit": "%"}], "series": [100, 101, 104, 106, 107, 110], "seriesTarget": 112, "labels": ["Ago", "Set", "Out", "Nov", "Dez", "Jan"], "sub": "Expedição Sankyu na Vega · cenário Turno Normal · últimos 6 meses"}}</script>
+<script type="application/json" id="propus-macro-config">{"id":"sankyu-vega","kpis":[{"label":"Carga liberada hoje","value":120,"unit":"caminhões","meta":"Simulado · base 120/dia","rule":{"dir":"up","ok":115,"warn":100},"tab":"#t4","panel":"#p4","tabName":"Carregamento & CONTRAN 942/2022","dec":0,"varText":"","bind":"#mCar"},{"label":"Caminhões na fila","value":10,"unit":"caminhões","meta":"Simulado · atenção acima de 12","rule":{"dir":"down","ok":12,"warn":18},"tab":"#t4","panel":"#p4","tabName":"Carregamento & CONTRAN 942/2022","dec":0,"varText":"","bind":"#mFila"},{"label":"Bobinas expedidas hoje","value":158,"unit":"bobinas","meta":"Simulado · ≈ 19 t/bobina","rule":{"dir":"up","ok":150,"warn":130},"tab":"#t1","panel":"#p1","tabName":"Consolidado Vega","dec":0,"varText":"","bind":"#kBob"},{"label":"Toneladas expedidas hoje","value":3000,"unit":"t","meta":"Estimado · 25 t/caminhão","rule":{"dir":"up","ok":2875,"warn":2500},"tab":"#t1","panel":"#p1","tabName":"Consolidado Vega","dec":0,"varText":"","bind":"#kTon"},{"label":"Permanência média do caminhão","value":52,"unit":"min","meta":"Limite ilustr. 60 min","rule":{"dir":"down","ok":60,"warn":75},"tab":"#t4","panel":"#p4","tabName":"Carregamento & CONTRAN 942/2022","dec":0,"varText":"","bind":"#kPerm"},{"label":"Ocupação do pátio de bobinas","value":71,"unit":"%","meta":"Faixa ideal 60–85%","rule":{"dir":"range","min":60,"max":85,"tol":5},"tab":"#t3","panel":"#p3","tabName":"Pátio & Pontes Rolantes","dec":0,"varText":"","bind":"#kOcup"},{"label":"Índice de segurança do turno","value":98.6,"unit":"%","meta":"Meta ≥ 98%","rule":{"dir":"up","ok":98,"warn":96},"tab":"#t1","panel":"#p1","tabName":"Consolidado Vega","dec":1,"varText":"","bind":"#kSeg"},{"label":"Kaizen · conformidade CONTRAN 942","value":99.2,"unit":"%","meta":"Meta ≥ 99%","rule":{"dir":"up","ok":99,"warn":97},"tab":"#t1","panel":"#p1","tabName":"Consolidado Vega","dec":1,"varText":"+1,1 p.p.","bind":"#kConf","kaizen":true,"scroll":"#evolucaoKaizen"}],"kaizen":{"rows":[{"label":"Conformidade CONTRAN 942/2022 (%)","base":96.8,"meta":99.5,"cur":99.2,"dir":"up","dec":1,"unit":"%"},{"label":"Permanência média do caminhão (min)","base":64,"meta":50,"cur":52,"dir":"down","dec":0,"unit":"min"},{"label":"Retrabalho de embalagem (%)","base":1.6,"meta":0.5,"cur":0.8,"dir":"down","dec":1,"unit":"%"},{"label":"Índice de segurança do turno (%)","base":97.2,"meta":99.0,"cur":98.6,"dir":"up","dec":1,"unit":"%"}],"series":[100,101,104,106,107,110],"seriesTarget":112,"labels":["Ago","Set","Out","Nov","Dez","Jan"],"sub":"Expedição Sankyu na Vega · cenário Turno Normal · últimos 6 meses"}}</script>
 <script id="propus-macro-v1-js">
 (function(){
   var cfgEl = document.getElementById('propus-macro-config');
@@ -1041,6 +1108,22 @@ tickBrasilia();setInterval(tickBrasilia,1000);
   var KEY = 'propus-macro-v1-' + CFG.id;
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e) { saved = {}; }
+  try {
+    var ritmoMig = 'propus-ritmo-120-macro-' + CFG.id;
+    if (!localStorage.getItem(ritmoMig)) {
+      var oldSaved = saved, newSaved = {}, changedK = [0, 1, 2, 3], mapK = [2, 3, 1, 0, 4, 5, 6, 7];
+      Object.keys(oldSaved).forEach(function(key){
+        var mm = /^k(\d+)$/.exec(key);
+        if (!mm) { newSaved[key] = oldSaved[key]; return; }
+        var ix = +mm[1];
+        if (changedK.indexOf(ix) >= 0) return;
+        newSaved['k' + (mapK[ix] != null ? mapK[ix] : ix)] = oldSaved[key];
+      });
+      saved = newSaved;
+      localStorage.setItem(KEY, JSON.stringify(saved));
+      localStorage.setItem(ritmoMig, '1');
+    }
+  } catch(e) {}
 
   function parseNum(s){
     if (typeof s === 'number') return s;
@@ -1269,14 +1352,14 @@ tickBrasilia();setInterval(tickBrasilia,1000);
   }
 })();
 </script>
-<script type="application/json" id="propus-transp-data">{"id": "cockpit-sankyu-vega", "tab": "#t4", "defaults": {"carriers": [{"name": "Figueiredo", "tons": 10500, "trucks": 14, "time": 34, "color": "#38bdf8"}, {"name": "Seka", "tons": 9750, "trucks": 13, "time": 31, "color": "#2dd4bf"}, {"name": "WOEU", "tons": 7500, "trucks": 10, "time": 39, "color": "#a78bfa"}, {"name": "ANR", "tons": 4500, "trucks": 6, "time": 47, "color": "#fbbf24"}, {"name": "Brasil Novo", "tons": 3000, "trucks": 4, "time": 43, "color": "#fb923c"}, {"name": "outras transportadoras", "tons": 2250, "trucks": 3, "time": 58, "color": "#f472b6"}], "transfers": {"norsul": 8, "internal": 16, "tonsPerTrip": 30}}}</script>
+<script type="application/json" id="propus-transp-data">{"id":"cockpit-sankyu-vega","tab":"#t4","defaults":{"carriers":[{"name":"Figueiredo","tons":25200,"trucks":33.6,"time":34,"color":"#38bdf8"},{"name":"Seka","tons":23400,"trucks":31.2,"time":31,"color":"#2dd4bf"},{"name":"WOEU","tons":18000,"trucks":24.0,"time":39,"color":"#a78bfa"},{"name":"ANR","tons":10800,"trucks":14.4,"time":47,"color":"#fbbf24"},{"name":"Brasil Novo","tons":7200,"trucks":9.6,"time":43,"color":"#fb923c"},{"name":"outras transportadoras","tons":5400,"trucks":7.2,"time":58,"color":"#f472b6"}],"transfers":{"norsul":8,"internal":16,"tonsPerTrip":30}}}</script>
 <script id="propus-transp-v1-js">
 (function(){
  var host=document.getElementById('transportadorasVega');
  var cfgEl=document.getElementById('propus-transp-data');
  if(!host||!cfgEl)return;
  var cfg=JSON.parse(cfgEl.textContent);
- var KEY='propus-transp-v1-'+cfg.id;
+ var KEY='propus-transp-v2-'+cfg.id;
  function copy(x){return JSON.parse(JSON.stringify(x))}
  function valid(d){
   if(!d||!Array.isArray(d.carriers)||d.carriers.length!==cfg.defaults.carriers.length)return false;
@@ -1284,7 +1367,23 @@ tickBrasilia();setInterval(tickBrasilia,1000);
   return d.carriers.every(function(c){return ok(c.tons)&&ok(c.trucks)&&ok(c.time)})&&d.transfers&&ok(d.transfers.norsul)&&ok(d.transfers.internal)&&ok(d.transfers.tonsPerTrip);
  }
  var data=copy(cfg.defaults);
- try{var raw=JSON.parse(localStorage.getItem(KEY)||'null');if(valid(raw)){data.transfers=raw.transfers;data.carriers.forEach(function(c,i){c.tons=raw.carriers[i].tons;c.trucks=raw.carriers[i].trucks;c.time=raw.carriers[i].time})}}catch(e){}
+ try{
+  var raw=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(valid(raw)){data.transfers=raw.transfers;data.carriers.forEach(function(c,i){c.tons=raw.carriers[i].tons;c.trucks=raw.carriers[i].trucks;c.time=raw.carriers[i].time})}
+  else {
+   var prev=JSON.parse(localStorage.getItem('propus-transp-v1-'+cfg.id)||'null');
+   if(valid(prev)){
+    data.transfers=prev.transfers;
+    var oldTr=[14,13,10,6,4,3];
+    data.carriers.forEach(function(c,i){
+     c.time=prev.carriers[i].time;
+     if(prev.carriers[i].tons!==oldTr[i]*750)c.tons=Math.round(prev.carriers[i].tons*2.4*10)/10;
+     if(prev.carriers[i].trucks!==oldTr[i])c.trucks=Math.round(prev.carriers[i].trucks*2.4*10)/10;
+    });
+    localStorage.setItem(KEY,JSON.stringify(data));
+   }
+  }
+ }catch(e){}
  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
  function f(n,d){return Number(n).toLocaleString('pt-BR',{minimumFractionDigits:d||0,maximumFractionDigits:d==null?0:d})}
  function fn(n){return Number(n).toLocaleString('pt-BR',{maximumFractionDigits:1})}
@@ -1294,8 +1393,8 @@ tickBrasilia();setInterval(tickBrasilia,1000);
  var shell=document.querySelector('#propusMacro .pmacro-shell');
  if(shell){var foot=shell.querySelector('.pmacro-foot');shell.insertBefore(macro,foot||null)}
  host.innerHTML=
- '<div class="pt-head"><div><div class="pt-kicker">Expedição de bobinas · ilustrativo</div><h2 id="ptTitle">Transportadoras da expedição</h2></div><button type="button" class="pt-btn" id="ptEdit" aria-expanded="false" aria-controls="ptEditor">Editar dados</button></div>'+
- '<p class="pt-banner"><strong>Simulação ilustrativa.</strong> Volumes, caminhões, tempos e semáforos são fictícios e independentes dos demais indicadores deste painel; não avaliam as empresas.</p>'+
+ '<div class="pt-head"><div><div class="pt-kicker">Expedição de bobinas · ritmo estimado</div><h2 id="ptTitle">Transportadoras da expedição</h2></div><button type="button" class="pt-btn" id="ptEdit" aria-expanded="false" aria-controls="ptEditor">Editar dados</button></div>'+
+ '<p class="pt-banner"><strong>Simulação ilustrativa com base no ritmo informado pela operação.</strong> Base de cálculo inicial: 120 caminhões/dia × 25 t por viagem × 30 dias = 90.000 t/mês. A distribuição por transportadora, os tempos e os semáforos são simulados e não avaliam as empresas. Caminhões/dia por transportadora são médias diárias; as frações mantêm as participações exatas.</p>'+
  '<div id="ptContent"></div>'+
  '<form class="pt-editor" id="ptEditor" hidden novalidate></form>'+
  '<div id="ptBottom"></div>'+
@@ -1347,10 +1446,10 @@ tickBrasilia();setInterval(tickBrasilia,1000);
    '<p class="pt-note">Próximo ciclo sugerido: medir o tempo de espera e de amarração em cada doca, padronizar a preparação da carga e comparar os resultados semanalmente. Priorize as rotas com semáforo âmbar ou vermelho.</p></div>';
   bottom.innerHTML=b;
 
-  macro.innerHTML='<span class="pt-mh"><span>Carretas carregadas hoje · '+fn(trucks)+' <small>· ilustrativo</small></span><small>Ver transportadoras →</small></span><span class="pt-mc">'+
+  macro.innerHTML='<span class="pt-mh"><span>Carretas por dia · '+fn(trucks)+' <small>· média simulada</small></span><small>Ver transportadoras →</small></span><span class="pt-mc">'+
    cs.map(function(c){return '<span style="--c:'+c.color+'">'+esc(c.name)+'<b>'+fn(c.trucks)+'</b></span>'}).join('')+
    '</span><span class="pt-mf">Transferências Seka (ilustrativo): Norsul → Condomínio Vega, '+fn(tr.norsul)+' viagens/dia · internas no armazém, '+fn(tr.internal)+' viagens/dia</span>';
-  macro.setAttribute('aria-label','Carretas carregadas hoje, dados ilustrativos: '+fn(trucks)+'. '+cs.map(function(c){return c.name+' '+fn(c.trucks)}).join(', ')+'. Seka: Norsul para Condomínio Vega '+fn(tr.norsul)+' viagens por dia; internas '+fn(tr.internal)+'. Abrir transportadoras da expedição.');
+  macro.setAttribute('aria-label','Carretas por dia, média simulada: '+fn(trucks)+'. '+cs.map(function(c){return c.name+' '+fn(c.trucks)}).join(', ')+'. Seka: Norsul para Condomínio Vega '+fn(tr.norsul)+' viagens por dia; internas '+fn(tr.internal)+'. Abrir transportadoras da expedição.');
  }
 
  function field(id,label,value,integer){
@@ -1358,7 +1457,7 @@ tickBrasilia();setInterval(tickBrasilia,1000);
  }
  function openEditor(){
   var h='<h3>Editar simulação</h3><p>Os valores ficam salvos apenas neste navegador e neste cockpit.</p><div class="pt-editgrid">';
-  data.carriers.forEach(function(c,i){h+='<fieldset class="pt-editgroup"><legend>'+esc(c.name)+'</legend><div class="pt-fields">'+field('pt-t-'+i,'Toneladas/mês',c.tons,false)+field('pt-c-'+i,'Caminhões/dia',c.trucks,true)+field('pt-m-'+i,'Carregamento (min)',c.time,false)+'</div></fieldset>'});
+  data.carriers.forEach(function(c,i){h+='<fieldset class="pt-editgroup"><legend>'+esc(c.name)+'</legend><div class="pt-fields">'+field('pt-t-'+i,'Toneladas/mês',c.tons,false)+field('pt-c-'+i,'Caminhões/dia (média)',c.trucks,false)+field('pt-m-'+i,'Carregamento (min)',c.time,false)+'</div></fieldset>'});
   h+='<fieldset class="pt-editgroup"><legend>Transferências Seka</legend><div class="pt-fields">'+field('pt-norsul','Norsul → Condomínio Vega (viagens/dia)',data.transfers.norsul,true)+field('pt-internal','Internas no armazém (viagens/dia)',data.transfers.internal,true)+field('pt-load','Toneladas por viagem Norsul',data.transfers.tonsPerTrip,false)+'</div></fieldset></div>';
   h+='<p class="pt-error" id="ptError" role="alert"></p><div class="pt-actions"><button type="submit" class="pt-btn">Salvar alterações</button><button type="button" class="pt-btn" id="ptCancel">Cancelar</button><button type="button" class="pt-btn" id="ptReset">Restaurar simulação inicial</button></div>';
   form.innerHTML=h;form.hidden=false;edit.setAttribute('aria-expanded','true');
@@ -1444,5 +1543,18 @@ if(nav&&window.MutationObserver){new MutationObserver(function(){revealActive()}
 update();window.addEventListener('resize',update);window.addEventListener('load',update);
 if(window.ResizeObserver)headers().forEach(function(h){new ResizeObserver(update).observe(h)});
 })();</script>
+<script id="propus-ritmo-js">
+(function(){
+ var shell=document.querySelector('#propusMacro .pmacro-shell'),detail=document.getElementById('propusRitmo');
+ if(!shell||!detail)return;
+ var b=document.createElement('button');b.type='button';b.id='ritmoMacro';
+ b.innerHTML='<b>Ritmo por pátio · noite de 12 h:</b> Portão 9 (4 baias), 27 caminhões · outro pátio, ≈ 32 caminhões <small>Informado pela operação; outro pátio aproximado. Dia estimado: 60–65 caminhões. Base simulada: 120 caminhões/24 h · 5 cam./h · 90.000 t/mês. Ver detalhes →</small>';
+ shell.insertBefore(b,shell.querySelector('.pmacro-foot')||null);
+ b.addEventListener('click',function(){
+  var t=document.querySelector("#t4");if(t){window.propusMacroClick=true;try{t.click()}finally{window.propusMacroClick=false}}
+  setTimeout(function(){var off=window.propusTabOffset?window.propusTabOffset():100;window.scrollTo({top:detail.getBoundingClientRect().top+window.pageYOffset-off,behavior:'auto'});},60);
+ });
+})();
+</script>
 </body>
 </html>
