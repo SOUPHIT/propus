@@ -1,6 +1,6 @@
 {
   "versao": "20261231-receber1501",
-  "atualizado_em": "2026-12-31T22:05-03:00",
+  "atualizado_em": "2026-12-31T21:59-03:00",
   "descricao": "Atualizações aplicadas ao carregar o Cockpit Mestre; preservam data/propus-state.json.",
   "atualizacoes": {
     "primeway-logistica": {
@@ -177,9 +177,40 @@
       ],
       "atualizado_em": "2026-12-31T22:05:00-03:00",
       "concluido": true
+    },
+    {
+      "id": "cm-instalacoes-blumenau",
+      "name": "CM Instalações Elétricas e Hidráulicas",
+      "city": "Blumenau/SC",
+      "sector": "Instalações Elétricas e Hidráulicas",
+      "stage": "previa_pronta",
+      "status_proposta": "previa_pronta_nao_enviada",
+      "source": "Relacionamento direto do Ricardo (Ivo Dalpra e Dione) — 31/12/2026",
+      "note": "Site refinado v2.1 (4 interações) preparado como PRESENTE GRATUITO para Ivo Dalpra e Dione após a virada do ano. Cockpit operacional demonstrativo pronto como oferta opcional futura (Porte P R$ 1.490 + R$ 347/mês, impostos incluídos, sem pressão). Pré-filtro público: ativa desde 2010, sem processos pesados ou Reclame Aqui; ressalva interna EmpresAqui sinaliza 'Dívida: SIM' nos 2 registros da sede. Pendências: horário oficial Google, arquivo original do logo e autorização de cases (obra BMW não citada).",
+      "priority": "alta",
+      "recomendacao": "site_presente_e_cockpit_opcional",
+      "veredito": "cockpit_vale",
+      "veredito_motivo": "Prévia pronta, não enviada. Site-presente gratuito + cockpit opcional futuro.",
+      "proprietario_provavel": "Ivo Dalpra / Dione",
+      "proprietario_fonte": "proposta comercial 08/02/2024 e WhatsApp do Ricardo",
+      "siteUrl": "https://propus.ia.br/previas/cm-instalacoes/",
+      "cockpitUrl": "https://propus.ia.br/previas/cm-instalacoes-cockpit/",
+      "analiseUrl": null,
+      "preco_sugerido": "Site R$ 0 (presente) · Cockpit opcional Porte P R$ 1.490 + R$ 347/mês (impostos incluídos)",
+      "mensalidade": 347,
+      "mensalidade_proposta": 347,
+      "mensalidade_status": "estimativa_opcional",
+      "enviado_em": null,
+      "retorno_cliente": false
     }
   ],
   "timeline_atualizacoes": [
+    {
+      "data": "2026-12-31T21:59-03:00",
+      "tipo": "previa_pronta",
+      "empresa": "CM Instalações Elétricas e Hidráulicas (Blumenau/SC)",
+      "resumo": "Site-presente v2.1 (4 interações) e Cockpit Operacional demonstrativo publicados ao vivo; status 'prévia pronta, não enviada'."
+    },
     {
       "grupo": "days7",
       "indice": 0,
