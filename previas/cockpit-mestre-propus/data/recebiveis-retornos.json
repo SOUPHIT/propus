@@ -1,6 +1,6 @@
 {
   "versao": "20261231-receber1501",
-  "atualizado_em": "2026-12-31T18:51-03:00",
+  "atualizado_em": "2026-12-31T22:05-03:00",
   "descricao": "Atualizações aplicadas ao carregar o Cockpit Mestre; preservam data/propus-state.json.",
   "atualizacoes": {
     "primeway-logistica": {
@@ -138,6 +138,44 @@
       ],
       "ordem_entrega": null,
       "atualizado_em": "2026-12-31T18:50:00-03:00",
+      "concluido": true
+    },
+    {
+      "id": "gilli-personal-fitness",
+      "name": "Gilli Personal Fitness",
+      "razao_social": "Gilliane Julia Baranoski",
+      "city": "São Francisco do Sul",
+      "state": "SC",
+      "sector": "Academias e Condicionamento Físico",
+      "stage": "pronto_nao_enviado",
+      "status_proposta": "site-presente (paga só hospedagem e domínio), não enviado",
+      "veredito": "APROVADA (PRÉ-FILTRO LIMPO)",
+      "veredito_motivo": "Ativa desde 18/09/2014, sem processos ou restrições públicas encontradas. Site presente de Ano Novo para a Gilli; paga apenas domínio (.com.br R$ 40/ano) e hospedagem.",
+      "phone": "(47) 99922-2434",
+      "instagram": "https://www.instagram.com/gillipersonalfitness/",
+      "address": "Rua Fernandes Dias, 89, sala 02/03, Centro, São Francisco do Sul/SC",
+      "siteUrl": "https://propus.ia.br/previas/gilli-personal-fitness/",
+      "cockpitUrl": "https://propus.ia.br/previas/gilli-personal-fitness-cockpit/",
+      "analiseUrl": null,
+      "preco_sugerido": "Site: presente (paga só domínio R$ 40/ano + hospedagem) · Cockpit opcional futuro (Tabela 2027): R$ 990 + R$ 197/mês | R$ 1.290 + R$ 247/mês | R$ 1.690 + R$ 297/mês",
+      "mensalidade": 0,
+      "mensalidade_proposta": 197,
+      "mensalidade_status": "nao_enviado",
+      "retorno_cliente": false,
+      "enviado_em": null,
+      "note": "Amiga do Ricardo. Site de presente com 3 interações de nicho + player Rádio do Treino (3 estações HTTPS ao vivo). Cockpit profissional com dados de exemplo como oferta opcional futura (validação do Maestro). Pendências: confirmar horários no Google Business Profile e logo oficial com a Gilli.",
+      "proxima_acao": "Enviar o link do site de presente à meia-noite (somente após autorização do Ricardo) e confirmar horários e logo oficial.",
+      "entregas": [
+        {
+          "tipo": "Site refinado com 3 rádios ao vivo e 3 interações",
+          "url": "https://propus.ia.br/previas/gilli-personal-fitness/"
+        },
+        {
+          "tipo": "Cockpit demonstrativo da academia",
+          "url": "https://propus.ia.br/previas/gilli-personal-fitness-cockpit/"
+        }
+      ],
+      "atualizado_em": "2026-12-31T22:05:00-03:00",
       "concluido": true
     }
   ],
