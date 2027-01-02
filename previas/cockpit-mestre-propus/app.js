@@ -1253,14 +1253,15 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
   function renderFilaSabado() {
     const q = rrData && rrData.fila_sabado_20270102;
     if (!q || !Array.isArray(q.empresas)) return;
-    const anchor = $("fila");
-    if (!anchor || !anchor.parentNode) return;
+    const anchor = $("empresasPrioritariasBody") || $("fila");
+    if (!anchor) return;
     let sec = $("filaSabado20270102");
     if (!sec) {
       sec = document.createElement("section");
       sec.id = "filaSabado20270102";
       sec.setAttribute("aria-labelledby", "h-fila-sabado");
-      anchor.parentNode.insertBefore(sec, anchor);
+      if (anchor.id === "empresasPrioritariasBody") anchor.appendChild(sec);
+      else { if (!anchor.parentNode) return; anchor.parentNode.insertBefore(sec, anchor); }
       sec.addEventListener("click", (e) => {
         const cp = e.target.closest("[data-sabado-copy]");
         if (cp) {
@@ -1293,13 +1294,72 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
       '<p>' + esc(q.empresas.length) + ' empresas · ' + esc(q.status) + '. Nenhuma mensagem é enviada automaticamente.</p>' +
       '<details open data-sabado="lista"><summary>Ver sequência de envios</summary><ol style="list-style:none;padding:0">' + rows + '</ol></details>';
   }
+  function renderFilaSegunda() {
+    const q = rrData && rrData.fila_segunda_20270105;
+    if (!q || !Array.isArray(q.empresas)) return;
+    const body = $("empresasPrioritariasBody");
+    const anchor = body || $("fila");
+    if (!anchor) return;
+    let sec = $("filaSegunda20270105");
+    if (!sec) {
+      sec = document.createElement("section");
+      sec.id = "filaSegunda20270105";
+      sec.setAttribute("aria-labelledby", "h-fila-segunda");
+      if (body) body.appendChild(sec);
+      else { if (!anchor.parentNode) return; anchor.parentNode.insertBefore(sec, anchor); }
+      sec.addEventListener("click", (e) => {
+        const cp = e.target.closest("[data-segunda-copy]");
+        if (cp) {
+          const cur = rrData && rrData.fila_segunda_20270105;
+          const it = cur && cur.empresas.find((x) => String(x.posicao) === cp.dataset.segundaCopy);
+          if (it) copyText(it.mensagem, "Mensagem copiada!");
+          return;
+        }
+        const cpAll = e.target.closest("[data-segunda-bloco]");
+        if (cpAll) {
+          const cur = rrData && rrData.fila_segunda_20270105;
+          const list = cur ? cur.empresas.filter((x) => cpAll.dataset.segundaBloco === "todos" || x.bloco === cpAll.dataset.segundaBloco) : [];
+          if (list.length) copyText(list.map((x) => x.posicao + ". " + x.horario_envio + " · " + x.nome + " · " + x.whatsapp + "\n\n" + x.mensagem).join("\n\n----------\n\n"), "Mensagens do bloco copiadas!");
+          return;
+        }
+        const g = e.target.closest("[data-goto]");
+        if (g) gotoCompany(g.dataset.goto);
+      });
+    }
+    const sab = $("filaSabado20270102");
+    if (body && sab && sab.parentNode === body && sab.nextSibling !== sec) body.insertBefore(sab, sec);
+    const open = new Set(Array.from(sec.querySelectorAll("details[open]")).map((d) => d.dataset.segunda));
+    const rows = q.empresas.map((it) => {
+      const c = STATE.companies.find((x) => String(x.id) === String(it.id));
+      const blocked = c && ppConflito(c);
+      const sent = c && (c.enviado_em || c.material_enviado_em || ["enviada", "fechada"].includes(statusOf(c)) || ["enviado", "fechado"].includes(c.stage));
+      const st = blocked ? "Abordagem bloqueada por conflito de interesse" : sent ? "Envio ou fechamento registrado — não duplicar" : (it.status);
+      const links = (it.links || []).filter((l) => /^https:\/\//.test(l.url)).map((l) => '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.tipo) + '</a>').join(" · ");
+      return '<li class="card" style="margin:10px 0;padding:14px;overflow-wrap:anywhere">' +
+        '<div><strong>' + esc(it.posicao + ". ") + esc(it.horario_envio) + ' · </strong><button class="fila-name" type="button" data-goto="' + esc(it.id) + '">' + esc(it.nome) + '</button></div>' +
+        '<p>' + esc(it.cidade) + ' · ' + esc(it.nicho) + ' · WhatsApp: ' + esc(it.whatsapp) + ' · Mensagem ' + esc(it.mensagem_numero) + ' · Bloco da ' + esc(String(it.bloco || "").toLowerCase()) + '</p>' +
+        '<p><strong>' + esc(st) + '</strong> · ' + esc(it.horario_funcionamento) + '</p>' +
+        '<p>' + esc(it.motivo) + '</p><p>' + links + '</p>' +
+        '<details data-segunda="' + esc(it.posicao) + '"' + (open.has(String(it.posicao)) ? ' open' : '') + '><summary>Ver mensagem ' + esc(it.mensagem_numero) + '</summary><p style="white-space:pre-wrap">' + esc(it.mensagem) + '</p></details>' +
+        ((!blocked && !sent) ? '<button class="btn btn-sm" type="button" data-segunda-copy="' + esc(it.posicao) + '">Copiar mensagem ' + esc(it.mensagem_numero) + '</button>' : '') +
+        '</li>';
+    }).join("");
+    const manha = q.empresas.filter((x) => x.bloco === "Manhã").length;
+    const tarde = q.empresas.filter((x) => x.bloco === "Tarde").length;
+    sec.innerHTML = '<div class="sec-head"><div><span class="kicker">Envio manual · horário de Brasília</span><h2 id="h-fila-segunda">' + esc(q.titulo) + '</h2></div></div>' +
+      '<p>' + esc(q.empresas.length) + ' empresas · ' + esc(q.status) + '. Nenhuma mensagem é enviada automaticamente.</p>' +
+      '<p style="color:var(--mut);font-size:.86rem">' + esc(q.observacao) + '</p>' +
+      '<p class="fila-actions" style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-sm" type="button" data-segunda-bloco="Manhã">Copiar bloco da manhã (' + manha + ')</button><button class="btn btn-sm" type="button" data-segunda-bloco="Tarde">Copiar bloco da tarde (' + tarde + ')</button></p>' +
+      '<details data-segunda="lista"' + (open.has("lista") ? ' open' : '') + '><summary>Ver sequência de envios da segunda 05/01</summary><ol style="list-style:none;padding:0">' + rows + '</ol></details>';
+  }
   const filaAnteriorSabado = renderFila;
   renderFila = function () {
     const result = filaAnteriorSabado.apply(this, arguments);
     renderFilaSabado();
+    renderFilaSegunda();
     return result;
   };
-  if (STATE) renderFilaSabado();
+  if (STATE) { renderFilaSabado(); renderFilaSegunda(); }
 
   $("btnClients").addEventListener("click", () => { clientsFromCard = false; renderClients(); $("clientsDlg").showModal(); });
   $("btnClients2").addEventListener("click", () => { clientsFromCard = false; renderClients(); $("clientsDlg").showModal(); });

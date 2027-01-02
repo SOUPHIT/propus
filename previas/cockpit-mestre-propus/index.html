@@ -877,6 +877,17 @@ html.pc-locked body>:not(#pc-gate):not(.propus-shield-wm):not(script):not(templa
       <p class="kz-note" id="kzKpiNote">O valor potencial do funil é uma estimativa: soma o menor preço registrado de cada empresa apta ainda não fechada. Não é receita garantida.</p>
     </section>
 
+    <section id="empresasPrioritarias" aria-labelledby="h-empresas-prioritarias">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Envio manual pelo Ricardo · nada é enviado automaticamente</span>
+          <h2 id="h-empresas-prioritarias">Empresas prioritárias</h2>
+        </div>
+      </div>
+      <p class="kz-note" style="margin:-6px 0 12px">Filas de sábado 02/01 e segunda 05/01, com horário sugerido, WhatsApp e botão para copiar cada mensagem.</p>
+      <div id="empresasPrioritariasBody"></div>
+    </section>
+
     <section class="ret-panel mrr-panel" id="mrrPanel" aria-labelledby="h-mrr"></section>
 
     <section class="ret-panel" id="retPanel" aria-labelledby="h-ret"></section>
@@ -1535,7 +1546,7 @@ render();
 (function(){
 "use strict";
 var SALT="2f3da7dd0fc11e321a325a7c619d8b39", HASH="3fbb04105677eb063c20ba96b3e7f32eec5e6198b0d6492336338ccef1f6f8d9", REMEMBERED="5b7318bb8fbf605e3682251eca575801fbb66e3e46e39ff27493b09b08f80190";
-var APP="app.js?v=20261231radios1-estrategia1-planometas1-20261231chave1-20261231nichos1-7200v1-protecao3-contratos1-projecao2027-fix1-8100v1-kaizen8100-receber1501-media2027-filasabado0201", STORE="propus_cockpit_acesso_v1";
+var APP="app.js?v=20261231radios1-estrategia1-planometas1-20261231chave1-20261231nichos1-7200v1-protecao3-contratos1-projecao2027-fix1-8100v1-kaizen8100-receber1501-media2027-filasabado0201-premium0201-segunda0501", STORE="propus_cockpit_acesso_v1";
 var $=function(id){return document.getElementById(id);};
 var gate=$("pc-gate"),form=$("pc-form"),input=$("pc-key"),remember=$("pc-remember"),submit=$("pc-submit"),error=$("pc-error"),show=$("pc-show");
 var unlocked=false,busy=false,token=null;
