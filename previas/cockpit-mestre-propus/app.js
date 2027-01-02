@@ -1350,6 +1350,7 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
       '<p>' + esc(q.empresas.length) + ' empresas · ' + esc(q.status) + '. Nenhuma mensagem é enviada automaticamente.</p>' +
       '<p style="color:var(--mut);font-size:.86rem">' + esc(q.observacao) + '</p>' +
       '<p class="fila-actions" style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-sm" type="button" data-segunda-bloco="Manhã">Copiar bloco da manhã (' + manha + ')</button><button class="btn btn-sm" type="button" data-segunda-bloco="Tarde">Copiar bloco da tarde (' + tarde + ')</button></p>' +
+      ((q.fora_da_fila && q.fora_da_fila.length) ? '<div id="segundaForaDaFila" class="card" style="margin:12px 0;padding:12px 14px;overflow-wrap:anywhere"><h3 style="margin:0 0 6px;font-size:1rem">Fora da fila — atenção</h3><ul style="margin:0;padding-left:20px">' + q.fora_da_fila.map((f) => '<li style="margin:4px 0"><strong>' + esc(f.nome) + '</strong> — ' + esc(f.nota) + '</li>').join('') + '</ul></div>' : '') +
       '<details data-segunda="lista"' + (open.has("lista") ? ' open' : '') + '><summary>Ver sequência de envios da segunda 05/01</summary><ol style="list-style:none;padding:0">' + rows + '</ol></details>';
   }
   const filaAnteriorSabado = renderFila;
