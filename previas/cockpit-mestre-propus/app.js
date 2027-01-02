@@ -312,6 +312,22 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
     p27RenderPrices();
   }
 
+  function renderEmpresaCard(c) {
+      const links = (c.siteUrl ? "<a class=\"btn btn-sm\" href=\"" + esc(c.siteUrl) + "\" target=\"_blank\" rel=\"noopener\">Site</a>" : "") +
+        (c.cockpitUrl ? "<a class=\"btn btn-pri btn-sm\" href=\"" + esc(c.cockpitUrl) + "\" target=\"_blank\" rel=\"noopener\">Cockpit</a>" : "") +
+        (c.analiseUrl ? "<a class=\"btn btn-sm\" href=\"" + esc(c.analiseUrl) + "\" target=\"_blank\" rel=\"noopener\">Análise</a>" : "") +
+        (!c.siteUrl && !c.cockpitUrl ? "<span style=\"font-size:.76rem;color:var(--dim)\">Fonte: " + esc(c.source) + "</span>" : "");
+      return "<article class=\"co-card\" id=\"co-" + esc(c.id) + "\"><div>" +
+        "<div class=\"row-top\" style=\"margin-bottom:6px\"><span class=\"badge " + (STAGE_BADGE[c.stage] || "b-mut") + "\">" + (STAGE_LABELS[c.stage] || c.stage) + "</span>" +
+        "<span style=\"font-size:.74rem;color:var(--dim)\">" + esc(c.sector) + "</span></div>" +
+        "<h3 style=\"font-size:.96rem\">" + esc(c.name) + "</h3>" +
+        "<div style=\"font-size:.8rem;color:var(--dim);margin-top:2px\">" + esc(c.city) + "</div>" +
+        "<p style=\"font-size:.82rem;color:var(--mut);margin-top:7px\">" + esc(c.note) + "</p>" + rrCard(c) + retornoBlock(c) +
+        "<div class=\"prop-box\"><div><span class=\"badge st-" + statusOf(c) + "\">Proposta: " + esc(STATUS_LABELS[statusOf(c)]) + "</span> <span class=\"badge b-mut\">" + esc(REC_LABELS[c.recomendacao] || c.recomendacao || "—") + "</span>" + (c.concluido === true ? " <span class=\"badge b-live\">Concluído</span>" : "") + "</div>" +
+        "<div><span class=\"pl\">Faturamento</span> <span class=\"pv\">" + esc(c.faixa_faturamento || "não verificado") + "</span></div>" +
+        "<div><span class=\"pl\">Preço sugerido</span> <span class=\"pv\">" + esc(c.preco_sugerido || "—") + "</span></div></div>" + contactBlock(c) + "</div>" +
+        "<div class=\"co-links\">" + links + "</div></article>";
+  }
   function renderPipeline() {
     const order = ["all","pesquisa_concluida","rascunho_pronto","cockpit_pronto","previa_pronta","pre_filtro","aguardando_executa","enviado","negociando","fechado","evitada"];
     const stOrder = ["all", "nao_enviada", "enviada", "fechada"];
@@ -340,22 +356,7 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
       $("pipeGrid").innerHTML = "<div class=\"card\" style=\"grid-column:1/-1;text-align:center;color:var(--mut)\">Nenhuma empresa encontrada com esse filtro.</div>";
       return;
     }
-    $("pipeGrid").innerHTML = filtered.map((c) => {
-      const links = (c.siteUrl ? "<a class=\"btn btn-sm\" href=\"" + esc(c.siteUrl) + "\" target=\"_blank\" rel=\"noopener\">Site</a>" : "") +
-        (c.cockpitUrl ? "<a class=\"btn btn-pri btn-sm\" href=\"" + esc(c.cockpitUrl) + "\" target=\"_blank\" rel=\"noopener\">Cockpit</a>" : "") +
-        (c.analiseUrl ? "<a class=\"btn btn-sm\" href=\"" + esc(c.analiseUrl) + "\" target=\"_blank\" rel=\"noopener\">Análise</a>" : "") +
-        (!c.siteUrl && !c.cockpitUrl ? "<span style=\"font-size:.76rem;color:var(--dim)\">Fonte: " + esc(c.source) + "</span>" : "");
-      return "<article class=\"co-card\" id=\"co-" + esc(c.id) + "\"><div>" +
-        "<div class=\"row-top\" style=\"margin-bottom:6px\"><span class=\"badge " + (STAGE_BADGE[c.stage] || "b-mut") + "\">" + (STAGE_LABELS[c.stage] || c.stage) + "</span>" +
-        "<span style=\"font-size:.74rem;color:var(--dim)\">" + esc(c.sector) + "</span></div>" +
-        "<h3 style=\"font-size:.96rem\">" + esc(c.name) + "</h3>" +
-        "<div style=\"font-size:.8rem;color:var(--dim);margin-top:2px\">" + esc(c.city) + "</div>" +
-        "<p style=\"font-size:.82rem;color:var(--mut);margin-top:7px\">" + esc(c.note) + "</p>" + rrCard(c) + retornoBlock(c) +
-        "<div class=\"prop-box\"><div><span class=\"badge st-" + statusOf(c) + "\">Proposta: " + esc(STATUS_LABELS[statusOf(c)]) + "</span> <span class=\"badge b-mut\">" + esc(REC_LABELS[c.recomendacao] || c.recomendacao || "—") + "</span>" + (c.concluido === true ? " <span class=\"badge b-live\">Concluído</span>" : "") + "</div>" +
-        "<div><span class=\"pl\">Faturamento</span> <span class=\"pv\">" + esc(c.faixa_faturamento || "não verificado") + "</span></div>" +
-        "<div><span class=\"pl\">Preço sugerido</span> <span class=\"pv\">" + esc(c.preco_sugerido || "—") + "</span></div></div>" + contactBlock(c) + "</div>" +
-        "<div class=\"co-links\">" + links + "</div></article>";
-    }).join("");
+    $("pipeGrid").innerHTML = filtered.map((c) => renderEmpresaCard(c)).join("");
   }
 
 
@@ -1250,6 +1251,160 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
   }
 
 
+  // Empresas prioritárias: reutiliza a ficha padrão do pipeline; os detalhes completos só são montados ao abrir.
+  const prioExpand = new Set();
+  function prioItem(kind, pos) {
+    const q = rrData && rrData[kind === "sabado" ? "fila_sabado_20270102" : "fila_segunda_20270105"];
+    return q && q.empresas.find((x) => String(x.posicao) === String(pos));
+  }
+  function prioCompany(it) {
+    return STATE && STATE.companies.find((x) => String(x.id) === String(it.id));
+  }
+  function prioParts(it, kind) {
+    const c = prioCompany(it);
+    const blocked = c && ppConflito(c);
+    const sent = c && (c.enviado_em || c.material_enviado_em || ["enviada", "fechada"].includes(statusOf(c)) || ["enviado", "fechado"].includes(c.stage));
+    const st = blocked ? "Abordagem bloqueada por conflito de interesse" : sent ? "Envio ou fechamento registrado — não duplicar" : (it.status);
+    const attr = kind === "sabado" ? "data-sabado-copy" : "data-segunda-copy";
+    const safe = (u) => typeof u === "string" && /^https:\/\//.test(u) && !u.includes("cockpit-mestre");
+    const links = (safe(it.link_site) ? '<a class="btn btn-sm" href="' + esc(it.link_site) + '" target="_blank" rel="noopener"' + (it.link_site_modelo ? ' title="Modelo do segmento"' : '') + '>Site' + (it.link_site_modelo ? ' <span style="font-weight:400;font-size:.72rem">(modelo)</span>' : '') + '</a>' : '') +
+      (safe(it.link_cockpit) ? '<a class="btn btn-pri btn-sm" href="' + esc(it.link_cockpit) + '" target="_blank" rel="noopener">Cockpit</a>' : '');
+    const head = '<div class="prio-head" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin-bottom:10px"><strong>' + esc(it.posicao + ". " + it.horario_envio) + '</strong><button class="fila-name" type="button" data-goto="' + esc(it.id) + '">' + esc(it.nome) + '</button></div>' +
+      '<div style="font-size:.8rem;color:var(--mut);margin-bottom:8px">' + esc(it.cidade) + ' · ' + esc(it.nicho) + ' · WhatsApp: ' + esc(it.whatsapp) + (it.bloco ? ' · Bloco da ' + esc(String(it.bloco).toLowerCase()) : '') + '</div>';
+    const msg = '<div class="prio-msg" style="margin:0 0 10px;padding:9px 10px;border-radius:10px;background:rgba(19,29,51,.7);border:1px solid var(--line);display:grid;gap:6px;overflow-wrap:anywhere"><div><span class="pl">Mensagem pronta ' + esc(it.mensagem_numero) + '</span><p class="msg-text" style="white-space:pre-wrap">' + esc(it.mensagem) + '</p></div>' +
+      '<div style="font-size:.78rem;color:var(--mut)"><strong>' + esc(st) + '</strong> · ' + esc(it.horario_funcionamento) + '</div>' +
+      '<div class="co-links prio-links">' + ((!blocked && !sent) ? '<button class="btn btn-pri btn-sm" type="button" ' + attr + '="' + esc(it.posicao) + '">Copiar mensagem ' + esc(it.mensagem_numero) + '</button>' : '') + links + '</div></div>';
+    return { c, head, msg, links, blocked, sent };
+  }
+  function prioCard(it, kind) {
+    const key = kind + ":" + it.id;
+    const p = prioParts(it, kind);
+    const open = prioExpand.has(key);
+    if (!open) {
+      return '<li class="prio-item" style="margin:0 0 10px;min-width:0"><article class="co-card prio-card" data-prio-compacto="' + esc(it.id) + '" style="overflow-wrap:anywhere"><div>' + p.head + p.msg + '</div>' +
+        '<button class="btn btn-sm" type="button" aria-expanded="false" data-prio-toggle="' + kind + '" data-prio-pos="' + esc(it.posicao) + '">Ver ficha completa</button></article></li>';
+    }
+    const base = p.c || { id: it.id, name: it.nome, city: it.cidade, sector: it.nicho, stage: "", whatsapp: it.whatsapp, whatsapp_fonte: it.whatsapp_fonte };
+    const c = Object.assign({}, base, { name: it.nome });
+    if (!c.faixa_faturamento) c.faixa_faturamento = "não verificado";
+    if (!c.preco_sugerido || c.preco_sugerido === "—") c.preco_sugerido = "pendente";
+    if (!c.recomendacao) c.recomendacao = "não verificado";
+    if (!c.proprietario_provavel) c.proprietario_provavel = "não verificado";
+    if (!c.whatsapp) { c.whatsapp = it.whatsapp || "pendente"; c.whatsapp_fonte = it.whatsapp_fonte || ""; }
+    const tpl = document.createElement("template");
+    tpl.innerHTML = renderEmpresaCard(c);
+    const art = tpl.content.firstElementChild;
+    art.id = "prio-" + kind + "-" + it.id;
+    art.classList.add("prio-card");
+    art.dataset.prioCo = String(it.id);
+    art.style.overflowWrap = "anywhere";
+    const host = art.firstElementChild;
+    host.insertAdjacentHTML("afterbegin", p.head + p.msg);
+    const oldMsg = Array.from(host.querySelectorAll(".contact-box > div")).find((d) => {
+      const l = d.querySelector(":scope > .pl");
+      return l && l.textContent === "Mensagem de abordagem";
+    });
+    if (oldMsg) oldMsg.remove();
+    art.querySelectorAll("[data-copy-msg]").forEach((b) => {
+      b.removeAttribute("data-copy-msg");
+      b.setAttribute(kind === "sabado" ? "data-sabado-copy" : "data-segunda-copy", String(it.posicao));
+      b.textContent = "Copiar mensagem pronta";
+      if (p.blocked || p.sent) b.remove();
+    });
+    const bottom = art.querySelector(":scope > .co-links");
+    if (bottom) bottom.innerHTML = p.links + '<button class="btn btn-sm" type="button" aria-expanded="true" data-prio-toggle="' + kind + '" data-prio-pos="' + esc(it.posicao) + '">Recolher ficha completa</button>';
+    const prop = host.querySelector(":scope > .prop-box");
+    if (prop && !host.querySelector(":scope > .ret-box:not([data-rr-card])")) {
+      const local = retLocalOf(c);
+      const ret = '<div class="ret-box' + (local ? ' ret-ok ret-local' : '') + '" role="note">' +
+        (local ? '<div class="ret-h">Cliente respondeu em ' + esc(fmtDataHora(local.em)) + '</div><p class="ret-t">' + esc(local.resumo) + '</p><span class="ret-dev">salvo neste aparelho</span> <button class="btn btn-sm ret-undo" type="button" data-ret-undo="' + esc(c.id) + '">Desfazer retorno deste aparelho</button>'
+               : '<div class="ret-h">Retorno do cliente: pendente</div><p class="ret-n">Nenhum envio registrado.</p>' + retForm(c)) + '</div>';
+      prop.insertAdjacentHTML("beforebegin", ret);
+    }
+    if (prop && !host.querySelector(":scope > .ret-tl")) {
+      const local = retLocalOf(c);
+      prop.insertAdjacentHTML("beforebegin", '<details class="ret-tl"><summary>Linha do tempo do cliente</summary><ol class="ret-tl-l">' +
+        '<li class="tl-todo"><span class="tl-t">Envio</span><span class="tl-d">não registrado</span></li>' +
+        '<li class="' + (local ? 'tl-ok' : 'tl-todo') + '"><span class="tl-t">Retorno do cliente</span><span class="tl-d">' + (local ? esc(fmtDataHora(local.em)) : 'pendente') + '</span></li>' +
+        '<li class="tl-todo"><span class="tl-t">Fechada</span><span class="tl-d">ainda não</span></li></ol></details>');
+    }
+    art.querySelectorAll('[id^="retIn-"]').forEach((ta) => {
+      const old = ta.id, nid = "prio-" + kind + "-" + old;
+      ta.id = nid;
+      art.querySelectorAll("label").forEach((lb) => { if (lb.htmlFor === old) lb.htmlFor = nid; });
+    });
+    try {
+      const contact = Array.from(host.children).find((x) => x.classList.contains("contact-box") && !x.classList.contains("prio-msg"));
+      let eh = typeof estHtml === "function" ? prioEstFallback(estHtml(c, "prio-" + kind), art) : "";
+      if (eh) {
+        if (contact) contact.insertAdjacentHTML("beforebegin", eh); else host.insertAdjacentHTML("beforeend", eh);
+      }
+    } catch (err) { console.error("Estratégia:", err); }
+    return '<li class="prio-item" style="margin:0 0 10px;min-width:0">' + art.outerHTML + '</li>';
+  }
+
+  function prioEstFallback(markup, el) {
+    if (!el.dataset.prioCo || !markup) return markup;
+    const t = document.createElement("template");
+    t.innerHTML = markup;
+    const n = t.content.firstElementChild;
+    if (n && n.classList.contains("est-simples") && !n.classList.contains("est-bloqueada") && n.textContent === "Estratégia: a definir") {
+      return '<details class="est-bloco" data-est-id="' + esc(el.dataset.prioCo) + '"><summary><span>Estratégia</span></summary><div class="est-corpo">Não verificada.</div></details>';
+    }
+    return markup;
+  }
+  function prioDecorate() {
+    try { if (typeof pmDecorate === "function") pmDecorate(); } catch (e) {}
+    try { if (typeof ncDecorate === "function") ncDecorate(); } catch (e) {}
+  }
+  function prioBind(sec) {
+    sec.addEventListener("click", (e) => {
+      const t = e.target.closest("[data-prio-toggle]");
+      if (t) {
+        const kind = t.dataset.prioToggle, it = prioItem(kind, t.dataset.prioPos);
+        if (!it) return;
+        const key = kind + ":" + it.id;
+        if (prioExpand.has(key)) prioExpand.delete(key); else prioExpand.add(key);
+        const li = t.closest(".prio-item");
+        if (li) {
+          const tpl = document.createElement("template");
+          tpl.innerHTML = prioCard(it, kind);
+          li.replaceWith(tpl.content.firstElementChild);
+        }
+        prioDecorate();
+        return;
+      }
+      const lb = e.target.closest("[data-lancado]");
+      if (lb) {
+        MARKS[lb.dataset.lancado] = { status_proposta: "enviada", lancado_em: new Date().toISOString() };
+        saveMarks(); renderProposalFunnel(); renderPipeline(); renderClients(); renderFila(); renderExecPanel(); renderReceita(); showToast("Marcado como lançado neste aparelho.");
+        return;
+      }
+      const ub = e.target.closest("[data-desfazer]");
+      if (ub) {
+        delete MARKS[ub.dataset.desfazer];
+        saveMarks(); renderProposalFunnel(); renderPipeline(); renderClients(); renderFila(); renderExecPanel(); renderReceita(); showToast("Marcação desfeita neste aparelho.");
+        return;
+      }
+      const sv = e.target.closest("[data-ret-save]");
+      if (sv) {
+        const card = sv.closest(".prio-card");
+        const id = sv.dataset.retSave;
+        const inp = card && card.querySelector('[data-ret-in="' + CSS.escape(id) + '"]');
+        const txt = inp ? inp.value.trim() : "";
+        if (!txt) { showToast("Escreva o que o cliente respondeu antes de salvar."); if (inp) inp.focus(); return; }
+        RET_LOCAL[id] = { em: new Date().toISOString(), resumo: txt.slice(0, 400) };
+        saveRetLocal(); retRefreshAll(); renderFila(); showToast("Retorno salvo neste aparelho.");
+        return;
+      }
+      const un = e.target.closest("[data-ret-undo]");
+      if (un) {
+        delete RET_LOCAL[un.dataset.retUndo];
+        saveRetLocal(); retRefreshAll(); renderFila(); showToast("Retorno deste aparelho desfeito.");
+      }
+    });
+  }
+
   function renderFilaSabado() {
     const q = rrData && rrData.fila_sabado_20270102;
     if (!q || !Array.isArray(q.empresas)) return;
@@ -1262,6 +1417,7 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
       sec.setAttribute("aria-labelledby", "h-fila-sabado");
       if (anchor.id === "empresasPrioritariasBody") anchor.appendChild(sec);
       else { if (!anchor.parentNode) return; anchor.parentNode.insertBefore(sec, anchor); }
+      prioBind(sec);
       sec.addEventListener("click", (e) => {
         const cp = e.target.closest("[data-sabado-copy]");
         if (cp) {
@@ -1275,24 +1431,11 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
       });
     }
     const open = new Set(Array.from(sec.querySelectorAll("details[open]")).map((d) => d.dataset.sabado));
-    const rows = q.empresas.map((it) => {
-      const c = STATE.companies.find((x) => String(x.id) === String(it.id));
-      const blocked = c && ppConflito(c);
-      const sent = c && (c.enviado_em || c.material_enviado_em || ["enviada", "fechada"].includes(statusOf(c)) || ["enviado", "fechado"].includes(c.stage));
-      const st = blocked ? "Abordagem bloqueada por conflito de interesse" : sent ? "Envio ou fechamento registrado — não duplicar" : (it.status);
-      const links = (it.links || []).filter((l) => /^https:\/\//.test(l.url)).map((l) => '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.tipo) + '</a>').join(" · ");
-      return '<li class="card" style="margin:10px 0;padding:14px;overflow-wrap:anywhere">' +
-        '<div><strong>' + esc(it.posicao + ". " ) + esc(it.horario_envio) + ' · </strong><button class="fila-name" type="button" data-goto="' + esc(it.id) + '">' + esc(it.nome) + '</button></div>' +
-        '<p>' + esc(it.cidade) + ' · ' + esc(it.nicho) + ' · WhatsApp: ' + esc(it.whatsapp) + ' · Mensagem ' + esc(it.mensagem_numero) + '</p>' +
-        '<p><strong>' + esc(st) + '</strong> · ' + esc(it.horario_funcionamento) + '</p>' +
-        '<p>' + esc(it.motivo) + '</p><p>' + links + '</p>' +
-        '<details data-sabado="' + esc(it.posicao) + '"' + (open.has(String(it.posicao)) ? ' open' : '') + '><summary>Ver mensagem ' + esc(it.mensagem_numero) + '</summary><p style="white-space:pre-wrap">' + esc(it.mensagem) + '</p></details>' +
-        ((!blocked && !sent) ? '<button class="btn btn-sm" type="button" data-sabado-copy="' + esc(it.posicao) + '">Copiar mensagem ' + esc(it.mensagem_numero) + '</button>' : '') +
-        '</li>';
-    }).join("");
+    const rows = q.empresas.map((it) => prioCard(it, "sabado")).join("");
     sec.innerHTML = '<div class="sec-head"><div><span class="kicker">Envio manual · horário de Brasília</span><h2 id="h-fila-sabado">' + esc(q.titulo) + '</h2></div></div>' +
       '<p>' + esc(q.empresas.length) + ' empresas · ' + esc(q.status) + '. Nenhuma mensagem é enviada automaticamente.</p>' +
-      '<details open data-sabado="lista"><summary>Ver sequência de envios</summary><ol style="list-style:none;padding:0">' + rows + '</ol></details>';
+      '<details open data-sabado="lista"><summary>Ver sequência de envios</summary><ol class="prio-grid" style="list-style:none;padding:0">' + rows + '</ol></details>';
+    if (prioExpand.size) prioDecorate();
   }
   function renderFilaSegunda() {
     const q = rrData && rrData.fila_segunda_20270105;
@@ -1307,6 +1450,7 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
       sec.setAttribute("aria-labelledby", "h-fila-segunda");
       if (body) body.appendChild(sec);
       else { if (!anchor.parentNode) return; anchor.parentNode.insertBefore(sec, anchor); }
+      prioBind(sec);
       sec.addEventListener("click", (e) => {
         const cp = e.target.closest("[data-segunda-copy]");
         if (cp) {
@@ -1329,21 +1473,7 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
     const sab = $("filaSabado20270102");
     if (body && sab && sab.parentNode === body && sab.nextSibling !== sec) body.insertBefore(sab, sec);
     const open = new Set(Array.from(sec.querySelectorAll("details[open]")).map((d) => d.dataset.segunda));
-    const rows = q.empresas.map((it) => {
-      const c = STATE.companies.find((x) => String(x.id) === String(it.id));
-      const blocked = c && ppConflito(c);
-      const sent = c && (c.enviado_em || c.material_enviado_em || ["enviada", "fechada"].includes(statusOf(c)) || ["enviado", "fechado"].includes(c.stage));
-      const st = blocked ? "Abordagem bloqueada por conflito de interesse" : sent ? "Envio ou fechamento registrado — não duplicar" : (it.status);
-      const links = (it.links || []).filter((l) => /^https:\/\//.test(l.url)).map((l) => '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.tipo) + '</a>').join(" · ");
-      return '<li class="card" style="margin:10px 0;padding:14px;overflow-wrap:anywhere">' +
-        '<div><strong>' + esc(it.posicao + ". ") + esc(it.horario_envio) + ' · </strong><button class="fila-name" type="button" data-goto="' + esc(it.id) + '">' + esc(it.nome) + '</button></div>' +
-        '<p>' + esc(it.cidade) + ' · ' + esc(it.nicho) + ' · WhatsApp: ' + esc(it.whatsapp) + ' · Mensagem ' + esc(it.mensagem_numero) + ' · Bloco da ' + esc(String(it.bloco || "").toLowerCase()) + '</p>' +
-        '<p><strong>' + esc(st) + '</strong> · ' + esc(it.horario_funcionamento) + '</p>' +
-        '<p>' + esc(it.motivo) + '</p><p>' + links + '</p>' +
-        '<details data-segunda="' + esc(it.posicao) + '"' + (open.has(String(it.posicao)) ? ' open' : '') + '><summary>Ver mensagem ' + esc(it.mensagem_numero) + '</summary><p style="white-space:pre-wrap">' + esc(it.mensagem) + '</p></details>' +
-        ((!blocked && !sent) ? '<button class="btn btn-sm" type="button" data-segunda-copy="' + esc(it.posicao) + '">Copiar mensagem ' + esc(it.mensagem_numero) + '</button>' : '') +
-        '</li>';
-    }).join("");
+    const rows = q.empresas.map((it) => prioCard(it, "segunda")).join("");
     const manha = q.empresas.filter((x) => x.bloco === "Manhã").length;
     const tarde = q.empresas.filter((x) => x.bloco === "Tarde").length;
     sec.innerHTML = '<div class="sec-head"><div><span class="kicker">Envio manual · horário de Brasília</span><h2 id="h-fila-segunda">' + esc(q.titulo) + '</h2></div></div>' +
@@ -1351,7 +1481,8 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
       '<p style="color:var(--mut);font-size:.86rem">' + esc(q.observacao) + '</p>' +
       '<p class="fila-actions" style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-sm" type="button" data-segunda-bloco="Manhã">Copiar bloco da manhã (' + manha + ')</button><button class="btn btn-sm" type="button" data-segunda-bloco="Tarde">Copiar bloco da tarde (' + tarde + ')</button></p>' +
       ((q.fora_da_fila && q.fora_da_fila.length) ? '<div id="segundaForaDaFila" class="card" style="margin:12px 0;padding:12px 14px;overflow-wrap:anywhere"><h3 style="margin:0 0 6px;font-size:1rem">Fora da fila — atenção</h3><ul style="margin:0;padding-left:20px">' + q.fora_da_fila.map((f) => '<li style="margin:4px 0"><strong>' + esc(f.nome) + '</strong> — ' + esc(f.nota) + '</li>').join('') + '</ul></div>' : '') +
-      '<details data-segunda="lista"' + (open.has("lista") ? ' open' : '') + '><summary>Ver sequência de envios da segunda 05/01</summary><ol style="list-style:none;padding:0">' + rows + '</ol></details>';
+      '<details data-segunda="lista"' + (open.has("lista") ? ' open' : '') + '><summary>Ver sequência de envios da segunda 05/01</summary><ol class="prio-grid" style="list-style:none;padding:0">' + rows + '</ol></details>';
+    if (prioExpand.size) prioDecorate();
   }
   const filaAnteriorSabado = renderFila;
   renderFila = function () {
@@ -2134,7 +2265,7 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
     const root = $(view === "clientes" ? "clientsBody" : "pipeGrid");
     if (!root) return;
     let byId = null;
-    const items = root.querySelectorAll(view === "clientes" ? "tr" : ".co-card");
+    const items = view === "clientes" ? Array.from(root.querySelectorAll("tr")) : Array.from(root.querySelectorAll(".co-card")).concat(Array.from(document.querySelectorAll("#empresasPrioritarias .co-card[data-prio-co]")));
     items.forEach((el) => {
       let id, host;
       if (view === "clientes") {
@@ -2143,9 +2274,12 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
         id = b.dataset.goto;
         host = b.closest("td");
       } else {
+        if (el.dataset.prioCo) { id = el.dataset.prioCo; host = el.firstElementChild; }
+        else {
         if (!el.id || !el.id.startsWith("co-")) return;
         id = el.id.slice(3);
         host = el.firstElementChild;
+        }
       }
       if (!host) return;
       const existing = Array.from(host.children).find((x) => x.dataset && x.dataset.estId !== undefined);
@@ -2154,10 +2288,10 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
       const c = byId.get(String(id));
       if (!c) return;
       if (existing) existing.remove();
-      const html = estHtml(c, view);
+      const html = prioEstFallback(estHtml(c, view), el);
       if (view === "clientes") host.insertAdjacentHTML("beforeend", html);
       else {
-        const contact = Array.from(host.children).find((x) => x.classList.contains("contact-box"));
+        const contact = Array.from(host.children).find((x) => x.classList.contains("contact-box") && !x.classList.contains("prio-msg"));
         if (contact) contact.insertAdjacentHTML("beforebegin", html);
         else host.insertAdjacentHTML("beforeend", html);
       }
@@ -2381,11 +2515,12 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
       else host.insertAdjacentElement("beforeend", node);
     };
     const grid = $("pipeGrid");
-    if (grid) grid.querySelectorAll(".co-card").forEach((el) => {
-      if (!el.id.startsWith("co-")) return;
+    const pmItems = (grid ? Array.from(grid.querySelectorAll(".co-card")) : []).concat(Array.from(document.querySelectorAll("#empresasPrioritarias .co-card[data-prio-co]")));
+    pmItems.forEach((el) => {
+      if (!el.dataset.prioCo && !el.id.startsWith("co-")) return;
       const host = el.firstElementChild;
       const head = host && host.querySelector(":scope > h3");
-      put(host, map.get(el.id.slice(3)), head);
+      put(host, map.get(el.dataset.prioCo || el.id.slice(3)), head);
     });
     const body = $("clientsBody");
     if (body) body.querySelectorAll("[data-goto]").forEach((b) => put(b.closest("td"), map.get(String(b.dataset.goto)), b));
@@ -3094,9 +3229,9 @@ if (window.propusAcesso && window.propusAcesso.liberado()) {
     if (!grid) return;
     const byId = new Map();
     STATE.companies.forEach((c) => byId.set(String(c.id), c));
-    grid.querySelectorAll(".co-card").forEach((el) => {
-      if (!el.id.startsWith("co-")) return;
-      const c = byId.get(el.id.slice(3));
+    Array.from(grid.querySelectorAll(".co-card")).concat(Array.from(document.querySelectorAll("#empresasPrioritarias .co-card[data-prio-co]"))).forEach((el) => {
+      if (!el.dataset.prioCo && !el.id.startsWith("co-")) return;
+      const c = byId.get(el.dataset.prioCo || el.id.slice(3));
       if (!c) return;
       const host = el.firstElementChild;
       if (!host) return;
@@ -3642,7 +3777,7 @@ $("ppImposto").value = local.percentuais.imposto;
       const blocked = new Map(companies().filter((c) => ppConflito(c)).map((c) => [String(c.id), c]));
       document.querySelectorAll(".co-card, .kz-day-row, .fila-row, #enviePrimeiro, #clientsBody tr, .ret-row").forEach((host) => {
         let c = null;
-        if (host.classList.contains("co-card")) c = blocked.get(host.id.slice(3));
+        if (host.classList.contains("co-card")) c = blocked.get(host.dataset.prioCo || host.dataset.prioCompacto || host.id.slice(3));
         else {
           const idEl = host.querySelector("[data-goto],[data-pp-id],[data-ret-goto]");
           if (idEl) c = blocked.get(String(idEl.dataset.goto ?? idEl.dataset.ppId ?? idEl.dataset.retGoto));
@@ -3965,8 +4100,8 @@ $("ppImposto").value = local.percentuais.imposto;
     function ctDecorar() {
       if (!ctData || !STATE) return;
       ctEstilo();
-      document.querySelectorAll("#pipeGrid .co-card").forEach((el) => {
-        const id = el.id.startsWith("co-") ? el.id.slice(3) : "";
+      document.querySelectorAll("#pipeGrid .co-card, #empresasPrioritarias .co-card[data-prio-co]").forEach((el) => {
+        const id = el.dataset.prioCo || (el.id.startsWith("co-") ? el.id.slice(3) : "");
         if (!id || !ctRec(id) || el.querySelector(":scope .ct-box")) return;
         const host = el.firstElementChild || el;
         host.insertAdjacentHTML("beforeend", ctBloco(id));
