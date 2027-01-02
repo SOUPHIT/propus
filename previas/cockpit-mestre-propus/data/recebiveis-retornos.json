@@ -1,6 +1,6 @@
 {
   "versao": "20270101-transportadoras-vega",
-  "atualizado_em": "2027-01-02T00:45:28-03:00",
+  "atualizado_em": "2027-01-02T05:44:48-03:00",
   "descricao": "Atualizações aplicadas ao carregar o Cockpit Mestre; preservam data/propus-state.json.",
   "atualizacoes": {
     "primeway-logistica": {
@@ -99,9 +99,10 @@
         "posicao": 1,
         "horario_envio": "08h00",
         "status": "mensagem pronta, aguardando envio pelo Ricardo",
-        "mensagem": "Olá, equipe da Paula Huller! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nConheci o trabalho da Paula Huller e vi uma oportunidade de facilitar as encomendas, permitindo que o cliente monte seu bolo pelo celular e depois envie o pedido pelo WhatsApp.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-paula-huller/\nCockpit demonstrativo: https://propus.ia.br/previas/cockpit-paula-huller-tmdmy3/\n\nPosso explicar como o montador de bolo e o painel de gestão poderiam fazer parte da rotina de vocês?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem": "Olá, equipe da Paula Huller! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nConheci o trabalho da Paula Huller: o cliente de confeitaria fina quer ver o bolo antes de pedir. Na demonstração, ele monta o bolo pelo celular, escolhendo as opções, e envia o pedido já organizado pelo WhatsApp. Assim, os pedidos chegam mais claros e sobra tempo no atendimento.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-paula-huller/\nCockpit demonstrativo: https://propus.ia.br/previas/cockpit-paula-huller-tmdmy3/\n\nPosso te mostrar em 5 minutos como o montador de bolo e o painel de gestão funcionariam na rotina da Paula Huller?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
         "titulo": "Fila de envio · sábado 02/01/2027 (08h–12h)",
-        "mensagem_numero": 1
+        "mensagem_numero": 1,
+        "mensagem_anterior": "Olá, equipe da Paula Huller! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nConheci o trabalho da Paula Huller e vi uma oportunidade de facilitar as encomendas, permitindo que o cliente monte seu bolo pelo celular e depois envie o pedido pelo WhatsApp.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-paula-huller/\nCockpit demonstrativo: https://propus.ia.br/previas/cockpit-paula-huller-tmdmy3/\n\nPosso explicar como o montador de bolo e o painel de gestão poderiam fazer parte da rotina de vocês?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080"
       },
       "name": "Paula Huller"
     },
@@ -110,9 +111,10 @@
         "posicao": 2,
         "horario_envio": "08h12",
         "status": "mensagem pronta, aguardando envio pelo Ricardo",
-        "mensagem": "Olá, equipe da Navetec Marítima Comércio e Reparo Naval! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo conhecer o site da Navetec Marítima Comércio e Reparo Naval, notei que o rodapé ainda indica 2021 e que o texto menciona \"mais de 35 anos\", embora a empresa já tenha mais de 40 anos de história.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-navetec-maritima/\n\nPosso mostrar como atualizar essa apresentação dos serviços de reparo naval?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem": "Olá, equipe da Navetec Marítima Comércio e Reparo Naval! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo conhecer o site da Navetec Marítima Comércio e Reparo Naval, notei dois detalhes que não acompanham a história da empresa: o rodapé ainda indica 2021 e o texto fala em \"mais de 35 anos\", embora a trajetória já passe de 40 anos. Para quem contrata reparo naval, uma apresentação atualizada transmite a solidez que a empresa já tem e facilita o primeiro contato.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-navetec-maritima/\n\nPosso te mostrar em 5 minutos como ficou essa apresentação atualizada dos serviços de reparo naval?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
         "titulo": "Fila de envio · sábado 02/01/2027 (08h–12h)",
-        "mensagem_numero": 2
+        "mensagem_numero": 2,
+        "mensagem_anterior": "Olá, equipe da Navetec Marítima Comércio e Reparo Naval! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo conhecer o site da Navetec Marítima Comércio e Reparo Naval, notei que o rodapé ainda indica 2021 e que o texto menciona \"mais de 35 anos\", embora a empresa já tenha mais de 40 anos de história.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-navetec-maritima/\n\nPosso mostrar como atualizar essa apresentação dos serviços de reparo naval?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080"
       },
       "name": "Navetec Marítima Comércio e Reparo Naval",
       "mensagem_abordagem": "Olá, equipe da Navetec Marítima Comércio e Reparo Naval! Sou Ricardo Rückert, da Propus, e notei que o site da Navetec Marítima Comércio e Reparo Naval ainda está com rodapé de 2021 e cita \"mais de 35 anos\" quando a empresa já completou 41 anos. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-navetec-maritima/"
@@ -122,9 +124,10 @@
         "posicao": 3,
         "horario_envio": "08h24",
         "status": "mensagem pronta, aguardando envio pelo Ricardo",
-        "mensagem": "Olá, equipe da Clínica CEIPE! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Clínica CEIPE, notei que a tela inicial mostrava o trecho de código \"-->\" e que o número de WhatsApp não era clicável, o que dificulta o contato de quem acessa pelo celular.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-clinica-ceipe/\n\nGostariam de conversar sobre um site que facilite o contato dos pacientes com a clínica?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem": "Olá, equipe da Clínica CEIPE! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Clínica CEIPE, notei que a tela inicial mostrava o trecho de código \"-->\" e que o número de WhatsApp não era clicável. Para um paciente que acessa pelo celular, isso pode ser a diferença entre chamar a clínica na hora ou desistir e procurar outra. A demonstração deixa o contato a um toque e apresenta a clínica com o cuidado que ela merece.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-clinica-ceipe/\n\nPosso te mostrar em 5 minutos como ficaria um site que facilite o contato dos pacientes com a Clínica CEIPE?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
         "titulo": "Fila de envio · sábado 02/01/2027 (08h–12h)",
-        "mensagem_numero": 3
+        "mensagem_numero": 3,
+        "mensagem_anterior": "Olá, equipe da Clínica CEIPE! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Clínica CEIPE, notei que a tela inicial mostrava o trecho de código \"-->\" e que o número de WhatsApp não era clicável, o que dificulta o contato de quem acessa pelo celular.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-clinica-ceipe/\n\nGostariam de conversar sobre um site que facilite o contato dos pacientes com a clínica?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080"
       }
     },
     "jd-guinchos-araquari": {
@@ -132,9 +135,10 @@
         "posicao": 4,
         "horario_envio": "08h36",
         "status": "mensagem pronta, aguardando envio pelo Ricardo",
-        "mensagem": "Olá, equipe da JD Guinchos! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da JD Guinchos, notei que o link do botão \"Ligar Agora\" estava sem o DDD 47 e que um dos links de WhatsApp estava sem o nono dígito. Esses detalhes podem dificultar o contato de quem precisa de guincho com urgência.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/automotivo-oficinas/site/\n\nPosso preparar, sem compromisso, uma prévia com os botões de ligação e WhatsApp corrigidos para os pedidos de reboque?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem": "Olá, equipe da JD Guinchos! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da JD Guinchos, notei que o link do botão \"Ligar Agora\" estava sem o DDD 47 e que um dos links de WhatsApp estava sem o nono dígito. Quem precisa de reboque está com pressa, e um botão que não completa a chamada pode levar esse pedido a outro guincho. Com os contatos corrigidos, cada pedido chega direto a vocês.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/automotivo-oficinas/site/\n\nPosso preparar, sem compromisso, uma prévia da JD Guinchos com os botões de ligação e WhatsApp corrigidos e te mostrar em 5 minutos?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
         "titulo": "Fila de envio · sábado 02/01/2027 (08h–12h)",
-        "mensagem_numero": 4
+        "mensagem_numero": 4,
+        "mensagem_anterior": "Olá, equipe da JD Guinchos! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da JD Guinchos, notei que o link do botão \"Ligar Agora\" estava sem o DDD 47 e que um dos links de WhatsApp estava sem o nono dígito. Esses detalhes podem dificultar o contato de quem precisa de guincho com urgência.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/automotivo-oficinas/site/\n\nPosso preparar, sem compromisso, uma prévia com os botões de ligação e WhatsApp corrigidos para os pedidos de reboque?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080"
       }
     },
     "metal-martins": {
@@ -142,9 +146,10 @@
         "posicao": 5,
         "horario_envio": "08h48",
         "status": "mensagem pronta, aguardando envio pelo Ricardo",
-        "mensagem": "Olá, equipe da Metal Martins! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo pesquisar a Metal Martins, notei que o domínio metalmartinsgalpoes.com.br apresentava erro e não abria, nem com www. Se o problema continuar, quem procura pelos galpões e estruturas de vocês pode não conseguir ver o trabalho da empresa.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-metal-martins/\n\nPosso mostrar como usar essa prévia para apresentar as obras da Metal Martins e receber pedidos de orçamento?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem": "Olá, equipe da Metal Martins! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo pesquisar a Metal Martins, notei que o domínio metalmartinsgalpoes.com.br apresentava erro e não abria, nem com www. Se isso continuar, quem procura pelos galpões e estruturas metálicas de vocês pode não conseguir ver o trabalho já realizado, e uma obra desse porte merece ser mostrada. A demonstração apresenta as obras e leva o interessado a pedir orçamento pelo WhatsApp.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-metal-martins/\n\nPosso te mostrar em 5 minutos como essa prévia apresentaria as obras da Metal Martins?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
         "titulo": "Fila de envio · sábado 02/01/2027 (08h–12h)",
-        "mensagem_numero": 5
+        "mensagem_numero": 5,
+        "mensagem_anterior": "Olá, equipe da Metal Martins! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo pesquisar a Metal Martins, notei que o domínio metalmartinsgalpoes.com.br apresentava erro e não abria, nem com www. Se o problema continuar, quem procura pelos galpões e estruturas de vocês pode não conseguir ver o trabalho da empresa.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-metal-martins/\n\nPosso mostrar como usar essa prévia para apresentar as obras da Metal Martins e receber pedidos de orçamento?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080"
       },
       "name": "Metal Martins"
     },
@@ -153,9 +158,10 @@
         "posicao": 6,
         "horario_envio": "09h00",
         "status": "mensagem pronta, aguardando envio pelo Ricardo",
-        "mensagem": "Olá, equipe da Tintão! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Tintão, notei que a página inicial não destacava um caminho rápido para pedir orçamento de tintas e materiais para pintura, e que 30 das 96 imagens estavam sem descrição para acessibilidade e buscas.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/materiais-construcao/site/\n\nPosso enviar, sem compromisso, uma ideia de página em que o cliente escolha o que precisa e peça o orçamento pelo WhatsApp?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem": "Olá, equipe da Tintão! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Tintão, notei que a página inicial não destacava um caminho rápido para pedir orçamento de tintas e materiais para pintura, e que 30 das 96 imagens estavam sem descrição para acessibilidade e buscas. Quando o cliente acha rápido o que procura e pede pelo WhatsApp em poucos toques, a loja aproveita melhor cada visita.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/materiais-construcao/site/\n\nPosso preparar, sem compromisso, uma ideia de página em que o cliente da Tintão escolha o que precisa e peça o orçamento pelo WhatsApp?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
         "titulo": "Fila de envio · sábado 02/01/2027 (08h–12h)",
-        "mensagem_numero": 6
+        "mensagem_numero": 6,
+        "mensagem_anterior": "Olá, equipe da Tintão! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Tintão, notei que a página inicial não destacava um caminho rápido para pedir orçamento de tintas e materiais para pintura, e que 30 das 96 imagens estavam sem descrição para acessibilidade e buscas.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/materiais-construcao/site/\n\nPosso enviar, sem compromisso, uma ideia de página em que o cliente escolha o que precisa e peça o orçamento pelo WhatsApp?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080"
       },
       "name": "Tintão",
       "mensagem_abordagem": "Olá, Jose, tudo bem? Sou Ricardo Rückert, da Propus, profissional de engenharia de prompt e inteligência artificial especializada. Ao visitar o site da Tintão (tintao.com.br), notei pontos objetivos que podem estar travando novos contatos: 30 de 96 imagens na página inicial estão sem texto alternativo (alt), reduzindo acessibilidade e SEO e não há chamada ou fluxo de pré-orçamento/cotação rápida em destaque na página inicial. Posso te enviar, sem compromisso, uma prévia rápida de como deixar a página mais leve e pronta para converter mais pedidos pelo WhatsApp e pelo formulário de contato?"
@@ -165,9 +171,10 @@
         "posicao": 7,
         "horario_envio": "09h12",
         "status": "mensagem pronta, aguardando envio pelo Ricardo",
-        "mensagem": "Olá, equipe da Doceria São José! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Doceria São José, notei que não havia destaque na página inicial para encomendas ou pedidos de orçamento, e que 8 de 33 imagens estavam sem descrição para acessibilidade e buscas.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/padarias-confeitarias/site/\n\nPosso preparar, sem compromisso, uma ideia de como facilitar as encomendas pelo site e pelo WhatsApp?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem": "Olá, equipe da Doceria São José! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Doceria São José, notei que a página inicial não dava destaque para encomendas ou pedidos de orçamento, e que 8 de 33 imagens estavam sem descrição para acessibilidade e buscas. Em confeitaria, muita encomenda nasce de uma visita rápida pelo celular: com o caminho para encomendar logo no início, o cliente pede ali mesmo.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/padarias-confeitarias/site/\n\nPosso preparar, sem compromisso, uma ideia de como facilitar as encomendas da Doceria São José pelo site e pelo WhatsApp?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
         "titulo": "Fila de envio · sábado 02/01/2027 (08h–12h)",
-        "mensagem_numero": 7
+        "mensagem_numero": 7,
+        "mensagem_anterior": "Olá, equipe da Doceria São José! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Doceria São José, notei que não havia destaque na página inicial para encomendas ou pedidos de orçamento, e que 8 de 33 imagens estavam sem descrição para acessibilidade e buscas.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/padarias-confeitarias/site/\n\nPosso preparar, sem compromisso, uma ideia de como facilitar as encomendas pelo site e pelo WhatsApp?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080"
       }
     },
     "hj-metalurgica": {
@@ -175,9 +182,10 @@
         "posicao": 8,
         "horario_envio": "09h24",
         "status": "mensagem pronta, aguardando envio pelo Ricardo",
-        "mensagem": "Olá, equipe da HJ Serralheria e Metalúrgica! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da HJ Serralheria e Metalúrgica, notei que ele levava mais de 4 segundos para começar a abrir no celular e que um dos contadores exibia \"+ 0 Anos\".\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-hj-metalurgica/\n\nGostariam que eu explicasse como apresentar os serviços de serralheria nessa nova página?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem": "Olá, equipe da HJ Serralheria e Metalúrgica! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da HJ Serralheria e Metalúrgica, notei que ele levava mais de 4 segundos para começar a abrir no celular e que um dos contadores exibia \"+ 0 Anos\". No celular, a espera faz o visitante sair, e um contador zerado não mostra a experiência real da empresa. A demonstração abre leve e mostra os serviços com clareza.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-hj-metalurgica/\n\nPosso te mostrar em 5 minutos como os serviços da HJ Serralheria e Metalúrgica ficaram apresentados nessa nova página?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
         "titulo": "Fila de envio · sábado 02/01/2027 (08h–12h)",
-        "mensagem_numero": 8
+        "mensagem_numero": 8,
+        "mensagem_anterior": "Olá, equipe da HJ Serralheria e Metalúrgica! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da HJ Serralheria e Metalúrgica, notei que ele levava mais de 4 segundos para começar a abrir no celular e que um dos contadores exibia \"+ 0 Anos\".\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-hj-metalurgica/\n\nGostariam que eu explicasse como apresentar os serviços de serralheria nessa nova página?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080"
       },
       "mensagem_abordagem": "Olá, equipe da HJ Serralheria e Metalúrgica! Sou Ricardo Rückert, da Propus, e notei que o site da HJ Serralheria e Metalúrgica leva mais de 4 segundos só para abrir no celular e exibe \"+ 0 Anos\" nos contadores. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-hj-metalurgica/"
     },
@@ -186,9 +194,10 @@
         "posicao": 9,
         "horario_envio": "09h36",
         "status": "mensagem pronta, aguardando envio pelo Ricardo",
-        "mensagem": "Olá, equipe da Fortunato Estruturas Metálicas! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Fortunato Estruturas Metálicas, notei que o link principal do WhatsApp estava sem o código 55 do Brasil e que o endereço com www chegou a demorar 7,6 segundos para responder.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-fortunato-estruturas/\n\nPosso mostrar como o configurador permite ao visitante simular uma estrutura antes de pedir orçamento?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem": "Olá, equipe da Fortunato Estruturas Metálicas! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Fortunato Estruturas Metálicas, notei que o link principal do WhatsApp estava sem o código 55 do Brasil e que o endereço com www chegou a demorar 7,6 segundos para responder. Na demonstração, incluí um configurador em que o visitante simula uma estrutura antes de pedir orçamento, o que ajuda o pedido a chegar mais claro e economiza tempo dos dois lados.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-fortunato-estruturas/\n\nPosso te mostrar em 5 minutos como o configurador da Fortunato Estruturas Metálicas funciona?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
         "titulo": "Fila de envio · sábado 02/01/2027 (08h–12h)",
-        "mensagem_numero": 9
+        "mensagem_numero": 9,
+        "mensagem_anterior": "Olá, equipe da Fortunato Estruturas Metálicas! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Fortunato Estruturas Metálicas, notei que o link principal do WhatsApp estava sem o código 55 do Brasil e que o endereço com www chegou a demorar 7,6 segundos para responder.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-fortunato-estruturas/\n\nPosso mostrar como o configurador permite ao visitante simular uma estrutura antes de pedir orçamento?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080"
       },
       "name": "Fortunato Estruturas Metálicas",
       "mensagem_abordagem": "Olá, equipe da Fortunato Estruturas Metálicas! Sou Ricardo Rückert, da Propus, e notei que o link principal do WhatsApp da Fortunato Estruturas Metálicas está sem o código 55 do Brasil, e o endereço com www chegou a levar 7,6 segundos para responder. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-fortunato-estruturas/"
@@ -198,9 +207,10 @@
         "posicao": 10,
         "horario_envio": "09h48",
         "status": "mensagem pronta, aguardando envio pelo Ricardo",
-        "mensagem": "Olá, equipe da GAV Transportes! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da GAV Transportes, notei que o WhatsApp comercial da página de contato aparecia sem link clicável e que a página inicial não tinha um botão direto nem um formulário rápido para cotação.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nCockpit demonstrativo: https://propus.ia.br/previas/cockpit-gav-transportes-joinville/\n\nO painel acima é demonstrativo e mostra uma forma de acompanhar a operação das suas bases. Posso explicar como ele funcionaria na rotina da GAV Transportes?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem": "Olá, equipe da GAV Transportes! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da GAV Transportes, notei que o WhatsApp comercial da página de contato aparecia sem link clicável e que a página inicial não tinha um botão direto nem um formulário rápido para cotação. Para quem cota um frete, cada passo a mais é chance de procurar outra transportadora. O painel demonstrativo abaixo mostra uma forma de acompanhar a operação das bases.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nCockpit demonstrativo: https://propus.ia.br/previas/cockpit-gav-transportes-joinville/\n\nPosso te mostrar em 5 minutos como esse painel funcionaria na rotina da GAV Transportes?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
         "titulo": "Fila de envio · sábado 02/01/2027 (08h–12h)",
-        "mensagem_numero": 10
+        "mensagem_numero": 10,
+        "mensagem_anterior": "Olá, equipe da GAV Transportes! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da GAV Transportes, notei que o WhatsApp comercial da página de contato aparecia sem link clicável e que a página inicial não tinha um botão direto nem um formulário rápido para cotação.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nCockpit demonstrativo: https://propus.ia.br/previas/cockpit-gav-transportes-joinville/\n\nO painel acima é demonstrativo e mostra uma forma de acompanhar a operação das suas bases. Posso explicar como ele funcionaria na rotina da GAV Transportes?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080"
       }
     },
     "grupo-gubel-transportes-joinville": {
@@ -208,9 +218,10 @@
         "posicao": 11,
         "horario_envio": "10h00",
         "status": "mensagem pronta, aguardando envio pelo Ricardo",
-        "mensagem": "Olá, equipe do Grupo Gubel Transportes! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site do Grupo Gubel, notei que os links dos botões de WhatsApp estavam sem o nono dígito e que os pedidos de transporte de containers, isotank e outras cargas eram feitos por um formulário genérico.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/logistica-transporte/site/\n\nPosso preparar, sem compromisso, uma ideia de cotação rápida por porto e tipo de container?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem": "Olá, equipe do Grupo Gubel Transportes! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site do Grupo Gubel Transportes, notei que os links dos botões de WhatsApp estavam sem o nono dígito e que os pedidos de transporte de containers e outras cargas eram feitos por um formulário genérico. Se o cliente informa porto, tipo de container e carga já no primeiro contato, a cotação sai mais rápida e sobra tempo para a equipe.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/logistica-transporte/site/\n\nPosso preparar, sem compromisso, uma ideia de cotação rápida por porto e tipo de container para vocês?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
         "titulo": "Fila de envio · sábado 02/01/2027 (08h–12h)",
-        "mensagem_numero": 11
+        "mensagem_numero": 11,
+        "mensagem_anterior": "Olá, equipe do Grupo Gubel Transportes! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site do Grupo Gubel, notei que os links dos botões de WhatsApp estavam sem o nono dígito e que os pedidos de transporte de containers, isotank e outras cargas eram feitos por um formulário genérico.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/logistica-transporte/site/\n\nPosso preparar, sem compromisso, uma ideia de cotação rápida por porto e tipo de container?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080"
       }
     },
     "birauto-veiculos-joinville": {
@@ -218,9 +229,10 @@
         "posicao": 12,
         "horario_envio": "10h15",
         "status": "mensagem pronta, aguardando envio pelo Ricardo",
-        "mensagem": "Olá, equipe da Birauto Veículos! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Birauto Veículos, notei que a página inicial estava sem a descrição que ajuda a apresentar a loja nos resultados do Google e sem destaque para uma consulta rápida sobre os veículos pelo WhatsApp.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/automotivo-oficinas/site/\n\nPosso preparar, sem compromisso, uma ideia de página para os clientes consultarem um veículo e falarem diretamente com a loja?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem": "Olá, equipe da Birauto Veículos! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Birauto Veículos, notei que a página inicial estava sem a descrição que apresenta a loja no Google e sem destaque para uma consulta rápida sobre os veículos pelo WhatsApp. Quem procura carro compara várias lojas pelo celular; uma página clara, com consulta direta pelo WhatsApp, ajuda o interessado a falar com vocês primeiro.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/automotivo-oficinas/site/\n\nPosso preparar, sem compromisso, uma ideia de página para o cliente consultar um veículo e falar direto com a loja?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
         "titulo": "Fila de envio · sábado 02/01/2027 (08h–12h)",
-        "mensagem_numero": 12
+        "mensagem_numero": 12,
+        "mensagem_anterior": "Olá, equipe da Birauto Veículos! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Birauto Veículos, notei que a página inicial estava sem a descrição que ajuda a apresentar a loja nos resultados do Google e sem destaque para uma consulta rápida sobre os veículos pelo WhatsApp.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/automotivo-oficinas/site/\n\nPosso preparar, sem compromisso, uma ideia de página para os clientes consultarem um veículo e falarem diretamente com a loja?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080"
       },
       "name": "Birauto Veículos",
       "mensagem_abordagem": "Olá, Biraja, tudo bem? Sou Ricardo Rückert, da Propus, profissional de engenharia de prompt e inteligência artificial especializada. Ao visitar o site da Birauto Veículos (birauto.com.br), notei pontos objetivos que podem estar travando novos contatos: página inicial sem meta description configurada para resultados orgânicos no Google e não há chamada ou fluxo de pré-orçamento/cotação rápida em destaque na página inicial. Também podemos mostrar como acompanhar os indicadores da operação em um painel ao vivo direto no celular. Posso te enviar, sem compromisso, uma prévia rápida de como deixar a página mais leve e pronta para converter mais pedidos pelo WhatsApp e pelo formulário de contato?"
@@ -230,9 +242,10 @@
         "posicao": 13,
         "horario_envio": "10h30",
         "status": "mensagem pronta, aguardando envio pelo Ricardo",
-        "mensagem": "Olá, equipe da Eletrônica Manchester! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Eletrônica Manchester, notei que a página inicial estava sem descrição para os resultados do Google e que 9 das 51 imagens estavam sem texto alternativo, que ajuda na acessibilidade e nas buscas.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/varejo-moda-comercio/site/\n\nPosso preparar, sem compromisso, uma ideia de página que destaque os produtos da loja e facilite as consultas pelo WhatsApp?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem": "Olá, equipe da Eletrônica Manchester! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Eletrônica Manchester, notei que a página inicial estava sem descrição para os resultados do Google e que 9 das 51 imagens estavam sem texto alternativo. Uma vitrine bem descrita ajuda quem procura eletrodomésticos a encontrar a loja e tirar dúvidas pelo WhatsApp.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/varejo-moda-comercio/site/\n\nPosso preparar, sem compromisso, uma ideia de página que destaque os produtos da Eletrônica Manchester e facilite as consultas pelo WhatsApp?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
         "titulo": "Fila de envio · sábado 02/01/2027 (08h–12h)",
-        "mensagem_numero": 13
+        "mensagem_numero": 13,
+        "mensagem_anterior": "Olá, equipe da Eletrônica Manchester! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Eletrônica Manchester, notei que a página inicial estava sem descrição para os resultados do Google e que 9 das 51 imagens estavam sem texto alternativo, que ajuda na acessibilidade e nas buscas.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/varejo-moda-comercio/site/\n\nPosso preparar, sem compromisso, uma ideia de página que destaque os produtos da loja e facilite as consultas pelo WhatsApp?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080"
       }
     },
     "pousada-pedra-das-tartarugas-sao-francisco-do-sul": {
@@ -240,9 +253,10 @@
         "posicao": 14,
         "horario_envio": "10h45",
         "status": "mensagem pronta, aguardando envio pelo Ricardo",
-        "mensagem": "Olá, equipe da Pousada Pedra das Tartarugas! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Pousada Pedra das Tartarugas, notei que a página inicial não destacava um caminho rápido para o visitante consultar disponibilidade e reservar sua estadia pelo WhatsApp.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/hoteis-hospedagem/site/\n\nPosso preparar, sem compromisso, uma ideia de página para facilitar as consultas de reserva direta com a pousada?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem": "Olá, equipe da Pousada Pedra das Tartarugas! Sou Ricardo Rückert, da Propus, de São Francisco do Sul. Como morador da cidade, analisei o site da Pousada Pedra das Tartarugas e notei que a página inicial não destacava um caminho rápido para o visitante consultar disponibilidade e reservar pelo WhatsApp. Na temporada, o hóspede decide pelo celular, e um botão de reserva direta bem visível ajuda a receber esse contato.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/hoteis-hospedagem/site/\n\nPosso preparar, sem compromisso, uma ideia de página para facilitar as reservas diretas com a Pousada Pedra das Tartarugas?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
         "titulo": "Fila de envio · sábado 02/01/2027 (08h–12h)",
-        "mensagem_numero": 14
+        "mensagem_numero": 14,
+        "mensagem_anterior": "Olá, equipe da Pousada Pedra das Tartarugas! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Pousada Pedra das Tartarugas, notei que a página inicial não destacava um caminho rápido para o visitante consultar disponibilidade e reservar sua estadia pelo WhatsApp.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/hoteis-hospedagem/site/\n\nPosso preparar, sem compromisso, uma ideia de página para facilitar as consultas de reserva direta com a pousada?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080"
       }
     },
     "alberton-usinagem": {
@@ -250,9 +264,10 @@
         "posicao": 15,
         "horario_envio": "11h00",
         "status": "mensagem pronta, aguardando envio pelo Ricardo",
-        "mensagem": "Olá, equipe da Alberton Mecânica Industrial e Usinagem! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Alberton Mecânica Industrial e Usinagem, notei que o título ainda aparecia com o trecho \"| CuboGuia\" e que os Centros CNC Romi Discovery só eram apresentados mais abaixo na página.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-alberton-usinagem/\n\nPosso mostrar como dar mais destaque aos Centros CNC e facilitar os pedidos de orçamento de usinagem?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem": "Olá, equipe da Alberton Mecânica Industrial e Usinagem! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Alberton Mecânica Industrial e Usinagem, notei que o título ainda aparecia com o trecho \"| CuboGuia\" e que os Centros CNC Romi Discovery só eram apresentados mais abaixo na página. Esse parque é um diferencial, e mostrá-lo no início ajuda o comprador industrial a entender a capacidade da empresa antes de pedir orçamento.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-alberton-usinagem/\n\nPosso te mostrar em 5 minutos como destacar os Centros CNC e facilitar os pedidos de orçamento de usinagem?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
         "titulo": "Fila de envio · sábado 02/01/2027 (08h–12h)",
-        "mensagem_numero": 15
+        "mensagem_numero": 15,
+        "mensagem_anterior": "Olá, equipe da Alberton Mecânica Industrial e Usinagem! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Alberton Mecânica Industrial e Usinagem, notei que o título ainda aparecia com o trecho \"| CuboGuia\" e que os Centros CNC Romi Discovery só eram apresentados mais abaixo na página.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-alberton-usinagem/\n\nPosso mostrar como dar mais destaque aos Centros CNC e facilitar os pedidos de orçamento de usinagem?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080"
       },
       "name": "Alberton Mecânica Industrial e Usinagem",
       "mensagem_abordagem": "Olá, equipe da Alberton Mecânica Industrial e Usinagem! Sou Ricardo Rückert, da Propus, e notei que o título do site da Alberton Mecânica Industrial e Usinagem ainda aparece vinculado ao \"| CuboGuia\" e o parque de Centros CNC Romi Discovery fica fora da primeira dobra. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-alberton-usinagem/"
@@ -262,9 +277,10 @@
         "posicao": 16,
         "horario_envio": "11h15",
         "status": "mensagem pronta, aguardando envio pelo Ricardo",
-        "mensagem": "Olá, equipe da Perfecton Usinagem! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Perfecton Usinagem, notei que o título não citava caldeiraria, moldes nem Joinville, e que o WhatsApp não era clicável.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-perfecton-usinagem/\n\nGostariam que eu explicasse como essa prévia pode facilitar o recebimento de pedidos de orçamento?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem": "Olá, equipe da Perfecton Usinagem! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Perfecton Usinagem, notei que o título não citava caldeiraria, moldes nem Joinville, e que o WhatsApp não era clicável. Quem pesquisa esses serviços na região pode não encontrar a empresa, e quem encontra pelo celular não consegue chamar com um toque. A demonstração corrige esses pontos e coloca o pedido de orçamento em destaque.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-perfecton-usinagem/\n\nPosso te mostrar em 5 minutos como essa prévia pode facilitar os pedidos de orçamento da Perfecton Usinagem?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
         "titulo": "Fila de envio · sábado 02/01/2027 (08h–12h)",
-        "mensagem_numero": 16
+        "mensagem_numero": 16,
+        "mensagem_anterior": "Olá, equipe da Perfecton Usinagem! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Perfecton Usinagem, notei que o título não citava caldeiraria, moldes nem Joinville, e que o WhatsApp não era clicável.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-perfecton-usinagem/\n\nGostariam que eu explicasse como essa prévia pode facilitar o recebimento de pedidos de orçamento?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080"
       },
       "name": "Perfecton Usinagem",
       "mensagem_abordagem": "Olá, equipe da Perfecton Usinagem! Sou Ricardo Rückert, da Propus, e notei que o título do site da Perfecton Usinagem não cita caldeiraria, moldes nem Joinville, a aba Blog está vazia e o WhatsApp não é clicável. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-perfecton-usinagem/"
@@ -274,9 +290,10 @@
         "posicao": 17,
         "horario_envio": "11h30",
         "status": "mensagem pronta, aguardando envio pelo Ricardo",
-        "mensagem": "Olá, equipe da VRM Ferramentaria! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da VRM Ferramentaria, notei que a página inicial estava sem título principal e sem descrição para o Google, além de informar um tempo de atuação de 11 anos, embora a empresa já tenha mais tempo de história.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-vrm-ferramentaria/\n\nPosso mostrar como apresentar os serviços da ferramentaria e receber pedidos de orçamento por essa página?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem": "Olá, equipe da VRM Ferramentaria! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da VRM Ferramentaria, notei que a página inicial estava sem título principal e sem descrição para o Google, além de informar 11 anos de atuação, embora a empresa já tenha mais tempo de história. Esses detalhes influenciam como a ferramentaria aparece nas buscas e a confiança de quem avalia um fornecedor antes de pedir orçamento.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-vrm-ferramentaria/\n\nPosso te mostrar em 5 minutos como apresentar os serviços da VRM Ferramentaria e receber pedidos de orçamento por essa página?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
         "titulo": "Fila de envio · sábado 02/01/2027 (08h–12h)",
-        "mensagem_numero": 17
+        "mensagem_numero": 17,
+        "mensagem_anterior": "Olá, equipe da VRM Ferramentaria! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da VRM Ferramentaria, notei que a página inicial estava sem título principal e sem descrição para o Google, além de informar um tempo de atuação de 11 anos, embora a empresa já tenha mais tempo de história.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-vrm-ferramentaria/\n\nPosso mostrar como apresentar os serviços da ferramentaria e receber pedidos de orçamento por essa página?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080"
       },
       "mensagem_abordagem": "Olá, equipe da VRM Ferramentaria! Sou Ricardo Rückert, da Propus, e notei que o site da VRM Ferramentaria está sem título principal (H1), sem descrição no Google e ainda diz \"11 anos\" quando a empresa já completa 14 anos. Preparei, sem custo e sem compromisso, uma prévia de site para vocês verem como isso pode ficar: https://propus.ia.br/previas/site-vrm-ferramentaria/"
     },
@@ -285,9 +302,10 @@
         "posicao": 18,
         "horario_envio": "11h45",
         "status": "mensagem pronta, aguardando envio pelo Ricardo",
-        "mensagem": "Olá, equipe do Sanfer Logistics Park! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site do Sanfer Logistics Park, notei que um dos botões de WhatsApp da página de contato estava sem o nono dígito e que a página inicial não tinha um botão direto de WhatsApp nem um formulário de contato.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nCockpit demonstrativo: https://propus.ia.br/previas/cockpit-sanfer-logistics-park-araquari/\n\nO painel acima é uma demonstração para acompanhar a ocupação dos galpões. Posso explicar como adaptá-lo à rotina do Sanfer Logistics Park?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem": "Olá, equipe do Sanfer Logistics Park! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site do Sanfer Logistics Park, notei que um dos botões de WhatsApp da página de contato estava sem o nono dígito e que a página inicial não tinha um botão direto de WhatsApp nem um formulário de contato. Para quem procura galpão, um contato que falha pode ser uma negociação que nem começa. O painel abaixo é uma demonstração da ocupação dos galpões.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nCockpit demonstrativo: https://propus.ia.br/previas/cockpit-sanfer-logistics-park-araquari/\n\nPosso te mostrar em 5 minutos como esse painel poderia ser adaptado à rotina do Sanfer Logistics Park?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
         "titulo": "Fila de envio · sábado 02/01/2027 (08h–12h)",
-        "mensagem_numero": 18
+        "mensagem_numero": 18,
+        "mensagem_anterior": "Olá, equipe do Sanfer Logistics Park! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site do Sanfer Logistics Park, notei que um dos botões de WhatsApp da página de contato estava sem o nono dígito e que a página inicial não tinha um botão direto de WhatsApp nem um formulário de contato.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nCockpit demonstrativo: https://propus.ia.br/previas/cockpit-sanfer-logistics-park-araquari/\n\nO painel acima é uma demonstração para acompanhar a ocupação dos galpões. Posso explicar como adaptá-lo à rotina do Sanfer Logistics Park?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080"
       }
     }
   },
@@ -911,8 +929,10 @@
           }
         ],
         "mensagem_numero": 1,
-        "mensagem": "Olá, equipe da Paula Huller! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nConheci o trabalho da Paula Huller e vi uma oportunidade de facilitar as encomendas, permitindo que o cliente monte seu bolo pelo celular e depois envie o pedido pelo WhatsApp.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-paula-huller/\nCockpit demonstrativo: https://propus.ia.br/previas/cockpit-paula-huller-tmdmy3/\n\nPosso explicar como o montador de bolo e o painel de gestão poderiam fazer parte da rotina de vocês?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
-        "status": "mensagem pronta, aguardando envio pelo Ricardo"
+        "mensagem": "Olá, equipe da Paula Huller! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nConheci o trabalho da Paula Huller: o cliente de confeitaria fina quer ver o bolo antes de pedir. Na demonstração, ele monta o bolo pelo celular, escolhendo as opções, e envia o pedido já organizado pelo WhatsApp. Assim, os pedidos chegam mais claros e sobra tempo no atendimento.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-paula-huller/\nCockpit demonstrativo: https://propus.ia.br/previas/cockpit-paula-huller-tmdmy3/\n\nPosso te mostrar em 5 minutos como o montador de bolo e o painel de gestão funcionariam na rotina da Paula Huller?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "status": "mensagem pronta, aguardando envio pelo Ricardo",
+        "mensagem_anterior": "Olá, equipe da Paula Huller! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nConheci o trabalho da Paula Huller e vi uma oportunidade de facilitar as encomendas, permitindo que o cliente monte seu bolo pelo celular e depois envie o pedido pelo WhatsApp.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-paula-huller/\nCockpit demonstrativo: https://propus.ia.br/previas/cockpit-paula-huller-tmdmy3/\n\nPosso explicar como o montador de bolo e o painel de gestão poderiam fazer parte da rotina de vocês?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem_versao": "premium 02/01/2027"
       },
       {
         "posicao": 2,
@@ -933,8 +953,10 @@
           }
         ],
         "mensagem_numero": 2,
-        "mensagem": "Olá, equipe da Navetec Marítima Comércio e Reparo Naval! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo conhecer o site da Navetec Marítima Comércio e Reparo Naval, notei que o rodapé ainda indica 2021 e que o texto menciona \"mais de 35 anos\", embora a empresa já tenha mais de 40 anos de história.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-navetec-maritima/\n\nPosso mostrar como atualizar essa apresentação dos serviços de reparo naval?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
-        "status": "mensagem pronta, aguardando envio pelo Ricardo"
+        "mensagem": "Olá, equipe da Navetec Marítima Comércio e Reparo Naval! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo conhecer o site da Navetec Marítima Comércio e Reparo Naval, notei dois detalhes que não acompanham a história da empresa: o rodapé ainda indica 2021 e o texto fala em \"mais de 35 anos\", embora a trajetória já passe de 40 anos. Para quem contrata reparo naval, uma apresentação atualizada transmite a solidez que a empresa já tem e facilita o primeiro contato.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-navetec-maritima/\n\nPosso te mostrar em 5 minutos como ficou essa apresentação atualizada dos serviços de reparo naval?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "status": "mensagem pronta, aguardando envio pelo Ricardo",
+        "mensagem_anterior": "Olá, equipe da Navetec Marítima Comércio e Reparo Naval! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo conhecer o site da Navetec Marítima Comércio e Reparo Naval, notei que o rodapé ainda indica 2021 e que o texto menciona \"mais de 35 anos\", embora a empresa já tenha mais de 40 anos de história.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-navetec-maritima/\n\nPosso mostrar como atualizar essa apresentação dos serviços de reparo naval?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem_versao": "premium 02/01/2027"
       },
       {
         "posicao": 3,
@@ -955,8 +977,10 @@
           }
         ],
         "mensagem_numero": 3,
-        "mensagem": "Olá, equipe da Clínica CEIPE! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Clínica CEIPE, notei que a tela inicial mostrava o trecho de código \"-->\" e que o número de WhatsApp não era clicável, o que dificulta o contato de quem acessa pelo celular.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-clinica-ceipe/\n\nGostariam de conversar sobre um site que facilite o contato dos pacientes com a clínica?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
-        "status": "mensagem pronta, aguardando envio pelo Ricardo"
+        "mensagem": "Olá, equipe da Clínica CEIPE! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Clínica CEIPE, notei que a tela inicial mostrava o trecho de código \"-->\" e que o número de WhatsApp não era clicável. Para um paciente que acessa pelo celular, isso pode ser a diferença entre chamar a clínica na hora ou desistir e procurar outra. A demonstração deixa o contato a um toque e apresenta a clínica com o cuidado que ela merece.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-clinica-ceipe/\n\nPosso te mostrar em 5 minutos como ficaria um site que facilite o contato dos pacientes com a Clínica CEIPE?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "status": "mensagem pronta, aguardando envio pelo Ricardo",
+        "mensagem_anterior": "Olá, equipe da Clínica CEIPE! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Clínica CEIPE, notei que a tela inicial mostrava o trecho de código \"-->\" e que o número de WhatsApp não era clicável, o que dificulta o contato de quem acessa pelo celular.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-clinica-ceipe/\n\nGostariam de conversar sobre um site que facilite o contato dos pacientes com a clínica?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem_versao": "premium 02/01/2027"
       },
       {
         "posicao": 4,
@@ -977,8 +1001,10 @@
           }
         ],
         "mensagem_numero": 4,
-        "mensagem": "Olá, equipe da JD Guinchos! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da JD Guinchos, notei que o link do botão \"Ligar Agora\" estava sem o DDD 47 e que um dos links de WhatsApp estava sem o nono dígito. Esses detalhes podem dificultar o contato de quem precisa de guincho com urgência.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/automotivo-oficinas/site/\n\nPosso preparar, sem compromisso, uma prévia com os botões de ligação e WhatsApp corrigidos para os pedidos de reboque?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
-        "status": "mensagem pronta, aguardando envio pelo Ricardo"
+        "mensagem": "Olá, equipe da JD Guinchos! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da JD Guinchos, notei que o link do botão \"Ligar Agora\" estava sem o DDD 47 e que um dos links de WhatsApp estava sem o nono dígito. Quem precisa de reboque está com pressa, e um botão que não completa a chamada pode levar esse pedido a outro guincho. Com os contatos corrigidos, cada pedido chega direto a vocês.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/automotivo-oficinas/site/\n\nPosso preparar, sem compromisso, uma prévia da JD Guinchos com os botões de ligação e WhatsApp corrigidos e te mostrar em 5 minutos?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "status": "mensagem pronta, aguardando envio pelo Ricardo",
+        "mensagem_anterior": "Olá, equipe da JD Guinchos! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da JD Guinchos, notei que o link do botão \"Ligar Agora\" estava sem o DDD 47 e que um dos links de WhatsApp estava sem o nono dígito. Esses detalhes podem dificultar o contato de quem precisa de guincho com urgência.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/automotivo-oficinas/site/\n\nPosso preparar, sem compromisso, uma prévia com os botões de ligação e WhatsApp corrigidos para os pedidos de reboque?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem_versao": "premium 02/01/2027"
       },
       {
         "posicao": 5,
@@ -999,8 +1025,10 @@
           }
         ],
         "mensagem_numero": 5,
-        "mensagem": "Olá, equipe da Metal Martins! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo pesquisar a Metal Martins, notei que o domínio metalmartinsgalpoes.com.br apresentava erro e não abria, nem com www. Se o problema continuar, quem procura pelos galpões e estruturas de vocês pode não conseguir ver o trabalho da empresa.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-metal-martins/\n\nPosso mostrar como usar essa prévia para apresentar as obras da Metal Martins e receber pedidos de orçamento?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
-        "status": "mensagem pronta, aguardando envio pelo Ricardo"
+        "mensagem": "Olá, equipe da Metal Martins! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo pesquisar a Metal Martins, notei que o domínio metalmartinsgalpoes.com.br apresentava erro e não abria, nem com www. Se isso continuar, quem procura pelos galpões e estruturas metálicas de vocês pode não conseguir ver o trabalho já realizado, e uma obra desse porte merece ser mostrada. A demonstração apresenta as obras e leva o interessado a pedir orçamento pelo WhatsApp.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-metal-martins/\n\nPosso te mostrar em 5 minutos como essa prévia apresentaria as obras da Metal Martins?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "status": "mensagem pronta, aguardando envio pelo Ricardo",
+        "mensagem_anterior": "Olá, equipe da Metal Martins! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo pesquisar a Metal Martins, notei que o domínio metalmartinsgalpoes.com.br apresentava erro e não abria, nem com www. Se o problema continuar, quem procura pelos galpões e estruturas de vocês pode não conseguir ver o trabalho da empresa.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-metal-martins/\n\nPosso mostrar como usar essa prévia para apresentar as obras da Metal Martins e receber pedidos de orçamento?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem_versao": "premium 02/01/2027"
       },
       {
         "posicao": 6,
@@ -1021,8 +1049,10 @@
           }
         ],
         "mensagem_numero": 6,
-        "mensagem": "Olá, equipe da Tintão! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Tintão, notei que a página inicial não destacava um caminho rápido para pedir orçamento de tintas e materiais para pintura, e que 30 das 96 imagens estavam sem descrição para acessibilidade e buscas.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/materiais-construcao/site/\n\nPosso enviar, sem compromisso, uma ideia de página em que o cliente escolha o que precisa e peça o orçamento pelo WhatsApp?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
-        "status": "mensagem pronta, aguardando envio pelo Ricardo"
+        "mensagem": "Olá, equipe da Tintão! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Tintão, notei que a página inicial não destacava um caminho rápido para pedir orçamento de tintas e materiais para pintura, e que 30 das 96 imagens estavam sem descrição para acessibilidade e buscas. Quando o cliente acha rápido o que procura e pede pelo WhatsApp em poucos toques, a loja aproveita melhor cada visita.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/materiais-construcao/site/\n\nPosso preparar, sem compromisso, uma ideia de página em que o cliente da Tintão escolha o que precisa e peça o orçamento pelo WhatsApp?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "status": "mensagem pronta, aguardando envio pelo Ricardo",
+        "mensagem_anterior": "Olá, equipe da Tintão! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Tintão, notei que a página inicial não destacava um caminho rápido para pedir orçamento de tintas e materiais para pintura, e que 30 das 96 imagens estavam sem descrição para acessibilidade e buscas.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/materiais-construcao/site/\n\nPosso enviar, sem compromisso, uma ideia de página em que o cliente escolha o que precisa e peça o orçamento pelo WhatsApp?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem_versao": "premium 02/01/2027"
       },
       {
         "posicao": 7,
@@ -1043,8 +1073,10 @@
           }
         ],
         "mensagem_numero": 7,
-        "mensagem": "Olá, equipe da Doceria São José! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Doceria São José, notei que não havia destaque na página inicial para encomendas ou pedidos de orçamento, e que 8 de 33 imagens estavam sem descrição para acessibilidade e buscas.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/padarias-confeitarias/site/\n\nPosso preparar, sem compromisso, uma ideia de como facilitar as encomendas pelo site e pelo WhatsApp?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
-        "status": "mensagem pronta, aguardando envio pelo Ricardo"
+        "mensagem": "Olá, equipe da Doceria São José! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Doceria São José, notei que a página inicial não dava destaque para encomendas ou pedidos de orçamento, e que 8 de 33 imagens estavam sem descrição para acessibilidade e buscas. Em confeitaria, muita encomenda nasce de uma visita rápida pelo celular: com o caminho para encomendar logo no início, o cliente pede ali mesmo.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/padarias-confeitarias/site/\n\nPosso preparar, sem compromisso, uma ideia de como facilitar as encomendas da Doceria São José pelo site e pelo WhatsApp?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "status": "mensagem pronta, aguardando envio pelo Ricardo",
+        "mensagem_anterior": "Olá, equipe da Doceria São José! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Doceria São José, notei que não havia destaque na página inicial para encomendas ou pedidos de orçamento, e que 8 de 33 imagens estavam sem descrição para acessibilidade e buscas.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/padarias-confeitarias/site/\n\nPosso preparar, sem compromisso, uma ideia de como facilitar as encomendas pelo site e pelo WhatsApp?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem_versao": "premium 02/01/2027"
       },
       {
         "posicao": 8,
@@ -1065,8 +1097,10 @@
           }
         ],
         "mensagem_numero": 8,
-        "mensagem": "Olá, equipe da HJ Serralheria e Metalúrgica! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da HJ Serralheria e Metalúrgica, notei que ele levava mais de 4 segundos para começar a abrir no celular e que um dos contadores exibia \"+ 0 Anos\".\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-hj-metalurgica/\n\nGostariam que eu explicasse como apresentar os serviços de serralheria nessa nova página?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
-        "status": "mensagem pronta, aguardando envio pelo Ricardo"
+        "mensagem": "Olá, equipe da HJ Serralheria e Metalúrgica! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da HJ Serralheria e Metalúrgica, notei que ele levava mais de 4 segundos para começar a abrir no celular e que um dos contadores exibia \"+ 0 Anos\". No celular, a espera faz o visitante sair, e um contador zerado não mostra a experiência real da empresa. A demonstração abre leve e mostra os serviços com clareza.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-hj-metalurgica/\n\nPosso te mostrar em 5 minutos como os serviços da HJ Serralheria e Metalúrgica ficaram apresentados nessa nova página?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "status": "mensagem pronta, aguardando envio pelo Ricardo",
+        "mensagem_anterior": "Olá, equipe da HJ Serralheria e Metalúrgica! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da HJ Serralheria e Metalúrgica, notei que ele levava mais de 4 segundos para começar a abrir no celular e que um dos contadores exibia \"+ 0 Anos\".\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-hj-metalurgica/\n\nGostariam que eu explicasse como apresentar os serviços de serralheria nessa nova página?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem_versao": "premium 02/01/2027"
       },
       {
         "posicao": 9,
@@ -1087,8 +1121,10 @@
           }
         ],
         "mensagem_numero": 9,
-        "mensagem": "Olá, equipe da Fortunato Estruturas Metálicas! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Fortunato Estruturas Metálicas, notei que o link principal do WhatsApp estava sem o código 55 do Brasil e que o endereço com www chegou a demorar 7,6 segundos para responder.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-fortunato-estruturas/\n\nPosso mostrar como o configurador permite ao visitante simular uma estrutura antes de pedir orçamento?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
-        "status": "mensagem pronta, aguardando envio pelo Ricardo"
+        "mensagem": "Olá, equipe da Fortunato Estruturas Metálicas! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Fortunato Estruturas Metálicas, notei que o link principal do WhatsApp estava sem o código 55 do Brasil e que o endereço com www chegou a demorar 7,6 segundos para responder. Na demonstração, incluí um configurador em que o visitante simula uma estrutura antes de pedir orçamento, o que ajuda o pedido a chegar mais claro e economiza tempo dos dois lados.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-fortunato-estruturas/\n\nPosso te mostrar em 5 minutos como o configurador da Fortunato Estruturas Metálicas funciona?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "status": "mensagem pronta, aguardando envio pelo Ricardo",
+        "mensagem_anterior": "Olá, equipe da Fortunato Estruturas Metálicas! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Fortunato Estruturas Metálicas, notei que o link principal do WhatsApp estava sem o código 55 do Brasil e que o endereço com www chegou a demorar 7,6 segundos para responder.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-fortunato-estruturas/\n\nPosso mostrar como o configurador permite ao visitante simular uma estrutura antes de pedir orçamento?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem_versao": "premium 02/01/2027"
       },
       {
         "posicao": 10,
@@ -1109,8 +1145,10 @@
           }
         ],
         "mensagem_numero": 10,
-        "mensagem": "Olá, equipe da GAV Transportes! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da GAV Transportes, notei que o WhatsApp comercial da página de contato aparecia sem link clicável e que a página inicial não tinha um botão direto nem um formulário rápido para cotação.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nCockpit demonstrativo: https://propus.ia.br/previas/cockpit-gav-transportes-joinville/\n\nO painel acima é demonstrativo e mostra uma forma de acompanhar a operação das suas bases. Posso explicar como ele funcionaria na rotina da GAV Transportes?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
-        "status": "mensagem pronta, aguardando envio pelo Ricardo"
+        "mensagem": "Olá, equipe da GAV Transportes! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da GAV Transportes, notei que o WhatsApp comercial da página de contato aparecia sem link clicável e que a página inicial não tinha um botão direto nem um formulário rápido para cotação. Para quem cota um frete, cada passo a mais é chance de procurar outra transportadora. O painel demonstrativo abaixo mostra uma forma de acompanhar a operação das bases.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nCockpit demonstrativo: https://propus.ia.br/previas/cockpit-gav-transportes-joinville/\n\nPosso te mostrar em 5 minutos como esse painel funcionaria na rotina da GAV Transportes?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "status": "mensagem pronta, aguardando envio pelo Ricardo",
+        "mensagem_anterior": "Olá, equipe da GAV Transportes! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da GAV Transportes, notei que o WhatsApp comercial da página de contato aparecia sem link clicável e que a página inicial não tinha um botão direto nem um formulário rápido para cotação.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nCockpit demonstrativo: https://propus.ia.br/previas/cockpit-gav-transportes-joinville/\n\nO painel acima é demonstrativo e mostra uma forma de acompanhar a operação das suas bases. Posso explicar como ele funcionaria na rotina da GAV Transportes?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem_versao": "premium 02/01/2027"
       },
       {
         "posicao": 11,
@@ -1131,8 +1169,10 @@
           }
         ],
         "mensagem_numero": 11,
-        "mensagem": "Olá, equipe do Grupo Gubel Transportes! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site do Grupo Gubel, notei que os links dos botões de WhatsApp estavam sem o nono dígito e que os pedidos de transporte de containers, isotank e outras cargas eram feitos por um formulário genérico.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/logistica-transporte/site/\n\nPosso preparar, sem compromisso, uma ideia de cotação rápida por porto e tipo de container?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
-        "status": "mensagem pronta, aguardando envio pelo Ricardo"
+        "mensagem": "Olá, equipe do Grupo Gubel Transportes! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site do Grupo Gubel Transportes, notei que os links dos botões de WhatsApp estavam sem o nono dígito e que os pedidos de transporte de containers e outras cargas eram feitos por um formulário genérico. Se o cliente informa porto, tipo de container e carga já no primeiro contato, a cotação sai mais rápida e sobra tempo para a equipe.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/logistica-transporte/site/\n\nPosso preparar, sem compromisso, uma ideia de cotação rápida por porto e tipo de container para vocês?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "status": "mensagem pronta, aguardando envio pelo Ricardo",
+        "mensagem_anterior": "Olá, equipe do Grupo Gubel Transportes! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site do Grupo Gubel, notei que os links dos botões de WhatsApp estavam sem o nono dígito e que os pedidos de transporte de containers, isotank e outras cargas eram feitos por um formulário genérico.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/logistica-transporte/site/\n\nPosso preparar, sem compromisso, uma ideia de cotação rápida por porto e tipo de container?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem_versao": "premium 02/01/2027"
       },
       {
         "posicao": 12,
@@ -1153,8 +1193,10 @@
           }
         ],
         "mensagem_numero": 12,
-        "mensagem": "Olá, equipe da Birauto Veículos! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Birauto Veículos, notei que a página inicial estava sem a descrição que ajuda a apresentar a loja nos resultados do Google e sem destaque para uma consulta rápida sobre os veículos pelo WhatsApp.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/automotivo-oficinas/site/\n\nPosso preparar, sem compromisso, uma ideia de página para os clientes consultarem um veículo e falarem diretamente com a loja?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
-        "status": "mensagem pronta, aguardando envio pelo Ricardo"
+        "mensagem": "Olá, equipe da Birauto Veículos! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Birauto Veículos, notei que a página inicial estava sem a descrição que apresenta a loja no Google e sem destaque para uma consulta rápida sobre os veículos pelo WhatsApp. Quem procura carro compara várias lojas pelo celular; uma página clara, com consulta direta pelo WhatsApp, ajuda o interessado a falar com vocês primeiro.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/automotivo-oficinas/site/\n\nPosso preparar, sem compromisso, uma ideia de página para o cliente consultar um veículo e falar direto com a loja?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "status": "mensagem pronta, aguardando envio pelo Ricardo",
+        "mensagem_anterior": "Olá, equipe da Birauto Veículos! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Birauto Veículos, notei que a página inicial estava sem a descrição que ajuda a apresentar a loja nos resultados do Google e sem destaque para uma consulta rápida sobre os veículos pelo WhatsApp.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/automotivo-oficinas/site/\n\nPosso preparar, sem compromisso, uma ideia de página para os clientes consultarem um veículo e falarem diretamente com a loja?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem_versao": "premium 02/01/2027"
       },
       {
         "posicao": 13,
@@ -1175,8 +1217,10 @@
           }
         ],
         "mensagem_numero": 13,
-        "mensagem": "Olá, equipe da Eletrônica Manchester! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Eletrônica Manchester, notei que a página inicial estava sem descrição para os resultados do Google e que 9 das 51 imagens estavam sem texto alternativo, que ajuda na acessibilidade e nas buscas.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/varejo-moda-comercio/site/\n\nPosso preparar, sem compromisso, uma ideia de página que destaque os produtos da loja e facilite as consultas pelo WhatsApp?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
-        "status": "mensagem pronta, aguardando envio pelo Ricardo"
+        "mensagem": "Olá, equipe da Eletrônica Manchester! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Eletrônica Manchester, notei que a página inicial estava sem descrição para os resultados do Google e que 9 das 51 imagens estavam sem texto alternativo. Uma vitrine bem descrita ajuda quem procura eletrodomésticos a encontrar a loja e tirar dúvidas pelo WhatsApp.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/varejo-moda-comercio/site/\n\nPosso preparar, sem compromisso, uma ideia de página que destaque os produtos da Eletrônica Manchester e facilite as consultas pelo WhatsApp?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "status": "mensagem pronta, aguardando envio pelo Ricardo",
+        "mensagem_anterior": "Olá, equipe da Eletrônica Manchester! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Eletrônica Manchester, notei que a página inicial estava sem descrição para os resultados do Google e que 9 das 51 imagens estavam sem texto alternativo, que ajuda na acessibilidade e nas buscas.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/varejo-moda-comercio/site/\n\nPosso preparar, sem compromisso, uma ideia de página que destaque os produtos da loja e facilite as consultas pelo WhatsApp?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem_versao": "premium 02/01/2027"
       },
       {
         "posicao": 14,
@@ -1197,8 +1241,10 @@
           }
         ],
         "mensagem_numero": 14,
-        "mensagem": "Olá, equipe da Pousada Pedra das Tartarugas! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Pousada Pedra das Tartarugas, notei que a página inicial não destacava um caminho rápido para o visitante consultar disponibilidade e reservar sua estadia pelo WhatsApp.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/hoteis-hospedagem/site/\n\nPosso preparar, sem compromisso, uma ideia de página para facilitar as consultas de reserva direta com a pousada?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
-        "status": "mensagem pronta, aguardando envio pelo Ricardo"
+        "mensagem": "Olá, equipe da Pousada Pedra das Tartarugas! Sou Ricardo Rückert, da Propus, de São Francisco do Sul. Como morador da cidade, analisei o site da Pousada Pedra das Tartarugas e notei que a página inicial não destacava um caminho rápido para o visitante consultar disponibilidade e reservar pelo WhatsApp. Na temporada, o hóspede decide pelo celular, e um botão de reserva direta bem visível ajuda a receber esse contato.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/hoteis-hospedagem/site/\n\nPosso preparar, sem compromisso, uma ideia de página para facilitar as reservas diretas com a Pousada Pedra das Tartarugas?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "status": "mensagem pronta, aguardando envio pelo Ricardo",
+        "mensagem_anterior": "Olá, equipe da Pousada Pedra das Tartarugas! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Pousada Pedra das Tartarugas, notei que a página inicial não destacava um caminho rápido para o visitante consultar disponibilidade e reservar sua estadia pelo WhatsApp.\n\nEste é um exemplo do tipo de site que posso preparar para vocês (modelo do segmento):\nhttps://propus.ia.br/previas/modelos-nicho/hoteis-hospedagem/site/\n\nPosso preparar, sem compromisso, uma ideia de página para facilitar as consultas de reserva direta com a pousada?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem_versao": "premium 02/01/2027"
       },
       {
         "posicao": 15,
@@ -1219,8 +1265,10 @@
           }
         ],
         "mensagem_numero": 15,
-        "mensagem": "Olá, equipe da Alberton Mecânica Industrial e Usinagem! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Alberton Mecânica Industrial e Usinagem, notei que o título ainda aparecia com o trecho \"| CuboGuia\" e que os Centros CNC Romi Discovery só eram apresentados mais abaixo na página.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-alberton-usinagem/\n\nPosso mostrar como dar mais destaque aos Centros CNC e facilitar os pedidos de orçamento de usinagem?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
-        "status": "mensagem pronta, aguardando envio pelo Ricardo"
+        "mensagem": "Olá, equipe da Alberton Mecânica Industrial e Usinagem! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Alberton Mecânica Industrial e Usinagem, notei que o título ainda aparecia com o trecho \"| CuboGuia\" e que os Centros CNC Romi Discovery só eram apresentados mais abaixo na página. Esse parque é um diferencial, e mostrá-lo no início ajuda o comprador industrial a entender a capacidade da empresa antes de pedir orçamento.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-alberton-usinagem/\n\nPosso te mostrar em 5 minutos como destacar os Centros CNC e facilitar os pedidos de orçamento de usinagem?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "status": "mensagem pronta, aguardando envio pelo Ricardo",
+        "mensagem_anterior": "Olá, equipe da Alberton Mecânica Industrial e Usinagem! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Alberton Mecânica Industrial e Usinagem, notei que o título ainda aparecia com o trecho \"| CuboGuia\" e que os Centros CNC Romi Discovery só eram apresentados mais abaixo na página.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-alberton-usinagem/\n\nPosso mostrar como dar mais destaque aos Centros CNC e facilitar os pedidos de orçamento de usinagem?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem_versao": "premium 02/01/2027"
       },
       {
         "posicao": 16,
@@ -1241,8 +1289,10 @@
           }
         ],
         "mensagem_numero": 16,
-        "mensagem": "Olá, equipe da Perfecton Usinagem! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Perfecton Usinagem, notei que o título não citava caldeiraria, moldes nem Joinville, e que o WhatsApp não era clicável.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-perfecton-usinagem/\n\nGostariam que eu explicasse como essa prévia pode facilitar o recebimento de pedidos de orçamento?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
-        "status": "mensagem pronta, aguardando envio pelo Ricardo"
+        "mensagem": "Olá, equipe da Perfecton Usinagem! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Perfecton Usinagem, notei que o título não citava caldeiraria, moldes nem Joinville, e que o WhatsApp não era clicável. Quem pesquisa esses serviços na região pode não encontrar a empresa, e quem encontra pelo celular não consegue chamar com um toque. A demonstração corrige esses pontos e coloca o pedido de orçamento em destaque.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-perfecton-usinagem/\n\nPosso te mostrar em 5 minutos como essa prévia pode facilitar os pedidos de orçamento da Perfecton Usinagem?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "status": "mensagem pronta, aguardando envio pelo Ricardo",
+        "mensagem_anterior": "Olá, equipe da Perfecton Usinagem! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da Perfecton Usinagem, notei que o título não citava caldeiraria, moldes nem Joinville, e que o WhatsApp não era clicável.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-perfecton-usinagem/\n\nGostariam que eu explicasse como essa prévia pode facilitar o recebimento de pedidos de orçamento?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem_versao": "premium 02/01/2027"
       },
       {
         "posicao": 17,
@@ -1263,8 +1313,10 @@
           }
         ],
         "mensagem_numero": 17,
-        "mensagem": "Olá, equipe da VRM Ferramentaria! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da VRM Ferramentaria, notei que a página inicial estava sem título principal e sem descrição para o Google, além de informar um tempo de atuação de 11 anos, embora a empresa já tenha mais tempo de história.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-vrm-ferramentaria/\n\nPosso mostrar como apresentar os serviços da ferramentaria e receber pedidos de orçamento por essa página?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
-        "status": "mensagem pronta, aguardando envio pelo Ricardo"
+        "mensagem": "Olá, equipe da VRM Ferramentaria! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da VRM Ferramentaria, notei que a página inicial estava sem título principal e sem descrição para o Google, além de informar 11 anos de atuação, embora a empresa já tenha mais tempo de história. Esses detalhes influenciam como a ferramentaria aparece nas buscas e a confiança de quem avalia um fornecedor antes de pedir orçamento.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-vrm-ferramentaria/\n\nPosso te mostrar em 5 minutos como apresentar os serviços da VRM Ferramentaria e receber pedidos de orçamento por essa página?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "status": "mensagem pronta, aguardando envio pelo Ricardo",
+        "mensagem_anterior": "Olá, equipe da VRM Ferramentaria! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site da VRM Ferramentaria, notei que a página inicial estava sem título principal e sem descrição para o Google, além de informar um tempo de atuação de 11 anos, embora a empresa já tenha mais tempo de história.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nSite: https://propus.ia.br/previas/site-vrm-ferramentaria/\n\nPosso mostrar como apresentar os serviços da ferramentaria e receber pedidos de orçamento por essa página?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem_versao": "premium 02/01/2027"
       },
       {
         "posicao": 18,
@@ -1285,9 +1337,12 @@
           }
         ],
         "mensagem_numero": 18,
-        "mensagem": "Olá, equipe do Sanfer Logistics Park! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site do Sanfer Logistics Park, notei que um dos botões de WhatsApp da página de contato estava sem o nono dígito e que a página inicial não tinha um botão direto de WhatsApp nem um formulário de contato.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nCockpit demonstrativo: https://propus.ia.br/previas/cockpit-sanfer-logistics-park-araquari/\n\nO painel acima é uma demonstração para acompanhar a ocupação dos galpões. Posso explicar como adaptá-lo à rotina do Sanfer Logistics Park?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
-        "status": "mensagem pronta, aguardando envio pelo Ricardo"
+        "mensagem": "Olá, equipe do Sanfer Logistics Park! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site do Sanfer Logistics Park, notei que um dos botões de WhatsApp da página de contato estava sem o nono dígito e que a página inicial não tinha um botão direto de WhatsApp nem um formulário de contato. Para quem procura galpão, um contato que falha pode ser uma negociação que nem começa. O painel abaixo é uma demonstração da ocupação dos galpões.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nCockpit demonstrativo: https://propus.ia.br/previas/cockpit-sanfer-logistics-park-araquari/\n\nPosso te mostrar em 5 minutos como esse painel poderia ser adaptado à rotina do Sanfer Logistics Park?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "status": "mensagem pronta, aguardando envio pelo Ricardo",
+        "mensagem_anterior": "Olá, equipe do Sanfer Logistics Park! Sou Ricardo Rückert, da Propus, de São Francisco do Sul.\n\nAo analisar o site do Sanfer Logistics Park, notei que um dos botões de WhatsApp da página de contato estava sem o nono dígito e que a página inicial não tinha um botão direto de WhatsApp nem um formulário de contato.\n\nPreparei, sem custo e sem compromisso, uma demonstração para vocês conhecerem:\nCockpit demonstrativo: https://propus.ia.br/previas/cockpit-sanfer-logistics-park-araquari/\n\nO painel acima é uma demonstração para acompanhar a ocupação dos galpões. Posso explicar como adaptá-lo à rotina do Sanfer Logistics Park?\n\nGratidão!\n\nRicardo Rückert · Propus / propus.ia.br · WhatsApp (47) 99172-2080",
+        "mensagem_versao": "premium 02/01/2027"
       }
-    ]
+    ],
+    "mensagens_atualizadas_em": "2027-01-02T05:44:48-03:00"
   }
 }
