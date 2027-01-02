@@ -1,6 +1,6 @@
 {
   "versao": "20270101-transportadoras-vega",
-  "atualizado_em": "2027-01-02T00:21:39-03:00",
+  "atualizado_em": "2027-01-02T00:22:27-03:00",
   "descricao": "Atualizações aplicadas ao carregar o Cockpit Mestre; preservam data/propus-state.json.",
   "atualizacoes": {
     "primeway-logistica": {
@@ -482,9 +482,9 @@
       "city": "Gaspar",
       "state": "SC",
       "sector": "Engenharia e consultoria, armazenagem e infraestrutura agroindustrial",
-      "stage": "cockpit_pronto",
-      "status": "não contatado — mensagem nova pronta, aguardando envio pelo Ricardo",
-      "status_proposta": "nao_enviada",
+      "stage": "enviado",
+      "status": "enviado — aguardando retorno",
+      "status_proposta": "enviada",
       "retorno_cliente": false,
       "retornos": [],
       "source": "Pedido do Ricardo em 01/01/2027 — Instagram https://www.instagram.com/tedescoengenharia",
@@ -506,8 +506,8 @@
       "mensalidade_proposta": 347,
       "mensalidade_status": "nao_enviado",
       "preco_status": "Validado pelo Maestro",
-      "note": "Este é o cliente indicado por Ricardo pelo Instagram @tedescoengenharia, em Gaspar/SC. A identificação interna histórica tedesco-engenharia-belem foi preservada para manter os vínculos; este cartão corresponde exclusivamente à empresa de Gaspar/SC. A pesquisa inicial considerou, por engano, a Tedesco Engenharia e Locações Ltda, de Belém/PA, agora preservada em um cartão separado. Pré-filtro resumido: cadastro ativo; na busca rápida não foi encontrada ligação com ArcelorMittal Vega ou Sankyu. Logotipo original recortado do print enviado por Ricardo aplicado às prévias. Pendentes: horário no Google, WhatsApp comercial e confirmação do e-mail. Preços validados pelo Maestro. WhatsApp usado na prévia: (47) 99967-4702, informado por Ricardo; titularidade a confirmar. O e-mail na bio do Instagram contém um erro de digitação (\"tedescoenhenharia\"); apontar esse erro é uma sugestão de abertura para o primeiro contato.",
-      "proxima_acao": "Aguardar Ricardo enviar a nova mensagem. Sugestão de abertura: apontar o erro de digitação no e-mail da bio do Instagram (\"tedescoenhenharia\").",
+      "note": "Este é o cliente indicado por Ricardo pelo Instagram @tedescoengenharia, em Gaspar/SC. A identificação interna histórica tedesco-engenharia-belem foi preservada para manter os vínculos; este cartão corresponde exclusivamente à empresa de Gaspar/SC. A pesquisa inicial considerou, por engano, a Tedesco Engenharia e Locações Ltda, de Belém/PA, agora preservada em um cartão separado. Pré-filtro resumido: cadastro ativo; na busca rápida não foi encontrada ligação com ArcelorMittal Vega ou Sankyu. Logotipo original recortado do print enviado por Ricardo aplicado às prévias. Pendentes: horário no Google, WhatsApp comercial e confirmação do e-mail. Preços validados pelo Maestro. WhatsApp usado na prévia: (47) 99967-4702, informado por Ricardo; titularidade a confirmar. O e-mail na bio do Instagram contém um erro de digitação (\"tedescoenhenharia\"); apontar esse erro é uma sugestão de abertura para o primeiro contato. Ricardo enviou em 02/01/2027, por volta das 00h22 (horário de Brasília), uma nova mensagem de primeiro contato pelo WhatsApp para Edgard Del Tedesco, com os links do site e do cockpit e o aviso sobre o erro de digitação no e-mail da bio do Instagram. A mensagem não menciona horário de funcionamento.",
+      "proxima_acao": "Aguardar o retorno de Edgard Del Tedesco. Se não houver resposta até 05/01/2027, fazer o acompanhamento após 3 dias.",
       "oportunidades": [
         "Publicar portfólio de projetos de silos e armazenagem com autorização",
         "Apresentar avaliações e due diligence como serviços para investidores e empresas",
@@ -533,7 +533,7 @@
           "url": "https://propus.ia.br/previas/cockpit-tedesco-engenharia/acompanhamento.html?unidade=2"
         }
       ],
-      "atualizado_em": "2027-01-02T00:21:39-03:00",
+      "atualizado_em": "2027-01-02T00:22:27-03:00",
       "concluido": false,
       "cores": {
         "azul_marinho": "#081c3f",
@@ -561,7 +561,10 @@
         }
       },
       "condicoes_pagamento": "50% na aprovação e 50% na entrega.",
-      "status_contato": "não contatado — mensagem nova pronta, aguardando envio pelo Ricardo"
+      "status_contato": "Contatado — aguardando retorno",
+      "enviado_em": "2027-01-02T00:22:00-03:00",
+      "canal_envio": "WhatsApp",
+      "envio_obs": "Ricardo enviou em 02/01/2027, por volta das 00h22 (horário de Brasília), uma nova mensagem de primeiro contato pelo WhatsApp para Edgard Del Tedesco, com os links do site e do cockpit e o aviso sobre o erro de digitação no e-mail da bio do Instagram. A mensagem não menciona horário de funcionamento."
     },
     {
       "id": "tedesco-engenharia-locacoes-belem",
