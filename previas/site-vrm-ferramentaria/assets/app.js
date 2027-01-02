@@ -95,7 +95,7 @@
         await navigator.clipboard.writeText(text);
         copyFeedback.textContent = 'Resumo técnico copiado! Cole no WhatsApp ou e-mail.';
       } catch {
-        copyFeedback.textContent = 'Resumo pronto — clique em "Enviar escopo no WhatsApp VRM".';
+        copyFeedback.textContent = 'Resumo pronto — clique em "Enviar escopo no WhatsApp VRM Ferramentaria".';
       }
     });
   }

@@ -251,7 +251,7 @@
 
   function buildCakeWaUrl() {
     const msg = [
-      'Olá, Paula! Montei o meu bolo no site Paula Huller · Confeitaria Fina:',
+      'Olá, Paula! Montei o meu bolo no site Paula Huller:',
       '',
       '• Andares: ' + state.andares,
       '• Sabor da massa: ' + state.massa,

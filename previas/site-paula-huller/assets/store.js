@@ -110,7 +110,7 @@
     const nome = (document.getElementById('c-nome')?.value || '').trim();
     const data = (document.getElementById('c-data')?.value || '').trim();
     const obs = (document.getElementById('c-obs')?.value || '').trim();
-    const lines = ['Olá, Paula! Gostaria de solicitar um orçamento pela prévia da loja Paula Huller · Confeitaria Fina:'];
+    const lines = ['Olá, Paula! Gostaria de solicitar um orçamento pela prévia da loja Paula Huller:'];
     if (cart.length) {
       lines.push('');
       cart.forEach((it, idx) => {

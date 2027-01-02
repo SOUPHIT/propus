@@ -176,7 +176,7 @@
       const lossCount = db.costProducts.filter(p => calcProduct(p).isLoss).length;
 
       root.innerHTML =
-        '<div class="sec-hd"><div><h1>Painel da Operação</h1><p class="sub">Resumo rápido da semana — pedidos, margem média e alertas importantes.</p></div>'
+        '<div class="sec-hd"><div><h1>Paula Huller · Painel da Operação</h1><p class="sub">Resumo rápido da semana — pedidos, margem média e alertas importantes.</p></div>'
         + '<button type="button" class="btn btn-p" id="go-custo">Abrir Ficha de Custo Real →</button></div>'
         + '<div class="kpis">'
         + '<div class="kpi"><span>Pedidos na semana</span><strong>' + totalOrders + '</strong><small>Em todas as etapas do kanban</small></div>'
@@ -204,7 +204,7 @@
 
     if (activeTab === 'pedidos') {
       root.innerHTML =
-        '<div class="sec-hd"><div><h1>Pedidos (Kanban)</h1><p class="sub">Acompanhe cada encomenda do primeiro contato até a entrega.</p></div></div>'
+        '<div class="sec-hd"><div><h1>Paula Huller · Pedidos (Kanban)</h1><p class="sub">Acompanhe cada encomenda do primeiro contato até a entrega.</p></div></div>'
         + '<form class="card" id="f-order"><h2 style="margin-bottom:12px">Novo pedido</h2><div class="form-row">'
         + '<div class="fld"><label for="o-date">Data evento</label><input id="o-date" type="date" required value="2026-12-30"></div>'
         + '<div class="fld"><label for="o-cli">Cliente</label><input id="o-cli" type="text" placeholder="Nome da cliente" required></div>'
@@ -265,7 +265,7 @@
       const c = calcProduct(p);
 
       root.innerHTML =
-        '<div class="sec-hd"><div><h1>Ficha de Custo Real por Ingrediente</h1><p class="sub">Preencha o preço pago no pacote e a quantidade usada. O sistema soma embalagem, gás, entrega, taxas e parceira para você nunca perder dinheiro.</p></div>'
+        '<div class="sec-hd"><div><h1>Paula Huller · Ficha de Custo Real por Ingrediente</h1><p class="sub">Preencha o preço pago no pacote e a quantidade usada. O sistema soma embalagem, gás, entrega, taxas e parceira para você nunca perder dinheiro.</p></div>'
         + '<button type="button" class="btn btn-p" id="add-prod">+ Novo produto</button></div>'
         + '<div class="ex-note"><strong>Atenção:</strong> os 2 produtos iniciais são <strong>EXEMPLOS ilustrativos</strong> — substitua os valores pelos preços reais das suas compras em Joinville/SFS.</div>'
         + '<div class="cost-tabs">'
@@ -339,7 +339,7 @@
 
     if (activeTab === 'sabores') {
       root.innerHTML =
-        '<div class="sec-hd"><div><h1>Sabores &amp; Cardápio</h1><p class="sub">Linha fixa dos Kits 3·6·9 e estilos principais de bolos sob encomenda.</p></div></div>'
+        '<div class="sec-hd"><div><h1>Paula Huller · Sabores &amp; Cardápio</h1><p class="sub">Linha fixa dos Kits 3·6·9 e estilos principais de bolos sob encomenda.</p></div></div>'
         + '<div class="tbl-wrap"><table><thead><tr><th>Sabor / Item</th><th>Categoria</th><th>Status</th><th>Observações</th><th>Ação</th></tr></thead><tbody>'
         + db.flavors.map((f, idx) => '<tr><td><strong>' + esc(f.name) + '</strong></td><td>' + esc(f.cat) + '</td><td><span class="badge ' + (f.status === 'Ativo' ? 'b-ok' : 'b-warn') + '">' + esc(f.status) + '</span></td><td>' + esc(f.notes) + '</td><td><button type="button" class="btn btn-s btn-sm" data-tog-f="' + idx + '">' + (f.status === 'Ativo' ? 'Pausar' : 'Ativar') + '</button></td></tr>').join('')
         + '</tbody></table></div>';
@@ -352,7 +352,7 @@
 
     if (activeTab === 'estoque') {
       root.innerHTML =
-        '<div class="sec-hd"><div><h1>Matéria-prima &amp; Estoque</h1><p class="sub">Controle simples com alerta automático quando o estoque atinge o mínimo.</p></div></div>'
+        '<div class="sec-hd"><div><h1>Paula Huller · Matéria-prima &amp; Estoque</h1><p class="sub">Controle simples com alerta automático quando o estoque atinge o mínimo.</p></div></div>'
         + '<div class="tbl-wrap"><table><thead><tr><th>Insumo</th><th>Em estoque</th><th>Mínimo</th><th>Fornecedor habitual</th><th>Situação</th></tr></thead><tbody>'
         + db.stock.map((s, idx) => {
             const low = Number(s.qty) <= Number(s.min);
@@ -370,7 +370,7 @@
 
     if (activeTab === 'fornecedores') {
       root.innerHTML =
-        '<div class="sec-hd"><div><h1>Fornecedores de Matéria-Prima (Joinville/SC)</h1><p class="sub">Pesquisa pública verificada em 23/12/2026 — apenas telefones comerciais e fontes públicas.</p></div></div>'
+        '<div class="sec-hd"><div><h1>Paula Huller · Fornecedores de Matéria-Prima (Joinville/SC)</h1><p class="sub">Pesquisa pública verificada em 23/12/2026 — apenas telefones comerciais e fontes públicas.</p></div></div>'
         + '<div class="tbl-wrap"><table><thead><tr><th>Fornecedor</th><th>Especialidade</th><th>Região</th><th>Telefone comercial</th><th>Fonte pública</th></tr></thead><tbody>'
         + db.suppliers.map(s => '<tr><td><strong>' + esc(s.name) + '</strong></td><td>' + esc(s.cat) + '</td><td>' + esc(s.city) + '</td><td class="num">' + esc(s.phone) + '</td><td><a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">Abrir fonte →</a></td></tr>').join('')
         + '</tbody></table></div>';
@@ -379,7 +379,7 @@
 
     if (activeTab === 'parceiras') {
       root.innerHTML =
-        '<div class="sec-hd"><div><h1>Padarias &amp; Confeiteiras Parceiras (' + db.partners.length + ')</h1><p class="sub">Os 9 contatos originais + 4 padarias estruturadas de Joinville. Nenhum preço inventado; tags de custo-benefício e emergência com critério explícito.</p></div></div>'
+        '<div class="sec-hd"><div><h1>Paula Huller · Padarias &amp; Confeiteiras Parceiras (' + db.partners.length + ')</h1><p class="sub">Os 9 contatos originais + 4 padarias estruturadas de Joinville. Nenhum preço inventado; tags de custo-benefício e emergência com critério explícito.</p></div></div>'
         + '<div class="tbl-wrap"><table><thead><tr><th>Parceira</th><th>Cidade</th><th>Classificação</th><th>Critério (Fato vs. Hipótese)</th><th>Telefone</th><th>Fonte</th></tr></thead><tbody>'
         + db.partners.map(p => {
             const cls = p.tag === 'Emergência' ? 'b-bad' : p.tag === 'Melhor custo-benefício' ? 'b-ok' : 'b-gold';
@@ -391,7 +391,7 @@
 
     if (activeTab === 'apps') {
       root.innerHTML =
-        '<div class="sec-hd"><div><h1>Apps de Entrega &amp; Logística em Joinville/SC</h1><p class="sub">Verificação pública realizada em 23/12/2026 com status explícito de confirmação.</p></div></div>'
+        '<div class="sec-hd"><div><h1>Paula Huller · Apps de Entrega &amp; Logística em Joinville/SC</h1><p class="sub">Verificação pública realizada em 23/12/2026 com status explícito de confirmação.</p></div></div>'
         + '<div class="tbl-wrap"><table><thead><tr><th>Plataforma / Serviço</th><th>Modalidade</th><th>Status</th><th>Observação prática para confeitaria</th><th>Fonte</th></tr></thead><tbody>'
         + db.apps.map(a => '<tr><td><strong>' + esc(a.name) + '</strong></td><td>' + esc(a.type) + '</td><td><span class="badge ' + (a.status === 'Verificado' ? 'b-ok' : 'b-warn') + '">' + esc(a.status) + '</span></td><td>' + esc(a.notes) + '</td><td><a href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">Fonte →</a></td></tr>').join('')
         + '</tbody></table></div>';

@@ -92,14 +92,14 @@
       const isHome = porto.includes("Navetec Home");
       const phone = isHome ? "554134258060" : "5541996852343";
       const lines = [
-        "Olá, equipe Navetec!",
+        "Olá, equipe Navetec Marítima Comércio e Reparo Naval!",
         "• Local/Porto: " + porto,
         "• Frente técnica: " + servico,
         "• Janela: " + urgencia
       ];
       if (detalhe) lines.push("• Detalhes: " + detalhe);
       const url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(lines.join("\n"));
-      if (feedback) feedback.textContent = "Mensagem técnica montada — abrindo WhatsApp oficial da Navetec...";
+      if (feedback) feedback.textContent = "Mensagem técnica montada — abrindo WhatsApp oficial da Navetec Marítima Comércio e Reparo Naval...";
       window.open(url, "_blank", "noopener,noreferrer");
     });
   }

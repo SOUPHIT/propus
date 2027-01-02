@@ -41,7 +41,7 @@
   const updateWa = () => {
     if (!tipo || !area || !local || !waBtn) return;
     const loc = (local.value || "Curitiba / RMC").trim();
-    const msg = `Olá, vim pelo site da Fortunato Estruturas e gostaria de solicitar um orçamento técnico para: ${tipo.value} | Área estimada: ${area.value} | Local: ${loc}.`;
+    const msg = `Olá, vim pelo site da Fortunato Estruturas Metálicas e gostaria de solicitar um orçamento técnico para: ${tipo.value} | Área estimada: ${area.value} | Local: ${loc}.`;
     waBtn.href = "https://wa.me/5541999025079?text=" + encodeURIComponent(msg);
   };
   [tipo, area, local].forEach((el) => el && el.addEventListener("input", updateWa));

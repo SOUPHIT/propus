@@ -1,5 +1,5 @@
 /*
- * Interações leves (< 3 KB) — Prévia Perfecton Usinagem e Caldeiraria
+ * Interações leves (< 3 KB) — Prévia Perfecton Usinagem
  * Autoria: Propus · Ricardo Rückert · propus.ia.br · 2026-12-23
  */
 (() => {
@@ -46,7 +46,7 @@
       const prazo = document.getElementById("qPrazo")?.value || "A combinar";
       const detalhe = document.getElementById("qDetalhe")?.value.trim() || "";
       const lines = [
-        "Olá, equipe Perfecton! Gostaria de solicitar um pré-orçamento técnico:",
+        "Olá, equipe Perfecton Usinagem! Gostaria de solicitar um pré-orçamento técnico:",
         nome ? "• Contato: " + nome : "",
         empresa ? "• Empresa: " + empresa : "",
         "• Frente: " + servico,

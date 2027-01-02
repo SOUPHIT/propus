@@ -94,7 +94,7 @@
       const service = document.getElementById("q-service")?.value || "Projeto em Serralheria";
       const city = document.getElementById("q-city")?.value?.trim() || "São José dos Pinhais/PR";
       const notes = document.getElementById("q-notes")?.value?.trim() || "Gostaria de agendar visita técnica.";
-      const msg = `Olá, equipe HJ Serralheria! Gostaria de um orçamento em até 24h.%0A• Projeto: ${encodeURIComponent(service)}%0A• Local: ${encodeURIComponent(city)}%0A• Detalhes: ${encodeURIComponent(notes)}`;
+      const msg = `Olá, equipe HJ Serralheria e Metalúrgica! Gostaria de um orçamento em até 24h.%0A• Projeto: ${encodeURIComponent(service)}%0A• Local: ${encodeURIComponent(city)}%0A• Detalhes: ${encodeURIComponent(notes)}`;
       window.open(`https://wa.me/5541997165089?text=${msg}`, "_blank", "noopener,noreferrer");
     });
   }
