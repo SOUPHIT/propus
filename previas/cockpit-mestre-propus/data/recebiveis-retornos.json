@@ -481,7 +481,7 @@
       "city": "Belém",
       "state": "PA",
       "sector": "Engenharia Civil, Construção e Reformas",
-      "stage": "pesquisa_concluida",
+      "stage": "cockpit_pronto",
       "status": "pesquisado",
       "status_proposta": "nao_enviada",
       "enviado_em": null,
@@ -499,15 +499,15 @@
       "veredito": "SE FAZ — confirmar identidade do Instagram",
       "veredito_motivo": "Construtora ativa desde 19/12/2013, com portfólio comercial, residencial e de saúde. Site desatualizado e portfólio de 2019 pouco explorado.",
       "proprietario_provavel": "George Tedesco Velozo — sócio-administrador (cadastro público)",
-      "siteUrl": null,
-      "cockpitUrl": null,
+      "siteUrl": "https://propus.ia.br/previas/site-tedesco-engenharia/",
+      "cockpitUrl": "https://propus.ia.br/previas/cockpit-tedesco-engenharia/",
       "analiseUrl": null,
       "preco_sugerido": "Site institucional refinado R$ 890 + R$ 179/mês; cockpit de entrada R$ 990 + R$ 197/mês. Conjunto: R$ 1.880 + R$ 376/mês. Entrada: landing page R$ 590. Impostos incluídos. Tabela 2027 aprovada em 31/12/2026, porte pequeno.",
       "mensalidade": 0,
       "mensalidade_proposta": 376,
       "mensalidade_status": "nao_enviado",
       "note": "Pesquisado, não enviado. Identidade a confirmar: o Instagram informado é @tedescoengenharia, que não carregou (HTTP 429); o domínio tedescoengenharia.com e o Facebook tedescoengenharia são da empresa de Belém/PA, mas o site dela aponta para @tedesco_engenharia. Pré-filtro: empresa ativa; não foi encontrada ligação com ArcelorMittal Vega ou Sankyu. Há um processo listado no Escavador em nome de Tedesco Engenharia e Locacoes Eireli (2025), sem detalhes avaliados. Margem: a implantação do site (R$ 890) está abaixo do mínimo de implantação registrado na tabela (R$ 1.079,19); preço sujeito à validação do Maestro.",
-      "proxima_acao": "Confirmar com Ricardo se o Instagram informado é o da Tedesco Engenharia de Belém/PA e validar preço com o Maestro. Não contatar sem autorização do Ricardo.",
+      "proxima_acao": "Confirmar com Ricardo a identidade do Instagram, validar preços com o Maestro e aguardar autorização antes de enviar as prévias.",
       "oportunidades": [
         "Confirmar e unificar o Instagram oficial",
         "Publicar portfólio atualizado com filtros por segmento e cidade",
@@ -523,8 +523,17 @@
         "https://www.facebook.com/tedescoengenharia",
         "https://br.todosnegocios.com/pt/tedesco-engenharia_1P-91-3222-7628"
       ],
-      "entregas": [],
-      "atualizado_em": "2027-01-01T23:27:18-03:00",
+      "entregas": [
+        {
+          "tipo": "Site refinado v2.1",
+          "url": "https://propus.ia.br/previas/site-tedesco-engenharia/"
+        },
+        {
+          "tipo": "Cockpit executivo demonstrativo",
+          "url": "https://propus.ia.br/previas/cockpit-tedesco-engenharia/"
+        }
+      ],
+      "atualizado_em": "2027-01-01T23:36:51-03:00",
       "concluido": false
     }
   ],
