@@ -1,4 +1,4 @@
-window.OBRAS=[{"t":"Drogasil · Belém/PA","c":"farm","city":"Belém/PA","d":"05 unidades construídas e 02 reformadas.","img":"drogasil","src":"https://storage.googleapis.com/production-hostgator-brasil-v1-0-2/852/1575852/KGfq4sBY/ba4429b19e2a4afbb8896b68929c89e1?fileName=Portfolio-Tedesco%20Engenharia%202021.pdf","fonte":"Portfólio, p. 5–9","n":7},{"t":"Drogasil · Ananindeua/PA","c":"farm","city":"Ananindeua/PA","d":"01 unidade construída.","img":"","src":"https://storage.googleapis.com/production-hostgator-brasil-v1-0-2/852/1575852/KGfq4sBY/ba4429b19e2a4afbb8896b68929c89e1?fileName=Portfolio-Tedesco%20Engenharia%202021.pdf","fonte":"Portfólio, p. 5","n":1},{"t":"Drogasil · Castanhal/PA","c":"farm","city":"Castanhal/PA","d":"01 unidade construída.","img":"","src":"https://storage.googleapis.com/production-hostgator-brasil-v1-0-2/852/1575852/KGfq4sBY/ba4429b19e2a4afbb8896b68929c89e1?fileName=Portfolio-Tedesco%20Engenharia%202021.pdf","fonte":"Portfólio, p. 5","n":1},{"t":"Drogasil · Paragominas/PA","c":"farm","city":"Paragominas/PA","d":"01 unidade construída.","img":"","src":"https://storage.googleapis.com/production-hostgator-brasil-v1-0-2/852/1575852/KGfq4sBY/ba4429b19e2a4afbb8896b68929c89e1?fileName=Portfolio-Tedesco%20Engenharia%202021.pdf","fonte":"Portfólio, p. 5","n":1},{"t":"Drogasil · Santarém/PA","c":"farm","city":"Santarém/PA","d":"01 unidade construída.","img":"","src":"https://storage.googleapis.com/production-hostgator-brasil-v1-0-2/852/1575852/KGfq4sBY/ba4429b19e2a4afbb8896b68929c89e1?fileName=Portfolio-Tedesco%20Engenharia%202021.pdf","fonte":"Portfólio, p. 5","n":1},{"t":"Drogasil · Manaus/AM","c":"farm","city":"Manaus/AM","d":"01 unidade construída e 02 reformadas.","img":"","src":"https://storage.googleapis.com/production-hostgator-brasil-v1-0-2/852/1575852/KGfq4sBY/ba4429b19e2a4afbb8896b68929c89e1?fileName=Portfolio-Tedesco%20Engenharia%202021.pdf","fonte":"Portfólio, p. 5","n":3},{"t":"Fachada comercial vermelha","c":"com","city":"Não informado","d":"Fachada apresentada no portfólio, sem identificação do estabelecimento.","img":"bar","src":"https://storage.googleapis.com/production-hostgator-brasil-v1-0-2/852/1575852/KGfq4sBY/ba4429b19e2a4afbb8896b68929c89e1?fileName=Portfolio-Tedesco%20Engenharia%202021.pdf","fonte":"Portfólio, p. 10","n":0},{"t":"Espaços comerciais com acabamento escuro","c":"com","city":"Não informado","d":"Ambientes comerciais apresentados sem nome ou cidade.","img":"bar2","src":"https://storage.googleapis.com/production-hostgator-brasil-v1-0-2/852/1575852/KGfq4sBY/ba4429b19e2a4afbb8896b68929c89e1?fileName=Portfolio-Tedesco%20Engenharia%202021.pdf","fonte":"Portfólio, p. 11","n":0},{"t":"Balcões e loja de alimentação","c":"com","city":"Não informado","d":"Ambientes comerciais apresentados sem nome ou cidade.","img":"doce","src":"https://storage.googleapis.com/production-hostgator-brasil-v1-0-2/852/1575852/KGfq4sBY/ba4429b19e2a4afbb8896b68929c89e1?fileName=Portfolio-Tedesco%20Engenharia%202021.pdf","fonte":"Portfólio, p. 12","n":0},{"t":"Ambientes residenciais","c":"res","city":"Não informado","d":"Interiores residenciais apresentados sem identificação do imóvel.","img":"residencia2","src":"https://storage.googleapis.com/production-hostgator-brasil-v1-0-2/852/1575852/KGfq4sBY/ba4429b19e2a4afbb8896b68929c89e1?fileName=Portfolio-Tedesco%20Engenharia%202021.pdf","fonte":"Portfólio, p. 13","n":0},{"t":"Hotel e acomodações","c":"com","city":"Não informado","d":"Recepção e quartos apresentados sem identificação do hotel.","img":"hotel","src":"https://storage.googleapis.com/production-hostgator-brasil-v1-0-2/852/1575852/KGfq4sBY/ba4429b19e2a4afbb8896b68929c89e1?fileName=Portfolio-Tedesco%20Engenharia%202021.pdf","fonte":"Portfólio, p. 14","n":0},{"t":"Quiosques e lojas em shopping","c":"com","city":"Não informado","d":"Áreas comerciais apresentadas sem identificação do shopping.","img":"quiosque","src":"https://storage.googleapis.com/production-hostgator-brasil-v1-0-2/852/1575852/KGfq4sBY/ba4429b19e2a4afbb8896b68929c89e1?fileName=Portfolio-Tedesco%20Engenharia%202021.pdf","fonte":"Portfólio, p. 15","n":0},{"t":"Restaurante com paisagismo interno","c":"com","city":"Não informado","d":"Fotografia publicada no site oficial, sem identificação do estabelecimento.","img":"restaurante","src":"https://www.tedescoengenharia.com/","fonte":"Site oficial","n":0},{"t":"Estrutura metálica em execução","c":"estr","city":"Não informado","d":"Fotografia de obra publicada no site oficial; local e data não informados.","img":"estrutura","src":"https://www.tedescoengenharia.com/","fonte":"Site oficial","n":0},{"t":"Varanda em reforma","c":"res","city":"Não informado","d":"Fotografia de ambiente residencial publicada no site oficial, sem local ou data.","img":"varanda","src":"https://www.tedescoengenharia.com/","fonte":"Site oficial","n":0},{"t":"UBS São Lourenço · Abaetetuba/PA","c":"pub","city":"Abaetetuba/PA","d":"Contrato assinado em 24/06/2025 com a Prefeitura de Abaetetuba para construção da unidade, no valor de R$ 1.767.999,78. Situação atual da obra não verificada.","img":"","src":"","fonte":"Mix Vale, com dados do PNCP (registro de 12/12/2026)","n":0}];
+window.OBRAS=[{"t":"Silos de armazenagem","c":"com","city":"Serviço ou aplicação","d":"Ilustração de aplicação para projetos de armazenagem de grãos.","img":"estrutura","src":"https://www.instagram.com/tedescoengenharia/","fonte":"Instagram da empresa","n":0},{"t":"Armazéns graneleiros","c":"com","city":"Serviço ou aplicação","d":"Ilustração de aplicação para infraestrutura agroindustrial.","img":"bar","src":"https://www.instagram.com/tedescoengenharia/","fonte":"Instagram da empresa","n":0},{"t":"Avaliação de ativos","c":"res","city":"Serviço ou aplicação","d":"Avaliações apresentadas entre os serviços da empresa.","img":"restaurante","src":"https://www.instagram.com/tedescoengenharia/","fonte":"Instagram da empresa","n":0},{"t":"Due diligence técnica","c":"pub","city":"Serviço ou aplicação","d":"Due diligence apresentada entre os serviços da empresa.","img":"hotel","src":"https://www.instagram.com/tedescoengenharia/","fonte":"Instagram da empresa","n":0},{"t":"Melhoria de fluxo e layout","c":"estr","city":"Serviço ou aplicação","d":"Em artigo de 2021, o engenheiro Edgard Del Tedesco relatou participação em melhorias de fluxo e layout e aumento de secagem e armazenamento de uma cooperativa.","img":"doce","src":"https://pt.linkedin.com/pulse/unidade-de-armazenagem-gr%C3%A3os-edgard-del-tedesco","fonte":"Artigo de Edgard Del Tedesco, 2021","n":0},{"t":"Ampliação de unidades existentes","c":"com","city":"Serviço ou aplicação","d":"Ilustração de aplicação para consultoria e projetos.","img":"ampliacao","src":"https://www.instagram.com/tedescoengenharia/","fonte":"Instagram da empresa","n":0}]
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 window.dataLayer=window.dataLayer||[];
@@ -14,60 +14,77 @@ addEventListener('offline',()=>$('#net').hidden=false);addEventListener('online'
 function imageTag(k,alt){if(!k||!TEDESCO_MEDIA[k])return '<div class="noimg" aria-hidden="true"><svg viewBox="0 0 160 90"><path d="M20 80V35h35v45m0 0V15h45v65m0 0V42h40v38M10 80h140M30 45h15m-15 13h15m25-30h25m-25 15h25m-25 15h25"/></svg></div>';return '<img src="'+TEDESCO_MEDIA[k]+'" alt="'+E(alt)+'" width="'+TEDESCO_DIM[k][0]+'" height="'+TEDESCO_DIM[k][1]+'" loading="lazy" draggable="false">'}
 function tabsKeyboard(container){container.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;const ts=[...container.querySelectorAll('[role=tab]')];let i=ts.indexOf(document.activeElement);if(i<0)return;e.preventDefault();i=e.key==='Home'?0:e.key==='End'?ts.length-1:(i+(e.key==='ArrowRight'?1:-1)+ts.length)%ts.length;ts[i].focus();ts[i].click()})}
 
+const services=[{"t": "Projetos", "d": "Projetos de engenharia para planejar novas unidades e adequações de infraestrutura agroindustrial.", "l": ["Planejamento da unidade", "Layout e fluxo operacional", "Silos e armazéns", "Infraestrutura agroindustrial"], "im": "estrutura", "cap": "Ilustração genérica · Projetos"}, {"t": "Consultoria", "d": "Consultoria para apoiar decisões sobre operação, armazenagem e melhorias da sua unidade.", "l": ["Diagnóstico da necessidade", "Análise de alternativas", "Melhoria de processos", "Orientação técnica"], "im": "bar", "cap": "Ilustração genérica · Consultoria"}, {"t": "Avaliações", "d": "Avaliação de estruturas e ativos para dar uma base técnica às suas decisões.", "l": ["Levantamento de informações", "Avaliação técnica", "Registro das condições", "Apoio à decisão"], "im": "restaurante", "cap": "Ilustração genérica · Avaliações"}, {"t": "Due Diligence", "d": "Análise técnica para identificar riscos e pontos de atenção antes de uma aquisição, investimento ou novo projeto.", "l": ["Análise documental", "Condições das estruturas", "Identificação de riscos", "Priorização de pendências"], "im": "hotel", "cap": "Ilustração genérica · Due Diligence"}, {"t": "Armazenagem agroindustrial", "d": "Engenharia aplicada a silos, unidades de armazenagem de grãos e infraestrutura agroindustrial.", "l": ["Recebimento e expedição", "Secagem e armazenamento", "Silos", "Armazéns graneleiros"], "im": "doce", "cap": "Ilustração genérica · Armazenagem agroindustrial"}];
 
-$('#menu').addEventListener('click',()=>{const o=$('#nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',String(o))});
+$('#menu').addEventListener('click',()=>{const o=$('#nav').classList.toggle('open');$('#nav').classList.toggle('open',o);$('#menu').setAttribute('aria-expanded',String(o))});
 $$('#nav a').forEach(a=>a.addEventListener('click',()=>{$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')}));
-addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#nav').classList.contains('open')){$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');$('#menu').focus()}});
-
-const services=[
- {t:'Espaços comerciais e de saúde',d:'Construção e reforma de lojas, cafeterias, restaurantes e ambientes de saúde, com serviços da estrutura aos acabamentos.',l:['Lojas e quiosques','Restaurantes e cafeterias','Instalações prediais','Gases medicinais','Drywall e forros','Pisos e acabamentos'],im:'restaurante',cap:'Restaurante publicado no site da Tedesco',type:'Comercial'},
- {t:'Construção e reforma residencial',d:'Execução de obras residenciais, reformas e ampliações, reunindo diferentes especialidades de construção.',l:['Construção residencial','Reformas e ampliações','Telhados e fachadas','Impermeabilização','Pintura','Esquadrias e marcenaria'],im:'residencia2',cap:'Ambiente residencial do portfólio da Tedesco',type:'Residencial'},
- {t:'Estruturas e instalações',d:'Serviços estruturais e prediais listados no portfólio institucional da Tedesco Engenharia.',l:['Concreto armado','Estruturas metálicas e de madeira','Alvenaria','Elétrica e lógica','Hidrossanitária e águas pluviais','Combate a incêndio e energia solar'],im:'estrutura',cap:'Estrutura em execução, imagem do site da Tedesco',type:'Comercial'},
- {t:'Infraestrutura urbana',d:'O portfólio também apresenta serviços de infraestrutura e urbanização. Consulte a equipe sobre a execução no seu município.',l:['Terraplenagem','Redes de água e esgoto','Drenagem pluvial','Pavimentação','Estações de tratamento','Paisagismo e sinalização'],im:'estrutura',cap:'Imagem de obra; não representa necessariamente uma obra de infraestrutura urbana',type:'Infraestrutura'}
-];
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')}});
 let selectedService=0;
 function service(i){selectedService=i;const s=services[i];$('#service-title').textContent=s.t;$('#service-desc').textContent=s.d;$('#service-list').innerHTML=s.l.map(x=>'<li>'+E(x)+'</li>').join('');$('#service-img').src=TEDESCO_MEDIA[s.im];$('#service-img').alt=s.cap;$('#service-caption').textContent=s.cap;$('#servicepanel').setAttribute('aria-labelledby','st-'+i);$$('[id^=st-]').forEach((b,j)=>{b.setAttribute('aria-selected',String(i===j));b.tabIndex=i===j?0:-1})}
 $$('[id^=st-]').forEach((b,i)=>b.addEventListener('click',()=>service(i)));tabsKeyboard($('[aria-label="Tipos de serviço"]'));service(0);
-$('#service-cta').addEventListener('click',()=>{$('#tipo').value=services[selectedService].type;update()});
-
-let filter='all',expanded=false;
-const cats={com:'Comercial',farm:'Farmácias e saúde',res:'Residencial',estr:'Estruturas',pub:'Obra pública'};
-function gallery(){
- const order=[12,13,0,10,9,14,11,8,6,7,15,1,2,3,4,5];
- const list=order.filter(i=>filter==='all'||OBRAS[i].c===filter||(filter==='farm'&&OBRAS[i].c==='pub'));
- const visible=expanded?list:list.slice(0,5);
- $('#gallery').innerHTML=visible.map(i=>{const o=OBRAS[i];return '<button class="work" data-photo="'+i+'" data-track="abrir_obra">'+imageTag(o.img,o.t)+'<span class="workbody"><small>'+E(cats[o.c])+'</small><h3>'+E(o.t)+'</h3><p>'+E(o.d)+'</p></span></button>'}).join('')||'<p>Nenhuma obra encontrada nesta categoria.</p>';
- $('#gallery-count').textContent=visible.length+' de '+list.length+' registros. Fotografias e informações do site, do portfólio institucional e de registro público.';
- $('#more').hidden=list.length<=5;$('#more').textContent=expanded?'Mostrar menos obras':'Mostrar todas as obras';
-}
-$$('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;expanded=false;$$('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));gallery()}));
+$('#service-cta').addEventListener('click',()=>{$('#b2b-tipo').value=services[selectedService].t;message()});
+let expanded=false;
+function gallery(){const list=expanded?OBRAS:OBRAS.slice(0,2);$('#gallery').innerHTML=list.map((o,i)=>'<button class="work" data-photo="'+i+'" data-track="abrir_aplicacao">'+imageTag(o.img,'Ilustração: '+o.t)+'<span class="workbody"><small>'+(o.c==='estr'?'Registro público':'Aplicação ilustrativa')+'</small><h3>'+E(o.t)+'</h3><p>'+E(o.d)+'</p></span></button>').join('');$('#gallery-count').textContent=list.length+' de '+OBRAS.length+' aplicações e referências. Clique para ver os detalhes.';$('#more').textContent=expanded?'Mostrar menos':'Mostrar todas as aplicações'}
 $('#more').addEventListener('click',()=>{expanded=!expanded;gallery()});gallery();
 
-function values(){return{tipo:$('#tipo').value,intervencao:$('#intervencao').value,cidade:$('#cidade').value.trim(),fase:$('#fase').value,area:$('#area').value,andares:+$('#andares').value,svc:$$('[name=svc]:checked').map(x=>x.value),obs:$('#obs').value.trim()}}
-function update(){
- const v=values();$('#area-out').textContent=v.area;
- const rows=[['Projeto',v.intervencao+' · '+v.tipo],['Cidade',v.cidade||'Não informada'],['Área aproximada',v.area+' m²'],['Pavimentos',v.andares],['Fase',v.fase],['Serviços',v.svc.join(', ')||'A definir com a equipe']];
- $('#summary').innerHTML=rows.map(r=>'<div><dt>'+E(r[0])+'</dt><dd>'+E(r[1])+'</dd></div>').join('');
- let svg='<defs><pattern id="bp" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#ffffff12"/></pattern></defs><rect width="400" height="190" fill="url(#bp)"/><path d="M25 172H375" stroke="#d9cbb9"/>';
- if(v.tipo==='Infraestrutura'){svg+='<path d="M35 155L145 85H365L255 155Z M35 155V168H255L365 98V85 M255 155V168" fill="none" stroke="#ffb080" stroke-width="2"/><path d="M150 88L70 155M230 88L150 155M310 88L230 155" stroke="#eee" stroke-dasharray="8 8"/>'}
- else{
- const w=Math.min(260,120+Math.sqrt(+v.area)*3.2),h=Math.min(145,v.andares*34),x=200-w/2,y=172-h,fh=h/v.andares;
- svg+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+(v.svc.includes('Acabamento')?'#f05a2026':'none')+'" stroke="#ffb080" stroke-width="2"/>';
- for(let f=0;f<v.andares;f++){svg+='<path d="M'+x+' '+(y+f*fh)+'h'+w+'" stroke="#ffb080"/>';for(let c=0;c<4;c++)svg+='<rect x="'+(x+12+c*(w-16)/4)+'" y="'+(y+f*fh+8)+'" width="'+(w/4-15)+'" height="'+(fh-16)+'" fill="'+(v.svc.includes('Fachada')?'#ffb08055':'none')+'" stroke="#e9e1d5"/>'}
- if(v.svc.includes('Energia solar'))svg+='<path d="M'+(x+15)+' '+(y-3)+'l10 -10h60l-10 10zm85 0l10 -10h60l-10 10z" fill="#8fb5c5"/>';
- if(v.svc.includes('Impermeabilização'))svg+='<path d="M'+(x-5)+' '+(y-2)+'h'+(w+10)+'" stroke="#8fb5c5" stroke-width="4"/>';
- }
+const fields=[['b2b-tipo','Serviço'],['b2b-cidade','Cidade'],['b2b-area','Capacidade ou área'],['b2b-etapa','Etapa'],['b2b-prazo','Prazo desejado']];
+function message(){const lines=['Olá, Tedesco Engenharia e Consultoria. Gostaria de solicitar uma proposta.'];fields.forEach(([id,l])=>{const v=$('#'+id).value.trim();if(v)lines.push(l+': '+v)});if(simUsed)lines.push('Estimativa ilustrativa: '+simText());$('#b2b-message').value=lines.join('\n')}
+let simUsed=false;
+const fmt=n=>n.toLocaleString('pt-BR');
+function simText(){return $('#sim-type').value+', '+$('#sim-count').value+' silo(s) de '+fmt(+$('#sim-cap').value)+' toneladas, total de '+fmt(+$('#sim-count').value*+$('#sim-cap').value)+' toneladas'}
+function simulate(){
+ const n=+$('#sim-count').value,c=+$('#sim-cap').value;
+ $('#sim-count-out').textContent=n;$('#sim-cap-out').textContent=fmt(c);$('#sim-total').textContent=fmt(n*c)+' t';
+ $('#summary').innerHTML='<div><dt>Objetivo</dt><dd>'+E($('#sim-type').value)+'</dd></div>';
+ const w=Math.min(100,340/n-12),gap=(380-n*w)/(n+1),h=75+70*c/10000;
+ let svg='<path d="M10 170H390" stroke="#eee" stroke-width="2"/>';
+ for(let i=0;i<n;i++){const x=10+gap+i*(w+gap),top=158-h;
+ svg+='<path d="M'+x+' '+(top+20)+'L'+(x+w/2)+' '+top+'L'+(x+w)+' '+(top+20)+'V158H'+x+'Z" style="fill:color-mix(in srgb,var(--brand) 45%,transparent);stroke:var(--brand-light)" stroke-width="2"/><path d="M'+x+' '+(top+40)+'H'+(x+w)+'M'+x+' 140H'+(x+w)+'M'+(x+8)+' 158V170M'+(x+w-8)+' 158V170" style="stroke:var(--brand-light)" fill="none" stroke-width="2"/>'}
  $('#blueprint').innerHTML=svg;
 }
-$('#brief').addEventListener('input',update);$('#brief').addEventListener('change',update);update();
-$('#brief').addEventListener('submit',e=>{
- e.preventDefault();const v=values(),err=$('#brief-error');
- if(!v.cidade){err.textContent='Informe a cidade da obra.';err.hidden=false;$('#cidade').focus();return}
- if(!$('#consent').checked){err.textContent='Marque a opção de concordância para continuar.';err.hidden=false;return}
- err.hidden=true;
- const msg=['Olá, Tedesco Engenharia. Gostaria de solicitar um orçamento.','Projeto: '+v.intervencao+' — '+v.tipo,'Cidade: '+v.cidade,'Área aproximada: '+v.area+' m²','Pavimentos: '+v.andares,'Fase: '+v.fase,'Serviços: '+(v.svc.join(', ')||'A definir'),v.obs?'Observações: '+v.obs:''].filter(Boolean).join(String.fromCharCode(10));
- const url='https://wa.me/5591993518586?text='+encodeURIComponent(msg);
- window.open(url,'_blank','noopener,noreferrer');
- let link=$('#wa-fallback');if(!link){link=document.createElement('a');link.id='wa-fallback';link.target='_blank';link.rel='noopener';link.dataset.track='whatsapp_formulario';$('#brief .fields').appendChild(link)}
- link.href=url;link.className='full';link.textContent='Se o WhatsApp não abriu, clique aqui para abrir sua mensagem.';
+$('#simulador').addEventListener('input',()=>{simulate();if(simUsed)message()});simulate();
+$('#sim-use').addEventListener('click',()=>{simUsed=true;$('#b2b-tipo').value='Armazenagem agroindustrial';$('#b2b-area').value=fmt(+$('#sim-count').value*+$('#sim-cap').value)+' toneladas';message();location.hash='orcamento'});
+$('#b2b-form').addEventListener('input',message);$('#b2b-form').addEventListener('change',message);message();
+$('#b2b-form').addEventListener('submit',e=>{e.preventDefault();const err=$('#b2b-error');err.hidden=true;
+ for(const [id,l] of fields){const el=$('#'+id);if(el.required&&!el.value.trim()){err.textContent='Preencha o campo: '+l+'.';err.hidden=false;el.focus();return}}
+ message();$('#b2b-message').focus();$('#copy-status').textContent='Mensagem pronta. Copie o texto e envie pelo Instagram.';
 });
+$('#copy-message').addEventListener('click',async()=>{const t=$('#b2b-message');try{await navigator.clipboard.writeText(t.value);$('#copy-status').textContent='Mensagem copiada.'}catch(e){t.focus();t.select();$('#copy-status').textContent='Texto selecionado. Copie a mensagem para enviá-la.'}});
+
+
+(function(){
+ const root=document.documentElement, reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const bg=document.querySelector('.ambient');
+ let paused=false, queued=false;
+ try{paused=sessionStorage.getItem('tedesco-motion')==='off'}catch(e){}
+ const btn=document.createElement('button');btn.type='button';btn.className='motion-toggle';
+ function sync(){root.classList.toggle('motion-off',paused||document.hidden);btn.textContent=paused?'Ativar movimento':'Pausar movimento';btn.setAttribute('aria-pressed',String(paused));btn.hidden=reduce.matches}
+ btn.addEventListener('click',()=>{paused=!paused;try{sessionStorage.setItem('tedesco-motion',paused?'off':'on')}catch(e){}sync()});
+ document.body.appendChild(btn);sync();
+ document.addEventListener('visibilitychange',sync);
+ function frame(){queued=false;const max=document.documentElement.scrollHeight-innerHeight;root.style.setProperty('--progress',String(max>0?scrollY/max:0));
+ if(!paused&&!reduce.matches){bg.style.setProperty('--parallax',Math.min(100,scrollY*.08)+'px');}
+ }
+ addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(frame)}},{passive:true});frame();
+ const seen=new WeakSet();
+ let io;
+ if('IntersectionObserver' in window){
+  io=new IntersectionObserver(entries=>entries.forEach(en=>{
+   if(en.target.dataset.motionWatch==='1')en.target.classList.toggle('offscreen',!en.isIntersecting);
+   if(en.isIntersecting)en.target.classList.add('revealed');
+  }),{threshold:0});
+ }
+ function observe(){
+  if(!io)return;
+  document.querySelectorAll('main .sectionhead,main .city,main .services,main .work,main .steps li,main .about,main .builder,main .orbital-card,main .processgrid,main .faq').forEach((el,i)=>{
+   if(seen.has(el))return;seen.add(el);
+   el.dataset.motionWatch='1';
+   if(!reduce.matches){el.classList.add('reveal');el.style.setProperty('--delay',(i%4)*70+'ms')}
+   io.observe(el);
+  });
+ }
+ observe();
+ const panel=document.getElementById('panel');
+ if(panel)new MutationObserver(observe).observe(panel,{childList:true});
+ reduce.addEventListener('change',()=>{sync();if(reduce.matches)document.querySelectorAll('.reveal').forEach(e=>e.classList.add('revealed'))});
+})();

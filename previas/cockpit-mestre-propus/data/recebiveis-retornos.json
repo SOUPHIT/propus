@@ -477,10 +477,11 @@
     },
     {
       "id": "tedesco-engenharia-belem",
-      "name": "Tedesco Engenharia",
-      "city": "Belém",
-      "state": "PA",
-      "sector": "Engenharia Civil, Construção e Reformas",
+      "name": "Tedesco Engenharia e Consultoria",
+      "razao_social": "TEDESCO ENGENHARIA & CONSULTORIA LTDA",
+      "city": "Gaspar",
+      "state": "SC",
+      "sector": "Engenharia e consultoria, armazenagem e infraestrutura agroindustrial",
       "stage": "cockpit_pronto",
       "status": "pesquisado",
       "status_proposta": "nao_enviada",
@@ -489,39 +490,35 @@
       "retornos": [],
       "source": "Pedido do Ricardo em 01/01/2027 — Instagram https://www.instagram.com/tedescoengenharia",
       "instagram": "https://www.instagram.com/tedescoengenharia",
-      "instagram_site_oficial": "https://www.instagram.com/tedesco_engenharia/",
-      "site_oficial": "https://www.tedescoengenharia.com/",
-      "address": "Rua 28 de Setembro, 635 - Reduto, Belém/PA",
-      "phone": "(91) 3222-7628",
+      "site_oficial": null,
+      "address": null,
+      "phone": null,
       "horario": "horário a confirmar no Google Business Profile",
       "priority": "media",
       "recomendacao": "site+cockpit",
-      "veredito": "SE FAZ — confirmar identidade do Instagram",
-      "veredito_motivo": "Construtora ativa desde 19/12/2013, com portfólio comercial, residencial e de saúde. Site desatualizado e portfólio de 2019 pouco explorado.",
-      "proprietario_provavel": "George Tedesco Velozo — sócio-administrador (cadastro público)",
+      "veredito": "SE FAZ — identidade corrigida pelo perfil informado por Ricardo",
+      "veredito_motivo": "Empresa de engenharia ativa desde 24/05/2006 em Gaspar/SC, conforme cadastro público. Atua com projetos, consultoria, avaliações, due diligence e armazenagem agroindustrial.",
+      "proprietario_provavel": "Edgard Del Tedesco — engenheiro e sócio-administrador",
       "siteUrl": "https://propus.ia.br/previas/site-tedesco-engenharia/",
       "cockpitUrl": "https://propus.ia.br/previas/cockpit-tedesco-engenharia/",
       "analiseUrl": null,
-      "preco_sugerido": "Site institucional refinado R$ 890 + R$ 179/mês; cockpit de entrada R$ 990 + R$ 197/mês. Conjunto: R$ 1.880 + R$ 376/mês. Entrada: landing page R$ 590. Impostos incluídos. Tabela 2027 aprovada em 31/12/2026, porte pequeno.",
+      "preco_sugerido": "a revalidar com o Maestro",
       "mensalidade": 0,
-      "mensalidade_proposta": 376,
+      "mensalidade_proposta": null,
       "mensalidade_status": "nao_enviado",
-      "note": "Pesquisado, não enviado. Identidade a confirmar: o Instagram informado é @tedescoengenharia, que não carregou (HTTP 429); o domínio tedescoengenharia.com e o Facebook tedescoengenharia são da empresa de Belém/PA, mas o site dela aponta para @tedesco_engenharia. Pré-filtro: empresa ativa; não foi encontrada ligação com ArcelorMittal Vega ou Sankyu. Há um processo listado no Escavador em nome de Tedesco Engenharia e Locacoes Eireli (2025), sem detalhes avaliados. Margem: a implantação do site (R$ 890) está abaixo do mínimo de implantação registrado na tabela (R$ 1.079,19); preço sujeito à validação do Maestro.",
-      "proxima_acao": "Confirmar com Ricardo a identidade do Instagram, validar preços com o Maestro e aguardar autorização antes de enviar as prévias.",
+      "preco_status": "a revalidar com o Maestro",
+      "note": "Pesquisado, não enviado. Correção: a pesquisa inicial considerou outra empresa, por engano; os dados anteriores foram removidos deste cartão. A identificação atual parte do perfil @tedescoengenharia enviado por Ricardo. Pré-filtro resumido: cadastro ativo; na busca rápida não foi encontrada ligação com ArcelorMittal Vega ou Sankyu. Pendentes: logotipo real e cores exatas, horário no Google, WhatsApp comercial e confirmação do e-mail.",
+      "proxima_acao": "Aplicar o logotipo real e as cores exatas, revalidar o preço com o Maestro e aguardar autorização de Ricardo antes de qualquer envio.",
       "oportunidades": [
-        "Confirmar e unificar o Instagram oficial",
-        "Publicar portfólio atualizado com filtros por segmento e cidade",
-        "Modernizar o site: HTML de 233 KB, rodapé 2023 e texto provisório na página de contato",
-        "Organizar pedidos de orçamento e acompanhamento comercial",
-        "Solicitar e responder avaliações e medir contatos do site"
+        "Publicar portfólio de projetos de silos e armazenagem com autorização",
+        "Apresentar avaliações e due diligence como serviços para investidores e empresas",
+        "Confirmar WhatsApp e e-mail comercial",
+        "Separar discretamente manifestações pessoais do conteúdo institucional",
+        "Oferecer acompanhamento de projetos por cliente"
       ],
       "fontes": [
-        "https://www.tedescoengenharia.com/",
-        "https://www.tedescoengenharia.com/sobre",
-        "https://www.tedescoengenharia.com/contato",
-        "https://storage.googleapis.com/production-hostgator-brasil-v1-0-2/852/1575852/KGfq4sBY/ba4429b19e2a4afbb8896b68929c89e1",
-        "https://www.facebook.com/tedescoengenharia",
-        "https://br.todosnegocios.com/pt/tedesco-engenharia_1P-91-3222-7628"
+        "https://www.instagram.com/tedescoengenharia/",
+        "https://pt.linkedin.com/pulse/unidade-de-armazenagem-gr%C3%A3os-edgard-del-tedesco"
       ],
       "entregas": [
         {
@@ -529,11 +526,11 @@
           "url": "https://propus.ia.br/previas/site-tedesco-engenharia/"
         },
         {
-          "tipo": "Cockpit executivo demonstrativo",
+          "tipo": "Cockpit profissional demonstrativo",
           "url": "https://propus.ia.br/previas/cockpit-tedesco-engenharia/"
         }
       ],
-      "atualizado_em": "2027-01-01T23:36:51-03:00",
+      "atualizado_em": "2027-01-01T23:51:30-03:00",
       "concluido": false
     }
   ],

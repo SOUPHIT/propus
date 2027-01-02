@@ -1,4 +1,4 @@
-window.OBRAS=[{"t":"Drogasil · Belém/PA","c":"farm","city":"Belém/PA","d":"05 unidades construídas e 02 reformadas.","img":"drogasil","src":"https://storage.googleapis.com/production-hostgator-brasil-v1-0-2/852/1575852/KGfq4sBY/ba4429b19e2a4afbb8896b68929c89e1?fileName=Portfolio-Tedesco%20Engenharia%202021.pdf","fonte":"Portfólio, p. 5–9","n":7},{"t":"Drogasil · Ananindeua/PA","c":"farm","city":"Ananindeua/PA","d":"01 unidade construída.","img":"","src":"https://storage.googleapis.com/production-hostgator-brasil-v1-0-2/852/1575852/KGfq4sBY/ba4429b19e2a4afbb8896b68929c89e1?fileName=Portfolio-Tedesco%20Engenharia%202021.pdf","fonte":"Portfólio, p. 5","n":1},{"t":"Drogasil · Castanhal/PA","c":"farm","city":"Castanhal/PA","d":"01 unidade construída.","img":"","src":"https://storage.googleapis.com/production-hostgator-brasil-v1-0-2/852/1575852/KGfq4sBY/ba4429b19e2a4afbb8896b68929c89e1?fileName=Portfolio-Tedesco%20Engenharia%202021.pdf","fonte":"Portfólio, p. 5","n":1},{"t":"Drogasil · Paragominas/PA","c":"farm","city":"Paragominas/PA","d":"01 unidade construída.","img":"","src":"https://storage.googleapis.com/production-hostgator-brasil-v1-0-2/852/1575852/KGfq4sBY/ba4429b19e2a4afbb8896b68929c89e1?fileName=Portfolio-Tedesco%20Engenharia%202021.pdf","fonte":"Portfólio, p. 5","n":1},{"t":"Drogasil · Santarém/PA","c":"farm","city":"Santarém/PA","d":"01 unidade construída.","img":"","src":"https://storage.googleapis.com/production-hostgator-brasil-v1-0-2/852/1575852/KGfq4sBY/ba4429b19e2a4afbb8896b68929c89e1?fileName=Portfolio-Tedesco%20Engenharia%202021.pdf","fonte":"Portfólio, p. 5","n":1},{"t":"Drogasil · Manaus/AM","c":"farm","city":"Manaus/AM","d":"01 unidade construída e 02 reformadas.","img":"","src":"https://storage.googleapis.com/production-hostgator-brasil-v1-0-2/852/1575852/KGfq4sBY/ba4429b19e2a4afbb8896b68929c89e1?fileName=Portfolio-Tedesco%20Engenharia%202021.pdf","fonte":"Portfólio, p. 5","n":3},{"t":"Fachada comercial vermelha","c":"com","city":"Não informado","d":"Fachada apresentada no portfólio, sem identificação do estabelecimento.","img":"bar","src":"https://storage.googleapis.com/production-hostgator-brasil-v1-0-2/852/1575852/KGfq4sBY/ba4429b19e2a4afbb8896b68929c89e1?fileName=Portfolio-Tedesco%20Engenharia%202021.pdf","fonte":"Portfólio, p. 10","n":0},{"t":"Espaços comerciais com acabamento escuro","c":"com","city":"Não informado","d":"Ambientes comerciais apresentados sem nome ou cidade.","img":"bar2","src":"https://storage.googleapis.com/production-hostgator-brasil-v1-0-2/852/1575852/KGfq4sBY/ba4429b19e2a4afbb8896b68929c89e1?fileName=Portfolio-Tedesco%20Engenharia%202021.pdf","fonte":"Portfólio, p. 11","n":0},{"t":"Balcões e loja de alimentação","c":"com","city":"Não informado","d":"Ambientes comerciais apresentados sem nome ou cidade.","img":"doce","src":"https://storage.googleapis.com/production-hostgator-brasil-v1-0-2/852/1575852/KGfq4sBY/ba4429b19e2a4afbb8896b68929c89e1?fileName=Portfolio-Tedesco%20Engenharia%202021.pdf","fonte":"Portfólio, p. 12","n":0},{"t":"Ambientes residenciais","c":"res","city":"Não informado","d":"Interiores residenciais apresentados sem identificação do imóvel.","img":"residencia2","src":"https://storage.googleapis.com/production-hostgator-brasil-v1-0-2/852/1575852/KGfq4sBY/ba4429b19e2a4afbb8896b68929c89e1?fileName=Portfolio-Tedesco%20Engenharia%202021.pdf","fonte":"Portfólio, p. 13","n":0},{"t":"Hotel e acomodações","c":"com","city":"Não informado","d":"Recepção e quartos apresentados sem identificação do hotel.","img":"hotel","src":"https://storage.googleapis.com/production-hostgator-brasil-v1-0-2/852/1575852/KGfq4sBY/ba4429b19e2a4afbb8896b68929c89e1?fileName=Portfolio-Tedesco%20Engenharia%202021.pdf","fonte":"Portfólio, p. 14","n":0},{"t":"Quiosques e lojas em shopping","c":"com","city":"Não informado","d":"Áreas comerciais apresentadas sem identificação do shopping.","img":"quiosque","src":"https://storage.googleapis.com/production-hostgator-brasil-v1-0-2/852/1575852/KGfq4sBY/ba4429b19e2a4afbb8896b68929c89e1?fileName=Portfolio-Tedesco%20Engenharia%202021.pdf","fonte":"Portfólio, p. 15","n":0},{"t":"Restaurante com paisagismo interno","c":"com","city":"Não informado","d":"Fotografia publicada no site oficial, sem identificação do estabelecimento.","img":"restaurante","src":"https://www.tedescoengenharia.com/","fonte":"Site oficial","n":0},{"t":"Estrutura metálica em execução","c":"estr","city":"Não informado","d":"Fotografia de obra publicada no site oficial; local e data não informados.","img":"estrutura","src":"https://www.tedescoengenharia.com/","fonte":"Site oficial","n":0},{"t":"Varanda em reforma","c":"res","city":"Não informado","d":"Fotografia de ambiente residencial publicada no site oficial, sem local ou data.","img":"varanda","src":"https://www.tedescoengenharia.com/","fonte":"Site oficial","n":0},{"t":"UBS São Lourenço · Abaetetuba/PA","c":"pub","city":"Abaetetuba/PA","d":"Contrato assinado em 24/06/2025 com a Prefeitura de Abaetetuba para construção da unidade, no valor de R$ 1.767.999,78. Situação atual da obra não verificada.","img":"","src":"","fonte":"Mix Vale, com dados do PNCP (registro de 12/12/2026)","n":0}];
+window.OBRAS=[{"t":"Silos de armazenagem","c":"com","city":"Serviço ou aplicação","d":"Ilustração de aplicação para projetos de armazenagem de grãos.","img":"estrutura","src":"https://www.instagram.com/tedescoengenharia/","fonte":"Instagram da empresa","n":0},{"t":"Armazéns graneleiros","c":"com","city":"Serviço ou aplicação","d":"Ilustração de aplicação para infraestrutura agroindustrial.","img":"bar","src":"https://www.instagram.com/tedescoengenharia/","fonte":"Instagram da empresa","n":0},{"t":"Avaliação de ativos","c":"res","city":"Serviço ou aplicação","d":"Avaliações apresentadas entre os serviços da empresa.","img":"restaurante","src":"https://www.instagram.com/tedescoengenharia/","fonte":"Instagram da empresa","n":0},{"t":"Due diligence técnica","c":"pub","city":"Serviço ou aplicação","d":"Due diligence apresentada entre os serviços da empresa.","img":"hotel","src":"https://www.instagram.com/tedescoengenharia/","fonte":"Instagram da empresa","n":0},{"t":"Melhoria de fluxo e layout","c":"estr","city":"Serviço ou aplicação","d":"Em artigo de 2021, o engenheiro Edgard Del Tedesco relatou participação em melhorias de fluxo e layout e aumento de secagem e armazenamento de uma cooperativa.","img":"doce","src":"https://pt.linkedin.com/pulse/unidade-de-armazenagem-gr%C3%A3os-edgard-del-tedesco","fonte":"Artigo de Edgard Del Tedesco, 2021","n":0},{"t":"Ampliação de unidades existentes","c":"com","city":"Serviço ou aplicação","d":"Ilustração de aplicação para consultoria e projetos.","img":"ampliacao","src":"https://www.instagram.com/tedescoengenharia/","fonte":"Instagram da empresa","n":0}]
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 window.dataLayer=window.dataLayer||[];
@@ -14,29 +14,29 @@ addEventListener('offline',()=>$('#net').hidden=false);addEventListener('online'
 function imageTag(k,alt){if(!k||!TEDESCO_MEDIA[k])return '<div class="noimg" aria-hidden="true"><svg viewBox="0 0 160 90"><path d="M20 80V35h35v45m0 0V15h45v65m0 0V42h40v38M10 80h140M30 45h15m-15 13h15m25-30h25m-25 15h25m-25 15h25"/></svg></div>';return '<img src="'+TEDESCO_MEDIA[k]+'" alt="'+E(alt)+'" width="'+TEDESCO_DIM[k][0]+'" height="'+TEDESCO_DIM[k][1]+'" loading="lazy" draggable="false">'}
 function tabsKeyboard(container){container.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;const ts=[...container.querySelectorAll('[role=tab]')];let i=ts.indexOf(document.activeElement);if(i<0)return;e.preventDefault();i=e.key==='Home'?0:e.key==='End'?ts.length-1:(i+(e.key==='ArrowRight'?1:-1)+ts.length)%ts.length;ts[i].focus();ts[i].click()})}
 
-const COMPETIDORES=[{"nome": "Tedesco Engenharia", "site": "https://www.tedescoengenharia.com/", "siteTxt": "Site próprio; 3 páginas, atualização registrada em 2023", "google": "4,6 (25 avaliações, segundo agregador)", "ig": "@tedesco_engenharia no site; @tedescoengenharia informado por Ricardo", "destaque": "Construção e reforma comercial, residencial, saúde e infraestrutura", "fontes": ["https://www.tedescoengenharia.com/", "https://br.todosnegocios.com/pt/tedesco-engenharia_1P-91-3222-7628"]}, {"nome": "LinkConstrutech", "site": "https://www.instagram.com/linkconstrutech/", "siteTxt": "Site renatovaz.eng.br indexado na busca, indisponível no acesso direto; link para Instagram", "google": "Não verificado", "ig": "@linkconstrutech; publicações indexadas até dez/2026", "destaque": "Captação direta: chamada para falar com engenheiro civil", "fontes": ["https://www.instagram.com/linkconstrutech/", "https://www.instagram.com/reel/DhU8pR7ByEC/"]}, {"nome": "Creta Engenharia", "site": "https://cretaengenharia.com/", "siteTxt": "Site institucional; fundada em 2017, Norte, Nordeste e incorporação", "google": "5,0 (3 avaliações, segundo agregador)", "ig": "Perfil divulgado no Linktree da empresa", "destaque": "Posicionamento regional e de incorporação", "fontes": ["https://cretaengenharia.com/", "https://linktr.ee/cretaengenharia", "https://br.todosnegocios.com/pt/creta-engenharia_40-91-3121-8538"]}, {"nome": "C2R Engenharia & Tecnologia", "site": "https://c2rengenharia.com/", "siteTxt": "Site sobre projetos, obras e BIM; atende obra nova e retrofit", "google": "Não verificado", "ig": "@c2r_engenharia (dois canais de WhatsApp no Linktree)", "destaque": "Tecnologia e antecipação de problemas como argumento de venda", "fontes": ["https://c2rengenharia.com/", "https://linktr.ee/c2r_engenharia"]}, {"nome": "Resmart Construtora", "site": "", "siteTxt": "Não localizado; a empresa divulga uma página de links", "google": "Não verificado", "ig": "@Resmart_Construtora; Belém e Macapá", "destaque": "Portfólio e orçamento organizados em uma página de links", "fontes": ["https://linktr.ee/Resmart_Construtora", "https://linktr.ee/Resmart.construtora", "https://br.linkedin.com/company/resmart-construtora-e-incorporadora"]}];
+const COMPETIDORES=[{"nome": "Silos BR Consultoria", "site": "https://www.silosbr.com.br/", "siteTxt": "Site institucional", "google": "Não verificado", "ig": "Não verificado", "destaque": "Consultoria, projeto, avaliação e recuperação de silos metálicos", "fontes": ["https://www.silosbr.com.br/"]}, {"nome": "Kepler Weber", "site": "https://kepler.com.br/", "siteTxt": "Site institucional", "google": "Não verificado", "ig": "Não verificado", "destaque": "Equipamentos para armazenagem e secagem; concorrência parcial com consultoria", "fontes": ["https://kepler.com.br/solucoes/fazendas/silos-planos"]}, {"nome": "Agrega Silos", "site": "https://br.linkedin.com/company/agrega-silos", "siteTxt": "LinkedIn", "google": "Não verificado", "ig": "Não verificado", "destaque": "Projetos, ampliação e modernização de unidades de armazenagem", "fontes": ["https://br.linkedin.com/company/agrega-silos"]}];
 
-const KEY='propus-tedesco-cockpit-v1';
+const KEY='propus-tedesco-consultoria-cockpit-v1';
 const stages=['Novo contato','Visita / diagnóstico','Proposta enviada','Negociação','Fechado'];
 const defaults=()=>({
  scenario:'base',rf:100,cf:100,meta:90,tick:0,
  works:[
-  {n:'Obra simulada A · Loja comercial',city:'Belém/PA',stage:'Acabamento',p:78,plan:76,budget:280000,cost:158000},
-  {n:'Obra simulada B · Residência',city:'Ananindeua/PA',stage:'Estrutura',p:42,plan:55,budget:420000,cost:158000},
-  {n:'Obra simulada C · Unidade de saúde',city:'Castanhal/PA',stage:'Instalações',p:61,plan:60,budget:650000,cost:300000},
-  {n:'Obra simulada D · Restaurante',city:'Belém/PA',stage:'Alvenaria',p:38,plan:39,budget:190000,cost:55000},
-  {n:'Obra simulada E · Reforma comercial',city:'Belém/PA',stage:'Entrega',p:92,plan:90,budget:150000,cost:89000},
-  {n:'Obra simulada F · Drenagem',city:'Paragominas/PA',stage:'Preparação',p:18,plan:28,budget:310000,cost:52000}
+  {"n": "Projeto simulado A · Silos de grãos", "city": "Unidade simulada 1", "stage": "Projeto", "p": 78, "plan": 76, "budget": 280000, "cost": 158000},
+  {"n": "Obra simulada B · Armazém graneleiro", "city": "Unidade simulada 2", "stage": "Montagem", "p": 42, "plan": 55, "budget": 420000, "cost": 158000},
+  {"n": "Due diligence simulada C", "city": "Unidade simulada 3", "stage": "Análise documental", "p": 61, "plan": 60, "budget": 650000, "cost": 300000},
+  {"n": "Consultoria simulada D · Fluxo de grãos", "city": "Unidade simulada 4", "stage": "Diagnóstico", "p": 38, "plan": 39, "budget": 190000, "cost": 55000},
+  {"n": "Obra simulada E · Secagem de grãos", "city": "Unidade simulada 5", "stage": "Entrega", "p": 92, "plan": 90, "budget": 150000, "cost": 89000},
+  {"n": "Avaliação simulada F · Unidade de armazenagem", "city": "Unidade simulada 6", "stage": "Levantamento", "p": 18, "plan": 28, "budget": 310000, "cost": 52000}
  ],
  leads:[
-  {n:'Contato simulado 01',t:'Loja comercial',v:180000,s:0,d:0},
-  {n:'Contato simulado 02',t:'Residência',v:350000,s:1,d:1},
-  {n:'Contato simulado 03',t:'Restaurante',v:120000,s:2,d:4},
-  {n:'Contato simulado 04',t:'Clínica',v:240000,s:3,d:2},
-  {n:'Contato simulado 05',t:'Reforma residencial',v:85000,s:2,d:6},
-  {n:'Contato simulado 06',t:'Farmácia',v:210000,s:4,d:0},
-  {n:'Contato simulado 07',t:'Consultório',v:95000,s:0,d:1},
-  {n:'Contato simulado 08',t:'Ampliação comercial',v:160000,s:4,d:0}
+  {n:'Contato simulado 01',t:'Projetos',v:180000,s:0,d:0},
+  {n:'Contato simulado 02',t:'Consultoria',v:350000,s:1,d:1},
+  {n:'Contato simulado 03',t:'Avaliações',v:120000,s:2,d:4},
+  {n:'Contato simulado 04',t:'Due Diligence',v:240000,s:3,d:2},
+  {n:'Contato simulado 05',t:'Silos',v:85000,s:2,d:6},
+  {n:'Contato simulado 06',t:'Armazém graneleiro',v:210000,s:4,d:0},
+  {n:'Contato simulado 07',t:'Consultoria',v:95000,s:0,d:1},
+  {n:'Contato simulado 08',t:'Infraestrutura agroindustrial',v:160000,s:4,d:0}
  ],
  checks:[true,true,true,false,false],
  marketing:[false,false,false,false,false,false],
@@ -49,7 +49,7 @@ let active='geral',paused=false,events=[],pending=null;
 const money=v=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}).format(v);
 const num=v=>new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1}).format(v);
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
-function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){$('#status').textContent='Não foi possível salvar neste navegador. A demonstração continua funcionando.'}}
+function save(){if(typeof sharedMode!=='undefined'&&sharedMode)return;try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){$('#status').textContent='Não foi possível salvar neste navegador. A demonstração continua funcionando.'}}
 function calc(){
  const rf=db.rf/100,cf=db.cf/100;
  const progress=db.works.map(w=>Math.max(0,Math.min(100,w.p-(db.scenario==='critico'?8:0)+(db.scenario==='otimista'?8:0))));
@@ -74,7 +74,7 @@ function kpis(){
  const review=3+db.reputation.filter(Boolean).length;
  const convSite=(db.marketing.filter(Boolean).length*.12+1.8);
  const arr=[
- ['Obras no prazo',num(c.ontime)+'%',level(c.ontime,db.meta,60),'Meta: '+db.meta+'% · obras','obras'],
+ ['Projetos no prazo',num(c.ontime)+'%',level(c.ontime,db.meta,60),'Meta: '+db.meta+'% · projetos','obras'],
  ['Receita reconhecida',money(c.revenue),level(c.revenue,900000,650000),'Meta: R$ 900.000 · financeiro','financeiro'],
  ['Margem operacional',num(c.margin)+'%',level(c.margin,20,12),'Meta: 20% · financeiro','financeiro'],
  ['Conversão comercial',num(c.conv)+'%',level(c.conv,30,20),'Meta: 30% · comercial','comercial'],
@@ -95,23 +95,24 @@ function kaizen(tab){
  const c=calc(),pp=(a,b)=>(b-a>=0?'+':'')+num(b-a)+' p.p.';
  const site=1.8+db.marketing.filter(Boolean).length*.12;
  const data={
- geral:[['Melhorias concluídas',0,c.kp,60,'%'],['Obras no prazo',50,c.ontime,db.meta,'%']],
- obras:[['Obras no prazo',50,c.ontime,db.meta,'%'],['Avanço físico médio',40,sum(c.progress,x=>x)/c.progress.length,70,'%']],
+ geral:[['Melhorias concluídas',0,c.kp,60,'%'],['Projetos no prazo',50,c.ontime,db.meta,'%']],
+ obras:[['Projetos no prazo',50,c.ontime,db.meta,'%'],['Avanço físico médio',40,sum(c.progress,x=>x)/c.progress.length,70,'%']],
  comercial:[['Conversão comercial',20,c.conv,30,'%'],['Oportunidades fechadas',1,c.closed,4,'un.']],
  financeiro:[['Margem operacional',15,c.margin,20,'%'],['Receita reconhecida',850000,c.revenue,900000,'R$']],
  equipe:[['Índice de segurança',70,c.safety,90,'%'],['Itens de segurança conferidos',0,db.checks.filter(Boolean).length,5,'un.']],
  concorrencia:[['Recursos digitais disponíveis',3,3+db.marketing.filter(Boolean).length,9,'un.']],
  reputacao:[['Avaliações respondidas',3,3+db.reputation.filter(Boolean).length,5,'un.']],
+ acompanhamento:[['Avanço do projeto selecionado',0,c.progress[clientUnit],100,'%']],
  marketing:[['Conversão do site',1.8,site,2.4,'%'],['Ações de marketing concluídas',0,db.marketing.filter(Boolean).length,6,'un.']]
  };
  const rows=data[tab].map(([n,b,a,t,u])=>{const f=v=>u==='R$'?money(v):num(v)+(u==='%'?'%':'');const d=u==='%'?pp(b,a):u==='R$'?(a-b>=0?'+':'−')+money(Math.abs(a-b)):(a-b>=0?'+':'')+num(a-b);return [n,f(b),f(a),f(t),d]});
  return '<div class="spacing">'+card('Evolução Kaizen','<p class="note">Simulação · linha de base ilustrativa, situação atual e meta proposta.</p>'+table(['Indicador','Linha de base','Atual','Meta','Variação'],rows))+'</div>';
 }
 const alerts=[
- ['Recuperar cronograma da obra B','A obra simulada B está atrás do planejado. Rever equipe e sequência de estrutura.','obras'],
+ ['Recuperar cronograma do armazém B','A obra simulada B está atrás do planejado. Rever a equipe e a sequência de montagem.','obras'],
  ['Retomar propostas sem resposta','Duas oportunidades simuladas estão há 4 dias ou mais aguardando acompanhamento.','comercial'],
  ['Concluir inspeção de segurança','Marcar os itens do checklist demonstrativo de segurança.','equipe'],
- ['Atualizar o portfólio público','Ação real recomendada: substituir informações antigas por obras identificadas e autorizadas.','marketing']
+ ['Publicar projetos autorizados','Ação sugerida: reunir fotos reais de projetos com autorização dos clientes.','marketing']
 ];
 let obraQuery='',obraFilter='all',realQuery='';
 
@@ -127,25 +128,73 @@ function worksTable(){
 function chart(){
  const c=calc(),vals=[.58,.66,.63,.76,.81,.88,.94,1].map(x=>x*c.revenue),costs=[.55,.64,.62,.70,.75,.83,.91,1].map(x=>x*c.cost),max=Math.max(...vals,...costs)*1.1;
  const pt=(a,i)=>(45+i*70)+','+(170-a/max*140);
- return '<svg class="chart" viewBox="0 0 570 210" role="img" aria-label="Gráfico simulado de receita e custos acumulados"><g stroke="#e2d9cc"><path d="M40 30H550M40 77H550M40 124H550M40 171H550"/></g><polyline points="'+vals.map(pt).join(' ')+'" fill="none" stroke="#b8400c" stroke-width="3"/><polyline points="'+costs.map(pt).join(' ')+'" fill="none" stroke="#345d65" stroke-width="3" stroke-dasharray="7 5"/><g font-size="12" fill="#565148">'+vals.map((v,i)=>'<text x="'+(45+i*70)+'" y="195" text-anchor="middle">M'+(i+1)+'</text>').join('')+'</g></svg><p class="note"><strong style="color:#a83b0b">━ Receita</strong> &nbsp; <strong style="color:#345d65">┄ Custos</strong> · série acumulada ilustrativa</p>';
+ return '<svg class="chart" viewBox="0 0 570 210" role="img" aria-label="Gráfico simulado de receita e custos acumulados"><g stroke="#e2d9cc"><path d="M40 30H550M40 77H550M40 124H550M40 171H550"/></g><polyline points="'+vals.map(pt).join(' ')+'" fill="none" stroke="#2C7934" stroke-width="3"/><polyline points="'+costs.map(pt).join(' ')+'" fill="none" stroke="#345d65" stroke-width="3" stroke-dasharray="7 5"/><g font-size="12" fill="#565148">'+vals.map((v,i)=>'<text x="'+(45+i*70)+'" y="195" text-anchor="middle">M'+(i+1)+'</text>').join('')+'</g></svg><p class="note"><strong style="color:#216B2D">━ Receita</strong> &nbsp; <strong style="color:#345d65">┄ Custos</strong> · série acumulada ilustrativa</p>';
 }
 function checkboxes(group,items){return items.map((x,i)=>'<label class="checkline"><input type="checkbox" data-check="'+group+'" data-index="'+i+'" '+(db[group][i]?'checked':'')+'><span>'+E(x)+'</span></label>').join('')}
 
+
+const sharedParams=new URLSearchParams(location.search);
+const sharedIndex=(v)=>{if(v===null||!/^\d+$/.test(v))return -1;const n=Number(v)-1;return n>=0&&n<db.works.length?n:-1};
+let sharedMode=location.pathname.includes('/acompanhamento.html')||sharedIndex(sharedParams.get('unidade'))>=0;
+let clientUnit=Math.max(0,sharedIndex(sharedParams.get('unidade')));
+function unitURL(i){
+ const u=new URL(location.href);
+ u.pathname=u.pathname.replace(/[^/]*$/,'')+'acompanhamento.html';
+ u.search='?unidade='+(i+1);u.hash='';
+ return u.href;
+}
+function clientView(){
+ const c=calc(),i=clientUnit,w=db.works[i],p=c.progress[i];
+ const late=c.late[i]>3;
+ const status=p>=98?tag('green','Pronto para entrega'):late?tag('red','Abaixo do planejado'):tag('green','No prazo');
+ const phases=i%2===0?
+  [['Levantamento',0,2,0,20],['Diagnóstico',1,4,20,40],['Desenvolvimento',3,7,40,70],['Revisão técnica',6,9,70,90],['Relatório e entrega',8,10,90,100]]:
+  [['Mobilização',0,2,0,15],['Fundações e estrutura',1,4,15,40],['Montagem',3,7,40,70],['Testes',6,9,70,90],['Entrega técnica',8,10,90,100]];
+ const gantt=phases.map(([n,a,b,x,y])=>{const q=Math.max(0,Math.min(100,(p-x)/(y-x)*100));return '<div class="gantt-row"><span>'+n+'</span><div class="gantt-track" role="img" aria-label="'+E(n+': semanas '+(a+1)+' a '+b+', '+Math.round(q)+'%')+'"><div class="gantt-bar" style="left:'+a*10+'%;width:'+(b-a)*10+'%"><i style="width:'+q+'%"></i></div></div></div>'});
+ // Build Gantt rows without operator precedence issues.
+ const grows=phases.map(([n,a,b,x,y])=>{const q=Math.max(0,Math.min(100,(p-x)/(y-x)*100));return '<div class="gantt-row"><span>'+n+'</span><div class="gantt-track" role="img" aria-label="'+E(n+': semanas '+(a+1)+' a '+b+', '+Math.round(q)+'%')+'"><div class="gantt-bar" style="left:'+(a*10)+'%;width:'+((b-a)*10)+'%"><i style="width:'+q+'%"></i></div></div></div>'}).join('');
+ const meas=phases.map(([n,a,b,x,y],j)=>{const q=Math.max(0,Math.min(1,(p-x)/(y-x)));const value=w.budget*(y-x)/100*db.rf/100;return [String(j+1)+' · '+n,Math.round(q*100)+'%',money(value*q),q>=1?tag('green','Aprovada · simulada'):q>0?tag('amber','Em andamento'):tag('','Prevista')]}).map(r=>r);
+ const imgs=i%2===0?['restaurante','hotel','doce']:['estrutura','bar','bar2'];
+ const controls=sharedMode?'':'<div class="toolbar client-internal"><label class="sr" for="client-unit">Projeto</label><select id="client-unit" aria-label="Selecionar projeto para acompanhamento">'+db.works.map((x,j)=>'<option value="'+j+'" '+(j===i?'selected':'')+'>'+E(x.n)+'</option>').join('')+'</select><a class="btn secondary" href="'+E(unitURL(i))+'" target="_blank" rel="noopener" data-track="abrir_visao_cliente">Abrir visão do cliente →</a></div><div class="card client-internal"><label for="share-link">Link por projeto para compartilhar</label><div class="sharebox"><input id="share-link" readonly value="'+E(unitURL(i))+'"><button class="btn" id="copy-share" type="button" data-track="copiar_link_cliente">Copiar link</button></div><p class="note" id="share-status" role="status" style="margin:10px 0 0">Demonstração: o link abre apenas este projeto. Em uso real, a publicação precisa de controle de acesso e sincronização.</p></div>';
+ return '<div class="stack"><p class="sim-note">Simulação · todos os projetos, valores, medições e registros desta tela são fictícios.</p>'+controls+
+ '<article class="card"><div class="client-status"><div><span class="muted">'+E(w.city)+'</span><h3>'+E(w.n)+'</h3></div>'+status+'</div><div class="mini client4"><div><span>Avanço atual</span><strong data-live="wp'+i+'">'+num(p)+'%</strong></div><div><span>Avanço planejado</span><strong>'+w.plan+'%</strong></div><div><span>Etapa atual</span><strong>'+E(w.stage)+'</strong></div><div><span>Duração prevista</span><strong>10 semanas</strong></div></div>'+bar('Progresso do projeto',p,100,num(p)+'%')+'</article>'+
+ card('Cronograma · simulação','<div class="gantt"><div class="gantt-row"><span>Etapa</span><div class="gantt-axis"><span>S1</span><span>S3</span><span>S5</span><span>S7</span><span>S10</span></div></div>'+grows+'</div><p class="note" style="margin:12px 0 0">Barra cinza: período previsto. Preenchimento verde: avanço simulado.</p>')+
+ card('Registros visuais · placeholders','<p class="note">Ilustrações genéricas no lugar das fotos que serão enviadas pela equipe.</p><div class="client-photos">'+imgs.map((k,j)=>'<figure>'+imageTag(k,'Ilustração genérica do registro '+(j+1))+'<figcaption>Registro '+(j+1)+' · '+(j===2?'Espaço para próximo registro':'Ilustração simulada')+'</figcaption></figure>').join('')+'</div>')+
+ card('Medições e entregas · simulação',table(['Etapa','Avanço','Valor medido','Status'],meas))+
+ '</div>';
+}
+function applyShared(){
+ if(!sharedMode)return;
+ document.body.classList.add('shared');
+ active='acompanhamento';
+ $('.titlebar h1').textContent='Acompanhamento do cliente';
+ $('.titlebar p').textContent='Visão demonstrativa deste projeto.';
+ const other=$('footer .footlinks a');if(other)other.hidden=true;
+ $$('.chead .controls').forEach(e=>e.hidden=true);
+}
+
+
+function orbital(){
+ const c=calc(),avg=sum(c.progress,x=>x)/c.progress.length;
+ return '<article class="orbital-card"><div><span class="kicker" style="color:var(--brand-light)">Operação integrada · simulação</span><h2>Projetos em movimento.</h2><p>Acompanhe consultoria, projetos, avaliações e obras de armazenagem em uma única visão.</p><div class="orbit-labels"><span>Projetos</span><span>Consultoria</span><span>Due Diligence</span><span>Silos e armazéns</span></div><button class="btn" data-go="acompanhamento">Ver acompanhamento do cliente →</button></div><div class="orbital" role="img" aria-label="Representação simulada dos projetos"><svg class="orbit-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" pathLength="100"/></svg><div class="orbit-track"><i></i><i></i></div><div class="orbit-track second"><i></i><i></i></div><div class="orbit-center"><strong id="orbit-avg">'+Math.round(avg)+'%</strong><span>avanço médio</span></div></div></article>';
+}
 function render(){
  const c=calc();let title='',sub='',body='';
  if(active==='geral'){
  title='Prioridades e decisões';sub='Os alertas combinam situações simuladas e melhorias identificadas na pesquisa pública.';
- body='<div class="grid">'+card('O que fazer primeiro',alerts.map((a,i)=>'<div class="alert"><div><strong>'+a[0]+'</strong><p class="muted">'+a[1]+'</p></div><div class="actionrow" style="margin:0"><button class="btn small secondary" data-go="'+a[2]+'">Ver área</button><button class="btn small secondary" data-done="'+i+'" aria-pressed="'+db.done.includes(i)+'">'+(db.done.includes(i)?'Concluído ✓':'Concluir')+'</button></div></div>').join(''))+
- card('Distribuição das obras simuladas',db.works.map((w,i)=>bar(w.n,c.progress[i],100,num(c.progress[i])+'%')).join(''))+
+ body=orbital()+
+ '<div class="grid">'+card('Acompanhamento do cliente','<p>Veja como cada cliente pode acompanhar cronograma, registros, medições e status do seu projeto. Dados simulados.</p><button class="btn" data-go="acompanhamento">Abrir acompanhamento do cliente →</button>','span')+
+ card('O que fazer primeiro',alerts.map((a,i)=>'<div class="alert"><div><strong>'+a[0]+'</strong><p class="muted">'+a[1]+'</p></div><div class="actionrow" style="margin:0"><button class="btn small secondary" data-go="'+a[2]+'">Ver área</button><button class="btn small secondary" data-done="'+i+'" aria-pressed="'+db.done.includes(i)+'">'+(db.done.includes(i)?'Concluído ✓':'Concluir')+'</button></div></div>').join(''))+
+ card('Distribuição dos projetos simulados',db.works.map((w,i)=>bar(w.n,c.progress[i],100,num(c.progress[i])+'%')).join(''))+
  card('Receita e custos',chart())+
  card('Registro de atualizações','<ul class="events" id="events">'+(events.length?events:['Simulação iniciada. Nenhum sistema da empresa está conectado.']).map(e=>'<li>'+E(e)+'</li>').join('')+'</ul>')+
- card('Concorrência em resumo','<p>Foram comparadas quatro empresas de Belém com a Tedesco. A Tedesco tem histórico em várias cidades do Pará e em Manaus; concorrentes destacam contato rápido, tecnologia e orçamento facilitado.</p><button class="btn small secondary" data-go="concorrencia">Abrir comparação</button>')+
- card('Como levar para a operação real','<ol style="padding-left:20px;margin:0"><li>Validar os indicadores com a diretoria.</li><li>Importar planilhas de obras, propostas e financeiro.</li><li>Definir responsáveis e permissões.</li><li>Avaliar integração com o sistema usado pela empresa.</li></ol><p class="spacing note">Protótipo sem integração com ERP e sem controle de acesso de usuários.</p>','')+'</div>';
+ card('Concorrência em resumo','<p>Referências do setor: Silos BR Consultoria, Kepler Weber e Agrega Silos. A pesquisa inicial foi resumida.</p><button class="btn small secondary" data-go="concorrencia">Abrir comparação</button>')+
+ card('Como levar para a operação real','<ol style="padding-left:20px;margin:0"><li>Validar os indicadores com a diretoria.</li><li>Importar planilhas de projetos, propostas e financeiro.</li><li>Definir responsáveis e permissões.</li><li>Avaliar integração com o sistema usado pela empresa.</li></ol><p class="spacing note">Protótipo sem integração com ERP e sem controle de acesso de usuários.</p>','')+'</div>';
  }
  if(active==='obras'){
- title='Obras';sub='Controle simulado separado do portfólio real pesquisado.';
+ title='Projetos e obras';sub='Simulação de projetos, consultoria, avaliações, due diligence e obras de armazenagem.';
  body='<div class="stack">'+card('Controle de obras · simulação','<div class="toolbar"><input id="obra-query" aria-label="Buscar obra simulada" placeholder="Buscar obra ou cidade" value="'+E(obraQuery)+'"><select id="obra-filter" aria-label="Filtrar situação da obra"><option value="all">Todas as situações</option><option value="late">Atrasadas</option><option value="ok">No prazo</option></select></div><div id="works-table">'+worksTable()+'</div><p class="note spacing">No prazo: diferença de até 3 pontos percentuais em relação ao planejado.</p>')+
- card('Portfólio real · '+OBRAS.length+' registros','<p class="note">Seis registros por cidade reúnem 15 unidades Drogasil. Outras imagens não identificam o local das obras. A situação atual da UBS de Abaetetuba não foi verificada.</p><div class="toolbar"><input id="real-query" aria-label="Buscar no portfólio real" placeholder="Buscar no portfólio real: Drogasil, Manaus, restaurante…" value="'+E(realQuery)+'"></div><div id="real-list">'+realPortfolio()+'</div>')+'</div>';
+ card('Serviços e referências públicas','<p class="note">Aplicações baseadas nos serviços divulgados pela empresa. Um registro técnico é identificado separadamente. As imagens são ilustrações.</p><div class="toolbar"><input id="real-query" aria-label="Buscar serviços e referências" placeholder="Buscar: silos, avaliação, consultoria…" value="'+E(realQuery)+'"></div><div id="real-list">'+realPortfolio()+'</div>')+'</div>';
  }
  if(active==='comercial'){
  title='Comercial / funil';sub='Oportunidades fictícias. Mova cada contato entre etapas para testar o acompanhamento.';
@@ -153,7 +202,7 @@ function render(){
  body='<div class="mini"><div><span>Valor em aberto</span><strong data-live="pipeline">'+money(c.pipeline)+'</strong></div><div><span>Oportunidades</span><strong>'+db.leads.length+'</strong></div><div><span>Fechadas</span><strong>'+c.closed+'</strong></div></div><div class="stack">'+
  card('Funil comercial', '<div class="funnel">'+stages.map((s,j)=>'<div class="fstage"><h4>'+s+' ('+db.leads.filter(l=>l.s===j).length+')</h4>'+(db.leads.map((l,i)=>l.s===j?'<div class="leadcard"><strong>'+E(l.n)+'</strong>'+E(l.t)+'<br>'+money(l.v*db.rf/100)+'<select aria-label="Etapa de '+E(l.n)+'" data-lead="'+i+'">'+stages.map((x,k)=>'<option value="'+k+'" '+(k===j?'selected':'')+'>'+x+'</option>').join('')+'</select></div>':'').join('')||'<p class="note">Sem contatos</p>')+'</div>').join('')+'</div>')+
  card('Acompanhamento de propostas',table(['Oportunidade','Sem contato','Ação'],follow.map(({l,i})=>[E(l.n)+' · '+E(l.t),l.d+' dias','<button class="btn small secondary" data-follow="'+i+'">Registrar contato simulado</button>'])))+
- card('Adicionar oportunidade simulada','<form id="lead-form" class="toolbar"><input id="lead-name" required maxlength="60" aria-label="Nome da oportunidade simulada" placeholder="Ex.: Loja simulada"><input id="lead-value" type="number" min="1" max="100000000" required aria-label="Valor simulado em reais" placeholder="Valor em R$"><button class="btn small" type="submit">Adicionar</button></form><p class="note">Use apenas dados fictícios nesta demonstração.</p>')+'</div>';
+ card('Adicionar oportunidade simulada','<form id="lead-form" class="toolbar"><input id="lead-name" required maxlength="60" aria-label="Nome da oportunidade simulada" placeholder="Ex.: Projeto simulado"><input id="lead-value" type="number" min="1" max="100000000" required aria-label="Valor simulado em reais" placeholder="Valor em R$"><button class="btn small" type="submit">Adicionar</button></form><p class="note">Use apenas dados fictícios nesta demonstração.</p>')+'</div>';
  }
  if(active==='financeiro'){
  title='Financeiro';sub='Todos os valores desta área são simulados e não representam o faturamento da Tedesco.';
@@ -163,45 +212,44 @@ function render(){
  card('Resultado por obra',table(['Obra simulada','Contrato','Receita','Custo','Resultado'],db.works.map((w,i)=>{const r=w.budget*c.progress[i]/100*db.rf/100,co=w.cost*db.cf/100;return [E(w.n),money(w.budget),money(r),money(co),tag(r-co>=0?'green':'red',money(r-co))]}))+ '<p class="note spacing">A receita total do painel também inclui medições incrementais da simulação, não distribuídas nesta tabela.</p>','span')+'</div>';
  }
  if(active==='equipe'){
- title='Equipe / Segurança';sub='A empresa informa ter engenheiros, pedreiros, pintores e outros profissionais. Quantidades abaixo são simuladas.';
+ title='Equipe / Segurança';sub='Equipe fictícia para demonstração. Todas as quantidades abaixo são simuladas.';
  body='<div class="grid">'+card('Alocação de equipes simuladas',table(['Equipe','Pessoas','Alocação','Situação'],[
  ['Engenharia',4,'Planejamento e acompanhamento',tag('green','Disponível')],
- ['Estrutura',12,'Obras simuladas B e C',tag('amber','Revisar carga')],
- ['Alvenaria',10,'Obras simuladas C e D',tag('green','Regular')],
- ['Instalações',8,'Obra simulada C',tag('green','Regular')],
- ['Acabamento',9,'Obras simuladas A e E',tag('green','Regular')]
+ ['Projetos',12,'Obras simuladas B e C',tag('amber','Revisar carga')],
+ ['Consultoria',10,'Obras simuladas C e D',tag('green','Regular')],
+ ['Due diligence',8,'Obra simulada C',tag('green','Regular')],
+ ['Montagem de silos',9,'Obras simuladas A e E',tag('green','Regular')]
  ].map(r=>r.map(String)))+'<p class="note spacing">Total simulado: 43 pessoas.</p>')+
  card('Checklist de segurança · simulação',checkboxes('checks',['Diálogo diário de segurança realizado','Equipamentos de proteção conferidos','Andaimes e proteções inspecionados','Áreas de circulação sinalizadas','Desvios registrados e encaminhados']))+
  card('Ocorrências simuladas',table(['Registro','Gravidade','Encaminhamento'],[['Material em área de circulação',tag('amber','Média'),'Organizar e liberar passagem'],['Uso incompleto de EPI',tag('red','Alta'),'Interromper a atividade e orientar a equipe'],['Inspeção de andaime concluída',tag('green','Informativa'),'Arquivar inspeção']]))+
- card('Responsáveis públicos','<p><strong>George Tedesco Velozo</strong> — sócio-administrador, conforme cadastro público reproduzido pelo Mix Vale.</p><p><strong>Veruska Santos</strong> — gerente administrativa, conforme Econodata.</p><p class="note">Informações profissionais públicas; não representam necessariamente a estrutura atual completa.</p>')+'</div>';
+ card('Responsáveis públicos','<p><strong>Edgard Del Tedesco</strong> — engenheiro e sócio-administrador.</p><p><strong>Idalesia Maria Pelegrini Del Tedesco</strong> — sócia-administradora, conforme cadastro público.</p><p class="note">Informações profissionais públicas. O restante desta aba é simulado.</p>')+'</div>';
  }
  if(active==='concorrencia'){
- title='Concorrência';sub='Pesquisa pública de 01/01/2027. Notas obtidas em diretórios de terceiros, não confirmadas diretamente no Google.';
- body='<div class="stack">'+card('Comparação em Belém/PA',table(['Empresa','Presença','Avaliações','Instagram','Leitura estratégica'],COMPETIDORES.map(x=>['<strong>'+E(x.nome)+'</strong>',x.site?'<a href="'+E(x.site)+'" target="_blank" rel="noopener">'+E(x.siteTxt)+'</a>':E(x.siteTxt),E(x.google),E(x.nome==='Tedesco Engenharia'?'O site oficial indica @tedesco_engenharia':x.ig),E(x.destaque)+'<br>'+x.fontes.map((u,i)=>'<a href="'+E(u)+'" target="_blank" rel="noopener">fonte '+(i+1)+'</a>').join(' · ')])))+
- '<div class="grid">'+card('Diferenciais a valorizar','<p>Histórico desde 2013, unidades comerciais em várias cidades e serviços que vão da estrutura à infraestrutura urbana.</p><p>Recomendação: organizar a comunicação em duas frentes, empresas e residências.</p>')+card('Respostas recomendadas','<p>Facilitar o pedido inicial de orçamento, publicar portfólio filtrável e mostrar como a obra será acompanhada.</p><a href="../site-tedesco-engenharia/#orcamento">Testar configurador no site →</a>')+'</div></div>';
+ title='Concorrência';sub='Levantamento inicial de 01/01/2027. Empresas com ofertas parcialmente semelhantes; não é uma classificação definitiva.';
+ body='<div class="stack">'+card('Referências em engenharia de armazenagem',table(['Empresa','Presença','Atuação'],COMPETIDORES.map(x=>['<strong>'+E(x.nome)+'</strong>','<a href="'+E(x.site)+'" target="_blank" rel="noopener">'+E(x.siteTxt)+'</a>',E(x.destaque)])))+
+ '<div class="grid">'+card('Diferenciais a valorizar','<p>A Tedesco reúne projetos, consultoria, avaliações e due diligence, além de armazenagem e infraestrutura agroindustrial.</p>')+card('Recomendações','<p>Publicar projetos reais autorizados e facilitar o envio das informações iniciais pelo cliente.</p><a href="../site-tedesco-engenharia/#simulador">Testar simulador no site →</a>')+'</div></div>';
  }
  if(active==='reputacao'){
- title='Reputação';sub='Informações públicas separadas das metas e ações simuladas.';
- body='<div class="grid">'+card('Avaliações encontradas','<div class="mini"><div><span>TodosNegócios</span><strong>4,6 / 5</strong></div><div><span>Avaliações no diretório</span><strong>25</strong></div><div><span>Outro diretório</span><strong>24 avaliações</strong></div></div><p>Diretórios diferentes apresentam contagens diferentes. Não foi possível confirmar os números diretamente no Google Business Profile.</p><p><a href="https://br.todosnegocios.com/pt/tedesco-engenharia_1P-91-3222-7628" target="_blank" rel="noopener">TodosNegócios</a> · <a href="https://avaliacoesbrasil.com/construtora/belem/tedesco-engenharia/" target="_blank" rel="noopener">Avaliações Brasil</a></p>')+
- card('Temas das avaliações públicas',checkBoxesPublic())+
- card('Rotina de relacionamento · simulação',checkboxes('reputation',['Responder à primeira avaliação pendente','Responder à segunda avaliação pendente','Solicitar avaliação após a entrega de uma obra']),'span')+'</div>';
+ title='Reputação';sub='Informações públicas separadas das ações simuladas.';
+ body='<div class="grid">'+card('Instagram e avaliações','<div class="mini"><div><span>Seguidores no Instagram</span><strong>595</strong></div><div><span>Publicações</span><strong>42</strong></div><div><span>Avaliações no Google</span><strong>A confirmar</strong></div></div><p>Dados públicos do Instagram consultados em 01/01/2027. Não foi possível confirmar o Google Business Profile nem suas avaliações.</p><p><a href="https://www.instagram.com/tedescoengenharia/" target="_blank" rel="noopener">Abrir Instagram da Tedesco</a></p>')+
+ card('Rotina de relacionamento · simulação',checkboxes('reputation',['Responder à primeira mensagem pendente','Responder à segunda mensagem pendente','Solicitar avaliação após a entrega de um projeto']),'span')+'</div>';
  }
  if(active==='marketing'){
  title='Marketing';sub='Diagnóstico do site atual e plano de melhoria. Tráfego e conversão abaixo são simulados.';
  body='<div class="grid">'+card('Funil digital simulado','<div id="marketing-live">'+marketingBars()+'</div>')+
- card('Plano de ações',checkboxes('marketing',['Unificar o Instagram divulgado nos canais oficiais','Publicar portfólio com filtros por segmento','Corrigir textos provisórios e erros de revisão','Ativar medição de cliques e formulários','Publicar duas obras por semana','Criar página para clientes comerciais']))+
- card('Diagnóstico da presença atual',table(['Ponto','Observação'],[['Site atual','Três páginas; sitemap registra atualização em 28/06/2023.'],['Peso da página','HTML inicial de aproximadamente 233 KB.'],['Portfólio','Material detalhado disponível em PDF criado em 2019.'],['Instagram','Não foi possível verificar seguidores, frequência ou quantidade de curtidas sem acesso ao perfil.']]))+
- card('Calendário editorial sugerido',table(['Dia','Conteúdo'],[['Segunda','Antes e depois de uma obra, com autorização'],['Quarta','Explicação de uma etapa da construção'],['Sexta','Bastidores da equipe e segurança']]))+'</div>';
+ card('Plano de ações',checkboxes('marketing',['Confirmar o e-mail divulgado no Instagram','Publicar portfólio com projetos autorizados','Definir o WhatsApp comercial','Ativar medição de cliques e formulários','Publicar conteúdo técnico sobre armazenagem','Apresentar serviços de due diligence']))+
+ card('Diagnóstico da presença atual',table(['Ponto','Observação'],[['Instagram','595 seguidores e 42 publicações em 01/01/2027. Frequência e engajamento não verificados.'],['E-mail da bio','O endereço exibido parece conter um erro de digitação no domínio. Confirmar antes de usar.'],['Site','Não foi localizado site institucional ativo. O domínio tedescoengenharia.com.br exibe uma página padrão de hospedagem.'],['Horário','Pendente de confirmação no Google Business Profile.']]))+
+ card('Calendário editorial sugerido',table(['Dia','Conteúdo'],[['Segunda','Etapas de um projeto de armazenagem'],['Quarta','Como funciona uma due diligence técnica'],['Sexta','Registro de projeto autorizado pelo cliente']]))+'</div>';
  }
+ if(active==='acompanhamento'){title='Acompanhamento do cliente';sub='Simulação · visão individual de cada projeto, consultoria ou obra.';body=clientView()}
  $('#panel').innerHTML='<div class="panelhead"><div><h2>'+title+'</h2><p class="muted" style="margin:8px 0 0">'+sub+'</p></div></div>'+body+kaizen(active);
  $('#panel').setAttribute('aria-labelledby','tab-'+active);
  $$('[role=tab]').forEach(b=>{const on=b.dataset.go===active;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1});
  if($('#obra-filter'))$('#obra-filter').value=obraFilter;
 }
-function checkBoxesPublic(){return '<p><strong>Pontos positivos mencionados:</strong> transparência, organização, comprometimento, prazos e atendimento.</p><p><strong>Observação sobre localização:</strong> um comentário informa que a empresa continua no mesmo endereço, dividido com outras empresas.</p><p class="note">Resumo dos comentários exibidos pelo diretório Avaliações Brasil. Nenhum depoimento foi reproduzido como novo conteúdo comercial.</p>'}
 function marketingBars(){const c=calc(),v=db.visits,rate=1.8+db.marketing.filter(Boolean).length*.12,l=Math.round(v*rate/100);return bar('Visitas',v,v,num(v))+bar('Visualizações de obras',v*.46,v,num(Math.round(v*.46)))+bar('Pedidos de contato',l,v,num(l))+bar('Conversão',rate,4,num(rate)+'%')}
 
-function go(tab,focus=false){if(!$('#tab-'+tab))return;active=tab;render();if(focus){const b=$('#tab-'+tab);b.scrollIntoView({block:'nearest',inline:'nearest'});$('#panel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});$('#panel').focus({preventScroll:true})}}
+function go(tab,focus=false){if(sharedMode&&tab!=='acompanhamento')return;if(!$('#tab-'+tab))return;active=tab;render();if(focus){const b=$('#tab-'+tab);b.scrollIntoView({block:'nearest',inline:'nearest'});$('#panel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});$('#panel').focus({preventScroll:true})}}
 document.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g){go(g.dataset.go,g.classList.contains('kpi')||!g.matches('[role=tab]'));return}
  const d=e.target.closest('[data-done]');if(d){const i=+d.dataset.done;db.done=db.done.includes(i)?db.done.filter(x=>x!==i):db.done.concat(i);refresh(true);return}
@@ -258,5 +306,51 @@ setInterval(()=>{
  if(db.tick%10===0)save();
 },1500);
 kpis();
-const initial=location.hash.slice(1);if($('#tab-'+initial))active=initial;
+document.addEventListener('change',e=>{if(e.target.id==='client-unit'){clientUnit=+e.target.value;render();$('#client-unit')?.focus({preventScroll:true})}});
+document.addEventListener('click',async e=>{if(e.target.closest('#copy-share')){const input=$('#share-link');try{await navigator.clipboard.writeText(input.value);$('#share-status').textContent='Link copiado.'}catch(_){input.focus();input.select();$('#share-status').textContent='Link selecionado. Copie o endereço para compartilhar.'}}});
+const initial=sharedMode?'acompanhamento':location.hash.slice(1);
+if(sharedMode)applyShared();
+if(initial==='acompanhamento'||$('#tab-'+initial))active=initial;
 render();
+setInterval(()=>{if(paused||document.hidden)return;const c=calc();if($('#orbit-avg'))$('#orbit-avg').textContent=Math.round(sum(c.progress,x=>x)/c.progress.length)+'%';
+ if(active==='acompanhamento'&&!document.querySelector('dialog[open]')&&!$('#panel').contains(document.activeElement)&&db.tick%4!==0)render();
+},1500);
+
+
+
+(function(){
+ const root=document.documentElement, reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const bg=document.querySelector('.ambient');
+ let paused=false, queued=false;
+ try{paused=sessionStorage.getItem('tedesco-motion')==='off'}catch(e){}
+ const btn=document.createElement('button');btn.type='button';btn.className='motion-toggle';
+ function sync(){root.classList.toggle('motion-off',paused||document.hidden);btn.textContent=paused?'Ativar movimento':'Pausar movimento';btn.setAttribute('aria-pressed',String(paused));btn.hidden=reduce.matches}
+ btn.addEventListener('click',()=>{paused=!paused;try{sessionStorage.setItem('tedesco-motion',paused?'off':'on')}catch(e){}sync()});
+ document.body.appendChild(btn);sync();
+ document.addEventListener('visibilitychange',sync);
+ function frame(){queued=false;const max=document.documentElement.scrollHeight-innerHeight;root.style.setProperty('--progress',String(max>0?scrollY/max:0));
+ if(!paused&&!reduce.matches){bg.style.setProperty('--parallax',Math.min(100,scrollY*.08)+'px');}
+ }
+ addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(frame)}},{passive:true});frame();
+ const seen=new WeakSet();
+ let io;
+ if('IntersectionObserver' in window){
+  io=new IntersectionObserver(entries=>entries.forEach(en=>{
+   if(en.target.dataset.motionWatch==='1')en.target.classList.toggle('offscreen',!en.isIntersecting);
+   if(en.isIntersecting)en.target.classList.add('revealed');
+  }),{threshold:0});
+ }
+ function observe(){
+  if(!io)return;
+  document.querySelectorAll('main .sectionhead,main .city,main .services,main .work,main .steps li,main .about,main .builder,main .orbital-card,main .processgrid,main .faq').forEach((el,i)=>{
+   if(seen.has(el))return;seen.add(el);
+   el.dataset.motionWatch='1';
+   if(!reduce.matches){el.classList.add('reveal');el.style.setProperty('--delay',(i%4)*70+'ms')}
+   io.observe(el);
+  });
+ }
+ observe();
+ const panel=document.getElementById('panel');
+ if(panel)new MutationObserver(observe).observe(panel,{childList:true});
+ reduce.addEventListener('change',()=>{sync();if(reduce.matches)document.querySelectorAll('.reveal').forEach(e=>e.classList.add('revealed'))});
+})();
