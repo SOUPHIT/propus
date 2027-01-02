@@ -162,7 +162,23 @@
     return { ingTotal, fixed, feeRate, unitBaseCost, minPrice, s30: suggest(30), s60: suggest(60), s90: suggest(90), sell, netProfit, marginPct, isLoss };
   }
 
+  function dxPublish() {
+    const margins = (db.costProducts || []).map(p => calcProduct(p).marginPct).filter(m => isFinite(m));
+    const orders = db.orders || [];
+    const detail = {
+      orders: orders.length,
+      active: orders.filter(o => o.stage !== 'concluido').length,
+      revenue: orders.reduce((s,o) => s + (Number(o.value)||0),0),
+      margin: margins.length ? margins.reduce((a,b)=>a+b,0)/margins.length : 0,
+      low: (db.stock || []).filter(i => Number(i.qty) <= Number(i.min)).length,
+      partners: (db.partners || []).length,
+      flavors: (db.flavors || []).length
+    };
+    window.dxPaulaData = detail;
+    queueMicrotask(() => document.dispatchEvent(new CustomEvent('dx-paula-data',{detail})));
+  }
   function render() {
+    dxPublish();
     const root = document.getElementById('tab-root');
     if (!root) return;
     document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === activeTab)));

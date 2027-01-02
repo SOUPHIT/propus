@@ -19,14 +19,20 @@
         applySrc(window.__PAULA_HERO_VID);
       } else if (heroVid.dataset.lazyScript) {
         const s = document.createElement('script');
-        s.src = heroVid.dataset.lazyScript;
+        const loadVideo = () => { s.src = heroVid.dataset.lazyScript; document.body.appendChild(s); };
+        const scheduleVideo = () => {
+          if ('requestIdleCallback' in window) window.requestIdleCallback(loadVideo,{timeout:1500});
+          else setTimeout(loadVideo,600);
+        };
+        if (document.readyState === 'complete') scheduleVideo();
+        else window.addEventListener('load',scheduleVideo,{once:true});
         s.async = true;
         s.onload = () => {
           if (window.__PAULA_HERO_VID) applySrc(window.__PAULA_HERO_VID);
           else applySrc(heroVid.dataset.mp4 || 'assets/img/hero-cake-360.mp4');
         };
         s.onerror = () => applySrc(heroVid.dataset.mp4 || 'assets/img/hero-cake-360.mp4');
-        document.body.appendChild(s);
+
       } else {
         applySrc(heroVid.dataset.mp4 || 'assets/img/hero-cake-360.mp4');
       }
