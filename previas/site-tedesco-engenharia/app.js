@@ -53,6 +53,130 @@ $('#copy-message').addEventListener('click',async()=>{const t=$('#b2b-message');
 
 
 (function(){
+ const links=["https://wa.me/5547999674702?text=Ol%C3%A1%2C%20Tedesco%20Engenharia%20e%20Consultoria.%20Gostaria%20de%20solicitar%20uma%20proposta%20de%20projeto.%0A%0ATipo%20de%20projeto%20%28nova%20unidade%2C%20amplia%C3%A7%C3%A3o%20ou%20adequa%C3%A7%C3%A3o%29%3A%20%0ACultura%20ou%20produto%3A%20%0ACapacidade%20desejada%20%28toneladas%2Fsacas%29%3A%20%0ALocaliza%C3%A7%C3%A3o%20%28cidade%2FUF%29%3A%20%0APrazo%20desejado%3A%20%0ADocumentos%20dispon%C3%ADveis%20%28matr%C3%ADcula%2C%20projetos%20existentes%2C%20licen%C3%A7as%2C%20laudos%29%3A", "https://wa.me/5547999674702?text=Ol%C3%A1%2C%20Tedesco%20Engenharia%20e%20Consultoria.%20Gostaria%20de%20solicitar%20uma%20consultoria.%0A%0ADesafio%20ou%20melhoria%20que%20procuro%3A%20%0ACultura%20ou%20produto%3A%20%0ACapacidade%20atual%20%28toneladas%2Fsacas%29%3A%20%0ALocaliza%C3%A7%C3%A3o%20%28cidade%2FUF%29%3A%20%0APrazo%20desejado%20para%20a%20consultoria%3A%20%0ADocumentos%20dispon%C3%ADveis%20%28matr%C3%ADcula%2C%20projetos%20existentes%2C%20licen%C3%A7as%2C%20laudos%2C%20registros%20da%20opera%C3%A7%C3%A3o%29%3A", "https://wa.me/5547999674702?text=Ol%C3%A1%2C%20Tedesco%20Engenharia%20e%20Consultoria.%20Gostaria%20de%20solicitar%20uma%20avalia%C3%A7%C3%A3o.%0A%0AFinalidade%20da%20avalia%C3%A7%C3%A3o%20%28compra%2C%20venda%2C%20seguro%2C%20invent%C3%A1rio%20ou%20outra%29%3A%20%0ATipo%20de%20bem%20%28silo%2C%20armaz%C3%A9m%2C%20terreno%2C%20im%C3%B3vel%20ou%20equipamento%29%3A%20%0ACultura%20ou%20produto%20relacionado%2C%20se%20aplic%C3%A1vel%3A%20%0ACapacidade%20aproximada%20%28toneladas%2Fsacas%29%2C%20se%20aplic%C3%A1vel%3A%20%0ALocaliza%C3%A7%C3%A3o%20%28cidade%2FUF%29%3A%20%0APrazo%20desejado%20para%20receber%20a%20avalia%C3%A7%C3%A3o%3A%20%0ADocumentos%20dispon%C3%ADveis%20%28matr%C3%ADcula%2C%20projetos%20existentes%2C%20licen%C3%A7as%2C%20laudos%20anteriores%2C%20notas%20fiscais%29%3A", "https://wa.me/5547999674702?text=Ol%C3%A1%2C%20Tedesco%20Engenharia%20e%20Consultoria.%20Gostaria%20de%20solicitar%20uma%20due%20diligence.%0A%0AFinalidade%20%28aquisi%C3%A7%C3%A3o%2C%20investimento%20ou%20outro%20projeto%29%3A%20%0AUnidade%20ou%20ativos%20a%20analisar%3A%20%0ACultura%20ou%20produto%3A%20%0ACapacidade%20%28toneladas%2Fsacas%29%3A%20%0ALocaliza%C3%A7%C3%A3o%20%28cidade%2FUF%29%3A%20%0APrazo%20da%20negocia%C3%A7%C3%A3o%20ou%20do%20relat%C3%B3rio%3A%20%0ADocumentos%20dispon%C3%ADveis%20%28matr%C3%ADcula%2C%20projetos%20existentes%2C%20licen%C3%A7as%2C%20laudos%2C%20autoriza%C3%A7%C3%B5es%20ambientais%29%3A", "https://wa.me/5547999674702?text=Ol%C3%A1%2C%20Tedesco%20Engenharia%20e%20Consultoria.%20Gostaria%20de%20conversar%20sobre%20armazenagem%20e%20infraestrutura%20agroindustrial.%0A%0ATipo%20de%20estrutura%20%28silos%2C%20armaz%C3%A9m%2C%20secagem%2C%20recebimento%20ou%20expedi%C3%A7%C3%A3o%29%3A%20%0ACultura%20ou%20produto%3A%20%0ACapacidade%20necess%C3%A1ria%20%28toneladas%2Fsacas%29%3A%20%0ALocaliza%C3%A7%C3%A3o%20%28cidade%2FUF%29%3A%20%0APrazo%20desejado%3A%20%0ADocumentos%20dispon%C3%ADveis%20%28matr%C3%ADcula%2C%20projetos%20existentes%2C%20licen%C3%A7as%2C%20laudos%29%3A"], names=["Projetos", "Consultoria", "Avaliações", "Due Diligence", "Armazenagem e Infraestrutura Agroindustrial"];
+ const steps=[["Consulta inicial", "Reúna as informações sobre a sua unidade: cultura ou produto, capacidade, localização e prazo.", "Leve uma descrição da necessidade e indique o que espera do trabalho.", "restaurante", "Receber as informações iniciais"], ["Análise de documentos", "Organize os documentos que já possui para facilitar a análise técnica.", "Podem ajudar: matrícula, projetos existentes, licenças e laudos anteriores.", "bar", "Analisar documentos disponíveis"], ["Definição do escopo", "Alinhe com a engenharia o serviço, as informações necessárias e as entregas previstas.", "O escopo, o prazo e o valor são definidos individualmente, conforme a demanda.", "estrutura", "Definir escopo e entregas"], ["Desenvolvimento e entrega", "O trabalho segue o escopo combinado, com apresentação dos resultados ou do projeto.", "Use o resultado para planejar a unidade, melhorar a operação ou tomar uma decisão.", "hotel", "Apresentar resultados"]];
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const motion=()=>!reduce.matches&&!document.documentElement.classList.contains('motion-off');
+ let current=0;
+ const stepImage=$('.ix-step-img');
+ function setStep(i){
+  current=Math.max(0,Math.min(steps.length-1,i));
+  const s=steps[current];
+  $('#ix-step-count').textContent='Etapa '+(current+1)+' de '+steps.length;
+  $('#ix-step-title').textContent=s[0];
+  $('#ix-step-text').textContent=s[1];
+  $('#ix-step-tip').textContent=s[2];
+  stepImage.src=TEDESCO_MEDIA[s[3]];stepImage.removeAttribute('data-img');
+  stepImage.alt='Fotografia ilustrativa · '+s[4];
+  $('#ix-progress').style.width=((current+1)/steps.length*100)+'%';
+  $('#ix-prev').disabled=current===0;
+  $('#ix-next').textContent=current===steps.length-1?'Reiniciar etapas':'Próxima etapa →';
+  $$('.ix-step').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===current)));
+  const copy=$('.ix-step-copy');copy.classList.remove('ix-enter');
+  if(motion()){void copy.offsetWidth;copy.classList.add('ix-enter')}
+ }
+ $$('.ix-step').forEach((b,i)=>b.addEventListener('click',()=>setStep(i)));
+ $('#ix-prev').addEventListener('click',()=>setStep(current-1));
+ $('#ix-next').addEventListener('click',()=>setStep(current===steps.length-1?0:current+1));
+ setStep(0);
+
+ const panel=$('#servicepanel');
+ const sw=document.createElement('a');
+ sw.className='btn ix-service-wa';sw.id='ix-service-wa';sw.target='_blank';sw.rel='noopener';
+ sw.textContent='Conversar no WhatsApp →';sw.dataset.track='whatsapp_servico_selecionado';
+ panel.appendChild(sw);
+ const baseService=service;
+ service=function(i){
+  baseService(i);sw.href=links[i];sw.setAttribute('aria-label','Falar pelo WhatsApp sobre '+names[i]);
+  panel.classList.remove('ix-enter');
+  if(motion()){void panel.offsetWidth;panel.classList.add('ix-enter')}
+ };
+ service(selectedService);
+
+ const stats=$('.ix-stats');
+ function count(){
+  if(!motion())return;
+  $$('[data-count]').forEach(el=>{
+   const end=+el.dataset.count,start=el.dataset.raw?end-20:0,t0=performance.now();
+   function tick(t){
+    const q=motion()?Math.min(1,(t-t0)/1100):1;
+    el.textContent=String(Math.round(start+(end-start)*(1-Math.pow(1-q,3))));
+    if(q<1)requestAnimationFrame(tick);
+   }
+   requestAnimationFrame(tick);
+  });
+ }
+ if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();count()}},{threshold:.25});
+  io.observe(stats);
+  $$('.ix-contact,.ix-step-panel,.ix-stats,.work').forEach(el=>{
+   if(el.classList.contains('reveal'))return;
+   el.classList.add('ix-reveal');
+   if(!motion())el.classList.add('ix-visible');
+   const ro=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){el.classList.add('ix-visible');ro.disconnect(el)}});
+   ro.observe(el);
+  });
+ }
+
+ $$('#gallery').forEach(g=>g.addEventListener('pointerdown',e=>{
+  const card=e.target.closest('.work');if(!card)return;
+  $$('#gallery .work').forEach(c=>c.classList.toggle('ix-tapped',c===card));
+ }));
+
+ const fields=$('#simulador .fields');
+ const extra=document.createElement('div');extra.className='full ix-scope';
+ extra.innerHTML='<label for="ix-crop">Cultura ou produto</label><select id="ix-crop"><option>Soja</option><option>Milho</option><option>Trigo</option><option>Outro produto</option></select><fieldset><legend>Necessidades adicionais · simulação</legend><label><input type="checkbox" value="Revisão de documentos"> Revisão de documentos</label><label><input type="checkbox" value="Análise de fluxo e layout"> Análise de fluxo e layout</label><label><input type="checkbox" value="Vistoria técnica"> Vistoria técnica</label></fieldset>';
+ fields.insertBefore(extra,$('#sim-use').parentElement);
+ const simWa=document.createElement('a');
+ simWa.id='ix-sim-wa';simWa.className='btn ix-sim-wa';simWa.target='_blank';simWa.rel='noopener';
+ simWa.dataset.track='whatsapp_simulador';simWa.textContent='Enviar simulação pelo WhatsApp →';
+ const holder=document.createElement('div');holder.className='full';holder.appendChild(simWa);
+ fields.insertBefore(holder,$('#sim-use').parentElement.nextSibling);
+
+ const baseText=simText,baseSimulate=simulate;
+ simText=function(){
+  const tons=+$('#sim-count').value*+$('#sim-cap').value;
+  const selected=[...extra.querySelectorAll('input:checked')].map(x=>x.value);
+  return baseText()+'; '+fmt(Math.round(tons*1000/60))+' sacas de 60 kg; cultura/produto: '+$('#ix-crop').value+'; necessidades adicionais: '+(selected.length?selected.join(', '):'nenhuma selecionada');
+ };
+ simulate=function(){
+  baseSimulate();
+  const tons=+$('#sim-count').value*+$('#sim-cap').value;
+  const selected=[...extra.querySelectorAll('input:checked')].map(x=>x.value);
+  const suggested=$('#sim-type').value==='Avaliação de unidade existente'?'Avaliações':'Projetos ou armazenagem agroindustrial';
+  $('#summary').innerHTML='<div><dt>Objetivo</dt><dd>'+E($('#sim-type').value)+'</dd></div><div><dt>Sacas de 60 kg · simulação</dt><dd>'+fmt(Math.round(tons*1000/60))+'</dd></div><div><dt>Cultura ou produto</dt><dd>'+E($('#ix-crop').value)+'</dd></div><div><dt>Escopo sugerido · simulação</dt><dd>'+E([suggested,...selected].join(' + '))+'</dd></div>';
+  simWa.href='https://wa.me/5547999674702?text='+encodeURIComponent('Olá, Tedesco Engenharia e Consultoria. Fiz uma simulação no site.\n\n'+simText()+'\nLocalização (cidade/UF): \nPrazo desejado: \nDocumentos disponíveis (matrícula, projetos existentes, licenças, laudos): ');
+ };
+ $('#simulador').addEventListener('change',()=>{simulate();if(simUsed)message()});
+ simulate();
+
+ const baseMessage=message;
+ message=function(){
+  baseMessage();
+  let text=$('#b2b-message').value;
+  const v=$('#b2b-tipo').value;
+  if(v){
+   const i=services.findIndex(s=>s.t===v);
+   if(i>=0)text=linesFor(i)+'\n\nDados informados no formulário:\n'+text.split('\n').slice(1).join('\n');
+  }else text+='\n\nCultura ou produto: \nDocumentos disponíveis (matrícula, projetos existentes, licenças, laudos): ';
+  $('#b2b-whatsapp').href='https://wa.me/5547999674702?text='+encodeURIComponent(text);
+ };
+ function linesFor(i){return decodeURIComponent(links[i].split('?text=')[1])}
+ $('#b2b-whatsapp').addEventListener('click',()=>message());
+ message();
+
+ for(const a of $$('footer .footlinks a')){
+  if(a.closest('footer')){
+   const f=document.createElement('p');
+   f.innerHTML='<a href="'+E(links[0])+'" target="_blank" rel="noopener" data-track="whatsapp_rodape">WhatsApp (47) 99967-4702</a><br><small>Número a confirmar nesta prévia.</small>';
+   a.closest('.footgrid > div').insertBefore(f,a.closest('.footlinks'));
+   break;
+  }
+ }
+})();
+
+
+(function(){
  const root=document.documentElement, reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const bg=document.querySelector('.ambient');
  let paused=false, queued=false;
